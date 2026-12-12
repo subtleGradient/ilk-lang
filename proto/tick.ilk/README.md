@@ -15,7 +15,7 @@ holds Lean laws, machine-code listings and binaries, plus a Python reference and
 |---|---|---|
 | [laws/_tick.ilk.lean](laws/_tick.ilk.lean) | sizes, the pure cells (parse, render) and the loop monitor (`allowed`, `follows`) | `draft` |
 | [laws/parse.ilk.lean](laws/parse.ilk.lean), [render](laws/render.ilk.lean), [slots](laws/slots.ilk.lean), [loop](laws/loop.ilk.lean) | the laws: shapes for the cells and the loop, and closed laws | `draft` (UNRATIFIED) |
-| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws, three `law_aarch64` proofs and `postSetupLoop` | lean-ok; no whole-server label |
+| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws, three `law_aarch64` proofs, `setupBound`, `setupWitness` and `postSetupLoop` | lean-ok; no whole-server label |
 | [impl/aarch64/{parse,render,slots}.ilk.a64.htm](impl/aarch64/) | the pure cells, machine-code listings | `proved (draft law)` |
 | [demo/tick.linux.ilk.a64.htm](demo/tick.linux.ilk.a64.htm) | the whole server: setup, the event loop, the cells embedded, the bytes it sends | conform 11/11 under qemu; 10/11 on renegade |
 | `bin/linux-aarch64/tick` | the static ELF, built by `ilk elf` from that listing (no assembler, linker or libc) | built |
@@ -108,7 +108,40 @@ facts about the law's own definitions, not about any machine code:
 
 **Post-setup safety**: [exactLoop](laws/loop.aarch64.ilk.lean) derives `kernelOk`, the conclusion
 of `LoopLaw 43000 exact`, `Wire` and `AtMostN 43000` together from the executed prefix. This
-leaves setup, a whole-server proof label and `DecidedBy classify` in general open.
+leaves a whole-server proof label and `DecidedBy classify` in general open.
+
+### From process entry to L5
+
+The [setup binding](laws/loop.aarch64.ilk.lean) uses the same word indices as the loop.
+[loop_words.py](laws/loop_words.py) compares the listing with the shipped file, checks the
+ELF header, entry and all three program headers, and emits the setup, exit and data words
+beside the loop and cells. Run it separately before `ilk prove`: the Lean gate checks the
+generated terms, not the ELF loader. [A-0017](../../ilk/lean/ADMISSIONS.md#a-0017-2026-12-12-admit-isa-setupexec-exact-aarch64-words-lib)
+adds 31 exact words to the trusted setup executor. [loop_boot.py](laws/loop_boot.py)
+supplies proof hints; Lean checks fetch, execution, access range and syscall arguments.
+
+`processEntry` assumes Linux mapped the RX bytes at the linked addresses, zero-filled
+the RW arena and entered at `0x4000e8` with SP at or above the arena end. Registers,
+flags and other memory are arbitrary. `loaderBound` checks the parser and renderer
+tables, both response payloads and every initially vacant slot. Setup CPU accesses
+stay in arena offsets [1040,1248); the only kernel write is a 16-byte timespec at +1040.
+
+`bootPlan` assumes fds 0–2 occupied, no others inherited, lowest-free allocation and
+the Linux effects of the specified calls, including the new limit, socket options,
+binds on ports 8080–8087, listen, timer arm and successful ADDs. Open lists track
+server fds only. Returns preserve memory and registers except for x0, PC and the
+clock output. The model requires a successful realtime sample (any seconds and
+0–999999999 nanoseconds): word 86 **ignores errors** and an unsuccessful sample is
+outside the theorem. The first delay is 1,001,000,000 minus the sample's nanoseconds,
+normalized into seconds and nanoseconds; the interval is one second.
+
+`setupBound` requires the successful continuation at every call and, except for the
+clock, a path for every sign-bit-set error through words 324–326 to `exit_group(1)`.
+There is no return from that trap in the model. Nonconsecutive allocation is excluded.
+The successful path takes at most 600 completed setup transitions, including syscall
+returns. `setupWitness` uses one entry for both a denied limit change and success:
+listeners 3–10, epoll 11, timer 12, initial watches `[12,3,4,5,6,7,8,9,10]`, and
+arbitrary finite loop extensions. This measures neither kernel time nor readiness.
 
 ### Post-setup proof boundary (2026-12-12)
 
@@ -119,7 +152,7 @@ L17 is 324: 324–326 are the setup error exit, not part of the loop. The instru
 initializes x25. The executable loop slice is [137,324). A fault or an unsupported word is a proof obligation,
 not a successful termination.
 
-**Setup precondition, not a conclusion:** execution reached L5 after successful setup. The image and literal
+**Loop precondition**, supplied by the successful setup path: execution reached L5. The image and literal
 bytes are mapped read-only as built, the writable arena is `0x10000000` plus 1,060,864 bytes, the slots are
 zero, x24 and x25 are zero, x26 points at arena+8192 and x27 at the arena. x19 is the epoll fd, x20 the armed
 nonblocking timerfd and x21 the first of eight consecutive nonblocking listeners. These ten fds are distinct;
@@ -168,7 +201,9 @@ its own assertion. The induction covers all 187 words, including both edges of c
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
 for changes to read dispatch, the close path, unsigned fd guard, ADD data address, x24 increment,
 count load and serving-client branch. Replacing the first word at L5 by `b .`
-also tests rank descent at a reachable self-branch.
+also tests rank descent at a reachable self-branch. Word 455 changes the first
+response byte from `H` to `I`; the loader proof must fail in `loadHead`.
+Pass one word index to the script to run only that negative control.
 
 ### Progress at the next instruction
 
@@ -473,7 +508,7 @@ What tick does follow, and where the RFC says it (RFC 9112, rfc-editor.org text,
 
 Listings only: three cells under [impl/aarch64/](impl/aarch64/) and one program,
 [demo/tick.linux.ilk.a64.htm](demo/tick.linux.ilk.a64.htm), that embeds them. `ilk elf` turns the program into
-`bin/linux-aarch64/tick`, a static ELF of 2608 bytes: 594 words (136 of setup, 191 of loop with the 3-word exit setup jumps to, 128 of cells, 139 of the
+`bin/linux-aarch64/tick`, a static ELF of 2608 bytes: 594 words (137 of setup, 190 of loop with the 3-word exit setup jumps to, 128 of cells, 139 of the
 head, the 404 and the request line as data), a read+execute segment at 0x400000 and a zero-filled read+write segment of
 1 060 864 bytes at 0x10000000 (the arena). The convention is [ilk/mc/elf.py](../../ilk/mc/elf.py)'s docstring: a cell is
 embedded between `<ilk-gen use="cell" src="...">` and `</ilk-gen>`, and `ilk elf` refuses the program unless those words
@@ -496,12 +531,12 @@ are the cell's own listing, so the cell's checks and proof are about the words t
   call and marks the slot serving only if all 449 bytes went; a 404 verdict sends the 404 and closes.
 
 [Admission A-0013](../../ilk/lean/ADMISSIONS.md) covers the last five encodings the cells needed:
-`adr`, `ldrb` and `strb` with register offset, `udiv` and `msub`. Still outside the model:
+`adr`, `ldrb` and `strb` with register offset, `udiv` and `msub`. Additional bindings outside the pure cell decoder:
 
 | where | encodings |
 |---|---|
 | the loop | `svc`, `bl` (to the cells), `ldr` x, immediate offset (tv_sec, 64 bits) |
-| setup (outside the loop law) | `str` immediate, `ldr` immediate, `svc`, `cbnz`, `tbnz`, `orr` immediate, `movk`, `sub` register |
+| [setup](#from-process-entry-to-l5) | Linux `svc`; A-0017 for `str` immediate, `ldr` immediate, `cbnz`, `tbnz`, `orr` immediate, `movk`, `sub` register |
 
 The loop uses admitted forms where possible (`ldr w`/`str w` with a register offset, `subs w`, `mov w3, #-1`,
 the accept flags loaded from the arena). See the [post-setup proof boundary](#post-setup-proof-boundary-2026-12-12)

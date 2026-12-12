@@ -33319,3 +33319,9402 @@ theorem nextWaitBound_proof : nextWaitBound := by
   have tree := toWait (ls := ls) (ep := ep) (tm := tm) (h := h ++ [ev]) (s := t) ⟨o,n+1,start,next⟩
   simp only [openAppend,watchTrace,List.foldl_append] at tree
   refine tree
+
+def entryExample : State :=
+  ⟨fun _ => 0,269496320,pcAt 0,⟨false,false,false,false⟩,fun _ => 0,0,loadedMem (fun _ => 0)⟩
+
+theorem entryOK : processEntry entryExample := ⟨rfl,by decide +kernel,fun _ => 0,rfl⟩
+
+theorem loadTable : parseImage entryExample := by
+  have all : (List.range 16).all (fun i =>
+    entryExample.byteAt (0x400718+i) ==
+      (Cell.TickLoopAarch64.parseBody.getD (69+i/4) 0).extractLsb' (8*(i%4)) 8) = true := by decide +kernel
+  refine fun i hi ↦ beq_iff_eq.mp (List.all_eq_true.mp all i (List.mem_range.mpr hi))
+
+theorem loadTemplate : renderImage entryExample := by
+  have all : (List.range 12).all (fun i =>
+    entryExample.wordAt (0x40079c+4*i) == Cell.TickLoopAarch64.renderBody.getD (29+i) 0) = true := by decide +kernel
+  refine fun i hi ↦ beq_iff_eq.mp (List.all_eq_true.mp all i (List.mem_range.mpr hi))
+
+theorem loadHead : payload entryExample 0x400804 449 = Tick.head := by decide +kernel
+theorem load404 : payload entryExample 0x4009c8 101 = notFoundResponse := by decide +kernel
+
+def cleanImage (s : State) : Prop :=
+  (∀ a, 0x4000e8 ≤ a → a < 0x400a30 → s.byteAt a = entryExample.byteAt a) ∧
+  (∀ a, 268443648 ≤ a → a < 269496320 → s.byteAt a = 0)
+
+theorem cleanEntry {s} (h : processEntry s) : cleanImage s := by
+  have ⟨_,_,m,eq⟩ := h
+  refine ⟨fun a lo hi ↦ ?_,fun a lo hi ↦ ?_⟩
+  · have small : a < 2^64 := by omega
+    simp only [byteAt_eq _ _ small,eq,entryExample,loadedMem,BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt small,lo,hi,and_self,↓reduceIte]
+  · have small : a < 2^64 := by omega
+    have w : 268435456 ≤ a := by omega
+    have ne : ¬ a < 0x400a30 := by omega
+    simp only [byteAt_eq _ _ small,eq,loadedMem,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small,
+      ne,and_false,w,hi,and_self,↓reduceIte]
+
+theorem cleanPayload {s} (h : cleanImage s) (p n : Nat) (lo : 0x4000e8 ≤ p)
+    (hi : p+n ≤ 0x400a30) : payload s p n = payload entryExample p n := by
+  refine List.map_congr_left (fun i mem ↦ ?_)
+  have lt := List.mem_range.mp mem
+  simp only [h.1 (p+i) (by omega) (by omega)]
+
+theorem cleanData {s} (h : cleanImage s) : bootData s := by
+  refine ⟨fun i hi ↦ (h.1 _ (by omega) (by omega)).trans (loadTable i hi),
+    fun j hj ↦ ?_,(cleanPayload h _ _ (by omega) (by omega)).trans loadHead,
+    (cleanPayload h _ _ (by omega) (by omega)).trans load404,fun f hf ↦ ?_⟩
+  · have same : ∀ a, 0x40079c ≤ a → a ≤ 0x40079c + 47 → s.byteAt a = entryExample.byteAt a :=
+      fun a lo hi ↦ h.1 a (by omega) (by omega)
+    refine Eq.trans ?_ (loadTemplate j hj)
+    simp only [State.wordAt,same (0x40079c+4*j) (by omega) (by omega),
+      same (0x40079c+4*j+1) (by omega) (by omega),same (0x40079c+4*j+2) (by omega) (by omega),
+      same (0x40079c+4*j+3) (by omega) (by omega)]
+  · have z : ∀ i, i < 4 → s.byteAt (268443648+16*f+i) = 0 :=
+      fun i hi ↦ h.2 _ (by omega) (by omega)
+    have word := wordAt_eq s (268443648+16*f) (by omega)
+    simp only [slotMode,← word,State.wordAt,z 1 (by omega),z 2 (by omega),z 3 (by omega),
+      show s.byteAt (268443648+16*f) = 0 from z 0 (by omega)]
+    refine rfl
+
+theorem loaderBound_proof : loaderBound :=
+  ⟨⟨entryExample,entryOK⟩,fun _ h ↦ cleanData (cleanEntry h)⟩
+
+def builds (sec ns : BitVec 64) (n k : Nat) (s : State) :=
+  ∃ fuel, fuel ≤ n ∧ bootTree sec ns fuel k s
+
+theorem bootPure {sec ns n k s t} (cpu : bootCPU s t) (tail : builds sec ns n k t) :
+    builds sec ns (n+1) k s := by
+  have ⟨j,le,tree⟩ := tail
+  refine ⟨j+1,Nat.succ_le_succ le,?_⟩
+  simp only [bootTree]
+  refine .inl ⟨t,cpu,tree⟩
+
+theorem bootOS {sec ns n k s} (trap : bootTrap s) (abi : bootABI ns.toNat k s)
+    (bad : (bootCall ns.toNat k).1 ≠ 113 → ∀ err : BitVec 64, err.getLsbD 63 = true →
+      bootFailure (resume s err s.mem))
+    (tail : builds sec ns n (k+1) (bootReturn sec ns k s)) :
+    builds sec ns (n+1) k s := by
+  have ⟨j,le,tree⟩ := tail
+  refine ⟨j+1,Nat.succ_le_succ le,?_⟩
+  simp only [bootTree]
+  refine .inr ⟨trap,abi,bad,tree⟩
+
+theorem exitPath {s u} (edge : bootCPU s u) (pc : u.pc = pcAt 324) : bootFailure s := by
+  refine ⟨u,(u.setX 0 1).next,(((u.setX 0 1).next).setX 8 94).next,edge,pc,
+    ⟨324,0xd2800020,none,by decide +kernel,pc,rfl,rfl,True.intro⟩,
+    ⟨325,0xd2800bc8,none,by decide +kernel,?_,rfl,rfl,True.intro⟩,?_,rfl,rfl,rfl⟩
+  · simp only [pc_set,pc]; refine rfl
+  · simp only [pc_set,pc]; refine rfl
+
+theorem bootNegative {e : BitVec 64} (neg : e.getLsbD 63 = true) : e ≠ 0 := by
+  refine fun eq ↦ ?_
+  cases eq
+  cases neg
+
+def bootClean (m : Mem) : Prop :=
+  ∀ a : BitVec 64, a.toNat < 268436496 ∨ 268436704 ≤ a.toNat →
+    (0x4000e8 ≤ a.toNat ∧ a.toNat < 0x400a30 ∨ 268443648 ≤ a.toNat ∧ a.toNat < 269496320) →
+    m a = entryExample.mem a
+
+theorem freshClean (m : Mem) : bootClean (loadedMem m) := by
+  refine fun a _ region ↦ ?_
+  cases region with
+  | inl im => simp only [entryExample,loadedMem,im,and_self,↓reduceIte]
+  | inr ram =>
+    have lo : 268435456 ≤ a.toNat := by omega
+    have ne : ¬ a.toNat < 0x400a30 := by omega
+    simp only [entryExample,loadedMem,ne,and_false,lo,ram.2,and_self,↓reduceIte]
+
+theorem storeClean {m p v} (prev : bootClean m) (lo : 268436496 ≤ BitVec.toNat (w := 64) p)
+    (hi : p.toNat + 4 ≤ 268436704) : bootClean (write32 m p v) := by
+  refine fun a far zone ↦ (write32_other m p a v ?_).trans (prev a far zone)
+  have bound := a.isLt
+  simp only [BitVec.toNat_sub]; omega
+
+theorem pairClean {m p v} (prev : bootClean m) (lo : 268436496 ≤ BitVec.toNat (w := 64) p)
+    (hi : p.toNat + 8 ≤ 268436704) : bootClean (putPair m p v) := by
+  refine storeClean (storeClean prev lo (by omega)) ?_ ?_ <;>
+    simp only [BitVec.toNat_add,BitVec.reduceToNat] <;> omega
+
+theorem bootPreserved {s : State} (ok : bootClean s.mem) : bootData s := by
+  have same : ∀ a, (0x4000e8 ≤ a ∧ a < 0x400a30 ∨ 268443648 ≤ a ∧ a < 269496320) →
+      s.byteAt a = entryExample.byteAt a := by
+    refine fun a zone ↦ ?_
+    have small : a < 2^64 := by omega
+    simp only [byteAt_eq _ _ small]
+    refine ok _ ?_ ?_ <;> simp only [BitVec.toNat_ofNat,Nat.mod_eq_of_lt small] <;> omega
+  refine cleanData ⟨fun a lo hi ↦ same a (.inl ⟨lo,hi⟩),fun a lo hi ↦
+    (same a (.inr ⟨lo,hi⟩)).trans ((cleanEntry entryOK).2 a lo hi)⟩
+
+def nanosLeft (ns : BitVec 64) := 1000000000#64 - ns + 1000000#64
+def armSec (ns : BitVec 64) := BitVec.ofNat 64 (if 1001000000 - ns.toNat < 1000000000 then 0 else 1)
+def armNs (ns : BitVec 64) := BitVec.ofNat 64 (if 1001000000 - ns.toNat < 1000000000
+  then 1001000000 - ns.toNat else 1001000000 - ns.toNat - 1000000000)
+def clockTest (ns : BitVec 64) :=
+  conditionHolds 11#4 (addWithCarry (nanosLeft ns) (~~~1000000000#64) true).2
+
+theorem rawDelay (a b ns : BitVec 64) (hi : ns.toNat < a.toNat)
+    (fit : a.toNat + b.toNat < 2^64) :
+    (a - ns + b).toNat = a.toNat + b.toNat - ns.toNat := by
+  have le : ns ≤ a := BitVec.le_def.mpr (Nat.le_of_lt hi)
+  simp only [BitVec.toNat_add,BitVec.toNat_sub_of_le le,
+    Nat.mod_eq_of_lt (show a.toNat - ns.toNat + b.toNat < 2^64 by omega)]
+  omega
+
+theorem splitClock (ns : BitVec 64) (hi : ns.toNat < 1000000000) :
+    (clockTest ns = true → nanosLeft ns = armNs ns ∧ 0#64 = armSec ns) ∧
+    (¬ clockTest ns = true → nanosLeft ns - 1000000000#64 = armNs ns ∧ 1#64 = armSec ns) := by
+  have raw : (nanosLeft ns).toNat = 1001000000 - ns.toNat :=
+    rawDelay 1000000000 1000000 ns hi (by decide +kernel)
+  have small := toInt_cases (nanosLeft ns)
+  have test : (clockTest ns = true) = (1001000000 - ns.toNat < 1000000000) := by
+    simp only [clockTest,cmp_lt,show (1000000000#64).toInt = 1000000000 from rfl]
+    refine propext ⟨fun h ↦ by omega,fun h ↦ by omega⟩
+  simp only [test]
+  refine ⟨fun h ↦ ?_,fun h ↦ ?_⟩
+  · simp only [armSec,armNs,h,↓reduceIte]
+    refine ⟨BitVec.eq_of_toNat_eq ?_,True.intro⟩
+    simp only [raw,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (show 1001000000 - ns.toNat < 2^64 by omega)]
+  · have le : 1000000000#64 ≤ nanosLeft ns := by
+      refine BitVec.le_def.mpr ?_
+      simp only [raw,BitVec.reduceToNat]; omega
+    simp only [armSec,armNs,h,↓reduceIte]
+    refine ⟨BitVec.eq_of_toNat_eq ?_,True.intro⟩
+    simp only [BitVec.toNat_sub_of_le le,raw,BitVec.reduceToNat,BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show 1001000000 - ns.toNat - 1000000000 < 2^64 by omega)]
+
+theorem readNanos (m : Mem) (sec ns : BitVec 64) :
+    read32 (bootClock m sec ns) 268436508#64 ++ read32 (bootClock m sec ns) 268436504#64 = ns := by
+  simp only [bootClock,putPair,BitVec.reduceAdd,read32_write32_same]
+  have e := read32_write32_far (write32 (putPair m 268436496#64 sec) 268436504#64 (ns.setWidth 32))
+    268436508#64 268436504#64 (ns.extractLsb' 32 32) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  simp only [putPair,BitVec.reduceAdd] at e
+  simp only [e,read32_write32_same]
+  refine BitVec.eq_of_getLsbD_eq (fun i hi ↦ ?_)
+  simp only [BitVec.getLsbD_append,BitVec.getLsbD_extractLsb',BitVec.getLsbD_setWidth]
+  split
+  · have h : i < 32 := ‹_›
+    simp only [h,decide_true,Bool.true_and]
+  · have e : 32 + (i-32) = i := by omega
+    have h : i-32 < 32 := by omega
+    simp only [e,h,decide_true,Bool.true_and]
+
+theorem timerParts (v : Nat) (small : v < 2^32) :
+    ((BitVec.ofNat 64 v).setWidth 32).toNat = v ∧
+    ((BitVec.ofNat 64 v).extractLsb' 32 32).toNat = 0 := by
+  have extract : ((BitVec.ofNat 64 v).extractLsb' 32 32).toNat =
+      ((BitVec.ofNat 64 v).toNat >>> 32) % 2^32 := rfl
+  simp only [extract,BitVec.toNat_setWidth,BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (show v < 2^64 by omega),Nat.mod_eq_of_lt small,Nat.shiftRight_eq_div_pow,
+    Nat.div_eq_of_lt small]
+  decide +kernel
+
+theorem initialZero (m : Mem) (p : BitVec 64) (lo : 268435456 ≤ p.toNat)
+    (hi : p.toNat + 4 ≤ 269496320) : read32 (loadedMem m) p = 0 := by
+  have z : ∀ q : BitVec 64, 268435456 ≤ q.toNat → q.toNat < 269496320 → loadedMem m q = 0 := by
+    refine fun q l h ↦ ?_
+    have ne : ¬ q.toNat < 0x400a30 := by omega
+    simp only [loadedMem,ne,and_false,l,h,and_self,↓reduceIte]
+  have zz : ∀ i : BitVec 64, i.toNat ≤ 3 → loadedMem m (p+i) = 0 := by
+    refine fun i b ↦ z _ ?_ ?_ <;> simp only [BitVec.toNat_add] <;> omega
+  simp only [read32,z p lo (by omega),zz 1 (by decide +kernel),zz 2 (by decide +kernel),
+    zz 3 (by decide +kernel)]
+  refine rfl
+
+theorem bootSuccess : ∀ n k s, bootTree 0 0 n k s →
+    ∃ o, bootRun 0 0 n k s o ∧ traceStart bootListeners 11 12 o
+  | 0,k,s,h => by
+    simp only [bootTree] at h
+    refine ⟨s,?_,h.2.2.2⟩
+    simp only [bootRun]; refine ⟨h.1,True.intro⟩
+  | n+1,k,s,h => by
+    simp only [bootTree] at h
+    cases h with
+    | inl cpu =>
+      have ⟨t,e,tail⟩ := cpu
+      have ⟨o,path,ok⟩ := bootSuccess n k t tail
+      refine ⟨o,?_,ok⟩
+      simp only [bootRun]; refine .inl ⟨t,e,path⟩
+    | inr os =>
+      have ⟨o,path,ok⟩ := bootSuccess n (k+1) _ os.2.2.2
+      refine ⟨o,?_,ok⟩
+      simp only [bootRun]; refine .inr ⟨os.1,os.2.1,path⟩
+
+theorem bootDenied : ∀ n s, bootTree 0 0 n 0 s → ∃ j, denied j s
+  | 0,s,h => by
+    simp only [bootTree] at h
+    refine False.elim ((by decide +kernel : ¬ 0 = (bootPlan (0#64).toNat).length) h.1)
+  | n+1,s,h => by
+    simp only [bootTree] at h
+    cases h with
+    | inl cpu =>
+      have ⟨t,e,tail⟩ := cpu
+      have ⟨j,path⟩ := bootDenied n t tail
+      refine ⟨j+1,?_⟩
+      simp only [denied]; refine ⟨t,e,path⟩
+    | inr os =>
+      refine ⟨0,?_⟩
+      simp only [denied]
+      refine ⟨os.1,os.2.1,os.2.2.1 (by decide +kernel) _ rfl⟩
+
+theorem launch (setup : setupBound) (loop : postSetupLoop) : setupWitness := by
+  have ⟨n,_,tree⟩ := setup.2 entryExample entryOK 0 0 (by decide +kernel)
+  have ⟨o,path,ok⟩ := bootSuccess n 0 entryExample tree
+  refine ⟨entryExample,n,o,entryOK,path,ok,bootDenied n _ tree,fun k ↦ ?_⟩
+  have cut := loop.2 bootListeners 11 12 o 0 [] o ok (by simp only [prefixRun]; refine ⟨True.intro,True.intro⟩)
+  have ⟨tr,t,_,run⟩ := cut.2.2.2.2.2.2.2.2.2 k
+  refine ⟨tr,t,run⟩
+theorem bootInst0 (s : State) : setupExec 0xd2a2001b s = .ok ((s.setX 27#5 (268435456)).next,none) := rfl
+theorem bootInst1 (s : State) : setupExec 0x91400b7a s = .ok ((s.setX 26#5 ((s.getX 27#5) + 8192)).next,none) := by
+  have e := exec_addImm true 2#12 27#5 26#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst2 (s : State) : setupExec 0xd294ff09 s = .ok ((s.setX 9#5 (43000)).next,none) := rfl
+theorem bootInst3 (s : State) : setupExec 0x91010129 s = .ok ((s.setX 9#5 ((s.getX 9#5) + 64)).next,none) := by
+  have e := exec_addImm false 64#12 9#5 9#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst4 (s : State) : setupExec 0xf9025369 s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1184) (s.getX 9#5))).next,some ⟨true,((s.getX 27#5) + 1184),8⟩) := rfl
+theorem bootInst5 (s : State) : setupExec 0xf9025769 s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1192) (s.getX 9#5))).next,some ⟨true,((s.getX 27#5) + 1192),8⟩) := rfl
+theorem bootInst6 (s : State) : setupExec 0xd2800000 s = .ok ((s.setX 0#5 (0)).next,none) := rfl
+theorem bootInst7 (s : State) : setupExec 0xd28000e1 s = .ok ((s.setX 1#5 (7)).next,none) := rfl
+theorem bootInst8 (s : State) : setupExec 0x91128362 s = .ok ((s.setX 2#5 ((s.getX 27#5) + 1184)).next,none) := by
+  have e := exec_addImm false 1184#12 27#5 2#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst9 (s : State) : setupExec 0xd2800003 s = .ok ((s.setX 3#5 (0)).next,none) := rfl
+theorem bootInst10 (s : State) : setupExec 0xd28020a8 s = .ok ((s.setX 8#5 (261)).next,none) := rfl
+theorem bootInst12 (s : State) : setupExec 0xb5002700 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 1248#64),none) := rfl
+theorem bootInst13 (s : State) : setupExec 0xd2800029 s = .ok ((s.setX 9#5 (1)).next,none) := rfl
+theorem bootInst14 (s : State) : setupExec 0xb9049369 s = .ok ((s.setMem (write32 s.mem ((s.getX 27#5) + 1168) ((s.getX 9#5).setWidth 32))).next,some ⟨true,((s.getX 27#5) + 1168),4⟩) := rfl
+theorem bootInst15 (s : State) : setupExec 0xd2820009 s = .ok ((s.setX 9#5 (4096)).next,none) := rfl
+theorem bootInst16 (s : State) : setupExec 0xb9049769 s = .ok ((s.setMem (write32 s.mem ((s.getX 27#5) + 1172) ((s.getX 9#5).setWidth 32))).next,some ⟨true,((s.getX 27#5) + 1172),4⟩) := rfl
+theorem bootInst17 (s : State) : setupExec 0xd2810009 s = .ok ((s.setX 9#5 (2048)).next,none) := rfl
+theorem bootInst18 (s : State) : setupExec 0xb26d0129 s = .ok ((s.setX 9#5 ((s.getX 9#5) ||| 524288)).next,none) := rfl
+theorem bootInst19 (s : State) : setupExec 0xb9049b69 s = .ok ((s.setMem (write32 s.mem ((s.getX 27#5) + 1176) ((s.getX 9#5).setWidth 32))).next,some ⟨true,((s.getX 27#5) + 1176),4⟩) := rfl
+theorem bootInst20 (s : State) : setupExec 0xd280001c s = .ok ((s.setX 28#5 (0)).next,none) := rfl
+theorem bootInst21 (s : State) : setupExec 0xd2800040 s = .ok ((s.setX 0#5 (2)).next,none) := rfl
+theorem bootInst22 (s : State) : setupExec 0xd2810021 s = .ok ((s.setX 1#5 (2049)).next,none) := rfl
+theorem bootInst23 (s : State) : setupExec 0xb26d0021 s = .ok ((s.setX 1#5 ((s.getX 1#5) ||| 524288)).next,none) := rfl
+theorem bootInst24 (s : State) : setupExec 0xd2800002 s = .ok ((s.setX 2#5 (0)).next,none) := rfl
+theorem bootInst25 (s : State) : setupExec 0xd28018c8 s = .ok ((s.setX 8#5 (198)).next,none) := rfl
+theorem bootInst27 (s : State) : setupExec 0xb7f82520 s = .ok (if (s.getX 0#5).getLsbD 63 then s.setPC (s.pc + 1188#64) else s.next,none) := rfl
+theorem bootInst28 (s : State) : setupExec 0xb500005c s = .ok (if (s.getX 28#5) = 0 then s.next else s.setPC (s.pc + 8#64),none) := rfl
+theorem bootInst29 (s : State) : setupExec 0xaa0003f5 s = .ok ((s.setX 21#5 ((s.getX 31#5) ||| ((s.getX 0#5) <<< 0))).next,none) := rfl
+theorem bootInst30 (s : State) : setupExec 0x8b1c02a9 s = .ok ((s.setX 9#5 ((s.getX 21#5) + ((s.getX 28#5) <<< 0))).next,none) := exec_addShift 28#5 0#6 21#5 9#5 s
+theorem bootInst31 (s : State) : setupExec 0xeb00013f s = .ok ((s.setFlags (addWithCarry (s.getX 9#5) (~~~((s.getX 0#5) <<< 0)) true).2).next,none) := rfl
+theorem bootInst32 (s : State) : setupExec 0x54002481 s = .ok (if conditionHolds 1#4 s.nzcv then s.setPC (s.pc + 1168#64) else s.next,none) := exec_bCond 292#19 1#4 s
+theorem bootInst33 (s : State) : setupExec 0xaa0003ef s = .ok ((s.setX 15#5 ((s.getX 31#5) ||| ((s.getX 0#5) <<< 0))).next,none) := rfl
+theorem bootInst34 (s : State) : setupExec 0xd2800021 s = .ok ((s.setX 1#5 (1)).next,none) := rfl
+theorem bootInst35 (s : State) : setupExec 0xd2800042 s = .ok ((s.setX 2#5 (2)).next,none) := rfl
+theorem bootInst36 (s : State) : setupExec 0x91124363 s = .ok ((s.setX 3#5 ((s.getX 27#5) + 1168)).next,none) := by
+  have e := exec_addImm false 1168#12 27#5 3#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst37 (s : State) : setupExec 0xd2800084 s = .ok ((s.setX 4#5 (4)).next,none) := rfl
+theorem bootInst38 (s : State) : setupExec 0xd2801a08 s = .ok ((s.setX 8#5 (208)).next,none) := rfl
+theorem bootInst40 (s : State) : setupExec 0xb5002380 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 1136#64),none) := rfl
+theorem bootInst41 (s : State) : setupExec 0xaa0f03e0 s = .ok ((s.setX 0#5 ((s.getX 31#5) ||| ((s.getX 15#5) <<< 0))).next,none) := rfl
+theorem bootInst42 (s : State) : setupExec 0xd2800021 s = .ok ((s.setX 1#5 (1)).next,none) := rfl
+theorem bootInst43 (s : State) : setupExec 0xd28000e2 s = .ok ((s.setX 2#5 (7)).next,none) := rfl
+theorem bootInst44 (s : State) : setupExec 0x91125363 s = .ok ((s.setX 3#5 ((s.getX 27#5) + 1172)).next,none) := by
+  have e := exec_addImm false 1172#12 27#5 3#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst45 (s : State) : setupExec 0xd2800084 s = .ok ((s.setX 4#5 (4)).next,none) := rfl
+theorem bootInst46 (s : State) : setupExec 0xd2801a08 s = .ok ((s.setX 8#5 (208)).next,none) := rfl
+theorem bootInst48 (s : State) : setupExec 0xb5002280 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 1104#64),none) := rfl
+theorem bootInst49 (s : State) : setupExec 0xd283f209 s = .ok ((s.setX 9#5 (8080)).next,none) := rfl
+theorem bootInst50 (s : State) : setupExec 0x8b1c0129 s = .ok ((s.setX 9#5 ((s.getX 9#5) + ((s.getX 28#5) <<< 0))).next,none) := exec_addShift 28#5 0#6 9#5 9#5 s
+theorem bootInst51 (s : State) : setupExec 0xd348fd2a s = .ok ((s.setX 10#5 ((((s.getX 9#5).rotateRight 8 &&& 0xffffffffffffffff) &&& 0x00ffffffffffffff))).next,none) := rfl
+theorem bootInst52 (s : State) : setupExec 0x92401d2b s = .ok ((s.setX 11#5 ((s.getX 9#5) &&& 255)).next,none) := rfl
+theorem bootInst53 (s : State) : setupExec 0xaa0b214a s = .ok ((s.setX 10#5 ((s.getX 10#5) ||| ((s.getX 11#5) <<< 8))).next,none) := rfl
+theorem bootInst54 (s : State) : setupExec 0xd2800049 s = .ok ((s.setX 9#5 (2)).next,none) := rfl
+theorem bootInst55 (s : State) : setupExec 0xaa0a4129 s = .ok ((s.setX 9#5 ((s.getX 9#5) ||| ((s.getX 10#5) <<< 16))).next,none) := rfl
+theorem bootInst56 (s : State) : setupExec 0xb9048369 s = .ok ((s.setMem (write32 s.mem ((s.getX 27#5) + 1152) ((s.getX 9#5).setWidth 32))).next,some ⟨true,((s.getX 27#5) + 1152),4⟩) := rfl
+theorem bootInst57 (s : State) : setupExec 0xaa0f03e0 s = .ok ((s.setX 0#5 ((s.getX 31#5) ||| ((s.getX 15#5) <<< 0))).next,none) := rfl
+theorem bootInst58 (s : State) : setupExec 0x91120361 s = .ok ((s.setX 1#5 ((s.getX 27#5) + 1152)).next,none) := by
+  have e := exec_addImm false 1152#12 27#5 1#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst59 (s : State) : setupExec 0xd2800202 s = .ok ((s.setX 2#5 (16)).next,none) := rfl
+theorem bootInst60 (s : State) : setupExec 0xd2801908 s = .ok ((s.setX 8#5 (200)).next,none) := rfl
+theorem bootInst62 (s : State) : setupExec 0xb50020c0 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 1048#64),none) := rfl
+theorem bootInst63 (s : State) : setupExec 0xaa0f03e0 s = .ok ((s.setX 0#5 ((s.getX 31#5) ||| ((s.getX 15#5) <<< 0))).next,none) := rfl
+theorem bootInst64 (s : State) : setupExec 0xd2820001 s = .ok ((s.setX 1#5 (4096)).next,none) := rfl
+theorem bootInst65 (s : State) : setupExec 0xd2801928 s = .ok ((s.setX 8#5 (201)).next,none) := rfl
+theorem bootInst67 (s : State) : setupExec 0xb5002020 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 1028#64),none) := rfl
+theorem bootInst68 (s : State) : setupExec 0x9100079c s = .ok ((s.setX 28#5 ((s.getX 28#5) + 1)).next,none) := by
+  have e := exec_addImm false 1#12 28#5 28#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst69 (s : State) : setupExec 0x7100239f s = .ok ((s.setFlags (addWithCarry (s.getW 28#5) (~~~8#32) true).2).next,none) := rfl
+theorem bootInst70 (s : State) : setupExec 0x54fff9e1 s = .ok (if conditionHolds 1#4 s.nzcv then s.setPC (s.pc + 18446744073709551420#64) else s.next,none) := exec_bCond 524239#19 1#4 s
+theorem bootInst71 (s : State) : setupExec 0xd2a00100 s = .ok ((s.setX 0#5 (524288)).next,none) := rfl
+theorem bootInst72 (s : State) : setupExec 0xd2800288 s = .ok ((s.setX 8#5 (20)).next,none) := rfl
+theorem bootInst74 (s : State) : setupExec 0xb7f81f40 s = .ok (if (s.getX 0#5).getLsbD 63 then s.setPC (s.pc + 1000#64) else s.next,none) := rfl
+theorem bootInst75 (s : State) : setupExec 0xaa0003f3 s = .ok ((s.setX 19#5 ((s.getX 31#5) ||| ((s.getX 0#5) <<< 0))).next,none) := rfl
+theorem bootInst76 (s : State) : setupExec 0xd2800020 s = .ok ((s.setX 0#5 (1)).next,none) := rfl
+theorem bootInst77 (s : State) : setupExec 0xd2810001 s = .ok ((s.setX 1#5 (2048)).next,none) := rfl
+theorem bootInst78 (s : State) : setupExec 0xb26d0021 s = .ok ((s.setX 1#5 ((s.getX 1#5) ||| 524288)).next,none) := rfl
+theorem bootInst79 (s : State) : setupExec 0xd2800aa8 s = .ok ((s.setX 8#5 (85)).next,none) := rfl
+theorem bootInst81 (s : State) : setupExec 0xb7f81e60 s = .ok (if (s.getX 0#5).getLsbD 63 then s.setPC (s.pc + 972#64) else s.next,none) := rfl
+theorem bootInst82 (s : State) : setupExec 0xaa0003f4 s = .ok ((s.setX 20#5 ((s.getX 31#5) ||| ((s.getX 0#5) <<< 0))).next,none) := rfl
+theorem bootInst83 (s : State) : setupExec 0xd2800000 s = .ok ((s.setX 0#5 (0)).next,none) := rfl
+theorem bootInst84 (s : State) : setupExec 0x91104361 s = .ok ((s.setX 1#5 ((s.getX 27#5) + 1040)).next,none) := by
+  have e := exec_addImm false 1040#12 27#5 1#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst85 (s : State) : setupExec 0xd2800e28 s = .ok ((s.setX 8#5 (113)).next,none) := rfl
+theorem bootInst87 (s : State) : setupExec 0xf9420f6a s = .ok ((s.setX 10#5 (read32 s.mem (((s.getX 27#5) + 1048)+4) ++ read32 s.mem ((s.getX 27#5) + 1048))).next,some ⟨false,((s.getX 27#5) + 1048),8⟩) := rfl
+theorem bootInst88 (s : State) : setupExec 0xd2994009 s = .ok ((s.setX 9#5 (51712)).next,none) := rfl
+theorem bootInst89 (s : State) : setupExec 0xf2a77349 s = .ok ((s.setX 9#5 ((s.getX 9#5).extractLsb' 32 32 ++ 15258#16 ++ (s.getX 9#5).extractLsb' 0 16)).next,none) := rfl
+theorem bootInst90 (s : State) : setupExec 0xd288480b s = .ok ((s.setX 11#5 (16960)).next,none) := rfl
+theorem bootInst91 (s : State) : setupExec 0xf2a001eb s = .ok ((s.setX 11#5 ((s.getX 11#5).extractLsb' 32 32 ++ 15#16 ++ (s.getX 11#5).extractLsb' 0 16)).next,none) := rfl
+theorem bootInst92 (s : State) : setupExec 0xcb0a012a s = .ok ((s.setX 10#5 ((s.getX 9#5) - (s.getX 10#5))).next,none) := rfl
+theorem bootInst93 (s : State) : setupExec 0x8b0b014a s = .ok ((s.setX 10#5 ((s.getX 10#5) + ((s.getX 11#5) <<< 0))).next,none) := exec_addShift 11#5 0#6 10#5 10#5 s
+theorem bootInst94 (s : State) : setupExec 0xd280000c s = .ok ((s.setX 12#5 (0)).next,none) := rfl
+theorem bootInst95 (s : State) : setupExec 0xeb09015f s = .ok ((s.setFlags (addWithCarry (s.getX 10#5) (~~~((s.getX 9#5) <<< 0)) true).2).next,none) := rfl
+theorem bootInst96 (s : State) : setupExec 0x5400006b s = .ok (if conditionHolds 11#4 s.nzcv then s.setPC (s.pc + 12#64) else s.next,none) := exec_bCond 3#19 11#4 s
+theorem bootInst97 (s : State) : setupExec 0xcb09014a s = .ok ((s.setX 10#5 ((s.getX 10#5) - (s.getX 9#5))).next,none) := rfl
+theorem bootInst98 (s : State) : setupExec 0xd280002c s = .ok ((s.setX 12#5 (1)).next,none) := rfl
+theorem bootInst99 (s : State) : setupExec 0xd280002d s = .ok ((s.setX 13#5 (1)).next,none) := rfl
+theorem bootInst100 (s : State) : setupExec 0xf9025b6d s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1200) (s.getX 13#5))).next,some ⟨true,((s.getX 27#5) + 1200),8⟩) := rfl
+theorem bootInst101 (s : State) : setupExec 0xf9025f7f s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1208) (s.getX 31#5))).next,some ⟨true,((s.getX 27#5) + 1208),8⟩) := rfl
+theorem bootInst102 (s : State) : setupExec 0xf902636c s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1216) (s.getX 12#5))).next,some ⟨true,((s.getX 27#5) + 1216),8⟩) := rfl
+theorem bootInst103 (s : State) : setupExec 0xf902676a s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1224) (s.getX 10#5))).next,some ⟨true,((s.getX 27#5) + 1224),8⟩) := rfl
+theorem bootInst104 (s : State) : setupExec 0xaa1403e0 s = .ok ((s.setX 0#5 ((s.getX 31#5) ||| ((s.getX 20#5) <<< 0))).next,none) := rfl
+theorem bootInst105 (s : State) : setupExec 0xd2800001 s = .ok ((s.setX 1#5 (0)).next,none) := rfl
+theorem bootInst106 (s : State) : setupExec 0x9112c362 s = .ok ((s.setX 2#5 ((s.getX 27#5) + 1200)).next,none) := by
+  have e := exec_addImm false 1200#12 27#5 2#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst107 (s : State) : setupExec 0xd2800003 s = .ok ((s.setX 3#5 (0)).next,none) := rfl
+theorem bootInst108 (s : State) : setupExec 0xd2800ac8 s = .ok ((s.setX 8#5 (86)).next,none) := rfl
+theorem bootInst110 (s : State) : setupExec 0xb5001ac0 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 856#64),none) := rfl
+theorem bootInst111 (s : State) : setupExec 0xd2800029 s = .ok ((s.setX 9#5 (1)).next,none) := rfl
+theorem bootInst112 (s : State) : setupExec 0xb904d369 s = .ok ((s.setMem (write32 s.mem ((s.getX 27#5) + 1232) ((s.getX 9#5).setWidth 32))).next,some ⟨true,((s.getX 27#5) + 1232),4⟩) := rfl
+theorem bootInst113 (s : State) : setupExec 0xaa1303e0 s = .ok ((s.setX 0#5 ((s.getX 31#5) ||| ((s.getX 19#5) <<< 0))).next,none) := rfl
+theorem bootInst114 (s : State) : setupExec 0xd2800021 s = .ok ((s.setX 1#5 (1)).next,none) := rfl
+theorem bootInst115 (s : State) : setupExec 0xaa1403e2 s = .ok ((s.setX 2#5 ((s.getX 31#5) ||| ((s.getX 20#5) <<< 0))).next,none) := rfl
+theorem bootInst116 (s : State) : setupExec 0x91134363 s = .ok ((s.setX 3#5 ((s.getX 27#5) + 1232)).next,none) := by
+  have e := exec_addImm false 1232#12 27#5 3#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst117 (s : State) : setupExec 0xf9026f62 s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1240) (s.getX 2#5))).next,some ⟨true,((s.getX 27#5) + 1240),8⟩) := rfl
+theorem bootInst118 (s : State) : setupExec 0xd28002a8 s = .ok ((s.setX 8#5 (21)).next,none) := rfl
+theorem bootInst120 (s : State) : setupExec 0xb5001980 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 816#64),none) := rfl
+theorem bootInst121 (s : State) : setupExec 0xd280001c s = .ok ((s.setX 28#5 (0)).next,none) := rfl
+theorem bootInst122 (s : State) : setupExec 0xaa1303e0 s = .ok ((s.setX 0#5 ((s.getX 31#5) ||| ((s.getX 19#5) <<< 0))).next,none) := rfl
+theorem bootInst123 (s : State) : setupExec 0xd2800021 s = .ok ((s.setX 1#5 (1)).next,none) := rfl
+theorem bootInst124 (s : State) : setupExec 0x8b1c02a2 s = .ok ((s.setX 2#5 ((s.getX 21#5) + ((s.getX 28#5) <<< 0))).next,none) := exec_addShift 28#5 0#6 21#5 2#5 s
+theorem bootInst125 (s : State) : setupExec 0x91134363 s = .ok ((s.setX 3#5 ((s.getX 27#5) + 1232)).next,none) := by
+  have e := exec_addImm false 1232#12 27#5 3#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst126 (s : State) : setupExec 0xf9026f62 s = .ok ((s.setMem (putPair s.mem ((s.getX 27#5) + 1240) (s.getX 2#5))).next,some ⟨true,((s.getX 27#5) + 1240),8⟩) := rfl
+theorem bootInst127 (s : State) : setupExec 0xd28002a8 s = .ok ((s.setX 8#5 (21)).next,none) := rfl
+theorem bootInst129 (s : State) : setupExec 0xb5001860 s = .ok (if (s.getX 0#5) = 0 then s.next else s.setPC (s.pc + 780#64),none) := rfl
+theorem bootInst130 (s : State) : setupExec 0x9100079c s = .ok ((s.setX 28#5 ((s.getX 28#5) + 1)).next,none) := by
+  have e := exec_addImm false 1#12 28#5 28#5 s
+  simp only [setXSP_eq,getXSP_eq,BitVec.reduceEq,↓reduceIte,Bool.false_eq_true,BitVec.reduceSetWidth,BitVec.reduceHShiftLeft] at e
+  refine e
+theorem bootInst131 (s : State) : setupExec 0x7100239f s = .ok ((s.setFlags (addWithCarry (s.getW 28#5) (~~~8#32) true).2).next,none) := rfl
+theorem bootInst132 (s : State) : setupExec 0x54fffec1 s = .ok (if conditionHolds 1#4 s.nzcv then s.setPC (s.pc + 18446744073709551576#64) else s.next,none) := exec_bCond 524278#19 1#4 s
+theorem bootInst133 (s : State) : setupExec 0xd2840029 s = .ok ((s.setX 9#5 (8193)).next,none) := rfl
+theorem bootInst134 (s : State) : setupExec 0xb904d369 s = .ok ((s.setMem (write32 s.mem ((s.getX 27#5) + 1232) ((s.getX 9#5).setWidth 32))).next,some ⟨true,((s.getX 27#5) + 1232),4⟩) := rfl
+theorem bootInst135 (s : State) : setupExec 0xd2800018 s = .ok ((s.setX 24#5 (0)).next,none) := rfl
+theorem bootInst136 (s : State) : setupExec 0xd2800019 s = .ok ((s.setX 25#5 (0)).next,none) := rfl
+def initial0 (m : Mem) (_sec _ns : BitVec 64) := loadedMem m
+theorem kept0 (m : Mem) (sec ns : BitVec 64) : bootClean (initial0 m sec ns) := freshClean m
+def initial1 (m : Mem) (sec ns : BitVec 64) := putPair (initial0 m sec ns) 268436640#64 43064#64
+theorem kept1 (m : Mem) (sec ns : BitVec 64) : bootClean (initial1 m sec ns) := by
+  simp only [initial1]
+  refine pairClean (kept0 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial2 (m : Mem) (sec ns : BitVec 64) := putPair (initial1 m sec ns) 268436648#64 43064#64
+theorem kept2 (m : Mem) (sec ns : BitVec 64) : bootClean (initial2 m sec ns) := by
+  simp only [initial2]
+  refine pairClean (kept1 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial3 (m : Mem) (sec ns : BitVec 64) := write32 (initial2 m sec ns) 268436624#64 ((1#64).setWidth 32)
+theorem kept3 (m : Mem) (sec ns : BitVec 64) : bootClean (initial3 m sec ns) := by
+  simp only [initial3]
+  refine storeClean (kept2 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial4 (m : Mem) (sec ns : BitVec 64) := write32 (initial3 m sec ns) 268436628#64 ((4096#64).setWidth 32)
+theorem kept4 (m : Mem) (sec ns : BitVec 64) : bootClean (initial4 m sec ns) := by
+  simp only [initial4]
+  refine storeClean (kept3 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial5 (m : Mem) (sec ns : BitVec 64) := write32 (initial4 m sec ns) 268436632#64 ((526336#64).setWidth 32)
+theorem kept5 (m : Mem) (sec ns : BitVec 64) : bootClean (initial5 m sec ns) := by
+  simp only [initial5]
+  refine storeClean (kept4 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial6 (m : Mem) (sec ns : BitVec 64) := write32 (initial5 m sec ns) 268436608#64 ((2417950722#64).setWidth 32)
+theorem kept6 (m : Mem) (sec ns : BitVec 64) : bootClean (initial6 m sec ns) := by
+  simp only [initial6]
+  refine storeClean (kept5 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial7 (m : Mem) (sec ns : BitVec 64) := write32 (initial6 m sec ns) 268436608#64 ((2434727938#64).setWidth 32)
+theorem kept7 (m : Mem) (sec ns : BitVec 64) : bootClean (initial7 m sec ns) := by
+  simp only [initial7]
+  refine storeClean (kept6 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial8 (m : Mem) (sec ns : BitVec 64) := write32 (initial7 m sec ns) 268436608#64 ((2451505154#64).setWidth 32)
+theorem kept8 (m : Mem) (sec ns : BitVec 64) : bootClean (initial8 m sec ns) := by
+  simp only [initial8]
+  refine storeClean (kept7 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial9 (m : Mem) (sec ns : BitVec 64) := write32 (initial8 m sec ns) 268436608#64 ((2468282370#64).setWidth 32)
+theorem kept9 (m : Mem) (sec ns : BitVec 64) : bootClean (initial9 m sec ns) := by
+  simp only [initial9]
+  refine storeClean (kept8 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial10 (m : Mem) (sec ns : BitVec 64) := write32 (initial9 m sec ns) 268436608#64 ((2485059586#64).setWidth 32)
+theorem kept10 (m : Mem) (sec ns : BitVec 64) : bootClean (initial10 m sec ns) := by
+  simp only [initial10]
+  refine storeClean (kept9 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial11 (m : Mem) (sec ns : BitVec 64) := write32 (initial10 m sec ns) 268436608#64 ((2501836802#64).setWidth 32)
+theorem kept11 (m : Mem) (sec ns : BitVec 64) : bootClean (initial11 m sec ns) := by
+  simp only [initial11]
+  refine storeClean (kept10 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial12 (m : Mem) (sec ns : BitVec 64) := write32 (initial11 m sec ns) 268436608#64 ((2518614018#64).setWidth 32)
+theorem kept12 (m : Mem) (sec ns : BitVec 64) : bootClean (initial12 m sec ns) := by
+  simp only [initial12]
+  refine storeClean (kept11 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial13 (m : Mem) (sec ns : BitVec 64) := write32 (initial12 m sec ns) 268436608#64 ((2535391234#64).setWidth 32)
+theorem kept13 (m : Mem) (sec ns : BitVec 64) : bootClean (initial13 m sec ns) := by
+  simp only [initial13]
+  refine storeClean (kept12 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial14 (m : Mem) (sec ns : BitVec 64) := bootClock (initial13 m sec ns) sec ns
+theorem kept14 (m : Mem) (sec ns : BitVec 64) : bootClean (initial14 m sec ns) := by
+  simp only [initial14]
+  refine pairClean (pairClean (kept13 m sec ns) (by decide +kernel) (by decide +kernel)) (by decide +kernel) (by decide +kernel)
+def initial15 (m : Mem) (sec ns : BitVec 64) := putPair (initial14 m sec ns) 268436656#64 1#64
+theorem kept15 (m : Mem) (sec ns : BitVec 64) : bootClean (initial15 m sec ns) := by
+  simp only [initial15]
+  refine pairClean (kept14 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial16 (m : Mem) (sec ns : BitVec 64) := putPair (initial15 m sec ns) 268436664#64 0#64
+theorem kept16 (m : Mem) (sec ns : BitVec 64) : bootClean (initial16 m sec ns) := by
+  simp only [initial16]
+  refine pairClean (kept15 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial17 (m : Mem) (sec ns : BitVec 64) := putPair (initial16 m sec ns) 268436672#64 (armSec ns)
+theorem kept17 (m : Mem) (sec ns : BitVec 64) : bootClean (initial17 m sec ns) := by
+  simp only [initial17]
+  refine pairClean (kept16 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial18 (m : Mem) (sec ns : BitVec 64) := putPair (initial17 m sec ns) 268436680#64 (armNs ns)
+theorem kept18 (m : Mem) (sec ns : BitVec 64) : bootClean (initial18 m sec ns) := by
+  simp only [initial18]
+  refine pairClean (kept17 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial19 (m : Mem) (sec ns : BitVec 64) := write32 (initial18 m sec ns) 268436688#64 ((1#64).setWidth 32)
+theorem kept19 (m : Mem) (sec ns : BitVec 64) : bootClean (initial19 m sec ns) := by
+  simp only [initial19]
+  refine storeClean (kept18 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial20 (m : Mem) (sec ns : BitVec 64) := putPair (initial19 m sec ns) 268436696#64 12#64
+theorem kept20 (m : Mem) (sec ns : BitVec 64) : bootClean (initial20 m sec ns) := by
+  simp only [initial20]
+  refine pairClean (kept19 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial21 (m : Mem) (sec ns : BitVec 64) := putPair (initial20 m sec ns) 268436696#64 3#64
+theorem kept21 (m : Mem) (sec ns : BitVec 64) : bootClean (initial21 m sec ns) := by
+  simp only [initial21]
+  refine pairClean (kept20 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial22 (m : Mem) (sec ns : BitVec 64) := putPair (initial21 m sec ns) 268436696#64 4#64
+theorem kept22 (m : Mem) (sec ns : BitVec 64) : bootClean (initial22 m sec ns) := by
+  simp only [initial22]
+  refine pairClean (kept21 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial23 (m : Mem) (sec ns : BitVec 64) := putPair (initial22 m sec ns) 268436696#64 5#64
+theorem kept23 (m : Mem) (sec ns : BitVec 64) : bootClean (initial23 m sec ns) := by
+  simp only [initial23]
+  refine pairClean (kept22 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial24 (m : Mem) (sec ns : BitVec 64) := putPair (initial23 m sec ns) 268436696#64 6#64
+theorem kept24 (m : Mem) (sec ns : BitVec 64) : bootClean (initial24 m sec ns) := by
+  simp only [initial24]
+  refine pairClean (kept23 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial25 (m : Mem) (sec ns : BitVec 64) := putPair (initial24 m sec ns) 268436696#64 7#64
+theorem kept25 (m : Mem) (sec ns : BitVec 64) : bootClean (initial25 m sec ns) := by
+  simp only [initial25]
+  refine pairClean (kept24 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial26 (m : Mem) (sec ns : BitVec 64) := putPair (initial25 m sec ns) 268436696#64 8#64
+theorem kept26 (m : Mem) (sec ns : BitVec 64) : bootClean (initial26 m sec ns) := by
+  simp only [initial26]
+  refine pairClean (kept25 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial27 (m : Mem) (sec ns : BitVec 64) := putPair (initial26 m sec ns) 268436696#64 9#64
+theorem kept27 (m : Mem) (sec ns : BitVec 64) : bootClean (initial27 m sec ns) := by
+  simp only [initial27]
+  refine pairClean (kept26 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial28 (m : Mem) (sec ns : BitVec 64) := putPair (initial27 m sec ns) 268436696#64 10#64
+theorem kept28 (m : Mem) (sec ns : BitVec 64) : bootClean (initial28 m sec ns) := by
+  simp only [initial28]
+  refine pairClean (kept27 m sec ns) (by decide +kernel) (by decide +kernel)
+def initial29 (m : Mem) (sec ns : BitVec 64) := write32 (initial28 m sec ns) 268436688#64 ((8193#64).setWidth 32)
+theorem kept29 (m : Mem) (sec ns : BitVec 64) : bootClean (initial29 m sec ns) := by
+  simp only [initial29]
+  refine storeClean (kept28 m sec ns) (by decide +kernel) (by decide +kernel)
+theorem armInput (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (mem : s.mem = initial18 m sec ns) :
+    inputWords s 1200 8 = (bootCall ns.toNat 44).2.2.2.1 := by
+  have vals : inputWords s 1200 8 = [(read32 s.mem 268436656#64).toNat,(read32 s.mem 268436660#64).toNat,(read32 s.mem 268436664#64).toNat,(read32 s.mem 268436668#64).toNat,(read32 s.mem 268436672#64).toNat,(read32 s.mem 268436676#64).toNat,(read32 s.mem 268436680#64).toNat,(read32 s.mem 268436684#64).toNat] := rfl
+  have a := timerParts (if 1001000000 - ns.toNat < 1000000000 then 0 else 1) (by split <;> omega)
+  have b := timerParts (if 1001000000 - ns.toNat < 1000000000 then 1001000000 - ns.toNat
+    else 1001000000 - ns.toNat - 1000000000) (by split <;> omega)
+  refine vals.trans ?_
+  simp (disch := decide +kernel) only [mem,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero,armSec,armNs,a.1,a.2,b.1,b.2]
+  refine rfl
+theorem compareDelay {s : State} {a b sec ns n k} (pc : s.pc = pcAt 95)
+    (x : s.getX 10#5 = a) (y : s.getX 9#5 = b)
+    (tail : ∀ f, f = (addWithCarry a (~~~b) true).2 → builds sec ns n k (s.setFlags f).next) :
+    builds sec ns (n+1) k s := by
+  have e := bootInst95 s
+  simp only [x,y,BitVec.shiftLeft_zero] at e
+  refine bootPure ⟨95,_,none,by decide +kernel,pc,rfl,e,True.intro⟩ (tail _ rfl)
+theorem fail11 (s : State) (pc : s.pc = pcAt 11) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst12 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨12,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail26 (s : State) (pc : s.pc = pcAt 26) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst27 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨27,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail39 (s : State) (pc : s.pc = pcAt 39) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst40 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨40,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail47 (s : State) (pc : s.pc = pcAt 47) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst48 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨48,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail61 (s : State) (pc : s.pc = pcAt 61) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst62 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨62,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail66 (s : State) (pc : s.pc = pcAt 66) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst67 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨67,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail73 (s : State) (pc : s.pc = pcAt 73) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst74 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨74,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail80 (s : State) (pc : s.pc = pcAt 80) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst81 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨81,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail109 (s : State) (pc : s.pc = pcAt 109) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst110 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨110,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail119 (s : State) (pc : s.pc = pcAt 119) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst120 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨120,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem fail128 (s : State) (pc : s.pc = pcAt 128) :
+    ∀ err : BitVec 64, err.getLsbD 63 = true → bootFailure (resume s err s.mem) := by
+  refine fun err neg ↦ ?_
+  have step' := bootInst129 (resume s err s.mem)
+  simp only [resume,getX_set,pc_set,pc,BitVec.reduceEq,↓reduceIte,neg,bootNegative neg] at step'
+  refine exitPath ⟨129,_,none,by decide +kernel,?_,rfl,step',True.intro⟩ ?_ <;>
+    simp only [resume,pc_set,pc] <;> refine rfl
+theorem build557 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 137) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial29 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r24 : s.getX 24#5 = 0#64)
+    (r25 : s.getX 25#5 = 0#64)
+    : builds sec ns 43 54 s := by
+  have ok : bootClean s.mem := by simp only [mem]; refine kept29 m sec ns
+  have ⟨pa,re,hd,nf,zero⟩ := bootPreserved ok
+  have lit : literals s := by
+    refine ⟨pa,re,?_,?_,?_⟩ <;> simp (disch := decide +kernel) only [wordAt_eq,mem,initial29,initial28,initial27,initial26,initial25,initial24,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero] <;> refine rfl
+  have ready' : ready s := ⟨pc,r25,r26,r27,sp,lit⟩
+  have start : traceStart bootListeners 11 12 s := by
+    refine ⟨⟨⟨ready',r24,zero⟩,?_,hd⟩,by decide +kernel,?_,?_,?_,nf⟩
+    · simp only [r20]; refine rfl
+    · simp only [r19]; refine rfl
+    · simp only [r21]; refine rfl
+    · have all : (bootListeners ++ [11,12]).all (fun f ↦ decide (f < 43064)) = true := by decide +kernel
+      refine fun f h ↦ of_decide_eq_true (List.all_eq_true.mp all f h)
+  refine ⟨0,Nat.zero_le _,?_⟩
+  simp only [bootTree]; refine ⟨rfl,rfl,rfl,start⟩
+theorem build556 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 136) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial29 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r24 : s.getX 24#5 = 0#64)
+    : builds sec ns 44 54 s := by
+  have step' := bootInst136 s
+  refine bootPure ⟨136,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build557 m sec ns hi _ ?_ sp mem r27 r26 r21 r19 r20 r24 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build555 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 135) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial29 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 45 54 s := by
+  have step' := bootInst135 s
+  refine bootPure ⟨135,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build556 m sec ns hi _ ?_ sp mem r27 r26 r21 r19 r20 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build554 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 134) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8193#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 46 54 s := by
+  have step' := bootInst134 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨134,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build555 m sec ns hi _ ?_ sp rfl r27 r26 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build553 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 133) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 47 54 s := by
+  have step' := bootInst133 s
+  refine bootPure ⟨133,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build554 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build552 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 8#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 48 54 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 8#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build553 m sec ns hi _ ?_ sp mem r27 r26 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build551 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 8#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 49 54 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build552 m sec ns hi _ ?_ sp mem r27 r26 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build550 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 50 54 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build551 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build549 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 51 54 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build550 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build548 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 10#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 52 53 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 53).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 53).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 53).2.2.1 + 4*(bootCall ns.toNat 53).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial28,initial27,initial26,initial25,initial24,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build549 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build547 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial28 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 10#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 53 53 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build548 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build546 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 10#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 54 53 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build547 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build545 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 55 53 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build546 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build544 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 56 53 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build545 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build543 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 57 53 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build544 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build542 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 58 53 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build543 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build541 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 7#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 59 53 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 7#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build542 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build540 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 60 53 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build541 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build539 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 61 53 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build540 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build538 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 62 53 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build539 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build537 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 9#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 63 52 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 52).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 52).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 52).2.2.1 + 4*(bootCall ns.toNat 52).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial27,initial26,initial25,initial24,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build538 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build536 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial27 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 9#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 64 52 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build537 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build535 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 9#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 65 52 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build536 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build534 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 66 52 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build535 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build533 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 67 52 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build534 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build532 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 68 52 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build533 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build531 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 69 52 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build532 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build530 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 6#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 70 52 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 6#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build531 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build529 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 71 52 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build530 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build528 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 72 52 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build529 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build527 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 73 52 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build528 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build526 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 8#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 74 51 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 51).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 51).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 51).2.2.1 + 4*(bootCall ns.toNat 51).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial26,initial25,initial24,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build527 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build525 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial26 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 8#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 75 51 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build526 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build524 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 8#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 76 51 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build525 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build523 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 77 51 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build524 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build522 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 78 51 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build523 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build521 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 79 51 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build522 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build520 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 80 51 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build521 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build519 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 5#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 81 51 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 5#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build520 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build518 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 82 51 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build519 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build517 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 83 51 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build518 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build516 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 84 51 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build517 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build515 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 85 50 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 50).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 50).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 50).2.2.1 + 4*(bootCall ns.toNat 50).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial25,initial24,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build516 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build514 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial25 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 86 50 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build515 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build513 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 87 50 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build514 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build512 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 88 50 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build513 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build511 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 89 50 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build512 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build510 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 90 50 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build511 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build509 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 91 50 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build510 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build508 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 4#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 92 50 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 4#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build509 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build507 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 93 50 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build508 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build506 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 94 50 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build507 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build505 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 95 50 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build506 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build504 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 6#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 96 49 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 49).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 49).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 49).2.2.1 + 4*(bootCall ns.toNat 49).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial24,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build505 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build503 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial24 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 6#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 97 49 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build504 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build502 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 6#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 98 49 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build503 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build501 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 99 49 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build502 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build500 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 100 49 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build501 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build499 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 101 49 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build500 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build498 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 102 49 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build499 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build497 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 3#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 103 49 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 3#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build498 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build496 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 104 49 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build497 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build495 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 105 49 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build496 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build494 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 106 49 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build495 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build493 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 5#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 107 48 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 48).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 48).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 48).2.2.1 + 4*(bootCall ns.toNat 48).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial23,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build494 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build492 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial23 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 5#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 108 48 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build493 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build491 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 5#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 109 48 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build492 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build490 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 110 48 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build491 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build489 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 111 48 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build490 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build488 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 112 48 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build489 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build487 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 113 48 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build488 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build486 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 2#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 114 48 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 2#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build487 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build485 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 115 48 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build486 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build484 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 116 48 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build485 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build483 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 117 48 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build484 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build482 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 4#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 118 47 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 47).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 47).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 47).2.2.1 + 4*(bootCall ns.toNat 47).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial22,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build483 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build481 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial22 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 4#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 119 47 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build482 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build480 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 4#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 120 47 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build481 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build479 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 121 47 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build480 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build478 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 122 47 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build479 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build477 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 123 47 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build478 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build476 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 124 47 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build477 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build475 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 132) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 1#32 (~~~8#32) true).2)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 125 47 s := by
+  have step' := bootInst132 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 1#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 132 + 18446744073709551576#64 = pcAt 122 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨132,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build476 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build474 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 131) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 126 47 s := by
+  have step' := bootInst131 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨131,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build475 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build473 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 130) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 127 47 s := by
+  have step' := bootInst130 s
+  simp only [r28] at step'
+  refine bootPure ⟨130,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build474 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build472 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 129) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 128 47 s := by
+  have step' := bootInst129 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨129,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build473 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build471 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 128) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 3#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 129 46 s := by
+  refine bootOS ⟨128,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 46).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 46).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 46).2.2.1 + 4*(bootCall ns.toNat 46).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial21,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail128 s pc
+  · refine build472 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build470 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 127) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial21 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 3#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 130 46 s := by
+  have step' := bootInst127 s
+  refine bootPure ⟨127,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build471 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build469 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 126) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 3#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 131 46 s := by
+  have step' := bootInst126 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨126,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build470 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build468 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 125) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 132 46 s := by
+  have step' := bootInst125 s
+  simp only [r27] at step'
+  refine bootPure ⟨125,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build469 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build467 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 124) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 133 46 s := by
+  have step' := bootInst124 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨124,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build468 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build466 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 123) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 134 46 s := by
+  have step' := bootInst123 s
+  refine bootPure ⟨123,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build467 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build465 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 122) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 135 46 s := by
+  have step' := bootInst122 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨122,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build466 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build464 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 121) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 136 46 s := by
+  have step' := bootInst121 s
+  refine bootPure ⟨121,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build465 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build463 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 120) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 137 46 s := by
+  have step' := bootInst120 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨120,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build464 m sec ns hi _ ?_ sp mem r27 r26 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build462 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 119) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 12#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r8 : s.getX 8#5 = 21#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 138 45 s := by
+  refine bootOS ⟨119,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 45).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 45).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 45).2.2.1 + 4*(bootCall ns.toNat 45).2.2.2.1.length = 1248 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1232 4 = [(read32 s.mem 268436688#64).toNat,(read32 s.mem 268436692#64).toNat,(read32 s.mem 268436696#64).toNat,(read32 s.mem 268436700#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial20,initial19,initial18,initial17,initial16,initial15,initial14,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail119 s pc
+  · refine build463 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build461 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 118) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial20 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 12#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 139 45 s := by
+  have step' := bootInst118 s
+  refine bootPure ⟨118,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build462 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build460 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 117) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial19 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 12#64)
+    (r3 : s.getX 3#5 = 268436688#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 140 45 s := by
+  have step' := bootInst117 s
+  simp only [r2,r27,mem] at step'
+  refine bootPure ⟨117,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build461 m sec ns hi _ ?_ sp rfl r27 r26 r0 r1 r2 r3 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build459 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 116) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial19 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 12#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 141 45 s := by
+  have step' := bootInst116 s
+  simp only [r27] at step'
+  refine bootPure ⟨116,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build460 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build458 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 115) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial19 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 142 45 s := by
+  have step' := bootInst115 s
+  simp only [r20,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨115,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build459 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build457 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 114) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial19 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 143 45 s := by
+  have step' := bootInst114 s
+  refine bootPure ⟨114,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build458 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build456 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 113) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial19 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 144 45 s := by
+  have step' := bootInst113 s
+  simp only [r19,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨113,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build457 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build455 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 112) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 145 45 s := by
+  have step' := bootInst112 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨112,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build456 m sec ns hi _ ?_ sp rfl r27 r26 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build454 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 111) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 146 45 s := by
+  have step' := bootInst111 s
+  refine bootPure ⟨111,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build455 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build453 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 110) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 147 45 s := by
+  have step' := bootInst110 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨110,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build454 m sec ns hi _ ?_ sp mem r27 r26 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build452 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 109) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r1 : s.getX 1#5 = 0#64)
+    (r2 : s.getX 2#5 = 268436656#64)
+    (r3 : s.getX 3#5 = 0#64)
+    (r8 : s.getX 8#5 = 86#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 148 44 s := by
+  refine bootOS ⟨109,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 44).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 44).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 44).2.2.1 + 4*(bootCall ns.toNat 44).2.2.2.1.length = 1232 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine armInput m sec ns hi s mem
+  · refine fun _ ↦ fail109 s pc
+  · refine build453 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build451 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 108) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r1 : s.getX 1#5 = 0#64)
+    (r2 : s.getX 2#5 = 268436656#64)
+    (r3 : s.getX 3#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 149 44 s := by
+  have step' := bootInst108 s
+  refine bootPure ⟨108,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build452 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build450 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 107) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r1 : s.getX 1#5 = 0#64)
+    (r2 : s.getX 2#5 = 268436656#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 150 44 s := by
+  have step' := bootInst107 s
+  refine bootPure ⟨107,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build451 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build449 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 106) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r1 : s.getX 1#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 151 44 s := by
+  have step' := bootInst106 s
+  simp only [r27] at step'
+  refine bootPure ⟨106,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build450 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build448 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 105) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 152 44 s := by
+  have step' := bootInst105 s
+  refine bootPure ⟨105,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build449 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build447 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 104) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial18 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 153 44 s := by
+  have step' := bootInst104 s
+  simp only [r20,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨104,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build448 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build446 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 103) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial17 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (armNs ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 154 44 s := by
+  have step' := bootInst103 s
+  simp only [r10,r27,mem] at step'
+  refine bootPure ⟨103,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build447 m sec ns hi _ ?_ sp rfl r27 r26 r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build445 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 102) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial16 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (armNs ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r12 : s.getX 12#5 = (armSec ns))
+    : builds sec ns 155 44 s := by
+  have step' := bootInst102 s
+  simp only [r12,r27,mem] at step'
+  refine bootPure ⟨102,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build446 m sec ns hi _ ?_ sp rfl r27 r26 r21 r10 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build444 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 101) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial15 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (armNs ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r12 : s.getX 12#5 = (armSec ns))
+    : builds sec ns 156 44 s := by
+  have step' := bootInst101 s
+  simp only [r27,mem] at step'
+  refine bootPure ⟨101,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build445 m sec ns hi _ ?_ sp rfl r27 r26 r21 r10 r19 r20 r12
+  simp only [pc_set,pc] <;> refine rfl
+theorem build443 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 100) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (armNs ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r12 : s.getX 12#5 = (armSec ns))
+    (r13 : s.getX 13#5 = 1#64)
+    : builds sec ns 157 44 s := by
+  have step' := bootInst100 s
+  simp only [r13,r27,mem] at step'
+  refine bootPure ⟨100,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build444 m sec ns hi _ ?_ sp rfl r27 r26 r21 r10 r19 r20 r12
+  simp only [pc_set,pc] <;> refine rfl
+theorem build442 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 99) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (armNs ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r12 : s.getX 12#5 = (armSec ns))
+    : builds sec ns 158 44 s := by
+  have step' := bootInst99 s
+  refine bootPure ⟨99,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build443 m sec ns hi _ ?_ sp mem r27 r26 r21 r10 r19 r20 r12 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build441 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 98) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (armNs ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (late : ¬ clockTest ns = true)
+    : builds sec ns 159 44 s := by
+  have step' := bootInst98 s
+  refine bootPure ⟨98,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build442 m sec ns hi _ ?_ sp mem r27 r26 r21 r10 r19 r20 ((splitClock ns hi).2 late).2
+  simp only [pc_set,pc] <;> refine rfl
+theorem build440 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 97) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (nanosLeft ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (late : ¬ clockTest ns = true)
+    : builds sec ns 160 44 s := by
+  have step' := bootInst97 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨97,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build441 m sec ns hi _ ?_ sp mem r27 r26 r21 ((splitClock ns hi).2 late).1 r19 r20 late
+  simp only [pc_set,pc] <;> refine rfl
+theorem build439 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 96) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry (nanosLeft ns) (~~~1000000000#64) true).2)
+    (r10 : s.getX 10#5 = (nanosLeft ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r12 : s.getX 12#5 = 0#64)
+    : builds sec ns 161 44 s := by
+  have step' := bootInst96 s
+  simp only [r12,r32] at step'
+  refine (Decidable.em (clockTest ns = true)).elim (fun yes ↦ ?_) (fun late ↦ ?_)
+  · have early := (splitClock ns hi).1 yes
+    simp only [clockTest] at yes
+    simp only [yes,↓reduceIte] at step'
+    have tail : builds sec ns 158 44 (s.setPC (s.pc+12)) := by
+      refine build442 m sec ns hi _ ?_ sp mem r27 r26 r21 (r10.trans early.1) r19 r20 (r12.trans early.2)
+      simp only [pc_set,pc]; refine rfl
+    refine bootPure ⟨96,_,none,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+    have ⟨n,b,tree⟩ := tail
+    refine ⟨n,Nat.le_trans b (by decide +kernel),tree⟩
+  have no := late
+  simp only [clockTest] at no
+  simp only [ite_eq_right no] at step'
+  refine bootPure ⟨96,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build440 m sec ns hi _ ?_ sp mem r27 r26 r9 r21 r10 r19 r20 late
+  simp only [pc_set,pc] <;> refine rfl
+theorem build438 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 95) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (nanosLeft ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    (r12 : s.getX 12#5 = 0#64)
+    : builds sec ns 162 44 s := by
+  refine compareDelay pc r10 r9 ?_
+  refine fun f eq ↦ ?_
+  refine build439 m sec ns hi (s.setFlags f).next ?_ sp mem r27 r26 r9 r21 eq r10 r19 r20 r12
+  simp only [pc_set,pc]; refine rfl
+theorem build437 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 94) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (nanosLeft ns))
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 163 44 s := by
+  have step' := bootInst94 s
+  refine bootPure ⟨94,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build438 m sec ns hi _ ?_ sp mem r27 r26 r9 r21 r10 r19 r20 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build436 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 93) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = (1000000000#64 - ns))
+    (r11 : s.getX 11#5 = 1000000#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 164 44 s := by
+  have step' := bootInst93 s
+  simp only [r10,r11,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨93,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build437 m sec ns hi _ ?_ sp mem r27 r26 r9 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build435 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 92) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = ns)
+    (r11 : s.getX 11#5 = 1000000#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 165 44 s := by
+  have step' := bootInst92 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨92,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build436 m sec ns hi _ ?_ sp mem r27 r26 r9 r21 rfl r11 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build434 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 91) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = ns)
+    (r11 : s.getX 11#5 = 16960#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 166 44 s := by
+  have step' := bootInst91 s
+  simp only [r11] at step'
+  refine bootPure ⟨91,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build435 m sec ns hi _ ?_ sp mem r27 r26 r9 r21 r10 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build433 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 90) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1000000000#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = ns)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 167 44 s := by
+  have step' := bootInst90 s
+  refine bootPure ⟨90,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build434 m sec ns hi _ ?_ sp mem r27 r26 r9 r21 r10 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build432 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 89) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 51712#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = ns)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 168 44 s := by
+  have step' := bootInst89 s
+  simp only [r9] at step'
+  refine bootPure ⟨89,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build433 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r10 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build431 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 88) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r10 : s.getX 10#5 = ns)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 169 44 s := by
+  have step' := bootInst88 s
+  refine bootPure ⟨88,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build432 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r10 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build430 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 87) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial14 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 170 44 s := by
+  have step' := bootInst87 s
+  simp only [r27,mem,initial14,BitVec.reduceAdd,readNanos] at step'
+  refine bootPure ⟨87,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build431 m sec ns hi _ ?_ sp mem r27 r26 r21 rfl r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build429 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 86) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r1 : s.getX 1#5 = 268436496#64)
+    (r8 : s.getX 8#5 = 113#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 171 43 s := by
+  refine bootOS ⟨86,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 43).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 43).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 43).2.2.1 + 4*(bootCall ns.toNat 43).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun ne ↦ False.elim (ne rfl)
+  · refine build430 m sec ns hi _ ?_ sp (congrArg (fun b ↦ bootClock b sec ns) mem) r27 r26 r21 r19 r20
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build428 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 85) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r1 : s.getX 1#5 = 268436496#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 172 43 s := by
+  have step' := bootInst85 s
+  refine bootPure ⟨85,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build429 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build427 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 84) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 173 43 s := by
+  have step' := bootInst84 s
+  simp only [r27] at step'
+  refine bootPure ⟨84,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build428 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build426 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 83) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    (r20 : s.getX 20#5 = 12#64)
+    : builds sec ns 174 43 s := by
+  have step' := bootInst83 s
+  refine bootPure ⟨83,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build427 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19 r20
+  simp only [pc_set,pc] <;> refine rfl
+theorem build425 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 82) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 175 43 s := by
+  have step' := bootInst82 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨82,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build426 m sec ns hi _ ?_ sp mem r27 r26 r21 r19 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build424 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 81) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 12#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 176 43 s := by
+  have step' := bootInst81 s
+  simp only [r0] at step'
+  have branch : ¬ ((12#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨81,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build425 m sec ns hi _ ?_ sp mem r27 r26 r0 r21 r19
+  simp only [pc_set,pc] <;> refine rfl
+theorem build423 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 80) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 1#64)
+    (r1 : s.getX 1#5 = 526336#64)
+    (r8 : s.getX 8#5 = 85#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 177 42 s := by
+  refine bootOS ⟨80,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 42).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 42).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 42).2.2.1 + 4*(bootCall ns.toNat 42).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail80 s pc
+  · refine build424 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build422 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 79) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 1#64)
+    (r1 : s.getX 1#5 = 526336#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 178 42 s := by
+  have step' := bootInst79 s
+  refine bootPure ⟨79,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build423 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r21 r19
+  simp only [pc_set,pc] <;> refine rfl
+theorem build421 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 78) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 1#64)
+    (r1 : s.getX 1#5 = 2048#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 179 42 s := by
+  have step' := bootInst78 s
+  simp only [r1] at step'
+  refine bootPure ⟨78,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build422 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r21 r19
+  simp only [pc_set,pc] <;> refine rfl
+theorem build420 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 77) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 180 42 s := by
+  have step' := bootInst77 s
+  refine bootPure ⟨77,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build421 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r21 r19
+  simp only [pc_set,pc] <;> refine rfl
+theorem build419 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 76) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r19 : s.getX 19#5 = 11#64)
+    : builds sec ns 181 42 s := by
+  have step' := bootInst76 s
+  refine bootPure ⟨76,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build420 m sec ns hi _ ?_ sp mem r27 r26 rfl r21 r19
+  simp only [pc_set,pc] <;> refine rfl
+theorem build418 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 75) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 182 42 s := by
+  have step' := bootInst75 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨75,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build419 m sec ns hi _ ?_ sp mem r27 r26 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build417 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 74) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 11#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 183 42 s := by
+  have step' := bootInst74 s
+  simp only [r0] at step'
+  have branch : ¬ ((11#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨74,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build418 m sec ns hi _ ?_ sp mem r27 r26 r0 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build416 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 73) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 524288#64)
+    (r8 : s.getX 8#5 = 20#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 184 41 s := by
+  refine bootOS ⟨73,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 41).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 1 = (bootCall ns.toNat 41).2.1 := by
+      have eq : argWords s 1 = [(s.getX 0#5).toNat] := rfl
+      simp only [eq,r0]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 41).2.2.1 + 4*(bootCall ns.toNat 41).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail73 s pc
+  · refine build417 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build415 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 72) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 524288#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 185 41 s := by
+  have step' := bootInst72 s
+  refine bootPure ⟨72,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build416 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build414 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 71) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 186 41 s := by
+  have step' := bootInst71 s
+  refine bootPure ⟨71,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build415 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build413 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 8#32 (~~~8#32) true).2)
+    : builds sec ns 187 41 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 8#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build414 m sec ns hi _ ?_ sp mem r27 r26 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build412 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 8#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 188 41 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build413 m sec ns hi _ ?_ sp mem r27 r26 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build411 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 189 41 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build412 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build410 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 190 41 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build411 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build409 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 191 40 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 40).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 40).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 40).2.2.1 + 4*(bootCall ns.toNat 40).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build410 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build408 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 192 40 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build409 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build407 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 193 40 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build408 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build406 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 194 40 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build407 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build405 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 195 40 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build406 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build404 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 196 39 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 39).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 39).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 39).2.2.1 + 4*(bootCall ns.toNat 39).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial13,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build405 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build403 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 197 39 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build404 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build402 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 198 39 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build403 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build401 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 199 39 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build402 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build400 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial13 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 200 39 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build401 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build399 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2535391234#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 201 39 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build400 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build398 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r10 : s.getX 10#5 = 38687#64)
+    : builds sec ns 202 39 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build399 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build397 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r10 : s.getX 10#5 = 38687#64)
+    : builds sec ns 203 39 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build398 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build396 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 151#64)
+    : builds sec ns 204 39 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build397 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build395 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8087#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 205 39 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build396 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build394 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8087#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 206 39 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build395 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build393 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 207 39 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build394 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build392 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 208 39 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build393 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build391 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 209 39 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build392 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build390 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 210 38 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 38).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 38).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 38).2.2.1 + 4*(bootCall ns.toNat 38).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build391 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build389 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 211 38 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build390 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build388 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 212 38 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build389 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build387 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 213 38 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build388 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build386 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 214 38 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build387 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build385 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 215 38 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build386 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build384 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 216 38 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build385 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build383 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 217 38 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build384 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build382 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 218 37 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 37).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 37).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 37).2.2.1 + 4*(bootCall ns.toNat 37).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build383 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build381 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 219 37 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build382 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build380 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 220 37 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build381 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build379 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 221 37 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build380 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build378 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 222 37 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build379 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build377 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 10#64)
+    : builds sec ns 223 37 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build378 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build376 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 224 37 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build377 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build375 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 10#64 (~~~10#64) true).2)
+    : builds sec ns 225 37 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 10#64 (~~~10#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build376 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build374 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 10#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 226 37 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build375 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build373 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 227 37 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build374 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build372 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 228 37 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (7#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build373 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build371 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 10#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 229 37 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((10#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build372 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build370 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 230 36 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 36).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 36).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 36).2.2.1 + 4*(bootCall ns.toNat 36).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build371 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build369 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 231 36 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build370 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build368 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 232 36 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build369 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build367 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 233 36 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build368 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build366 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 234 36 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build367 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build365 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 235 36 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build366 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build364 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 7#32 (~~~8#32) true).2)
+    : builds sec ns 236 36 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 7#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build365 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build363 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 7#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 237 36 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build364 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build362 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 238 36 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build363 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build361 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 239 36 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build362 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build360 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 240 35 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 35).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 35).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 35).2.2.1 + 4*(bootCall ns.toNat 35).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build361 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build359 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 241 35 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build360 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build358 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 242 35 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build359 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build357 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 243 35 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build358 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build356 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 244 35 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build357 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build355 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 245 34 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 34).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 34).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 34).2.2.1 + 4*(bootCall ns.toNat 34).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial12,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build356 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build354 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 246 34 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build355 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build353 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 247 34 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build354 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build352 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 248 34 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build353 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build351 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial12 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 249 34 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build352 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build350 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2518614018#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 250 34 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build351 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build349 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r10 : s.getX 10#5 = 38431#64)
+    : builds sec ns 251 34 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build350 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build348 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r10 : s.getX 10#5 = 38431#64)
+    : builds sec ns 252 34 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build349 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build347 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 150#64)
+    : builds sec ns 253 34 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build348 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build346 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8086#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 254 34 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build347 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build345 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8086#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 255 34 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build346 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build344 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 256 34 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build345 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build343 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 257 34 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build344 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build342 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 258 34 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build343 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build341 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 259 33 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 33).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 33).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 33).2.2.1 + 4*(bootCall ns.toNat 33).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build342 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build340 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 260 33 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build341 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build339 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 261 33 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build340 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build338 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 262 33 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build339 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build337 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 263 33 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build338 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build336 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 264 33 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build337 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build335 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 265 33 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build336 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build334 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 266 33 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build335 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build333 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 267 32 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 32).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 32).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 32).2.2.1 + 4*(bootCall ns.toNat 32).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build334 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build332 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 268 32 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build333 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build331 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 269 32 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build332 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build330 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 270 32 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build331 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build329 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 271 32 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build330 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build328 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 9#64)
+    : builds sec ns 272 32 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build329 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build327 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 273 32 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build328 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build326 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 9#64 (~~~9#64) true).2)
+    : builds sec ns 274 32 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 9#64 (~~~9#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build327 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build325 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 9#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 275 32 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build326 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build324 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 276 32 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build325 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build323 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 277 32 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (6#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build324 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build322 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 9#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 278 32 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((9#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build323 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build321 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 279 31 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 31).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 31).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 31).2.2.1 + 4*(bootCall ns.toNat 31).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build322 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build320 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 280 31 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build321 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build319 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 281 31 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build320 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build318 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 282 31 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build319 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build317 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 283 31 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build318 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build316 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 284 31 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build317 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build315 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 6#32 (~~~8#32) true).2)
+    : builds sec ns 285 31 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 6#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build316 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build314 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 6#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 286 31 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build315 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build313 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 287 31 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build314 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build312 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 288 31 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build313 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build311 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 289 30 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 30).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 30).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 30).2.2.1 + 4*(bootCall ns.toNat 30).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build312 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build310 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 290 30 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build311 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build309 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 291 30 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build310 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build308 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 292 30 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build309 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build307 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 293 30 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build308 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build306 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 294 29 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 29).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 29).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 29).2.2.1 + 4*(bootCall ns.toNat 29).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial11,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build307 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build305 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 295 29 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build306 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build304 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 296 29 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build305 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build303 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 297 29 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build304 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build302 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial11 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 298 29 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build303 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build301 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2501836802#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 299 29 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build302 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build300 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r10 : s.getX 10#5 = 38175#64)
+    : builds sec ns 300 29 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build301 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build299 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r10 : s.getX 10#5 = 38175#64)
+    : builds sec ns 301 29 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build300 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build298 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 149#64)
+    : builds sec ns 302 29 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build299 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build297 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8085#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 303 29 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build298 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build296 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8085#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 304 29 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build297 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build295 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 305 29 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build296 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build294 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 306 29 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build295 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build293 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 307 29 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build294 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build292 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 308 28 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 28).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 28).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 28).2.2.1 + 4*(bootCall ns.toNat 28).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build293 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build291 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 309 28 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build292 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build290 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 310 28 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build291 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build289 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 311 28 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build290 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build288 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 312 28 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build289 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build287 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 313 28 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build288 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build286 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 314 28 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build287 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build285 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 315 28 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build286 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build284 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 316 27 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 27).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 27).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 27).2.2.1 + 4*(bootCall ns.toNat 27).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build285 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build283 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 317 27 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build284 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build282 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 318 27 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build283 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build281 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 319 27 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build282 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build280 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 320 27 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build281 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build279 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 8#64)
+    : builds sec ns 321 27 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build280 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build278 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 322 27 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build279 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build277 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 8#64 (~~~8#64) true).2)
+    : builds sec ns 323 27 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 8#64 (~~~8#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build278 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build276 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 324 27 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build277 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build275 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 325 27 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build276 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build274 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 326 27 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (5#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build275 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build273 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 8#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 327 27 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((8#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build274 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build272 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 328 26 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 26).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 26).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 26).2.2.1 + 4*(bootCall ns.toNat 26).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build273 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build271 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 329 26 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build272 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build270 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 330 26 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build271 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build269 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 331 26 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build270 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build268 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 332 26 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build269 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build267 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 333 26 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build268 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build266 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 5#32 (~~~8#32) true).2)
+    : builds sec ns 334 26 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 5#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build267 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build265 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 5#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 335 26 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build266 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build264 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 336 26 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build265 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build263 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 337 26 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build264 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build262 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 338 25 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 25).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 25).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 25).2.2.1 + 4*(bootCall ns.toNat 25).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build263 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build261 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 339 25 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build262 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build260 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 340 25 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build261 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build259 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 341 25 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build260 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build258 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 342 25 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build259 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build257 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 343 24 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 24).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 24).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 24).2.2.1 + 4*(bootCall ns.toNat 24).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial10,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build258 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build256 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 344 24 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build257 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build255 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 345 24 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build256 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build254 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 346 24 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build255 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build253 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial10 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 347 24 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build254 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build252 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2485059586#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 348 24 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build253 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build251 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r10 : s.getX 10#5 = 37919#64)
+    : builds sec ns 349 24 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build252 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build250 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r10 : s.getX 10#5 = 37919#64)
+    : builds sec ns 350 24 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build251 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build249 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 148#64)
+    : builds sec ns 351 24 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build250 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build248 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8084#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 352 24 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build249 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build247 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8084#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 353 24 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build248 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build246 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 354 24 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build247 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build245 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 355 24 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build246 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build244 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 356 24 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build245 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build243 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 357 23 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 23).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 23).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 23).2.2.1 + 4*(bootCall ns.toNat 23).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build244 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build242 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 358 23 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build243 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build241 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 359 23 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build242 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build240 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 360 23 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build241 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build239 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 361 23 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build240 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build238 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 362 23 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build239 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build237 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 363 23 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build238 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build236 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 364 23 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build237 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build235 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 365 22 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 22).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 22).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 22).2.2.1 + 4*(bootCall ns.toNat 22).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build236 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build234 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 366 22 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build235 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build233 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 367 22 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build234 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build232 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 368 22 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build233 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build231 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 369 22 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build232 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build230 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 7#64)
+    : builds sec ns 370 22 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build231 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build229 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 371 22 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build230 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build228 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 7#64 (~~~7#64) true).2)
+    : builds sec ns 372 22 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 7#64 (~~~7#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build229 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build227 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 7#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 373 22 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build228 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build226 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 374 22 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build227 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build225 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 375 22 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (4#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build226 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build224 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 7#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 376 22 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((7#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build225 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build223 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 377 21 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 21).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 21).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 21).2.2.1 + 4*(bootCall ns.toNat 21).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build224 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build222 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 378 21 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build223 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build221 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 379 21 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build222 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build220 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 380 21 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build221 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build219 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 381 21 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build220 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build218 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 382 21 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build219 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build217 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 4#32 (~~~8#32) true).2)
+    : builds sec ns 383 21 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 4#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build218 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build216 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 4#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 384 21 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build217 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build215 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 385 21 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build216 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build214 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 386 21 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build215 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build213 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 387 20 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 20).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 20).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 20).2.2.1 + 4*(bootCall ns.toNat 20).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build214 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build212 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 388 20 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build213 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build211 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 389 20 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build212 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build210 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 390 20 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build211 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build209 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 391 20 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build210 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build208 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 392 19 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 19).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 19).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 19).2.2.1 + 4*(bootCall ns.toNat 19).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial9,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build209 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build207 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 393 19 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build208 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build206 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 394 19 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build207 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build205 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 395 19 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build206 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build204 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial9 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 396 19 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build205 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build203 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2468282370#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 397 19 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build204 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build202 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r10 : s.getX 10#5 = 37663#64)
+    : builds sec ns 398 19 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build203 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build201 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r10 : s.getX 10#5 = 37663#64)
+    : builds sec ns 399 19 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build202 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build200 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 147#64)
+    : builds sec ns 400 19 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build201 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build199 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8083#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 401 19 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build200 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build198 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8083#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 402 19 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build199 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build197 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 403 19 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build198 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build196 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 404 19 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build197 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build195 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 405 19 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build196 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build194 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 406 18 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 18).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 18).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 18).2.2.1 + 4*(bootCall ns.toNat 18).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build195 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build193 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 407 18 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build194 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build192 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 408 18 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build193 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build191 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 409 18 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build192 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build190 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 410 18 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build191 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build189 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 411 18 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build190 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build188 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 412 18 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build189 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build187 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 413 18 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build188 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build186 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 414 17 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 17).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 17).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 17).2.2.1 + 4*(bootCall ns.toNat 17).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build187 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build185 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 415 17 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build186 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build184 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 416 17 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build185 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build183 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 417 17 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build184 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build182 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 418 17 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build183 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build181 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 6#64)
+    : builds sec ns 419 17 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build182 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build180 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 420 17 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build181 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build179 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 6#64 (~~~6#64) true).2)
+    : builds sec ns 421 17 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 6#64 (~~~6#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build180 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build178 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 6#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 422 17 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build179 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build177 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 423 17 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build178 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build176 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 424 17 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (3#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build177 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build175 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 6#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 425 17 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((6#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build176 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build174 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 426 16 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 16).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 16).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 16).2.2.1 + 4*(bootCall ns.toNat 16).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build175 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build173 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 427 16 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build174 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build172 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 428 16 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build173 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build171 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 429 16 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build172 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build170 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 430 16 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build171 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build169 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 431 16 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build170 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build168 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 3#32 (~~~8#32) true).2)
+    : builds sec ns 432 16 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 3#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build169 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build167 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 3#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 433 16 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build168 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build166 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 434 16 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build167 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build165 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 435 16 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build166 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build164 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 436 15 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 15).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 15).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 15).2.2.1 + 4*(bootCall ns.toNat 15).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build165 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build163 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 437 15 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build164 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build162 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 438 15 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build163 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build161 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 439 15 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build162 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build160 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 440 15 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build161 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build159 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 441 14 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 14).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 14).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 14).2.2.1 + 4*(bootCall ns.toNat 14).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial8,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build160 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build158 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 442 14 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build159 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build157 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 443 14 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build158 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build156 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 444 14 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build157 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build155 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial8 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 445 14 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build156 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build154 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2451505154#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 446 14 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build155 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build153 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r10 : s.getX 10#5 = 37407#64)
+    : builds sec ns 447 14 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build154 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build152 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r10 : s.getX 10#5 = 37407#64)
+    : builds sec ns 448 14 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build153 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build151 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 146#64)
+    : builds sec ns 449 14 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build152 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build150 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8082#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 450 14 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build151 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build149 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8082#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 451 14 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build150 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build148 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 452 14 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build149 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build147 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 453 14 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build148 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build146 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 454 14 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build147 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build145 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 455 13 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 13).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 13).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 13).2.2.1 + 4*(bootCall ns.toNat 13).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build146 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build144 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 456 13 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build145 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build143 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 457 13 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build144 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build142 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 458 13 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build143 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build141 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 459 13 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build142 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build140 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 460 13 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build141 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build139 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 461 13 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build140 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build138 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 462 13 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build139 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build137 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 463 12 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 12).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 12).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 12).2.2.1 + 4*(bootCall ns.toNat 12).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build138 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build136 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 464 12 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build137 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build135 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 465 12 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build136 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build134 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 466 12 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build135 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build133 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 467 12 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build134 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build132 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 5#64)
+    : builds sec ns 468 12 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build133 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build131 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 469 12 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build132 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build130 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 5#64 (~~~5#64) true).2)
+    : builds sec ns 470 12 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 5#64 (~~~5#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build131 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build129 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 5#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 471 12 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build130 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build128 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 472 12 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build129 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build127 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 473 12 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (2#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build128 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build126 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 5#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 474 12 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((5#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build127 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build125 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 475 11 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 11).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 11).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 11).2.2.1 + 4*(bootCall ns.toNat 11).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build126 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build124 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 476 11 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build125 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build123 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 477 11 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build124 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build122 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 478 11 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build123 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build121 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 479 11 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build122 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build120 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 480 11 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build121 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build119 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 2#32 (~~~8#32) true).2)
+    : builds sec ns 481 11 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 2#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build120 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build118 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 2#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 482 11 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build119 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build117 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 483 11 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build118 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build116 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 484 11 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build117 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build115 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 485 10 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 10).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 10).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 10).2.2.1 + 4*(bootCall ns.toNat 10).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build116 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build114 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 486 10 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build115 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build113 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 487 10 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build114 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build112 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 488 10 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build113 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build111 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 489 10 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build112 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build110 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 490 9 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 9).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 9).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 9).2.2.1 + 4*(bootCall ns.toNat 9).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial7,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build111 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build109 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 491 9 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build110 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build108 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 492 9 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build109 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build107 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 493 9 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build108 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build106 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial7 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 494 9 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build107 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build105 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2434727938#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 495 9 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build106 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build104 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r10 : s.getX 10#5 = 37151#64)
+    : builds sec ns 496 9 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build105 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build103 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r10 : s.getX 10#5 = 37151#64)
+    : builds sec ns 497 9 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build104 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build102 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 145#64)
+    : builds sec ns 498 9 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build103 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build101 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8081#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 499 9 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build102 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build100 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8081#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 500 9 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build101 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build99 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 501 9 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build100 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build98 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 502 9 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build99 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build97 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 503 9 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build98 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build96 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 504 8 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 8).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 8).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 8).2.2.1 + 4*(bootCall ns.toNat 8).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build97 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build95 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 505 8 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build96 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build94 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 506 8 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build95 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build93 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 507 8 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build94 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build92 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 508 8 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build93 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build91 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 509 8 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build92 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build90 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 510 8 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build91 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build89 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 511 8 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build90 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build88 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 512 7 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 7).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 7).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 7).2.2.1 + 4*(bootCall ns.toNat 7).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build89 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build87 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 513 7 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build88 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build86 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 514 7 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build87 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build85 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 515 7 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build86 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build84 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 516 7 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build85 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build83 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 4#64)
+    : builds sec ns 517 7 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build84 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build82 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 518 7 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build83 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build81 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 4#64 (~~~4#64) true).2)
+    : builds sec ns 519 7 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 4#64 (~~~4#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build82 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build80 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 4#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 520 7 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build81 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build79 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 521 7 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build80 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build78 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 522 7 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : ¬ (1#64 = 0) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build79 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build77 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 4#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 523 7 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((4#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build78 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build76 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 524 6 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 6).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 6).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 6).2.2.1 + 4*(bootCall ns.toNat 6).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build77 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build75 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 525 6 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build76 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build74 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 526 6 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build75 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build73 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 527 6 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build74 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build72 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 528 6 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build73 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build71 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 529 6 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build72 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build70 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 70) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 1#32 (~~~8#32) true).2)
+    : builds sec ns 530 6 s := by
+  have step' := bootInst70 s
+  simp only [r32,pc] at step'
+  have branch : (conditionHolds 1#4 (addWithCarry 1#32 (~~~8#32) true).2 = true) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  have dest : pcAt 70 + 18446744073709551420#64 = pcAt 21 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    simp only [BitVec.toNat_add,pcAt,BitVec.toNat_ofNat] <;> decide +kernel
+  simp only [dest] at step'
+  refine bootPure ⟨70,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build71 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build69 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 69) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 1#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 531 6 s := by
+  have step' := bootInst69 s
+  simp only [getW_eq,r28] at step'
+  refine bootPure ⟨69,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build70 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build68 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 68) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 532 6 s := by
+  have step' := bootInst68 s
+  simp only [r28] at step'
+  refine bootPure ⟨68,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build69 m sec ns hi _ ?_ sp mem r27 r26 rfl r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build67 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 67) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 533 6 s := by
+  have step' := bootInst67 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨67,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build68 m sec ns hi _ ?_ sp mem r27 r26 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build66 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 66) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r8 : s.getX 8#5 = 201#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 534 5 s := by
+  refine bootOS ⟨66,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 5).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 2 = (bootCall ns.toNat 5).2.1 := by
+      have eq : argWords s 2 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat] := rfl
+      simp only [eq,r0,r1]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 5).2.2.1 + 4*(bootCall ns.toNat 5).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail66 s pc
+  · refine build67 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build65 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 65) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 4096#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 535 5 s := by
+  have step' := bootInst65 s
+  refine bootPure ⟨65,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build66 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build64 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 64) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 536 5 s := by
+  have step' := bootInst64 s
+  refine bootPure ⟨64,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build65 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build63 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 63) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 537 5 s := by
+  have step' := bootInst63 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨63,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build64 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build62 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 62) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 538 5 s := by
+  have step' := bootInst62 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨62,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build63 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build61 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 61) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r8 : s.getX 8#5 = 200#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 539 4 s := by
+  refine bootOS ⟨61,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 4).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 4).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 4).2.2.1 + 4*(bootCall ns.toNat 4).2.2.2.1.length = 1168 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1152 4 = [(read32 s.mem 268436608#64).toNat,(read32 s.mem 268436612#64).toNat,(read32 s.mem 268436616#64).toNat,(read32 s.mem 268436620#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial6,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail61 s pc
+  · refine build62 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build60 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 60) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r2 : s.getX 2#5 = 16#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 540 4 s := by
+  have step' := bootInst60 s
+  refine bootPure ⟨60,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build61 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build59 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 59) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 268436608#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 541 4 s := by
+  have step' := bootInst59 s
+  refine bootPure ⟨59,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build60 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build58 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 58) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 542 4 s := by
+  have step' := bootInst58 s
+  simp only [r27] at step'
+  refine bootPure ⟨58,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build59 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build57 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 57) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial6 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 543 4 s := by
+  have step' := bootInst57 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨57,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build58 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build56 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 56) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2417950722#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 544 4 s := by
+  have step' := bootInst56 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨56,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build57 m sec ns hi _ ?_ sp rfl r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build55 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 55) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r10 : s.getX 10#5 = 36895#64)
+    : builds sec ns 545 4 s := by
+  have step' := bootInst55 s
+  simp only [r9,r10] at step'
+  refine bootPure ⟨55,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build56 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build54 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 54) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r10 : s.getX 10#5 = 36895#64)
+    : builds sec ns 546 4 s := by
+  have step' := bootInst54 s
+  refine bootPure ⟨54,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build55 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15 r10
+  simp only [pc_set,pc] <;> refine rfl
+theorem build53 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 53) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r10 : s.getX 10#5 = 31#64)
+    (r11 : s.getX 11#5 = 144#64)
+    : builds sec ns 547 4 s := by
+  have step' := bootInst53 s
+  simp only [r10,r11] at step'
+  refine bootPure ⟨53,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build54 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build52 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 52) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r10 : s.getX 10#5 = 31#64)
+    : builds sec ns 548 4 s := by
+  have step' := bootInst52 s
+  simp only [r9] at step'
+  refine bootPure ⟨52,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build53 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15 r10 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build51 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 51) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 549 4 s := by
+  have step' := bootInst51 s
+  simp only [r9] at step'
+  refine bootPure ⟨51,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build52 m sec ns hi _ ?_ sp mem r27 r26 r9 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build50 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 50) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 8080#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 550 4 s := by
+  have step' := bootInst50 s
+  simp only [r9,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨50,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build51 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build49 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 49) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 551 4 s := by
+  have step' := bootInst49 s
+  refine bootPure ⟨49,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build50 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build48 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 48) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 552 4 s := by
+  have step' := bootInst48 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨48,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build49 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build47 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 47) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 553 3 s := by
+  refine bootOS ⟨47,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 3).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 3).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 3).2.2.1 + 4*(bootCall ns.toNat 3).2.2.2.1.length = 1176 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1172 1 = [(read32 s.mem 268436628#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail47 s pc
+  · refine build48 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build46 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 46) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 554 3 s := by
+  have step' := bootInst46 s
+  refine bootPure ⟨46,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build47 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build45 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 45) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r3 : s.getX 3#5 = 268436628#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 555 3 s := by
+  have step' := bootInst45 s
+  refine bootPure ⟨45,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build46 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build44 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 44) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 7#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 556 3 s := by
+  have step' := bootInst44 s
+  simp only [r27] at step'
+  refine bootPure ⟨44,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build45 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build43 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 43) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 557 3 s := by
+  have step' := bootInst43 s
+  refine bootPure ⟨43,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build44 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build42 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 42) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 558 3 s := by
+  have step' := bootInst42 s
+  refine bootPure ⟨42,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build43 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build41 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 41) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 559 3 s := by
+  have step' := bootInst41 s
+  simp only [r15,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨41,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build42 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build40 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 40) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 560 3 s := by
+  have step' := bootInst40 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨40,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build41 m sec ns hi _ ?_ sp mem r27 r26 r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build39 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 39) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r8 : s.getX 8#5 = 208#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 561 2 s := by
+  refine bootOS ⟨39,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 2).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 5 = (bootCall ns.toNat 2).2.1 := by
+      have eq : argWords s 5 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat,(s.getX 4#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3,r4]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 2).2.2.1 + 4*(bootCall ns.toNat 2).2.2.2.1.length = 1172 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1168 1 = [(read32 s.mem 268436624#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial5,initial4,initial3,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail39 s pc
+  · refine build40 m sec ns hi _ ?_ sp mem r27 r26 rfl r28 r21 r15
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build38 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 38) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    (r4 : s.getX 4#5 = 4#64)
+    : builds sec ns 562 2 s := by
+  have step' := bootInst38 s
+  refine bootPure ⟨38,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build39 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl r28 r21 r15 r4
+  simp only [pc_set,pc] <;> refine rfl
+theorem build37 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 37) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r3 : s.getX 3#5 = 268436624#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 563 2 s := by
+  have step' := bootInst37 s
+  refine bootPure ⟨37,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build38 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 r28 r21 r15 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build36 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 36) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r2 : s.getX 2#5 = 2#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 564 2 s := by
+  have step' := bootInst36 s
+  simp only [r27] at step'
+  refine bootPure ⟨36,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build37 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build35 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 35) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r1 : s.getX 1#5 = 1#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 565 2 s := by
+  have step' := bootInst35 s
+  refine bootPure ⟨35,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build36 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build34 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 34) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r15 : s.getX 15#5 = 3#64)
+    : builds sec ns 566 2 s := by
+  have step' := bootInst34 s
+  refine bootPure ⟨34,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build35 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28 r21 r15
+  simp only [pc_set,pc] <;> refine rfl
+theorem build33 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 33) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 567 2 s := by
+  have step' := bootInst33 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨33,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build34 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build32 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 32) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    (r32 : s.nzcv = (addWithCarry 3#64 (~~~3#64) true).2)
+    : builds sec ns 568 2 s := by
+  have step' := bootInst32 s
+  simp only [r32,pc] at step'
+  have branch : ¬ (conditionHolds 1#4 (addWithCarry 3#64 (~~~3#64) true).2 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨32,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build33 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build31 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 31) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 3#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 569 2 s := by
+  have step' := bootInst31 s
+  simp only [r0,r9,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨31,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build32 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 r21 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build30 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 30) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    (r21 : s.getX 21#5 = 3#64)
+    : builds sec ns 570 2 s := by
+  have step' := bootInst30 s
+  simp only [r21,r28,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨30,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build31 m sec ns hi _ ?_ sp mem r27 r26 rfl r0 r28 r21
+  simp only [pc_set,pc] <;> refine rfl
+theorem build29 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 29) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 571 2 s := by
+  have step' := bootInst29 s
+  simp only [r0,show s.getX 31#5 = 0#64 from rfl,BitVec.shiftLeft_zero] at step'
+  refine bootPure ⟨29,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build30 m sec ns hi _ ?_ sp mem r27 r26 r0 r28 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build28 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 28) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 572 2 s := by
+  have step' := bootInst28 s
+  simp only [r28,pc] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨28,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build29 m sec ns hi _ ?_ sp mem r27 r26 r0 r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build27 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 27) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 3#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 573 2 s := by
+  have step' := bootInst27 s
+  simp only [r0] at step'
+  have branch : ¬ ((3#64).getLsbD 63 = true) := by decide +kernel
+  simp only [ite_eq_right branch] at step'
+  refine bootPure ⟨27,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build28 m sec ns hi _ ?_ sp mem r27 r26 r0 r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build26 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 26) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r8 : s.getX 8#5 = 198#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 574 1 s := by
+  refine bootOS ⟨26,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 1).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 3 = (bootCall ns.toNat 1).2.1 := by
+      have eq : argWords s 3 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat] := rfl
+      simp only [eq,r0,r1,r2]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 1).2.2.1 + 4*(bootCall ns.toNat 1).2.2.2.1.length = 0 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · refine rfl
+  · refine fun _ ↦ fail26 s pc
+  · refine build27 m sec ns hi _ ?_ sp mem r27 r26 rfl r28
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build25 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 25) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r2 : s.getX 2#5 = 0#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 575 1 s := by
+  have step' := bootInst25 s
+  refine bootPure ⟨25,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build26 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build24 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 24) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 526337#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 576 1 s := by
+  have step' := bootInst24 s
+  refine bootPure ⟨24,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build25 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build23 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 23) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r1 : s.getX 1#5 = 2049#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 577 1 s := by
+  have step' := bootInst23 s
+  simp only [r1] at step'
+  refine bootPure ⟨23,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build24 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build22 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 22) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 2#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 578 1 s := by
+  have step' := bootInst22 s
+  refine bootPure ⟨22,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build23 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build21 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 21) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r28 : s.getX 28#5 = 0#64)
+    : builds sec ns 579 1 s := by
+  have step' := bootInst21 s
+  refine bootPure ⟨21,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build22 m sec ns hi _ ?_ sp mem r27 r26 rfl r28
+  simp only [pc_set,pc] <;> refine rfl
+theorem build20 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 20) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial5 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    : builds sec ns 580 1 s := by
+  have step' := bootInst20 s
+  refine bootPure ⟨20,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build21 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build19 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 19) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial4 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 526336#64)
+    : builds sec ns 581 1 s := by
+  have step' := bootInst19 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨19,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build20 m sec ns hi _ ?_ sp rfl r27 r26
+  simp only [pc_set,pc] <;> refine rfl
+theorem build18 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 18) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial4 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 2048#64)
+    : builds sec ns 582 1 s := by
+  have step' := bootInst18 s
+  simp only [r9] at step'
+  refine bootPure ⟨18,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build19 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build17 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 17) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial4 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    : builds sec ns 583 1 s := by
+  have step' := bootInst17 s
+  refine bootPure ⟨17,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build18 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build16 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 16) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial3 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 4096#64)
+    : builds sec ns 584 1 s := by
+  have step' := bootInst16 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨16,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build17 m sec ns hi _ ?_ sp rfl r27 r26
+  simp only [pc_set,pc] <;> refine rfl
+theorem build15 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 15) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial3 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    : builds sec ns 585 1 s := by
+  have step' := bootInst15 s
+  refine bootPure ⟨15,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build16 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build14 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 14) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 1#64)
+    : builds sec ns 586 1 s := by
+  have step' := bootInst14 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨14,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build15 m sec ns hi _ ?_ sp rfl r27 r26
+  simp only [pc_set,pc] <;> refine rfl
+theorem build13 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 13) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    : builds sec ns 587 1 s := by
+  have step' := bootInst13 s
+  refine bootPure ⟨13,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build14 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build12 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 12) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    : builds sec ns 588 1 s := by
+  have step' := bootInst12 s
+  simp only [r0] at step'
+  have branch : (0#64 = 0) := by decide +kernel
+  simp only [ite_eq_left branch] at step'
+  refine bootPure ⟨12,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build13 m sec ns hi _ ?_ sp mem r27 r26
+  simp only [pc_set,pc] <;> refine rfl
+theorem build11 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 11) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r1 : s.getX 1#5 = 7#64)
+    (r2 : s.getX 2#5 = 268436640#64)
+    (r3 : s.getX 3#5 = 0#64)
+    (r8 : s.getX 8#5 = 261#64)
+    : builds sec ns 589 0 s := by
+  refine bootOS ⟨11,by decide +kernel,pc,rfl⟩ ?_ ?_ ?_
+  · have ab : (s.getX 8).toNat = (bootCall ns.toNat 0).1 := by
+      simp only [show s.getX 8 = _ from r8]; refine rfl
+    have args : argWords s 4 = (bootCall ns.toNat 0).2.1 := by
+      have eq : argWords s 4 = [(s.getX 0#5).toNat,(s.getX 1#5).toNat,(s.getX 2#5).toNat,(s.getX 3#5).toNat] := rfl
+      simp only [eq,r0,r1,r2,r3]; refine rfl
+    have len : (bootPlan ns.toNat).length = 54 := rfl
+    refine ⟨by simp only [len]; decide +kernel,ab,args,?_,?_⟩
+    · have size : (bootCall ns.toNat 0).2.2.1 + 4*(bootCall ns.toNat 0).2.2.2.1.length = 1200 := rfl
+      refine Nat.le_trans (Nat.le_of_eq size) (by decide +kernel)
+    · have vals : inputWords s 1184 4 = [(read32 s.mem 268436640#64).toNat,(read32 s.mem 268436644#64).toNat,(read32 s.mem 268436648#64).toNat,(read32 s.mem 268436652#64).toNat] := rfl
+      refine vals.trans ?_
+      simp (disch := decide +kernel) only [mem,initial2,initial1,bootClock,putPair,BitVec.reduceAdd,BitVec.reduceOfNat,read32_write32_same,read32_write32_far,initial0,initialZero]
+      refine rfl
+  · refine fun _ ↦ fail11 s pc
+  · refine build12 m sec ns hi _ ?_ sp mem r27 r26 rfl
+    simp only [bootReturn,resume,pc_set,pc]; refine rfl
+theorem build10 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 10) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r1 : s.getX 1#5 = 7#64)
+    (r2 : s.getX 2#5 = 268436640#64)
+    (r3 : s.getX 3#5 = 0#64)
+    : builds sec ns 590 0 s := by
+  have step' := bootInst10 s
+  refine bootPure ⟨10,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build11 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 r3 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build9 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 9) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r1 : s.getX 1#5 = 7#64)
+    (r2 : s.getX 2#5 = 268436640#64)
+    : builds sec ns 591 0 s := by
+  have step' := bootInst9 s
+  refine bootPure ⟨9,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build10 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 r2 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build8 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 8) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    (r1 : s.getX 1#5 = 7#64)
+    : builds sec ns 592 0 s := by
+  have step' := bootInst8 s
+  simp only [r27] at step'
+  refine bootPure ⟨8,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build9 m sec ns hi _ ?_ sp mem r27 r26 r0 r1 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build7 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 7) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r0 : s.getX 0#5 = 0#64)
+    : builds sec ns 593 0 s := by
+  have step' := bootInst7 s
+  refine bootPure ⟨7,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build8 m sec ns hi _ ?_ sp mem r27 r26 r0 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build6 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 6) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial2 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    : builds sec ns 594 0 s := by
+  have step' := bootInst6 s
+  refine bootPure ⟨6,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build7 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build5 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 5) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial1 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 43064#64)
+    : builds sec ns 595 0 s := by
+  have step' := bootInst5 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨5,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build6 m sec ns hi _ ?_ sp rfl r27 r26
+  simp only [pc_set,pc] <;> refine rfl
+theorem build4 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 4) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial0 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 43064#64)
+    : builds sec ns 596 0 s := by
+  have step' := bootInst4 s
+  simp only [r9,r27,mem] at step'
+  refine bootPure ⟨4,_,_,by decide +kernel,pc,rfl,step',by simp only [bootAccess]; decide +kernel⟩ ?_
+  refine build5 m sec ns hi _ ?_ sp rfl r27 r26 r9
+  simp only [pc_set,pc] <;> refine rfl
+theorem build3 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 3) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial0 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    (r9 : s.getX 9#5 = 43000#64)
+    : builds sec ns 597 0 s := by
+  have step' := bootInst3 s
+  simp only [r9] at step'
+  refine bootPure ⟨3,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build4 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build2 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 2) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial0 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    (r26 : s.getX 26#5 = 268443648#64)
+    : builds sec ns 598 0 s := by
+  have step' := bootInst2 s
+  refine bootPure ⟨2,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build3 m sec ns hi _ ?_ sp mem r27 r26 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build1 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 1) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial0 m sec ns)
+    (r27 : s.getX 27#5 = 268435456#64)
+    : builds sec ns 599 0 s := by
+  have step' := bootInst1 s
+  simp only [r27] at step'
+  refine bootPure ⟨1,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build2 m sec ns hi _ ?_ sp mem r27 rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem build0 (m : Mem) (sec ns : BitVec 64) (hi : ns.toNat < 1000000000)
+    (s : State) (pc : s.pc = pcAt 0) (sp : 269496320 ≤ s.sp.toNat) (mem : s.mem = initial0 m sec ns)
+    : builds sec ns 600 0 s := by
+  have step' := bootInst0 s
+  refine bootPure ⟨0,_,_,by decide +kernel,pc,rfl,step',True.intro⟩ ?_
+  refine build1 m sec ns hi _ ?_ sp mem rfl
+  simp only [pc_set,pc] <;> refine rfl
+theorem setupBound_proof : setupBound := by
+  refine ⟨loaderBound_proof,fun s h sec ns hi ↦ ?_⟩
+  have ⟨pc,sp,m,mem⟩ := h
+  refine build0 m sec ns hi s pc sp mem
+theorem setupWitness_proof : setupWitness := launch setupBound_proof postSetupLoop_proof

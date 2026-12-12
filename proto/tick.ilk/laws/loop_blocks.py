@@ -7,6 +7,7 @@ from loop_words import PKG, ROOT, elf, extract
 sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import a64_insts
 import loop_history
+import loop_boot
 import loop_index
 import loop_rank
 import loop_route
@@ -308,6 +309,9 @@ def proof(words):
     out.extend(loop_rank.generate(words, a64_insts.decode))
     out.append((PKG / "laws/loop_bound.lean").read_text().rstrip())
     out.append((PKG / "laws/loop_productive.lean").read_text().rstrip())
+    out.append((PKG / "laws/loop_boot.lean").read_text().rstrip())
+    out.append(loop_boot.generate())
+    out.append("theorem setupWitness_proof : setupWitness := launch setupBound_proof postSetupLoop_proof")
     out.append("")
     return "\n".join(out)
 

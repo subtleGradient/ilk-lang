@@ -1,10 +1,11 @@
-"""Bind the post-setup proof to the shipped program, not a separately assembled loop.
+"""Bind setup, the loop, failure exit, embedded cells and data to the shipped ELF.
 
 Run from the root with --write to refresh the Lean input, without arguments to check it.
 The loop starts at L5 and ends before the setup failure handler L17. The markers and
 entry address are checked because the branch and literal offsets are relative to this image.
 """
 import hashlib
+import struct
 import sys
 from pathlib import Path
 
@@ -25,6 +26,16 @@ def extract():
         raise ValueError("the shipped ELF differs from the listing")
     if elf.ENTRY != 0x4000e8 or len(listing.words) != 594 or seg != (0x10000000, 1060864):
         raise ValueError("new ELF layout: revisit the law")
+    # Read the loader fields independently of the writer, including permissions.
+    if (image[:16] != b"\x7fELF\x02\x01\x01" + bytes(9)
+            or struct.unpack_from("<HHIQQQIHHHHHH", image, 16) !=
+            (2, 183, 1, 0x4000e8, 64, 0, 0, 64, 56, 3, 0, 0, 0)
+            or list(struct.iter_unpack("<IIQQQQQQ", image[64:232])) != [
+                (1, 5, 0, 0x400000, 0x400000, 2608, 2608, 4096),
+                (1, 6, 0, 0x10000000, 0x10000000, 0, 1060864, 4096),
+                (0x6474e551, 6, 0, 0, 0, 0, 0, 16)]
+            or image[232:] != struct.pack("<594I", *listing.words)):
+        raise ValueError("tick loader contract changed")
     lines = SOURCE.read_text().splitlines()
     for label, index in [("L5:", 137), ("L17:", 324)]:
         if lines[listing.lines[index] - 2] != label:
@@ -52,7 +63,10 @@ def term(words, sha):
 -- Entire ELF sha256: {sha}
 namespace IlkLean.A64.Cell.TickLoopAarch64
 {code("words", words)}
+{code("entryWords", listing.words[:137])}
+{code("failureWords", listing.words[324:327])}
 {chr(10).join(bodies)}
+{code("dataWords", listing.words[455:])}
 end IlkLean.A64.Cell.TickLoopAarch64
 """
 
