@@ -3,7 +3,7 @@
 **Result (diagnostic, no physical promotion).** I ran the [preregistered](SC1-E1-PREREG.md) E1 map test (freeze `91951f2`) with q computed from source channels only and no material velocity assigned to slip.
 
 - **E1 does open a two-sided rest neighbourhood.** With unloaded channels, SC-1 is recovered exactly and compression is allowed up to SC1-TANGENT's causal limit.
-- **But energy closure and loaded moduli exclude each other.** No coupling built only from source equations can both conserve energy against the source channel energy P_c(1 − q) and soften the moduli with q as CM 1145 states. The two are compatible only at the reference rest state, s = 1, Φ = 0. This is exact within assumptions A1–A5.
+- **Energy closure and loaded moduli conflict over an open set.** Within A1–A5, conservation against the proposed channel energy P_c(1 − q) cannot hold for all states while the moduli soften with q as CM 1145 states. The [exchange audit](SC1-EXCHANGE.md) found off-reference matches missed by the original grid.
 - **Decoupled E1 (C0) is conservative, compatible with R1 and causal,** precisely because it deletes the channel-to-material feedback the source asserts.
 - **The minimal local coupling that restores both** is an exchange 4-force e_q ∂_νq received by the channel sector. In any action-based channel theory, that is L_int = −q R with R = e_q. No source supplies it.
 
@@ -36,7 +36,7 @@ Assume a material energy e(s, Φ, q) with no channel-side exchange (A5: channel 
 3. **Contradiction.** CM 1145 requires K and μ to scale with q; C1 does (K = 1, 3/4, 1/2). ∎
 4. **Momentum fails as well.** The material receives −e_q∇q, and `amt_channels.current` and `balance` take no material input. Reading the channel's own force P_c∇q/q² as the reaction needs e_q = P_c/q²: that is 8/9 and 2 at q = 3/4 and 1/2, against SC-1's ½.
 
-The source ledger P_static + loads = P_c ([PP 131](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L131)) is therefore an exact local energy balance **only at the reference material state**. Away from it, under C1, either conservation or the CM 1145 loading has to give.
+For varying q, C1 matches the exchange coefficient of the [PP 131 ledger](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L131) on the curve s²(1 + 2αΦ) = 1, including but not limited to rest. This does not supply the missing momentum exchange.
 
 ## Does decoupling hide missing feedback?
 
@@ -45,6 +45,8 @@ The source ledger P_static + loads = P_c ([PP 131](../../repos/asymmetric-tensor
 C1 exposes what is missing as an exact non-conservation, −e_q ∂_νq.
 
 ## Minimal local coupling (C1+X, OURS, conditional)
+
+**Subsequent verdict:** the [local action test](SC1-EXCHANGE.md) rejects both signs on AC-W2's transverse sector. The balance below is a requirement, not a working dynamics. The proposed action term represents the material coupling once, not a second addition.
 
 The smallest addition that keeps CM 1145 loading (C1) and restores total conservation is a channel balance carrying the exchange:
 

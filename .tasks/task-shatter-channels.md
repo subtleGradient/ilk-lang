@@ -85,3 +85,8 @@ and power conflict. PROPOSED JC-1 removes the linear momentum term and
 assumes a reflecting conductor boundary. It has no bulk exchange, surface
 source evolution or birth law. Never impose that boundary to manufacture
 support or infer that physical spin-up is impossible.
+
+[E4](../proto/amtflow/SC1-E4.md) fails the frozen common-q assumptions.
+[C1+X](../proto/amtflow/SC1-EXCHANGE.md) fails as a local action for both
+signs on AC-W2's transverse sector. Off-reference coefficient matches do
+not close momentum. Do not integrate either as a coupled candidate.
