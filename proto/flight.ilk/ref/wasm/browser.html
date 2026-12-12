@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>flight: the WebAssembly encoder against React's bytes</title>
+<pre id="o">loading</pre>
+<script type="module">
+// Opened by browser.mjs (headless Chromium, served over http). runConform(url) fetches vectors (vectors.py: arenas and
+// React's bytes for them) and checks, for each: the module on the arena (encodeArena), and the whole JavaScript path
+// (readArena gives the value; the wrapper builds its own arena and streams it in pieces of 1, 7, 64, 4096 or 16384 bytes).
+import {load} from '../../js/flight.mjs';
+import {readArena} from '../react/arena.mjs';
+
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const SIZES = [1, 7, 64, 4096, 16384];
+
+window.runConform = async (url) => {
+  const enc = await load();
+  const data = await (await fetch(url)).json();
+  let arena = 0, value = 0, pieces = 0;
+  const bad = [];
+  const t0 = performance.now();
+  data.vectors.forEach(([a64, r64], i) => {
+    const a = b64(a64), want = b64(r64);
+    if (same(enc.encodeArena(a), want)) arena++;
+    else if (bad.length < 10) bad.push({i, path: 'arena'});
+    const size = SIZES[i % SIZES.length];
+    const parts = [...enc.chunks(readArena(a), size)];
+    if (parts.slice(0, -1).some((p) => p.length < size)) pieces++;
+    const got = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    let k = 0;
+    for (const p of parts) { got.set(p, k); k += p.length; }
+    if (same(got, want)) value++;
+    else if (bad.length < 10) bad.push({i, path: 'value'});
+  });
+  const r = {vectors: data.vectors.length, hand: data.hand, seed: data.seed, react: data.react, arena_equal: arena,
+             value_equal: value, short_pieces: pieces, first_bad: bad, seconds: +((performance.now() - t0) / 1000).toFixed(1),
+             agent: navigator.userAgent};
+  document.getElementById('o').textContent = JSON.stringify(r);
+  return r;
+};
+document.getElementById('o').textContent = 'ready';
+</script>

@@ -163,27 +163,33 @@ export function writeArena(value) {
 class Encoder {
   constructor(instance) {
     this.x = instance.exports;
+    this.busy = false;                   // one encode at a time: the module holds one arena and one output
   }
   begin(size, write, chunk) {
     const x = this.x;
+    if (this.busy) throw new Error('flight: this encoder is still streaming another value; load() another one');
+    this.busy = true;
     const at = x.prepare(size);
     write(new Uint8Array(x.memory.buffer), at);
-    if (x.start(chunk) !== 0) throw new TypeError('flight: not an arena');
+    if (x.start(chunk) !== 0) { this.busy = false; throw new TypeError('flight: not an arena'); }
   }
-  *pieces(chunk) {
+  *pieces() {
     const x = this.x;
-    for (;;) {
-      const n = x.next();
-      if (n === 0) return;
-      const at = x.out();
-      yield new Uint8Array(x.memory.buffer, at, n).slice();
+    try {
+      for (;;) {
+        const n = x.next();
+        if (n === 0) return;
+        yield new Uint8Array(x.memory.buffer, x.out(), n).slice();
+      }
+    } finally {
+      this.busy = false;
     }
   }
   *chunks(value, chunk = DEFAULT_CHUNK) {
     const w = new ArenaWriter();
     w.value(value, 0);
     this.begin(w.size(), (u8, at) => w.writeTo(u8, at), chunk);
-    yield* this.pieces(chunk);
+    yield* this.pieces();
   }
   encode(value) {
     const w = new ArenaWriter();
@@ -197,10 +203,14 @@ class Encoder {
   }
   whole() {
     const x = this.x;
-    const n = x.next();                  // with chunk 2^31 - 1, one call writes everything
-    const out = new Uint8Array(x.memory.buffer, x.out(), n).slice();
-    if (x.next() !== 0) throw new Error('flight: more than one piece');
-    return out;
+    try {
+      const n = x.next();                // with chunk 2^31 - 1, one call writes everything
+      const out = new Uint8Array(x.memory.buffer, x.out(), n).slice();
+      if (x.next() !== 0) throw new Error('flight: more than one piece');
+      return out;
+    } finally {
+      this.busy = false;
+    }
   }
   stream(value, {size = DEFAULT_CHUNK} = {}) {
     const it = this.chunks(value, size);
