@@ -2033,6 +2033,188 @@ theorem selectedModes {s : State} {cs : List Nat} (nd : cs.Nodup)
   simp only [slotMode] at z
   omega
 
+-- Serving correspondence
+abbrev MachineState := Nat × Nat × Nat
+abbrev Writes := List (Bytes × Ret)
+abbrev History := MachineState × Bool × Writes × Nat
+abbrev Slot := Nat × MachineState × Nat
+
+def story (h : Trace) (f : Nat) : History :=
+  (feed start (got h f), hungUp h f, sendsTo f (connSteps h f), age h f)
+
+def slot (m : Mem) (f : Nat) : Slot :=
+  (slotMode m f, tick.parse.stOf (field m f 4), (field m f 12).toNat)
+
+def whole (p : Bytes × Ret) : Bool :=
+  match p.2 with
+  | .ok n => n == p.1.length
+  | _ => false
+
+def activePage (a : History) : Bool :=
+  verdict a.1 == serve && !a.2.1 && a.2.2.1.all whole &&
+    (match a.2.2.1 with | (b, _) :: _ => b == Tick.head | [] => false)
+
+theorem pageEq {h f} (live : isConn h f = true) : served h f = activePage (story h f) := by
+  simp only [served, live, Bool.true_and]
+  refine rfl
+
+def clean (a : History) : Prop := a.2.1 = false ∧ a.2.2.1 = []
+
+def reading (d : Slot) (a : History) (lag : Nat) : Prop :=
+  d.1 = 1 ∧ d.2.1 = a.1 ∧ d.2.2 < 5 ∧ a.2.2.2 = d.2.2 + lag ∧ clean a
+
+def valid (d : Slot) (a : History) (lag : Nat) : Prop :=
+  (reading d a lag ∧ verdict a.1 = pending) ∨ (d.1 = 2 ∧ activePage a = true)
+
+theorem validWaiting {m h f lag} (ok : valid (slot m f) (story h f) lag) (one : slotMode m f = 1) :
+    waitingAt m h f lag := by
+  cases ok with
+  | inl a => refine ⟨a.1.2.1, a.2, a.1.2.2.1, a.1.2.2.2.1⟩
+  | inr a => have e : 1 = 2 := one.symm.trans a.1; cases e
+
+theorem validPage {m h f lag} (ok : valid (slot m f) (story h f) lag) (live : isConn h f = true) :
+    slotMode m f = 2 ↔ served h f = true := by
+  simp only [pageEq live]
+  cases ok with
+  | inl a =>
+    have no := a.2
+    simp only [activePage, no, pending, serve]
+    refine ⟨fun e ↦ ?_, fun h ↦ ?_⟩
+    · have bad : 1 = 2 := Eq.trans a.1.1.symm e
+      cases bad
+    · cases h
+  | inr a => refine ⟨fun _ ↦ a.2, fun _ ↦ a.1⟩
+
+def received (f : Nat) (e : IlkLean.Linux.Step) : Bytes :=
+  match e.call, e.ret with
+  | .read g _, .bytes b => if g == f then b else []
+  | _, _ => []
+
+def sent (f : Nat) (e : IlkLean.Linux.Step) : Writes :=
+  match e.call with
+  | .sendto g b => if g == f then [(b,e.ret)] else []
+  | _ => []
+
+def ended (f : Nat) (e : IlkLean.Linux.Step) : Bool :=
+  match e.call, e.ret with
+  | .read g _, .bytes b => g == f && b.isEmpty
+  | .read g _, .err err => g == f && err != eagain
+  | _, _ => false
+
+def ticked (e : IlkLean.Linux.Step) : Bool :=
+  match e.call with | .clockGettime => true | _ => false
+
+def evolve (a : History) (f : Nat) (e : IlkLean.Linux.Step) : History :=
+  (feed a.1 (received f e), a.2.1 || ended f e, a.2.2.1 ++ sent f e,
+   a.2.2.2 + (if ticked e then 1 else 0))
+
+theorem snocIO (f : Nat) (ev : IlkLean.Linux.Step) : ∀ h : Trace,
+    readFrom f (h ++ [ev]) = readFrom f h ++ received f ev ∧
+    sendsTo f (h ++ [ev]) = sendsTo f h ++ sent f ev
+  | [] => by
+    simp only [List.nil_append, readFrom, sendsTo, received, sent, List.append_nil]
+    refine ⟨rfl,?_⟩
+    cases ev.call <;> first | refine rfl | (split <;> refine rfl)
+  | x :: xs => by
+    have ⟨r,w⟩ := snocIO f ev xs
+    simp only [List.cons_append, readFrom, sendsTo, r, w, List.append_assoc]
+    split <;> first | (split <;> refine ⟨True.intro,rfl⟩) | refine ⟨True.intro,rfl⟩
+
+theorem snocStory {h f} (live : isConn h f = true) (ev : IlkLean.Linux.Step)
+    (old : ev.acceptedAs f = false) : story (h ++ [ev]) f = evolve (story h f) f ev := by
+  cases a : afterAccept f h with
+  | none => simp only [isConn,a] at live; cases live
+  | some xs =>
+    have eq : connSteps (h ++ [ev]) f = connSteps h f ++ [ev] := by
+      simp only [connSteps,snocHistory,old,Bool.false_eq_true,↓reduceIte,a]; refine rfl
+    have ⟨r,w⟩ := snocIO f ev (connSteps h f)
+    have hung : hungUp (h ++ [ev]) f = (hungUp h f || ended f ev) := by
+      simp only [hungUp,eq,List.any_append,List.any_cons,List.any_nil,Bool.or_false]; refine rfl
+    have ticks : age (h ++ [ev]) f = age h f + (if ticked ev then 1 else 0) := by
+      simp only [age,eq,List.filter_append,List.length_append,List.filter_cons,List.filter_nil,ticked]
+      have len : ∀ b : Bool, (if b then [ev] else []).length = (if b then 1 else 0) := by
+        refine fun b ↦ ?_
+        cases b <;> refine rfl
+      refine congrArg (Nat.add _) (len (ticked ev))
+    simp only [story,evolve,got,eq,r,w,hung,ticks,feed,List.foldl_append]
+
+def freshStory : History := (start,false,[],0)
+
+theorem resetStory (h : Trace) (l f : Nat) :
+    story (h ++ [⟨.accept4 l,.ok f⟩]) f = freshStory := by
+  simp only [story, got, age, hungUp, connSteps, snocHistory, Step.acceptedAs, selfNat, ↓reduceIte]
+  refine rfl
+
+theorem wholeEq (b : Bytes) (r : Ret) : whole (b,r) = true ↔ r = .ok b.length := by
+  cases r <;> simp only [whole, beq_iff_eq, Ret.ok.injEq, Bool.false_eq_true, reduceCtorEq]
+
+theorem sendPage (a : History) (b : Bytes) (r : Ret) :
+    activePage (a.1,a.2.1,a.2.2.1 ++ [(b,r)],a.2.2.2) = true ↔
+      r = .ok b.length ∧ (activePage a = true ∨
+        (a.2.2.1 = [] ∧ b = Tick.head ∧ verdict a.1 = serve ∧ a.2.1 = false)) := by
+  cases e : a.2.2.1 with
+  | nil =>
+    simp only [activePage,e,List.nil_append,List.all_cons,List.all_nil,Bool.and_true,
+      Bool.and_false,Bool.and_eq_true,Bool.not_eq_true',wholeEq,beq_iff_eq,Bool.false_eq_true,
+      false_or,true_and]
+    refine ⟨fun h ↦ ⟨h.1.2,h.2,h.1.1⟩,fun h ↦ ⟨⟨h.2.2,h.1⟩,h.2.1⟩⟩
+  | cons p ps =>
+    simp only [activePage,e,List.all_append,List.all_cons,List.all_nil,List.cons_append,
+      Bool.and_true,Bool.and_eq_true,wholeEq,List.cons_ne_nil,false_and,or_false]
+    refine ⟨fun h ↦ ⟨h.1.2.2.2,⟨h.1.1,h.1.2.1,h.1.2.2.1⟩,h.2⟩,
+      fun h ↦ ⟨⟨h.2.1.1,h.2.1.2.1,h.2.1.2.2,h.1⟩,h.2.2⟩⟩
+
+theorem generationIO_proof : generationIO := by
+  refine fun h f live ↦ ⟨fun n bs ↦ ?_,fun sec ↦ ?_,fun b r ↦ ?_⟩
+  · have a := snocStory live ⟨.read f n,.bytes bs⟩ rfl
+    simp only [evolve, received, ended, selfNat, ↓reduceIte, Bool.true_and] at a
+    refine ⟨congrArg Prod.fst a,congrArg (fun x : History => x.2.2.2) a,
+      congrArg (fun x : History => x.2.1) a⟩
+  · have a := snocStory live ⟨.clockGettime,.time sec⟩ rfl
+    have l : isConn (h ++ [⟨.clockGettime,.time sec⟩]) f = true := by
+      simp only [snocConn, live]; refine rfl
+    refine ⟨congrArg (fun x : History => x.2.2.2) a,?_,?_⟩
+    · simp only [pageEq l,pageEq live,a,evolve,received,ended,sent,Bool.or_false,List.append_nil]
+      refine rfl
+    · cases e : afterAccept f h with
+      | none => simp only [isConn,e] at live; cases live
+      | some xs =>
+        have r := (snocIO f ⟨.clockGettime,.time sec⟩ xs).1
+        simp only [got,connSteps,snocHistory,Step.acceptedAs,e,Bool.false_eq_true,↓reduceIte,Option.map,Option.getD,
+          r,received,List.append_nil]
+  · have a := snocStory live ⟨.sendto f b,r⟩ rfl
+    have l : isConn (h ++ [⟨.sendto f b,r⟩]) f = true := by
+      simp only [snocConn, live]; refine rfl
+    simp only [pageEq l,pageEq live,a,evolve,received,ended,sent,selfNat,↓reduceIte,Bool.or_false]
+    refine sendPage (story h f) b r
+
+theorem fieldFrame {s t : State} {g off : Nat} (hg : g < 43064) (ho : off ≤ 12)
+    (h : ∀ i, i < 4 → t.byteAt (268443648+16*g+off+i) = s.byteAt (268443648+16*g+off+i)) :
+    field t.mem g off = field s.mem g off := by
+  have small : 268443648 + 16*g + off + 4 ≤ 2^64 := by omega
+  simp only [field, ← wordAt_eq _ _ small, State.wordAt, h 3 (by omega), h 2 (by omega),
+    h 1 (by omega), show t.byteAt (268443648+16*g+off) = s.byteAt (268443648+16*g+off) from h 0 (by omega)]
+
+theorem payloadBytes (s : State) (p n : Nat) : tick.parse.bytesAt s.byteAt p n = payload s p n := by
+  simp only [tick.parse.bytesAt,payload,List.map_map]
+  refine List.map_congr_left (fun i _ ↦ ?_)
+  simp only [Function.comp_apply, UInt8.ofNat, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+
+theorem transferFromAccess (access : reachableParse) : parseTransfer := by
+  refine fun ep n fs ws s tr t setup run' pc ↦ ?_
+  have ⟨small,st,val,buf,_,_,done⟩ := access ep n fs ws s tr t setup run' pc
+  refine ⟨done.1,fun fuel u log ret ↦ ?_⟩
+  have ⟨mapped',next,stack,regs,fp,func⟩ := done.2 fuel u log ret
+  have a : (t.xn 0).toNat = 268443648 + 16*(t.xn 28).toNat + 4 := by omega
+  have b : (t.xn 1).toNat = 268443648 + 16*(t.xn 28).toNat + 8 := by omega
+  have sa : (t.xn 0).toNat + 4 ≤ 2^64 := by omega
+  have sb : (t.xn 1).toNat + 4 ≤ 2^64 := by omega
+  simp only [tick.parse.functional,tick.parse.Functional,wordAt_eq _ _ sa,wordAt_eq _ _ sb] at func
+  simp only [a,b,buf,payloadBytes] at func
+  refine ⟨mapped',next,stack,regs,func.1,func.2.trans (congrArg verdict func.1),fun g hg ↦
+    ⟨fieldFrame hg (by omega) (fun i hi ↦ ?_), fun ne ↦ fieldFrame hg (by omega) (fun i hi ↦ ?_)⟩⟩ <;>
+    refine fp.2.2 _ (fun bad ↦ ?_) (fun bad ↦ ?_) <;> simp only [tick.parse.within] at bad <;> omega
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -10252,3 +10434,5 @@ theorem excessClose_proof : excessClose := by
     simp only [book320] at a
     have ⟨size, cap, _⟩ := a.1
     refine False.elim (by omega)
+
+theorem parseTransfer_proof : parseTransfer := transferFromAccess reachableParse_proof

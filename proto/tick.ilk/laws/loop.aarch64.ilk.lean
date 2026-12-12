@@ -615,3 +615,39 @@ def excessClose : Prop :=
     43000 < (clients ls ep tm tr).length →
     ∃ f old, clients ls ep tm tr = f :: old ∧ f ∉ old ∧ slotMode t.mem f = 0 ∧
       (t.xn 24).toNat = 43000 ∧ t.pc = pcAt 268 ∧ request t = .close f
+
+-- Serving correspondence
+def serviceStart (s : State) (tm : Nat) : Prop :=
+  vacantStart s ∧ (s.getX 20#5).toNat = tm ∧ payload s 0x400804 449 = Tick.head
+
+def field (m : Mem) (f off : Nat) : BitVec 32 :=
+  read32 m (BitVec.ofNat 64 (268443648 + 16*f + off))
+
+def waitingAt (m : Mem) (h : Trace) (f lag : Nat) : Prop :=
+  tick.parse.stOf (field m f 4) = feed start (got h f) ∧ verdictOf h f = pending ∧
+  (field m f 12).toNat < A ∧ age h f = (field m f 12).toNat + lag
+
+-- A single generation, independently of the choice of chunk boundaries.
+def generationIO : Prop :=
+  ∀ h f, isConn h f = true →
+    (∀ n bs, let u := h ++ [⟨.read f n,.bytes bs⟩]
+             feed start (got u f) = feed (feed start (got h f)) bs ∧
+             age u f = age h f ∧ hungUp u f = (hungUp h f || bs.isEmpty)) ∧
+    (∀ sec, let u := h ++ [⟨.clockGettime,.time sec⟩]
+            age u f = age h f + 1 ∧ served u f = served h f ∧ got u f = got h f) ∧
+    (∀ b r, let u := h ++ [⟨.sendto f b,r⟩]
+            served u f = true ↔ r = .ok b.length ∧ (served h f = true ∨
+              (sendsTo f (connSteps h f) = [] ∧ b = Tick.head ∧
+               verdictOf h f = serve ∧ hungUp h f = false)))
+
+-- Local transfer across the actual parse BL. Its input may be any packed
+-- state and any payload; the run supplies the register and address bounds.
+def parseTransfer : Prop :=
+  ∀ ep n fs ws s tr t, ready s → prefixRun ep n fs ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    let st := feed (tick.parse.stOf (field t.mem f 4)) bs
+    completes t 183 327 Cell.TickLoopAarch64.parseBody fun u _ =>
+      tick.parse.stOf (field u.mem f 4) = st ∧ (field u.mem f 8).toNat = verdict st ∧
+      ∀ g, g < 43064 → field u.mem g 12 = field t.mem g 12 ∧
+        (g ≠ f → field u.mem g 4 = field t.mem g 4)

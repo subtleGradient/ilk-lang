@@ -1,7 +1,7 @@
 ---
 id: task-tick-loop-serving
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-tick-loop-indexed"]
 ---
 

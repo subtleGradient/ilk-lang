@@ -229,6 +229,7 @@ def proof(words):
     out.extend(loop_index.index(words, a64_insts.decode))
     out.extend(loop_state.generate(words, a64_insts.decode))
     out.extend(loop_state.excess())
+    out.append("\ntheorem parseTransfer_proof : parseTransfer := transferFromAccess reachableParse_proof")
     out.append("")
     return "\n".join(out)
 
