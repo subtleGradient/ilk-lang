@@ -307,6 +307,7 @@ def proof(words):
     out.append((PKG / "laws/loop_witness.lean").read_text().rstrip())
     out.extend(loop_rank.generate(words, a64_insts.decode))
     out.append((PKG / "laws/loop_bound.lean").read_text().rstrip())
+    out.append((PKG / "laws/loop_productive.lean").read_text().rstrip())
     out.append("")
     return "\n".join(out)
 

@@ -980,3 +980,26 @@ def trapBound : Prop :=
     (∀ k t, prefixRun ep k (openAfter fs tr) (tr.foldl (watchAfter ep) ws) s [] t →
       k + loopFuel t ≤ loopFuel s) ∧
     ∃ k t, k ≤ loopFuel s ∧ prefixRun ep k (openAfter fs tr) (tr.foldl (watchAfter ep) ws) s [] t ∧ atTrap t
+
+def atWait (ep : Nat) (s : State) : Prop :=
+  atTrap s ∧ request s = .epollWait ep E
+
+-- Bounded universal execution tree. At the wait we need no readiness
+-- assumption. Else a successor must exist and every successor must work.
+def waitWithin (ep : Nat) : Nat → List Nat → List Nat → State → Prop
+  | 0, _, _, s => atWait ep s
+  | b+1, fs, ws, s => atWait ep s ∨
+    ((∃ more t, prefixRun ep 1 fs ws s more t) ∧
+      ∀ more t, prefixRun ep 1 fs ws s more t →
+        waitWithin ep b (openAfter fs more) (more.foldl (watchAfter ep) ws) t)
+
+def waitCeiling : Nat := 100000 * 2000001 + 2000000
+
+def nextWaitBound : Prop :=
+  ∀ ls ep tm o n h s, traceStart ls ep tm o →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o h s →
+    let fs := openAfter (ls ++ [ep,tm]) h
+    let ws := h.foldl (watchAfter ep) (tm :: ls)
+    waitWithin ep waitCeiling fs ws s ∧
+    (atWait ep s → ∀ ev t, svc fs ws s ev t →
+      waitWithin ep waitCeiling (stepOpen fs ev) (watchAfter ep ws ev) t)

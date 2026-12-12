@@ -167,7 +167,8 @@ regenerates the Lean proof. Each row checks the fetched instruction and proves t
 its own assertion. The induction covers all 187 words, including both edges of conditional branches.
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
 for changes to read dispatch, the close path, unsigned fd guard, ADD data address, x24 increment,
-count load and serving-client branch.
+count load and serving-client branch. Replacing the first word at L5 by `b .`
+also tests rank descent at a reachable self-branch.
 
 ### Progress at the next instruction
 
@@ -206,11 +207,31 @@ An extension of length `k` counts loop steps, including each completed BL as one
 It need not contain `k` syscalls. [trapBound](laws/loop_bound.lean) gives a separate
 bound: from every reachable `ready` cut, a trap is reachable within 2,000,000
 internal transitions, and **every** internal path spends at least one unit of
-`loopFuel` per step. At words 154 and 295 the event and scan cursors advance
-strictly below their limits, paying for the back edges. The
+`loopFuel` per step. At words 154 and 295 the event and scan cursors start
+strictly below their limits and advance by one, paying for the back edges. The
 [generated obligations](laws/loop_rank.py) check both branch outcomes against
 the actual decoder. This is a loose bound on model steps, not an instruction
-count inside the callees or a latency estimate. The
+count inside the callees or a latency estimate.
+
+### Progress to the next wait
+
+[nextWaitBound](laws/loop_productive.lean) applies at every `traceStart` cut.
+It reaches an `epoll_pwait` trap for the setup epoll fd with capacity 64.
+If already there, the distance is zero; **after any permitted return** from
+that wait, the bound applies again to the following wait. `waitWithin` requires
+a successor at every non-wait node and covers every successor, including errors.
+
+The decreasing quantity is `(100000 - sinceWait) × 2000001 + loopFuel`.
+The [wake invariant](laws/loop_wake.lean) reserves at least one call at every
+non-wait trap, even for the mandatory clock and accepted-fd operations that
+`wakeCheck` exempts. A return spends one reservation, more than enough to
+reset the internal rank. The resulting ceiling is **200,002,100,000 loop
+transitions**. It is deliberately conservative.
+
+For execution on Linux, assume the process continues to take steps and each
+intervening syscall returns normally under the [syscall contract](#trace-and-syscall-assumptions).
+The proof stops **before** the wait returns. It implies no readiness, successful
+I/O, delivery, scheduling deadline or elapsed-time guarantee. The
 [nonreturning gate review](../../.tasks/task-tick-prove-loop.md#nonreturning-gate-review-2026-12-12-0a20677)
 separates these results from whole-server evidence.
 

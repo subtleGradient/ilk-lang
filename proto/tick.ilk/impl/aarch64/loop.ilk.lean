@@ -29826,6 +29826,7 @@ theorem visits137to324 : interval (WakeRow) 137 324 :=
 
 theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     (loc : Located (wakeInv ls ep tm tr) s) (trap : atTrap s) (call : ev.call = request s) :
+    (s.pc ≠ pcAt 144 → sinceWait tr < 100000 ∧ notWait ev) ∧
     wakeCheck ls ep tm tr ev = true := by
   have sites := (checkedFetch trap).1.1
   simp only [trailCheck,Bool.and_eq_true] at sites
@@ -29834,11 +29835,12 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
   simp only [test,Bool.not_true,Bool.false_or,trapBlocks,List.any_cons,List.any_nil,
     Bool.or_false,Bool.or_eq_true,beq_iff_eq] at atSite
   simp only [wakeCheck]
-  split
-  · refine rfl
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
     simp only [wake144] at v
+    refine ⟨fun ne ↦ False.elim (ne pc),?_⟩
+    split
+    · refine rfl
     have ⟨o,n,start,run'⟩ := seen
     have c := ((immediateDuties_proof ls ep tm o n tr s start run' trap).1 pc).1
     simp only [call,c,wakeLimit v.2,v.1,Bool.true_and]
@@ -29851,6 +29853,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book171] at old
     have nr : (s.getX 8).toNat = 63 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29861,6 +29867,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book198] at old
     have nr : (s.getX 8).toNat = 206 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29871,6 +29881,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book213] at old
     have nr : (s.getX 8).toNat = 206 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29881,12 +29895,20 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book219] at old
     have nr : (s.getX 8).toNat = 57 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
     simp only [wake235] at v
     have ⟨q,_,_,_,_,_,cost,quota⟩ := v.1
     have limit := wakeLimit (ls := ls) (tr := tr) (by omega)
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call,acceptCall seen pc trap] at eq; cases eq
+    split
+    · refine rfl
     have fd : (s.getX 0).toNat = (s.getX 15#5).toNat := v.2.2.2
     have le := v.2.2.1
     have lt : acceptsSinceWait tr < B * ls.length := by simp only [B]; omega
@@ -29900,6 +29922,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book252] at old
     have nr : (s.getX 8).toNat = 21 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29910,6 +29936,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book268] at old
     have nr : (s.getX 8).toNat = 57 := old.2.2
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29920,6 +29950,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book274] at old
     have nr : (s.getX 8).toNat = 63 := old.2.2
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29930,6 +29964,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book280] at old
     have nr : (s.getX 8).toNat = 113 := old.2.2
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
   · have v := locate loc pc (by omega)
@@ -29940,6 +29978,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book315] at old
     have nr : (s.getX 8).toNat = 206 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · split at call <;> simp only [call] at eq <;> cases eq
+    split
+    · refine rfl
     split at call <;> simp only [limit,call,Bool.true_and]
   have pc := atSite
   · have v := locate loc pc (by omega)
@@ -29950,6 +29992,10 @@ theorem wakeReady {ls ep tm tr s ev} (seen : Past ls ep tm tr s)
     simp only [book320] at old
     have nr : (s.getX 8).toNat = 57 := old.2.2.1
     simp only [request,nr] at call
+    refine ⟨fun _ ↦ ⟨by omega,fun e n eq ↦ ?_⟩,?_⟩
+    · simp only [call] at eq; cases eq
+    split
+    · refine rfl
     simp only [limit,call,Bool.true_and]
 
 -- The wait needs the real watch list. At all other sites the transitions
@@ -30008,10 +30054,8 @@ theorem wakeMove {ls ep tm tr s} (seen : Past ls ep tm tr s)
 def wakePrefix (ls : List Nat) (ep tm : Nat) (h : Trace) (s : State) : Prop :=
   Located (wakeInv ls ep tm h) s ∧ watchOK ls ep tm h ∧ wakes ls ep tm [] h = true
 
-theorem exactLoop_proof : exactLoop := by
-  refine fun ls ep tm o n tr t start run' ↦ ?_
-  have ⟨kernel,wire,reduction⟩ := traceReduction_proof ls ep tm o n tr t start run'
-  refine ⟨kernel,reduction.trans ?_,wire,(atBook ls ep tm n _ o tr t start.2.1 start.1.1 run').2⟩
+theorem wakeReached {ls ep tm o n tr t} (start : traceStart ls ep tm o)
+    (run' : prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr t) : wakePrefix ls ep tm tr t := by
   have init : wakePrefix ls ep tm [] o := by
     refine ⟨⟨137,by decide +kernel,start.1.1.1.1,?_⟩,?_,rfl⟩
     · simp only [wake137]; refine ⟨rfl,Nat.zero_le _⟩
@@ -30029,10 +30073,16 @@ theorem exactLoop_proof : exactLoop := by
       have ⟨ev,tail,e,svc',nil,_⟩ := os
       cases e
       cases nil
-      have ok := wakeReady seen prev.1 svc'.1 svc'.2.1
+      have ok := (wakeReady seen prev.1 svc'.1 svc'.2.1).2
       refine ⟨watchStep prev.2.1 ((reduceCall seen svc'.1 ev svc'.2.1).trans ok),?_⟩
       simp only [wakeSnoc,List.nil_append,prev.2.2,ok,Bool.true_and]
-  refine (inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run').2.2
+  refine inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run'
+
+theorem exactLoop_proof : exactLoop := by
+  refine fun ls ep tm o n tr t start run' ↦ ?_
+  have ⟨kernel,wire,reduction⟩ := traceReduction_proof ls ep tm o n tr t start run'
+  refine ⟨kernel,reduction.trans (wakeReached start run').2.2,wire,
+    (atBook ls ep tm n _ o tr t start.2.1 start.1.1 run').2⟩
 
 -- Total loop
 
@@ -33204,3 +33254,68 @@ theorem trapBound_proof : trapBound := by
   refine fun ep n fs ws o tr s setup run' ↦ ⟨fuelLimit s _,
     fun _ move ↦ fuelDrop (startIndex rows137to324 classifyTrap initGrid setup run').2 move,
     fun k t ↦ pureLength setup k n s t run',findTrap setup _ n s run' (Nat.lt_succ_self _)⟩
+
+-- A call may spend all the remaining wake credit, but can replenish
+-- at most 2,000,000 internal steps. A pure step spends only internal fuel.
+def waitFuel (h : Trace) (s : State) := (100000 - sinceWait h) * 2000001 + loopFuel s
+
+theorem waitDrop {ls ep tm h s} (seen : Past ls ep tm h s) (ne : s.pc ≠ pcAt 144)
+    {more t} (one : prefixRun ep 1 (openAfter (ls ++ [ep,tm]) h) (watchTrace ep (tm :: ls) h) s more t) :
+    waitFuel (h ++ more) t < waitFuel h s := by
+  have ⟨o,n,start,run'⟩ := seen
+  have ⟨u,move⟩ := one
+  cases move with
+  | inl cpu =>
+    have ⟨inner,nil,e⟩ := cpu
+    cases e
+    have drop := (trapBound_proof ep n _ _ o h s start.1.1.1 run').2.1 _ inner
+    simp only [waitFuel,nil,List.append_nil]
+    refine Nat.add_lt_add_left drop _
+  | inr os =>
+    have ⟨ev,rest,e,svc',nil,_⟩ := os
+    cases e
+    cases nil
+    have loc := (wakeReached start run').1
+    have ⟨lt,other⟩ := (wakeReady seen loc svc'.1 svc'.2.1).1 ne
+    have cap : loopFuel t ≤ 2000000 := fuelLimit t _
+    simp only [waitFuel,(sinceNext other h).1]
+    omega
+
+theorem waitTree {ls ep tm} :
+    ∀ b h s, Past ls ep tm h s → waitFuel h s ≤ b →
+      waitWithin ep b (openAfter (ls ++ [ep,tm]) h) (watchTrace ep (tm :: ls) h) s := by
+  have base : ∀ h s, Past ls ep tm h s → s.pc = pcAt 144 → atWait ep s := by
+    refine fun h s past pc ↦ ?_
+    have ⟨o,n,start,run'⟩ := past
+    have trap : atTrap s := by simp only [atTrap,pc]; decide +kernel
+    refine ⟨trap,((immediateDuties_proof ls ep tm o n h s start run' trap).1 pc).1⟩
+  refine Nat.rec ?_ ?_
+  · refine fun h s seen bound ↦ ?_
+    refine (Decidable.em (s.pc = pcAt 144)).elim (base h s seen) (fun ne ↦ ?_)
+    have ⟨o,n,start,run'⟩ := seen
+    have ⟨_,_,one,_⟩ := (loopProgress_proof ep n _ _ o h s start.1.1.1 run').2.2
+    refine False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le (waitDrop seen ne one) bound))
+  · refine fun b ih h s seen bound ↦ ?_
+    refine (Decidable.em (s.pc = pcAt 144)).elim (fun pc ↦ .inl (base h s seen pc)) (fun ne ↦ .inr ?_)
+    have ⟨o,n,start,run'⟩ := seen
+    have ⟨events,u,step',_⟩ := (loopProgress_proof ep n _ _ o h s start.1.1.1 run').2.2
+    refine ⟨⟨events,u,step'⟩,fun more t one ↦ ?_⟩
+    have drop := waitDrop seen ne one
+    have next := extendRun ep n _ _ o h s run' more t one
+    have tree := ih (h ++ more) t ⟨o,n+1,start,next⟩ (by omega)
+    simp only [openAppend,watchTrace,List.foldl_append] at tree
+    refine tree
+
+theorem toWait {ls ep tm h s} (seen : Past ls ep tm h s) :
+    waitWithin ep waitCeiling (openAfter (ls ++ [ep,tm]) h) (watchTrace ep (tm :: ls) h) s := by
+  refine waitTree _ h s seen ?_
+  have cap : loopFuel s ≤ 2000000 := fuelLimit s _
+  simp only [waitFuel,waitCeiling]
+  omega
+
+theorem nextWaitBound_proof : nextWaitBound := by
+  refine fun ls ep tm o n h s start run' ↦ ⟨toWait ⟨o,n,start,run'⟩,fun _ ev t os ↦ ?_⟩
+  have next := extendRun ep n _ _ o h s run' [ev] t ⟨t,.inr ⟨ev,[],rfl,os,rfl,rfl⟩⟩
+  have tree := toWait (ls := ls) (ep := ep) (tm := tm) (h := h ++ [ev]) (s := t) ⟨o,n+1,start,next⟩
+  simp only [openAppend,watchTrace,List.foldl_append] at tree
+  refine tree
