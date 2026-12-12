@@ -1121,37 +1121,65 @@ def osShape (p : Nat) : Call → Prop
   | .clockGettime => p = 268436496
   | _ => True
 
+def sameModes (m n : Mem) : Prop :=
+  ∀ f, f < 43064 → slotMode n f = slotMode m f
+
+theorem modesByByte {s t : State}
+    (h : ∀ f, f < 43064 → ∀ i, i < 4 →
+      t.byteAt (268443648+16*f+i) = s.byteAt (268443648+16*f+i)) : sameModes s.mem t.mem := by
+  refine fun f hf ↦ ?_
+  have small : 268443648 + 16*f + 4 ≤ 2^64 := by omega
+  have e : t.wordAt (268443648+16*f) = s.wordAt (268443648+16*f) := by
+    have z : t.byteAt (268443648+16*f) = s.byteAt (268443648+16*f) := h f hf 0 (by omega)
+    simp only [State.wordAt, h f hf 3 (by omega), h f hf 2 (by omega), h f hf 1 (by omega), z]
+  simp only [wordAt_eq _ _ small] at e
+  refine congrArg BitVec.toNat e
+
 theorem sameMemory {s t : State} (e : t.mem = s.mem) : unchanged s t := by
   refine fun a _ ↦ ?_
   simp only [State.byteAt, e]
 
+def untouched (s t : State) : Prop := unchanged s t ∧ sameModes s.mem t.mem
+
+theorem idleMemory {s t : State} (e : t.mem = s.mem) : untouched s t := by
+  refine ⟨sameMemory e, fun f _ ↦ ?_⟩
+  simp only [e]
+
 theorem kernelOutside {s t : State} {n : Nat}
     (outside : ∀ i : BitVec 64, i.toNat < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ i.toNat →
       t.mem i = s.mem i)
-    (disjoint : ∀ a, constantByte a → a < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ a) :
-    unchanged s t := by
-  refine fun a ha ↦ ?_
-  have e := disjoint a ha
-  simp only [constantByte] at ha
-  have small : a < 2^64 := by omega
+    (disjoint : ∀ a, constantByte a → a < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ a)
+    (bounded : (s.getX 1).toNat + n ≤ 268443648) : untouched s t := by
+  refine ⟨fun a ha ↦ ?_, modesByByte (fun f hf i hi ↦ ?_)⟩
+  · have e := disjoint a ha
+    simp only [constantByte] at ha
+    have small : a < 2^64 := by omega
+    simp only [State.byteAt, small, ↓reduceIte]
+    refine outside _ ?_
+    simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, e]
+  have small : 268443648 + 16*f + i < 2^64 := by omega
   simp only [State.byteAt, small, ↓reduceIte]
-  refine outside _ ?_
-  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, e]
+  refine outside _ (.inr ?_)
+  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small]
+  omega
 
-theorem replySafe {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
-    (h : svc fs ws s ev t) : unchanged s t := by
+theorem replyUntouched {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (h : svc fs ws s ev t) : untouched s t := by
   have k := h.2.2.1
   cases c : request s <;> cases r : ev.ret <;>
     simp only [kernelReply, c, r, kernelStep, osShape, Bool.and_eq_true, decide_eq_true_eq] at k shape <;> first
     | refine False.elim shape
     | refine False.elim k.2
     | refine False.elim (Bool.false_ne_true k.1)
-    | refine sameMemory k.2
-    | refine sameMemory k.2.2.2
-    | refine sameMemory k.2.2
-    | (refine kernelOutside k.2.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
-    | (refine kernelOutside k.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
-    | (refine kernelOutside k.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | refine idleMemory k.2
+    | refine idleMemory k.2.2.2
+    | refine idleMemory k.2.2
+    | (refine kernelOutside k.2.2.2.1 ?_ (by omega); refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.1 ?_ (by omega); refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.2.1 ?_ (by omega); refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+
+theorem replySafe {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (h : svc fs ws s ev t) : unchanged s t := (replyUntouched shape h).1
 
 theorem addData {t x : State} (w : Water t) (pc : t.pc = pcAt 252)
     (fd : t.getX 14 = x.getX 0#5) (arg : t.getX 2 = x.getX 0#5)
@@ -1347,7 +1375,8 @@ theorem externalRow {N : Nat → State → Prop} {s : State} {w : BitVec 32}
 
 def afterBL (s t : State) (j : Nat) : Prop :=
   unchanged s t ∧ t.pc = pcAt j ∧ t.getX 22#5 = s.getX 22#5 ∧
-    t.getX 23#5 = s.getX 23#5 ∧ t.getX 28#5 = s.getX 28#5
+    t.getX 23#5 = s.getX 23#5 ∧ t.getX 28#5 = s.getX 28#5 ∧
+    t.getX 24#5 = s.getX 24#5 ∧ sameModes s.mem t.mem
 
 theorem parseReturn {s t : State} (pc : s.pc = pcAt 183) (sp : 269496320 ≤ s.sp.toNat)
     (lit : literals s) (client : (s.xn 28).toNat < 43064) (len : (s.xn 3).toNat ≤ 4096)
@@ -1359,9 +1388,10 @@ theorem parseReturn {s t : State} (pc : s.pc = pcAt 183) (sp : 269496320 ≤ s.s
   have ⟨k, log, ret⟩ := call
   have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
   refine ⟨fun a ha ↦ ?_, e, regs 22 (by omega) (by omega), regs 23 (by omega) (by omega),
-    regs 28 (by omega) (by omega)⟩
-  simp only [constantByte] at ha
-  refine fp.2.2 a (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
+    regs 28 (by omega) (by omega), regs 24 (by omega) (by omega), modesByByte (fun f hf i hi ↦ ?_)⟩
+  · simp only [constantByte] at ha
+    refine fp.2.2 a (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
+  · refine fp.2.2 _ (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
 
 theorem countReturn {s t : State} (pc : s.pc = pcAt 284) (sp : 269496320 ≤ s.sp.toNat)
     (tbl : (s.xn 0).toNat = 268443648) (out : (s.xn 1).toNat = 268436480)
@@ -1371,9 +1401,12 @@ theorem countReturn {s t : State} (pc : s.pc = pcAt 284) (sp : 269496320 ≤ s.s
   have ⟨k, log, ret⟩ := call
   have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
   refine ⟨fun a ha ↦ fp.2.2 a (fun h ↦ ?_), e, regs 22 (by omega) (by omega),
-    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega)⟩
-  simp only [constantByte, tick.slots.within] at ha h
-  omega
+    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega), regs 24 (by omega) (by omega),
+    modesByByte (fun f hf i hi ↦ fp.2.2 _ (fun h ↦ ?_))⟩
+  · simp only [constantByte, tick.slots.within] at ha h
+    omega
+  · simp only [tick.slots.within] at h
+    omega
 
 theorem renderReturn {s t : State} (pc : s.pc = pcAt 289) (sp : 269496320 ≤ s.sp.toNat)
     (lit : literals s) (dest : (s.xn 0).toNat = 268436544) (call : boundary s t 0x9400006f) :
@@ -1383,9 +1416,12 @@ theorem renderReturn {s t : State} (pc : s.pc = pcAt 289) (sp : 269496320 ≤ s.
   have ⟨k, log, ret⟩ := call
   have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
   refine ⟨fun a ha ↦ fp.2.2 a (fun h ↦ ?_), e, regs 22 (by omega) (by omega),
-    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega)⟩
-  simp only [constantByte, tick.render.within] at ha h
-  omega
+    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega), regs 24 (by omega) (by omega),
+    modesByByte (fun f hf i hi ↦ fp.2.2 _ (fun h ↦ ?_))⟩
+  · simp only [constantByte, tick.render.within] at ha h
+    omega
+  · simp only [tick.render.within] at h
+    omega
 
 def covers (N : Nat → State → Prop) (lo hi : Nat) : Prop :=
   ∀ i, lo ≤ i → i < hi → Row N i
@@ -1470,6 +1506,227 @@ theorem startIndex {N : Nat → State → Prop} (rows : covers N 137 324)
   have w : Water s := by simp only [Water, start, z]; refine ⟨by decide +kernel, True.intro⟩
   refine throughPrefix rows shape ep n fs ws s tr t 0 start
     ⟨⟨table, arena, sp, lit, w, trailInv 0 s start⟩, 137, by decide +kernel, start, init s⟩ h
+
+theorem snocOpen (ev : IlkLean.Linux.Step) : ∀ (h : Trace) fs,
+    openAfter fs (h ++ [ev]) = stepOpen (openAfter fs h) ev
+  | [], _ => rfl
+  | _ :: h, _ => snocOpen ev h _
+
+theorem snocHistory (ev : IlkLean.Linux.Step) (f : Nat) : ∀ h : Trace,
+    afterAccept f (h ++ [ev]) =
+      if ev.acceptedAs f then some [] else (afterAccept f h).map (fun xs => xs ++ [ev])
+  | [] => by cases e : ev.acceptedAs f <;> simp only [afterAccept, List.nil_append, e, ↓reduceIte] <;> refine rfl
+  | x :: xs => by
+    have ih := snocHistory ev f xs
+    cases a : afterAccept f xs <;> cases b : ev.acceptedAs f <;> cases c : x.acceptedAs f <;>
+      simp only [List.cons_append, afterAccept, ih, a, b, c, ↓reduceIte, Option.map] <;> refine rfl
+
+theorem snocConn (ev : IlkLean.Linux.Step) (f : Nat) (h : Trace) :
+    isConn (h ++ [ev]) f = (ev.acceptedAs f || (isConn h f && !ev.closes f)) := by
+  cases a : afterAccept f h <;> cases b : ev.acceptedAs f <;>
+    simp only [isConn, snocHistory, a, b, ↓reduceIte, Option.map, List.any_append,
+      List.any_cons, List.any_nil, Bool.or_false, Bool.not_or, Bool.false_or, Bool.true_or, Bool.false_and,
+      Bool.false_eq_true, Bool.not_false]
+
+-- Constructive Nat-specific erase facts: the generic filter/erase bridge
+-- in Lean 4.34 uses classical decidability.
+theorem selfNat (x : Nat) : (x == x) = true := decide_eq_true (Eq.refl x)
+
+theorem neqBool {f g : Nat} (ne : f ≠ g) : (f == g) = false := by
+  cases e : f == g
+  · refine rfl
+  · refine False.elim (ne (eq_of_beq e))
+
+theorem eraseOther {g f : Nat} (ne : g ≠ f) : ∀ xs : List Nat, g ∈ xs.erase f ↔ g ∈ xs
+  | [] => Iff.rfl
+  | x :: xs => by
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      simp only [List.erase_cons, selfNat, ↓reduceIte, List.mem_cons, ne, false_or]
+    · simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte, List.mem_cons, eraseOther ne xs]
+
+theorem eraseSize (f : Nat) : ∀ xs : List Nat, f ∈ xs → (xs.erase f).length + 1 = xs.length
+  | [], h => nomatch h
+  | x :: xs, mem => by
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      simp only [List.erase_cons, selfNat, ↓reduceIte, List.length_cons]
+    · have tail := (List.mem_cons.mp mem).resolve_left (Ne.symm h)
+      simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte, List.length_cons, eraseSize f xs tail]
+
+theorem absentErase (f : Nat) : ∀ {fs : List Nat}, fs.Nodup → f ∉ fs.erase f
+  | [], _ => fun h ↦ nomatch h
+  | x :: xs, nd => by
+    have ⟨out, rest⟩ := List.nodup_cons.mp nd
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      simp only [List.erase_cons, selfNat, ↓reduceIte]
+      refine out
+    · simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte, List.mem_cons]
+      refine fun a ↦ a.elim (Ne.symm h) (absentErase f rest)
+
+theorem filteredErase (p : Nat → Bool) (f : Nat) : ∀ xs : List Nat, xs.Nodup →
+    (xs.filter p).erase f = (xs.erase f).filter p
+  | [], _ => rfl
+  | x :: xs, nd => by
+    have ⟨out, rest⟩ := List.nodup_cons.mp nd
+    refine (Decidable.em (x = f)).elim (fun e ↦ ?_) (fun h ↦ ?_)
+    · cases e
+      cases a : p f <;> simp only [List.erase_cons, selfNat, ↓reduceIte, List.filter_cons, a, Bool.false_eq_true]
+      refine List.erase_of_not_mem (fun mem ↦ out (List.mem_filter.mp mem).1)
+    · cases a : p x <;> simp only [List.erase_cons, neqBool h, Bool.false_eq_true, ↓reduceIte,
+        List.filter_cons, a, filteredErase p f xs rest]
+
+def soundFD (fs : List Nat) (h : Trace) : Prop :=
+  fs.Nodup ∧ ∀ f, isConn h f = true → f ∈ fs
+
+theorem nextFD {fs h} (ok : soundFD fs h) (ev : IlkLean.Linux.Step)
+    (k : kernelStep fs ev = true) :
+    soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+    (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+  have ⟨nd, sub⟩ := ok
+  have idle : stepOpen fs ev = fs → stepOpen (fs.filter (isConn h)) ev = fs.filter (isConn h) →
+      (∀ f, ev.acceptedAs f = false) → (∀ f, ev.closes f = false) →
+      soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+      (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+    refine fun a b c d ↦ ?_
+    have eq : isConn (h ++ [ev]) = isConn h := by
+      refine funext fun f ↦ ?_
+      simp only [snocConn, c, d, Bool.not_false, Bool.and_true, Bool.false_or]
+    simp only [soundFD, a, b, eq]
+    refine ⟨⟨nd, sub⟩, True.intro⟩
+  have shut : ∀ f r, ev = ⟨.close f,r⟩ →
+      soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+      (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+    refine fun f r eq ↦ ?_
+    cases eq
+    simp only [stepOpen, filteredErase _ f fs nd]
+    refine ⟨⟨nd.erase f, fun g live ↦ ?_⟩, List.filter_congr (fun g mem ↦ ?_)⟩
+    · simp only [snocConn, Step.acceptedAs, Step.closes, Bool.false_or, Bool.and_eq_true,
+        Bool.not_eq_true'] at live
+      have ne : g ≠ f := by
+        refine fun e ↦ ?_
+        cases e
+        refine Bool.false_ne_true (live.2.symm.trans (selfNat _))
+      refine (eraseOther ne fs).mpr (sub g live.1)
+    · have ne : f ≠ g := fun e ↦ absentErase f nd (e.symm ▸ mem)
+      simp only [snocConn, Step.acceptedAs, Step.closes, neqBool ne,
+        Bool.not_false, Bool.and_true, Bool.false_or]
+  have fresh : ∀ l f, ev = ⟨.accept4 l,.ok f⟩ →
+      soundFD (stepOpen fs ev) (h ++ [ev]) ∧
+      (stepOpen fs ev).filter (isConn (h ++ [ev])) = stepOpen (fs.filter (isConn h)) ev := by
+    refine fun l f eq ↦ ?_
+    cases eq
+    have new : f ∉ fs := fun mem ↦ Bool.false_ne_true (by
+      simp only [kernelStep, List.contains_iff_mem.mpr mem, Bool.not_true] at k; refine k)
+    simp only [stepOpen, List.filter_cons, snocConn, Step.acceptedAs, Step.closes,
+      selfNat, Bool.true_or, ↓reduceIte]
+    refine ⟨⟨List.nodup_cons.mpr ⟨new, nd⟩, fun g live ↦ ?_⟩, congrArg (List.cons f) (List.filter_congr ?_)⟩
+    · simp only [snocConn, Step.acceptedAs, Step.closes, Bool.or_eq_true, beq_iff_eq,
+        Bool.not_false, Bool.and_true] at live
+      refine List.mem_cons.mpr (live.elim (fun e ↦ .inl e.symm) (fun a ↦ .inr (sub g a)))
+    · refine fun g mem ↦ ?_
+      have ne : f ≠ g := fun e ↦ new (e.symm ▸ mem)
+      simp only [snocConn, Step.acceptedAs, Step.closes, neqBool ne,
+        Bool.not_false, Bool.and_true, Bool.false_or]
+  cases ev with
+  | mk c r =>
+    cases c <;> cases r <;> first
+      | refine idle rfl rfl (fun _ ↦ rfl) (fun _ ↦ rfl)
+      | refine shut _ _ rfl
+      | refine fresh _ _ rfl
+
+theorem runFD : ∀ tr fs h, soundFD fs h → kernelOk fs tr = true →
+    soundFD (openAfter fs tr) (h ++ tr)
+  | [], _, _, ok, _ => by simp only [List.append_nil, openAfter]; refine ok
+  | ev :: rest, fs, h, ok, k => by
+    have ⟨a,b⟩ := Bool.and_eq_true_iff.mp k
+    have next := runFD rest _ _ (nextFD ok ev a).1 b
+    simp only [List.append_assoc, List.singleton_append] at next
+    refine next
+
+theorem generations_proof : generations := by
+  refine fun ls ep tm h f nd k ↦ ?_
+  have ok := runFD h _ [] ⟨nd, fun _ bad ↦ False.elim (Bool.false_ne_true bad)⟩ k
+  have add := nextFD ok
+  refine ⟨ok.1.sublist List.filter_sublist, ⟨fun mem ↦ (List.mem_filter.mp mem).2,
+    fun live ↦ List.mem_filter.mpr ⟨ok.2 f live, live⟩⟩, fun l new ↦ ?_, fun r ↦ ?_⟩
+  · have fresh : kernelStep (openAfter (ls ++ [ep, tm]) h) ⟨.accept4 l,.ok f⟩ = true := by
+      cases e : (openAfter (ls ++ [ep, tm]) h).contains f
+      · simp only [kernelStep, e, Bool.not_false]
+      · refine False.elim (new (List.contains_iff_mem.mp e))
+    simp only [clients, snocOpen, snocHistory, Step.acceptedAs, selfNat, ↓reduceIte]
+    refine ⟨(add _ fresh).2, True.intro⟩
+  · simp only [clients, snocOpen, stepOpen, filteredErase _ f _ ok.1]
+    refine List.filter_congr (fun g mem ↦ ?_)
+    have ne : f ≠ g := fun e ↦ absentErase f ok.1 (e.symm ▸ mem)
+    simp only [snocConn, Step.acceptedAs, Step.closes, neqBool ne,
+      Bool.not_false, Bool.and_true, Bool.false_or]
+
+theorem keepSettled {m n x cs} (b : settled m x cs) (eq : sameModes m n) : settled n x cs := by
+  refine ⟨b.1, b.2.1, b.2.2.1, fun f hf ↦ ?_⟩
+  simp only [eq f hf]
+  refine b.2.2.2 f hf
+
+theorem keepAdmitting {m n x cs f} (b : admitting m x cs f) (eq : sameModes m n) :
+    admitting n x cs f := by
+  have ⟨old, e, h, a⟩ := b
+  refine ⟨old, e, h, keepSettled a eq⟩
+
+theorem offModes {m : Mem} {p : BitVec 64} {w : BitVec 32}
+    (apart : ∀ f, f < 43064 → 268443648 + 16*f + 4 ≤ p.toNat ∨ p.toNat + 4 ≤ 268443648 + 16*f)
+    (small : p.toNat + 4 ≤ 2^64) : sameModes m (write32 m p w) := by
+  refine fun f hf ↦ congrArg BitVec.toNat (read32_write32_off m p w _ small (by omega) (apart f hf))
+
+theorem updateMode {m : Mem} {p : BitVec 64} {w : BitVec 32} {f : Nat}
+    (hf : f < 43064) (addr : p.toNat = 268443648 + 16*f) :
+    slotMode (write32 m p w) f = w.toNat ∧
+    ∀ g, g < 43064 → g ≠ f → slotMode (write32 m p w) g = slotMode m g := by
+  refine ⟨congrArg BitVec.toNat (read32_write32_at m p w _ addr), fun g hg ne ↦
+    congrArg BitVec.toNat (read32_write32_off m p w _ (by omega) (by omega) (by omega))⟩
+
+theorem install {m x cs f} {p : BitVec 64} (b : admitting m x cs f) (room : x < 43000)
+    (addr : p.toNat = 268443648 + 16*f) :
+    settled (write32 m p 1) (x+1) cs := by
+  have ⟨old, e, hf, size, _, bounded, slots⟩ := b
+  cases e
+  have ⟨hit, miss⟩ := updateMode (m := m) (w := 1) hf addr
+  refine ⟨congrArg Nat.succ size, room, fun g mem ↦ ?_, fun g hg ↦ ?_⟩
+  · refine (List.mem_cons.mp mem).elim (fun eq ↦ eq.symm ▸ hf) (bounded g)
+  · refine (Decidable.em (g = f)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+    · cases eq
+      refine ⟨fun _ ↦ .inl hit, fun no ↦ False.elim (no List.mem_cons_self)⟩
+    · simp only [miss g hg ne, List.mem_cons, ne, false_or]
+      refine slots g hg
+
+theorem markServing {m x cs f} {p : BitVec 64} (b : settled m x cs) (mem : f ∈ cs)
+    (addr : p.toNat = 268443648 + 16*f) : settled (write32 m p 2) x cs := by
+  have ⟨hit, miss⟩ := updateMode (m := m) (w := 2) (b.2.2.1 _ mem) addr
+  refine ⟨b.1, b.2.1, b.2.2.1, fun g hg ↦ ?_⟩
+  refine (Decidable.em (g = f)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+  · cases eq
+    refine ⟨fun _ ↦ .inr hit, fun no ↦ False.elim (no mem)⟩
+  · simp only [miss g hg ne]
+    refine b.2.2.2 g hg
+
+theorem releaseSlot {m x cs f} {p : BitVec 64} (b : retiring m x cs f)
+    (addr : p.toNat = 268443648 + 16*f) :
+    0 < x ∧ x ≤ 43000 ∧ settled (write32 m p 0) (x-1) cs := by
+  have ⟨old, nd, mem, e, size, cap, bounded, slots⟩ := b
+  cases e
+  have ⟨hit, miss⟩ := updateMode (m := m) (w := 0) (bounded _ mem) addr
+  have pos := eraseSize f old mem
+  refine ⟨by omega, cap, by omega, by omega,
+    fun g h ↦ bounded g (List.mem_of_mem_erase h), fun g hg ↦ ?_⟩
+  refine (Decidable.em (g = f)).elim (fun eq ↦ ?_) (fun ne ↦ ?_)
+  · cases eq
+    refine ⟨fun h ↦ False.elim (absentErase _ nd h), fun _ ↦ hit⟩
+  · simp only [miss g hg ne, eraseOther ne]
+    refine slots g hg
+
+theorem modeTransitions_proof : modeTransitions := by
+  refine fun _ _ _ _ _ a ↦ ⟨fun b h ↦ install b h a, fun b h ↦ markServing b h a,
+    fun b ↦ releaseSlot b a⟩
 
 -- Generated below by laws/loop_blocks.py.
 
@@ -3260,7 +3517,7 @@ theorem row183 : Row grid 183 := by
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := parseReturn pc sp lit client len st val buf call
   refine ⟨frame, 184, by decide +kernel, ret, ?_⟩
-  simp only [card184, regs.1, regs.2.1, regs.2.2]
+  simp only [card184, regs.1, regs.2.1, regs.2.2.1]
   refine ⟨batch, cursor, client⟩
 
 theorem row184 : Row grid 184 := by
@@ -5001,7 +5258,7 @@ theorem row284 : Row grid 284 := by
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := countReturn pc sp tbl out count call
   refine ⟨frame, 285, by decide +kernel, ret, ?_⟩
-  simp only [card285, regs.1, regs.2.1, regs.2.2]
+  simp only [card285, regs.1, regs.2.1, regs.2.2.1]
   refine ⟨batch, cursor⟩
 
 theorem row285 : Row grid 285 := by
@@ -5085,7 +5342,7 @@ theorem row289 : Row grid 289 := by
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := renderReturn pc sp lit dest call
   refine ⟨frame, 290, by decide +kernel, ret, ?_⟩
-  simp only [card290, regs.1, regs.2.1, regs.2.2]
+  simp only [card290, regs.1, regs.2.1, regs.2.2.1]
   refine ⟨batch, cursor⟩
 
 theorem row290 : Row grid 290 := by

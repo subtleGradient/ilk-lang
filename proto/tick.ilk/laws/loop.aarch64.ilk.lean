@@ -529,3 +529,42 @@ def reachableRender : Prop :=
     completes t 289 400 Cell.TickLoopAarch64.renderBody fun u log =>
       tick.render.footprint 268436544 0x40079c (loaded log) (stored log) t.byteAt u.byteAt ∧
       tick.render.functional 268436544 (t.xn 1).toNat (t.xn 2).toNat u.byteAt
+
+-- Open generations are independent of epoll registration. A new accept
+-- replaces all earlier history for that number; close retires even on errno.
+def generations : Prop :=
+  ∀ ls ep tm h f, (ls ++ [ep, tm]).Nodup → kernelOk (ls ++ [ep, tm]) h = true →
+    let fs := openAfter (ls ++ [ep, tm]) h
+    let cs := clients ls ep tm h
+    cs.Nodup ∧ (f ∈ cs ↔ isConn h f = true) ∧
+    (∀ l, f ∉ fs → clients ls ep tm (h ++ [⟨.accept4 l, .ok f⟩]) = f :: cs ∧
+      afterAccept f (h ++ [⟨.accept4 l, .ok f⟩]) = some []) ∧
+    (∀ r, clients ls ep tm (h ++ [⟨.close f, r⟩]) = cs.erase f)
+
+def slotMode (m : Mem) (f : Nat) : Nat :=
+  (read32 m (BitVec.ofNat 64 (268443648 + 16*f))).toNat
+
+def vacantStart (s : State) : Prop :=
+  ready s ∧ s.getX 24 = 0 ∧ ∀ f, f < 43064 → slotMode s.mem f = 0
+
+def enrolled (m : Mem) (cs : List Nat) : Prop :=
+  (∀ f, f ∈ cs → f < 43064) ∧
+  ∀ f, f < 43064 → (f ∈ cs → slotMode m f = 1 ∨ slotMode m f = 2) ∧
+    (f ∉ cs → slotMode m f = 0)
+
+def settled (m : Mem) (x : Nat) (cs : List Nat) : Prop :=
+  x = cs.length ∧ x ≤ 43000 ∧ enrolled m cs
+
+-- Between accept and the mode store, the extra fd has no occupied slot.
+-- After that store it is enrolled but x24 still lags until word 261.
+def admitting (m : Mem) (x : Nat) (cs : List Nat) (f : Nat) : Prop :=
+  ∃ old, cs = f :: old ∧ f < 43064 ∧ settled m x old
+
+def retiring (m : Mem) (x : Nat) (cs : List Nat) (f : Nat) : Prop :=
+  ∃ old, old.Nodup ∧ f ∈ old ∧ cs = old.erase f ∧ settled m x old
+
+def modeTransitions : Prop :=
+  ∀ m x cs f (p : BitVec 64), p.toNat = 268443648 + 16*f →
+    (admitting m x cs f → x < 43000 → settled (write32 m p 1) (x+1) cs) ∧
+    (settled m x cs → f ∈ cs → settled (write32 m p 2) x cs) ∧
+    (retiring m x cs f → 0 < x ∧ x ≤ 43000 ∧ settled (write32 m p 0) (x-1) cs)

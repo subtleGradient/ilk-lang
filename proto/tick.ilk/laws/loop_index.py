@@ -339,5 +339,5 @@ def external(i):
             289: "renderReturn pc sp lit dest"}[i]
     yield f"have ⟨frame, ret, regs⟩ := {name} call"
     yield f"refine ⟨frame, {i+1}, by decide +kernel, ret, ?_⟩"
-    yield f"simp only [card{i+1}, regs.1, regs.2.1, regs.2.2]"
+    yield f"simp only [card{i+1}, regs.1, regs.2.1, regs.2.2.1]"
     yield "refine " + conjunction(list(facts(i+1)))

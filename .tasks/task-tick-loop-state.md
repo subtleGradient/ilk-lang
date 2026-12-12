@@ -1,7 +1,7 @@
 ---
 id: task-tick-loop-state
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-tick-prove-cells", "task-tick-loop-indexed"]
 ---
 
