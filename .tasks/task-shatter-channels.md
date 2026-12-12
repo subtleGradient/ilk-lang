@@ -63,3 +63,15 @@ This does not close q evolution, interface exchange or spin. Check whether
 the background is counted exactly once when coupling to [SC-1](../proto/amtflow/CAUSAL-MATERIAL.md);
 distinguish slip inertia from material inertia and test crossing packets
 before admitting a coupled law.
+
+### 2026-12-12 · Mechanical pressure is not the AMT load fraction
+
+[SC-1a/b](../proto/amtflow/SC1-ENERGY.md) passed a [sampled acoustic test](../proto/amtflow/SC1-TANGENT.md)
+and have a [proposed heat budget](../proto/amtflow/SC1-RELAX.md). The
+[domain audit](../proto/amtflow/SC1-DOMAIN.md) rejects **our** identification
+`q = p/P_c = s²`: compression increases mechanical pressure to first order,
+while the source's squared velocity loads only deplete q to second order.
+The density and stress cutoffs in the scan were ours. Do not clip or reject
+generic launches to enforce them. Test separate mechanical pressure (E1)
+and an energy-based ledger (E4) independently, including the frame, feedback,
+conservation and a two-sided neighbourhood of rest. Neither is admitted.
