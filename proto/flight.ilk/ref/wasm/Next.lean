@@ -149,4 +149,153 @@ theorem literal (m : Module) (a b c d : Func) (s : State) (pos : Word)
   · have outside : ¬ (pos.toNat ≤ x ∧ x < pos.toNat + (pick k).2.2.1.toNat) := by omega
     simp only [joined, moved, ite_eq_right outside]
 
+-- Root case: sp = 0. Keep all unrelated globals and locals symbolic.
+abbrev Wide := BitVec 64
+
+def env (s : State) (cap : Word) : State :=
+  { clean s with globals := [s.globals[0]?.getD (.i32 0), s.globals[1]?.getD (.i32 0),
+    s.globals[2]?.getD (.i32 0), s.globals[3]?.getD (.i32 0), s.globals[4]?.getD (.i32 0),
+    s.globals[5]?.getD (.i32 0), s.globals[6]?.getD (.i32 0), .i32 0,
+    s.globals[8]?.getD (.i32 0), .i32 cap, s.globals[10]?.getD (.i32 0)] }
+
+def target (pos : Word) : Wide := pos.setWidth 64 + 104 + 16
+def capacity (pages : Nat) : Wide := (BitVec.ofNat 32 pages).setWidth 64 <<< 16
+def cached (pages : Nat) : Word := (BitVec.ofNat 32 pages <<< 16) - 16
+def delta (pos : Word) (pages : Nat) : Word :=
+  ((target pos - capacity pages + 65535) >>> 16).setWidth 32
+
+def checking (s : State) (fr : Frame) (pos : Word) (pc : Nat) (haveBytes : Wide)
+    (stack : List Val) (ls : List Label) : State :=
+  { s with
+    frames := [⟨4,pc,[.i32 pos,.i64 104,.i64 (target pos),.i64 haveBytes],ls,0,0⟩, fr]
+    stack := stack }
+
+def testCap (pos cap : Word) := boolI32 (irel .leU (target pos) (cap.setWidth 64))
+def testSize (pos : Word) (pages : Nat) := boolI32 (irel .gtU (target pos) (capacity pages))
+
+theorem reserve (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
+    (i p v w z : Val) (u : Word) (k : Bool × Bool) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 28)
+      { env s cap with frames := [frame 137 pos (pick k).1 i p (.i32 u) v w z outer] } log =
+    runGo (program m a b c d) fuel (checking (env s cap)
+      (frame 154 pos (pick k).1 i p (.i32 u) v w z outer) pos 11 0 [.i32 (testCap pos cap)] [])
+      (pad log 28) := by
+  cases k with
+  | mk x y => cases x <;> cases y <;> refine rfl
+
+theorem measure (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
+    (fr : Frame) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 9)
+      (checking (env s cap) fr pos 11 0 [.i32 0] []) log =
+    runGo (program m a b c d) fuel (checking (env s cap) fr pos 22
+      (capacity s.pages) [.i32 (testSize pos s.pages)] []) (pad log 9) := rfl
+
+theorem targetNat (pos : Word) : (target pos).toNat = pos.toNat + 120 := by
+  have x : (104 : Wide).toNat = 104 := rfl
+  have y : (16 : Wide).toNat = 16 := rfl
+  simp only [target, BitVec.toNat_add, BitVec.toNat_setWidth, x, y]
+  omega
+
+theorem capacityNat (pages : Nat) (max : pages ≤ 65536) :
+    (capacity pages).toNat = pages * 65536 := by
+  simp only [capacity, BitVec.toNat_setWidth, BitVec.toNat_ofNat,
+    BitVec.toNat_shiftLeft, Nat.shiftLeft_eq]
+  omega
+
+theorem growthSize (pos : Word) (pages : Nat) (max : pages ≤ 65536)
+    (here : pos.toNat ≤ pages * 65536) (space : pos.toNat + 120 ≤ 2^32)
+    (grow : pages * 65536 < pos.toNat + 120) :
+    delta pos pages = 1 ∧ pages + 1 ≤ 65536 := by
+  refine ⟨BitVec.eq_of_toNat_eq ?_, by omega⟩
+  have x : (65535 : Wide).toNat = 65535 := rfl
+  have y : (1 : Word).toNat = 1 := rfl
+  simp only [delta, BitVec.toNat_setWidth, BitVec.toNat_add, BitVec.toNat_sub,
+    BitVec.toNat_ushiftRight, Nat.shiftRight_eq_div_pow, x, y, targetNat, capacityNat pages max]
+  omega
+
+def growing (s : State) (fr : Frame) (pos : Word) (pc : Nat) (v : Word) :=
+  checking s fr pos pc (capacity s.pages) [.i32 v] [⟨38,0,0⟩]
+
+theorem request (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos : Word) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 9)
+      (checking s fr pos 22 (capacity s.pages) [.i32 1] []) log =
+    runGo (program m a b c d) fuel (growing s fr pos 31 (delta pos s.pages)) (pad log 9) := rfl
+
+def grown (s : State) (fr : Frame) (pos : Word) (pc : Nat) (v : Word) :=
+  checking { s with pages := s.pages + 1 } fr pos pc (capacity s.pages) [.i32 v] [⟨38,0,0⟩]
+
+theorem growStep (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos : Word) (ok : s.pages + 1 ≤ 65536) :
+    step (program m a b c d) (growing s fr pos 31 1) =
+      .next (grown s fr pos 32 (BitVec.ofNat 32 s.pages)) [] := by
+  have h : step (program m a b c d) (growing s fr pos 31 1) =
+      if s.pages + 1 ≤ 65536 then Outcome.next (grown s fr pos 32 (BitVec.ofNat 32 s.pages)) []
+      else Outcome.next (growing s fr pos 32 (BitVec.ofInt 32 (-1))) [] := rfl
+  refine Eq.trans h (ite_eq_left ok)
+
+theorem sign (pages : Nat) (max : pages ≤ 65536) :
+    boolI32 (irel .ltS (BitVec.ofNat 32 pages) 0) = 0 := by
+  have h : ¬ ((BitVec.ofNat 32 pages).toInt < (0 : Word).toInt) := by
+    have zero : (0 : Word).toInt = 0 := rfl
+    have small : 2 * (BitVec.ofNat 32 pages).toNat < 2^32 := by
+      simp only [BitVec.toNat_ofNat]
+      omega
+    simp only [zero, BitVec.toInt_eq_toNat_of_lt small]
+    omega
+  simp only [boolI32, irel, decide_eq_false h, Bool.false_eq_true, ite_false]
+
+def refreshed (s : State) (pages : Nat) := env { s with pages := pages } (cached pages)
+
+theorem advance (m : Module) (s t : State) (fuel : Nat) (log : List Store)
+    (h : step m s = .next t []) :
+    runGo m (fuel + 1) s log = runGo m fuel t log := by
+  simp only [runGo, h, List.append_nil]
+
+theorem growReturn (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos cap : Word) (fuel : Nat) (log : List Store) (ok : s.pages + 1 ≤ 65536) :
+    runGo (program m a b c d) (fuel + 12) (growing (env s cap) fr pos 31 1) log =
+    runGo (program m a b c d) fuel
+      { refreshed s (s.pages + 1) with frames := [fr] } log := by
+  have one : runGo (program m a b c d) (fuel + 12) (growing (env s cap) fr pos 31 1) log =
+      runGo (program m a b c d) (fuel + 11)
+        (grown (env s cap) fr pos 32 (BitVec.ofNat 32 s.pages)) log := by
+    refine advance _ _ _ (fuel + 11) log (growStep m a b c d (env s cap) fr pos ok)
+  have two : runGo (program m a b c d) (fuel + 11)
+      (grown (env s cap) fr pos 32 (BitVec.ofNat 32 s.pages)) log =
+      runGo (program m a b c d) (fuel + 9)
+        (grown (env s cap) fr pos 34 (boolI32 (irel .ltS (BitVec.ofNat 32 s.pages) 0)))
+        (pad log 2) := rfl
+  have last : runGo (program m a b c d) (fuel + 9) (grown (env s cap) fr pos 34 0) log =
+      runGo (program m a b c d) fuel
+        { refreshed s (s.pages + 1) with frames := [fr] } (pad log 9) := rfl
+  simp only [one, two, sign s.pages (by omega), unpad, last]
+
+theorem slow (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos cap : Word) (fuel : Nat) (log : List Store) (max : s.pages ≤ 65536)
+    (here : pos.toNat ≤ s.pages * 65536) (space : pos.toNat + 120 ≤ 2^32)
+    (grow : s.pages * 65536 < pos.toNat + 120) :
+    runGo (program m a b c d) (fuel + 21)
+      (checking (env s cap) fr pos 22 (capacity s.pages) [.i32 1] []) log =
+    runGo (program m a b c d) fuel
+      { refreshed s (s.pages + 1) with frames := [fr] } log := by
+  have ⟨size,ok⟩ := growthSize pos s.pages max here space grow
+  refine Eq.trans (request m a b c d (env s cap) fr pos (fuel + 12) log) ?_
+  have size' : delta pos (env s cap).pages = 1 := size
+  simp only [size', unpad, growReturn m a b c d s fr pos cap fuel log ok]
+
+theorem refresh (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos cap : Word) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 8)
+      (checking (env s cap) fr pos 22 (capacity s.pages) [.i32 0] []) log =
+    runGo (program m a b c d) fuel
+      { refreshed s s.pages with frames := [fr] } (pad log 8) := rfl
+
+theorem fast (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (pos cap : Word) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 2)
+      (checking (env s cap) fr pos 11 0 [.i32 1] []) log =
+    runGo (program m a b c d) fuel
+      { env s cap with frames := [fr] } (pad log 2) := rfl
+
 end Next
