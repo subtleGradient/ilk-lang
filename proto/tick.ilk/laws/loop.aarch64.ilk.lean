@@ -670,3 +670,71 @@ def countClock : Prop :=
       clients ls ep tm tr = clients ls ep tm h ∧
       ∀ f, f ∈ clients ls ep tm h → age tr f = age h f + 1 ∧
         served tr f = served h f ∧ got tr f = got h f
+
+def ageBlock : Prop :=
+  ∀ (s : State), s.getX 9#5 = 3 →
+    let p := s.getX 12#5 + 12#64
+    let w := ((read32 s.mem p).setWidth 64 + 1#64).setWidth 32
+    (read32 s.mem p).toNat < A →
+    Runs loopEnv (fun e => oneWord false p e ∨ oneWord true p e)
+      5 (s.setPC (pcAt 302)) fun t =>
+        t.pc = (if w.toNat < 5 then pcAt 291 else pcAt 307) ∧ t.mem = write32 s.mem p w
+
+-- A waiting client's transition at the tick cursor. The age in memory
+-- still describes the pre-clock trace; the machine advances it once.
+def ageTransition : Prop :=
+  ∀ (s : State) (h : Trace) (f sec : Nat),
+    isConn h f = true → f < 43064 → waitingAt s.mem h f 0 →
+    s.getX 9#5 = 3 → (s.getX 12#5).toNat = 268443648 + 16*f →
+    let tr := h ++ [⟨.clockGettime,.time sec⟩]
+    waitingAt s.mem tr f 1 ∧
+    Runs loopEnv (fun e => oneWord false (s.getX 12#5 + 12#64) e ∨ oneWord true (s.getX 12#5 + 12#64) e)
+      5 (s.setPC (pcAt 302)) fun t =>
+        (field t.mem f 12).toNat = age tr f ∧
+        (age tr f < A → t.pc = pcAt 291 ∧ waitingAt t.mem tr f 0) ∧
+        (A ≤ age tr f → t.pc = pcAt 307 ∧ age tr f = A) ∧
+        (∀ g, g < 43064 → g ≠ f → field t.mem g 12 = field s.mem g 12)
+
+def dispatch (s : State) (f v : Nat) : Prop :=
+  let target := if v = pending then 149 else if v = serve then 191 else if v = notFound then 206 else 217
+  let fuel := if v = pending then 5 else if v = serve then 7 else 9
+  Runs loopEnv (oneWord false (BitVec.ofNat 64 (268443648 + 16*f + 8))) fuel s fun t =>
+    t.pc = pcAt target ∧ t.mem = s.mem ∧ (t.getX 28#5).toNat = f
+
+def verdictPath : Prop :=
+  ∀ (s : State) (f v : Nat), f < 43064 → (s.getX 28#5).toNat = f → s.getX 26#5 = 268443648#64 →
+    (field s.mem f 8).toNat = v → v ≤ 3 → dispatch (s.setPC (pcAt 184)) f v
+
+def parseDispatch : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 183 →
+    let f := (t.xn 28).toNat
+    let bs := payload t 268439552 (t.xn 3).toNat
+    let v := verdict (feed (tick.parse.stOf (field t.mem f 4)) bs)
+    completes t 183 327 Cell.TickLoopAarch64.parseBody fun u _ =>
+      dispatch u f v ∧
+      ∀ h, tr = h ++ [⟨.read f 4096,.bytes bs⟩] → isConn h f = true →
+        tick.parse.stOf (field t.mem f 4) = feed start (got h f) →
+        tick.parse.stOf (field u.mem f 4) = feed start (got tr f) ∧ v = verdictOf tr f
+
+-- The trace changes at the syscall, not at the following mode store.
+-- These are trace examples, not reachability claims about individual PCs.
+def transientService : Prop :=
+  let first := exTrace.take 7
+  let extra := lateByte.take 9
+  let slow := exTrace.take 10 ++ [⟨.sendto 6 (render 1765480000 1),.ok 46⟩]
+  served (exTrace.take 6) 6 = false ∧ served first 6 = true ∧
+  isConn extra 6 = true ∧ served extra 6 = false ∧
+  isConn slow 6 = true ∧ served slow 6 = false ∧
+  kernelOk [3,4,5] slow = true ∧ follows 43000 exact [3] 4 5 [] slow = true
+
+-- The image supplies the bytes, not a premise on the send request.
+def headerAtSend : Prop :=
+  ∀ ep n fs ws s tr t, ready s → payload s 0x400804 449 = Tick.head →
+    prefixRun ep n fs ws s tr t → t.pc = pcAt 198 →
+    let f := (t.getX 0).toNat
+    request t = .sendto f Tick.head ∧
+    ∀ ds watches ev u, svc ds watches t ev u → isConn tr f = true →
+      sendsTo f (connSteps tr f) = [] →
+      (served (tr ++ [ev]) f = true ↔
+        u.getX 0 = 449#64 ∧ verdictOf tr f = serve ∧ hungUp tr f = false)

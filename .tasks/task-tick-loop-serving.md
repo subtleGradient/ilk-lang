@@ -33,3 +33,9 @@ Derive these facts from the run. Leave scheduling and latency separate.
   on every first return at word 183 and frames every age and all other parser states.
   The call's entry state can still be any u32; the local theorem alone does not identify
   that word with the history. No change to the trusted base.
+- `7a19bf3`, cake, 69 draft laws. `parseInput` derives the actual last read (same live
+  generation, 4096-byte request, returned bytes equal the parser input) at every reachable
+  word 183. `countClock` derives the successful clock immediately before word 284, equality
+  of the live lists, and the one-tick age change with `served` and `got` unchanged. Both
+  start at `vacantStart` with distinct setup fds; neither assumes the shape of the trace.
+  The [route generator](../proto/tick.ilk/laws/loop_route.py) is outside the trusted base.

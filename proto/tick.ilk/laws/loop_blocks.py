@@ -1,13 +1,14 @@
 """Regenerate the symbolic execution steps of the loop proofs. Untrusted: Lean checks
 every fetch against the actual decoder and every block against its independent law."""
 import sys
-from loop_words import PKG, ROOT, extract, elf
+
+from loop_words import PKG, ROOT, elf, extract
 
 sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import a64_insts
 import loop_index
-import loop_state
 import loop_route
+import loop_state
 
 PROOF = PKG / "impl/aarch64/loop.ilk.lean"
 MARK = "-- Generated below by laws/loop_blocks.py."
@@ -15,6 +16,9 @@ MEMORY = ["oneWord", "getW_eq", "getWSP_eq", "setW_eq", "BitVec.reduceHShiftLeft
           "spMisaligned_eq", "decide_false", "Bool.false_and", "loopEnv_allow",
           "true_or", "or_true", "BitVec.add_zero", "addWithCarry_sub32"]
 BLOCKS = {
+    "ageBlock": (302, 307, MEMORY + ["index", "BitVec.reduceNot"]),
+    "verdictPath": (184, 191, MEMORY + ["dispatch", "pending", "serve", "notFound", "addr",
+                                        "load", "fd", "BitVec.reduceNot"]),
     "waitArgs": (137, 145, ["BitVec.reduceNot", "setW_eq"]),
     "readArgs": (167, 172, ["BitVec.reduceHShiftLeft"]),
     "timerArgs": (270, 275, []),
@@ -147,6 +151,8 @@ def proof(words):
                  "BitVec.shiftLeft_zero", "BitVec.zero_or", "Nat.reduceMul", "↓reduceIte", "eq_self",
                  "true_and", "and_true", "Bool.false_eq_true", "atTrap", "loopFlags", *extras]
         indices = list(range(start, end))
+        if name == "verdictPath":
+            indices.extend([204, 205])
         if name in ("headPath", "notFoundPath"):
             indices.extend(range(217, 220))
         if name == "capFull":
@@ -170,6 +176,8 @@ def proof(words):
                 emitted.add(i)
             rules.append(f"word{i}")
         out.extend(["", f"theorem {name}_proof : {name} := by", "  refine fun s ↦ ?_"])
+        if name == "ageBlock":
+            out.append("  refine fun index small ↦ ?_")
         if name == "capFull":
             out.append("  refine fun full ↦ ?_")
         if name == "capSpace":
@@ -180,6 +188,29 @@ def proof(words):
             rules.remove("loopFlags")
         rules = list(dict.fromkeys(rules))
         text = ",\n    ".join(", ".join(rules[i:i+6]) for i in range(0, len(rules), 6))
+        if name == "verdictPath":
+            out.extend(["  refine fun f v small fd table code bound ↦ ?_",
+                        "  have addr : s.getX 26#5 + (s.getX 28#5 <<< 4) + 8#64 =",
+                        "      BitVec.ofNat 64 (268443648 + 16*f + 8) := by",
+                        "    refine eq_ofNat_of_toNat ?_",
+                        "    simp only [table,BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,",
+                        "      Nat.reducePow,BitVec.reduceToNat,fd]; omega",
+                        "  have casesV : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 := by omega"])
+            for v in range(4):
+                if v < 3:
+                    out.append("  refine casesV.elim (fun e ↦ ?_) (fun casesV ↦ ?_)")
+                else:
+                    out.append("  have e := casesV")
+                tests = [f"show ¬ ({v} : Nat) = {k} by decide +kernel" for k in range(min(v, 3))]
+                for k in range(min(v+1, 3)):
+                    take = (v == k) if k == 0 else (v != k)
+                    tests.append(f"show conditionHolds {int(k != 0)}#4 (addWithCarry {v}#32 "
+                                 f"{0xffffffff-k}#32 true).2 = {str(take).lower()} by decide +kernel")
+                out.extend([f"  · have load : read32 s.mem (BitVec.ofNat 64 (268443648 + 16*f + 8)) = {v}#32 :=",
+                            "      BitVec.eq_of_toNat_eq (code.trans e)",
+                            "    simp only [e, " + ",\n      ".join(tests) + f", {text}]", "    refine rfl"])
+            out.append("")
+            continue
         if name == "highWater":
             out.extend(["  refine fun hf hn ↦ ?_",
                         "  have inc : (s.getX 14#5 + 1#64).toNat = (s.getX 14#5).toNat + 1 := by",
@@ -188,6 +219,21 @@ def proof(words):
                         "    (fun h ↦ ⟨3, ?_⟩) (fun h ↦ ⟨5, ?_⟩)"])
             for _ in range(2):
                 out.extend([f"  · simp only [h, {text}]", "    refine ⟨rfl, by omega, by omega⟩"])
+            out.append("")
+            continue
+        if name == "ageBlock":
+            w = "(read32 s.mem (s.getX 12#5 + 12#64))"
+            out.append("  simp only [A] at small")
+            out.append("  have possible : " + " ∨ ".join(f"{w}.toNat = {v}" for v in range(5)) + " := by omega")
+            for v in range(5):
+                if v < 4:
+                    out.append("  refine possible.elim (fun e ↦ ?_) (fun possible ↦ ?_)")
+                else:
+                    out.append("  have e := possible")
+                out.extend([f"  · have load : {w} = {v}#32 := BitVec.eq_of_toNat_eq e",
+                            (f"    have test : conditionHolds 3#4 (addWithCarry {v+1}#32 0xfffffffa#32 true).2 = "
+                             f"{str(v < 4).lower()} := by decide +kernel"),
+                            f"    simp only [load,test,{text}]", "    refine rfl"])
             out.append("")
             continue
         out.append(f"  simp only [{text}]")
@@ -231,6 +277,9 @@ def proof(words):
     out.extend(loop_state.generate(words, a64_insts.decode))
     out.extend(loop_state.excess())
     out.append("\ntheorem parseTransfer_proof : parseTransfer := transferFromAccess reachableParse_proof")
+    out.append("theorem parseDispatch_proof : parseDispatch := dispatchFrom parseTransfer_proof verdictPath_proof reachableParse_proof")
+    out.append("theorem headerAtSend_proof : headerAtSend := headerFrom indexedAccess_proof headPath_proof")
+    out.append("theorem ageTransition_proof : ageTransition := ageFrom ageBlock_proof")
     out.extend(loop_route.generate(words, a64_insts.decode))
     out.append("")
     return "\n".join(out)

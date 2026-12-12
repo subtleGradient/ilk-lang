@@ -200,6 +200,21 @@ setup descriptors and `prefixRun` from those descriptors. Initial watches are ar
 live; a stale event does not establish membership. `kernelOk` follows from the run. The syscall
 contract below supplies fd freshness and the bound on successful accepts.
 
+### Trace snapshots at the parser and count calls
+
+The [route induction](laws/loop_route.py) proves which syscall produced the data at each call.
+At 183, `parseInput` identifies the last event as a read from the current generation of x28.
+The bytes returned are exactly the bytes at the parser's buffer, with the length in x3.
+`parseTransfer` applies the embedded parser to those bytes and the packed entry word, preserving
+every age and every other parser word. At 284, `countClock` identifies a successful clock event
+and proves that every live generation's age advanced by one, with `got` and `served` unchanged.
+The slot scan has yet to apply that tick to waiting clients.
+
+`generationIO` characterizes the first successful send and later sends. A whole header makes
+`served` true before word 202 sets mode 2. A positive read after the header or a short chunk
+can make `served` false while the client remains open. The [serving task](../../.tasks/task-tick-loop-serving.md)
+therefore compares modes with `served` at a stable snapshot.
+
 ### Trace and syscall assumptions
 
 `Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
