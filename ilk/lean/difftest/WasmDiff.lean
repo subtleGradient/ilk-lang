@@ -10,6 +10,8 @@ engine writes the bytes it changed, this writes the bytes of every address the m
 holds the two to the same memory.
 
     wasmdiff CASES OUT [--fuel N]
+    wasmdiff --decode BODIES OUT     one body (hex) per line in, its instructions out (`showInstr`), or `none`
+                                     (decode_parity.py holds it to ilk/mc/wasm.py)
 -/
 import Lean.Data.Json
 import IlkLean.Wasm.Sem
@@ -117,7 +119,55 @@ def runCase (m : IlkLean.Wasm.Module) (globals0 : List Val) (pages : Nat) (data 
   let glob := ",".intercalate (s.globals.map (quote ∘ showVal))
   s!"[{trapped},[{res}],\"{win}\",[{",".intercalate stored}],{s.pages},[{glob}]]"
 
+def tyName : ValTy → String
+  | .i32 => "i32" | .i64 => "i64" | .f32 => "f32" | .f64 => "f64" | .v128 => "v128" | .funcref => "funcref" | .externref => "externref"
+
+def btName : BlockType → String
+  | .empty => "e" | .val t => "v:" ++ tyName t | .idx i => s!"x:{i}"
+
+def wName : Width → String | .w32 => "i32" | .w64 => "i64"
+def iunName : IUn → String | .clz => "clz" | .ctz => "ctz" | .popcnt => "popcnt"
+def ibinName : IBin → String
+  | .add => "add" | .sub => "sub" | .mul => "mul" | .divU => "div_u" | .and => "and" | .or => "or" | .shl => "shl"
+  | .shrS => "shr_s" | .shrU => "shr_u"
+def irelName : IRel → String
+  | .eq => "eq" | .ne => "ne" | .ltS => "lt_s" | .ltU => "lt_u" | .gtS => "gt_s" | .gtU => "gt_u" | .leS => "le_s"
+  | .leU => "le_u" | .geS => "ge_s" | .geU => "ge_u"
+def loadName : LoadOp → String
+  | .i32 => "i32.load" | .i64 => "i64.load" | .i32_8u => "i32.load8_u" | .i32_16u => "i32.load16_u" | .v128 => "v128.load"
+def storeName : StoreOp → String
+  | .i32 => "i32.store" | .i32_8 => "i32.store8" | .i32_16 => "i32.store16" | .v128 => "v128.store"
+def vrelName : VRel → String | .eq => "i8x16.eq" | .ltS => "i8x16.lt_s" | .ltU => "i8x16.lt_u" | .geU => "i8x16.ge_u"
+
+-- One instruction in the form decode_parity.py writes from wasm.py.
+def showInstr : Instr → String
+  | .unreachable => "unreachable" | .block bt e => s!"block {btName bt} {e}" | .loop bt => s!"loop {btName bt}"
+  | .if_ bt el e => s!"if {btName bt} {el} {e}" | .else_ e => s!"else {e}" | .end_ => "end"
+  | .br l => s!"br {l}" | .brIf l => s!"br_if {l}" | .brTable ls d => s!"br_table {ls} {d}" | .ret => "return"
+  | .call f => s!"call {f}" | .select => "select" | .localGet i => s!"local.get {i}" | .localSet i => s!"local.set {i}"
+  | .globalGet i => s!"global.get {i}" | .globalSet i => s!"global.set {i}"
+  | .load op o => s!"{loadName op} {o}" | .store op o => s!"{storeName op} {o}"
+  | .memorySize => "memory.size" | .memoryGrow => "memory.grow" | .memoryCopy => "memory.copy" | .memoryFill => "memory.fill"
+  | .i32Const v => s!"i32.const {v.toNat}" | .i64Const v => s!"i64.const {v.toNat}" | .f64Const v => s!"f64.const {v.toNat}"
+  | .v128Const v => s!"v128.const {v.toNat}"
+  | .iUn w op => s!"{wName w}.{iunName op}" | .iEqz w => s!"{wName w}.eqz" | .iBin w op => s!"{wName w}.{ibinName op}"
+  | .iRel w op => s!"{wName w}.{irelName op}" | .i32WrapI64 => "i32.wrap_i64"
+  | .i64ExtendI32 true => "i64.extend_i32_s" | .i64ExtendI32 false => "i64.extend_i32_u"
+  | .i64TruncF64U => "i64.trunc_f64_u" | .f64ReinterpretI64 => "f64.reinterpret_i64" | .f64Trunc => "f64.trunc"
+  | .f64Eq => "f64.eq" | .f64Lt => "f64.lt" | .vRel op => vrelName op | .vOr => "v128.or" | .vAnyTrue => "v128.any_true"
+  | .vBitmask => "i8x16.bitmask"
+
+def decodeMode (inp outp : String) : IO UInt32 := do
+  let h ← IO.FS.Handle.mk outp .write
+  for line in (← IO.FS.lines inp) do
+    match decodeBody (hexBytes line).toList with
+    | none => h.putStrLn "none"
+    | some is => h.putStrLn ("; ".intercalate (is.map showInstr))
+  h.flush
+  return 0
+
 def main (argv : List String) : IO UInt32 := do
+  if argv[0]! == "--decode" then return ← decodeMode argv[1]! argv[2]!
   let inp := argv[0]!
   let outp := argv[1]!
   let fuel := match argv.drop 2 with
