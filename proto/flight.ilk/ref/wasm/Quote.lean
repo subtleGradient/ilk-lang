@@ -57,4 +57,172 @@ theorem lanes : ∀ j : Fin 16,
 theorem splitED : check (List.replicate 15 65 ++ [237,191,191]) false
     [(0,2),(1,16),(16,4),(19,1),(20,1),(21,1),(22,1)] 240 = true := by decide +kernel
 
+def unused : Func := ⟨[],[],[],[]⟩
+def text : Func :=
+  ⟨[.i32,.i32],[.i32],[.i32,.i32,.i32,.i32,.v128,.i32],(decodeBody textrowBytes).getD []⟩
+def rest : Module := ⟨[],[unused,text,fn],65536⟩
+def encoder := Resume.actual rest unused
+
+open Flat Next
+
+def guardBody : List Instr :=
+  [.localGet 1,.i32Const 1024,.iRel .w32 .ltU,.if_ .empty 6 6,.i32Const 0,.ret,.end_]
+def guardCheck := sameBody (text.body.take 7) guardBody
+def guarded : Module :=
+  ⟨[],[unused,{ text with body := guardBody ++ text.body.drop 7 },fn],65536⟩
+
+theorem guardBinding : encoder = Resume.code guarded unused := by
+  have h : text.body.take 7 = guardBody := (guardCheck.get (by decide +kernel)).down
+  have eq : guardBody ++ text.body.drop 7 = text.body := by
+    simp only [← h,List.take_append_drop]
+  simp only [encoder,Resume.binding,guarded,eq,rest]
+
+def source (l : Layout) (mem : Mem) (p : Word) : Word :=
+  65552 + 16 * total l + BitVec.ofNat 32 (readBytes mem (p.toNat+8) 4)
+
+def headWord (mem : Mem) (src : Word) := BitVec.ofNat 32 (readBytes mem src.toNat 1)
+def extra (len c : Word) := boolI32 (irel .ne len 0) &&& boolI32 (irel .eq c 36)
+def activeQuote (s : State) (pos i p len src : Word) (t : Tail) : State :=
+  { s with stack := [], frames := [
+    ⟨9,0,[.i32 pos,.i32 src,.i32 len,.i32 (extra len (headWord s.mem src)),
+      .i32 0,.i32 0,.i32 0,.i32 0,.v128 0,.i32 0],[],0,1⟩,
+    frame 295 pos 4 (.i32 i) (.i32 p) (.i32 len) (.i32 src) (.i32 t.2.2.2.2.1)
+      (.i32 t.2.2.2.2.2) (⟨297,0,0⟩ :: arms.drop 6)] }
+
+-- The empty string also executes the load at 290. Require an accessible byte,
+-- but no particular value there: the length guard masks it out.
+theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
+    (short : len.toNat < 1024) (node : p.toNat+8+4 ≤ l.1*65536)
+    (head : (source l mem p).toNat+1 ≤ l.1*65536) :
+    let s := world l mem saved 0
+    Steps encoder 40 (atPC s pos i (stringLocals p 4 len t) 154)
+      (activeQuote s pos i p len (source l mem p) t) :=
+  let s := world l mem saved 0
+  let src := source l mem p
+  let before := stringLocals p 4 len t
+  let after : Tail := (p,4,len,src,t.2.2.2.2)
+  let labels := arms.drop 6
+  let branch := (⟨297,0,0⟩ : Label) :: labels
+  let M := Resume.code guarded unused
+  let args := [Val.i32 (boolI32 (irel .ne len 0)),.i32 len,.i32 src,.i32 pos]
+  by
+    have a : Steps M 15 (atPC s pos i before 154)
+        (atPC s pos i before 255 labels [.i32 p,.i32 (65552 + 16 * total l)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have b : step M (atPC s pos i before 255 labels [.i32 p,.i32 (65552 + 16 * total l)]) =
+        if inBounds s (p.toNat+8) 4 then Outcome.next (atPC s pos i before 256 labels
+          [.i32 (BitVec.ofNat 32 (readBytes mem (p.toNat+8) 4)),.i32 (65552 + 16 * total l)]) []
+        else .trap "out of bounds load" := rfl
+    have c : Steps M 8 (atPC s pos i before 256 labels
+          [.i32 (BitVec.ofNat 32 (readBytes mem (p.toNat+8) 4)),.i32 (65552 + 16 * total l)])
+        { s with stack := [.i32 (boolI32 (decide (len.toNat < 1024)))], frames := [
+          ⟨8,3,[.i32 src,.i32 len,.i32 0,.i32 0,.i32 0,.i32 0,.v128 0,.i32 0],[],0,1⟩,
+          ⟨5,261,.i32 pos :: .i32 i :: locals after,labels,0,1⟩] } := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [decide_eq_true short] at c
+    have d : Steps M 11
+        { s with stack := [.i32 (boolI32 true)], frames := [
+          ⟨8,3,[.i32 src,.i32 len,.i32 0,.i32 0,.i32 0,.i32 0,.v128 0,.i32 0],[],0,1⟩,
+          ⟨5,261,.i32 pos :: .i32 i :: locals after,labels,0,1⟩] }
+        (atPC s pos i after 290 branch (.i32 src :: args)) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have e : step M (atPC s pos i after 290 branch (.i32 src :: args)) =
+        if inBounds s src.toNat 1 then Outcome.next
+          (atPC s pos i after 291 branch (.i32 (headWord mem src) :: args)) []
+        else .trap "out of bounds load" := rfl
+    have f : Steps M 4 (atPC s pos i after 291 branch (.i32 (headWord mem src) :: args))
+        (activeQuote s pos i p len src t) := by
+      refine quiet _ _ _ _ ?_
+      refine fun fuel log => ?_
+      refine rfl
+    have nb : inBounds s (p.toNat+8) 4 = true := decide_eq_true node
+    have hb : inBounds s src.toNat 1 = true := decide_eq_true head
+    simp only [guardBinding]
+    refine chain (chain (chain a (single (Eq.trans b (ite_eq_left nb)))) c)
+      (chain (chain d (single (Eq.trans e (ite_eq_left hb)))) f)
+
+def layoutAfter (l : Layout) (goal : Nat) : Layout :=
+  if goal ≤ (cap l).toNat then l else
+  (nextPages l goal,total l,base l,cached (nextPages l goal),chunk l)
+
+theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
+    (short : len.toNat < 1024) (node : p.toNat+8+4 ≤ l.1*65536)
+    (head : (source l mem p).toNat+1 ≤ l.1*65536)
+    (max : l.1 ≤ 65536) (valid : (cap l).toNat ≤ l.1*65536)
+    (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
+    let goal := pos.toNat + len.toNat*6 + 120
+    let v := layoutAfter l goal
+    Steps encoder (40 + (ensureCost l.1 (cap l) goal + 28))
+      (atPC (world l mem saved 0) pos i (stringLocals p 4 len t) 137)
+      (activeQuote (world v mem saved 0) pos i p len (source l mem p) t) ∧
+    goal ≤ v.1*65536 ∧ l.1 ≤ v.1 ∧ v.1 ≤ 65536 :=
+  let goal := pos.toNat + len.toNat*6 + 120
+  let v := layoutAfter l goal
+  by
+    have h := stringReserve rest unused (world l mem saved 0) pos (cap l) 0 i p 4 len t
+      (Or.inl rfl) max valid fits
+    have eq : ensured (world l mem saved 0) 0 (cap l) goal = world v mem saved 0 ∧
+        source v mem p = source l mem p := by
+      cases Decidable.em (goal ≤ (cap l).toNat) with
+      | inl hit =>
+        simp only [v,ensured,layoutAfter,ite_eq_left hit]
+        refine ⟨rfl,True.intro⟩
+      | inr miss =>
+        simp only [v,ensured,layoutAfter,ite_eq_right miss]
+        refine ⟨rfl,rfl⟩
+    have mono : l.1 ≤ v.1 := Nat.le_trans h.2.2.1 (Nat.le_of_eq (congrArg State.pages eq.1))
+    have a := h.1
+    have b := h.2.1
+    have c := h.2.2.2.1
+    have post : ensured (world l mem saved 0) 0 (cap l) (pos.toNat + len.toNat*6 + 120) =
+        world v mem saved 0 := eq.1
+    simp only [post] at a b c
+    have bigger := Nat.mul_le_mul_right 65536 mono
+    have d := dispatch v mem saved pos i p len t short (Nat.le_trans node bigger)
+      (by simp only [eq.2]; refine Nat.le_trans head bigger)
+    simp only [eq.2] at d
+    refine ⟨chain a d,b,mono,c⟩
+
+-- Short fixtures use one byte for both length fields, with zero upper bytes.
+def arena (b : Row) : Row :=
+  let n := b.length.toUInt8
+  [70,76,84,49,1,0,0,0,n,0,0,0,0,0,0,0,4,0,0,0,n,0,0,0,0,0,0,0,0,0,0,0] ++ b
+
+def stream (b : Row) (writes : List (Nat × Nat)) : Bool :=
+  let a := arena b
+  let expected := Flight.encode a
+  let size := BitVec.ofNat 32 a.length
+  let base := (Flat.outputBase size).toNat
+  Flight.wellFormedArena a &&
+  match invoke encoder 0 [.i32 size] (Resume.fresh (memory [])) 58 with
+  | (.done [.i32 65536] s, []) =>
+    match invoke encoder 1 [.i32 4096] { s with mem := Flat.writeArena s.mem a } 58 with
+    | (.done [.i32 0] t, []) =>
+      match invoke encoder 5 [] t 1600 with
+      | (.done [.i32 n] u, log) =>
+        n.toNat == expected.length &&
+        log.map (fun w => (w.addr,w.len)) ==
+          ([(base,2)] ++ writes.map (fun w => (base+2+w.1,w.2)) ++ [(base+expected.length-1,1)]) &&
+        match invoke encoder 2 [] u 4 with
+        | (.done [.i32 addr] v, []) =>
+          addr.toNat == base &&
+          (List.range expected.length).all (fun j => (v.mem (base+j)).toNat == Flight.byteAt expected j) &&
+          match invoke encoder 5 [] v 17 with
+          | (.done [.i32 0] _, []) => true
+          | _ => false
+        | _ => false
+      | _ => false
+    | _ => false
+  | _ => false
+
+theorem rootDollar : stream [36,34] [(0,2),(2,1),(3,2),(5,1)] = true := by decide +kernel
+theorem rootSIMD : stream (List.replicate 15 65 ++ [237,191,191])
+    [(0,2),(1,16),(16,4),(19,1),(20,1),(21,1),(22,1)] = true := by decide +kernel
+
 end Quote

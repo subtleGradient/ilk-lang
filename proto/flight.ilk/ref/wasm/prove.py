@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, fixed roots, flat-array streams and negative controls. See impl/wasm/README.md."""
+"""Replay $lit, fixed roots, flat arrays, quoting and controls. See impl/wasm/README.md."""
 import argparse
 import json
 from pathlib import Path
@@ -105,6 +105,7 @@ def callers(module):
             "out": function(module, 2, (), ("i32",), ()),
             "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
             "next": function(module, 5, (), ("i32",), ("i32",) * 8),
+            "textrow": function(module, 8, ("i32",) * 2, ("i32",), ("i32",) * 4 + ("v128", "i32")),
             "quote": function(module, 9, ("i32",) * 4, ("i32",), ("i32",) * 4 + ("v128", "i32"))}
 
 
