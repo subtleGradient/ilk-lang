@@ -1,4 +1,4 @@
-"""Regress the slow-client close, client guard, ADD event data address and live count.
+"""Regress the slow-client close, read dispatch, client guard, ADD address and live count.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
 must be in the affected obligations, not stale instruction words.
@@ -11,8 +11,8 @@ from pathlib import Path
 
 import loop_blocks
 import loop_words
-from loop_words import PKG, ROOT
 import prove
+from loop_words import PKG, ROOT
 
 sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import bias_mutants
@@ -30,7 +30,10 @@ def check():
         raise ValueError("stale block proofs")
     cases = [
         (None, None, None, set()),
-        (318, 0xaa1003e0, 0x14000000 | ((137-318) & 0x3ffffff), {"chunkPath_proof", "closeTickArgs_proof"}),
+        (318, 0xaa1003e0, 0x14000000 | ((137-318) & 0x3ffffff),
+         {"chunkPath_proof", "closeTickArgs_proof", "line318"}),
+        # B.EQ -> B.NE: send a serving client's new bytes back to the parser.
+        (174, 0x54000520, 0x54000521, {"line174"}),
         # B.CS -> B.CC: an out-of-range event now gets through.
         (161, 0x54fffe82, 0x54fffe83, {"row161"}),
         # MOV X9,310 -> 311: overwrite the high data word, not the fd.

@@ -32,6 +32,8 @@ Leave scheduler fairness, delivery, and latency outside this induction.
 - `31e1b52`, cake: `ilk prove proto/tick.ilk --col loop` checked all 80 draft laws
   through the subset and axiom gates. [Ledger](../proto/ledger.json) proof text
   `32e46f01d78a294c00f873dc936f10ae4914b94ce60147bbbe26bd04326a0170`.
+  Tosh reproduced the same record except for the timestamp; cake also ran the
+  native AArch64 listing gate that tosh skips.
   [Word extraction](../proto/tick.ilk/laws/loop_words.py) matched the listing, embedded
   cells and ELF `4f4eceb5b313edd67e34a5309abf8f4266e3ff876139be674bb6ffa24844d764`.
   All 187 rows regenerate exactly. No new assumptions, axioms, trusted code or
@@ -54,3 +56,8 @@ Leave scheduler fairness, delivery, and latency outside this induction.
   `countLive` then gives existence and the exact `tickCount` in every first return.
   The [transient examples](task-tick-loop-serving.md#evidence) remain valid; no
   all-PC mode equivalence is asserted.
+- [Regenerated mutants](../proto/tick.ilk/laws/loop_mutant.py) on cake: reversing
+  the mode-2 read test at 174 (`54000520` → `54000521`) failed in `line174` alone.
+  Skipping the slow-client close at 318 (`aa1003e0` → `17ffff4b`) now fails in
+  `line318` as well as `chunkPath_proof` and `closeTickArgs_proof`: the back edge
+  requires a valid generation again.

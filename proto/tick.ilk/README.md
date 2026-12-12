@@ -149,8 +149,8 @@ For the stack check, SP must be at or above the arena end (`269496320`); use tha
 because all three cells are frameless and their buffers are below it. `prefixSP` checks SP preservation
 through completed calls as well as the loop. `prefixWater` follows the unsigned fd test and bounds x25 by
 43064 even when ADD fails. `reachableCount` uses these invariants to discharge the count call at word 284.
-It counts mode-2 words below x25. Relating those words to the trace remains part of the
-[state induction](../../.tasks/task-tick-loop-state.md).
+It counts mode-2 words below x25. The [history induction](#trace-snapshots-at-the-parser-and-count-calls)
+identifies the generations those words count.
 
 `ready` in the [binding](laws/loop.aarch64.ilk.lean) uses only the entry PC, x25–27, SP lower bound,
 parser table, renderer template and three setup words. `indexedAccess` tracks the event cursor, checked
@@ -164,7 +164,7 @@ errors and zero; the parser receives 1–4096 bytes in the full X register copie
 regenerates the Lean proof. Each row checks the fetched instruction and proves that every successor establishes
 its own assertion. The induction covers all 187 words, including both edges of conditional branches.
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
-for changes to the close path, unsigned fd guard, ADD data address and x24 increment.
+for changes to read dispatch, the close path, unsigned fd guard, ADD data address and x24 increment.
 
 ### Open clients and occupied slots
 
@@ -191,8 +191,7 @@ than 43000 clients**, the instruction is word 268 and the request closes the ext
 mode is still zero. This is a safety property; no scheduling or eventual-return assumption.
 
 `countLive` proves every live fd is below x25 at word 284. Every first return of the count body
-writes the number of open generations whose mode is 2, bounded by x24. The remaining step to
-`tickCount` is [relating mode 2 to the trace's serving predicate](../../.tasks/task-tick-loop-serving.md).
+writes the number of open generations whose mode is 2, bounded by x24.
 
 These results use `vacantStart` (`ready`, x24 zero and zero mode words below 43064), distinct
 setup descriptors and `prefixRun` from those descriptors. Initial watches are arbitrary. The
@@ -220,6 +219,26 @@ eight-byte timer read is disjoint from all client reads.
 `served` true before word 202 sets mode 2. A positive read after the header or a short chunk
 can make `served` false while the client remains open. The [serving task](../../.tasks/task-tick-loop-serving.md)
 therefore compares modes with `served` at a stable snapshot.
+
+`serviceStart` adds two facts to `vacantStart`: x20 names the timer and the 449 bytes at
+`0x400804` equal `Tick.head`. With distinct setup descriptors and arbitrary initial watches,
+[walkHistory](laws/loop_history.lean) follows one fd through every prefix. The [rows](laws/loop_history.py)
+apply to any fd below 43064. They use the prefix already executed to recover the checked
+registers, client list and syscall arguments. The induction starts with no clients.
+Only the fd being processed can have a transient parser or send mismatch.
+
+- `parserHistory` at 183 relates the packed word to the history **before** the final read.
+  Feeding its actual payload gives the state for all bytes of this generation. Pending
+  requests and EAGAIN return to the loop with the waiting invariant restored.
+- `waitingFrontier` gives the current age at words 137, 149, 171 and 280. At 291, waiting
+  fds below x15 are current; the rest lag by one clock. While the cursor advances, x16
+  identifies the fd still being processed. A fifth tick takes the close path.
+- `servingSnapshot` at 284 identifies the exact list of mode-2 clients with the live list
+  filtered by `Tick.served` **immediately before the clock**. Every first return from
+  the embedded count writes `Tick.tickCount` for that trace at `268436480`.
+
+These draft laws concern reachable prefixes. The [trace task](../../.tasks/task-tick-loop-trace.md)
+still has to show which chunks are owed, what each send carries and why clients close.
 
 ### Trace and syscall assumptions
 
