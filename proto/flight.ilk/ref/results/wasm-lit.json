@@ -8,8 +8,9 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "e3793f9d20a5947cdb5176a88e16033dce82650a259d1e7bb6299c2140064926",
+    "proto/flight.ilk/ref/wasm/prove.py": "d51ff5dc4b4dfb486e4bf46e59fa94549daec4be634f065b31465864b777ef0c",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
+    "proto/flight.ilk/ref/wasm/Next.lean": "384f28546ef4b22bbc99fc53ad3df192a30aa12a1cdd3a20778d3378f4e90fc1",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -17,7 +18,19 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "function 6 ($lit) only; no encoder proof",
+  "scope": "$lit and next fixed-literal segments; no encoder proof",
+  "callers": {
+    "ensure": {
+      "offset": 426,
+      "bytes": 71,
+      "sha256": "ce2ebc469775e3f1f86d733c877517e70992d5e6bbbc516c1dab01614ff7e345"
+    },
+    "next": {
+      "offset": 502,
+      "bytes": 807,
+      "sha256": "78c8a214096c7d3b79274d8b906885796e7eb70245aa93621b185d65d5343ffc"
+    }
+  },
   "offset": 1311,
   "body": "200020012002fc0a0000200020026a0b",
   "audit": [
@@ -28,8 +41,51 @@
     "'Lit.table' depends on axioms: [propext]",
     "'Lit.pop' depends on axioms: [propext]",
     "'Lit.returning' depends on axioms: [propext, Quot.sound]",
-    "'Lit.internal' depends on axioms: [propext, Quot.sound]"
+    "'Lit.internal' depends on axioms: [propext, Quot.sound]",
+    "'Next.equal' depends on axioms: [propext]",
+    "'Next.binding' depends on axioms: [propext]",
+    "'Next.unpad' depends on axioms: [propext]",
+    "'Next.enter' depends on axioms: [propext, Quot.sound]",
+    "'Next.joinPath' depends on axioms: [propext, Quot.sound]",
+    "'Next.ranges' does not depend on any axioms",
+    "'Next.literal' depends on axioms: [propext, Quot.sound]",
+    "'Next.reserve' depends on axioms: [propext, Quot.sound]",
+    "'Next.measure' depends on axioms: [propext, Quot.sound]",
+    "'Next.targetNat' depends on axioms: [propext, Quot.sound]",
+    "'Next.capacityNat' depends on axioms: [propext, Quot.sound]",
+    "'Next.growthSize' depends on axioms: [propext, Quot.sound]",
+    "'Next.request' depends on axioms: [propext, Quot.sound]",
+    "'Next.growStep' depends on axioms: [propext, Quot.sound]",
+    "'Next.sign' depends on axioms: [propext, Quot.sound]",
+    "'Next.advance' depends on axioms: [propext, Quot.sound]",
+    "'Next.growReturn' depends on axioms: [propext, Quot.sound]",
+    "'Next.slow' depends on axioms: [propext, Quot.sound]",
+    "'Next.refresh' depends on axioms: [propext, Quot.sound]",
+    "'Next.fast' depends on axioms: [propext, Quot.sound]",
+    "'Next.plan' depends on axioms: [propext, Quot.sound]",
+    "'Next.noComma' depends on axioms: [propext, Quot.sound]",
+    "'Next.rootLiteral' depends on axioms: [propext, Quot.sound]",
+    "'Next.slice' depends on axioms: [propext]",
+    "'Next.indexBounds' depends on axioms: [propext]",
+    "'Next.output' depends on axioms: [propext, Quot.sound]",
+    "'Next.scalar' depends on axioms: [propext]",
+    "'Next.closeRoot' depends on axioms: [propext, Quot.sound]",
+    "'Next.loadTag' depends on axioms: [propext, Quot.sound]",
+    "'Next.loadA' depends on axioms: [propext, Quot.sound]",
+    "'Next.fetch' depends on axioms: [propext, Quot.sound]",
+    "'Next.arenaTag' depends on axioms: [propext, Quot.sound]",
+    "'Next.traverseRoot' depends on axioms: [propext, Quot.sound]"
   ],
+  "caller_mutant": {
+    "sha256": "1bd5a24941b79674b068b298a53fecc5204769d71cb95dfba4a86bf36278d3e0",
+    "offset": 890,
+    "edit": "null source 288 -> 292",
+    "node": [
+      "0:null\n",
+      "0:true\n"
+    ],
+    "rejected": "Next.enter"
+  },
   "mutant": {
     "sha256": "cb8724d1ec8c3adee8a6294db858e714e5d2d4017c9bc359c29801a53bd52fd0",
     "edit": "i32.add -> i32.sub",

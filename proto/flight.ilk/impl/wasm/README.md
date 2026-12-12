@@ -63,6 +63,47 @@ space for arena, alignment, output and slack, successful required growth, enough
 64-level traversal invariant. The host must provide the input, preserve module state, and collect each
 piece before reuse. Scheduling and duplex transport lie outside the claim.
 
+## Checked caller: one fixed-literal root
+
+[Next.lean](../../ref/wasm/Next.lean) runs in the same replay. `Next.traverseRoot` starts at `next`
+PC 117 (the pass-1 loop body) and stops **before** the chunk test at PC 389. PCs are zero-based
+instruction indices. For arbitrary remaining fuel and prior store log, running through the segment
+equals continuing at the new state with one exact destination range appended to the log.
+
+| Arena tag | `Flight.scalar` bytes | Source | Return PC |
+|---|---|---:|---:|
+| 0 | `null` | 288 | 204 |
+| 1 | `false` | 296 | 211 |
+| 2 | `true` | 292 | 218 |
+| 7 | `"$undefined"` | 301 | 225 |
+
+The theorem assumes the loop labels and globals described by `root` and `env`: pass 1, one node,
+depth zero, nodes at 65552, local index zero. Memory holds the checked table and an arena of at least
+32 bytes at 65536 with one of those first tags. The proof loads the tag and field A, advances the
+local index to one, reserves space, dispatches, copies, and skips closing containers. It establishes
+the scalar bytes at `pos`, preservation of the arena and table, and the exact non-wrapping next
+position. It assumes neither the field A value nor a particular chunk size. It does assume this entry
+state; reaching it from `prepare` and `start` is a separate obligation.
+
+For `B = pages * 65536`, require `2 ≤ pages ≤ 65536`, `cap ≤ B`,
+`65536 + arena.length ≤ pos ≤ B` and `E = pos + 104 + 16 ≤ 2^32` in natural numbers.
+The segment takes **82 steps** if `E ≤ cap`, **97** if `cap < E ≤ B`, and **110** if `B < E`.
+In the last case the computed growth is exactly one page, within the Wasm32 maximum; the model
+assumes the engine can supply it. The latter two paths refresh the cached limit. These are segment
+bounds, not a global arena-size or host-allocation guarantee.
+
+The driver also checks function signatures, locals, `next`'s export index and the memory limits.
+Lean decodes the checked `$ensure` and `next` bodies. To avoid elaborator recursion on the latter,
+Python proposes a flat instruction list; `Next.equal` checks every constructor, immediate and resolved
+branch target against `decodeBody` in the kernel. `Next.binding` transports the execution result back
+to the decoded body. The candidate generator need not be trusted for equality. The module-section
+reader and byte-span mapping have the same trust boundary as for the leaf.
+
+The caller control changes only byte 890: the null arm copies from 292 instead of 288. Both
+instructions still request four bytes. Node's public `prepare` → `start` → `next` path on a null
+arena returns `0:true\n` instead of `0:null\n`. Replay requires a type mismatch in `Next.enter`
+on the mutated module, so a broken decoder or a failed build alone cannot satisfy the control.
+
 ## Design
 
 - **Interface.** `prepare(len)` returns where the host writes the arena (65536). `start(chunk)` reads its header: 0, or 1 for a bad one.
