@@ -104,20 +104,21 @@ def callers(module):
             "start": function(module, 1, ("i32",), ("i32",), ("i32",)),
             "out": function(module, 2, (), ("i32",), ()),
             "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
-            "next": function(module, 5, (), ("i32",), ("i32",) * 8)}
+            "next": function(module, 5, (), ("i32",), ("i32",) * 8),
+            "quote": function(module, 9, ("i32",) * 4, ("i32",), ("i32",) * 4 + ("v128", "i32"))}
 
 
 def wat(text):
     return bytes(wasmgate.mclist.fmt_text("<ilk-mc>\n" + text, LISTING, "wasm")[1].words)
 
 
-def literals(module):
+def literals(module, first=288, stop_at=347):
     # Active segments are applied in order. Refuse a different instantiation
     # contract rather than trusting a particular segment index or disjointness.
     m = wasm.decode(module)
     if len(m.of("memory")) != 1 or m.of("start"):
         raise ValueError("expected one memory and no start function")
-    table = bytearray(59)
+    table = bytearray(stop_at - first)
     for segment in m.of("data"):
         mode, _, expr, data = segment.v
         if mode != 0 or len(expr) != 1 or expr[0].op.name != "i32.const":
@@ -126,9 +127,9 @@ def literals(module):
         stop = start + len(data)
         if stop > m.of("memory")[0].v[0] * 65536:
             raise ValueError("segment out of bounds")
-        lo, hi = max(288, start), min(347, stop)
+        lo, hi = max(first, start), min(stop_at, stop)
         if lo < hi:
-            table[lo - 288:hi - 288] = data[lo - start:hi - start]
+            table[lo - first:hi - first] = data[lo - start:hi - start]
     return table
 
 
@@ -334,7 +335,7 @@ def wrong_count(original):
 
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-              HERE / "Flat.lean", HERE / "Array.lean", PKG / "laws/_flight.ilk.lean",
+              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -373,6 +374,8 @@ def main():
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
+    quoting = (HERE / "Quote.lean").read_text()
+    quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
@@ -391,6 +394,10 @@ def main():
                 if data in (module, count):
                     src += "\n" + flat
                     audited += flat_names
+                if data == module:
+                    src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
+                    src += quoting
+                    audited += quote_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
@@ -405,7 +412,7 @@ def main():
             findings = subset_gate.audit_axioms(p.stdout, audited, subset)
             if findings:
                 raise RuntimeError(str(findings))
-            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat."))]
+            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat.", "'Quote."))]
             print(p.stdout.strip())
         elif data == mutant:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
