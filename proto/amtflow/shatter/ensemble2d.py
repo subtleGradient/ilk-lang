@@ -54,7 +54,7 @@ def make(family, M, s, seed, N, law, offset=0.0, dP=0.3):
         u += 1e-3 * M * rng.standard_normal((N, N)); u -= (rho * u).mean()
     elif family == "G4":
         w = l / 4
-        sgn = np.tanh(((X - L / 4 + L / 2) % L - L / 2) / w) * np.tanh(((L * 3 / 4 - X + L / 2) % L - L / 2) / w)
+        sgn = np.tanh((X - L / 4) / w) - np.tanh((X - 3 * L / 4) / w) - 1              # -1, +1, -1 across the box: opens at L/4, closes at 3L/4
         u = M * sgn * (1 + 1e-3 * rng.standard_normal((N, N))); u -= u.mean()
     elif family == "G5":
         w = l / 4
