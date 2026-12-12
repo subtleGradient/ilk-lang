@@ -654,6 +654,83 @@ theorem depthNext (ks : List Key) (small : ks.length + 1 < 2^27) :
       refine Nat.succ_ne_zero _ (Eq.trans h.symm z)
     simp only [depth, ite_eq_right nz, level]
 
+-- A local output certificate, before any fresh invocation reuses the buffer.
+-- Preserve the accumulated prefix as well as the table and unread arena.
+def Output (l : Layout) (old new : Mem) (pos : Word) (fst : Bool) (k : Key) (r : Word) :=
+  (∀ x, (base l).toNat ≤ x → x < pos.toNat → new x = old x) ∧
+  (dest pos fst).toNat = pos.toNat + (if fst then 0 else 1) ∧
+  (fst = false → (new pos.toNat).toNat = 44) ∧
+  holds new (dest pos fst).toNat (bytesFor k) ∧
+  (nextPos pos fst k).toNat = (dest pos fst).toNat + (bytesFor k).length ∧
+  (r = 0 → (new (nextPos pos fst k).toNat).toNat = 93) ∧
+  (resultPos pos fst k r).toNat = (nextPos pos fst k).toNat + (if r = 0 then 1 else 0)
+
+theorem beforeEnd (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (r : Word)
+    (x : Nat) (lo : 65536 ≤ x) (lt : x < (nextPos pos fst k).toNat) :
+    resultMem mem pos fst k r x = emitMem mem pos fst k x := by
+  have a : ¬ (11264 ≤ x ∧ x < 11264 + 4) := by omega
+  have b : ¬ ((nextPos pos fst k).toNat ≤ x ∧ x < (nextPos pos fst k).toNat + 1) := by omega
+  cases Decidable.em (r = 0) with
+  | inl z => simp only [resultMem, closeMem, ite_eq_left z, decMem, writeBytes, ite_eq_right a, ite_eq_right b]
+  | inr nz => simp only [resultMem, closeMem, ite_eq_right nz, decMem, writeBytes, ite_eq_right a]
+
+theorem outputBytes (l : Layout) (mem : Mem) (pos : Word) (fst : Bool) (k : Key)
+    (r : Word) (n : Nat) (domain : Domain l) (room : Room l pos (n+1))
+    (tableOk : holds mem 288 litTable) : Output l mem (resultMem mem pos fst k r) pos fst k r := by
+  have ⟨dst,endEq,high,_⟩ := positions l pos fst k r n room
+  have gap := domain.2.2.2.1
+  have ⟨start,capacity⟩ := room
+  have lo : 65536 ≤ pos.toNat := by omega
+  have one : (1 : Word).toNat = 1 := rfl
+  have len : (nextPos pos fst k).toNat = (dest pos fst).toNat + (bytesFor k).length :=
+    Eq.trans endEq (congrArg (Nat.add (dest pos fst).toNat) (slice k).1)
+  have offset : (dest pos fst).toNat = pos.toNat + (if fst then 0 else 1) := by
+    cases fst with
+    | true => refine rfl
+    | false =>
+      simp only [dest, Bool.false_eq_true, ite_false, BitVec.toNat_add, one]
+      refine Nat.mod_eq_of_lt (by omega)
+  have table : holds (punct mem pos fst) 288 litTable := by
+    refine fun j hj => ?_
+    have size : litTable.length = 59 := rfl
+    have a : ¬ (11269 ≤ 288+j ∧ 288+j < 11269 + 1) := by omega
+    have b : ¬ (pos.toNat ≤ 288+j ∧ 288+j < pos.toNat + 1) := by omega
+    cases fst <;> simp only [punct, Bool.false_eq_true, ite_true, ite_false, writeBytes,
+      ite_eq_right a, ite_eq_right b] <;> refine tableOk j hj
+  have copied := (Next.output (punct mem pos fst) (dest pos fst) k table
+    (Nat.le_trans lo dst)).1
+  have before : ∀ x, 65536 ≤ x → x < (dest pos fst).toNat →
+      resultMem mem pos fst k r x = punct mem pos fst x := by
+    refine fun x low lt => ?_
+    refine Eq.trans (beforeEnd mem pos fst k r x low (by omega)) ?_
+    have outside : ¬ ((dest pos fst).toNat ≤ x ∧ x < (dest pos fst).toNat + (pick k).2.2.1.toNat) := by omega
+    simp only [emitMem, moved, ite_eq_right outside]
+  refine ⟨?_,offset,?_,?_,len,?_,?_⟩
+  · refine fun x low lt => ?_
+    refine Eq.trans (before x (by omega) (by omega)) ?_
+    have a : ¬ (11269 ≤ x ∧ x < 11269 + 1) := by omega
+    have b : ¬ (pos.toNat ≤ x ∧ x < pos.toNat + 1) := by omega
+    cases fst <;> simp only [punct, Bool.false_eq_true, ite_true, ite_false, writeBytes, ite_eq_right a, ite_eq_right b]
+  · refine fun eq => ?_
+    cases eq
+    have h := before pos.toNat lo (by simp only [offset, Bool.false_eq_true, ite_false]; omega)
+    have inside : pos.toNat ≤ pos.toNat ∧ pos.toNat < pos.toNat + 1 := ⟨Nat.le_refl _, Nat.lt_succ_self _⟩
+    simp only [h, punct, Bool.false_eq_true, ite_false, writeBytes, ite_eq_left inside, Nat.sub_self]
+    refine rfl
+  · refine fun j hj => ?_
+    have h := beforeEnd mem pos fst k r ((dest pos fst).toNat+j) (by omega) (by omega)
+    refine Eq.trans (congrArg BitVec.toNat h) (copied j hj)
+  · refine fun eq => ?_
+    have inside : (nextPos pos fst k).toNat ≤ (nextPos pos fst k).toNat ∧
+        (nextPos pos fst k).toNat < (nextPos pos fst k).toNat + 1 := ⟨Nat.le_refl _, Nat.lt_succ_self _⟩
+    simp only [resultMem, closeMem, ite_eq_left eq, writeBytes, ite_eq_left inside, Nat.sub_self]
+    refine rfl
+  · cases Decidable.em (r = 0) with
+    | inl z =>
+      simp only [resultPos, endPos, ite_eq_left z, BitVec.toNat_add, one]
+      refine Nat.mod_eq_of_lt (by omega)
+    | inr nz => simp only [resultPos, endPos, ite_eq_right nz, Nat.add_zero]
+
 -- Independent of how the concrete executions are proved. Each link requires
 -- actual execution from its predecessor, not just the existence of a matching
 -- state somewhere in memory. A fresh invocation is permitted only after yield.
@@ -668,6 +745,7 @@ def Walk (M : Module) (l : Layout) : List Key → Bool → Word → State → Pr
       let u := tailFor mem i t k r
       Steps M (cost fst r) s (check l out saved (depth r) p (i+1) u) (logFor pos fst k r) ∧
       Stable l mem out ∧
+      Output l mem out pos fst k r ∧
       ∃ nextState, boundary M l out saved (depth r) p (i+1) u nextState ∧
         Walk M l ks false (i+1) nextState
 
@@ -718,7 +796,7 @@ theorem inductStep (m : Module) (d : Func) (l : Layout) (domain : Domain l)
   have carry := stackNext mem pos fst k ks.length lo dst stack small
   have remaining := keepChildren l mem _ domain same ks (i+1) nextCount rest
   have table := keepTable l mem _ domain same tableOk
-  refine ⟨mem,saved,pos,t,rfl,a,same,s,link,?_⟩
+  refine ⟨mem,saved,pos,t,rfl,a,same,outputBytes l mem pos fst k _ ks.length domain room tableOk,s,link,?_⟩
   simp only [depthNext ks small] at link
   refine continueAt _ l ks ih _ saved _ (i+1) _ s space nextCount remaining table carry link
 
