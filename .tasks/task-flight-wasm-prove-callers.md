@@ -1,7 +1,7 @@
 ---
 id: task-flight-wasm-prove-callers
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-flight-wasm-model", "task-flight-wasm"]
 ---
 

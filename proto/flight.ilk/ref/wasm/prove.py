@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the $lit leaf proof and its negative control. See impl/wasm/README.md."""
+"""Replay $lit, its negative control and next's literal paths. See impl/wasm/README.md."""
 import argparse
 import json
 from pathlib import Path
@@ -22,18 +22,79 @@ import wasm
 import wasmgate
 
 
-def leaf(module):
+def function(module, index, params, results, locals_):
     m = wasm.decode(module)
-    f = m.funcs()[6]
-    if (m.of("import") or f.locals or f.rest is not None or
-            m.of("type")[f.type].v != (("i32",) * 3, ("i32",))):
-        raise ValueError("expected function 6: (i32,i32,i32) → i32, no locals or imports")
+    f = m.funcs()[index]
+    if (m.of("import") or tuple(f.locals) != locals_ or f.rest is not None or
+            m.of("type")[f.type].v != (params, results)):
+        raise ValueError(f"unexpected signature, imports, locals or undecoded bytes for function {index}")
     spans = []
     if wasm.encode(m, spans) != module:
         raise ValueError("cannot recover code section offsets exactly")
     start, = (p + n for p, n, _, unit in spans if unit == ("locals", f))
     stop, = (p + n for p, n, _, unit in spans if unit == ("end", f))
     return start, module[start:stop]
+
+
+def candidate(module):
+    """Small normal form for symbolic execution; Next.equal checks every entry in Lean."""
+    code = []
+    blocks = []
+    for pc, ins in enumerate(wasm.decode(module).funcs()[5].body):
+        op, args = ins.op.name, ins.imm
+        if op in ("block", "loop", "if"):
+            blocks.append((pc, None))
+            text = ".loop .empty"
+        elif op == "else":
+            blocks[-1] = (blocks[-1][0], pc)
+            text = ""
+        elif op == "end":
+            start, alt = blocks.pop()
+            kind = code[start]
+            if kind == "block":
+                code[start] = f".block .empty {pc}"
+            elif kind == "if":
+                code[start] = f".if_ .empty {alt or pc} {pc}"
+                if alt is not None:
+                    code[alt] = f".else_ {pc}"
+            text = ".end_"
+        elif op == "br_table":
+            text = f".brTable {list(args[0])} {args[1]}"
+        elif op.startswith(("i32.", "i64.")):
+            ty, name = op.split(".")
+            if name == "const":
+                text = f".{ty}Const {args[0] % (1 << int(ty[1:]))}"
+            elif name.startswith(("load", "store")):
+                action = name[:4] if name.startswith("load") else "store"
+                suffix = name[len(action):].replace("_", "")
+                text = f".{action} .{ty}{'_' if suffix else ''}{suffix} {args[1]}"
+            elif name == "extend_i32_u":
+                text = ".i64ExtendI32 false"
+            elif name == "eqz":
+                text = ".iEqz .w32"
+            else:
+                group = "iRel" if name in ("eq", "ne", "lt_u", "ge_u") else "iBin"
+                text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U')}"
+        else:
+            name = {"return": "ret", "br_if": "brIf", "memory.copy": "memoryCopy"}.get(op, op)
+            text = "." + name.replace(".get", "Get").replace(".set", "Set")
+            if args:
+                text += f" {args[0]}"
+        code.append(op if op in ("block", "if") else text)
+    return "def fastBody : List IlkLean.Wasm.Instr := [" + ", ".join(code + [".end_"]) + "]\n"
+
+
+def leaf(module):
+    return function(module, 6, ("i32",) * 3, ("i32",), ())
+
+
+def callers(module):
+    m = wasm.decode(module)
+    if (m.of("memory")[0].v != (2, None) or
+            not any(e.v == (b"next", 0, 5) for e in m.of("export"))):
+        raise ValueError("expected next at index 5 and two initial pages without explicit maximum")
+    return {"ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
+            "next": function(module, 5, (), ("i32",), ("i32",) * 8)}
 
 
 def wat(text):
@@ -89,7 +150,7 @@ def controls(original):
 
 
 def inputs(module):
-    files = [Path(__file__).resolve(), HERE / "Lit.lean", PKG / "laws/_flight.ilk.lean",
+    files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -118,23 +179,32 @@ def main():
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
              "Lit.pop", "Lit.returning", "Lit.internal"]
+    extra = (HERE / "Next.lean").read_text()
+    caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
     for data in (module, mutant):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
                f"def litBytes : IlkLean.Wasm.Bytes := {list(body)}\n" + proof)
+        audited = names
+        if data == module:
+            for name, (_, code) in callers(data).items():
+                chunks = [str(list(code[i:i + 64])) for i in range(0, len(code), 64)]
+                src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
+            src += candidate(data) + extra
+            audited = names + caller_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "LitCheck.lean"
-            path.write_text(src + "\n" + subset_gate.audit_text(names))
+            path.write_text(src + "\n" + subset_gate.audit_text(audited))
             p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if data == module:
-            if p.returncode or subset_gate.audit_axioms(p.stdout, names, subset):
+            if p.returncode or subset_gate.audit_axioms(p.stdout, audited, subset):
                 raise RuntimeError(p.stdout[:3000])
-            audit = [line for line in p.stdout.splitlines() if line.startswith("'Lit.")]
+            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next."))]
             print(p.stdout.strip())
         else:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
@@ -147,7 +217,10 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": "function 6 ($lit) only; no encoder proof", "offset": offset, "body": body.hex(),
+               "scope": "$lit and next fixed-literal segments; no encoder proof",
+               "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
+                           for name, (start, code) in callers(module).items()},
+               "offset": offset, "body": body.hex(),
                "audit": audit, "mutant": {"sha256": labels.sha(mutant), "edit": "i32.add -> i32.sub",
                                            "node": [103, 97], "rejected": "Lit.witness"}}
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
