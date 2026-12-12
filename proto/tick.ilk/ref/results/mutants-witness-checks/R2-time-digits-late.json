@@ -1,0 +1,64 @@
+{
+ "addr": "127.0.0.1:8080",
+ "date": "2026-12-11 19:30:37",
+ "checks": [
+  {
+   "check": "undecided",
+   "laws": [
+    "ex_unfinished",
+    "ex_bare_lf",
+    "ex_binary",
+    "mustClose (age A)",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "nothing sent; closed at the A-th tick",
+   "closed_after_s": [
+    4.81,
+    4.82,
+    4.82,
+    4.82,
+    4.82,
+    4.82
+   ]
+  },
+  {
+   "check": "cut",
+   "laws": [
+    "Limit",
+    "SplitInvariant",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "R + 1 bytes cut at [1000, 2049, 4095, 4097]: the 404 each time"
+  },
+  {
+   "check": "halfopen",
+   "laws": [
+    "tickCount (exact)",
+    "served"
+   ],
+   "ok": false,
+   "why": "counts [] while two connections were half-open, want 1"
+  },
+  {
+   "check": "wide",
+   "laws": [
+    "tickCount (exact)",
+    "render",
+    "Wire"
+   ],
+   "ok": false,
+   "why": "chunk at byte 449 is not an update: b'<script>t(\"01797035428,\"02404\")</script>\\n'; chunk at byte 449 is not an update: b'<script>t(\"01797035428,\"02404\")</script>\\n'; chunk at byte 449 is not an update: b'<script>t(\"01797035428,\"02404\")</script>\\n'",
+   "served_in_s": 4.07
+  },
+  {
+   "check": "alive",
+   "laws": [
+    "never exits"
+   ],
+   "ok": true,
+   "why": ""
+  }
+ ]
+}

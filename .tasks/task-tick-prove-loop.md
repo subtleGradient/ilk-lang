@@ -37,3 +37,11 @@ The loop is [demo/tick.linux.ilk.a64.htm](../proto/tick.ilk/demo/tick.linux.ilk.
   mutant R8 (`sdiv`) is wrong only at t ≥ 2^63 (see task-tick-a64's Evidence): the proof will reject it, `ilk check`
   cannot, and the server never passes such a t (K-clock: tv_sec ≥ 0 as a signed number). Decide which contract the
   proof states.
+
+## Inputs from task-tick-renegade (2026-12-11)
+
+- The design to prove is still one loop, now `LoopLaw 43000 exact`: the cap line is `mov x17, #43000` and setup sets
+  RLIMIT_NOFILE to 43 064 (cap + 64), so K-nofile makes the loop's "fd past cap + 64" close dead code. No new encodings.
+- If a tuned renegade brings back one loop per core (`bench/variants.py` k4), the proof needs `LoopLaw (N/k) (among k)`,
+  setup's fork, mmap and prctl (outside the loop law), and loads from a page other processes write: the loop clamps each
+  of them to N/k, so `among k` holds whatever it reads, and the model only has to treat those loads as unconstrained.

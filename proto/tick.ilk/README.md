@@ -144,7 +144,7 @@ The laws a client can observe (`Wire`, `AtMostN` and everything conform checks) 
 
 | decision | value | reason |
 |---|---|---|
-| clients at most | `N = 65536` in all (with k loops, `N / k` each) | Tens of thousands fit in 4 GB. The server keeps 12 bytes per slot (768 KiB), and an idle TCP socket costs the kernel a few KiB, so 65536 sockets use well under 1 GB. The count fits 5 digits. Setup raises RLIMIT_NOFILE to N + 64 or refuses to start |
+| clients at most | `N = 65536` in all (with k loops, `N / k` each). The AArch64 server's one loop takes **43 000** (`LoopLaw 43000 exact`, a design choice the law's `cap` parameter allows), because one A53 loop reaches about 45 000 clients in a period ("Speed on renegade") | Tens of thousands fit in 4 GB. The server keeps 12 bytes per slot (768 KiB), and an idle TCP socket costs the kernel a few KiB, so 65536 sockets use well under 1 GB. The count fits 5 digits. Setup raises RLIMIT_NOFILE to N + 64 or refuses to start |
 | update period | `T = 1 s` (timerfd, CLOCK_MONOTONIC) | The time is shown to the second. A late timer is read once, and its tick renders one chunk |
 | request limit | `R = 16384` bytes, request line and header section together | Node's default limit, so the comparison is fair. RFC 9112 §3 recommends at least 8000 for the request line alone |
 | unfinished request | closed with nothing sent at its `A = 5`th tick (4 to 5 s) | Bounds what a client that never finishes (slowloris) can hold. A browser sends its request in one packet |
@@ -163,7 +163,7 @@ The laws a client can observe (`Wire`, `AtMostN` and everything conform checks) 
 | the count | clients being served at the tick: head sent whole, not closed. Clients still sending their request are not counted | "The number of connected clients" a page shows to people. A half-open connection is not a client yet |
 | render once | every chunk of one tick is the same bytes | The fast designs send one buffer to everyone |
 | ports | 8 listeners, 8080-8087, all in the one loop (with k loops, each loop has its own `SO_REUSEPORT` listener on every port) | One client address reaches only about 17,000 connections to one port (Linux's ephemeral ports, less TIME_WAIT; measured by the baseline lane), so a load generator spreads its clients over 8 ports. A server that listens on one port tops out there, whatever its own limits |
-| lateness | `Timely n late`: `late ≤ 50 ms + n · 15 µs`, with `n` the clients this loop serves at the tick; tested, not proved | A loop that sends to its clients in turn makes the last one `n` sends late, so a fixed bound would fail every correct server at some size. At 15 µs per client one loop reaches all `N` within one period, and `k` loops have `k` times the room. A black box sees only the spread of one tick's arrivals, a lower bound on lateness |
+| lateness | `Timely n late`: `late ≤ 50 ms + n · 15 µs`, with `n` the clients this loop serves at the tick; tested, not proved. **Proposed (2026-12-11, not applied):** a per-host constant, 21 µs on the A53, under a stated clock condition ("Speed on renegade") | A loop that sends to its clients in turn makes the last one `n` sends late, so a fixed bound would fail every correct server at some size. At 15 µs per client one loop reaches all `N` within one period, and `k` loops have `k` times the room. A black box sees only the spread of one tick's arrivals, a lower bound on lateness |
 | per wake-up | read 4096 bytes, at most 64 events, at most 64 accepts, at most `wakeMax` calls between two epoll_waits | Level-triggered epoll brings the rest next time. The bound is how "never stalls" is stated |
 | listeners | IPv4 `0.0.0.0`, backlog 4096, `SO_REUSEADDR` (the reference takes `--port` and `--nports`) | Minimal. IPv6 would double the listeners. 4096 is Linux's somaxconn |
 
@@ -229,6 +229,52 @@ Where it was free the loop uses admitted forms instead (`ldr w`/`str w` with a r
 the accept flags loaded from the arena). What the loop proof will also need, beyond the contract above: **K-regs** (a
 system call changes only x0), and **K-nofile** (accept4 returns a fd below RLIMIT_NOFILE, so below the slots' end; the
 loop closes any other fd at once, which the loop law, as written, would call a close without a reason).
+
+## Speed on renegade (2026-12-11, task-tick-renegade; untuned kernel)
+
+Measured with no root: governor `ondemand`, the NIC's defaults. The root settings and the rerun are ready
+(`baseline/tune-renegade.sh apply|undo`, `baseline/retick-tuned.sh`); every number here is the untuned half.
+
+**Where a client's time goes**, per tick, with one loop (`baseline/tickprof.py`: `/proc` and `/sys` only, no perf):
+
+| part | µs per client per tick | how measured |
+|---|---|---|
+| tick's own code (the slot walk, count, render) | 0.2 | the server's user time |
+| entering the kernel for `sendto` | 0.47 | `bench/sendto_ebadf`: 10 M calls failing at the fd lookup (`getppid`: 0.41) |
+| the TCP send path, inline (to the driver's queue) | about 17.5 | the server's system time (18.0 in all) less the entry |
+| the clients' ACKs and transmit completions, softirq on cpu0 | 12.6 | `/proc/stat` softirq; the NIC has one queue and one interrupt, on cpu0 |
+| kernel memory per connection | about 4 KB of slab | `/proc/meminfo` before and during (tick's own: 16 bytes) |
+
+At light load the `ondemand` governor runs the cores at 680 to 950 MHz, and the same work costs 27 µs per client
+(47 µs measured as arrival spread by conform at 2000 clients).
+
+**Candidates, one at a time** (`bench/variants.py`; every result in `baseline/out/`):
+
+| candidate | result | kept? | proof cost |
+|---|---|---|---|
+| batching sends through io_uring | at most the entry cost, 0.47 of 18.5 µs (2.5%), before io_uring's own per-op cost | no, not built | the separate contract (`IlkLean.Linux.Uring`, U-*), a loop monitor not yet written, ring memory both sides write |
+| `write` instead of `sendto` | inside the same 2.5% | no | SIGPIPE ignored at setup, and a contract line for it |
+| instruction choices | user time is 0.2 µs per client (1%) | no | none |
+| one loop per core (`k4`: fork, `SO_REUSEPORT`, counts shared through one page) | 10 000 clients: p99 154 ms against 266. 40 000: 26 connects failed, 6889 clients short, p99 20 s | no | `LoopLaw (N/4) (among 4)`; the shared page as memory others write (the clamp keeps `among` provable loop by loop); counts lag up to one tick (conform's exact checks fail right after a client leaves) |
+| loops pinned (`k4pin`, `k3pin` off cpu0, `k2pin` on cpus 2-3), two loops (`k2`) | `k2`: p99 at 40 000 468 ms against 764, but 80 connects failed, 55 short | no | as `k4` |
+| one loop pinned off cpu0 (`v0pin3`) | the same as unpinned (the scheduler already kept it off cpu0) | no | none |
+| **one loop capped at 43 000** | offered 50 000 and 65 000: 43 000 served on time, the rest refused at once, against 56 635 of 60 000 short uncapped | **yes** | none: `LoopLaw 43000 exact` is an instance of the existing law; RLIMIT_NOFILE is cap + 64 |
+
+**Why more loops lose here.** Every send makes an ACK come back, and renegade's NIC receives on one queue drained by
+cpu0. One loop sends at about 54 000 packets a second and loses 5.8% of the inbound packets at 40 000 clients, which
+TCP recovers within the second. Two loops send twice as fast and lose 40% (1.1 M of 2.7 M inbound in one 40 000-client
+step): connects and chunks then wait for retransmission timeouts. Four loops also overflow the 1000-packet qdisc
+(31 604 drops in one step, read by rtnetlink). The driver counts none of the inbound loss; it shows as tosh's sent
+packets less renegade's received (`.link` files). RPS and a longer transmit queue (in the tune script) are the
+untested remedy; the ring size and interrupt coalescing would need `ethtool`, which renegade lacks.
+
+**Proposed `Timely` for the A53** (not applied to `loop.ilk.lean`; the decision is the intent holder's): `late ≤ 50 ms
++ n · 21 µs`, with `n` this loop's clients, under the condition that the cores run at full clock (governor
+`performance`, or a load that keeps `ondemand` at the top). Basis: one loop's intact runs cost 17.2, 18.65, 18.67,
+18.7, 18.75, 18.9 and 20.3 µs per client ((max lateness - 50 ms) / n, `baseline/out/*40000*`, `*45000*`, `v0cap45-*`):
+21 is the largest rounded up, not a margin to pass. It is the same form, with a host's constant in place of x86's 15.
+The cap follows from it: a loop meets its period only for `n ≤ (1 s - 50 ms) / 21 µs ≈ 45 200`; the server takes
+43 000. Untuned, the condition fails at light load: 2000 clients spread 93.7 ms against the proposed 92 ms.
 
 ## The wire format, for a load generator (`baseline/protocol.h`)
 

@@ -1,0 +1,64 @@
+{
+ "addr": "127.0.0.1:8080",
+ "date": "2026-12-11 19:29:49",
+ "checks": [
+  {
+   "check": "undecided",
+   "laws": [
+    "ex_unfinished",
+    "ex_bare_lf",
+    "ex_binary",
+    "mustClose (age A)",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "nothing sent; closed at the A-th tick",
+   "closed_after_s": [
+    4.19,
+    4.19,
+    4.19,
+    4.19,
+    4.19,
+    4.19
+   ]
+  },
+  {
+   "check": "cut",
+   "laws": [
+    "Limit",
+    "SplitInvariant",
+    "Wire"
+   ],
+   "ok": false,
+   "why": "cut at 1000: not a prefix of the 404; cut at 2049: not a prefix of the 404; cut at 4095: not a prefix of the 404; cut at 4097: not a prefix of the 404"
+  },
+  {
+   "check": "halfopen",
+   "laws": [
+    "tickCount (exact)",
+    "served"
+   ],
+   "ok": true,
+   "why": "counts [1, 1, 1, 1]"
+  },
+  {
+   "check": "wide",
+   "laws": [
+    "tickCount (exact)",
+    "render",
+    "Wire"
+   ],
+   "ok": true,
+   "why": "10001 clients, each tick counting 10001",
+   "served_in_s": 4.03
+  },
+  {
+   "check": "alive",
+   "laws": [
+    "never exits"
+   ],
+   "ok": true,
+   "why": ""
+  }
+ ]
+}

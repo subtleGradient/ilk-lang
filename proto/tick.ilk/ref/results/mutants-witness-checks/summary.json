@@ -1,0 +1,215 @@
+[
+ {
+  "cell": "parse",
+  "mutant": "M1-loop-reads-one-past",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide",
+   "alive"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M2-step-one-past-R",
+  "verdict": "caught",
+  "failed": [
+   "cut"
+  ],
+  "first_fail": "FAIL  cut        [Limit, SplitInvariant, Wire] cut at 1000: not a prefix of the 404; cut at 2049: not a prefix of the 404; cut at 4095: not a prefix of the 404; cut at 4097: not a prefix of the 404"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M3-verdict-limit-past-R",
+  "verdict": "caught",
+  "failed": [
+   "cut"
+  ],
+  "first_fail": "FAIL  cut        [Limit, SplitInvariant, Wire] cut at 1000: nothing; cut at 2049: nothing; cut at 4095: nothing; cut at 4097: nothing"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M4-n-as-8-bits",
+  "verdict": "caught",
+  "failed": [
+   "cut"
+  ],
+  "first_fail": "FAIL  cut        [Limit, SplitInvariant, Wire] cut at 1000: not a prefix of the 404; cut at 2049: not a prefix of the 404; cut at 4095: not a prefix of the 404; cut at 4097: not a prefix of the 404"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M5-cr-at-h-ge-2",
+  "verdict": "caught",
+  "failed": [
+   "undecided"
+  ],
+  "first_fail": "FAIL  undecided  [ex_unfinished, ex_bare_lf, ex_binary, mustClose (age A), Wire] b'GET / HTTP/1.1\\r\\n\\r\\r\\n': 825 bytes, closed after None  closed_after_s=[4.18, 4.18, 4.18, 4.18, 4.18, None]"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M6-crlf-byte-order",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide",
+   "alive"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M7-over-limit-dropped",
+  "verdict": "caught",
+  "failed": [
+   "cut"
+  ],
+  "first_fail": "FAIL  cut        [Limit, SplitInvariant, Wire] cut at 1000: nothing; cut at 2049: nothing; cut at 4095: nothing; cut at 4097: nothing"
+ },
+ {
+  "cell": "parse",
+  "mutant": "M8-k-ge-16-kept",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "render",
+  "mutant": "R1-copy-one-word-short",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "render",
+  "mutant": "R2-time-digits-late",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "render",
+  "mutant": "R3-count-one-digit-early",
+  "verdict": "caught",
+  "failed": [
+   "wide"
+  ],
+  "first_fail": "FAIL  wide       [tickCount (exact), render, Wire] counts after everyone was served: [1], want [10001]  served_in_s=4.08"
+ },
+ {
+  "cell": "render",
+  "mutant": "R4-32-bit-divide",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "render",
+  "mutant": "R5-copy-paste-register",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [11111, 11111, 11111, 11111] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "render",
+  "mutant": "R6-chunk-size-decimal",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "render",
+  "mutant": "R7-float-tidied",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "render",
+  "mutant": "R8-signed-divide",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S1-inclusive-bound",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S2-one-based-counter",
+  "verdict": "caught",
+  "failed": [
+   "wide"
+  ],
+  "first_fail": "FAIL  wide       [tickCount (exact), render, Wire] counts after everyone was served: [10000], want [10001]  served_in_s=4.08"
+ },
+ {
+  "cell": "slots",
+  "mutant": "S3-stride-twice",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [0, 0, 0, 0] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "slots",
+  "mutant": "S4-byte-load-of-mode",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S5-count-connected",
+  "verdict": "caught",
+  "failed": [
+   "halfopen"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [3, 3, 3, 3] while two connections were half-open, want 1"
+ },
+ {
+  "cell": "slots",
+  "mutant": "S6-half-word-store",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S7-doubleword-store",
+  "verdict": "slips",
+  "failed": [],
+  "first_fail": ""
+ },
+ {
+  "cell": "slots",
+  "mutant": "S8-bound-on-wrong-index",
+  "verdict": "caught",
+  "failed": [
+   "halfopen",
+   "wide"
+  ],
+  "first_fail": "FAIL  halfopen   [tickCount (exact), served] counts [0, 0, 0, 0] while two connections were half-open, want 1"
+ }
+]

@@ -76,12 +76,15 @@ def one(cell, name, m, run, extra):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", default="parse,render,slots")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--run", default="qemu-aarch64-static", help="prefix for the binary; '' on an AArch64 host")
     ap.add_argument("--extra", default="", help="more conform arguments")
+    ap.add_argument("--out", default=str(OUT), help="results folder")
     a = ap.parse_args()
+    OUT = Path(a.out)
     OUT.mkdir(parents=True, exist_ok=True)
     todo = [(c, n, m) for c in a.cells.split(",") for n, m in mutants(c).items()]
     rows = []

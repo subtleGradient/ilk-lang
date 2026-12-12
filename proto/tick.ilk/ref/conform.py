@@ -290,6 +290,7 @@ def check_page(addr, rep, opts):
         if abs(skew) > 2:
             errs.append(f"time {ts[-1]} is {skew} s from this host's clock")
     first = c.arrived_by(len(HEAD))
+    close_all([c])        # else it stays served until garbage collection, and the next check's counts include it
     rep.add("page", ["ex_served", "Wire", "head", "render", "render_length", "tickCount (exact)", "period (tested)"],
             not errs, "; ".join(errs) or f"head + {len(ups)} updates", head_ms=round((first - c.t_connect) * 1000, 1)
             if first else None, gaps=gaps, clock_skew_s=skew)
@@ -345,7 +346,8 @@ def check_not_found(addr, rep, opts):
 def check_undecided(addr, rep, opts):
     """Requests that never finish get nothing, and are closed at their A-th tick: after A - 1 to A + 1 seconds."""
     cases = [b"", b"GET / HTTP/1.1\r\nHost: x\r\n", b"GET / HTTP/1.1\n\n", b"\x00" * 100,
-             b"GET / HTTP/1.1\r\n" + b"X: " + b"a" * 5000]
+             b"GET / HTTP/1.1\r\n" + b"X: " + b"a" * 5000,
+             b"GET / HTTP/1.1\r\n\r\r\n"]   # a bare CR at a line start, then CR LF: no empty line (blind mutant M5)
     conns = [Conn([(0, r)] if r else []) for r in cases]
     run(addr, conns, A + 3.0, until=lambda: all(c.ended for c in conns))
     bad, waits = [], []
@@ -380,6 +382,65 @@ def check_limit(addr, rep, opts):
             bad.append(f"{len(r)} bytes: {why or 'incomplete answer'}")
     close_all(conns)
     rep.add("limit", ["Limit", "DecidedBy"], not bad, "; ".join(bad) or "R bytes served, R+1 the 404; R unended the 404")
+
+
+def check_cut(addr, rep, opts):
+    """R + 1 bytes (Limit's longReq (R - 22)) sent in two pieces, the first of 1000, 2049, 4095 or 4097 bytes and the
+    rest 0.3 s later, so wherever the server's reads fall, some cut puts bytes R and R + 1 in one read. Each gets the
+    404, never the page (blind mutant M2: a step past R)."""
+    r = long_req(R - 22)
+    assert len(r) == R + 1 and classify(r) == NOTFOUND
+    cuts = [1000, 2049, 4095, 4097]
+    conns = [Conn([(0, r[:k]), (0.3, r[k:])]) for k in cuts]
+    run(addr, conns, 2.5)
+    bad = []
+    for c, k in zip(conns, cuts):
+        ok, why, _ = wire_ok(c, NOTFOUND)
+        if not ok or not c.data:          # a prefix of the 404, as in limit (one byte may be unread at the close)
+            bad.append(f"cut at {k}: {why or 'nothing'}")
+    close_all(conns)
+    rep.add("cut", ["Limit", "SplitInvariant", "Wire"], not bad, "; ".join(bad) or f"R + 1 bytes cut at {cuts}: the 404 each time")
+
+
+def check_halfopen(addr, rep, opts):
+    """A served observer, beside one connection that sends nothing and one whose request is unfinished: the count is
+    1 at every tick, because only clients being served count (tickCount; blind mutant S5)."""
+    obs = Conn([(0, BROWSER_REQ)])
+    silent = Conn([], start=0.2)
+    half = Conn([(0, b"GET / HTTP/1.1\r\nHost: x\r\n")], start=0.2)
+    run(addr, [obs, silent, half], 3.5)
+    _, why, ups = wire_ok(obs, SERVE)
+    counts = [u[1] for u in ups if obs.arrived_by(u[2]) > silent.t_connect + 0.05]
+    bad = [] if counts and all(n == 1 for n in counts) else [f"counts {counts} while two connections were half-open, want 1"]
+    close_all([obs, silent, half])
+    rep.add("halfopen", ["tickCount (exact)", "served"], not bad, "; ".join(bad) or f"counts {counts}")
+
+
+def check_wide(addr, rep, opts):
+    """W clients (default 10 001, past four digits): every one is served, and once all are, each tick's count is W
+    (render's five digits; blind mutant R3). Counts only: Timely is many's."""
+    m = opts.wide
+    conns = [Conn([(0, BROWSER_REQ)], start=0.0004 * i) for i in range(m)]
+    t_end = [None]
+
+    def all_served():
+        if t_end[0] is None and all(len(c.data) >= len(HEAD) for c in conns):
+            t_end[0] = time.monotonic()
+        return t_end[0] is not None and time.monotonic() > t_end[0] + 3.2
+    run(opts.addrs, conns, 60.0, until=all_served)
+    bad = []
+    counts = set()
+    for c in conns:
+        ok, why, ups = wire_ok(c, SERVE)
+        if not ok or len(c.data) < len(HEAD):
+            bad.append(why or "no head")
+            continue
+        counts |= {n for t, n, off in ups if t_end[0] and c.arrived_by(off) > t_end[0] + 1.2}
+    if sorted(counts) != [m]:
+        bad.append(f"counts after everyone was served: {sorted(counts)[:5]}, want [{m}]")
+    close_all(conns)
+    rep.add("wide", ["tickCount (exact)", "render", "Wire"], not bad, "; ".join(bad[:3]) or f"{m} clients, each tick counting {m}",
+            served_in_s=round(t_end[0] - conns[0].t_connect, 2) if t_end[0] else None)
 
 
 def check_binary(addr, rep, opts):
@@ -574,7 +635,7 @@ def check_slow(addr, rep, opts):
 
 
 CHECKS = {"page": check_page, "split": check_split, "404": check_not_found, "undecided": check_undecided,
-          "limit": check_limit, "binary": check_binary, "drop": check_drop, "many": check_many, "storm": check_storm,
+          "limit": check_limit, "cut": check_cut, "halfopen": check_halfopen, "wide": check_wide, "binary": check_binary, "drop": check_drop, "many": check_many, "storm": check_storm,
           "cap": check_cap, "slow": check_slow}
 
 
@@ -587,6 +648,7 @@ def main(argv=None):
     ap.add_argument("--cap", type=int, help="the server's client limit, when small enough to test (cap is skipped without it)")
     ap.add_argument("--many", type=int, default=2000)
     ap.add_argument("--storm", type=int, default=4000)
+    ap.add_argument("--wide", type=int, default=10001, help="clients for the wide check (a count past four digits)")
     ap.add_argument("--binary", type=int, default=200)
     ap.add_argument("--gap", type=float, default=1.5, help="the longest wait between updates a reader may see (s)")
     ap.add_argument("--slow-limit", type=float, default=900)
