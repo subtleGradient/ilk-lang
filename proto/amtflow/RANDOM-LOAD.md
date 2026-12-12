@@ -1,5 +1,20 @@
 # Random loading from unstrained rest: where is the first missing law?
 
+**Result: a reproducible loading sequence, not shattering.** No cavity was supplied or produced. From rest, a short-scale random kick at rms .2c produced both a prior high local rate and a tensile principal stress at the pressure threshold in 8/8 seeds. Reducing amplitude or increasing length separated the two triggers. These were linear Maxwell calculations, not a nonlinear phase law. In particular, this longitudinal solver cannot form a vortex. Do not run a rare-event search in it.
+
+| 32³, 8 seeds per row | Rate ≥1 anywhere | State threshold | Earlier high rate at state site | Rate still ≥1 there |
+|---|---:|---:|---:|---:|
+| ℓ=.1, rms .1 | 8 | 0 | — | — |
+| ℓ=.1, rms .2 | 8 | 8 | 8 | 7 |
+| ℓ=1 or 10, rms .1 (each) | 0 | 0 | — | — |
+| ℓ=1 or 10, rms .2 (each) | 0 | 8 | 0 | 0 |
+
+The short-scale rate was already high immediately after the kick; it was not spontaneously amplified from a subcritical launch. Peak sampled speed across all histories .520c. The six undriven controls stayed exactly at rest. The two refined seeds repeated the trigger separation; one of two still had high rate at the short-scale pressure event. In seed 12001 the event moved from .07921 to .07406 and the location moved; grid timing is not converged. Histories refer to fixed reference coordinates in linearized kinematics.
+
+At the refined-in-time 32³ state event, maximum principal stress ranged from .000542 to .001366 for ℓ=.1, versus .000018 to .000156 for ℓ=10. All 30 contacts had a tensile direction, including the slow controls. The pressure threshold is near zero, so small shear can do this. **Neither a tensile direction nor a rate crossing establishes fracture work.** The linear model extrapolates to roughly 50% volumetric strain here. The grid output overshoots in the last frame are brackets only; use the bisected values, not negative pressures as accepted states.
+
+Reproduce from the shatter directory on tosh with NumPy and SciPy, `OPENBLAS_NUM_THREADS=1`, `nice -n 15 python random_load.py` and `nice -n 15 python random_load.py --contact`. [Source](shatter/random_load.py) · [66 histories](shatter/receipts/random-load.jsonl) · [30 bisected events](shatter/receipts/random-contact.jsonl). Next: [nonlinear continuation gate](../../.tasks/task-random-fracture.md).
+
 **Follow-up frozen after the 66 histories.** At rms .2 all eight seeds at ℓ=.1 recorded earlier high rate at the pressure minimum, versus none at ℓ=1,10. Refine the first sampled pressure bracket on the grid by bisection using the exact linear mode solution from its left endpoint, to width <10⁻⁹ℓ. At the resulting pressure-minimum grid point measure the maximum principal Cauchy stress (tension positive), elastic shear energy and simultaneous rate, and recheck the earlier rate history at that site. Test both resolutions. Not a continuum first-contact proof or a post-contact evolution. No inserted break or selected normal.
 
 Frozen 2026-12-12. [Collider rule](COLLIDER-PLAN.md). Development, not species evidence. Start at ρ=1, P_c=.5, zero velocity, displacement and memory. Apply a single potential impulse with random phases (G2), then no work. No transverse flow supplied. Compare exactly matched random fields at different length scales: does crossing the local rate criterion also exhaust the pressure reserve? Does it happen in that order at the same place?
