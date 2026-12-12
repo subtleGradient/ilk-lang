@@ -38,6 +38,43 @@ nothing exercises. `ilk checks` printed the same on master and here, so no check
 - **Preconditions.** The module trusts that the arena is well-formed, which `js/flight.mjs` guarantees by building it. On any other input it still stays inside
   its own memory (WebAssembly's bounds checks) and every loop ends, because each step moves forward.
 
+## Speed against React's own encoder (tosh, 2026-12-11, [wasm-bench.json](../../ref/results/wasm-bench.json))
+
+Same engine: Node 26.13.0 (V8), React 19.3.0-canary-b5cdbc46 `renderToReadableStream` (server.edge), production. Each row ran in a fresh process:
+warmed up, then 1.5 s of runs, and the median run is shown. `wasm` is the whole JavaScript path: value → `js/flight.mjs` builds the arena → the module →
+16 KiB pieces copied out. `module` is the module alone on a prebuilt arena. Before timing, each process checked that its bytes equal React's.
+**tosh was shared**: the load average was 15.7–15.9 on 8 threads (other lanes' jobs). Absolute numbers are low, and A/B repeats of one row
+moved by up to 20%. Compare the rows with each other, not with another machine. Command: `ref/wasm/evidence.sh` (its last step).
+
+| workload | values | output | React MB/s | wasm MB/s | wasm ÷ React | module MB/s | first byte, React / wasm | peak RSS added, React / wasm |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| products: 2,000 product cards | 34,974 | 771 KB | 71.4 | 85.4 | 1.20 | 253 | 10.8 / 6.0 ms | 182 / 24 MB |
+| doubles: 100,000 full-precision doubles | 100,001 | 2.08 MB | 144.3 | 137.0 | 0.95 | 124 | 14.4 / 3.1 ms | 77 / 2 MB |
+| ints: 100,000 integers below 2^40 | 100,001 | 1.33 MB | 105.6 | 136.9 | 1.30 | 263 | 12.6 / 4.5 ms | 78 / 3 MB |
+| escapes: 20,000 short strings full of escapes | 20,001 | 794 KB | 69.8 | 74.7 | 1.07 | 298 | 11.4 / 8.3 ms | 60 / 7 MB |
+| text: 200 long strings (text rows) | 201 | 1.07 MB | 658.4 | 729.0 | 1.11 | 1,374 | 1.4 / 0.9 ms | 103 / 93 MB |
+| prose: 20,000 ASCII sentences | 20,001 | 3.61 MB | 319.3 | 406.6 | 1.27 | 694 | 11.3 / 6.5 ms | 54 / 23 MB |
+| deep: 2,000 chains 60 deep | 122,001 | 489 KB | 3.6 | 13.5 | 3.75 | 119 | 134.8 / 33.6 ms | 322 / 81 MB |
+| wide: one object of 20,000 keys | 20,001 | 362 KB | 24.4 | 24.1 | 0.99 | 184 | 14.8 / 13.6 ms | 10 / 112 MB |
+
+Values per second are in the JSON file (`values_per_s`). Values are the JavaScript values of the tree: containers and leaves, not keys.
+
+- **Through JavaScript it is faster than React on 6 of the 8 workloads (1.07 to 3.75 times), and even on `doubles` and `wide` (0.95 and 0.99,
+  within this host's noise).** The biggest gain is on deep nesting, where React's per-value overhead is greatest.
+- **The module alone is 1.3 to 33 times React's speed.** On the full path most of the time goes to building the arena in JavaScript: walking the
+  value, encoding strings and deduplicating keys. On `wide`, 20,000 distinct keys cost a Map entry each, and the arena's memory shows in the peak
+  RSS. The host is where the next speed comes from, not the machine code.
+- **Numbers run at V8's speed.** `doubles` is Schubfach in WebAssembly against V8's own `JSON.stringify` in C++ (its fast-dtoa, a Grisu variant with a bignum fallback, as
+  far as this lane knows: not checked in V8's source today). The module alone is
+  slower than the full path there (124 vs 137 MB/s) because it hands out the whole 2 MB at once instead of 16 KiB pieces.
+- **The first byte comes sooner**: 0.9 to 34 ms, and React's 1.4 to 135 ms. It includes building the whole arena, which the format needs.
+- **Peak memory** is the process's RSS high-water mark after the runs, minus before. It is rough: it holds V8's heap growth and the module's memory,
+  which never shrinks.
+
+**Module size**: 13,903 bytes (12,208 gzip, 11,643 brotli). Of that, 9,872 bytes are Schubfach's table, which compresses badly. With the JavaScript host,
+23,231 bytes (15,865 gzip). React's encoder files, `react-server-dom-webpack-server.edge.production.js` and `react.react-server.production.js`, are
+146,732 bytes (30,301 gzip).
+
 ## Numbers: Schubfach, as on AArch64
 
 The AArch64 lane chose R. Giulietti's Schubfach, the JDK's `DoubleToDecimal`, with one change for ECMA-262: the shortening step is tried from two

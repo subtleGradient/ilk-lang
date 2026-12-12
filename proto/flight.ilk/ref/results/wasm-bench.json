@@ -1,0 +1,325 @@
+{
+ "cells": {
+  "encode/wasm": "wasm:ede65051cdc2c112"
+ },
+ "stamped": "2026-12-11 23:18:09 -0500",
+ "date": "2026-12-12T04:18:08.732Z",
+ "node": "v26.13.0",
+ "react": "19.3.0-canary-b5cdbc46-20261210",
+ "sizes": {
+  "wasm": {
+   "bytes": 13903,
+   "gzip": 12208,
+   "brotli": 11643
+  },
+  "wasm+js": {
+   "bytes": 23231,
+   "gzip": 15865,
+   "brotli": 14500
+  },
+  "js": {
+   "bytes": 9328,
+   "gzip": 3153,
+   "brotli": 2788
+  },
+  "react": {
+   "bytes": 146732,
+   "gzip": 30301,
+   "brotli": 25330
+  },
+  "react_files": [
+   "react-server-dom-webpack/cjs/react-server-dom-webpack-server.edge.production.js",
+   "react/cjs/react.react-server.production.js"
+  ]
+ },
+ "rows": [
+  {
+   "encoder": "react",
+   "workload": "products",
+   "values": 34974,
+   "bytes": 771182,
+   "runs": 117,
+   "ms": 10.797,
+   "ttfb_ms": 10.775,
+   "values_per_s": 3239101,
+   "mb_per_s": 71.4,
+   "peak_rss_added_kb": 185928
+  },
+  {
+   "encoder": "wasm",
+   "workload": "products",
+   "values": 34974,
+   "bytes": 771182,
+   "runs": 161,
+   "ms": 9.033,
+   "ttfb_ms": 6.024,
+   "values_per_s": 3871905,
+   "mb_per_s": 85.4,
+   "peak_rss_added_kb": 24576
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "products",
+   "values": 34974,
+   "bytes": 771182,
+   "runs": 443,
+   "ms": 3.047,
+   "ttfb_ms": 3.04,
+   "values_per_s": 11476541,
+   "mb_per_s": 253.1,
+   "peak_rss_added_kb": 90640
+  },
+  {
+   "encoder": "react",
+   "workload": "doubles",
+   "values": 100001,
+   "bytes": 2084961,
+   "runs": 95,
+   "ms": 14.445,
+   "ttfb_ms": 14.422,
+   "values_per_s": 6922864,
+   "mb_per_s": 144.3,
+   "peak_rss_added_kb": 78520
+  },
+  {
+   "encoder": "wasm",
+   "workload": "doubles",
+   "values": 100001,
+   "bytes": 2084961,
+   "runs": 98,
+   "ms": 15.22,
+   "ttfb_ms": 3.142,
+   "values_per_s": 6570173,
+   "mb_per_s": 137,
+   "peak_rss_added_kb": 1984
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "doubles",
+   "values": 100001,
+   "bytes": 2084961,
+   "runs": 85,
+   "ms": 16.793,
+   "ttfb_ms": 16.775,
+   "values_per_s": 5954851,
+   "mb_per_s": 124.2,
+   "peak_rss_added_kb": 57212
+  },
+  {
+   "encoder": "react",
+   "workload": "ints",
+   "values": 100001,
+   "bytes": 1329808,
+   "runs": 113,
+   "ms": 12.591,
+   "ttfb_ms": 12.553,
+   "values_per_s": 7942006,
+   "mb_per_s": 105.6,
+   "peak_rss_added_kb": 80148
+  },
+  {
+   "encoder": "wasm",
+   "workload": "ints",
+   "values": 100001,
+   "bytes": 1329808,
+   "runs": 156,
+   "ms": 9.714,
+   "ttfb_ms": 4.492,
+   "values_per_s": 10294222,
+   "mb_per_s": 136.9,
+   "peak_rss_added_kb": 2556
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "ints",
+   "values": 100001,
+   "bytes": 1329808,
+   "runs": 276,
+   "ms": 5.06,
+   "ttfb_ms": 5.05,
+   "values_per_s": 19762012,
+   "mb_per_s": 262.8,
+   "peak_rss_added_kb": 64164
+  },
+  {
+   "encoder": "react",
+   "workload": "escapes",
+   "values": 20001,
+   "bytes": 794093,
+   "runs": 128,
+   "ms": 11.383,
+   "ttfb_ms": 11.365,
+   "values_per_s": 1757069,
+   "mb_per_s": 69.8,
+   "peak_rss_added_kb": 61936
+  },
+  {
+   "encoder": "wasm",
+   "workload": "escapes",
+   "values": 20001,
+   "bytes": 794093,
+   "runs": 137,
+   "ms": 10.626,
+   "ttfb_ms": 8.324,
+   "values_per_s": 1882352,
+   "mb_per_s": 74.7,
+   "peak_rss_added_kb": 7172
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "escapes",
+   "values": 20001,
+   "bytes": 794093,
+   "runs": 519,
+   "ms": 2.663,
+   "ttfb_ms": 2.655,
+   "values_per_s": 7510981,
+   "mb_per_s": 298.2,
+   "peak_rss_added_kb": 64148
+  },
+  {
+   "encoder": "react",
+   "workload": "text",
+   "values": 201,
+   "bytes": 1072874,
+   "runs": 617,
+   "ms": 1.63,
+   "ttfb_ms": 1.409,
+   "values_per_s": 123349,
+   "mb_per_s": 658.4,
+   "peak_rss_added_kb": 105604
+  },
+  {
+   "encoder": "wasm",
+   "workload": "text",
+   "values": 201,
+   "bytes": 1072874,
+   "runs": 744,
+   "ms": 1.472,
+   "ttfb_ms": 0.899,
+   "values_per_s": 136582,
+   "mb_per_s": 729,
+   "peak_rss_added_kb": 95276
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "text",
+   "values": 201,
+   "bytes": 1072874,
+   "runs": 1496,
+   "ms": 0.781,
+   "ttfb_ms": 0.772,
+   "values_per_s": 257440,
+   "mb_per_s": 1374.1,
+   "peak_rss_added_kb": 67336
+  },
+  {
+   "encoder": "react",
+   "workload": "prose",
+   "values": 20001,
+   "bytes": 3607167,
+   "runs": 133,
+   "ms": 11.297,
+   "ttfb_ms": 11.285,
+   "values_per_s": 1770475,
+   "mb_per_s": 319.3,
+   "peak_rss_added_kb": 55600
+  },
+  {
+   "encoder": "wasm",
+   "workload": "prose",
+   "values": 20001,
+   "bytes": 3607167,
+   "runs": 132,
+   "ms": 8.87,
+   "ttfb_ms": 6.452,
+   "values_per_s": 2254778,
+   "mb_per_s": 406.6,
+   "peak_rss_added_kb": 23196
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "prose",
+   "values": 20001,
+   "bytes": 3607167,
+   "runs": 282,
+   "ms": 5.201,
+   "ttfb_ms": 5.185,
+   "values_per_s": 3845551,
+   "mb_per_s": 693.5,
+   "peak_rss_added_kb": 56716
+  },
+  {
+   "encoder": "react",
+   "workload": "deep",
+   "values": 122001,
+   "bytes": 488894,
+   "runs": 12,
+   "ms": 134.796,
+   "ttfb_ms": 134.766,
+   "values_per_s": 905076,
+   "mb_per_s": 3.6,
+   "peak_rss_added_kb": 329352
+  },
+  {
+   "encoder": "wasm",
+   "workload": "deep",
+   "values": 122001,
+   "bytes": 488894,
+   "runs": 40,
+   "ms": 36.295,
+   "ttfb_ms": 33.622,
+   "values_per_s": 3361337,
+   "mb_per_s": 13.5,
+   "peak_rss_added_kb": 82488
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "deep",
+   "values": 122001,
+   "bytes": 488894,
+   "runs": 310,
+   "ms": 4.096,
+   "ttfb_ms": 4.074,
+   "values_per_s": 29786804,
+   "mb_per_s": 119.4,
+   "peak_rss_added_kb": 66980
+  },
+  {
+   "encoder": "react",
+   "workload": "wide",
+   "values": 20001,
+   "bytes": 362484,
+   "runs": 96,
+   "ms": 14.85,
+   "ttfb_ms": 14.841,
+   "values_per_s": 1346870,
+   "mb_per_s": 24.4,
+   "peak_rss_added_kb": 10024
+  },
+  {
+   "encoder": "wasm",
+   "workload": "wide",
+   "values": 20001,
+   "bytes": 362484,
+   "runs": 95,
+   "ms": 15.027,
+   "ttfb_ms": 13.557,
+   "values_per_s": 1331048,
+   "mb_per_s": 24.1,
+   "peak_rss_added_kb": 114748
+  },
+  {
+   "encoder": "wasm-arena",
+   "workload": "wide",
+   "values": 20001,
+   "bytes": 362484,
+   "runs": 632,
+   "ms": 1.973,
+   "ttfb_ms": 1.967,
+   "values_per_s": 10134945,
+   "mb_per_s": 183.7,
+   "peak_rss_added_kb": 77252
+  }
+ ]
+}
