@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay the $lit leaf proof and its negative control. See impl/wasm/README.md."""
-import hashlib
+import argparse
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -12,7 +13,10 @@ PKG = HERE.parents[1]
 ILK = PKG.parents[1] / "ilk"
 LEAN = ILK / "lean"
 LISTING = PKG / "impl/wasm/encode.ilk.wasm.htm"
+RECEIPT = PKG / "ref/results/wasm-lit.json"
 sys.path[:0] = [str(ILK), str(ILK / "mc")]
+import labels
+import prove as driver
 import subset_gate
 import wasm
 import wasmgate
@@ -75,17 +79,40 @@ def controls(original):
             raise ValueError("probe changed the body")
         result = subprocess.check_output(["node", "-e", """
           const m = new WebAssembly.Module(require('fs').readFileSync(0));
-          console.log(new WebAssembly.Instance(m).exports.lit(100, 200, 3));
+          const {lit, memory} = new WebAssembly.Instance(m).exports;
+          const table = Array.from(new Uint8Array(memory.buffer, 288, 59));
+          console.log(JSON.stringify([lit(100, 200, 3), table]));
         """], input=probe)
-        if int(result) != expected:
-            raise ValueError("unexpected $lit result")
+        if json.loads(result) != [expected, list(literals(module))]:
+            raise ValueError("unexpected $lit result or initialized table")
     return mutant
 
 
+def inputs(module):
+    files = [Path(__file__).resolve(), HERE / "Lit.lean", PKG / "laws/_flight.ilk.lean",
+             ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
+    return {**labels.shared_inputs(), "module": labels.sha(module),
+            **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--status", action="store_true", help="compare receipt inputs only; no proof replay")
+    opts = parser.parse_args()
     module = wasmgate.check(LISTING)
+    key = inputs(module)
+    if opts.status:
+        saved = json.loads(RECEIPT.read_text())["inputs"]
+        changed = sorted(k for k in key.keys() | saved.keys() if key.get(k) != saved.get(k))
+        if changed:
+            raise SystemExit("stale $lit receipt: " + ", ".join(changed))
+        print("$lit receipt inputs match; Lean not run. No encoder proof.")
+        return
     mutant = controls(module)
     subset = subset_gate.load_subset()
+    findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
+    if findings:
+        raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
@@ -107,6 +134,7 @@ def main():
         if data == module:
             if p.returncode or subset_gate.audit_axioms(p.stdout, names, subset):
                 raise RuntimeError(p.stdout[:3000])
+            audit = [line for line in p.stdout.splitlines() if line.startswith("'Lit.")]
             print(p.stdout.strip())
         else:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
@@ -116,7 +144,14 @@ def main():
                     rf"LitCheck\.lean:{witness}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected witness rejection: " + p.stdout[:1000])
     offset, body = leaf(module)
-    print(wasmgate.identity(module), hashlib.sha256(module).hexdigest(), offset, body.hex())
+    if inputs(wasmgate.check(LISTING)) != key:
+        raise RuntimeError("inputs changed during proof replay")
+    receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
+               "scope": "function 6 ($lit) only; no encoder proof", "offset": offset, "body": body.hex(),
+               "audit": audit, "mutant": {"sha256": labels.sha(mutant), "edit": "i32.add -> i32.sub",
+                                           "node": [103, 97], "rejected": "Lit.witness"}}
+    RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(wasmgate.identity(module), key["module"], offset, body.hex())
     print("$lit witness: 103; mutant: 97, rejected. No encoder proof.")
 
 
