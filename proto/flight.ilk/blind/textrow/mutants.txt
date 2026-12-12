@@ -1,0 +1,201 @@
+# textrow: eight plausible mutants
+
+Each one is a small edit to the listing in BRIEF.md that still assembles. Every one gives a wrong return value for
+at least one valid WTF-8 input that meets the contract. Line numbers refer to the listing as it appears in BRIEF.md.
+
+Kinds covered: boundary off-by-one (1, 2, 8), byte or encoding class (4, 5, 6, 7), wrong constant (3, 5, 6).
+
+---
+
+## 1. Entry threshold: `lo` vs `ls` (boundary)
+
+Before (line 22):
+```
+cmp x1, #1024
+b.cc L13
+```
+After:
+```
+cmp x1, #1024
+b.ls L13
+```
+
+**Why someone would write it:** the AArch64 unsigned condition names (`lo`/`cc`, `ls`, `hs`/`cs`, `hi`) are easy to
+mix up. Someone who reads the early exit as "length is too small" can pick `ls` ("lower or same") without noticing it
+also catches equality. The comment, "under 1024 bytes a string is under 1024 units", seems to back it up.
+
+**What goes wrong:** a string of exactly 1024 bytes returns 0 before any counting happens. `List.replicate 1024 120`
+(1024 × `x`, 1024 units, a text row in `ex_text_row`) returns 0 instead of 1. Only n = 1024 is affected. That value is
+one of the four lengths in the rand law, so the test catches it, but a reviewer reading the code probably won't.
+
+---
+
+## 2. Lane-sum loop stops at 15 (boundary)
+
+Before (line 124):
+```
+cmp x5, #16
+b.cc L11
+```
+After:
+```
+cmp x5, #15
+b.cc L11
+```
+
+**Why someone would write it:** "the lanes are 0..15, so the last index is 15" mixes up the last index with the
+count. A reviewer sees a 15 next to 16-byte vectors and assumes it is correct.
+
+**What goes wrong:** lane 15 of both counters is never added. That lane holds every byte at offset ≡ 15 (mod 16)
+inside the SIMD part. A continuation byte there is no longer subtracted, so units are overcounted. A 4-byte lead
+there is no longer added, so units are undercounted. Example: 14 × `x`, then `é` (C3 A9) at bytes 14–15, then
+`x` up to n = 1024. That is 1023 units, so the right answer is 0. The A9 sits in lane 15 and gets dropped, so the
+mutant computes 1024 and returns 1. All-ASCII strings are unaffected, which is why it can get through a quick test.
+
+---
+
+## 3. "At least 1024 units" shortcut at 2048 instead of 3072 (wrong constant)
+
+Before (line 67):
+```
+mov x6, #3072
+```
+After:
+```
+mov x6, #2048
+```
+
+**Why someone would write it:** the reasoning goes "the widest case is a 4-byte character, which is 2 units, so at
+most 2 bytes per unit, so 2048 bytes guarantees 1024 units". That forgets the 3-byte BMP characters: 3 bytes for
+1 unit. 2048 is also a rounder, more familiar number than 3072.
+
+**What goes wrong:** every well-formed string with 2048 ≤ n < 3072 bytes returns 1 without being counted. Example:
+700 × `€` (E2 82 AC) = 2100 bytes is 700 units, so the right answer is 0, but the mutant returns 1. CJK-heavy text
+of that size is the realistic trigger. Inputs at n = 3071 in the rand law can also expose it.
+
+---
+
+## 4. Surrogate test only catches high surrogates (encoding)
+
+Before (line 62):
+```
+and w8, w8, #0xe0
+cmp w8, #160
+```
+After:
+```
+and w8, w8, #0xf0
+cmp w8, #160
+```
+
+**Why someone would write it:** high surrogates D800–DBFF are ED A0..AF, and that's the half people remember
+because it starts a pair. Someone who thinks "a lone surrogate is an unpaired *lead*" masks with 0xF0 to match
+"A_" exactly, or "tightens" a mask that looks over-broad.
+
+**What goes wrong:** lone low surrogates DC00–DFFF (ED B0..BF) are no longer detected. Example: 1024 × `x` followed
+by ED B0 80 (lone U+DC00). That is 1027 bytes and 1025 units, not well-formed, so the right answer is 0. The mutant
+returns 1. The law's own quote example `[237, 191, 191]` (lone U+DFFF) is this class. Lone high surrogates still
+work, so the `ex_text_row` surrogate case (ED A0 80) still passes.
+
+---
+
+## 5. 4-byte lead mask `0xF0` → `0xE0` (encoding / wrong constant)
+
+Before (line 77):
+```
+mov w6, #240
+```
+After:
+```
+mov w6, #224
+```
+
+**Why someone would write it:** 0xE0 and 0xF0 are the two lead-byte thresholds and they sit next to each other in
+every UTF-8 table. "Leads from 1110xxxx up are the wide ones" is an easy slip. The scalar tail (lines 102–103)
+still says 0xf0, so the two paths disagree, but they are far apart in the code.
+
+**What goes wrong:** in the SIMD part, `(b & 0xE0) == 0xE0` matches 3-byte leads (E0..EF) as well as 4-byte leads.
+Each BMP character from U+0800 up then counts as 2 units. Example: 512 × `€` = 1536 bytes, 512 units, so the right
+answer is 0. The mutant counts 1024 and returns 1. If the 3-byte characters all fall in the scalar tail, the result
+is still right, so short tests that only exercise the tail miss it.
+
+---
+
+## 6. `0xED` transposed to `0xDE` in the SIMD scan (wrong constant / encoding)
+
+Before (line 26):
+```
+mov w6, #237
+```
+After:
+```
+mov w6, #222
+```
+
+**Why someone would write it:** someone converting 0xED to decimal by hand, or retyping it as `#0xde`, transposes
+the two hex digits. The scalar tail at line 52 still compares with 237, and that comparison is the one a reviewer
+checks against the comment "A lone surrogate is ED A0..BF".
+
+**What goes wrong:** both directions break.
+- *Missed surrogate:* an ED in the 16-byte SIMD blocks is never found. Example: ED A0 80 + 1024 × `x` (1027 bytes,
+  1025 units, lone U+D800). The right answer is 0, but the mutant returns 1. Only surrogates in the last n mod 16
+  bytes are still caught.
+- *False positive:* DE is a 2-byte lead. DE A0..DE BF is Thaana U+07A0..07BF, which ANDs with 0xE0 to 0xA0. Example:
+  1024 × `x` + `ޠ` (DE A0). That is well-formed with 1025 units, so the right answer is 1. The mutant returns 0.
+
+---
+
+## 7. Missing `rbit` before `clz` (byte order in the match mask)
+
+Before (lines 41–45):
+```
+// rbit x8, x8: not in the A64 table (.inst)
+L2:
+.inst 0xdac00108
+// clz x8, x8: not in the A64 table (.inst)
+.inst 0xdac01108
+```
+After:
+```
+L2:
+// clz x8, x8: not in the A64 table (.inst)
+.inst 0xdac01108
+```
+
+**Why someone would write it:** in the listing, the `rbit` comment sits *above* the `L2:` label, cut off from its
+instruction. That makes it look like stray text. Someone tidying up deletes the comment and the opaque `.inst` under
+the label. Others port the idiom from code where a count-leading-zeros was correct, or forget that lane 0 is in the
+low bits of the little-endian `fmov`.
+
+**What goes wrong:** without the reverse, `clz` counts from lane 15 downward, so a match in lane k gives offset
+15 − k. Example: `xx` + ED A0 80 + 1022 × `x` (1027 bytes, 1025 units, lone surrogate, right answer 0). The ED is in
+lane 2. The mutant jumps to offset 13, checks byte 14 (`x`), and resumes scanning past the ED, so it returns 1. If
+k < 8, the jump lands past the ED and it is skipped at once. If k ≥ 8, the jump lands before it, and the rescan
+reaches the same ED at a lower lane until it overshoots. So a lone ED in a SIMD block is effectively never caught.
+Only surrogates in the scalar tail, or a block that happens to contain a second ED, still work.
+
+---
+
+## 8. Scalar tail skips the 4-byte lead check on non-continuation bytes (boundary / tail)
+
+Before (line 99):
+```
+cmp w6, #128
+b.ne L8
+```
+After:
+```
+cmp w6, #128
+b.ne L9
+```
+
+**Why someone would write it:** this reads like an if / else-if: "if it's not a continuation byte, go on to the next
+byte". But the 4-byte-lead test is meant to run for *every* byte, and a lead byte is by definition not a
+continuation. With `L8` and `L9` both just a few lines down, the wrong label gets through review.
+
+**What goes wrong:** 4-byte leads in the last n mod 16 bytes are never counted, so every astral character whose lead
+byte is in the tail is undercounted by 1 unit. Example: SIMD part = 1020 × `x` + `é` + `é` (1024 bytes, 1022 units),
+then one emoji F0 9F 98 80 in the tail. n = 1028, 1024 units, a text row, so the right answer is 1. The mutant counts
+1023 and returns 0. Lengths that are multiples of 16 have no tail and aren't affected. That includes the all-emoji
+examples in `ex_text_row`: 2048 bytes is all SIMD. The 2045-byte case loses 3 leads in its tail, but it is already
+under 1024 units (1023 → 1020), so the answer stays 0.
