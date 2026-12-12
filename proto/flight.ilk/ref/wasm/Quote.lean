@@ -194,8 +194,7 @@ def arena (b : Row) : Row :=
   let n := b.length.toUInt8
   [70,76,84,49,1,0,0,0,n,0,0,0,0,0,0,0,4,0,0,0,n,0,0,0,0,0,0,0,0,0,0,0] ++ b
 
-def stream (b : Row) (writes : List (Nat × Nat)) : Bool :=
-  let a := arena b
+def exported (a : Row) (stores : Nat → List (Nat × Nat)) : Bool :=
   let expected := Flight.encode a
   let size := BitVec.ofNat 32 a.length
   let base := (Flat.outputBase size).toNat
@@ -207,8 +206,7 @@ def stream (b : Row) (writes : List (Nat × Nat)) : Bool :=
       match invoke encoder 5 [] t 1600 with
       | (.done [.i32 n] u, log) =>
         n.toNat == expected.length &&
-        log.map (fun w => (w.addr,w.len)) ==
-          ([(base,2)] ++ writes.map (fun w => (base+2+w.1,w.2)) ++ [(base+expected.length-1,1)]) &&
+        log.map (fun w => (w.addr,w.len)) == stores base &&
         match invoke encoder 2 [] u 4 with
         | (.done [.i32 addr] v, []) =>
           addr.toNat == base &&
@@ -221,8 +219,25 @@ def stream (b : Row) (writes : List (Nat × Nat)) : Bool :=
     | _ => false
   | _ => false
 
+def stream (b : Row) (writes : List (Nat × Nat)) :=
+  exported (arena b) (fun base => [(base,2)] ++ writes.map (fun w => (base+2+w.1,w.2)) ++
+    [(base+(Flight.encode (arena b)).length-1,1)])
+
+theorem rootEmpty : stream [] [(0,2),(1,1)] = true := by decide +kernel
 theorem rootDollar : stream [36,34] [(0,2),(2,1),(3,2),(5,1)] = true := by decide +kernel
 theorem rootSIMD : stream (List.replicate 15 65 ++ [237,191,191])
     [(0,2),(1,16),(16,4),(19,1),(20,1),(21,1),(22,1)] = true := by decide +kernel
+
+-- Same heap slice as key and value. Only the value doubles the leading dollar.
+def object : Row :=
+  [70,76,84,49,3,0,0,0,2,0,0,0,0,0,0,0,
+   6,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,
+   8,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,
+   4,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,36,34]
+
+theorem keyValue : exported object (fun b =>
+    [(b,2),(b+2,1),(11264,4),(11268,2),(11269,1),
+     (b+3,2),(b+4,1),(b+5,2),(b+7,1),(b+8,1),
+     (b+9,2),(b+11,1),(b+12,2),(b+14,1),(11264,4),(b+15,1),(b+16,1)]) = true := by decide +kernel
 
 end Quote

@@ -296,6 +296,70 @@ def array_cases(original):
     return cases
 
 
+def string_cases(original):
+    # Values, not keys. Count JS units independently of the encoded byte length.
+    cases = [("A", n) for n in (0, 15, 16, 17, 1023, 1024, 1025)]
+    cases += [(c, n) for c in ("€", "😀") for n in (511, 512, 1023, 1024)]
+    cases += [("ed", n) for n in (15, 1023, 3068, 3069, 11000)]
+    cases += [('$"\\\n\x1f', 3), ("3072-edge", 2), ("3072-edge", 3), ("3072-edge", 4)]
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const results = [];
+      for (const [c, n] of JSON.parse(process.argv[1])) {
+        const lone = c === 'ed';
+        const str = lone ? 'A'.repeat(n) + '\ud800' :
+                    c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
+        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from([237,160,128])])
+                           : Buffer.from(str);
+        const text = !lone && str.length >= 1024;
+        const expected = text ? `1:T${bytes.length.toString(16)},${str}0:"$1"\n`
+                              : '0:' + JSON.stringify((str.startsWith('$') ? '$' : '') + str) + '\n';
+        for (const chunk of [1, 0xffffffff]) {
+          const {prepare,start,next,out,memory} = new WebAssembly.Instance(m).exports;
+          const a = prepare(32+bytes.length);
+          const v = new DataView(memory.buffer,a);
+          v.setUint32(0,0x31544c46,true);
+          v.setUint32(4,1,true);
+          v.setUint32(8,bytes.length,true);
+          v.setUint8(16,4);
+          v.setUint32(20,bytes.length,true);
+          new Uint8Array(memory.buffer,a+32,bytes.length).set(bytes);
+          if (start(chunk)) throw Error('start');
+          const pieces = [];
+          for (let i=0;i<4;++i) {
+            const len = next();
+            if (!len) break;
+            pieces.push(Buffer.from(new Uint8Array(memory.buffer,out(),len)));
+          }
+          if (pieces.length === 4) throw Error('no zero');
+          results.push([bytes.length,str.length,chunk,pieces.map(p=>p.length),
+                        Buffer.concat(pieces).equals(Buffer.from(expected))]);
+        }
+      }
+      console.log(JSON.stringify(results));
+    """
+    def run(data, inputs):
+        return json.loads(subprocess.check_output(
+            ["node", "-e", probe, json.dumps(inputs)], input=data))
+
+    rows = run(original, cases)
+    if len(rows) != 2 * len(cases) or not all(r[-1] for r in rows):
+        raise ValueError(f"string mismatch: {[r for r in rows if not r[-1]]}")
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i32.lt_u (local.get $len) (i32.const 1024))"
+    if source.count(old) != 1:
+        raise ValueError(old)
+    mutant = wat(source.replace(old, old.replace("1024", "1025")))
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    start, code = callers(original)["textrow"]
+    changed = run(mutant, [("A", 1024)])
+    if not start <= off < start + len(code) or any(r[-1] for r in changed):
+        raise ValueError("expected textrow threshold mismatch")
+    return {"cases": cases, "columns": ["bytes", "units", "chunk", "pieces", "exact"], "rows": rows,
+            "node_mutant": {"sha256": labels.sha(mutant), "offset": off,
+                            "edit": "byte shortcut 1024 -> 1025", "rows": changed}}
+
+
 def quote_controls(original, quoting, subset):
     # Replay only the named witness, and prove the changed observation too.
     source = LISTING.with_name("encode.wat").read_text()
@@ -404,6 +468,7 @@ def main():
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
     arrays = array_cases(module)
+    strings = string_cases(module)
     subset = subset_gate.load_subset()
     findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
     if findings:
@@ -485,13 +550,15 @@ def main():
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
-                         "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
+                          "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
+                          "short root dispatch through quote entry; finite quote and string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
                 "audit": audit,
                 "quote_mutants": quote_mutants,
+                "string_node_cases": strings,
                "array_node_cases": arrays,
                "array_mutant": count_control,
                "resume_mutant": cursor_control,
