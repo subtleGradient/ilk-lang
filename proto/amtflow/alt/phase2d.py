@@ -526,7 +526,7 @@ def checks(device):
         def vort(cx, cy, s):
             r = np.hypot(X - cx, Y - cy)
             return np.tanh(r / (math.sqrt(2) * xi)) * np.exp(1j * s * np.arctan2(Y - cy, X - cx))
-        psi0 = vort(4, 8, 1) * vort(12, 8, -1) * np.exp(1j * v_ * X / xi)
+        psi0 = vort(LBOX / 4, LBOX / 2, 1) * vort(3 * LBOX / 4, LBOX / 2, -1) * np.exp(1j * v_ * X / xi)
         psi = torch.tensor(psi0[None], dtype=sim.cdt, device=sim.dev)
         psi = sim.steps(psi, int(round(2.0 / dt)))
         rho = (psi.abs() ** 2).cpu().numpy()[0]
