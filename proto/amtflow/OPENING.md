@@ -2,7 +2,7 @@
 
 2026-12-12 · **PROPOSED / OURS**, not a derivation from AMT. Tom relayed that Binyamin has not yet worked out this transition. This is a candidate local matching condition and two falsifiable instrument predictions, not an assertion of novelty or a particle result.
 
-**Prediction:** in a smooth planar expansion, if an isolated point of zero pressure splits into two material surfaces, the empty width starts **quadratically** in elapsed time. An imposed velocity jump can instead open a gap **linearly**. Do not extrapolate one experiment to the other.
+**Update after testing: O1 alone fails for smooth onset with P ≥ 0.** The conditional quadratic width below is reproduced when tension is allowed, but a single cut cannot keep the surrounding liquid in its allowed domain. See the [finite-speed obstruction](OPENING-OBSTRUCTION.md). An imposed velocity jump can instead open a gap **linearly**. Do not extrapolate one experiment to the other.
 
 ## What we are adding
 
