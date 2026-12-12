@@ -85,3 +85,34 @@ columns follow t. Saved front tuples are (t,x,u,a); step j and label i
 identify the proposed crossing. Replay from a fresh remote scratch directory
 with `nice -n 15 python3 smooth_opening.py S > S.json` (or K). Exit 1
 includes unresolved cases; the JSON distinguishes stops from failed scores.
+
+## Face sign obstruction (follow-up, no change to frozen scores)
+
+For smooth one-sided fluid traces at positive time, Euler at a material
+face gives P_x = −ρ_b x″. The proposed initial rightward acceleration
+of the right face thus requires P_x(x_R⁺) → −ρ_b a_b g. On the left,
+P_x(x_L⁻) → +ρ_b a_b g. Both point **down in pressure into the fluid**:
+P(x_R+δ) and P(x_L−δ) are negative for sufficiently small δ > 0 at
+each sufficiently early positive time. These are post-split traces,
+not the zero gradient of the initial profile.
+
+Conversely P ≥ 0 with zero face pressure requires P_x(x_R⁺) ≥ 0 and
+P_x(x_L⁻) ≤ 0, hence D″ ≤ 0. From D(0) = D′(0) = 0 this precludes
+positive opening while those assumptions hold. This argument does not
+differentiate the little-o remainder. A smooth nonnegative-pressure
+single split with these material faces is incompatible with the proposed
+opening, not merely difficult to resolve.
+
+**Direct sign test.** On the signed control, record the last interior
+intersection before each right face arrival (i = 1−j). All 15,360 such
+pressures were negative. At each original sample time linearly interpolate
+the adjacent positions and pressures in time, then form P/(x−x_R) using
+the simultaneous Hermite face position. All 192 right secants were negative,
+and left ones positive by reflection. At N = 1024 and t = 1/1024,
+−P_x/(ρ_b a_b g) estimated this way ranged from 0.99193 to 0.99894.
+No acceleration or Euler gradient entered this measurement.
+
+Run `nice -n 15 python3 smooth_opening.py S sign` (or K) for
+[S sign data](shatter/receipts/smooth-sign-S.json) and
+[K sign data](shatter/receipts/smooth-sign-K.json). The original gap
+receipts use the instrument at `9af8301`.

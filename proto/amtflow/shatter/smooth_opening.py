@@ -16,7 +16,7 @@ class Unresolved(Exception):
     pass
 
 
-def gaps(law, g, k, n, *, signed):
+def gaps(law, g, k, n, *, signed, probes=None):
     """Row j follows C- from label j, intersecting C+ labels i=j-1,...,-j.
     Each node stores (time, position, velocity, sound speed).
     """
@@ -72,6 +72,8 @@ def gaps(law, g, k, n, *, signed):
                 if not (max(tl, tr) < t < math.inf and xl < x < xr):
                     raise ArithmeticError(f"intersection {t=} {x=} {tl=} {tr=} {xl=} {xr=}")
                 row.append((t, x, u, a))
+                if probes is not None and i == 1-j:
+                    probes.append((t, x, pressure))  # last interior node before the face
             old = row
             faces.append(row[-1])
         except (ArithmeticError, ValueError) as error:
@@ -103,6 +105,25 @@ def stop(domain, law, g, k, n, j, i, reason, old, row, faces):
     raise Unresolved(info)
 
 
+def sign_check(law, g, k, n):
+    probes = []
+    ds, _ = gaps(law, g, k, n, signed=True, probes=probes)
+    slopes = []
+    for t, gap in zip(TIMES, ds):
+        for j, ((t0, x0, p0), (t1, x1, p1)) in enumerate(zip(probes, probes[1:]), 1):
+            if t0 <= t <= t1:
+                z = (t-t0)/(t1-t0)
+                pressure = p0 + z*(p1-p0)
+                distance = x0 + z*(x1-x0) - gap/2
+                if not 0 < distance < math.inf:
+                    stop("probe", law, g, k, n, j, 1-j, f"{t=} {distance=}", probes, [], ds)
+                slopes.append(pressure/distance)
+                break
+        else:
+            stop("probe", law, g, k, n, n, 1-n, f"missing {t=}", probes, [], ds)
+    return dict(g=g, k=k, N=n, right_Px=slopes, max_adjacent_P=max(p for _, _, p in probes))
+
+
 def measure(law, g, k, signed):
     raw, minima, stops = [], [], []
     for n in GRIDS:
@@ -131,6 +152,12 @@ def measure(law, g, k, signed):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] in (["S", "sign"], ["K", "sign"]):
+        law = sys.argv[1]
+        rows = [sign_check(law, g, k, n) for g, k in CASES for n in GRIDS]
+        print(json.dumps(dict(source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                              law=law, domain="signed", t=TIMES, rows=rows), allow_nan=False))
+        sys.exit(0 if all(r["max_adjacent_P"] < 0 and max(r["right_Px"]) < 0 for r in rows) else 1)
     if sys.argv[1:] not in (["S"], ["K"]):
         raise SystemExit("Specify S or K")
     law = sys.argv[1]
