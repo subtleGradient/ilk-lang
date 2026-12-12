@@ -1,5 +1,5 @@
-== tosh job d20261211-222131-89f058, lane wasm-check: exited rc=0
-== tosh 2026-12-11 22:21:32: wasm-check$ bash -c eval\ \"\$\(tools/wasm-toolchain\ env\)\"\;\ python3\ ilk/mc/wasmcheck.py\ producers\ rows\ random\ 5000\ engines\ 2\>\&1 
+== tosh job d20261211-222554-f96c57, lane wasm-check: exited rc=0
+== tosh 2026-12-11 22:25:54: wasm-check$ bash -c eval\ \"\$\(tools/wasm-toolchain\ env\)\"\;\ python3\ ilk/mc/wasmcheck.py\ producers\ rows\ random\ 5000\ engines\ 2\>\&1 
 wasm-tools 1.264.0 (9929c14cf 2026-12-02) | wabt 1.0.42 | wasm-opt version 134 | clang version 23.1.6-wasi-sdk (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
 producers: every module the tools make for the hello program
   ok   ilk (the listing): 168 bytes, valid
@@ -34,14 +34,14 @@ rows: 201 rows, 0 disagree
 random: 5000 random modules, both ways
 random: 5000 modules, 0 disagree
 engines: the hello on V8 (Node, Chromium), SpiderMonkey and JavaScriptCore
-  ok   Node v26.13.0 (V8, node:wasi): 'Hello from WebAssembly machine code!\n(node:1596097) ExperimentalWarning: WASI is'
+  ok   Node v26.13.0 (V8, node:wasi): 'Hello from WebAssembly machine code!\n(node:1610897) ExperimentalWarning: WASI is'
   ok   SpiderMonkey JavaScript-C162.0 (js shell): 'Hello from WebAssembly machine code!'
   ok   JavaScriptCore (/usr/lib/webkit2gtk-4.1/jsc): 'Hello from WebAssembly machine code!'
   ok   Chromium 158.0.8127.107 Omarchy (headless, V8): 'Hello from WebAssembly machine code!'
-known: WABT 1.0.42 puts every custom section last, whatever its place says, and refuses `(before first)` and `(after func)`: its bytes are not compared for a module with a custom section before its last section
-known: WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, `block (type N)` as the short block type when type N has no params and at most one result, and no `else` when its branch is empty (wasm-tools writes what the text says): modules that differ only so are counted as agreeing
-known: wasm-tools print names a custom section after the data count section `(after <the section before>)`, which wasm-tools parse puts elsewhere; the listing writes `(before code)`: such modules are not compared in print
+known (2437 times): WABT 1.0.42 puts every custom section last, whatever its place says, and refuses `(before first)` and `(after func)`: its bytes are not compared for a module with a custom section before its last section
+known (241 times): WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, `block (type N)` as the short block type when type N has no params and at most one result, and no `else` when its branch is empty (wasm-tools writes what the text says): modules that differ only so are counted as agreeing
+known (71 times): wasm-tools print names a custom section after the data count section `(after <the section before>)`, which wasm-tools parse puts elsewhere; the listing writes `(before code)`: such modules are not compared in print
 wasmcheck: 0 disagreement(s)
-== 2026-12-11 22:24:56: exit 0
+== 2026-12-11 22:28:42: exit 0
 == files written by the job (first 40; --fetch brings them back):
 == ledger unchanged on tosh

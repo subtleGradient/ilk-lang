@@ -1,0 +1,16 @@
+== tosh job d20261211-221942-85d308, lane wasm-million: exited rc=0
+== tosh 2026-12-11 22:19:43: wasm-million$ bash -c cd\ ilk/mc\ \&\&\ time\ WASM_SEQS=1000000\ WASM_JOBS=4\ python3\ test_wasm.py\ 2\>\&1 
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 373.075s
+
+OK
+
+wasm random round trip: 1000000 sequences, 6065146 instructions, 0 failures
+
+real	6m13.617s
+user	0m1.017s
+sys	0m0.062s
+== 2026-12-11 22:25:57: exit 0
+== files written by the job (first 40; --fetch brings them back):
+== ledger unchanged on tosh
