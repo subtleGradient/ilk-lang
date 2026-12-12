@@ -1,7 +1,7 @@
 ---
 id: task-shatter-graze
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -9,3 +9,7 @@ blocked_by: []
 
 Freeze [GRAZE](../proto/amtflow/GRAZE.md), screen on cake, run the
 preselected refinement, inspect matched angular support and save replay.
+
+[Results](../proto/amtflow/GRAZE-RESULTS.md) and [receipt](../proto/amtflow/shatter/graze.json).
+Eleven arms. True subthreshold vacuum but no combined qualifying
+track. No proof that speed alone precludes balance. Saved wide replay.
