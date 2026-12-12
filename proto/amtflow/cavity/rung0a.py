@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rung 0a: the code against known answers, before anything is claimed about his medium.
 
-    python cavity/rung0a.py        -> receipts/rung0a.json
+    python cavity/rung0a.py --regularized        -> receipts/diagnostic/rung0a.json
 
 1 Kelvin's hollow vortex: the wall sits where U^2/2 = P; it rings about that radius at U/(a sqrt(ln(R/a))).   2 Kelvin's bending modes
 (U/a)(m +- sqrt m).   3 Rayleigh: an empty sphere closes in 0.915 R sqrt(rho/P); an empty cylinder against its own quadrature.
@@ -10,14 +10,15 @@
 7 Angular momentum and energy books.   Non-dimensional values are used in 5-7, not his."""
 import json
 import math
-from pathlib import Path
 
 import numpy as np
 from scipy.integrate import quad, solve_ivp
 from scipy.special import j1
 
 from radial import *  # noqa
+from historical import REPLAY, replay_args
 
+replay_args()
 out = {}
 
 
@@ -85,6 +86,5 @@ for kind in ("alm", "ucm"):
         s = Line(1.0, lambda r: 1.0, mu=0.3, tr=2.0, p_out=0.7, kind=kind, rout=40.0, N=N, n0=n0); s.run(10.0, 10.0, lambda s: None)
         b.append(abs((sum(s.energy().values()) + s.lost + s.out) / s.E0 - 1))
     note(f"energy books, {kind}", b[1] < 1e-3 and b[1] < b[0], error=[float(x) for x in b], radius=s.a)
-(Path(__file__).parent / "receipts").mkdir(exist_ok=True)
-(Path(__file__).parent / "receipts" / "rung0a.json").write_text(json.dumps(out, indent=1) + "\n")
+(REPLAY / "rung0a.json").write_text(json.dumps(out, indent=1) + "\n")
 print("all pass" if all(v["ok"] for v in out.values()) else "SOME FAIL")

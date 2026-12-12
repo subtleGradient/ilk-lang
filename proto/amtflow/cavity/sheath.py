@@ -2,7 +2,7 @@
 """Paper check of the sheath survivor on closed loops (CAVITY-LEDGER.md, CA-5). Where does Gamma = h/M, read as a flow of material,
 yield his medium around a ring and around his n and p trefoils?
 
-    python cavity/sheath.py         -> receipts/sheath.json
+    python cavity/sheath.py --regularized         -> receipts/diagnostic/sheath.json
 
 Velocity: Biot-Savart of the centre line, u = Gamma/4pi sum T ds x (x - X)/|x - X|^3 (2000 points; the nearest medium is r_t away, far
 more than ds). Medium only where the distance to the centre line exceeds r_t. alpha_s^2: (i) 1 - |u|^2/v_s^2; (ii) 1 - u_par^2/c^2 - u_perp^2/v_s^2
@@ -20,6 +20,7 @@ from scipy.signal import argrelmin
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent)]
 import nucleon as NU  # noqa: E402
+from historical import REPLAY, replay_args
 
 C, VS = 1.0, NU.VS
 
@@ -99,6 +100,7 @@ def run(name, X, Gam, rt, Rmax):
 
 
 if __name__ == "__main__":
+    replay_args()
     out = dict(line_yield_radius=check_line(), knots=[])
     Ln = NU.L_N if hasattr(NU, "L_N") else 8.1083
     for k in ("n", "p"):
@@ -106,7 +108,7 @@ if __name__ == "__main__":
         out["knots"].append(run(k, X, ic["Gamma"], NU.r_t(ic["M"]), Rm))
     R = Ln / (2 * math.pi); th = np.linspace(0, 2 * math.pi, 2000, endpoint=False)
     out["knots"].append(run("ring", np.stack([R * np.cos(th), R * np.sin(th), 0 * th], 1), 2 * math.pi * NU.HBARC / NU.M_N, NU.r_t(NU.M_N), R))
-    (HERE / "receipts" / "sheath.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+    (REPLAY / "sheath.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
 
 
 def reverdict(path):
@@ -120,5 +122,6 @@ def reverdict(path):
             if f"reading_{v}" in o:
                 s1 = all(len(q["unyielded_fraction"]) > k and q["unyielded_fraction"][k] > 0 for q in nc)
                 o[f"verdict_{v}"] = "contact only: decides nothing" if not nc else "dies" if not s1 else "lives"
-    Path(path).write_text(json.dumps(d, indent=1, default=float) + "\n")
+    REPLAY.mkdir(parents=True, exist_ok=True)
+    (REPLAY / Path(path).name).write_text(json.dumps(d, indent=1, default=float) + "\n")
     return d

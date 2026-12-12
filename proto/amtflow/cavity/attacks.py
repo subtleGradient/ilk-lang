@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Attacks 1 to 3 of READINGS.md; pass marks in CAVITY-LEDGER.md, amendment CA-3.
 
-    python cavity/attacks.py twist                 1: a frozen twist, no flow
-    python cavity/attacks.py inside [PROCS]        2: a wave trapped inside a sphere of radius r_c, his medium as the wall
-    python cavity/attacks.py norelax [PROCS]       3: no relaxation, rung 0b's cases and rung 0w's declared modes"""
+    python cavity/attacks.py --regularized twist                 1: a frozen twist, no flow
+    python cavity/attacks.py --regularized inside [PROCS]        2: a wave trapped inside a sphere of radius r_c, his medium as the wall
+    python cavity/attacks.py --regularized norelax [PROCS]       3: no relaxation, rung 0b's cases and rung 0w's declared modes"""
+from functools import partial
 import json
 import math
 import multiprocessing as mp
@@ -19,12 +20,11 @@ sys.path.insert(0, str(HERE))
 import rung0b as B  # noqa: E402
 import rung0w as W  # noqa: E402
 from radial import *  # noqa: E402
-
-REC = HERE / "receipts"
+from historical import REPLAY as REC, replay_args
 
 
 def put(name, o):
-    REC.mkdir(exist_ok=True); (REC / name).write_text(json.dumps(o, indent=0, default=float) + "\n")
+    REC.mkdir(parents=True, exist_ok=True); (REC / name).write_text(json.dumps(o, indent=0, default=float) + "\n")
 
 
 # ------------------------------------------------------------------------------------------------- 1
@@ -152,11 +152,12 @@ def norelax(procs):
                 r = sorted(((x[2], m["kind"], m["n"], m["window"], round(x[0], 3)) for m in M if m["profile"] == q and m["em"] == em for x in m["roots"]), reverse=True); print(q, "em" if em else "", "roots", len(r), "best", r[:4], flush=True)
         print("strip count disagrees:", [m for m in M if abs(m["strip_count"] - m["strip_zeros"] + m["strip_poles"]) > 0.1], flush=True)
         out = []
-        for i, r in enumerate(p.imap_unordered(B.work, J)):
+        for i, r in enumerate(p.imap_unordered(partial(B.work, regularized=True), J)):
             out.append(r); print(f"{i + 1}/{len(J)} {r['id']}  G(end) {r['G'][-1]:.4f}  half {B.half(r['tau'], r['G'])}  a x{r['radius'][-1] / r['radius'][0]:.3f}  books {r['books']:.1e} {r['dead'] or ''}", flush=True)
     B.save(out, "attack3-runs.jsonl")
 
 
 if __name__ == "__main__":
-    n = int(sys.argv[2]) if len(sys.argv) > 2 else 4
-    dict(twist=twist, inside=lambda: inside(n), norelax=lambda: norelax(n))[sys.argv[1]]()
+    args = replay_args()
+    n = int(args[1]) if len(args) > 1 else 4
+    dict(twist=twist, inside=lambda: inside(n), norelax=lambda: norelax(n))[args[0]]()

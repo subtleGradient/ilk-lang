@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rung 0w: waves around an empty cavity in his compressible medium. Complex eigenfrequencies by root finding (CAVITY-PREREG.md section 6, CA-1).
 
-    python cavity/rung0w.py check | run [PROCS] | table        units: r_c = c = rho_tau = 1, time dependence exp(-i w t)
+    python cavity/rung0w.py check | --regularized run [PROCS] | --regularized table
+    units: r_c = c = rho_tau = 1, time dependence exp(-i w t)
 
 Medium: K + 4 mu_s/3 = 1, mu_s = alpha, mu(w) = mu_s (-i w t_r)/(1 - i w t_r), t_r = r_e/c. Wall at r = 1 without traction, outgoing waves.
 Constant moduli: determinants of Hankel functions. Moduli times alpha_s^2(r): the traction matrix Z(r), traction = Z displacement, is carried
@@ -20,6 +21,7 @@ from scipy.special import hankel1e
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from radial import ALPHA, R_E, RC  # noqa: E402
+from historical import REPLAY, replay_args
 warnings.filterwarnings("ignore")
 
 TR = R_E / RC
@@ -178,12 +180,13 @@ def strip(a):
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]
+    args = sys.argv[1:] if sys.argv[1:] == ["check"] else replay_args()
+    cmd = args[0]
     if cmd == "strip":
         J = [(v, m, w) for v in VAR if "profile" in v for m in DECL for w in WIN]
-        with mp.get_context("spawn").Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 4) as p:
+        with mp.get_context("spawn").Pool(int(args[1]) if len(args) > 1 else 4) as p:
             R = [r for r in p.imap_unordered(strip, J) if r]
-        (HERE / "receipts" / "rung0w-strip.json").write_text(json.dumps(R, indent=0) + "\n")
+        (REPLAY / "rung0w-strip.json").write_text(json.dumps(R, indent=0) + "\n")
         print(len(R), "strips; modes with Q >= 10:", [r for r in R if any(q[2] >= 10 for q in r["zeros"])]); print("count disagrees:", [r for r in R if abs(r["count"] - len(r["zeros"]) + r["poles"]) > 0.1]); print("largest phase step", max(r["max_jump"] for r in R))
     if cmd == "check":                                                              # no window, no Q of his medium printed
         e = 0
@@ -205,16 +208,16 @@ if __name__ == "__main__":
         print("checks pass")
     if cmd == "run":
         J = [(v, m, w) for v in VAR for m in DECL + MORE for w in WIN]
-        with mp.get_context("spawn").Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 4) as p:
+        with mp.get_context("spawn").Pool(int(args[1]) if len(args) > 1 else 4) as p:
             R = []
             for i, r in enumerate(p.imap_unordered(job, J)):
                 if r:
                     r["declared"] = (r["kind"], r["n"]) in DECL; R.append(r)
                 if i % 60 == 0:
                     print(i, "/", len(J), flush=True)
-        (HERE / "receipts" / "rung0w.json").write_text(json.dumps(R, indent=0) + "\n")
+        (REPLAY / "rung0w.json").write_text(json.dumps(R, indent=0) + "\n")
     if cmd in ("run", "table"):
-        R = json.loads((HERE / "receipts" / "rung0w.json").read_text())
+        R = json.loads((REPLAY / "rung0w.json").read_text())
         bad = [r for r in R if "count" in r and abs(r["count"] - len(r["roots"])) > 0.1]
         print("windows where the count disagrees with the roots found:", len(bad), "of", sum("count" in r for r in R)); [print("  ", {k: v for k, v in r.items() if k != "roots"}, len(r["roots"])) for r in bad[:12]]
         for v in VAR:

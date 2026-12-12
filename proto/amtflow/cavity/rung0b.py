@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Rung 0b: every declared reading of CAVITY-PREREG.md section 3, its controls, and the classes of section 2.
 
-    python cavity/rung0b.py run [PROCS] [REGEX]       all runs (231 readings x 2 grids, face rules, driven walls, controls), streams to
-                                                      ~/amtflow-data/cavity/streams (the finer grid), series to receipts/0b-runs.jsonl
-    python cavity/rung0b.py long [PROCS]              continue what has G >= 0.5 at 100 tau0 to 2000 tau0
-    python cavity/rung0b.py table                     classes -> receipts/rung0b.json"""
+Historical diagnostic only. Outputs: ~/amtflow-data/cavity-diagnostic/streams and receipts/diagnostic/.
+    python cavity/rung0b.py --regularized run [PROCS] [REGEX]
+    python cavity/rung0b.py --regularized long [PROCS]
+    python cavity/rung0b.py --regularized table"""
+from functools import partial
 import json
 import math
 import multiprocessing as mp
@@ -19,9 +20,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent.parent / "amtstream")]
 from radial import *  # noqa: E402
+from historical import HOLD, REPLAY as REC, replay_args
 import amtstream as ams  # noqa: E402
 
-DATA, REC = Path("~/amtflow-data/cavity").expanduser(), HERE / "receipts"
+DATA = Path("~/amtflow-data/cavity-diagnostic").expanduser()
 L_N, RMAX_N = 8.1083, 0.7058652
 HIS = {"K", "T", "I", "N"}
 # name: (a0, G0 = r u_phi, hold, p_out, p_in, his)
@@ -66,14 +68,16 @@ def make(j):
                 wall=j.get("wall", "free"), u_wall=j.get("u_wall", 0.0), **{k: j[k] for k in ("mu", "tr") if k in j})
 
 
-def work(a):
+def work(a, *, regularized=False):
+    if regularized is not True:
+        raise PermissionError(HOLD)
     j, T, every, stream = a
     t0 = time.time(); s = make(j); rows = []; w = None
     if stream:
         import shutil
         shutil.rmtree(DATA / "streams" / j["id"], ignore_errors=True)
-        w = ams.Writer(DATA / "streams", label=j["id"], run_id=j["id"], series="cavity-rung0b", synthetic=False, solver="proto/amtflow/cavity/radial.py", device="cpu", t_units="fm/c",
-                       units=dict(length="fm", speed="c", density="1 (rho_tau)"), params=dict(j, tau0_fm_c=TAU0, prereg="CAVITY-PREREG.md", t_end_tau0=T),
+        w = ams.Writer(DATA / "streams", label=j["id"], run_id=j["id"], series="cavity-rung0b-diagnostic", synthetic=False, solver="proto/amtflow/cavity/radial.py", device="cpu", t_units="fm/c",
+                       units=dict(length="fm", speed="c", density="1 (rho_tau)"), params=dict(j, tau0_fm_c=TAU0, prereg="CAVITY-PREREG.md", t_end_tau0=T, smoke_only=True),
                        extra=dict(shells="a shell keeps its area from the wall m = (r^2 - a^2)/2; wall radius is scalar a"))
     def on(s):
         v = s.look(); v["tau"] = s.t / TAU0; rows.append(v)
@@ -87,7 +91,7 @@ def work(a):
         w.close("ok" if not s.dead else s.dead)
     G0 = rows[0]["L_wall"] or 1.0
     k = lambda n: [round(float(v[n]), 9) for v in rows]  # noqa: E731
-    return dict(j, dead=s.dead, steps=s.steps, wall_s=round(time.time() - t0, 1), T=T, commit=os.environ.get("AMTFLOW_COMMIT"), tau=k("tau"), G=[v["L_wall"] / G0 for v in rows], radius=k("a"), r_yield=k("r_yield"), J=k("J"),
+    return dict(j, scope="regularized diagnostic", dead=s.dead, steps=s.steps, wall_s=round(time.time() - t0, 1), T=T, commit=os.environ.get("AMTFLOW_COMMIT"), tau=k("tau"), G=[v["L_wall"] / G0 for v in rows], radius=k("a"), r_yield=k("r_yield"), J=k("J"),
                 **({"torque": k("torque"), "work": k("work")} if j["kind"] == "driven" else {}),
                 books=abs((sum(v for q, v in rows[-1].items() if q[:2] == "E_") + rows[-1]["lost"] + rows[-1]["out"] - rows[-1]["work"]) / s.E0 - 1) if s.E0 else None)
 
@@ -101,7 +105,10 @@ def half(tau, G):
     return None
 
 
-def classify(r, long=None):
+def classify(r, long=None, *, regularized=False):
+    """Historical labels for replay comparisons only, including the 1% radius stop."""
+    if regularized is not True:
+        raise PermissionError(HOLD)
     h, at = half(r["tau"], r["G"]), lambda x: r["G"][int(np.argmin(abs(np.array(r["tau"]) - x)))]
     if r["dead"] and "closed" in r["dead"]:
         return "fails", h if h is not None else r["tau"][-1], "cavity closes"
@@ -120,20 +127,25 @@ def classify(r, long=None):
 
 
 def save(rows, name):
-    REC.mkdir(exist_ok=True)
+    REC.mkdir(parents=True, exist_ok=True)
     with open(REC / name, "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
 
 
-def load(name):
-    return {r["id"]: r for r in map(json.loads, open(REC / name))} if (REC / name).exists() else {}
+def load(name, root=REC):
+    path = root / name
+    if not path.exists():
+        return {}
+    with path.open() as f:
+        return {r["id"]: r for r in map(json.loads, f)}
 
 
 if __name__ == "__main__":
-    cmd, procs = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    args = replay_args()
+    cmd, procs = args[0], int(args[1]) if len(args) > 1 else 4
     if cmd == "run":
-        J = [j for j in jobs() if len(sys.argv) < 4 or re.search(sys.argv[3], j["id"])]
+        J = [j for j in jobs() if len(args) < 3 or re.search(args[2], j["id"])]
         A = [(j, 100, 0.25, j["N"] == 1600 and j["kind"] == "reading" or j["kind"] in ("driven", "control")) for j in J]
         old = [r for r in load("part-run.jsonl").values() if r["dead"] != "blow-up"]
         A = [a for a in A if a[0]["id"] not in {r["id"] for r in old}]
@@ -147,9 +159,9 @@ if __name__ == "__main__":
             a[0]["G"] = G[a[0]["id"]]
         print(len(A), "continued", flush=True)
     if cmd in ("run", "long"):
-        out, t0 = (list(old) if cmd == "run" else []), time.time(); REC.mkdir(exist_ok=True)
+        out, t0 = (list(old) if cmd == "run" else []), time.time()
         with mp.get_context("spawn").Pool(procs) as p:
-            for i, r in enumerate(p.imap_unordered(work, sorted(A, key=lambda a: (a[0]["N"], a[0]["law"] in "SQI")))):
+            for i, r in enumerate(p.imap_unordered(partial(work, regularized=True), sorted(A, key=lambda a: (a[0]["N"], a[0]["law"] in "SQI")))):
                 out.append(r)
                 with open(REC / ("part-" + cmd + ".jsonl"), "a" if i or cmd == "run" else "w") as f:
                     f.write(json.dumps(r) + "\n")
@@ -157,11 +169,12 @@ if __name__ == "__main__":
                     print(f"{i + 1}/{len(A)} {time.time() - t0:.0f} s  {r['id']}  G(end) {r['G'][-1]:.3f}  a x{r['radius'][-1] / r['radius'][0]:.3f}  {r['dead'] or ''}", flush=True)
         save(out, "0b-runs.jsonl" if cmd == "run" else "0b-long.jsonl")
     if cmd == "table":
+        replay_class = partial(classify, regularized=True)
         R, Lg, T = load("0b-runs.jsonl"), load("0b-long.jsonl"), []
         for i, r in R.items():
             if r["kind"] == "reading" and r["N"] == 1600:
-                q = R[i.replace("N1600", "N800")]; cl = classify(r, Lg.get(q["id"])); c8 = classify(q, Lg.get(q["id"]))
-                fs = {f: classify(R[f"{i}.{f}"], Lg.get(f"{q['id']}.{f}"))[0] for f in ("min", "max") if f"{i}.{f}" in R}
+                q = R[i.replace("N1600", "N800")]; cl = replay_class(r, Lg.get(q["id"])); c8 = replay_class(q, Lg.get(q["id"]))
+                fs = {f: replay_class(R[f"{i}.{f}"], Lg.get(f"{q['id']}.{f}"))[0] for f in ("min", "max") if f"{i}.{f}" in R}
                 note = cl[2]
                 if c8[0] != cl[0] or (not r["dead"] and not q["dead"] and abs(r["G"][-1] - q["G"][-1]) > 0.02):
                     note += f" UNRESOLVED (800 shells: {c8[0]}, G {q['G'][-1]:.3f})"
@@ -171,7 +184,7 @@ if __name__ == "__main__":
         ctl = [{k: r.get(k) for k in ("id", "dead", "books")} | dict(half_tau0=half(r["tau"], r["G"]), G100=r["G"][-1], Gdev=max(abs(g - 1) for g in r["G"]), radius=r["radius"][-1] / r["radius"][0], t_end=r["tau"][-1]) for r in R.values() if r["kind"] == "control"]
         drv = [dict(id=r["id"], torque_end=r["torque"][-1], power_MeV_per_fm_per_tau0=r["torque"][-1] * VS / r["a"] * RHO * TAU0, work_100tau0_MeV_per_fm=r["work"][-1] * RHO,
                     tau0_to_spend_rest_energy=next((t for t, w in zip(r["tau"], r["work"]) if w * RHO * L_N >= M_N), None)) for r in R.values() if r["kind"] == "driven"]
-        (REC / "rung0b.json").write_text(json.dumps(dict(readings=T, controls=ctl, driven=drv), indent=1) + "\n")
+        (REC / "rung0b.json").write_text(json.dumps(dict(scope="regularized diagnostic", readings=T, controls=ctl, driven=drv), indent=1) + "\n")
         from collections import Counter
         print(Counter((t["cls"], "HIS-only" if t["his"] else "") for t in T))
         for c in CASES:

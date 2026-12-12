@@ -1,8 +1,8 @@
 """lines: the Python boundary of amtline.ilk, for sweeps of 1D radial runs (proto/amtflow/cavity/radial.py's Line).
 
     from amtline import lines
-    res = lines.run(jobs)                    # jobs: dicts as cavity/rung0b.py makes them -> one result per job, same order
-    res = lines.run_parallel(jobs, procs=8)  # the same over processes, each process batching its share
+    res = lines.run(jobs, regularized=True)                    # labelled diagnostic only
+    res = lines.run_parallel(jobs, procs=8, regularized=True)  # the same over processes
 
 A result is the series Line.look() gave at each record, plus `dead`, `steps`, and provenance: which tier ran (`tier`), the library's
 sha256 and whether that cell's evidence passed in the ledger at the current hash (`evidence`). It loads the libraries `ilk check` built
@@ -114,8 +114,9 @@ def _modes(job):
             ("free", "driven").index(job.get("wall", "free")), ("mean", "min", "max").index(job.get("face", "mean")), int(bool(job.get("R"))))
 
 
-def call(arrs, B, N, n0, R, modes, maxsteps, tier=None):
+def call(arrs, B, N, n0, R, modes, maxsteps, tier=None, *, regularized=None):
     """one call of the column on B runs; arrs = (phys, drv, cfl, tm, ro) flat arrays, taken as float64 and sent exactly; returns [B, R + 1, NF] float64"""
+    _gate(regularized)
     phys, drv, cfl, tm, ro = (trip(a) for a in arrs)
     rec = np.zeros((B * (R + 1) * NF, 2), np.int32)
     fn = _cell(tier)
@@ -156,7 +157,7 @@ def run(jobs, T=100.0, every=0.25, tau0=None, maxsteps=1_500_000, tier=None, bat
             rs = [recipe(jobs[i], Tj * tau0, ev * tau0) for i in part]
             arrs = (np.concatenate([r[0] for r in rs]), np.concatenate([r[1] for r in rs]), np.array([r[2] for r in rs]),
                     np.concatenate([r[3] for r in rs]), np.array([r[4] for r in rs]))
-            rec = call(arrs, len(part), N, N // 4, R, (law, hold, kind, wall, face, prof), ms, tier)
+            rec = call(arrs, len(part), N, N // 4, R, (law, hold, kind, wall, face, prof), ms, tier, regularized=regularized)
             for b, i in enumerate(part):
                 nrec = int(rec[b, R, 3])
                 d = {k: rec[b, :nrec, f].copy() for f, k in enumerate(FIELDS)}
@@ -164,7 +165,7 @@ def run(jobs, T=100.0, every=0.25, tau0=None, maxsteps=1_500_000, tier=None, bat
                 out[i] = d
     t = tier or bound_tier()
     for d in out:
-        d.update(tier=t, lib=library_sha(), evidence=ledger_status(t))
+        d.update(tier=t, lib=library_sha(), evidence=ledger_status(t), scope="regularized diagnostic")
     return out
 
 

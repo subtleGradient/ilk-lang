@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The whole of rung 0b (cavity/rung0b.py: 668 runs, 12.7 core-hours of numpy on 2026-12-11) through amtline's native tier, compared with the receipts.
 
-    python fast/rung0b_native.py [PROCS] [REGEX]
+    python fast/rung0b_native.py --regularized [PROCS] [REGEX]
 
 Prints wall time and throughput, then per job the worst relative difference between the stored series and the native one (G(tau), radius, J), and whether
-rung0b's own classifier gives the same class. Reads receipts/0b-runs.jsonl, writes nothing but receipts/native-0b.json."""
+rung0b's own classifier gives the same class. Reads frozen receipts/0b-runs.jsonl, writes receipts/native-0b-diagnostic.json."""
 import json, math, re, sys, time
 from pathlib import Path
 import numpy as np
@@ -12,11 +12,13 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent.parent / "amtline"), str(HERE.parent / "cavity"), str(HERE.parent.parent / "amtstream")]
 import lines, rung0b  # noqa: E402
 import radial as R  # noqa: E402
+from historical import FROZEN, replay_args
 
 if __name__ == "__main__":
-    procs = int(sys.argv[1]) if len(sys.argv) > 1 else 6
-    rx = sys.argv[2] if len(sys.argv) > 2 else ""
-    old = rung0b.load("0b-runs.jsonl")
+    args = replay_args()
+    procs = int(args[0]) if args else 6
+    rx = args[1] if len(args) > 1 else ""
+    old = rung0b.load("0b-runs.jsonl", root=FROZEN)
     J = [j for j in rung0b.jobs() if re.search(rx, j["id"]) and j["id"] in old]
     print(len(J), "jobs of", len(old), "stored; procs", procs, "tier", lines.bound_tier(), flush=True)
     t0 = time.time()
@@ -34,7 +36,7 @@ if __name__ == "__main__":
              (("G", G, o["G"]), ("radius", r["a"], o["radius"]), ("J", r["J"], o["J"]))}
         new = dict(o, dead=r["dead"], steps=r["steps"], tau=list(r["tau"]), G=list(G), radius=list(r["a"]), r_yield=list(r["r_yield"]), J=list(r["J"]))
         try:
-            c_old, c_new = rung0b.classify(o), rung0b.classify(new)
+            c_old, c_new = rung0b.classify(o, regularized=True), rung0b.classify(new, regularized=True)
         except Exception:  # noqa: BLE001
             c_old = c_new = None
         same += c_old is not None and c_old[0] == c_new[0]
@@ -46,4 +48,4 @@ if __name__ == "__main__":
     print(f"{len(rows)} jobs: {sum(x['dev'] < 1e-6 for x in rows)} within 1e-6 of the stored series, {sum(x['dev'] < 1e-3 for x in rows)} within 1e-3; same class {same}; "
           f"different death or record count {sum(x['dead'][0] != x['dead'][1] or x['n'][0] != x['n'][1] for x in rows)}")
     (HERE / "receipts").mkdir(exist_ok=True)
-    (HERE / "receipts" / "native-0b.json").write_text(json.dumps(dict(wall_s=wall, procs=procs, run_steps=steps, tier=lines.bound_tier(), lib=lines.library_sha(), jobs=rows, cpu_s=cpu, numpy_core_s=npy), indent=1, default=float) + "\n")
+    (HERE / "receipts" / "native-0b-diagnostic.json").write_text(json.dumps(dict(scope="regularized diagnostic", wall_s=wall, procs=procs, run_steps=steps, tier=lines.bound_tier(), lib=lines.library_sha(), jobs=rows, cpu_s=cpu, numpy_core_s=npy), indent=1, default=float) + "\n")

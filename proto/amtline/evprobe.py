@@ -16,7 +16,7 @@ for c in range(n):
     m = dict(law=int(rng.integers(7)), hold=int(rng.integers(3)), kind=int(rng.integers(2)), wall=int(rng.integers(2)), face=int(rng.integers(3)), prof=int(rng.integers(2)))
     phys = rng.uniform(lo, hi, B * 8).astype(np.float32); drv = rng.uniform(0.02, 0.4, B * 3).astype(np.float32); cfl = rng.uniform(0.2, 0.5, B).astype(np.float32)
     tm = rng.uniform(tlo, thi, B * 2).astype(np.float32); ro = rng.uniform(5, 15, B).astype(np.float32); R = 6
-    got = lines.call((phys, drv, cfl, tm, ro), B, N, N // 4, R, tuple(m.values()), 100000)
+    got = lines.call((phys, drv, cfl, tm, ro), B, N, N // 4, R, tuple(m.values()), 100000, regularized=True)
     want = hooks.k_lrun(*(np.asarray(x, np.float64) for x in (phys, drv, cfl, tm, ro)), B, N, N // 4, R, *m.values(), 100000).reshape(B, R + 1, 16)
     ph2 = phys.copy(); ph2[0::8] = np.nextafter(ph2[0::8], np.float32(1))
     want2 = hooks.k_lrun(*(np.asarray(x, np.float64) for x in (ph2, drv, cfl, tm, ro)), B, N, N // 4, R, *m.values(), 100000).reshape(B, R + 1, 16)
