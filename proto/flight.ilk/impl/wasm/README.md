@@ -247,23 +247,64 @@ nesting, strings and numbers remain outside the stream theorem. No general encod
 [Quote.lean](../../ref/wasm/Quote.lean) uses function 8 (`$textrow`) and function 9
 (`$quote`, 500 bytes at offset 1723). The [driver](../../ref/wasm/prove.py) checks signatures
 and locals, extracts active data at `[256,512)` in segment order and records the body hashes.
-Lean checks the decoded prefixes against instruction lists, keeping the actual remaining
-instructions. The standalone examples invoke the decoded body directly.
+Lean checks the full decoded `$quote` body against the generated instruction list and
+checks the short `$textrow` prefix while retaining the decoded suffix. The standalone
+examples invoke the decoded body directly.
 
 **Symbolic segments.** `Quote.enterQuote` starts in `next` at PC 137, tag 4, depth zero,
 with a valid cached limit, at most 65,536 pages and `pos + 6*len + 120 ≤ 2^32`.
 For `len < 1024` bytes, it composes `Flat.stringReserve`, the offset load, the early
 `$textrow` return and the leading-dollar test through `call 9` in `68 + ensureCost` steps.
-It assumes the offset field and the first source byte are readable, even at length zero
-because the checked code loads that byte unconditionally. The source uses Wasm i32
-addition; this segment alone does not establish that it denotes the intended heap slice.
+The offset field must be readable. PC 290 reads one byte even at length zero. For
+`src ≤ pos`, the **post-reservation** bound implies `src+1 ≤ pages*65536` even if the
+empty slice starts at the old memory end. `Quote.emptyDollar` proves the length guard
+suppresses the extra dollar for every loaded word, without a zero-padding assumption.
 
 With an arbitrary continuation, `Quote.beginLoop` checks the opening two-byte store
 (`"` and `$`) and cursor arithmetic in 15 steps. `Quote.cutover` proves the next six
 steps select PC 69 for fewer than 16 bytes, PC 21 otherwise, for ordered cursors with
 distance below `2^31` (signed comparison). `Quote.speculative` checks six more steps
 to PC 27 given readable and writable 16-byte ranges: the entire vector is copied before
-any escape test. These are separate segments, not yet a loop invariant.
+any escape test.
+
+**Symbolic SIMD and loop.** [Scan.lean](../../ref/wasm/Scan.lean) proves for every `v128`
+that bit `i` is set exactly for an unsigned lane below 32, quote, backslash or `0xED`.
+`Quote.scanPath` checks PCs 27–68: a zero mask advances 16 and returns to PC 15
+(30 steps); otherwise `ctz` skips precisely the clear prefix and reaches PC 69
+(32 steps). [Window.lean](../../ref/wasm/Window.lean) relates each loaded lane to the
+source memory, proves the speculative 16-byte write and preserves the unconsumed input.
+This part applies to arbitrary bytes. A flagged `0xED` needs scalar inspection, not
+necessarily escaping.
+
+[Quote.quoteAscii](../../ref/wasm/Loop.lean) proves an internal call from function 9
+entry to its caller with the exact bytes of `Flight.quote` (optionally prepending one
+dollar to the input) and the non-wrapping end pointer. Its domain is:
+
+- Any ASCII byte list of length `len`, present at `src`, with `src + len ≤ dst`,
+  `512 ≤ dst` and the checked tables at `[256,512)`. There is no 1024-byte cutoff
+  inside `$quote`. The caller supplies a Boolean dollar flag and a nonempty continuation
+  at operand height zero.
+- `dst + 6*len + 120 ≤ pages*65536`, `pages ≤ 65536`, in natural arithmetic. This
+  reservation implies `len < 2^31`; the loop maintains `src + remaining = stop`,
+  `stop ≤ dst`, `remaining < 2^31` and room for `6*remaining + 2` at the moving cursor.
+  The signed cutover therefore agrees with natural subtraction on every iteration.
+
+[Scalar.lean](../../ref/wasm/Scalar.lean) checks the table lookup, one-byte copy,
+two-byte escape and six-byte `\u00xx` paths. `Quote.loopRun` inducts on twice the
+remaining byte count plus one at PC 15 (zero extra at PC 69). A first-lane escape
+reduces the rank even when `ctz` skips nothing. Every input byte contributes at least
+one output byte, so even a speculative store that gets overwritten lies inside the final
+output interval. The theorem supplies finite fuel and a store log, bounds **every**
+store by that interval and preserves every byte outside it. It does not give a closed
+form for total fuel or a unique log formula.
+
+`Quote.inlineAscii` composes the checked reservation, leading-dollar decision and
+return to `next` PC 295 against `Flight.scalar` for depth-zero tag 4 and `len < 1024`.
+It assumes the fetched length and bytes at the computed i32 source match the root
+string in the law arena, with the source ending at or before `pos`. It does not derive
+that mapping from the arena upload. The short bound is in bytes; `Quote.asciiUnits`
+proves those are also the UTF-16 units here. The caller needs successful growth
+and sufficient engine stack.
 
 **Finite evidence against the [draft laws](../../laws/_flight.ilk.lean).** Kernel reduction
 compares every returned byte, end pointer and ordered store address/width with `Flight.quote`
@@ -274,13 +315,16 @@ and `ED BF BF` starting in lane 15. Four well-formed examples additionally check
 empty, dollar then quote, the split surrogate, and an object sharing the dollar/quote
 slice between key and value. The object log includes the traversal stack stores.
 
-The [receipt](../../ref/results/wasm-lit.json) includes 48 Node streams at chunks 1 and
-`0xffffffff`, probing UTF-16 counts, the 1024/3072-byte shortcuts and lone surrogates.
+The [receipt](../../ref/results/wasm-lit.json) includes 54 Node streams at chunks 1 and
+`0xffffffff`, probing UTF-16 counts, the 1024/3072-byte shortcuts, lone surrogates,
+1023 NULs and repeated ASCII cycles at 1023/1024 bytes.
 Changing the 1024 shortcut to 1025 fails in Node. Lean rejects byte 2048 changing the
 escape prefix and byte 1759 raising the SIMD threshold to 17. The latter still emits
 correct bytes but replaces the block store with scalar stores; both changed observations
-are checked separately. No general string-stream verdict: mask/ctz, arbitrary scalar
-escapes, source preservation, text classification and resumption still need composition.
+are checked separately. Changing `ctz` to `clz` at byte 1901 skips a last-lane quote;
+the mutant emits the unescaped byte and fails `Quote.lastLane`. The non-ASCII cases
+remain finite examples. General WTF-8 and surrogate handling, text-row classification,
+object traversal and exported string resumption are still open.
 
 ## Design
 
