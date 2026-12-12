@@ -55,3 +55,6 @@ exactly what runs.
 - The package has no `spec.ilk` and no C99 tier, so `ilk align`/`check`/`build` don't apply. `ilk prove` does.
 - `svc` is in the table for programs only (`use = "program"`): a cell that holds one is refused.
 - A `demo/` listing is a whole program. Its platform qualifier (`.linux.`) follows the listing design.
+- `demo/hello.wasi.ilk.wasm.htm` is the same program as a WebAssembly module (2026-12-11): one WASI call, `fd_write`. Its platform qualifier is
+  `.wasi.`, the host interface it imports. `ilk words … -o bin/wasm32-wasi/hello.wasm` writes it, and [`ilk/mc/wasmcheck.py`](../../ilk/mc/wasmcheck.py)
+  runs it in V8, SpiderMonkey and JavaScriptCore ([the listing design, §15](ilk-mc-listing-design.md#15-webassembly-task-flight-wasm-listings-2026-12-11)).

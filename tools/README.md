@@ -143,6 +143,13 @@ Reference repositories under `repos/` that are gitignored (for example `repos/re
 `tools/repos-pull` clones any that are missing at their pin (blobs on demand), `--check` reports without changing anything, and `--update` moves each to its
 branch tip and prints the new pin to commit. To add one: a line in `repos.tsv`, a `/repos/<name>` line in `.gitignore`, then `tools/repos-pull`.
 
+## WebAssembly tools: `tools/wasm-toolchain`
+
+`tools/wasm-toolchain install` puts pinned releases of wasm-tools, WABT, Binaryen, wasi-sdk and SpiderMonkey's `js` shell under
+`~/.local/opt/ilk-wasm` (nothing system-wide), each checked against the sha256 in the script. `eval "$(tools/wasm-toolchain env)"` puts them on
+PATH, and `versions` prints them. The WebAssembly listings are checked against them on tosh:
+`tools/ilk-remote tosh -- bash -c 'eval "$(tools/wasm-toolchain env)"; python3 ilk/mc/wasmcheck.py'`.
+
 ## Markdown navigation
 
 ```sh

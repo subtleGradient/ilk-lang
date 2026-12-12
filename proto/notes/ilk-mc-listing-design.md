@@ -374,3 +374,66 @@ The table now has [the everyday integer instructions](ilk-mc-author-set.md), 111
 stays at 38 encodings, and `ilk fmt` and `ilk status` name the instructions of a cell that it lacks. One entry can cover `x` and `w`
 registers (kinds `R` and `RS`, field `F`). [AUTHORING.md](../../ilk/mc/AUTHORING.md) is the one page an author needs.
 Two weak models worked with `ilk fmt` itself: [the lab's results](ilk-mc-golf/README.md).
+
+## 15. WebAssembly (task-flight-wasm-listings, 2026-12-11)
+
+[Task](../../.tasks/task-flight-wasm-listings.md). A third ISA through the same tool: `<name>.ilk.wasm.htm`. The extension names the ISA
+(`mclist.isa_of`). The header, `<ilk-mc>`, notes and annotations, `ilk fmt`, `ilk words`, the errors' `file:line` shape and the viewer are the
+ones above. Only the body differs, and [`wasm.py`](../../ilk/mc/wasm.py) holds it: its docstring is the convention, written once. Its table is
+[`wasm.toml`](../../ilk/mc/wasm.toml), one row per opcode, and both interpreters read it. The sample is the hello program,
+[hello.wasi.ilk.wasm.htm](../hello.ilk/demo/hello.wasi.ilk.wasm.htm).
+
+| question | decision | one-line reason |
+|---|---|---|
+| what a listing covers | a whole module | a function body means nothing without its module's types, imports, locals and tables, and engines take modules. A "fixed frame" would be a second format for the same bytes |
+| body | the text format (WAT) as `wasm-tools print` 1.264.0 prints it, one field or instruction per line, indented two spaces a level | the standard spelling won the syntax lab ([golf](ilk-mc-golf/README.md)). wasm-tools is the reference printer: it is current, knows every proposal, and is the only tool that reads its own output back exactly (§15.3) |
+| indentation | kept, as printed | structure is WebAssembly's only control flow, and counting `end`s without indentation is where readers slip. Wrapping a range in a block re-indents it, and `git diff -w` hides that |
+| comments the printer adds | dropped: `(;3;)`, `;; label = @1`, `(;=1;)` | derived, and an index comment changes on every later line when one definition is inserted (Arm's listings drop objdump's comments for the same reason) |
+| branch targets | a block that some branch names gets `$L<n>`, numbered per function in opening order; a branch names it. A branch to the function body is its depth | as Arm's `L<n>`: wrapping a branch in a new block changes its depth but not its label. The function body has no label in the text format |
+| names | indices only; the `name` section is a custom section like any other | rendering `$ids` from a name section is exact only when the section has the one form wasm-tools writes; that is a later step (§15.4) |
+| numbers | integers signed decimal; floats the shortest decimal that reads back to the same bits, rounded once (ties to even), else `inf`, `nan`, `nan:0x…` | what people type; wasm-tools prints hex floats, which no one reads |
+| strings | printable ASCII as is; other bytes and `" \ < > &` as `\hh`; long strings split one piece per line (after a byte `0a`, or at 80 characters) | a body line then never holds HTML markup, so the file needs no entities in code; one-line diffs in long data |
+| "words" | units: a line that owns bytes. A field owns its entry in its section; `(func` owns its type index in the function section; `(local …)` owns the local declarations; an instruction owns its opcode and immediates | no line owns a contiguous run of the module (a function's type index and its body are in different sections), so a unit is "the bytes this line decides". `ilk words` prints every span of the module in byte order with a kind letter, and `-o` writes the module |
+| non-canonical bytes in a unit | kept: the line ends with `(@bytes "\hh…")`, the unit's own bytes, checked to read as the line | padded LEB128s are real: clang `-O0` output has 150 padded calls and constants in hello. Tools that don't know the annotation ignore it, so for them the line is the canonical bytes. The locals' `(@bytes)` goes after the paren, because WABT refuses one inside it |
+| non-canonical framing | refused, with the byte offset: section sizes, vector counts, body sizes, empty sections | no linked module that any tool produced has it. A relocatable object (`clang -c`) does, and is refused; its padded slots are the linker's, not code |
+| the data count section | `(@datacount)` at its place when no `memory.init` or `data.drop` needs it (wasm-tools leaves it out then); nothing when one does | clang writes it whenever bulk memory is on, which is now its default |
+| what the table can't read | from that instruction to the body's end, one line `(@raw "\hh…")`; a field outside the subset (GC types, a table initializer, an element segment of expressions, a memory other than 0) refuses the module | an unknown opcode has no known length, so the rest of the body can't be split. Arm's `.inst` is per word for the same reason that this is per tail |
+| reading (`ilk fmt`) | lenient: folded or flat, `$names` everywhere, inline exports and imports, type uses by params and results, `;;` comments (they become notes), wasm-tools' and WABT's own output. Never guesses: `//`, an undefined or twice-defined name, a name from before 2019 (`get_local`) are errors naming what to write | as for Arm |
+| validation | not done by `ilk fmt`: a listing may hold a module that does not type-check | the round trip does not depend on types, and engines validate (`wasm-tools validate` in [`wasmcheck.py`](../../ilk/mc/wasmcheck.py)) |
+
+### 15.1 Measured (tosh, 2026-12-11)
+
+- **Every module the tools make for the hello program round-trips exactly**: 25 of 25, from the listing itself, `wasm-tools parse`, `wat2wasm`,
+  `wasm-tools print | parse`, `wasm2wat | wat2wasm --debug-names`, `wasm-opt -O0`…`-Oz`, `wasm-as`, and a C hello through clang `-O0`…`-Oz`, `-g`,
+  `--strip-all`, `--emit-relocs`, `-flto` and `-nostdlib`. These are 168 bytes to 242,616 bytes, and all are valid. `clang -c` is refused for its framing.
+- **A million random instruction sequences round-trip** (`WASM_SEQS=1000000 python3 ilk/mc/test_wasm.py Random`). See [the task's Evidence](../../.tasks/task-flight-wasm-listings.md) for the run.
+- **Tool agreement**: every one of the 201 table rows, and 5,000 random modules, both ways against wasm-tools (text → bytes equal, bytes → `print` equal
+  after its comments are dropped) and text → bytes against WABT. The differences that remain are the tools' own, set aside with the reason in
+  `wasmcheck.py` (§15.3).
+- **The viewer** computes every instruction line's bytes from the same table and agrees with `wasm.py` on 14,918 lines (`test_mc.py`).
+- **The hello runs** in Node 26 (V8, `node:wasi`), headless Chromium 158 (V8), SpiderMonkey 162's shell and WebKitGTK's JavaScriptCore shell.
+
+### 15.2 Gate, hashes, build (proposed, not wired)
+
+No package has a WebAssembly tier yet ([task-flight-wasm](../../.tasks/task-flight-wasm.md) adds one), so nothing in `ilk/ilk.py` gates or hashes
+these listings. Since the x86 attempt reached the same point (branch `lane/tick-x64-listings`), the rule there carries over. A listing is the module.
+`ilk words -o` writes the bytes with no assembler. The gate compares module bytes. The cell hash covers the listing's module bytes. Notes
+and annotations stay out of every hash.
+
+### 15.3 What the tools disagree on, and who is right
+
+These were found by `wasmcheck.py` and kept in it as "known", with the reason:
+
+- WABT 1.0.42 puts every custom section last whatever `(after …)` says. It refuses `(before first)` and `(after func)`, which wasm-tools requires.
+- WABT writes a table index of 64–127 as a two-byte LEB128, and `block (type N)` as the short block type when type N has at most one
+  result and no params. It also drops an `else` whose branch is empty. wasm-tools writes what the text says, and so does the listing.
+- WABT's `--enable-all` turns on the compact import section proposal, which changes how imports are encoded; the check uses WABT's defaults.
+- wasm-tools prints a custom section that follows the data count section as `(after <the section before>)`, which its parser puts before the
+  data count. No tool has a name for that place; the listing writes `(before code)`, which wasm-tools parses to the right place.
+- wasm-tools writes `(data (memory 0) …)` in the short form, so the explicit form with memory 0 is non-canonical (`(@bytes)`), while it keeps
+  `(elem (table 0) …)` explicit. The listing follows both.
+
+### 15.4 Next
+
+Names (`$ids` from a name section of the one form wasm-tools writes), `<ilk-gen>` in a WebAssembly listing, the gate and hash of §15.2 once a tier
+exists, and a lint for what `ilk fmt` reads but surely isn't meant (a `br` to the function body inside a loop, say).

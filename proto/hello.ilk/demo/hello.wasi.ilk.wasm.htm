@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>hello</title>
+<style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
+<script defer src="../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<ilk-mc isa="wasm" cell="hello">
+(module
+  (type (func (param i32 i32 i32 i32) (result i32)))
+  (type (func))
+  <ilk-note>a whole WebAssembly program, written as machine code: fd_write(1, [msg], 1, &amp;n), then return from _start.</ilk-note>
+  <ilk-note>It imports one WASI call, so it runs in Node (node:wasi) and in a browser with a small shim (ilk/mc/wasmcheck.py makes the page).</ilk-note>
+  (import "wasi_snapshot_preview1" "fd_write" (func (type 0) (param i32 i32 i32 i32) (result i32)))
+  (memory 1)
+  (export "memory" (memory 0))
+  (export "_start" (func 1))
+  (func (type 1)
+    <ilk-note>the one iovec at 0: its address and its length</ilk-note>
+    i32.const 0
+    i32.const 16
+    i32.store
+    i32.const 4
+    i32.const 37
+    i32.store
+    <ilk-note>fd 1, 1 iovec at 0, the count written to 8; an error number other than 0 traps</ilk-note>
+    i32.const 1
+    i32.const 0
+    i32.const 1
+    i32.const 8
+    call 0
+    if
+      unreachable
+    end
+  )
+  (data (i32.const 16) "Hello from WebAssembly machine code!\0a")
+)
+</ilk-mc>

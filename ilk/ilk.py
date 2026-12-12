@@ -118,10 +118,13 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
                                       instead, keeping the notes and annotations already in them (an AArch64 Linux host
                                       reads the ELF). Default tiers: those with an ISA table (aarch64)
   ilk.py words   LISTING [--kinds]    a listing's machine words, one hex word per line (the reverse of list); a line the
-                                      subset refuses stops it with file:line
+                                      subset refuses stops it with file:line. A WebAssembly listing (.ilk.wasm.htm) prints
+                                      its module's bytes, one span per line, and `-o OUT.wasm` writes the module
   ilk.py fmt     [--check] LISTING... write a hand-edited listing (standard Arm assembly) in its canonical form, header included,
                                       or report every error as file:line with the nearest valid line and change nothing.
-                                      A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions
+                                      A folder means every listing in it. Start a new one from `<ilk-mc>` and instructions.
+                                      The extension names the ISA: .ilk.a64.htm (Arm), .ilk.wasm.htm (WebAssembly text).
+                                      `ilk fmt --from MODULE.wasm [LISTING]` writes a WebAssembly module's listing
   ilk.py elf     PROGRAM OUT | --check PROGRAM | --sync PROGRAM   a whole program's listing (not a cell; cells it calls are
                                       embedded and checked against their own listings) -> a static AArch64 Linux ELF, no
                                       assembler, linker or libc. The convention is ilk/mc/elf.py's docstring
@@ -3049,6 +3052,8 @@ def main(argv):
         import elf
         return elf.main(argv[2:])
     if cmd == "fmt":     # listings are files, not packages
+        if path == "--from":
+            return mc().mclist.main(["mclist"] + argv[1:])
         return mc().mclist.cmd_fmt([a for a in argv[2:] if a != "--check"], "--check" in argv)
     if cmd == "prove":   # proof files need no spec.ilk; the package only has to be a folder
         sys.path.insert(0, str(HERE))
@@ -3070,6 +3075,8 @@ def main(argv):
     if cmd == "merge":   # evidence, not a package: a package that doesn't align still takes its evidence
         return cmd_merge(path, argv[3], argv[argv.index("--base") + 1] if "--base" in argv else None)
     if cmd == "words":   # a listing is a file, not a package
+        if path.endswith(".ilk.wasm.htm"):     # its own spans and -o (ilk/mc/wasm.py)
+            return mc().mclist.main(["mclist"] + argv[1:])
         return cmd_words(path, "--kinds" in argv)
     prog = parse(path)
     errs = align(prog)

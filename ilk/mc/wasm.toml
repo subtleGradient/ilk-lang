@@ -1,0 +1,267 @@
+# ilk/mc/wasm.toml: the WebAssembly instruction table behind the machine-code listings (.ilk.wasm.htm).
+# Design: proto/notes/ilk-mc-listing-design.md, section 15. Written 2026-12-11 from the WebAssembly 2.0 specification
+# (binary format, section 5.4) for the instructions below; ilk/mc/wasm.py and the viewer ilk/mc/ilk-mc.js interpret it
+# with no per-instruction code, and ilk/mc/wasmcheck.py checks every row against wasm-tools and WABT.
+#
+# `ops` is one row per instruction: `CODE NAME IMM CLASS`.
+#   CODE   the opcode in hex: one byte (`6a`), or the 0xfc prefix and the sub-opcode (`fc0a`). The binary writes the
+#          sub-opcode as an unsigned LEB128 number, so `fc0a` is the bytes fc 0a.
+#   NAME   the text format's name, as wasm-tools prints it.
+#   IMM    what follows the opcode, one of [imm] below; `-` for nothing.
+#   CLASS  colouring in the viewer: ctl var mem const cmp alu conv ref.
+# A row is admitted when wasmcheck.py agrees with both tools on it. Not in the table, so not in a listing: SIMD (0xfd),
+# threads (0xfe), exceptions, tail calls, GC, typed function references, memory64, multi-memory beyond index 0 in a
+# memory argument. A function body that holds one of those is written as one raw `(@bytes ...)` line (wasm.py).
+
+ops = """
+00 unreachable - ctl
+01 nop - ctl
+02 block bt ctl
+03 loop bt ctl
+04 if bt ctl
+05 else - ctl
+0b end - ctl
+0c br l ctl
+0d br_if l ctl
+0e br_table lt ctl
+0f return - ctl
+10 call f ctl
+11 call_indirect ci ctl
+1a drop - var
+1b select - var
+1c select sel var
+20 local.get loc var
+21 local.set loc var
+22 local.tee loc var
+23 global.get glo var
+24 global.set glo var
+25 table.get tab ref
+26 table.set tab ref
+28 i32.load m2 mem
+29 i64.load m3 mem
+2a f32.load m2 mem
+2b f64.load m3 mem
+2c i32.load8_s m0 mem
+2d i32.load8_u m0 mem
+2e i32.load16_s m1 mem
+2f i32.load16_u m1 mem
+30 i64.load8_s m0 mem
+31 i64.load8_u m0 mem
+32 i64.load16_s m1 mem
+33 i64.load16_u m1 mem
+34 i64.load32_s m2 mem
+35 i64.load32_u m2 mem
+36 i32.store m2 mem
+37 i64.store m3 mem
+38 f32.store m2 mem
+39 f64.store m3 mem
+3a i32.store8 m0 mem
+3b i32.store16 m1 mem
+3c i64.store8 m0 mem
+3d i64.store16 m1 mem
+3e i64.store32 m2 mem
+3f memory.size mem mem
+40 memory.grow mem mem
+41 i32.const i32 const
+42 i64.const i64 const
+43 f32.const f32 const
+44 f64.const f64 const
+45 i32.eqz - cmp
+46 i32.eq - cmp
+47 i32.ne - cmp
+48 i32.lt_s - cmp
+49 i32.lt_u - cmp
+4a i32.gt_s - cmp
+4b i32.gt_u - cmp
+4c i32.le_s - cmp
+4d i32.le_u - cmp
+4e i32.ge_s - cmp
+4f i32.ge_u - cmp
+50 i64.eqz - cmp
+51 i64.eq - cmp
+52 i64.ne - cmp
+53 i64.lt_s - cmp
+54 i64.lt_u - cmp
+55 i64.gt_s - cmp
+56 i64.gt_u - cmp
+57 i64.le_s - cmp
+58 i64.le_u - cmp
+59 i64.ge_s - cmp
+5a i64.ge_u - cmp
+5b f32.eq - cmp
+5c f32.ne - cmp
+5d f32.lt - cmp
+5e f32.gt - cmp
+5f f32.le - cmp
+60 f32.ge - cmp
+61 f64.eq - cmp
+62 f64.ne - cmp
+63 f64.lt - cmp
+64 f64.gt - cmp
+65 f64.le - cmp
+66 f64.ge - cmp
+67 i32.clz - alu
+68 i32.ctz - alu
+69 i32.popcnt - alu
+6a i32.add - alu
+6b i32.sub - alu
+6c i32.mul - alu
+6d i32.div_s - alu
+6e i32.div_u - alu
+6f i32.rem_s - alu
+70 i32.rem_u - alu
+71 i32.and - alu
+72 i32.or - alu
+73 i32.xor - alu
+74 i32.shl - alu
+75 i32.shr_s - alu
+76 i32.shr_u - alu
+77 i32.rotl - alu
+78 i32.rotr - alu
+79 i64.clz - alu
+7a i64.ctz - alu
+7b i64.popcnt - alu
+7c i64.add - alu
+7d i64.sub - alu
+7e i64.mul - alu
+7f i64.div_s - alu
+80 i64.div_u - alu
+81 i64.rem_s - alu
+82 i64.rem_u - alu
+83 i64.and - alu
+84 i64.or - alu
+85 i64.xor - alu
+86 i64.shl - alu
+87 i64.shr_s - alu
+88 i64.shr_u - alu
+89 i64.rotl - alu
+8a i64.rotr - alu
+8b f32.abs - alu
+8c f32.neg - alu
+8d f32.ceil - alu
+8e f32.floor - alu
+8f f32.trunc - alu
+90 f32.nearest - alu
+91 f32.sqrt - alu
+92 f32.add - alu
+93 f32.sub - alu
+94 f32.mul - alu
+95 f32.div - alu
+96 f32.min - alu
+97 f32.max - alu
+98 f32.copysign - alu
+99 f64.abs - alu
+9a f64.neg - alu
+9b f64.ceil - alu
+9c f64.floor - alu
+9d f64.trunc - alu
+9e f64.nearest - alu
+9f f64.sqrt - alu
+a0 f64.add - alu
+a1 f64.sub - alu
+a2 f64.mul - alu
+a3 f64.div - alu
+a4 f64.min - alu
+a5 f64.max - alu
+a6 f64.copysign - alu
+a7 i32.wrap_i64 - conv
+a8 i32.trunc_f32_s - conv
+a9 i32.trunc_f32_u - conv
+aa i32.trunc_f64_s - conv
+ab i32.trunc_f64_u - conv
+ac i64.extend_i32_s - conv
+ad i64.extend_i32_u - conv
+ae i64.trunc_f32_s - conv
+af i64.trunc_f32_u - conv
+b0 i64.trunc_f64_s - conv
+b1 i64.trunc_f64_u - conv
+b2 f32.convert_i32_s - conv
+b3 f32.convert_i32_u - conv
+b4 f32.convert_i64_s - conv
+b5 f32.convert_i64_u - conv
+b6 f32.demote_f64 - conv
+b7 f64.convert_i32_s - conv
+b8 f64.convert_i32_u - conv
+b9 f64.convert_i64_s - conv
+ba f64.convert_i64_u - conv
+bb f64.promote_f32 - conv
+bc i32.reinterpret_f32 - conv
+bd i64.reinterpret_f64 - conv
+be f32.reinterpret_i32 - conv
+bf f64.reinterpret_i64 - conv
+c0 i32.extend8_s - conv
+c1 i32.extend16_s - conv
+c2 i64.extend8_s - conv
+c3 i64.extend16_s - conv
+c4 i64.extend32_s - conv
+d0 ref.null ht ref
+d1 ref.is_null - ref
+d2 ref.func f ref
+fc00 i32.trunc_sat_f32_s - conv
+fc01 i32.trunc_sat_f32_u - conv
+fc02 i32.trunc_sat_f64_s - conv
+fc03 i32.trunc_sat_f64_u - conv
+fc04 i64.trunc_sat_f32_s - conv
+fc05 i64.trunc_sat_f32_u - conv
+fc06 i64.trunc_sat_f64_s - conv
+fc07 i64.trunc_sat_f64_u - conv
+fc08 memory.init dm mem
+fc09 data.drop d mem
+fc0a memory.copy mm mem
+fc0b memory.fill mem mem
+fc0c table.init et ref
+fc0d elem.drop e ref
+fc0e table.copy tt ref
+fc0f table.grow tab ref
+fc10 table.size tab ref
+fc11 table.fill tab ref
+"""
+
+# What each IMM is: its bytes, then how wasm-tools prints it (wasm.py's canonical text; the viewer reads the same).
+[imm]
+"-" = "nothing"
+bt = "block type: 0x40 (nothing printed), a value type (`(result i32)`), or a type index as a signed LEB128 (`(type 3)`, then the type's params and results as wasm-tools prints them)"
+l = "a label depth, unsigned LEB128: `$L<n>` when it names a block of the function, the bare depth when it names the function's body"
+lt = "a vector of label depths, then the default: each as for l, separated by spaces"
+f = "a function index, unsigned LEB128"
+ci = "a type index, then a table index, each unsigned LEB128: `(type 2)` for table 0, `1 (type 2)` for table 1"
+sel = "a vector of value types: `(result i32)`"
+loc = "a local index, unsigned LEB128"
+glo = "a global index, unsigned LEB128"
+tab = "a table index, unsigned LEB128; printed even when 0"
+m0 = "a memory argument, natural alignment 2^0: the alignment's log2 and the offset, each unsigned LEB128. `offset=N` when not 0, `align=N` (bytes) when not natural"
+m1 = "as m0, natural alignment 2^1"
+m2 = "as m0, natural alignment 2^2"
+m3 = "as m0, natural alignment 2^3"
+mem = "a memory index, unsigned LEB128; only 0 is in the subset, and it is not printed"
+i32 = "a signed LEB128 of at most 5 bytes, printed in signed decimal"
+i64 = "a signed LEB128 of at most 10 bytes, printed in signed decimal"
+f32 = "4 bytes, little-endian: the shortest decimal that reads back as the same float, `inf`, `-inf`, `nan`, `nan:0x...`"
+f64 = "8 bytes, little-endian, printed as f32 is"
+ht = "a heap type byte: 0x70 `func`, 0x6f `extern`"
+dm = "a data index, then a memory index (0, not printed)"
+d = "a data index, unsigned LEB128"
+mm = "two memory indices (0 0, not printed)"
+et = "an element index, then a table index: `table.init 0 3` prints the table first, as wasm-tools does"
+e = "an element index, unsigned LEB128"
+tt = "two table indices, destination first; printed both"
+
+# Names the text format used before 2019 (and that older examples, WABT's tests and models still write). The reader
+# never takes them: it names the instruction to write instead. Besides these, any `TYPE.OP_s/TYPE2` or `TYPE.OP/TYPE2`
+# (`i32.trunc_s/f32`, `i32.wrap/i64`) is read as the old name of `TYPE.OP_TYPE2_s` (`i32.trunc_f32_s`, `i32.wrap_i64`).
+[renamed]
+get_local = "local.get"
+set_local = "local.set"
+tee_local = "local.tee"
+get_global = "global.get"
+set_global = "global.set"
+current_memory = "memory.size"
+grow_memory = "memory.grow"
+"i32.trunc_s:sat/f32" = "i32.trunc_sat_f32_s"
+"i32.trunc_u:sat/f32" = "i32.trunc_sat_f32_u"
+"i32.trunc_s:sat/f64" = "i32.trunc_sat_f64_s"
+"i32.trunc_u:sat/f64" = "i32.trunc_sat_f64_u"
+"i64.trunc_s:sat/f32" = "i64.trunc_sat_f32_s"
+"i64.trunc_u:sat/f32" = "i64.trunc_sat_f32_u"
+"i64.trunc_s:sat/f64" = "i64.trunc_sat_f64_s"
+"i64.trunc_u:sat/f64" = "i64.trunc_sat_f64_u"

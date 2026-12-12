@@ -19,10 +19,13 @@ END = "/* ilk-mc:table:end */"
 
 
 def tables():
-    """{isa: {ops: [...]}} from every <isa>.toml here (a64.toml today)."""
+    """{isa: {ops: [...]}} from every <isa>.toml here (a64.toml and wasm.toml)."""
     out = {}
     for p in sorted(HERE.glob("*.toml")):
         d = tomllib.loads(p.read_text(encoding="utf-8"))
+        if "ops" in d:          # wasm.toml: one row per opcode, `CODE NAME IMM CLASS`, and the IMM kinds' descriptions
+            out[p.stem] = {"wasm": True, "ops": [r.split() for r in d["ops"].strip().splitlines()], "imm": d["imm"]}
+            continue
         out[p.stem] = {"ops": [{k: o[k] for k in ("name", "pat", "f", "class", "arm", "where", "undef", "asm") if k in o} for o in d["op"]]}
     return out
 
