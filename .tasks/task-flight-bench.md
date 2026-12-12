@@ -9,4 +9,4 @@ blocked_by: ["task-flight-a64", "task-flight-wasm"]
 
 Same values, same machines, every result with its command: throughput, latency to first byte, memory, and size of the shipped code.
 
-Done when the table is in Evidence and `proto/flight.ilk/README.md` sums it up.
+Done when the table is in Evidence and [`proto/flight.ilk/README.md`](../proto/flight.ilk/README.md) sums it up.

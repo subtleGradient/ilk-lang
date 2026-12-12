@@ -2,7 +2,7 @@
 id: task-flight
 level: high
 status: pending
-blocked_by: ["task-flight-laws", "task-flight-a64", "task-flight-wasm-listings", "task-flight-wasm", "task-flight-prove", "task-flight-bench"]
+blocked_by: ["task-flight-laws", "task-flight-a64", "task-flight-wasm-listings", "task-flight-wasm", "task-flight-prove", "task-flight-bench", "task-flight-wasm-model"]
 ---
 
 # `flight`: a law-driven React Flight encoder in machine code
