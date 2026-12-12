@@ -1,12 +1,12 @@
-# Planted 3D detector checks
+# Planted 3D fixtures and input custody
 
 **Instrument checks only.** These are manufactured geometries, with no simulation, launch selection, fitted thresholds or physical verdict. Reproduce from the repo root:
 
 ```sh
-tools/ilk-remote --lane amt-zoo --no-merge tosh -- nice -n 10 proto/amtflow/shatter/zoo3_check
+tools/ilk-remote --lane amt-custody --no-merge tosh -- nice -n 15 proto/amtflow/shatter/zoo3_check
 ```
 
-The [runner](shatter/zoo3_check) builds the existing periodic flood in scratch space and runs [the checks](shatter/zoo3_check.py) single-threaded. It emits one JSON receipt per case. Each scratch `run.json` and receipt carries `kind=planted`, `synthetic=true`, the generator, case, grid and run ID. Regenerate arrays on demand; no stored field history.
+The [runner](shatter/zoo3_check) builds the existing periodic flood in scratch space and runs [the checks](shatter/zoo3_check.py) single-threaded. It sends the [custody tests](shatter/zoo3_provenance_check.py) to stderr and emits one JSON receipt per case on stdout. Each scratch `run.json` and receipt carries `kind=planted`, `synthetic=true`, the generator, case, grid and run ID. Regenerate arrays on demand; no stored field history.
 
 ## Receipts · 2026-12-12 · tosh
 
@@ -36,4 +36,70 @@ All 15 passed at 96³ (NumPy 2.5.5, SciPy 1.18.1). `True` means void. Both face 
 
 [Topology readings](topo.py) use the supplied polygons, with vertex containment checked against the raster. Writhe distinguishes these reflected embeddings; determinant and writhe alone do not classify arbitrary knots. [Overlap tracking](shatter/srvoid3_score.py) sees the same ring twice, an empty frame, the identical ring again, then a disjoint ring of equal volume. Omitting the empty frame would erase the evidence of closure. Blind extraction, cadence limits and error rates remain [detector work](../../.tasks/task-shatter-detect.md).
 
-The [input-map builder](shatter/zoo3_map.py) refused all 15 receipts. It checks both the row and a separately loaded recipe, requiring matching run IDs, `kind=evidence` and explicit `synthetic=false`. A schema-only positive control passed; a mixed batch, missing labels, a synthetic row and a relabelled row bound to a planted recipe failed. This checks the provenance boundary in [the collider plan](COLLIDER-PLAN.md#1-no-planted-shapes). The [old scheduler](../../.tasks/task-shatter-razor-map.md) is retired; a future [freeze](../../.tasks/task-shatter-freeze.md) still needs to enforce this boundary in the actual campaign.
+**Geometric limits.** These are fixture checks, not a blind detector test.
+Vertex containment, component counts, winding and Euler characteristic
+do not prove that a raster tube is embedded, has sufficient clearance or
+is isotopic to its spine. There is no independent segment-intersection or
+projection-degeneracy certificate. The determinant routine picks the
+fewest crossings of eight projections, filters small denominators and
+rounds a floating determinant; the solid-angle routine clips inverse-sine
+arguments. Neither is certified for near-contact or singular inputs.
+No grid/cadence convergence or false-positive rate follows from this table.
+
+## Admission boundary · corrected after `7458a6d`
+
+The old [input-map builder](shatter/zoo3_map.py) refused all 15 original
+rows but **accepted joint relabelling** of a row and its recipe. A missing
+generator, `sim` or `ZOO3` evaded the exact `zoo3` exclusion. The old
+schema-only positive control is withdrawn. Two editable labels cannot
+authenticate a launch.
+
+`build_input_map(recipes, rows, ledger=raw, contents=by_run)` now checks:
+
+1. Every submitted row, its separately keyed recipe and its ledger entry
+   agree on `run_id` (`e3:` followed by 64 lowercase hex digits), generator
+   exactly `E3/v1`, `kind=evidence` and `synthetic=false`. No planted ID,
+   missing generator, case folding or aliases. A bad member fails the batch.
+2. `raw` is canonical JSON **bytes** for `e3-custody/1` with `freeze`
+   (protocol SHA-256) and `runs` (unique IDs). Its whole-file SHA-256 must
+   already be pinned in `_TRUSTED_LEDGERS` by an independent custodian.
+   There is no caller-supplied trust root. A custodian must preserve the
+   original launch receipt and recipe binding, then finalize with hashes of
+   the actual run content and ordered row batch, not endorse submitted labels.
+3. Each entry binds `recipe_sha256`, `content_sha256`, `rows_sha256` and
+   the original `launch`. Use [RECORD3 canonical JSON and SHA-256](shatter/record3.py):
+   rehash the whole recipe except its own `sha256`, including `freeze` and
+   `drive`. Hash the exact nonempty `by_run[run_id]` bytes and canonical
+   list of all submitted rows for that run, in order. Each row also carries
+   `recipe_sha256` and `content_sha256`. The returned rows are detached
+   JSON copies. A consumer must use the same immutable input bytes.
+4. The [E3 launch](ENSEMBLE3.md) must be ready, break-enabled, `main`,
+   match `drive` and its regenerated physical mode digest, and have an
+   independently issued `fresh` seed outside block zero. Neither a valid
+   checksum nor a development launch grants evidence status.
+
+**Closed today.** There are no trusted campaign ledger pins and E3 has
+issued only development seeds. The binding test uses [retired development
+bytes](shatter/ensemble3_tosh.jsonl), never a positive evidence record.
+Fault injection checks that even an erroneously pinned, fully relabelled
+and rehashed block-zero attack fails. The other checks cover all 15
+fixtures × five generator substitutions, renamed IDs, mixed batches,
+missing custody, duplicate entries, altered recipes, swapped bytes,
+omitted/reordered/replayed rows and mismatched launch details.
+
+Recheck on tosh, 2026-12-12: all five custody tests passed, including
+75 joint relabel attempts. All 15 fixture receipts above reproduced with
+`map=refused`.
+
+Only the fixture checks call this boundary. No live detector, scheduler
+or evidence consumer is integrated. The [freeze](../../.tasks/task-shatter-freeze.md)
+must establish the independent custodian, actual payload format, fresh
+issuance and end-to-end consumer enforcement before admission. No physical
+run or evidence claim.
+
+**Draft for Binyamin.** We checked manufactured holes and prescribed
+curves so that later measurements can be tested against known inputs.
+We expected to keep these examples out of physical results. We found
+that changing two labels could bypass our filter and added an independent
+record check. This was our bookkeeping error. No medium was evolved and
+there is no theory discrepancy to resolve.

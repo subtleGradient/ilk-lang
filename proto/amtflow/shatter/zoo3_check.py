@@ -133,14 +133,8 @@ def check(fixture):
 
 
 def check_gate():
-    # Schema-only control in memory. A mixed batch must fail even after a valid prefix.
-    ok = dict(run_id="control", kind="evidence", synthetic=False)
-    fixture = Fixture("ring").recipe
-    recipes = {"control": ok, fixture["run_id"]: fixture}
-    assert build_input_map(recipes, [ok]) == {"control": [ok]}
-    for bad in (dict(ok, kind="planted"), dict(ok, synthetic=True), {"run_id": "control"}):
-        refused(recipes, [ok, bad], "row refused")
-    refused(recipes, [dict(ok, run_id=fixture["run_id"])], "recipe refused")
+    from zoo3_provenance_check import check
+    check()
 
 
 if __name__ == "__main__":
