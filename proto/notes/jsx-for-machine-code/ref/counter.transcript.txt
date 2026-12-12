@@ -1,0 +1,35 @@
+# start
+Counter
+Count: 0
+[ - ] [ Reset ] [ + ]
+
+> press n4 (button '+')
+  n0 text 'Count: 1'
+Counter
+Count: 1
+[ - ] [ Reset ] [ + ]
+
+> press n4 (button '+')
+  n0 text 'Count: 2'
+Counter
+Count: 2
+[ - ] [ Reset ] [ + ]
+
+> press n4 (button '+')
+  n0 text 'Count: 3'
+Counter
+Count: 3
+[ - ] [ Reset ] [ + ]
+
+> press n2 (button '-')
+  n0 text 'Count: 2'
+Counter
+Count: 2
+[ - ] [ Reset ] [ + ]
+
+> press n3 (button 'Reset')
+  n0 text 'Count: 0'
+Counter
+Count: 0
+[ - ] [ Reset ] [ + ]
+

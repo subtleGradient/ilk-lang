@@ -1,0 +1,9 @@
+S	user	text	""
+S	pass	text	""
+S	msg	text	""
+0	app	Login
+1	group	Sign in
+2	textfield	Username	bind=user
+2	textfield	Password	bind=pass	secure=true
+2	button	Log in	press=set msg = "Welcome, {user}"
+1	text	{msg}

@@ -1,0 +1,9 @@
+app "Login"
+state user text
+state pass text
+state msg text
+group "Sign in"
+  textfield "Username" bind=user
+  textfield "Password" bind=pass secure=true
+  button "Log in" press='set msg = "Welcome, {user}"'
+text "{msg}"

@@ -1,0 +1,41 @@
+# start
+Login
+Sign in
+  Username: [            ]
+  Password: [            ]
+  [ Log in ]
+
+
+> type n1 (textfield 'Username') 'ada'
+  n1 textfield 'Username' = 'ada'
+  n2 textfield 'Password' = ''
+  n4 text ''
+Login
+Sign in
+  Username: [ada         ]
+  Password: [            ]
+  [ Log in ]
+
+
+> type n2 (textfield 'Password') 'hunter2'
+  n1 textfield 'Username' = 'ada'
+  n2 textfield 'Password' = '•••••••'
+  n4 text ''
+Login
+Sign in
+  Username: [ada         ]
+  Password: [•••••••     ]
+  [ Log in ]
+
+
+> press n3 (button 'Log in')
+  n1 textfield 'Username' = 'ada'
+  n2 textfield 'Password' = '•••••••'
+  n4 text 'Welcome, ada'
+Login
+Sign in
+  Username: [ada         ]
+  Password: [•••••••     ]
+  [ Log in ]
+Welcome, ada
+

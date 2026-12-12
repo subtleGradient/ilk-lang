@@ -1,0 +1,9 @@
+S	item	text	""
+S	todos	list	[]
+S	picked	text	""
+0	app	Todo
+1	row	
+2	textfield	New item	bind=item
+2	button	Add	press=push todos item; clear item
+1	list	Todos	bind=todos	select=picked
+1	button	Remove	press=drop todos picked; clear picked

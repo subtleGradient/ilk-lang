@@ -1,0 +1,7 @@
+S	count	num	0.0
+0	app	Counter
+1	text	Count: {count}
+1	row	
+2	button	-	press=add count -1
+2	button	Reset	press=set count = 0
+2	button	+	press=add count 1

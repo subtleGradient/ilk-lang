@@ -1,0 +1,61 @@
+# start
+Todo
+New item: [            ] [ Add ]
+Todos
+[ Remove ]
+
+> type n1 (textfield 'New item') 'milk'
+  n1 textfield 'New item' = 'milk'
+  n3 list 'Todos' = []
+Todo
+New item: [milk        ] [ Add ]
+Todos
+[ Remove ]
+
+> press n2 (button 'Add')
+  n1 textfield 'New item' = ''
+  n3 list 'Todos' = ['milk']
+Todo
+New item: [            ] [ Add ]
+Todos
+  milk
+[ Remove ]
+
+> type n1 (textfield 'New item') 'eggs'
+  n1 textfield 'New item' = 'eggs'
+  n3 list 'Todos' = ['milk']
+Todo
+New item: [eggs        ] [ Add ]
+Todos
+  milk
+[ Remove ]
+
+> press n2 (button 'Add')
+  n1 textfield 'New item' = ''
+  n3 list 'Todos' = ['milk', 'eggs']
+Todo
+New item: [            ] [ Add ]
+Todos
+  milk
+  eggs
+[ Remove ]
+
+> pick n3 (list 'Todos') 'milk'
+  n1 textfield 'New item' = ''
+  n3 list 'Todos' = ['milk', 'eggs']
+Todo
+New item: [            ] [ Add ]
+Todos
+> milk
+  eggs
+[ Remove ]
+
+> press n4 (button 'Remove')
+  n1 textfield 'New item' = ''
+  n3 list 'Todos' = ['eggs']
+Todo
+New item: [            ] [ Add ]
+Todos
+  eggs
+[ Remove ]
+

@@ -1,0 +1,160 @@
+# The vocabulary of the UI notation: the single data source (jsx-for-machine-code.md, "The vocabulary").
+# ui.py (parsers, checker, headless host) reads this file; nothing about roles, attributes, value types or
+# actions is hard-coded elsewhere.
+#
+# Per role:
+#   kind      container | leaf
+#   attrs     attributes the role takes (besides the label); `bind` is the state the control reads and writes
+#   bind      the state type `bind` must name ("" = the role takes no bind)
+#   acts      what the headless host (and an agent) may do to it: press, type, toggle, set, choose, pick
+#   native    the platform control each host maps it to. Labels: these maps are ASSERTED from memory of the
+#             platform SDKs, not checked against headers or run on any of those platforms.
+#   a11y      the accessibility role it surfaces as (AX = macOS/iOS, UIA = Windows, ATSPI = Linux, ARIA = web)
+#
+# Value types: num (float, shown without ".0" when integral), text, bool, list (of text).
+# Default initial values by type: num 0, text "", bool false, list [].
+
+[types]
+num = 0
+text = ""
+bool = false
+list = []
+
+# Rule revisions (progressive refinement; jsx-for-machine-code.md, "Rounds"). A run records its rev; the checker
+# applies that rev's rules, so old raw answers stay scored under the rules they were written for.
+#   r1  strict: every name declared with `state`; actions are exactly the six verbs below; lists need select=.
+#   r2  what small models wrote in r1, admitted where it is unambiguous and costs the host nothing:
+#       - type aliases ([type_alias]);
+#       - state lines optional: a name's type is inferred from its first use, in this order: its `state` line,
+#         a control's bind (by the role's bind type), a list's select (text), the verb that touches it
+#         (add/+= -> num, toggle -> bool, push/drop target -> list), a `set` from a typed value, else text;
+#       - `set X = A + B`, `set X = A - B` (num), `set X += V`, `set X -= V`;
+#       - a list owns its selection: `pick` marks an item, `drop L` (no value) removes the picked item;
+#       - `{name}` may be written where an action wants a state name.
+#   r3  r2, plus what r2's answers wrote most:
+#       - the `app "Title"` line is optional (indent): without it the lines hang from an implicit app root;
+#       - HyperTalk-style verbs: `add V to X` (num: X += V; list: push), `subtract V from X`,
+#         `remove V from L` where V may be `picked`/`selected`/`it` (the picked item), `put V into X`, `set X to V`;
+#       - in actions, a 'single-quoted' string is a string, and ${x} is {x}.
+#   The wire (ui.rows) is the same for every rev: the checker normalizes to the six verbs (+ calc).
+[rules]
+r1 = { infer = false, arith = false, list_pick = false, aliases = false, implicit_app = false, english = false }
+r2 = { infer = true, arith = true, list_pick = true, aliases = true, implicit_app = false, english = false }
+r3 = { infer = true, arith = true, list_pick = true, aliases = true, implicit_app = true, english = true }
+r4 = { infer = true, arith = true, list_pick = true, aliases = true, implicit_app = true, english = true }  # r3's rules; only the prompt changed
+
+[type_alias]
+int = "num"
+integer = "num"
+number = "num"
+float = "num"
+string = "text"
+str = "text"
+boolean = "bool"
+array = "list"
+
+# Action statements, separated by `;`. V is a number, true/false, a "string" (with {var} interpolation) or a
+# state name. The grammar is the same in every surface notation.
+[actions]
+set    = "set X = V      X takes V (same type)"
+add    = "add X V        X += V (num)"
+toggle = "toggle X       X = not X (bool)"
+push   = "push L V       append text V to list L"
+drop   = "drop L V       remove the first item of L equal to V"
+clear  = "clear X        X takes its type's default"
+
+[role.app]
+kind = "container"
+attrs = []
+bind = ""
+acts = []
+native = { appkit = "NSWindow + NSStackView content", uikit = "UIWindow > UIViewController > UIStackView", dom = "<main>", gtk4 = "GtkApplicationWindow > GtkBox", win32 = "top-level window (CreateWindowExW)", tui = "full screen" }
+a11y = { ax = "AXWindow", uia = "Window", atspi = "frame", aria = "main" }
+
+[role.column]
+kind = "container"
+attrs = []
+bind = ""
+acts = []
+native = { appkit = "NSStackView (vertical)", uikit = "UIStackView (.vertical)", dom = "<div> flex column", gtk4 = "GtkBox VERTICAL", win32 = "none: the host lays children out", tui = "stack" }
+a11y = { ax = "(none)", uia = "(none)", atspi = "(none)", aria = "(none)" }
+
+[role.row]
+kind = "container"
+attrs = []
+bind = ""
+acts = []
+native = { appkit = "NSStackView (horizontal)", uikit = "UIStackView (.horizontal)", dom = "<div> flex row", gtk4 = "GtkBox HORIZONTAL", win32 = "none: the host lays children out", tui = "row" }
+a11y = { ax = "(none)", uia = "(none)", atspi = "(none)", aria = "(none)" }
+
+[role.group]
+kind = "container"
+attrs = []
+bind = ""
+acts = []
+native = { appkit = "NSBox (titled)", uikit = "UIStackView + header UILabel", dom = "<fieldset><legend>", gtk4 = "GtkFrame", win32 = "BUTTON BS_GROUPBOX", tui = "titled box" }
+a11y = { ax = "AXGroup", uia = "Group", atspi = "panel", aria = "group" }
+
+[role.text]
+kind = "leaf"
+attrs = []
+bind = ""
+acts = []
+native = { appkit = "NSTextField(labelWithString:)", uikit = "UILabel", dom = "<output>/<span>", gtk4 = "GtkLabel", win32 = "STATIC", tui = "text" }
+a11y = { ax = "AXStaticText", uia = "Text", atspi = "label", aria = "status/(text)" }
+
+[role.button]
+kind = "leaf"
+attrs = ["press"]
+bind = ""
+acts = ["press"]
+native = { appkit = "NSButton (push)", uikit = "UIButton", dom = "<button>", gtk4 = "GtkButton", win32 = "BUTTON BS_PUSHBUTTON", tui = "[ label ]" }
+a11y = { ax = "AXButton", uia = "Button", atspi = "push button", aria = "button" }
+
+[role.textfield]
+kind = "leaf"
+attrs = ["bind", "secure"]
+bind = "text"
+acts = ["type"]
+native = { appkit = "NSTextField / NSSecureTextField", uikit = "UITextField (isSecureTextEntry)", dom = "<input type=text|password>", gtk4 = "GtkEntry / GtkPasswordEntry", win32 = "EDIT (ES_PASSWORD)", tui = "input line" }
+a11y = { ax = "AXTextField (AXSecureTextField)", uia = "Edit (IsPassword)", atspi = "text / password text", aria = "textbox" }
+
+[role.switch]
+kind = "leaf"
+attrs = ["bind"]
+bind = "bool"
+acts = ["toggle"]
+native = { appkit = "NSSwitch", uikit = "UISwitch", dom = "<input type=checkbox role=switch>", gtk4 = "GtkSwitch", win32 = "BUTTON BS_AUTOCHECKBOX (classic Win32 has no switch; WinUI ToggleSwitch)", tui = "[on]/[off]" }
+a11y = { ax = "AXCheckBox/AXSwitch", uia = "Button + Toggle pattern", atspi = "toggle button", aria = "switch" }
+
+[role.checkbox]
+kind = "leaf"
+attrs = ["bind"]
+bind = "bool"
+acts = ["toggle"]
+native = { appkit = "NSButton (checkbox)", uikit = "UISwitch (iOS has no checkbox)", dom = "<input type=checkbox>", gtk4 = "GtkCheckButton", win32 = "BUTTON BS_AUTOCHECKBOX", tui = "[x]" }
+a11y = { ax = "AXCheckBox", uia = "CheckBox", atspi = "check box", aria = "checkbox" }
+
+[role.slider]
+kind = "leaf"
+attrs = ["bind", "min", "max", "step"]
+bind = "num"
+acts = ["set"]
+native = { appkit = "NSSlider", uikit = "UISlider", dom = "<input type=range>", gtk4 = "GtkScale", win32 = "msctls_trackbar32", tui = "[====----]" }
+a11y = { ax = "AXSlider", uia = "Slider", atspi = "slider", aria = "slider" }
+
+[role.select]
+kind = "leaf"
+attrs = ["bind", "options"]
+bind = "text"
+acts = ["choose"]
+native = { appkit = "NSPopUpButton", uikit = "UIButton (menu, showsMenuAsPrimaryAction)", dom = "<select>", gtk4 = "GtkDropDown", win32 = "COMBOBOX CBS_DROPDOWNLIST", tui = "< value v >" }
+a11y = { ax = "AXPopUpButton", uia = "ComboBox", atspi = "combo box", aria = "combobox" }
+
+[role.list]
+kind = "leaf"
+attrs = ["bind", "select"]
+bind = "list"
+acts = ["pick"]
+native = { appkit = "NSTableView (one column)", uikit = "UITableView", dom = "<ul role=listbox>", gtk4 = "GtkListBox", win32 = "LISTBOX", tui = "lines, > marks the pick" }
+a11y = { ax = "AXTable/AXList", uia = "List", atspi = "list box", aria = "listbox" }

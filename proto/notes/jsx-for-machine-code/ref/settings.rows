@@ -1,0 +1,9 @@
+S	dark	bool	false
+S	volume	num	50.0
+S	lang	text	"English"
+0	app	Settings
+1	column	
+2	switch	Dark mode	bind=dark
+2	slider	Volume	bind=volume	min=0	max=100
+2	select	Language	bind=lang	options=English,French,German
+2	text	Dark: {dark}, Volume: {volume}, Language: {lang}

@@ -1,0 +1,7 @@
+app "Counter"
+state count num 0
+text "Count: {count}"
+row
+  button "-" press="add count -1"
+  button "Reset" press="set count = 0"
+  button "+" press="add count 1"

@@ -1,0 +1,9 @@
+app "Todo"
+state item text
+state todos list
+state picked text
+row
+  textfield "New item" bind=item
+  button "Add" press="push todos item; clear item"
+list "Todos" bind=todos select=picked
+button "Remove" press="drop todos picked; clear picked"

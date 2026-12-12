@@ -1,0 +1,40 @@
+# start
+Settings
+[off] Dark mode
+Volume [=====-----] 50
+Language < English v >
+Dark: false, Volume: 50, Language: English
+
+> toggle n1 (switch 'Dark mode')
+  n1 switch 'Dark mode' = True
+  n2 slider 'Volume' = 50.0
+  n3 select 'Language' = 'English'
+  n4 text 'Dark: true, Volume: 50, Language: English'
+Settings
+[on]  Dark mode
+Volume [=====-----] 50
+Language < English v >
+Dark: true, Volume: 50, Language: English
+
+> set n2 (slider 'Volume') 30
+  n1 switch 'Dark mode' = True
+  n2 slider 'Volume' = 30.0
+  n3 select 'Language' = 'English'
+  n4 text 'Dark: true, Volume: 30, Language: English'
+Settings
+[on]  Dark mode
+Volume [===-------] 30
+Language < English v >
+Dark: true, Volume: 30, Language: English
+
+> choose n3 (select 'Language') 'French'
+  n1 switch 'Dark mode' = True
+  n2 slider 'Volume' = 30.0
+  n3 select 'Language' = 'French'
+  n4 text 'Dark: true, Volume: 30, Language: French'
+Settings
+[on]  Dark mode
+Volume [===-------] 30
+Language < French v >
+Dark: true, Volume: 30, Language: French
+
