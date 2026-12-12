@@ -189,22 +189,35 @@ theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail
     simp only [eq.2] at d
     refine ⟨chain a d,b,mono,c⟩
 
+abbrev Vec := BitVec 128
+def spaces : Vec := 0x20202020202020202020202020202020
+def quotes : Vec := 0x22222222222222222222222222222222
+def slashes : Vec := 0x5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c
+def eds : Vec := 0xedededededededededededededededed
+
 def opening : List Instr :=
   [.localGet 0,.i32Const 9250,.store .i32_16 0,.localGet 0,.i32Const 1,.iBin .w32 .add,
    .localGet 3,.iBin .w32 .add,.localSet 0,.localGet 1,.localGet 2,.iBin .w32 .add,
    .localSet 4,.block .empty 211,.loop .empty,.localGet 4,.localGet 1,.iBin .w32 .sub,
    .i32Const 16,.iRel .w32 .geS,.if_ .empty 68 68,.localGet 1,.load .v128 0,.localSet 8,
-   .localGet 0,.localGet 8,.store .v128 0]
-def openingCheck := sameBody (fn.body.take 27) opening
-def scan := Resume.code ⟨[],[unused,text,{ fn with body := opening ++ fn.body.drop 27 }],65536⟩ unused
+   .localGet 0,.localGet 8,.store .v128 0,
+   .localGet 8,.v128Const spaces,.vRel .ltU,.localGet 8,.v128Const quotes,.vRel .eq,.vOr,
+   .localGet 8,.v128Const slashes,.vRel .eq,.localGet 8,.v128Const eds,.vRel .eq,.vOr,.vOr,
+   .vBitmask,.localSet 9,.localGet 9,.iEqz .w32,.if_ .empty 56 56,
+   .localGet 0,.i32Const 16,.iBin .w32 .add,.localSet 0,
+   .localGet 1,.i32Const 16,.iBin .w32 .add,.localSet 1,.br 2,.end_,
+   .localGet 9,.iUn .w32 .ctz,.localSet 9,
+   .localGet 0,.localGet 9,.iBin .w32 .add,.localSet 0,
+   .localGet 1,.localGet 9,.iBin .w32 .add,.localSet 1,.end_]
+def openingCheck := sameBody (fn.body.take 69) opening
+def scan := Resume.code ⟨[],[unused,text,{ fn with body := opening ++ fn.body.drop 69 }],65536⟩ unused
 
 theorem scanBinding : encoder = scan := by
-  have h : fn.body.take 27 = opening := (openingCheck.get (by decide +kernel)).down
-  have eq : opening ++ fn.body.drop 27 = fn.body := by
+  have h : fn.body.take 69 = opening := (openingCheck.get (by decide +kernel)).down
+  have eq : opening ++ fn.body.drop 69 = fn.body := by
     simp only [← h,List.take_append_drop]
   simp only [encoder,Resume.binding,scan,eq,rest]
 
-abbrev Vec := BitVec 128
 def loopLabels : List Label := [⟨14,0,0⟩,⟨212,0,0⟩]
 def fastLabels : List Label := ⟨69,0,0⟩ :: loopLabels
 def loopState (s : State) (dst src stop : Word) (t : Tail) (v : Vec)

@@ -29,6 +29,12 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .load .i64 x, .load .i64 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .v128 x, .load .v128 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .v128 x, .store .v128 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
+  | .v128Const x, .v128Const y => if h : x = y then some ⟨h ▸ rfl⟩ else none
+  | .vRel .eq, .vRel .eq => some ⟨rfl⟩
+  | .vRel .ltU, .vRel .ltU => some ⟨rfl⟩
+  | .vOr, .vOr => some ⟨rfl⟩
+  | .vBitmask, .vBitmask => some ⟨rfl⟩
+  | .iUn .w32 .ctz, .iUn .w32 .ctz => some ⟨rfl⟩
   | .store .i32 x, .store .i32 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .i32_8 x, .store .i32_8 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .i32_16 x, .store .i32_16 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
