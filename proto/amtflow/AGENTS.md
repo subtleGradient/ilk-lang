@@ -1,5 +1,7 @@
 # AMT simulation evidence
 
+When a continuum result changes a prediction, constraint or surviving hypothesis, update the relevant passage in the [living solution](SOLUTION.md) with its scope and a relative link to the detailed evidence. Keep synthetic noise, instrument checks and physical results distinct. Preserve earlier frozen tests and receipts.
+
 Tom's recording rule: store independent tensor components and irreducible state only. Reconstruct anything derivable from those samples on read, never as redundant fields in the history. Missing physical channels are unknown, not zero.
 
 Tom's rule (2026-12-12): **zero fudge factors to avoid infinities**. Applies to every solver, fallback, accelerator and measurement used for evidence.

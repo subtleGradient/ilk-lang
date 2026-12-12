@@ -2,6 +2,10 @@
 
 The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `flake.nix` packages it). The packages live under `proto/`. `proto/mayaz.ilk/spec.ilk` is the Mayaz contract. `proto/common.ilk` holds the columns and tier code that more than one package uses. Read the relevant README under `proto/mayaz.ilk/impl/` before changing a native tier.
 
+## Continuum research
+
+For AMT or continuum work, start with the [project story](proto/amtflow/STORY.md), [living solution](proto/amtflow/SOLUTION.md) and [task graph](.tasks/task-shatter.md). Keep the story current when the objective, assumptions or direction change. Update the living solution when evidence changes what we can claim; link the detailed record.
+
 ## Git workflow
 
 - Own the local Git workflow. Review, stage, and commit the changes for your task. Keep unrelated work out of the commit, and handle routine Git cleanup yourself.

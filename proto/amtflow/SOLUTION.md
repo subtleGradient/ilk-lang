@@ -1,0 +1,107 @@
+# How does one continuum make matter?
+
+**Living solution · 2026-12-12 · [Why we're doing this](STORY.md) · [Research graph](../../.tasks/task-shatter.md)**
+
+Give us one law, its universal constants and a seed. Starting from an intact medium at rest, we should be able to show you what forms, follow it after the disturbance ends, predict how it responds to a second disturbance, and compare the prediction with nature. The law never receives a particle name, shape or desired answer.
+
+**Today we can reproduce the start, but we cannot yet predict what survives.** We have two candidate descriptions of intact material, a way to account for heat, and several reasons why particular versions of the theory cannot work. No single law has earned the whole demonstration.
+
+## 1. What we can predict today
+
+Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
+
+```text
+                  earlier ───────────────────► later
+A  localization   ▃▄▇▇▁▄▆▄▂▆█▆▂▂▁▁▄▅▇▃▄▂▅▇▆▆▇▇█▅▃▄
+B  continuity     ▆▇▁█▃▃█▄▄▇▃▃▂▁▄▆▅▆▇▃▃▆▇▇▃▅▂▇▇█▄▄
+C  interaction    ▆▁▅▁▇▁▁▂▄▄▄▇▂▇█▅▄▂▂▇▆▃▄▄▁▇▄█▃▄▁▁
+                  N0 · synthetic noise in all three panels
+```
+
+**N0 is our starting answer.** These marks carry no information about matter. Each strip is reproducible: take the 32 bytes of SHA-256 of the UTF-8 string `continuum:N0:i` for `i = 0, 1, 2` respectively. Map the top three bits of each byte to `▁▂▃▄▅▆▇█`. Keep this edition as a comparison. Replace each panel independently with a linked, replayable figure, including uncertainty and the strongest failed control.
+
+| Panel | What earns the space | Best evidence so far |
+|---|---|---|
+| A | A time series of localized excess energy or another justified observable after the drive ends, with outward flux, background and unforced control. Search occupied and unoccupied regions alike. | **N0.** [Random 3D starts](ENSEMBLE3.md) reproduce across hosts. The [first opening](MEET-MESH-RESULTS.md) depends on the mesh and its [law fails causality](MEET-CAUSAL.md). |
+| B | Continuity through motion, signed perturbations and possible replacement. Name what persists and show what observation would break the identification. | **N0.** [Manufactured openings](DETECT3-D2.md) show why identical snapshots can hide a death and a new birth. No natural survivor certified. |
+| C | A prediction made before an encounter, followed by the observed outgoing structures, radiation and conservation residuals. | **N0.** No qualified incoming pair. A predicted absence of survivors would itself be informative; it would leave this experiment inapplicable for that law. |
+
+The strips are placeholders, not a statistical score or physical initial condition. For a real comparison, freeze the observable, units, noise distribution, simpler competing predictor, loss, uncertainty and independent test seeds **before** seeing outcomes. Compare at equal information and search cost. Report improvement over both baselines, including misses and abstentions. An honest null result can replace noise. A picture selected because it looks familiar cannot.
+
+## 2. What exists and how it evolves
+
+**Working premise.** One continuum, the same laws everywhere, no primitive particle objects. This defines the project; it is not a discovery about nature. Reality is a hard constraint. Among viable accounts prefer fidelity to [Binyamin's pinned AMT sources](AMT-CHANNELS.md), then fewer independent assumptions, functions and constants. Distinguish what the sources say from every proposal of ours.
+
+Here is the smallest specification a second investigator would need to build the same universe.
+
+| Part of the answer | Current specification | What is missing |
+|---|---|---|
+| Physical state | The AMT tensor reader takes `q = α_s²`, three transverse slip components and three rotation components in a specified frame. [Field definitions](AMT-CHANNELS.md) | Is this a complete state, a projection or a constitutive response? An instantaneous tensor need not determine future motion. |
+| Intact mechanics | **PROPOSED SC-1:** in normalized units, proper density ratio `s`, pressure `p = s²/2`, cold isotropic energy `e = ms + s²/2`. The [two normalizations](SC1-ENERGY.md) give `m = ½` or `1`. | Which energy normalization, if either, follows from independent physics? How does the material respond to the AMT channels? |
+| Propagation | For the [tested finite-strain extension](SC1-TANGENT.md), rest longitudinal speeds are `0.820459c` and `0.710538c`. Neither failed the sampled directional tests inside the chosen scan. | The [scan boundaries](SC1-DOMAIN.md) are ours. Establish the reachable domain of a complete coupled law, including compression, motion and interfaces. |
+| Memory and heat | **PROPOSED R1:** [relaxation](SC1-RELAX.md) transfers shear energy to a comoving thermal scalar. | Test the thermal assumptions. Store history only where independent histories with the same observable tensor have different futures. |
+| Exchange and motion | One total energy, momentum and angular momentum balance, including flux across moving boundaries. [Joint-current audit](AMT-JOINT-CURRENT.md) | No accepted law for reciprocal feedback, spin transport or formation of new surfaces. No external reaction force may be silently supplied. |
+| Limits and constants | State units, frame, symmetries, source revision, independent scales and where the equations cease to apply. [Numerical rules](AGENTS.md) | For every reachable limit, derive continuation or stop unresolved with the last valid state. Publish the final count of inputs versus predictions. |
+
+**Read these rows as conditional results.** A passing test of each part in isolation does not imply that the parts can coexist. No candidate may borrow a result from a different law without checking the assumptions again.
+
+## 3. The remaining solution space
+
+“Superposition” here means **all answers still consistent with what we know**, not a quantum state or an equal probability assigned to each row. A solution, if one exists within our premises, must survive all applicable constraints at once. The list of examples is deliberately incomplete. Keep an unclassified branch and the possibility that no such continuum fits reality.
+
+For each unknown ask first whether it exists independently. Then ask its type, symmetries, units, domain, dynamics and observable consequences. Zero, a range, an identity and “the question used the wrong variables” are different answers.
+
+| ID · unknown | Possibilities still worth distinguishing | Constraint already earned → next discriminating observation |
+|---|---|---|
+| **U1 · What is the state?** | Tensor alone; tensor plus memory; independent orientation; several observables of one deeper field. | [R1](SC1-RELAX.md) stores heat after strain relaxes. Prepare matched present tensors by different histories. Can a later probe distinguish them? |
+| **U2 · What is q?** | Projected load fraction; derived response; independent field; validity boundary of a description. | [Compression](SC1-DOMAIN.md) rules out `q = p/P_c = s²` near rest. [Heating](SC1-E4.md) separates energy from stiffness under R1. Compare compression, shear and heating at matched q. |
+| **U3 · What exchanges momentum?** | A common action; kinematic constraint; independent sectors with reciprocal flux; an effective law after averaging. | [E1](SC1-E1.md) exposes missing reaction. [Both signs of the tested local action](SC1-EXCHANGE.md) fail. Check the mixed response in both directions, including what is held fixed. |
+| **U4 · What is physically equivalent?** | Frame choice; true gauge; physically distinct lifts of identical observed fields. | [Spin](AMT-SPIN-FLUX.md) and [topology](AMT-TOPOLOGY.md) raise a distinction: equal antisymmetric part need not mean equal q. Compare face power and torque at the same **full** admissible state. |
+| **U5 · What happens at a core?** | Full occupancy with changed order; material separation; phase transition; singular description; inaccessible limit. | [The limit q → 0](OPENING-TRACTION.md) does not supply a free surface. Measure occupancy, order, proper distance and stress independently. |
+| **U6 · What selects size?** | Conserved integral; competing gradient energies; nonlinear geometry; dynamical localization; no selected radius. | [Flat-current virial](AMT-SCALE.md) excludes isolated stationary and periodic textures under its assumptions. Vary amplitude as well as size; justify every fixed flux by a transport law. |
+| **U7 · What persists?** | Material region; propagating pattern; conserved charge; topological defect; long-lived transient; nothing. | [The regular tensor target contracts](AMT-TOPOLOGY.md). That removes one static protection mechanism, not dynamical barriers. Test decay paths, currents, radiation and replacement. |
+| **U8 · What makes a species?** | Discrete attractors; families indexed by a conserved quantity; continuous debris; selection artifact. | [The first classifier failed](SHATTER-NULL.md). Recalibrate the entire search against continuous and injected populations before naming anything. |
+
+**How to read an exclusion.** The question “what is the missing coupling coefficient?” initially supposes that a coefficient exists. If we choose the tested transverse variables and multiply the full reserve by q in the action, changing the sign does not save it. That cuts out a family, not every action. A shared underlying state could make the exchange term redundant. The next result should distinguish those possibilities rather than guess a smaller coefficient.
+
+### A useful fork we can test now
+
+Two locally admissible calculations predict **opposite signs** for the density change inside a plane shear pulse. The [SC-1 calculation](SC1-DOMAIN.md) predicts rarefaction in the pulse and compensating compression outside. The [cold E4 restriction](SC1-E4.md) reverses both signs. Full E4 already fails its common-q requirements. The sign difference survives as a diagnostic of the constitutive assumptions, not a second viable universe.
+
+Before a comparison, specify the same proper-density measurement, frame, pulse and energy, and separate the bound pulse from outgoing longitudinal waves. An independent measurement could discriminate; simulating each formula and recovering its own prediction checks only the implementation.
+
+## 4. From ordinary rest to matter
+
+**Forward demonstration.** Start in three dimensions with uniform reference pressure, zero velocity, strain and memory, full occupancy and no defects. Apply a recorded randomized disturbance or collision and stop driving. Account for supplied energy and angular momentum. Keep every start in the denominator, including rejected launches, non-events and unresolved stops.
+
+**Look in parallel.** Follow localized field energy, material order, flow and empty volume separately. A detector keyed only to holes cannot answer the project question. A high strain rate need not mean crystallization. A zero in a field need not be a hole. A moving peak need not be the same object. Record what would distinguish each reading.
+
+**Reverse demonstration.** Before seeing confirmation runs, derive support and decay predictions. Constructed states test those predictions and the instruments only. For example, the [radial collapse proof](COLLAPSE-EXCLUSIONS.md) distinguishes a rebound from permanent support and a remembered hole from an independently selected radius. The [signed support tests](COLLAPSE-SUPPORT.md) specify what to measure if a cavity does appear.
+
+**Where the paths meet.** Match predicted and measured stress, inertia, energy transfer, emitted waves and response to inward and outward perturbations. Repeat with changed launch scale, box, orientation, mesh, timestep, observation cadence and independent representation. Identify what remains invariant, what scales with the apparatus, and how long the observation can exclude decay. No finite run establishes immortality.
+
+## 5. Predictions against reality
+
+The finished result must say what an observer would measure **before** opening the comparison data. Populate one row per prediction, including failed ones. A missing observable stays unpredicted.
+
+| Question | Prediction to publish | Independent comparison | Current verdict |
+|---|---|---|---|
+| Does the medium transmit signals consistently? | Fastest characteristic by direction and frame, with domain and error | Independent tangent, boosts and propagation in the same law | [MEET rejected](MEET-CAUSAL.md); [SC-1 partially tested](SC1-TANGENT.md) |
+| Does anything self-bind? | Size, lifetime bound, restoring response and outgoing flux | Fresh 3D starts versus decay, echo and replacement controls | Open |
+| Are there distinct species? | Recurrence, gaps and uncertainty across independent launches | Calibrated search on unseen seeds versus continuous outcomes | Blocked by [calibration](../../.tasks/task-shatter-calibrate.md) |
+| Do properties and interactions match nature? | Dimensionless ratios, symmetry partners, scattering or decay outcomes, with units and error bars | Frozen observable map and [sealed physical comparisons](../../.tasks/task-shatter-gate.md) | No eligible candidate |
+
+For each completed row include the law revision, inputs used to set scales, prediction interval, observation, residual, uncertainty, independent run count and reproduction link. Report which familiar facts were inputs rather than discoveries. A localized structure without a physical match remains an unnamed structure.
+
+## 6. How to reproduce and refine this result
+
+**Available today:** [generate an intact start](ENSEMBLE3.md) · [check the numerical exclusions](STRICT-GATES.md) · [replay a historical diagnostic](RECORD3.md) · [verify storage and regeneration](STORE3.md) · [challenge a detector with planted controls](ZOO3.md). These are separate demonstrations. There is no end-to-end physical replay yet.
+
+**Update this document in place.** Keep the argument short and the experiments in linked notes. When a result changes an answer:
+
+1. Identify the affected panel or U-number. Write the old possibility, the exact assumptions tested, and what observation would distinguish it from its nearest competitor.
+2. Link the frozen test, derivation and receipt or replay instructions. Say whether the evidence is a proof, sampled check, manufactured example, natural emergence or physical observation.
+3. Change the relevant sentence or table cell. State what was excluded, what survives and what would reopen it. If a premise changes, revisit everything that depended on it. Keep conflicting results visible until reconciled.
+4. Record the next test in the [task graph](../../.tasks/task-shatter.md). Keep historical editions in Git; never overwrite a frozen protocol or score. A changed test gets fresh data.
+
+**Completion test:** a skeptical reader can start with the stated law and recipe, regenerate the figures, reproduce the failures as well as the successes, and tell precisely what the continuum predicted that we did not put in.

@@ -7,6 +7,8 @@ blocked_by: ["task-shatter-engine", "task-shatter-replay", "task-shatter-collide
 
 # Can one continuum spontaneously make stable matter?
 
+Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [How does one continuum make matter?](../proto/amtflow/SOLUTION.md)** as results arrive. This graph schedules the work; the living answer records which possibilities remain. Search for localized organization with or without a cavity.
+
 **Controlling work order, 2026-12-12.** Reality is a hard filter. Among survivors prefer the smallest departure from Binyamin's Lean and TeX, then fewer assumptions and independent constants. Optimize computation for learning. De crossing → solid-like response → fracture → empty volume → attempted collapse → spin → stability → distinct species are **separate questions**, not implications. Even the existence of vortices as survivors is open.
 
 The [first dynamic gap](../proto/amtflow/MEET-RESULTS.md) is an engineering check: zero fracture cost, signed pressure, pinned mesh, no contact continuation or validated AMT feedback. [A bounded parcel speed did not bound signals](../proto/amtflow/SRVOID-MODES.md). [Selection calibration failed](task-shatter-null.md). No qualified stable particle, species or holdout pass.

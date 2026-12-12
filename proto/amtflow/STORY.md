@@ -1,0 +1,61 @@
+# Why we’re trying to make matter from a continuum
+
+**Start here · 2026-12-12.** This is the working history and interpretation of Tom's intent. For what the evidence currently permits, read [How does one continuum make matter?](SOLUTION.md). For work to do, open the [research graph](../../.tasks/task-shatter.md). If those accounts diverge, identify which premise or result changed before restarting an old experiment.
+
+## The question behind the experiments
+
+Imagine giving someone a simulation of an electron. They look inside the code and find an electron-shaped hole, a rule that keeps the hole open and a constant chosen to give it the right mass. What have they learned? Perhaps how a proposed electron would behave. They still have to explain why the universe makes electrons.
+
+Tom wants to be able to hand over something far less specific: a description of a medium, the laws that govern it and a way to disturb it. Someone else should be able to run the experiment without knowing which structures to look for, and discover what the laws themselves select.
+
+My reading of the larger ambition is **explanatory compression**. How many facts now supplied separately about matter and its interactions could become consequences of a smaller set of laws? That is an interpretation of the direction, not a claim that one tensor must explain everything, or that a continuum has already been shown to be fundamental.
+
+## How we got here
+
+**We began near the answer.** Binyamin's asymmetric metric tensor theory (AMT) offered enough mathematical and geometric detail to ask what a proton or neutron might look like. The [early experiment](../../.tasks/task-amtflow.md) asked whether their proposed flows really differed. Constructing a candidate was useful: it made the hypothesis concrete enough to attack.
+
+**Then we asked whether it could survive, and how it could be born.** The [cavity investigation](../../.tasks/task-cavity.md) worked back toward the conditions that might make a stable knot. Tom suggested that rapid attempted collapse might make the material respond like a solid, redirect momentum and maintain circulation. The productive part of that idea is the sequence of measurable predictions. Coding the redirection into the solver would erase the question.
+
+**We moved the starting line back to ordinary rest.** No hole, knot, stored tension, special site or particle-specific coefficient. Apply generic disturbances, including collisions, turn off the drive and find out what persists. Keep the reverse route too: a deliberately constructed state can expose an impossible stress requirement long before a large search. It cannot establish birth.
+
+**The first encouraging gap taught us why the distinction matters.** We could [replay the separation](MEET-ADMISSION.md) and verify local opening. Then a [finer grid](MEET-MESH-RESULTS.md) exposed a launch violation, mesh orientation changed the work, and the [stress tangent](MEET-CAUSAL.md) showed that the material already transmitted signals too fast at rest. The gap was real in the calculation. It was poor evidence about nature. Better replay made that conclusion easier to reach.
+
+**We moved upstream again, to the law itself.** [Reading the pinned TeX and Lean](AMT-CHANNELS.md) did not yield a closed material evolution. We are trying to derive what is missing, including where our own interpretation created the problem. For example, [we imposed a density ceiling](SC1-DOMAIN.md) by equating mechanical pressure with a velocity-based load fraction. That would have excluded ordinary compressions. The distinction was ours to fix.
+
+**Then we challenged the shape of the question.** A detector that only sees enclosed holes could miss the most interesting thing in the run. A persistent organization might exchange all its constituent material. Order could disappear locally without matter disappearing. A stationary knot, traveling pattern and long-lived transient make different predictions. The [scale](AMT-SCALE.md) and [topology](AMT-TOPOLOGY.md) audits now test alternatives without first assuming a cavity. Older work orders with cavity-specific criteria describe that branch; they do not define all possible matter.
+
+## What we hold fixed and what we can change
+
+| Standing | Commitment | Consequence |
+|---|---|---|
+| Tom's priority | [Reality first](../../.tasks/task-alt.md), then closeness to Binyamin, then simplicity and computational economy. | A contradiction with observation cannot be bought off with elegance or source fidelity. |
+| Premise of this investigation | Try one continuum with universal underlying dynamics and matter as emergent organization. | Introducing fundamental particle objects would change the question. Failure of this search would still be a possible outcome. |
+| Discovery protocol | Start uniformly pressurized, intact, unstrained, motionless and without memory. Disturb generically in 3D. | This is a controlled experiment, not a claim about cosmological initial conditions. Random driving does not require fundamentally random physics. |
+| Evidence discipline | [No numerical repairs](AGENTS.md), no target-shaped launches, no fitted particle knobs. Store irreducible state and reconstruct the rest. | Stop unresolved when continuation is undefined. Preserve recipes, rejected starts and earlier verdicts. |
+| Preferred starting point | Binyamin's mathematics, pinned to a revision. | Distinguish source, interpretation and **OURS/PROPOSED**. State the physical cost and a prediction for each departure. |
+| Open questions | Tensor sufficiency, frame, constitutive law, independent fields, meaning of q, phase change, fracture, spin, topology, scale and particle identity. | No named mechanism earns protection. Keep numerical geometry, material occupancy and physical geometry distinct. |
+
+### Two corrections from Tom that should survive a context reset
+
+**An unknown has structure.** Don't silently fill a blank with zero. Do test zero, absence, a constrained range, a relationship instead of a variable, or a different kind of mathematical object. Ask which possibilities the observations actually distinguish. If every admissible answer has a property, record that property now. We don't need the final answer to learn it.
+
+**Start with noise and improve the answer.** Write the finished report's questions and demonstrations first. Put reproducible, unmistakably synthetic noise where we have no predictive result. Narrow the live possibilities as we learn. Replace a panel only when we can explain how to regenerate it and what it establishes. An experiment can eliminate a whole family of laws while leaving every panel at noise. These are two different kinds of progress.
+
+## Where the projects part company
+
+| Project | What counts as success there |
+|---|---|
+| Faithful AMT reproduction | Determine what the specified sources imply, including inconsistencies, missing premises and limits. A successful modification is not a successful reproduction. |
+| AMT completion and broader continuum search | Find the smallest physically viable account and explain its departures. Failure of a particular closure need not eliminate the underlying theory or continuum premise. |
+| Particle and nuclear studies | Compare emergent properties, interactions and composites to independent observations. Existing constructed geometries are useful controls, not ground truth. |
+| Wider physics | Quantum, gravitational and cosmological observations constrain any proposed universal account. Deriving all of them is a wider project than demonstrating spontaneous localization. |
+| ILK, computation and visualization | Make decisive tests cheap, reproducible and inspectable. A faster solver or better picture cannot improve the physical verdict by itself. |
+
+## What to carry into the next session
+
+1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
+2. Check the [live blockers](../../.tasks/task-shatter.md). A completed negative test does not pass its physical gate. Pivot when learning slows; don't revive regularized results, planted searches or plain-fluid campaigns as discovery evidence.
+3. Work independently of Binyamin's availability. Preserve his attribution and check the source before claiming a gap. Show Tom proposed correspondence before sending; don't invent his views. [Earlier correspondence](https://github.com/lilalittle/asymmetric-tensor/issues/117) is context, not authorization for new messages.
+4. Follow the [repository workflow](../../AGENTS.md) for compute and local commits. Spend machine time on discriminating tests. Freeze criteria before looking; a changed test needs new data.
+
+**Maintenance:** update this story when the objective, a project boundary, a standing instruction or the reason for a major pivot changes. Date the change and link the evidence or decision. Keep Tom's directions distinct from our interpretations. Ordinary results belong in the [living solution](SOLUTION.md), detailed derivations in linked notes and execution state in the task graph.
