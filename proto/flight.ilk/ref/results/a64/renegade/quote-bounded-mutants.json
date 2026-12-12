@@ -1,0 +1,171 @@
+{
+ "kind": "bounded",
+ "cell": "flight:quote/aarch64",
+ "platform": "linux-aarch64",
+ "cell_hash": "77101a5fa56de2a8",
+ "domain": "each with dollar 0 and 1: A: every string of 0, 1 or 2 bytes; B: every 3-byte string over 32 bytes that matter (00 01 08 09 0A 0C 0D 1F 20 22 24 2F 5C 61 7F 80 9F A0 BF C0 C2 DF E0 E2 ED EE EF F0 F4 F5 FE FF); C: every byte at every position of a run of 'a' of every length 1..48; D: ED x y at every position of a run of 'a' of every length 14..40, x in {80 9F A0 BF C0}, y in {80 BF 22 0A}; E: 300 000 splitmix64 strings (seed 2026121102) of length 0..300. String and output each against an unmapped page above, then below; law: _flight_law.h law_quote",
+ "cases": 714197,
+ "parts": {
+  "A": "65793",
+  "B": "32768",
+  "C": "301056",
+  "D": "14580",
+  "E": "300000",
+  "seconds": "22.3"
+ },
+ "seconds": 23.9,
+ "port_check_cases": 56,
+ "mutants": {
+  "M1-ed-lookahead-4": {
+   "why": "ED lookahead counts the lead byte twice (brief line 95)",
+   "edits": [
+    "cmp x5, #3 ⏎  -> cmp x5, #4 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "ValueError: operands could not be broadcast together with shapes (6,) (5,)",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL return value: n=3 dollar=0 hi first bytes ed 00 00",
+    "seconds": 4.4
+   },
+   "predicted": null
+  },
+  "M2-surrogate-le-A0": {
+   "why": "Surrogate threshold uses <= instead of < (brief line 100)",
+   "edits": [
+    "b.cc L7 ⏎  -> b.ls L7 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL return value: n=3 dollar=0 hi first bytes ed a0 00",
+    "seconds": 4.2
+   },
+   "predicted": null
+  },
+  "M3-ctl-mask-nibble": {
+   "why": "Control-byte mask checks the high nibble (brief line 38)",
+   "edits": [
+    "mov w5, #224 ⏎  -> mov w5, #240 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "ValueError: operands could not be broadcast together with shapes (7,) (9,)",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL return value: n=16 dollar=0 hi first bytes 10 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61",
+    "seconds": 5.3
+   },
+   "predicted": null
+  },
+  "M4-u-swapped": {
+   "why": "\\u stored with its bytes swapped (brief line 102)",
+   "edits": [
+    "mov w5, #30044 ⏎  -> mov w5, #23669 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "\u001b[0;93m2026-12-11 23:59:35.145339039 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under \"/sys/class/accel/accel0\": device_discovery.cc:41 ReadFileContents Failed to open file: \"/sys/class/accel/acc",
+    "seconds": 0.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: n=3 dollar=0 hi first bytes ed a0 00",
+    "seconds": 4.8
+   },
+   "predicted": null
+  },
+  "M5-y-nibble-mask": {
+   "why": "Third hex digit masks a whole nibble (brief line 115)",
+   "edits": [
+    "and w1, w1, #0x3 ⏎  -> and w1, w1, #0xf ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "\u001b[0;93m2026-12-11 23:59:43.194142482 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under \"/sys/class/accel/accel0\": device_discovery.cc:41 ReadFileContents Failed to open file: \"/sys/class/accel/acc",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: n=3 dollar=0 hi first bytes ed a0 5c",
+    "seconds": 4.3
+   },
+   "predicted": null
+  },
+  "M6-esc-uppercase": {
+   "why": "One table escape uses uppercase hex (brief line 201)",
+   "edits": [
+    ".word 0x06006231 ⏎  -> .word 0x06004231 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "\u001b[0;93m2026-12-11 23:59:50.614642143 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under \"/sys/class/accel/accel0\": device_discovery.cc:41 ReadFileContents Failed to open file: \"/sys/class/accel/acc",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL output: n=1 dollar=0 hi first bytes 1b",
+    "seconds": 2.2
+   },
+   "predicted": null
+  },
+  "M7-index-shift-3": {
+   "why": "Wrong scale from the bit mask to the byte index (brief line 68)",
+   "edits": [
+    "lsr x6, x6, #2 ⏎  -> lsr x6, x6, #3 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "ValueError: operands could not be broadcast together with shapes (8,) (9,)",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL return value: n=16 dollar=0 hi first bytes 61 00 61 61 61 61 61 61 61 61 61 61 61 61 61 61",
+    "seconds": 5.4
+   },
+   "predicted": null
+  },
+  "M8-ed-not-in-neon": {
+   "why": "ED dropped from the NEON needs-care set (brief lines 49-50)",
+   "edits": [
+    "cmeq v2.16b, v0.16b, v18.16b ⏎ orr v1.16b, v1.16b, v2.16b ⏎  -> "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "ValueError: operands could not be broadcast together with shapes (36,) (37,)",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL return value: n=16 dollar=0 hi first bytes ed 80 22 61 61 61 61 61 61 61 61 61 61 61 61 61",
+    "seconds": 12.8
+   },
+   "predicted": null
+  }
+ },
+ "built_on": "gold 7.3.0-11-1-ARCH aarch64",
+ "ran_on": "renegade 6.18.43-current-rockchip64 aarch64; CPU part\t: 0xd03",
+ "build": "cc -O2 -static (the harness and the listing's words), copied over",
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.1.1 20260430",
+  "as": "GNU assembler (GNU Binutils) 2.46.0",
+  "glslc": "2026.4",
+  "kernel": "7.3.0-11-1-ARCH",
+  "host": "j313 t8103 arm-platform aarch64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.32.0",
+  "ilk.py": "95cd6102229aa6d0"
+ }
+}

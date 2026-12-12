@@ -62,7 +62,9 @@ def remote(host, exe: Path, timeout):
     subprocess.run(["scp", "-q", str(exe), f"{host}:{name}"], check=True)
     t0 = time.time()
     r = subprocess.run(["ssh", host, f"timeout {timeout} {name}; rc=$?; rm -f {name}; exit $rc"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, errors="backslashreplace")  # malformed digits from number M3/M4
+    if r.returncode == 255:
+        raise RuntimeError(f"ssh failed: {r.stderr}")
     return r.returncode, r.stdout, r.stderr, time.time() - t0
 
 

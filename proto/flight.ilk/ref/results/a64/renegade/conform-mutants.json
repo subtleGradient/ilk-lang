@@ -1,0 +1,849 @@
+{
+ "date": "2026-12-12 05:04:07 +0000",
+ "seed": "a64-mutants",
+ "count": 100000,
+ "host": "renegade 6.18.43-current-rockchip64 aarch64",
+ "mutants": {
+  "base": {
+   "conform": {
+    "values": 100163,
+    "differ": 0,
+    "first": null,
+    "seconds": 6.0
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 0,
+     "first": []
+    },
+    "quote": {
+     "n": 60784,
+     "differ": 0,
+     "first": []
+    },
+    "textrow": {
+     "n": 30392,
+     "differ": 0,
+     "first": []
+    },
+    "encode": {
+     "n": 20163,
+     "differ": 0,
+     "first": []
+    }
+   }
+  },
+  "encode-M1-cap-exact-fit": {
+   "conform": {
+    "values": 100163,
+    "differ": 0,
+    "first": null,
+    "seconds": 5.4
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 0,
+     "first": []
+    }
+   }
+  },
+  "encode-M2-textrow-1024-pass-c": {
+   "conform": {
+    "values": 100163,
+    "differ": 277,
+    "first": {
+     "i": 34,
+     "arena": "464c54310100000000040000000000000400000000040000000000000000000078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+     "status": 0,
+     "got": "1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "react": "1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "seconds": 5.3
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 17,
+     "first": [
+      "(0, '464c5431010000000004000000000000040000000004000000000000000000007878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', b'1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', b'1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')",
+      "(0, '464c5431010000000004000000000000040000000004000000000000000000002478787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', b'1:T400,$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', b'1:T400,$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')"
+     ]
+    }
+   }
+  },
+  "encode-M3-depth-off-by-one": {
+   "conform": {
+    "values": 100163,
+    "differ": 0,
+    "first": null,
+    "seconds": 5.4
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 0,
+     "first": []
+    }
+   }
+  },
+  "encode-M4-surrogate-A0": {
+   "conform": {
+    "values": 100163,
+    "differ": 5300,
+    "first": {
+     "i": 19,
+     "arena": "464c543101000000030000000000000004000000030000000000000000000000eda080",
+     "status": 0,
+     "got": "0:\"���\"\n",
+     "react": "0:\"\\ud800\"\n"
+    },
+    "seconds": 5.4
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 35,
+     "first": [
+      "(0, '464c543101000000030000000000000004000000030000000000000000000000eda080', b'0:\"\\xed\\xa0\\x80\"\\n', b'0:\"\\\\ud800\"\\n')",
+      "(0, '464c543101000000060000000000000004000000060000000000000000000000edb080eda080', b'0:\"\\\\udc00\\xed\\xa0\\x80\"\\n', b'0:\"\\\\udc00\\\\ud800\"\\n')"
+     ]
+    }
+   }
+  },
+  "encode-M5-units-lead-e0": {
+   "conform": {
+    "values": 100163,
+    "differ": 198,
+    "first": {
+     "i": 40,
+     "arena": "464c543101000000fd0b00000000000004000000fd0b00000000000000000000e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2",
+     "status": 0,
+     "got": "1:Tbfd,€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�",
+     "react": "0:\"€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�"
+    },
+    "seconds": 5.4
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 12,
+     "first": [
+      "(0, '464c543101000000fd0b00000000000004000000fd0b00000000000000000000e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282', b'1:Tbfd,\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82', b'0:\"\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac')",
+      "(0, '464c54312b0000001f1a000000000000060000000500000000000000000000000800000001000000000000000000000005000000000000000000000000000000080000000300000001000000000000000000000000000000000000000000000008000000', b'1:Tc06,\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82', b'1:Tc06,\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82\\xac\\xe2\\x82')"
+     ]
+    }
+   }
+  },
+  "encode-M6-int-1e8": {
+   "conform": {
+    "values": 100163,
+    "differ": 4,
+    "first": {
+     "i": 27177,
+     "arena": "464c5431010000000000000000000000030000000000000061d7340100000000",
+     "status": 0,
+     "got": "0:�.�e-317\n",
+     "react": "0:1e-316\n"
+    },
+    "seconds": 5.4
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 0,
+     "first": []
+    }
+   }
+  },
+  "encode-M7-empty-closer-plus-1": {
+   "conform": {
+    "values": 100163,
+    "differ": 12104,
+    "first": {
+     "i": 4,
+     "arena": "464c543101000000000000000000000005000000000000000000000000000000",
+     "status": 0,
+     "got": "0:[\\\n",
+     "react": "0:[]\n"
+    },
+    "seconds": 5.5
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 29,
+     "first": [
+      "(0, '464c543101000000000000000000000005000000000000000000000000000000', b'0:[\\\\\\n', b'0:[]\\n')",
+      "(0, '464c543101000000000000000000000006000000000000000000000000000000', b'0:{|\\n', b'0:{}\\n')"
+     ]
+    }
+   }
+  },
+  "encode-M8-id-not-reset": {
+   "conform": {
+    "values": 100163,
+    "differ": 2173,
+    "first": {
+     "i": 34,
+     "arena": "464c54310100000000040000000000000400000000040000000000000000000078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+     "status": 0,
+     "got": "1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "react": "1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "seconds": 5.6
+   },
+   "cells": {
+    "encode": {
+     "n": 20163,
+     "differ": 35,
+     "first": [
+      "(0, '464c5431010000000004000000000000040000000004000000000000000000007878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', b'1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', b'1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')",
+      "(0, '464c5431010000000004000000000000040000000004000000000000000000002478787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', b'1:T400,$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', b'1:T400,$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')"
+     ]
+    }
+   }
+  },
+  "number-M1-n-lt-21": {
+   "conform": {
+    "values": 100163,
+    "differ": 825,
+    "first": {
+     "i": 63,
+     "arena": "464c54310100000000000000000000000300000000000000408cb5781daf1544",
+     "status": 0,
+     "got": "0:1e+20\n",
+     "react": "0:100000000000000000000\n"
+    },
+    "seconds": 5.4
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 338,
+     "first": [
+      [
+       "0x4415af1d78b58c40",
+       "1e+20",
+       "100000000000000000000"
+      ],
+      [
+       "0x441ac53a7e04bcda",
+       "1.2345678901234568e+20",
+       "123456789012345680000"
+      ]
+     ]
+    }
+   }
+  },
+  "number-M2-minus6-le": {
+   "conform": {
+    "values": 100163,
+    "differ": 816,
+    "first": {
+     "i": 64,
+     "arena": "464c5431010000000000000000000000030000000000000048afbc9af2d77a3e",
+     "status": 0,
+     "got": "0:0.0000001\n",
+     "react": "0:1e-7\n"
+    },
+    "seconds": 5.2
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 348,
+     "first": [
+      [
+       "0x3e7ad7f29abcaf48",
+       "0.0000001",
+       "1e-7"
+      ],
+      [
+       "0x3e8421f5f40d8376",
+       "0.00000015",
+       "1.5e-7"
+      ]
+     ]
+    }
+   }
+  },
+  "number-M3-s-le-1e8": {
+   "conform": {
+    "values": 100163,
+    "differ": 4,
+    "first": {
+     "i": 27177,
+     "arena": "464c5431010000000000000000000000030000000000000061d7340100000000",
+     "status": 0,
+     "got": "0:�.�e-317\n",
+     "react": "0:1e-316\n"
+    },
+    "seconds": 5.3
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 3,
+     "first": [
+      [
+       "0x134d761",
+       "�.�e-317",
+       "1e-316"
+      ],
+      [
+       "0x4197d78400000000",
+       "ԍ000000",
+       "100000000"
+      ]
+     ]
+    }
+   }
+  },
+  "number-M4-recip100-down": {
+   "conform": {
+    "values": 100163,
+    "differ": 6455,
+    "first": {
+     "i": 60,
+     "arena": "464c5431010000000000000000000000030000000000000077be9f1a2fdd5e40",
+     "status": 0,
+     "got": "0:123.4559ԍ\n",
+     "react": "0:123.456\n"
+    },
+    "seconds": 5.6
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 3400,
+     "first": [
+      [
+       "0x405edd2f1a9fbe77",
+       "123.4559ԍ",
+       "123.456"
+      ],
+      [
+       "0xc05edd2f1a9fbe77",
+       "-123.4559ԍ",
+       "-123.456"
+      ]
+     ]
+    }
+   }
+  },
+  "number-M5-zero-test-bits": {
+   "conform": {
+    "values": 100163,
+    "differ": 456,
+    "first": {
+     "i": 51,
+     "arena": "464c543101000000000000000000000003000000000000000000000000000080",
+     "status": 0,
+     "got": "0:-1e-324\n",
+     "react": "0:\"$-0\"\n"
+    },
+    "seconds": 5.5
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 164,
+     "first": [
+      [
+       "0x8000000000000000",
+       "-1e-324",
+       "\"$-0\""
+      ],
+      [
+       "0x8000000000000000",
+       "-1e-324",
+       "\"$-0\""
+      ]
+     ]
+    }
+   }
+  },
+  "number-M6-nan-quiet-bit": {
+   "conform": {
+    "values": 100163,
+    "differ": 1332,
+    "first": {
+     "i": 157,
+     "arena": "464c54310100000000000000000000000300000000000000010000000000f07f",
+     "status": 0,
+     "got": "0:\"$Infinity\"\n",
+     "react": "0:\"$NaN\"\n"
+    },
+    "seconds": 5.4
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 472,
+     "first": [
+      [
+       "0x7ff0000000000001",
+       "\"$Infinity\"",
+       "\"$NaN\""
+      ],
+      [
+       "0xfff0000000000001",
+       "\"$-Infinity\"",
+       "\"$NaN\""
+      ]
+     ]
+    }
+   }
+  },
+  "number-M7-exp-10-one-digit": {
+   "conform": {
+    "values": 100163,
+    "differ": 119,
+    "first": {
+     "i": 200,
+     "arena": "464c543101000000000000000000000003000000000000004e3e91826ce903be",
+     "status": 0,
+     "got": "0:-5.7951e-:\n",
+     "react": "0:-5.7951e-10\n"
+    },
+    "seconds": 5.5
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 54,
+     "first": [
+      [
+       "0x3ddfffffffffffff",
+       "1.164153218269348e-:",
+       "1.164153218269348e-10"
+      ],
+      [
+       "0x3de0000000000000",
+       "1.1641532182693481e-:",
+       "1.1641532182693481e-10"
+      ]
+     ]
+    }
+   }
+  },
+  "number-M8-upper-end-open": {
+   "conform": {
+    "values": 100163,
+    "differ": 1153,
+    "first": {
+     "i": 99,
+     "arena": "464c54310100000000000000000000000300000000000000f64ae1c7022db544",
+     "status": 0,
+     "got": "0:9.999999999999999e+22\n",
+     "react": "0:1e+23\n"
+    },
+    "seconds": 5.7
+   },
+   "cells": {
+    "number": {
+     "n": 32394,
+     "differ": 742,
+     "first": [
+      [
+       "0x44b52d02c7e14af6",
+       "9.999999999999999e+22",
+       "1e+23"
+      ],
+      [
+       "0x447c7e83209e90b2",
+       "8.409999999999999e+21",
+       "8.41e+21"
+      ]
+     ]
+    }
+   }
+  },
+  "quote-M1-ed-lookahead-4": {
+   "conform": {
+    "values": 100163,
+    "differ": 9084,
+    "first": {
+     "i": 19,
+     "arena": "464c543101000000030000000000000004000000030000000000000000000000eda080",
+     "status": 0,
+     "got": "0:\"���\"\n",
+     "react": "0:\"\\ud800\"\n"
+    },
+    "seconds": 5.6
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('eda080', False, b'\"\\xed\\xa0\\x80\"', b'\"\\\\ud800\"')",
+      "('eda080', True, b'\"$\\xed\\xa0\\x80\"', b'\"$\\\\ud800\"')"
+     ]
+    }
+   }
+  },
+  "quote-M2-surrogate-le-A0": {
+   "conform": {
+    "values": 100163,
+    "differ": 5300,
+    "first": {
+     "i": 19,
+     "arena": "464c543101000000030000000000000004000000030000000000000000000000eda080",
+     "status": 0,
+     "got": "0:\"���\"\n",
+     "react": "0:\"\\ud800\"\n"
+    },
+    "seconds": 5.7
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('eda080', False, b'\"\\xed\\xa0\\x80\"', b'\"\\\\ud800\"')",
+      "('eda080', True, b'\"$\\xed\\xa0\\x80\"', b'\"$\\\\ud800\"')"
+     ]
+    }
+   }
+  },
+  "quote-M3-ctl-mask-nibble": {
+   "conform": {
+    "values": 100163,
+    "differ": 11697,
+    "first": {
+     "i": 179,
+     "arena": "464c5431190000006c0000000000000005000000020000000000000000000000040000001200000000000000000000000600000005000000000000000000000008000000010000001200000000000000050000000100000000000000000000000300000000000000000000000000e0aa080000000a000000130000000000000004000000060000001d000000000000000800000007000000230000000000000004000000020000002a0000000000000008000000070000002c0000000000000005000000020000000000000000000000040000000b000000330000000000000003000000000000000010ba7bb8ef1b4308000000150000003e000000000000000500000005000000000000000000000005000000010000000000000000000000040000000300000053000000",
+     "status": 0,
+     "got": "0:[\"񽑄V\\b𡹤𩊜cㅂ\",{\"2\":[-3.5718355977571093e-102],\"4294967294\":\"п\\u0006\\udd5b\",\"L\\u0013\\udde9qU\":\"8I\",\"\\udc02*\\udb61\":[\"򱎛\\u000f@q󉚓\",1965850000000000],\"\\udd9dL:\\udf7a\\u0016{a\\fk ꫽\\udebc",
+     "react": "0:[\"񽑄V\\b𡹤𩊜cㅂ\",{\"2\":[-3.5718355977571093e-102],\"4294967294\":\"п\\u0006\\udd5b\",\"L\\u0013\\udde9qU\":\"8I\",\"\\udc02*\\udb61\":[\"򱎛\\u000f@q󉚓\",1965850000000000],\"\\udd9dL:\\udf7a\\u0016{a\\fk ꫽\\udebc"
+    },
+    "seconds": 5.7
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('006f32f48fbfbfecbc966372edbe88f2b0839239003f7b64edbab3e280a8381e7af09080805654f194a891030de0bcaf3ef0bd8fb3f3b3bc8b5e4ae9', False, b'\"\\\\u0000o2\\xf4\\x8f\\xbf\\xbf\\xec\\xbc\\x96cr\\\\udf88\\xf2\\xb0\\x83\\x929\\\\u0000?{d\\\\udeb3\\xe2\\x80\\xa88\\x1ez\\xf0\\x90\\x80\\x80VT\\xf1\\x94\\xa8\\x91\\\\u0003\\\\r\\xe0\\xbc\\xaf>\\xf0\\xbd\\x8f\\xb3\\xf3\\xb3\\xbc\\x8b', b'\"\\\\u0000o2\\xf4\\x8f\\xbf\\xbf\\xec\\xbc\\x96cr\\\\udf88\\xf2\\xb0\\x83\\x929\\\\u0000?{d\\\\udeb3\\xe2\\x80\\xa88\\\\u001ez\\xf0\\x90\\x80\\x80VT\\xf1\\x94\\xa8\\x91\\\\u0003\\\\r\\xe0\\xbc\\xaf>\\xf0\\xbd\\x8f')",
+      "('006f32f48fbfbfecbc966372edbe88f2b0839239003f7b64edbab3e280a8381e7af09080805654f194a891030de0bcaf3ef0bd8fb3f3b3bc8b5e4ae9', True, b'\"$\\\\u0000o2\\xf4\\x8f\\xbf\\xbf\\xec\\xbc\\x96cr\\\\udf88\\xf2\\xb0\\x83\\x929\\\\u0000?{d\\\\udeb3\\xe2\\x80\\xa88\\x1ez\\xf0\\x90\\x80\\x80VT\\xf1\\x94\\xa8\\x91\\\\u0003\\\\r\\xe0\\xbc\\xaf>\\xf0\\xbd\\x8f\\xb3\\xf3\\xb3\\xbc', b'\"$\\\\u0000o2\\xf4\\x8f\\xbf\\xbf\\xec\\xbc\\x96cr\\\\udf88\\xf2\\xb0\\x83\\x929\\\\u0000?{d\\\\udeb3\\xe2\\x80\\xa88\\\\u001ez\\xf0\\x90\\x80\\x80VT\\xf1\\x94\\xa8\\x91\\\\u0003\\\\r\\xe0\\xbc\\xaf>\\xf0\\xbd')"
+     ]
+    }
+   }
+  },
+  "quote-M4-u-swapped": {
+   "conform": {
+    "values": 100163,
+    "differ": 25559,
+    "first": {
+     "i": 19,
+     "arena": "464c543101000000030000000000000004000000030000000000000000000000eda080",
+     "status": 0,
+     "got": "0:\"u\\d800\"\n",
+     "react": "0:\"\\ud800\"\n"
+    },
+    "seconds": 5.7
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('eda080', False, b'\"u\\\\d800\"', b'\"\\\\ud800\"')",
+      "('eda080', True, b'\"$u\\\\d800\"', b'\"$\\\\ud800\"')"
+     ]
+    }
+   }
+  },
+  "quote-M5-y-nibble-mask": {
+   "conform": {
+    "values": 100163,
+    "differ": 19739,
+    "first": {
+     "i": 19,
+     "arena": "464c543101000000030000000000000004000000030000000000000000000000eda080",
+     "status": 0,
+     "got": "0:\"\\ud880\"\n",
+     "react": "0:\"\\ud800\"\n"
+    },
+    "seconds": 5.8
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('eda080', False, b'\"\\\\ud880\"', b'\"\\\\ud800\"')",
+      "('eda080', True, b'\"$\\\\ud880\"', b'\"$\\\\ud800\"')"
+     ]
+    }
+   }
+  },
+  "quote-M6-esc-uppercase": {
+   "conform": {
+    "values": 100163,
+    "differ": 2890,
+    "first": {
+     "i": 213,
+     "arena": "464c54310a000000160000000000000005000000050000000000000000000000010000000000000000000000000000000300000000000000f481b7d0fd32df4406000000020000000000000000000000080000000f0000000000000000000000030000000000000004bbed4da124122008000000070000000f0000000000000000000000000000000000000000000000030000000000000000000000006086c003000000000000000509d229fa162728e494a86c1b4e6379000b711b147d24ef9ea2e1ac9976",
+     "status": 0,
+     "got": "0:[false,5.8933594997e+23,{\"䔨l\\u001BNcy\\u0000\\u000bq\\u001B\\u0014}$\":3.382932990379088e-154,\"ᬙv\":null},-716,2.9300227220500705e-115]\n",
+     "react": "0:[false,5.8933594997e+23,{\"䔨l\\u001bNcy\\u0000\\u000bq\\u001b\\u0014}$\":3.382932990379088e-154,\"ᬙv\":null},-716,2.9300227220500705e-115]\n"
+    },
+    "seconds": 5.4
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('522cedac8de6b1a42d3644f380af837aefbfbd76306e220fe280a8601b47484d43f3aebe8e705144f19d9081edad8be8b2aa7153f0bda48f2b2df39c', False, b'\"R,\\\\udb0d\\xe6\\xb1\\xa4-6D\\xf3\\x80\\xaf\\x83z\\xef\\xbf\\xbdv0n\\\\\"\\\\u000f\\xe2\\x80\\xa8`\\\\u001BGHMC\\xf3\\xae\\xbe\\x8epQD\\xf1\\x9d\\x90\\x81\\\\udb4b\\xe8\\xb2\\xaaqS\\xf0\\xbd\\xa4\\x8f+-\\xf3\\x9c\\x91\\x9b', b'\"R,\\\\udb0d\\xe6\\xb1\\xa4-6D\\xf3\\x80\\xaf\\x83z\\xef\\xbf\\xbdv0n\\\\\"\\\\u000f\\xe2\\x80\\xa8`\\\\u001bGHMC\\xf3\\xae\\xbe\\x8epQD\\xf1\\x9d\\x90\\x81\\\\udb4b\\xe8\\xb2\\xaaqS\\xf0\\xbd\\xa4\\x8f+-\\xf3\\x9c\\x91\\x9b')",
+      "('522cedac8de6b1a42d3644f380af837aefbfbd76306e220fe280a8601b47484d43f3aebe8e705144f19d9081edad8be8b2aa7153f0bda48f2b2df39c', True, b'\"$R,\\\\udb0d\\xe6\\xb1\\xa4-6D\\xf3\\x80\\xaf\\x83z\\xef\\xbf\\xbdv0n\\\\\"\\\\u000f\\xe2\\x80\\xa8`\\\\u001BGHMC\\xf3\\xae\\xbe\\x8epQD\\xf1\\x9d\\x90\\x81\\\\udb4b\\xe8\\xb2\\xaaqS\\xf0\\xbd\\xa4\\x8f+-\\xf3\\x9c\\x91', b'\"$R,\\\\udb0d\\xe6\\xb1\\xa4-6D\\xf3\\x80\\xaf\\x83z\\xef\\xbf\\xbdv0n\\\\\"\\\\u000f\\xe2\\x80\\xa8`\\\\u001bGHMC\\xf3\\xae\\xbe\\x8epQD\\xf1\\x9d\\x90\\x81\\\\udb4b\\xe8\\xb2\\xaaqS\\xf0\\xbd\\xa4\\x8f+-\\xf3\\x9c\\x91')"
+     ]
+    }
+   }
+  },
+  "quote-M7-index-shift-3": {
+   "conform": {
+    "values": 100163,
+    "differ": 18005,
+    "first": {
+     "i": 179,
+     "arena": "464c5431190000006c0000000000000005000000020000000000000000000000040000001200000000000000000000000600000005000000000000000000000008000000010000001200000000000000050000000100000000000000000000000300000000000000000000000000e0aa080000000a000000130000000000000004000000060000001d000000000000000800000007000000230000000000000004000000020000002a0000000000000008000000070000002c0000000000000005000000020000000000000000000000040000000b000000330000000000000003000000000000000010ba7bb8ef1b4308000000150000003e000000000000000500000005000000000000000000000005000000010000000000000000000000040000000300000053000000",
+     "status": 0,
+     "got": "0:[\"�V\\b𡹤𩊜cㅂ\",{\"2\":[-3.5718355977571093e-102],\"4294967294\":\"п\\u0006\\udd5b\",\"L\\u0013\\udde9qU\":\"8I\",\"\\udc02*\\udb61\":[\"򱎛\\u000f@q󉚓\",1965850000000000],\"\\udd9dL\\udf7a\\u0016{a\\fk ꫽\\udebc/\"",
+     "react": "0:[\"񽑄V\\b𡹤𩊜cㅂ\",{\"2\":[-3.5718355977571093e-102],\"4294967294\":\"п\\u0006\\udd5b\",\"L\\u0013\\udde9qU\":\"8I\",\"\\udc02*\\udb61\":[\"򱎛\\u000f@q󉚓\",1965850000000000],\"\\udd9dL:\\udf7a\\u0016{a\\fk ꫽\\udebc"
+    },
+    "seconds": 5.2
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('e994a9492fedb5a922200a4d38ed96a4587230f29b92ab7e76eda3af0174edbe8b3fed8a9ef09ab08a30f1a2808febbf9f7b375944edaba9214728ed', False, b'\"\\xe9\\x94I\\\\udd69\\\\\"\\\\nM\\xed\\x96\\xa4Xr0\\xf2\\x92\\xab\\\\ud8ef\\\\u0001\\\\udf8b\\xed\\x8a\\x9e\\xf0\\x9a\\xb0\\x8a0\\xf1\\xa2\\x80\\x8f\\xeb\\xbf\\x9f{7YD\\\\udae9!G(\\\\udeb4\\\\udb', b'\"\\xe9\\x94\\xa9I/\\\\udd69\\\\\" \\\\nM8\\xed\\x96\\xa4Xr0\\xf2\\x9b\\x92\\xab~v\\\\ud8ef\\\\u0001t\\\\udf8b?\\xed\\x8a\\x9e\\xf0\\x9a\\xb0\\x8a0\\xf1\\xa2\\x80\\x8f\\xeb\\xbf\\x9f{7YD\\\\udae9!G(\\\\')",
+      "('e994a9492fedb5a922200a4d38ed96a4587230f29b92ab7e76eda3af0174edbe8b3fed8a9ef09ab08a30f1a2808febbf9f7b375944edaba9214728ed', True, b'\"$\\xe9\\x94I\\\\udd69\\\\\"\\\\nM\\xed\\x96\\xa4Xr0\\xf2\\x92\\xab\\\\ud8ef\\\\u0001\\\\udf8b\\xed\\x8a\\x9e\\xf0\\x9a\\xb0\\x8a0\\xf1\\xa2\\x80\\x8f\\xeb\\xbf\\x9f{7YD\\\\udae9!G(\\\\udeb4\\\\ud', b'\"$\\xe9\\x94\\xa9I/\\\\udd69\\\\\" \\\\nM8\\xed\\x96\\xa4Xr0\\xf2\\x9b\\x92\\xab~v\\\\ud8ef\\\\u0001t\\\\udf8b?\\xed\\x8a\\x9e\\xf0\\x9a\\xb0\\x8a0\\xf1\\xa2\\x80\\x8f\\xeb\\xbf\\x9f{7YD\\\\udae9!G(')"
+     ]
+    }
+   }
+  },
+  "quote-M8-ed-not-in-neon": {
+   "conform": {
+    "values": 100163,
+    "differ": 16019,
+    "first": {
+     "i": 44,
+     "arena": "464c543101000000030400000000000004000000030400000000000000000000eda08078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+     "status": 0,
+     "got": "0:\"���xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "react": "0:\"\\ud800xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "seconds": 5.6
+   },
+   "cells": {
+    "quote": {
+     "n": 60784,
+     "differ": 10,
+     "first": [
+      "('eda080787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', False, b'\"\\xed\\xa0\\x80xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', b'\"\\\\ud800xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')",
+      "('eda080787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', True, b'\"$\\xed\\xa0\\x80xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', b'\"$\\\\ud800xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')"
+     ]
+    }
+   }
+  },
+  "textrow-M1-threshold-ls": {
+   "conform": {
+    "values": 100163,
+    "differ": 277,
+    "first": {
+     "i": 34,
+     "arena": "464c54310100000000040000000000000400000000040000000000000000000078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+     "status": 0,
+     "got": "0:\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "react": "1:T400,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "seconds": 5.5
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 75,
+     "first": [
+      "78787878787878787878787878787878787878787878787878787878787878787878787878787878",
+      "24787878787878787878787878787878787878787878787878787878787878787878787878787878"
+     ]
+    }
+   }
+  },
+  "textrow-M2-lanes-15": {
+   "conform": {
+    "values": 100163,
+    "differ": 573,
+    "first": {
+     "i": 38,
+     "arena": "464c543101000000fd0700000000000004000000fd0700000000000000000000f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880",
+     "status": 0,
+     "got": "1:T7fd,😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀�",
+     "react": "0:\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀�"
+    },
+    "seconds": 5.8
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 172,
+     "first": [
+      "f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880",
+      "e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2"
+     ]
+    }
+   }
+  },
+  "textrow-M3-shortcut-2048": {
+   "conform": {
+    "values": 100163,
+    "differ": 184,
+    "first": {
+     "i": 40,
+     "arena": "464c543101000000fd0b00000000000004000000fd0b00000000000000000000e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2",
+     "status": 0,
+     "got": "1:Tbfd,€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�",
+     "react": "0:\"€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�"
+    },
+    "seconds": 5.7
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 66,
+     "first": [
+      "e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2",
+      "e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2"
+     ]
+    }
+   }
+  },
+  "textrow-M4-surrogate-mask-f0": {
+   "conform": {
+    "values": 100163,
+    "differ": 36,
+    "first": {
+     "i": 12854,
+     "arena": "464c5431200000003f0c00000000000006000000020000000000000000000000080000000700000000000000000000000500000001000000000000000000000004000000000000000700000000000000080000000f0000000700000000000000060000000400000000000000000000000800000001000000160000000000000006000000030000000000000000000000080000000300000017000000000000000100000000000000000000000000000008000000040000001a000000000000000100000000000000000000000000000008000000020000001e0000000000000006000000020000000000000000000000080000000100000020000000000000000500000005000000000000000000000003000000000000000000000000000000000000000000000000000000",
+     "status": 0,
+     "got": "1:Tc0c,€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�",
+     "react": "0:{\"泅⼊%\":[\"\"],\"\\\\~S旼򯚙淐Gs\":{\"2\":{\"\\b|Q\":false,\"f뿘\":false,\"\\u001d3\":{\"0\":[0,null,2.1153791001287955e+124,\"€€€€€€€€€€€€€€€€€€€€€€€€€€€�"
+    },
+    "seconds": 5.5
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 23,
+     "first": [
+      "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+      "22222222222222222222222222222222222222222222222222222222222222222222222222222222"
+     ]
+    }
+   }
+  },
+  "textrow-M5-lead4-mask-e0": {
+   "conform": {
+    "values": 100163,
+    "differ": 198,
+    "first": {
+     "i": 40,
+     "arena": "464c543101000000fd0b00000000000004000000fd0b00000000000000000000e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2",
+     "status": 0,
+     "got": "1:Tbfd,€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�",
+     "react": "0:\"€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€�"
+    },
+    "seconds": 5.6
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 72,
+     "first": [
+      "e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2",
+      "e282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace282ace2"
+     ]
+    }
+   }
+  },
+  "textrow-M6-ed-transposed": {
+   "conform": {
+    "values": 100163,
+    "differ": 81,
+    "first": {
+     "i": 44,
+     "arena": "464c543101000000030400000000000004000000030400000000000000000000eda08078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+     "status": 0,
+     "got": "1:T403,���xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "react": "0:\"\\ud800xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "seconds": 5.6
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 47,
+     "first": [
+      "eda08078787878787878787878787878787878787878787878787878787878787878787878787878",
+      "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+     ]
+    }
+   }
+  },
+  "textrow-M7-no-rbit": {
+   "conform": {
+    "values": 100163,
+    "differ": 69,
+    "first": {
+     "i": 44,
+     "arena": "464c543101000000030400000000000004000000030400000000000000000000eda08078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+     "status": 0,
+     "got": "1:T403,���xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "react": "0:\"\\ud800xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "seconds": 5.7
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 34,
+     "first": [
+      "eda08078787878787878787878787878787878787878787878787878787878787878787878787878",
+      "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+     ]
+    }
+   }
+  },
+  "textrow-M8-tail-skips-lead4": {
+   "conform": {
+    "values": 100163,
+    "differ": 7,
+    "first": {
+     "i": 10855,
+     "arena": "464c543101000000fe0700000000000004000000fe070000000000000000000024f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f98",
+     "status": 0,
+     "got": "0:\"$$😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀�",
+     "react": "1:T7fe,$😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+    },
+    "seconds": 5.5
+   },
+   "cells": {
+    "textrow": {
+     "n": 30392,
+     "differ": 4,
+     "first": [
+      "24f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f98",
+      "24f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f98"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "kind": "bounded",
+ "cell": "flight:textrow/aarch64",
+ "platform": "linux-aarch64",
+ "cell_hash": "3be5e40204677b2d",
+ "domain": "A: every length 1000..1100 and 3000..3100 of six fillings (all 'a'; all 80; F0 9F 98 80 repeated; E2 82 AC repeated; C3 A9 repeated; 'a' with ED A0 80 in the middle); B: for lengths 1024, 1025, 3071, 3072, ED then A0, BF, 9F or C0 at every position; C: the 4-byte filling at every length 2040..2060 with an 'a' at every position 0..15; D: 20 000 splitmix64 strings (seed 2026121103) of length 1000..3200. The string against an unmapped page above, then below; law: _flight_law.h law_textrow",
+ "cases": 54316,
+ "parts": {
+  "A": "1212",
+  "B": "32768",
+  "C": "336",
+  "D": "20000",
+  "seconds": "2.7"
+ },
+ "seconds": 4.5,
+ "port_check_cases": 14,
+ "mutants": {
+  "M1-threshold-ls": {
+   "why": "Entry threshold lo vs ls (brief line 22)",
+   "edits": [
+    "cmp x1, #1024 ⏎ b.cc L13 ⏎  -> cmp x1, #1024 ⏎ b.ls L13 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=1024 hi got 0 want 1",
+    "seconds": 1.8
+   },
+   "predicted": null
+  },
+  "M2-lanes-15": {
+   "why": "Lane-sum loop stops at 15 (brief line 124)",
+   "edits": [
+    "cmp x5, #16 ⏎  -> cmp x5, #15 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=3000 hi got 1 want 0",
+    "seconds": 1.7
+   },
+   "predicted": null
+  },
+  "M3-shortcut-2048": {
+   "why": "At-least-1024-units shortcut at 2048 instead of 3072 (brief line 67)",
+   "edits": [
+    "mov x6, #3072 ⏎  -> mov x6, #2048 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=3000 hi got 1 want 0",
+    "seconds": 1.8
+   },
+   "predicted": null
+  },
+  "M4-surrogate-mask-f0": {
+   "why": "Surrogate test only catches high surrogates (brief line 62)",
+   "edits": [
+    "and w8, w8, #0xe0 ⏎  -> and w8, w8, #0xf0 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "\u001b[0;93m2026-12-11 23:59:25.590518428 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under \"/sys/class/accel/accel0\": device_discovery.cc:41 ReadFileContents Failed to open file: \"/sys/class/accel/acc",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=1025 hi got 1 want 0",
+    "seconds": 2.0
+   },
+   "predicted": null
+  },
+  "M5-lead4-mask-e0": {
+   "why": "4-byte lead mask 0xF0 becomes 0xE0 (brief line 77)",
+   "edits": [
+    "mov w6, #240 ⏎  -> mov w6, #224 ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=3000 hi got 1 want 0",
+    "seconds": 1.7
+   },
+   "predicted": null
+  },
+  "M6-ed-transposed": {
+   "why": "0xED transposed to 0xDE in the SIMD scan (brief line 26)",
+   "edits": [
+    "mov w6, #237 ⏎  -> mov w6, #222 ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "\u001b[0;93m2026-12-11 23:59:35.565436906 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under \"/sys/class/accel/accel0\": device_discovery.cc:41 ReadFileContents Failed to open file: \"/sys/class/accel/acc",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=1026 hi got 1 want 0",
+    "seconds": 1.8
+   },
+   "predicted": null
+  },
+  "M7-no-rbit": {
+   "why": "Missing rbit before clz (brief lines 41-43: the rbit word and its comment go, L2 stays; the clz comment sits above L2 because the canonical form puts notes before a label)",
+   "edits": [
+    "<ilk-note>rbit x8, x8: not in the A64 table (.inst)</ilk-note> ⏎ L2: ⏎ .inst 0xdac00108 ⏎ <ilk-note>clz x8, x8: not in the A64 table (.inst)</ilk-note> ⏎  -> <ilk-note>clz x8, x8: not in the A64 table (.inst)</ilk-note> ⏎ L2: ⏎ "
+   ],
+   "rand": {
+    "verdict": "caught",
+    "report": "\u001b[0;93m2026-12-11 23:59:41.073788935 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under \"/sys/class/accel/accel0\": device_discovery.cc:41 ReadFileContents Failed to open file: \"/sys/class/accel/acc",
+    "seconds": 0.4
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=1026 hi got 1 want 0",
+    "seconds": 1.9
+   },
+   "predicted": null
+  },
+  "M8-tail-skips-lead4": {
+   "why": "Scalar tail skips the 4-byte lead check on non-continuation bytes (brief line 99) [the edit as the author wrote it renumbers labels, so this is the canonical text of the same words: lines 14..125]",
+   "edits": [
+    "b.cc L13 ⏎ add x4, x0, x1 ⏎ <ilk-note>lone surrogates: any ED followed by A0..BF</ilk-note> ⏎ mov x5, x0 ⏎ mov w6, #237 ⏎ dup v16.16b, w6 ⏎ L1: ⏎ sub x7, x4, x5 ⏎ cmp x7, #16 ⏎ b.cc L3 ⏎ ld1 {v0.16b}, [x5] ⏎ cmeq v1.16b, v0.16b, v16.16b ⏎ <ilk-note>shrn v1.8b, v1.8h: not in the A64 table (.inst)</ilk-note> ⏎ .inst 0x0f0c8421 ⏎ <ilk-note>fmov x8, d1: not in the A64 table (.inst)</ilk-note> ⏎ .inst 0x9e660028 ⏎ cbnz x8, L2 ⏎ add x5, x5, #16 ⏎ b L1 ⏎ <ilk-note>rbit x8, x8: not in the A64 table (.inst)</ilk-note> ⏎ L2: ⏎ .inst 0xdac00108 ⏎ <ilk-note>clz x8, x8: not in the A64 table (.inst)</ilk-note> ⏎ .inst 0xdac01108 ⏎ lsr x8, x8, #2 ⏎ add x5, x5, x8 ⏎ b L4 ⏎ L3: ⏎ cbz x7, L5 ⏎ ldrb w8, [x5] ⏎ cmp w8, #237 ⏎ b.eq L4 ⏎ add x5, x5, #1 ⏎ b L1 ⏎ <ilk-note>x5 at an ED: lone surrogate if the next byte exists and is A0..BF</ilk-note> ⏎ L4: ⏎ add x5, x5, #1 ⏎ cmp x5, x4 ⏎ b.cs L5 ⏎ ldrb w8, [x5] ⏎ and w8, w8, #0xe0 ⏎ cmp w8, #160 ⏎ b.eq L13 ⏎ b L1 ⏎ L5: ⏎ mov x6, #3072 ⏎ cmp x1, x6 ⏎ b.cs L12 ⏎ <ilk-note>count continuation bytes (v6) and 4-byte leads (v7), per lane</ilk-note> ⏎ movi v6.16b, #0 ⏎ movi v7.16b, #0 ⏎ mov w6, #192 ⏎ dup v17.16b, w6 ⏎ mov w6, #128 ⏎ dup v18.16b, w6 ⏎ mov w6, #240 ⏎ dup v19.16b, w6 ⏎ mov x5, x0 ⏎ mov x9, #0 ⏎ L6: ⏎ sub x7, x4, x5 ⏎ cmp x7, #16 ⏎ b.cc L7 ⏎ ld1 {v0.16b}, [x5] ⏎ and v1.16b, v0.16b, v17.16b ⏎ cmeq v1.16b, v1.16b, v18.16b ⏎ sub v6.16b, v6.16b, v1.16b ⏎ and v2.16b, v0.16b, v19.16b ⏎ cmeq v2.16b, v2.16b, v19.16b ⏎ sub v7.16b, v7.16b, v2.16b ⏎ add x5, x5, #16 ⏎ b L6 ⏎ L7: ⏎ cbz x7, L10 ⏎ ldrb w8, [x5] ⏎ and w6, w8, #0xc0 ⏎ cmp w6, #128 ⏎ b.ne L8 ⏎ sub x9, x9, #1 ⏎ L8: ⏎ and w6, w8, #0xf0 ⏎ cmp w6, #240 ⏎ b.ne L9 ⏎ add x9, x9, #1 ⏎ L9: ⏎ add x5, x5, #1 ⏎ sub x7, x7, #1 ⏎ b L7 ⏎ <ilk-note>x9 += sum(v7) - sum(v6), then units = length + x9</ilk-note> ⏎ L10: ⏎ sub sp, sp, #32 ⏎ st1 {v6.16b}, [sp] ⏎ mov x5, #0 ⏎ add x7, sp, #16 ⏎ st1 {v7.16b}, [x7] ⏎ L11: ⏎ ldrb w6, [sp, x5] ⏎ sub x9, x9, x6 ⏎ add x7, sp, #16 ⏎ ldrb w6, [x7, x5] ⏎ add x9, x9, x6 ⏎ add x5, x5, #1 ⏎ cmp x5, #16 ⏎ b.cc L11 ⏎ add sp, sp, #32 ⏎ add x9, x9, x1 ⏎ cmp x9, #1024 ⏎ b.cc L13 ⏎ L12: ⏎ mov x0, #1 ⏎ ret ⏎ L13: ⏎  -> b.cc L12 ⏎ add x4, x0, x1 ⏎ <ilk-note>lone surrogates: any ED followed by A0..BF</ilk-note> ⏎ mov x5, x0 ⏎ mov w6, #237 ⏎ dup v16.16b, w6 ⏎ L1: ⏎ sub x7, x4, x5 ⏎ cmp x7, #16 ⏎ b.cc L3 ⏎ ld1 {v0.16b}, [x5] ⏎ cmeq v1.16b, v0.16b, v16.16b ⏎ <ilk-note>shrn v1.8b, v1.8h: not in the A64 table (.inst)</ilk-note> ⏎ .inst 0x0f0c8421 ⏎ <ilk-note>fmov x8, d1: not in the A64 table (.inst)</ilk-note> ⏎ .inst 0x9e660028 ⏎ cbnz x8, L2 ⏎ add x5, x5, #16 ⏎ b L1 ⏎ <ilk-note>rbit x8, x8: not in the A64 table (.inst)</ilk-note> ⏎ L2: ⏎ .inst 0xdac00108 ⏎ <ilk-note>clz x8, x8: not in the A64 table (.inst)</ilk-note> ⏎ .inst 0xdac01108 ⏎ lsr x8, x8, #2 ⏎ add x5, x5, x8 ⏎ b L4 ⏎ L3: ⏎ cbz x7, L5 ⏎ ldrb w8, [x5] ⏎ cmp w8, #237 ⏎ b.eq L4 ⏎ add x5, x5, #1 ⏎ b L1 ⏎ <ilk-note>x5 at an ED: lone surrogate if the next byte exists and is A0..BF</ilk-note> ⏎ L4: ⏎ add x5, x5, #1 ⏎ cmp x5, x4 ⏎ b.cs L5 ⏎ ldrb w8, [x5] ⏎ and w8, w8, #0xe0 ⏎ cmp w8, #160 ⏎ b.eq L12 ⏎ b L1 ⏎ L5: ⏎ mov x6, #3072 ⏎ cmp x1, x6 ⏎ b.cs L11 ⏎ <ilk-note>count continuation bytes (v6) and 4-byte leads (v7), per lane</ilk-note> ⏎ movi v6.16b, #0 ⏎ movi v7.16b, #0 ⏎ mov w6, #192 ⏎ dup v17.16b, w6 ⏎ mov w6, #128 ⏎ dup v18.16b, w6 ⏎ mov w6, #240 ⏎ dup v19.16b, w6 ⏎ mov x5, x0 ⏎ mov x9, #0 ⏎ L6: ⏎ sub x7, x4, x5 ⏎ cmp x7, #16 ⏎ b.cc L7 ⏎ ld1 {v0.16b}, [x5] ⏎ and v1.16b, v0.16b, v17.16b ⏎ cmeq v1.16b, v1.16b, v18.16b ⏎ sub v6.16b, v6.16b, v1.16b ⏎ and v2.16b, v0.16b, v19.16b ⏎ cmeq v2.16b, v2.16b, v19.16b ⏎ sub v7.16b, v7.16b, v2.16b ⏎ add x5, x5, #16 ⏎ b L6 ⏎ L7: ⏎ cbz x7, L9 ⏎ ldrb w8, [x5] ⏎ and w6, w8, #0xc0 ⏎ cmp w6, #128 ⏎ b.ne L8 ⏎ sub x9, x9, #1 ⏎ and w6, w8, #0xf0 ⏎ cmp w6, #240 ⏎ b.ne L8 ⏎ add x9, x9, #1 ⏎ L8: ⏎ add x5, x5, #1 ⏎ sub x7, x7, #1 ⏎ b L7 ⏎ <ilk-note>x9 += sum(v7) - sum(v6), then units = length + x9</ilk-note> ⏎ L9: ⏎ sub sp, sp, #32 ⏎ st1 {v6.16b}, [sp] ⏎ mov x5, #0 ⏎ add x7, sp, #16 ⏎ st1 {v7.16b}, [x7] ⏎ L10: ⏎ ldrb w6, [sp, x5] ⏎ sub x9, x9, x6 ⏎ add x7, sp, #16 ⏎ ldrb w6, [x7, x5] ⏎ add x9, x9, x6 ⏎ add x5, x5, #1 ⏎ cmp x5, #16 ⏎ b.cc L10 ⏎ add sp, sp, #32 ⏎ add x9, x9, x1 ⏎ cmp x9, #1024 ⏎ b.cc L12 ⏎ L11: ⏎ mov x0, #1 ⏎ ret ⏎ L12: ⏎ "
+   ],
+   "rand": {
+    "verdict": "slips",
+    "report": "",
+    "seconds": 0.5
+   },
+   "bounded": {
+    "verdict": "caught",
+    "report": "FAIL answer: n=2045 hi got 0 want 1",
+    "seconds": 2.9
+   },
+   "predicted": null
+  }
+ },
+ "built_on": "gold 7.3.0-11-1-ARCH aarch64",
+ "ran_on": "renegade 6.18.43-current-rockchip64 aarch64; CPU part\t: 0xd03",
+ "build": "cc -O2 -static (the harness and the listing's words), copied over",
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.1.1 20260430",
+  "as": "GNU assembler (GNU Binutils) 2.46.0",
+  "glslc": "2026.4",
+  "kernel": "7.3.0-11-1-ARCH",
+  "host": "j313 t8103 arm-platform aarch64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.32.0",
+  "ilk.py": "95cd6102229aa6d0"
+ }
+}
