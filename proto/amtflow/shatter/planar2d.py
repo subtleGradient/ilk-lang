@@ -35,6 +35,20 @@ def minmod(a, b):
 
 
 @njit(cache=True)
+def mc(a, b):
+    """monotonised central limiter: less diffusive than minmod (numerics axis N3)"""
+    if a * b <= 0.0:
+        return 0.0
+    m = min(2 * abs(a), 2 * abs(b), 0.5 * abs(a + b))
+    return m if a > 0 else -m
+
+
+@njit(cache=True)
+def slope(a, b, lim):
+    return minmod(a, b) if lim == 0 else mc(a, b)
+
+
+@njit(cache=True)
 def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis):
     """HLL flux of (rho, rho u, rho v) across a face normal to x (axis 0) or y (axis 1)"""
     pl, pr = pressure(rl, kind, pc), pressure(rr, kind, pc)
@@ -54,7 +68,7 @@ def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis):
 
 
 @njit(cache=True)
-def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC):
+def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim=0):
     """dU (rho, rho u, rho v) and dC; returns the fastest signal speed"""
     N = U.shape[1]
     rho = np.empty((N, N)); u = np.empty((N, N)); v = np.empty((N, N))
@@ -75,8 +89,8 @@ def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC):
                     A = (rho[i, jm], u[i, jm], v[i, jm]); B = (rho[i, j], u[i, j], v[i, j]); Cc = (rho[i, jp], u[i, jp], v[i, jp]); D = (rho[i, jpp], u[i, jpp], v[i, jpp])
                 L = [0.0, 0.0, 0.0]; R = [0.0, 0.0, 0.0]
                 for q in range(3):
-                    L[q] = B[q] + 0.5 * minmod(B[q] - A[q], Cc[q] - B[q])
-                    R[q] = Cc[q] - 0.5 * minmod(Cc[q] - B[q], D[q] - Cc[q])
+                    L[q] = B[q] + 0.5 * slope(B[q] - A[q], Cc[q] - B[q], lim)
+                    R[q] = Cc[q] - 0.5 * slope(Cc[q] - B[q], D[q] - Cc[q], lim)
                 L[0] = max(L[0], floor); R[0] = max(R[0], floor)
                 f0, f1, f2, sl, sr = hll(L[0], L[1], L[2], R[0], R[1], R[2], kind, pc, axis)
                 smax = max(smax, abs(sl), abs(sr))
@@ -163,10 +177,11 @@ def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor):
 class Run:
     """state: U (3, N, N) = rho, rho u, rho v; C (4, N, N); last_broken (N, N)"""
 
-    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25):
+    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25, limiter="mc"):
         if law.load not in ("P", "shear", "dh") or law.broken not in LAWS2 or law.place:
             raise ValueError("not defined in 2D: load vort, relaxation by place, broken laws N, I, H14 (ledger)")
         self.law, self.N, self.L, self.dx, self.floor, self.cfl, self.dtmax = law, N, float(L), L / N, floor, cfl, dtmax
+        self.lim = {"minmod": 0, "mc": 1}[limiter]
         self.kind = PRESS[law.press]
         self.U = np.stack([rho, rho * u, rho * v]).astype(np.float64)
         self.C = np.zeros((4, N, N)); self.C[0] = self.C[2] = self.C[3] = 1.0
@@ -208,7 +223,7 @@ class Run:
     def step(self, t_end=None):
         mu, tr, inert, brk = self.coefficients(update=True)
         dU, dC = np.empty_like(self.U), np.empty_like(self.C)
-        smax = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC)
+        smax = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim)
         h = self.cfl * self.dx / max(smax, 1e-300)
         if math.isfinite(self.law.tr):
             h = min(h, self.dtmax * self.law.tr)
@@ -216,9 +231,9 @@ class Run:
             h = min(h, t_end - self.t)
         self.relax(tr, h / 2, mu, brk)
         U0, C0 = self.U.copy(), self.C.copy()
-        rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC)
+        rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim)
         U1 = U0 + h * dU; C1 = C0 + h * dC; self._floor(U1)
-        rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC)
+        rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim)
         self.U = 0.5 * U0 + 0.5 * (U1 + h * dU); self.C = 0.5 * C0 + 0.5 * (C1 + h * dC); self._floor(self.U)
         self.t += h; self.steps += 1
         mu2, tr2, _, brk2 = self.coefficients(update=True)

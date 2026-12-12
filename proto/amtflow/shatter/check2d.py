@@ -147,8 +147,10 @@ for N in G:
     flo.append(dict(N=N, voids0=len(S0), R0_over_a0=R0 / a0, voids_end=len(rows[-1]), R5_over_R0=R5 / R0 if R0 == R0 else 0.0, Gamma5_over_Gamma0=G5 / G0 if G0 == G0 else 0.0))
 note("four hollow vortices, ideal medium: edge where Bernoulli puts it; floor per grid", FULL and abs(flo[-1]["R0_over_a0"] - 1) < 0.1 and flo[-1]["voids_end"] == 4, floors=json.dumps(flo))
 
-# 9 Rayleigh in his medium (P_c = 1/2), against the 1D compressible code. The void is counted as cells below half the cut-off density:
-#   with a small ambient pressure the cut-off sits near rho = 1, and rarefied medium would count as void
+# 9 Rayleigh in his medium (P_c = 1/2), against the 1D compressible code. The void is counted as true vacuum, cells below 1 % of the
+#   cut-off density. (Changed 2026-12-12 after the first full run: counting cells below half the cut-off density gave 8 % without
+#   converging, because medium that has let go at zero pressure spills into the void as debris between 0.3 and 0.607 and was counted
+#   differently from the 1D code's Lagrangian wall. Recorded in SHATTER-LEDGER.md, SA-1.)
 lw = Law(press="K", pc=0.5, test="never", broken="K", mu=0.0); a0 = 1.0; rc = math.exp(-0.5)
 s1 = Run1(lw, a0, N=400, n0=40, rout=8.0, start="still", mu_zero=True)
 while s1.r[0] > 0.5 * a0 and s1.t < 100:
@@ -160,7 +162,7 @@ for N in G:
     rho = np.where(r2 < a0 ** 2, 1e-6, 1.0)
     r = P.Run(lw, N, L, rho, np.zeros((N, N)), np.zeros((N, N))); hit = []
     def on(r):
-        A = float((r.prim()[0] < 0.5 * rc).sum()) * r.dx ** 2
+        A = float((r.prim()[0] < 0.01 * rc).sum()) * r.dx ** 2
         if A < math.pi * (0.5 * a0) ** 2:
             hit.append(r.t); return False
     r.run(3 * t_half1, t_half1 / 50, on); res.append(hit[0] if hit else float("nan"))
