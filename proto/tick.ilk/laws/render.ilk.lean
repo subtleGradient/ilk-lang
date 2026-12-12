@@ -14,12 +14,40 @@ open IlkLean.Linux Tick
 
 /-! ## Shapes, for the cell -/
 
-/-- Functional law: the 47 bytes the cell leaves in its buffer are `render t c`. HOOK (task-tick-a64): `law_aarch64`
-binds `t` and `c` to the argument registers and `out` to the buffer's bytes after the run. -/
+/-- Functional law: the 47 bytes the cell leaves in its buffer are `render t c`. `law_aarch64`
+(`render.aarch64.ilk.lean`) binds `t` and `c` to the argument registers, each read as an unsigned 64-bit number, and
+`out` to the buffer's bytes after the run. -/
 def Functional (t c : Nat) (out : Bytes) : Prop := out = render t c
 
 /-- A chunk as RFC 9112 §7.1 writes it: `chunk-size CRLF chunk-data CRLF`, the size in hex digits, no extension. -/
 def IsChunk (bs : Bytes) : Prop := ∃ d : Bytes, d ≠ [] ∧ bs = hex d.length ++ crlf ++ d ++ crlf
+
+/-! ## The cell: shapes over one run (bound to a machine in `render.<tier>.ilk.lean`)
+
+The cell gets the address `out` of a 48-byte buffer and the two numbers. It builds the chunk from `tpl`, its own 48
+bytes of constant data (`render 0 0` and a zero byte), which sit after its code. Addresses are natural numbers;
+`mem a` is the byte at `a`. -/
+
+abbrev within (a base len : Nat) : Prop := base ≤ a ∧ a < base + len
+
+/-- The `n` bytes at address `a`, as the laws write byte strings. -/
+def bytesAt (mem : Nat → BitVec 8) (a n : Nat) : Bytes :=
+  ((List.range n).map fun i => mem (a + i)).map UInt8.ofBitVec
+
+/-- Neither the buffer nor the cell's constant data runs past the end of the address space, and they do not overlap
+(the cell's code is not writable anyway). -/
+def pre (out tpl : Nat) : Prop := out + 48 ≤ 2 ^ 64 ∧ tpl + 48 ≤ 2 ^ 64 ∧ (out + 48 ≤ tpl ∨ tpl + 48 ≤ out)
+
+/-- Functional law: after the run the first 47 bytes of `out` are `render t c`, and the 48th is zero. Nothing else
+enters: `t` and `c` are two numbers, and no byte of memory as it was before the run appears in the statement. -/
+def functional (out t c : Nat) (mem₁ : Nat → BitVec 8) : Prop :=
+  Functional t c (bytesAt mem₁ out 47) ∧ mem₁ (out + 47) = 0#8
+
+/-- Footprint law: the run reads only the cell's own constant data, writes only `out`, and leaves every other byte of
+memory as it was. So no byte a client sent, wherever the server keeps it, is even read by this cell. -/
+def footprint (out tpl : Nat) (reads writes : Nat → Prop) (mem₀ mem₁ : Nat → BitVec 8) : Prop :=
+  (∀ a, reads a → within a tpl 48) ∧ (∀ a, writes a → within a out 48) ∧
+  (∀ a, ¬ within a out 48 → mem₁ a = mem₀ a)
 
 /-! ## Closed laws (proved in `../impl/aarch64/render.ilk.lean`) -/
 

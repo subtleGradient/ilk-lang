@@ -149,6 +149,98 @@ theorem read32_store4_at (m : Mem) (a : BitVec 64) (v : BitVec 128) (n l : Nat) 
         cases c3
         simp only [read32_write32_at _ (a + 12) _ n (by omega)]
 
+/-! ## Single bytes, and a buffer as a function of the offset
+
+`write8` is what STRB does; `write32` is four of them. `BytesAre m lo n f` says the `n` bytes at `lo` are `f 0`,
+`f 1`, …: the way an invariant holds a buffer that is filled a word or a byte at a time (`tick:render`, `tick:parse`). -/
+
+theorem write8_at (m : Mem) (a : BitVec 64) (b : BitVec 8) (n : Nat) (hn : a.toNat = n) :
+    write8 m a b (BitVec.ofNat 64 n) = b := by
+  simp only [← eq_ofNat_of_toNat hn, write8, ↓reduceIte]
+
+theorem write8_off (m : Mem) (a : BitVec 64) (b : BitVec 8) (n : Nat) (hn : n < 2 ^ 64) (h : a.toNat ≠ n) :
+    write8 m a b (BitVec.ofNat 64 n) = m (BitVec.ofNat 64 n) := by
+  refine write8_other m a _ b (fun e ↦ h ?_)
+  have e' := congrArg BitVec.toNat e
+  simp only [BitVec.toNat_ofNat] at e'
+  omega
+
+-- Byte j of a stored word is at the store's address + j.
+theorem write32_at (m : Mem) (a : BitVec 64) (w : BitVec 32) (n j : Nat) (hj : j < 4) (ha : a.toNat + 4 ≤ 2 ^ 64)
+    (hn : n = a.toNat + j) : write32 m a w (BitVec.ofNat 64 n) = w.extractLsb' (8 * j) 8 := by
+  have z : a = a + BitVec.ofNat 64 0 := (BitVec.add_zero a).symm
+  have n10 : a + 1 ≠ a := fun e ↦ add_ne a 1 0 (by omega) (by omega) (by omega) (e.trans z)
+  have n20 : a + 2 ≠ a := fun e ↦ add_ne a 2 0 (by omega) (by omega) (by omega) (e.trans z)
+  have n30 : a + 3 ≠ a := fun e ↦ add_ne a 3 0 (by omega) (by omega) (by omega) (e.trans z)
+  have n21 : a + 2 ≠ a + 1 := add_ne a 2 1 (by omega) (by omega) (by omega)
+  have n31 : a + 3 ≠ a + 1 := add_ne a 3 1 (by omega) (by omega) (by omega)
+  have n32 : a + 3 ≠ a + 2 := add_ne a 3 2 (by omega) (by omega) (by omega)
+  have n01 : a ≠ a + 1 := fun e ↦ n10 e.symm
+  have n02 : a ≠ a + 2 := fun e ↦ n20 e.symm
+  have n03 : a ≠ a + 3 := fun e ↦ n30 e.symm
+  have n12 : a + 1 ≠ a + 2 := fun e ↦ n21 e.symm
+  have n13 : a + 1 ≠ a + 3 := fun e ↦ n31 e.symm
+  have n23 : a + 2 ≠ a + 3 := fun e ↦ n32 e.symm
+  have e : BitVec.ofNat 64 n = a + BitVec.ofNat 64 j := BitVec.eq_of_toNat_eq (by
+    simp only [BitVec.toNat_add, BitVec.toNat_ofNat, hn]
+    omega)
+  refine (Decidable.em (j = 0)).elim (fun c ↦ ?_) (fun c0 ↦ (Decidable.em (j = 1)).elim (fun c ↦ ?_) (fun c1 ↦
+    (Decidable.em (j = 2)).elim (fun c ↦ ?_) (fun c2 ↦ ?_)))
+  · cases c
+    have e0 : BitVec.ofNat 64 n = a := e.trans (BitVec.add_zero a)
+    simp only [e0, write32, write8, n01, n02, n03, ↓reduceIte, Nat.mul_zero]
+  · cases c
+    have e1 : BitVec.ofNat 64 n = a + 1 := e
+    simp only [e1, write32, write8, n12, n13, ↓reduceIte, Nat.mul_one]
+  · cases c
+    have e2 : BitVec.ofNat 64 n = a + 2 := e
+    simp only [e2, write32, write8, n23, ↓reduceIte, Nat.reduceMul]
+  · have c3 : j = 3 := by omega
+    cases c3
+    have e3 : BitVec.ofNat 64 n = a + 3 := e
+    simp only [e3, write32, write8, ↓reduceIte, Nat.reduceMul]
+
+theorem write32_off (m : Mem) (a : BitVec 64) (w : BitVec 32) (n : Nat) (ha : a.toNat + 4 ≤ 2 ^ 64) (hn : n < 2 ^ 64)
+    (h : n < a.toNat ∨ a.toNat + 4 ≤ n) : write32 m a w (BitVec.ofNat 64 n) = m (BitVec.ofNat 64 n) := by
+  refine write32_other m a _ w ?_
+  simp only [BitVec.toNat_sub, BitVec.toNat_ofNat]
+  omega
+
+-- The n bytes at `lo` are f 0, f 1, …, f (n - 1).
+def BytesAre (m : Mem) (lo n : Nat) (f : Nat → BitVec 8) : Prop :=
+  ∀ i, i < n → m (BitVec.ofNat 64 (lo + i)) = f i
+
+-- f with the byte at offset p replaced.
+def upd (f : Nat → BitVec 8) (p : Nat) (b : BitVec 8) : Nat → BitVec 8 :=
+  fun i ↦ if i = p then b else f i
+
+-- A one-byte store at offset p of the buffer.
+theorem bytesAre_write8 {m : Mem} {lo n : Nat} {f : Nat → BitVec 8} (h : BytesAre m lo n f) (hlen : lo + n ≤ 2 ^ 64)
+    (a : BitVec 64) (b : BitVec 8) (p : Nat) (ha : a.toNat = lo + p) : BytesAre (write8 m a b) lo n (upd f p b) := by
+  refine fun i hi ↦ (Decidable.em (i = p)).elim (fun e ↦ ?_) (fun e ↦ ?_)
+  · cases e
+    simp only [upd, ↓reduceIte]
+    refine write8_at m a b _ ha
+  · simp only [upd, e, ↓reduceIte]
+    refine (write8_off m a b _ (by omega) (by omega)).trans (h i hi)
+
+-- A word stored right after the first 4 j bytes: the buffer is four bytes longer.
+theorem bytesAre_write32 {m : Mem} {lo j : Nat} {f : Nat → BitVec 8} (h : BytesAre m lo (4 * j) f)
+    (hlen : lo + 4 * j + 4 ≤ 2 ^ 64) (a : BitVec 64) (w : BitVec 32) (ha : a.toNat = lo + 4 * j)
+    (hw : ∀ r, r < 4 → w.extractLsb' (8 * r) 8 = f (4 * j + r)) : BytesAre (write32 m a w) lo (4 * j + 4) f := by
+  refine fun i hi ↦ (Decidable.em (i < 4 * j)).elim (fun c ↦ ?_) (fun c ↦ ?_)
+  · refine (write32_off m a w _ (by omega) (by omega) (Or.inl (by omega))).trans (h i c)
+  · have e : i = 4 * j + (i - 4 * j) := by omega
+    refine (write32_at m a w _ (i - 4 * j) (by omega) (by omega) (by omega)).trans ?_
+    refine (hw (i - 4 * j) (by omega)).trans (congrArg f e.symm)
+
+-- A store somewhere else leaves the buffer as it was.
+theorem bytesAre_write32_apart {m : Mem} {lo n : Nat} {f : Nat → BitVec 8} (h : BytesAre m lo n f)
+    (hlen : lo + n ≤ 2 ^ 64) (a : BitVec 64) (w : BitVec 32) (ha : a.toNat + 4 ≤ 2 ^ 64)
+    (hd : a.toNat + 4 ≤ lo ∨ lo + n ≤ a.toNat) : BytesAre (write32 m a w) lo n f :=
+  fun i hi ↦ (write32_off m a w _ ha (by omega) (hd.elim (fun c ↦ Or.inr (by omega)) (fun c ↦ Or.inl (by omega)))).trans
+    (h i hi)
+
 /-! ## The law's view of a word -/
 
 theorem wordAt_eq (s : State) (n : Nat) (h : n + 4 ≤ 2 ^ 64) : s.wordAt n = read32 s.mem (BitVec.ofNat 64 n) := by

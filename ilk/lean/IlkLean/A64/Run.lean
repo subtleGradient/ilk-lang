@@ -292,6 +292,57 @@ theorem holdsFrame_of_phases {P M Q : List Event} {lo hi : Nat} (hP : ∀ e, e �
   fun a hlo _ ↦ ⟨P, M, Q, rfl, fun x hx ↦ quiet_not_touches (hP x hx) a, fun x hx ↦ quiet_not_touches (hQ x hx) a,
     fun x hx ↦ Nat.le_trans (hM x (List.mem_of_mem_drop hx)) hlo⟩
 
+/-! ## A cell that carries data after its instructions
+
+A listing may end in data words (a table the cell reads through `adr`). The decoder still makes something of each
+of them, so the closed checks over "every instruction of the cell" (`keepsX`, `keepsV` in Frame.lean) would be about
+words that never run. A proof therefore runs the instructions alone (`pre`), and these lemmas carry the run over to
+the whole cell (`pre ++ post`): a run that never leaves the first words is the same run with more words after them. -/
+
+theorem fetch_prefix {base : BitVec 64} {pre post : List (BitVec 32)} {al al' : Access → Bool} {pc : BitVec 64}
+    {w : BitVec 32} (h : fetch { base := base, code := pre, allow := al } pc = some w) :
+    fetch { base := base, code := pre ++ post, allow := al' } pc = some w := by
+  simp only [fetch] at h
+  simp only [fetch]
+  refine (Decidable.em ((pc - base).toNat % 4 = 0)).elim (fun hm ↦ ?_) (fun hm ↦ ?_)
+  · simp only [hm, ↓reduceIte] at h
+    simp only [hm, ↓reduceIte]
+    refine (Decidable.em ((pc - base).toNat / 4 < pre.length)).elim (fun hlt ↦ ?_) (fun hge ↦ ?_)
+    · simp only [List.getElem?_append_left hlt]
+      refine h
+    · have hn : pre[(pc - base).toNat / 4]? = none := List.getElem?_eq_none (by omega)
+      simp only [hn] at h
+      cases h
+  · simp only [hm, ↓reduceIte] at h
+    cases h
+
+theorem step_prefix {base : BitVec 64} {pre post : List (BitVec 32)} {al : Access → Bool} {s s' : State}
+    {acc : Option Access} (h : step { base := base, code := pre, allow := al } s = .ok (s', acc)) :
+    step { base := base, code := pre ++ post, allow := al } s = .ok (s', acc) := by
+  have ⟨w, hw, _⟩ := step_ok h
+  simp only [step, hw] at h
+  simp only [step, fetch_prefix (post := post) (al' := al) hw]
+  refine h
+
+theorem run_prefix {base : BitVec 64} {pre post : List (BitVec 32)} {al : Access → Bool} :
+    ∀ (n : Nat) (s s' : State) (log : List Access),
+      run { base := base, code := pre, allow := al } n s = .ok (s', log) →
+      run { base := base, code := pre ++ post, allow := al } n s = .ok (s', log)
+  | 0, s, s', log, h => h
+  | n + 1, s, s', log, h => by
+    have ⟨s₁, acc, l, hs, hr, hl⟩ := run_succ_ok.mp h
+    refine run_succ_ok.mpr ⟨s₁, acc, l, step_prefix hs, run_prefix n s₁ s' l hr, hl⟩
+
+theorem events_prefix {base : BitVec 64} {pre post : List (BitVec 32)} {al : Access → Bool} :
+    ∀ (n : Nat) (s s' : State) (log : List Access),
+      run { base := base, code := pre, allow := al } n s = .ok (s', log) →
+      events { base := base, code := pre ++ post, allow := al } n s =
+        events { base := base, code := pre, allow := al } n s
+  | 0, s, s', log, h => rfl
+  | n + 1, s, s', log, h => by
+    have ⟨s₁, acc, l, hs, hr, hl⟩ := run_succ_ok.mp h
+    simp only [events_succ hs, events_succ (step_prefix (post := post) hs), events_prefix n s₁ s' l hr]
+
 -- An address at least the cell's length past its base holds none of its words.
 theorem fetch_none_of_far {env : Env} {pc : BitVec 64} (h : 4 * env.code.length ≤ (pc - env.base).toNat) :
     fetch env pc = none := by
