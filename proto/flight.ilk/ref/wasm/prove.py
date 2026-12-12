@@ -454,7 +454,7 @@ def wrong_count(original):
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
-             HERE / "Window.lean", HERE / "Scalar.lean", PKG / "laws/_flight.ilk.lean",
+             HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Loop.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -495,7 +495,7 @@ def main():
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
-                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean"))
+                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Loop.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
