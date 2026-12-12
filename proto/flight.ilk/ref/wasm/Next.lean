@@ -382,4 +382,65 @@ theorem rootLiteral (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
   refine Eq.trans (noComma m a b c d s pos cap i p (.i32 u) v w z (pick k).1 (fuel + 25) log) ?_
   simp only [unpad, path]
 
+def bytesFor (k : Bool × Bool) := token (UInt8.ofNat (pick k).1.toNat)
+
+theorem slice (k : Bool × Bool) :
+    (pick k).2.2.1.toNat = (bytesFor k).length ∧
+    ∀ j : Fin (bytesFor k).length,
+      288 ≤ (pick k).2.1.toNat ∧ (pick k).2.1.toNat + j.val < 347 ∧
+      Flight.byteAt litTable ((pick k).2.1.toNat + j.val - 288) =
+        Flight.byteAt (bytesFor k) j.val := by
+  cases k with
+  | mk x y => cases x <;> cases y <;> decide +kernel
+
+theorem indexBounds (src j : Nat) (start : 288 ≤ src) (stop : src + j < 347) :
+    src + j - 288 < 59 ∧ 288 + (src + j - 288) = src + j := by
+  have eq := Nat.add_sub_of_le (Nat.le_trans start (Nat.le_add_right src j))
+  have lt : 288 + (src + j - 288) < 288 + 59 :=
+    Eq.mp (congrArg (fun x => x < 347) eq.symm) stop
+  refine ⟨Nat.lt_of_add_lt_add_left lt, eq⟩
+
+theorem output (mem : Mem) (pos : Word) (k : Bool × Bool)
+    (tableOk : holds mem 288 litTable) (lo : 65536 ≤ pos.toNat) :
+    holds (moved mem pos (pick k).2.1 (pick k).2.2.1) pos.toNat (bytesFor k) ∧
+    holds (moved mem pos (pick k).2.1 (pick k).2.2.1) 288 litTable := by
+  have len : litTable.length = 59 := rfl
+  have ⟨size,values⟩ := slice k
+  refine ⟨fun j hj => ?_, fun j hj => ?_⟩
+  · have ⟨start,stop,value⟩ := values ⟨j,hj⟩
+    have ⟨lt,addr⟩ := indexBounds _ j start stop
+    have small : j < (pick k).2.2.1.toNat := size.symm ▸ hj
+    have inside : pos.toNat ≤ pos.toNat + j ∧ pos.toNat + j < pos.toNat + (pick k).2.2.1.toNat :=
+      ⟨Nat.le_add_right _ _, Nat.add_lt_add_left small _⟩
+    simp only [moved, ite_eq_left inside, Nat.add_sub_cancel_left]
+    have h := tableOk _ lt
+    simp only [addr] at h
+    refine Eq.trans h value
+  · have outside : ¬ (pos.toNat ≤ 288 + j ∧ 288 + j < pos.toNat + (pick k).2.2.1.toNat) := by omega
+    simp only [moved, ite_eq_right outside]
+    refine tableOk j hj
+
+theorem scalar (arena : IlkLean.Linux.Bytes) (index id : Nat) (k : Bool × Bool)
+    (tag : Flight.tagOf arena index = (pick k).1.toNat) :
+    Flight.scalar arena index id = (bytesFor k, id) := by
+  simp only [Flight.scalar, tag]
+  cases k with
+  | mk x y => cases x <;> cases y <;> refine rfl
+
+-- No container remains to close at depth zero. Carry the exact machine state
+-- into the chunk test, including globals, page count and accumulated stores.
+theorem closeRoot (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
+    (i p u v w z : Val) (k : Bool × Bool) (fuel : Nat) (log : List Store) :
+    runGo (program m a b c d) (fuel + 5) (joined (ready s pos cap) pos i p u v w z k) log =
+    runGo (program m a b c d) fuel
+      { joined (ready s pos cap) pos i p u v w z k with
+        frames := [frame 389 (pos + (pick k).2.2.1) (pick k).1 i p u v w z outer] }
+      (pad log 5) := by
+  cases Decidable.em (pos.toNat + 120 ≤ cap.toNat) with
+  | inl hit => simp only [ready, ite_eq_left hit] <;> refine rfl
+  | inr miss =>
+    cases Decidable.em (pos.toNat + 120 ≤ s.pages * 65536) with
+    | inl h => simp only [ready, ite_eq_right miss, ite_eq_left h] <;> refine rfl
+    | inr h => simp only [ready, ite_eq_right miss, ite_eq_right h] <;> refine rfl
+
 end Next
