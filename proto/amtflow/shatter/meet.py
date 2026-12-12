@@ -5,9 +5,8 @@ import sys
 
 import numpy as np
 from material_faces import Material
-from material_sample import ALPHA, archive, frame
+from material_sample import ALPHA, archive, deformation, frame, reference_gradient, response
 
-I = np.eye(3)
 T = lambda a: a.swapaxes(-1,-2)
 
 
@@ -56,22 +55,16 @@ def kick(x, seed):
     return grad*np.cos(phase).sum(axis=-1,keepdims=True)-s.prod(axis=-1,keepdims=True)*(np.sin(phase)@k)
 
 
-def dev(a):
-    return a-np.trace(a,axis1=-1,axis2=-2)[:,None,None]*I/3
-
-
 def run(seed,rms,dt,allow=True,save=False,work=False,follow=False):
     mesh, candidates = cube(4)
     ref = mesh.x.copy()
     vol = mesh.volumes()
-    grad = T(np.linalg.inv(ref[:,1:]-ref[:,:1]))
-    grad = np.concatenate((-grad.sum(axis=1,keepdims=True),grad),axis=1)
+    grad = reference_gradient(ref)
     fixed = np.any((ref==0)|(ref==1),axis=2)
     weight = np.broadcast_to(vol[:,None]/4,mesh.cells.shape)
     group = mesh.cells
     if save:
-        rest = frame(mesh,ref,-dt,np.broadcast_to(I,(len(vol),3,3)),np.zeros(len(vol)),
-                     np.broadcast_to(-.5*I,(len(vol),3,3)),np.full(len(vol),.5),
+        rest = frame(mesh,ref,-dt,
                      (np.ones(len(vol)),np.zeros((len(vol),3)),np.zeros((len(vol),3))))
     mesh.v[:] = kick(ref,seed)
     mesh.v[fixed] = 0
@@ -87,20 +80,14 @@ def run(seed,rms,dt,allow=True,save=False,work=False,follow=False):
                   peak_rate=0.,min_pressure=.5,max_min_traction=None,rate_ready=0)
 
     def fields():
-        F = I+T(mesh.x-ref)@grad
         J = mesh.volumes()/vol
-        strain = dev((T(F)@F-I)/2)
-        p = .5-np.log(J)
+        F,strain,p = deformation(mesh.x,ref,grad,J)
         return F,J,strain,p
 
     def evaluate():
         F,J,strain,p = fields()
         elastic = strain-mesh.memory
-        inv = np.linalg.inv(F)
-        P = -(p*J)[:,None,None]*T(inv)+2*ALPHA*(F@elastic)
-        stress = P@T(F)/J[:,None,None]
-        L = T(mesh.v)@grad@inv
-        rate = np.sqrt(2*np.sum(dev((L+T(L))/2)**2,axis=(1,2)))
+        P,stress,rate = response(F,J,p,elastic,mesh.v,grad)
         energy = vol@(-.5*(J-1)+J*np.log(J)-J+1+ALPHA*np.sum(elastic**2,axis=(1,2)))
         return P,stress,rate,energy,F,p
 
@@ -145,7 +132,7 @@ def run(seed,rms,dt,allow=True,save=False,work=False,follow=False):
             break
         if save and (step%round((.01 if follow else .05)/dt)==0 or
                      (mesh.seams and (not follow or step%round(.001/dt)==0))):
-            frames.append(frame(mesh,ref,time,F,rate,stress,p))
+            frames.append(frame(mesh,ref,time))
         if triggered:
             delta = mesh.x.reshape(-1,3)[corners[active,1]]-mesh.x.reshape(-1,3)[corners[active,0]]
             widths = np.einsum("ij,ij->i",delta.mean(axis=1),normals()[0][active])
@@ -171,7 +158,7 @@ def run(seed,rms,dt,allow=True,save=False,work=False,follow=False):
                       rate_ready=int(np.all(seen[owners].reshape(-1,6),axis=1).sum()))
         ready = np.all((seen[owners]&tensile).reshape(-1,6),axis=1)
         if save and ready.any() and not triggered and float(frames[-1]["time"])!=time:
-            frames.append(frame(mesh,ref,time,F,rate,stress,p))
+            frames.append(frame(mesh,ref,time))
         relax(fields()[2])
         P = evaluate()[0]
         if work:

@@ -1,5 +1,7 @@
 # AMT simulation evidence
 
+Tom's recording rule: store independent tensor components and irreducible state only. Reconstruct anything derivable from those samples on read, never as redundant fields in the history. Missing physical channels are unknown, not zero.
+
 Tom's rule (2026-12-12): **zero fudge factors to avoid infinities**. Applies to every solver, fallback, accelerator and measurement used for evidence.
 
 - Never change the state or law to get past a singularity. No artificial density or time floors, denominator offsets, caps, invented dissipation, nonfinite substitution or silent clipping. A physical transition needs an explicit law and provenance.

@@ -2,7 +2,7 @@
 from tempfile import TemporaryDirectory
 from pathlib import Path
 import numpy as np
-from material_sample import ALPHA, archive, frame, metric
+from material_sample import ALPHA, archive, frame, metric, read_frame
 from meet import cube
 
 
@@ -23,16 +23,18 @@ def check():
         assert np.allclose((u+u.swapaxes(-1,-2))[:,0,1:],0)
         assert np.allclose(u[:,0,1:],-ALPHA*slip)
         assert np.allclose(u[:,[2,3,1],[3,1,2]],-ALPHA*omega)
-        frames.append(frame(mesh,ref,time,np.tile(np.eye(3),(count,1,1)),
-                            np.zeros(count),np.tile(-.5*np.eye(3),(count,1,1)),
-                            np.full(count,.5),(q,slip,omega)))
+        frames.append(frame(mesh,ref,time,(q,slip,omega)))
     mesh.x *= 2
     assert np.array_equal(frames[0]["x"],ref)
     with TemporaryDirectory() as d:
         path = Path(d)/"test.npz"
         archive(path,frames)
         with np.load(path,allow_pickle=False) as data:
-            assert np.array_equal(metric(data["2/q"],data["2/slip"],data["2/rotation"]),u)
+            state = read_frame(data,2)
+            assert np.array_equal(metric(state["q"],state["slip"],state["rotation"]),u)
+            assert set(data.files)=={"cells","reference","mass"} | {
+                f"{i}/{k}" for i in range(3)
+                for k in ("time","x","v","memory","seams","q","slip","rotation")}
     try:
         metric(np.zeros(count),zero,zero)
     except ValueError:

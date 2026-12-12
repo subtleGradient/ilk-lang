@@ -1,7 +1,7 @@
 """Independent geometric audit of the first-hit history, no prescribed site."""
 import json
 import numpy as np
-from material_sample import ALPHA
+from material_sample import ALPHA, mechanics, read_frame
 
 
 def work_check(ref,x,tip,axis,memory,stress):
@@ -34,10 +34,8 @@ def audit(path):
     frames = []
     with np.load(path,allow_pickle=False) as data:
         for k in sorted(int(key.split("/")[0]) for key in data if key.endswith("/time")):
-            def read(name):
-                return data[f"{k}/{name}"]
-
-            x,cells,seams = read("x"),read("cells"),read("seams")
+            state = read_frame(data,k)
+            x,cells,seams = state["x"],state["cells"],state["seams"]
             # Detect any tied-corner inconsistency before the first split.
             unique = np.empty((cells.max()+1,3))
             unique[cells] = x
@@ -68,9 +66,11 @@ def audit(path):
             axis = np.cross(b-a,c-a)
             axis /= np.linalg.norm(axis)
             axis *= np.sign(axis@(tips[1]-tips[0]))
-            loads = [work_check(read("reference"),x,t,d,read("memory"),read("stress"))
+            ref,memory = state["reference"],state["memory"]
+            stress = mechanics(ref,x,state["v"],memory)["stress"]
+            loads = [work_check(ref,x,t,d,memory,stress)
                      for t,d in zip(tips,(-axis,axis))]
-            frames.append(dict(t=float(read("time")),point=point.tolist(),loads=loads,
+            frames.append(dict(t=float(state["time"]),point=point.tolist(),loads=loads,
                                radius=radius,gap=float(gap),tips=tips.tolist(),rim=unique[rim].tolist()))
     if not frames:
         raise ValueError("no released frames")
