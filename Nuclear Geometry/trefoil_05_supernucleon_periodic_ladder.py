@@ -1969,22 +1969,32 @@ def run_stage2d_kramers_aqcm_spin_orbit(eng, core_out):
 
     pts_mg = polyhedron_alpha(6, 1.98)
     ax_mg = [[0.0, 0.0, 1.0]] * 6
+    c_mg = detect_z_cyclic_order(pts_mg)
     c3_mg, l4_mg, vls_mg, re_mg, im_mg = kramers_aqcm_proj_0plus(
-        eng, ie4, pts_mg, ax_mg, [0.22] * 4 + [0.0] * 2, n_a=4, n_b=8, n_g=4, c_sym=2
+        eng, ie4, pts_mg, ax_mg, [0.22] * 4 + [0.0] * 2,
+        n_a=int(np.ceil(8.0 / c_mg)), n_b=8, n_g=int(np.ceil(8.0 / c_mg)), c_sym=c_mg
     )
     de_mg = l4_mg - core_out["24Mg"][1]
     print(f"      24Mg (12x12)   | D_2h eq4 q=0.22      | {c3_mg:+7.2f}  {l4_mg:+7.2f}  "
           f"{vls_mg:+6.2f} | {de_mg:+6.2f} |  {re_mg:5.3f}  |  {im_mg:8.1e}", flush=True)
 
     pts_si = polyhedron_alpha(7, 2.18)
+    if detect_z_cyclic_order(pts_si) == 1:
+        e3 = np.array([1.0, 1.0, 1.0]) / np.sqrt(3.0)
+        e1 = np.array([1.0, -1.0, 0.0]) / np.sqrt(2.0)
+        r_111 = np.vstack([e1, np.cross(e3, e1), e3])
+        pts_si = (pts_si - np.mean(pts_si, axis=0, keepdims=True)) @ r_111.T
+    c_si = detect_z_cyclic_order(pts_si)
     ax_si = [[0.0, 0.0, 1.0] if np.hypot(p[0], p[1]) < 1e-6 else
              [-np.sin(np.arctan2(p[1], p[0])), np.cos(np.arctan2(p[1], p[0])), 0.0]
              for p in pts_si]
+    q_si = [0.0 if np.hypot(p[0], p[1]) < 1e-6 else 0.14 for p in pts_si]
     c3_si, l4_si, vls_si, re_si, im_si = kramers_aqcm_proj_0plus(
-        eng, ie4, pts_si, ax_si, [0.0] + [0.12] * 6, n_a=3, n_b=8, n_g=3, c_sym=3
+        eng, ie4, pts_si, ax_si, q_si,
+        n_a=int(np.ceil(8.0 / c_si)), n_b=8, n_g=int(np.ceil(8.0 / c_si)), c_sym=c_si
     )
     de_si = l4_si - core_out["28Si"][1]
-    print(f"      28Si (14x14)   | D_3d Bloch90 q=0.12  | {c3_si:+7.2f}  {l4_si:+7.2f}  "
+    print(f"      28Si (14x14)   | C_3v Bloch90 q=0.14  | {c3_si:+7.2f}  {l4_si:+7.2f}  "
           f"{vls_si:+6.2f} | {de_si:+6.2f} |  {re_si:5.3f}  |  {im_si:8.1e}", flush=True)
 
 
@@ -2622,6 +2632,7 @@ def isochoric_amt_be2_m05(eng, rc, pts_raw, e_core, occ, li, tji, lf, tjf, is_p=
     atot = a0 + 1.0
     erec = q_i * ((1.0 - 1.0 / atot) ** 2) + z0 * ((1.0 / atot) ** 2)
     m_rad = c_pleb_amt * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
+    return float(ang * (m_rad ** 2)), float(eps_i - eps_f)
 
 
 def run_stage3_particle_hole_and_iron_peak(eng, core_out):
