@@ -12,12 +12,18 @@ TIMES = tuple(2.0**-m for m in range(5, 11))
 CASES = ((1, 1), (0.5, 1), (1, 0.25), (2, 1))
 
 
-def gaps(law, g, k, n):
+class Unresolved(Exception):
+    pass
+
+
+def gaps(law, g, k, n, *, signed):
     """Row j follows C- from label j, intersecting C+ labels i=j-1,...,-j.
     Each node stores (time, position, velocity, sound speed).
     """
     ab = 1.0 if law == "S" else math.exp(0.25)
     plus, minus, faces, old = [], [], [], []
+    minimum = math.inf
+    domain = "signed" if signed else "strict"
     for j in range(n + 1):
         i = j
         row = []
@@ -45,8 +51,16 @@ def gaps(law, g, k, n):
                 u, h = (rp+rm)/2, (rp-rm)/2
                 a = 1.0 if law == "S" else ab-h/2
                 if not (0 < a < math.inf and math.isfinite(h)
-                        and (h == 0 if face else h > 0)):
+                        and (h == 0 if face else signed or h > 0)):
                     raise ArithmeticError(f"state {h=} {a=}")
+                if not face:
+                    if law == "S":
+                        rho, pressure = math.exp(h)/2, math.expm1(h)/2
+                    else:
+                        rho, pressure = 1/(a*a), -2*math.log1p(-h/(2*ab))
+                    if not (0 < rho < math.inf and math.isfinite(pressure)):
+                        raise ArithmeticError(f"{rho=} {pressure=}")
+                    minimum = min(minimum, pressure)
                 tl, xl, ul, al = old[-1] if face else old[j-1-i]
                 tr, xr, ur, ar = row[-1]
                 left = (ul+u)/2 if face else (ul+al+u+a)/2
@@ -60,9 +74,9 @@ def gaps(law, g, k, n):
                 row.append((t, x, u, a))
             old = row
             faces.append(row[-1])
-        except ArithmeticError as error:
+        except (ArithmeticError, ValueError) as error:
             # Save both parents' rows before exiting, including the valid prefix.
-            stop(law, g, k, n, j, i, str(error), old, row, faces)
+            stop(domain, law, g, k, n, j, i, str(error), old, row, faces)
 
     result = []
     for t in TIMES:
@@ -72,24 +86,36 @@ def gaps(law, g, k, n):
                 z = (t-t0)/dt
                 x = x0 + (x1-x0)*z*z*(3-2*z) + dt*z*(1-z)*((1-z)*u0-z*u1)
                 if not x0 <= x <= x1:
-                    stop(law, g, k, n, n, -n, f"sample {t=} {x=}", old, [], faces)
+                    stop(domain, law, g, k, n, n, -n, f"sample {t=} {x=}", old, [], faces)
                 result.append(2*x)
                 break
         else:
-            stop(law, g, k, n, n, -n, f"missing {t=}", old, [], faces)
-    return result
+            stop(domain, law, g, k, n, n, -n, f"missing {t=}", old, [], faces)
+    return result, minimum
 
 
-def stop(law, g, k, n, j, i, reason, old, row, faces):
-    path = Path(f"unresolved-{law}-{g}-{k}-{n}.json")
+def stop(domain, law, g, k, n, j, i, reason, old, row, faces):
+    path = Path(f"unresolved-{domain}-{law}-{g}-{k}-{n}.json")
+    info = dict(domain=domain, law=law, g=g, k=k, N=n, step=j, label=i, reason=reason,
+                previous=old, prefix=row, faces=faces)
     with path.open("x") as out:
-        json.dump(dict(law=law, g=g, k=k, N=n, step=j, label=i, reason=reason,
-                       previous=old, prefix=row, faces=faces), out, allow_nan=False)
-    raise SystemExit(f"Unresolved: {path}: {reason}")
+        json.dump(info, out, allow_nan=False)
+    raise Unresolved(info)
 
 
-def measure(law, g, k):
-    raw = [gaps(law, g, k, n) for n in GRIDS]
+def measure(law, g, k, signed):
+    raw, minima, stops = [], [], []
+    for n in GRIDS:
+        try:
+            ds, minimum = gaps(law, g, k, n, signed=signed)
+            raw.append(ds)
+            minima.append(minimum)
+        except Unresolved as error:
+            stops.append(error.args[0])
+            raw.append(None)
+            minima.append(None)
+    if stops:
+        return dict(g=g, k=k, gap=raw, unresolved=stops, limit_pass=None)
     ab = 1 if law == "S" else math.exp(0.25)
     ratios = [[d/(ab*g*t*t) for t, d in zip(TIMES, ds)] for ds in raw]
     grid = []
@@ -100,15 +126,17 @@ def measure(law, g, k):
     limit = None
     if all(grid):
         limit = errors[-1] < 0.01 and all(x > y for x, y in zip(errors, errors[1:]))
-    return dict(g=g, k=k, gap=raw, fixed_time_pass=grid, finest_R=ratios[-1], limit_pass=limit)
+    return dict(g=g, k=k, gap=raw, minimum_P=minima, fixed_time_pass=grid,
+                finest_R=ratios[-1], limit_pass=limit)
 
 
 if __name__ == "__main__":
     if sys.argv[1:] not in (["S"], ["K"]):
         raise SystemExit("Specify S or K")
     law = sys.argv[1]
-    cases = [measure(law, g, k) for g, k in CASES]
+    cases = {name: [measure(law, g, k, signed) for g, k in CASES]
+             for name, signed in (("strict", False), ("signed", True))}
     print(json.dumps(dict(source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                           python=platform.python_version(), law=law, N=GRIDS, t=TIMES,
                           cases=cases), allow_nan=False))
-    sys.exit(0 if all(c["limit_pass"] for c in cases) else 1)
+    sys.exit(0 if all(c["limit_pass"] for group in cases.values() for c in group) else 1)

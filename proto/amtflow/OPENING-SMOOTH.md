@@ -36,3 +36,52 @@ only. This changes the interior domain, not the zero-pressure face condition.
 Use identical grids, times and numerical gates. Check positive finite density
 and sound speed, and report minimum interior pressure. Never resume a
 stopped front. Signed results cannot pass the strict test.
+
+## Result
+
+**The coefficient is supported for the signed equations. With nonnegative
+interior pressure the two-face calculation stops unresolved, before the
+first face advance.** The first protocol was frozen at `58d7ff7`; the
+signed control at `d9aaeda`.
+
+The [instrument](shatter/smooth_opening.py) transports u ± H on dx/dt = u ± a,
+where H = ∫ a d log ρ from the zero-pressure state. S gives H = log(1+2P);
+K gives H = 2a_b(1−exp(−P/2)). A row follows one incoming minus ray.
+At each interior crossing the two transported values determine u and H;
+the intersection uses the average endpoint speed on each ray. At the face,
+H = 0 fixes the outgoing invariant equal to the incoming one. Intersect
+the incoming ray with the moving face using the endpoint mean material
+velocity. The face speed is thus measured from the solution, with no
+prescribed acceleration. N controls both initial spacing and arrival times.
+
+**Strict stops: 32/32.** At the very first crossing, the plus ray from
+the origin carries zero, and the minus ray from Δx carries gΔx−H(kΔx²).
+So the required H is (H(kΔx²)−gΔx)/2 < 0 for sufficiently small spacing,
+independent of the intersection quadrature. In fact the same sign occurs
+on the ray from the origin for *any* sufficiently small fixed incoming
+label, not just the first grid point. Refinement cannot supply a missing
+interior evolution. No strict gap or convergence score exists.
+
+**Signed control.** All 48 fixed-time comparisons passed. Absolute successive
+grid differences in R shrank by factors 3.94–4.18; the largest 512→1024
+difference was 1.58×10⁻⁵ or less. Then, on N = 1024, every time halving
+reduced |R−1|. Selected R values and minimum interior P over the entire
+computed mesh (including arrivals beyond the sample window):
+
+| Law | g | k | 1/32 | 1/128 | 1/512 | 1/1024 | min P |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S | 1 | 1 | .953823 | .988325 | .997072 | .998533 | −.01349 |
+| S | .5 | 1 | .914737 | .978557 | .994629 | .997310 | −.00583 |
+| S | 1 | .25 | .984586 | .996107 | .999024 | .999511 | −.01491 |
+| S | 2 | 1 | .969582 | .992240 | .998049 | .999022 | −.02846 |
+| K | 1 | 1 | .963211 | .990771 | .997690 | .998844 | −.02226 |
+| K | .5 | 1 | .930166 | .982509 | .995624 | .997810 | −.01019 |
+| K | 1 | .25 | .988860 | .997205 | .999301 | .999650 | −.02371 |
+| K | 2 | 1 | .977825 | .994417 | .998601 | .999300 | −.04619 |
+
+Receipts: [S on tosh](shatter/receipts/smooth-opening-S.json),
+[K on cake](shatter/receipts/smooth-opening-K.json). Gap rows follow N,
+columns follow t. Saved front tuples are (t,x,u,a); step j and label i
+identify the proposed crossing. Replay from a fresh remote scratch directory
+with `nice -n 15 python3 smooth_opening.py S > S.json` (or K). Exit 1
+includes unresolved cases; the JSON distinguishes stops from failed scores.
