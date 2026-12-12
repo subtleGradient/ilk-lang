@@ -7014,7 +7014,7 @@
   "tick:loop/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "d09d0935d127a001c05826a70e9c1b902f16d0303ebb6c5a9d3851f48f95690c",
+    "text": "c43cd5276bd1b90c499047af910db2405135848e31a529a61a800d1c5340042c",
     "library": "42dae8025cfd7911bfd2733ba18df08bfbd0ac272416f27824c601a659ed5887",
     "subset": "db9d3a80e70d166f8283e457aea443233a183f3287e2edc6369dd63a5fc9bb21",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
@@ -7284,11 +7284,23 @@
     },
     "exactLoop": {
      "about_cell": false
+    },
+    "loopProgress": {
+     "about_cell": false
+    },
+    "loopFootprint": {
+     "about_cell": false
+    },
+    "loopNonvacuous": {
+     "about_cell": false
+    },
+    "postSetupLoop": {
+     "about_cell": false
     }
    },
    "law_label": "draft",
    "earns": [],
-   "checked": "2026-12-12 15:31"
+   "checked": "2026-12-12 15:48"
   },
   "tick:parse/aarch64@proof": {
    "status": "pass",

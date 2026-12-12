@@ -2,7 +2,7 @@
 id: task-tick-prove-loop
 level: low
 status: pending
-blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace"]
+blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace", "task-tick-loop-productivity", "task-tick-setup-proof", "task-tick-nonreturning-gate"]
 ---
 
 # Prove the AArch64 event loop under the system-call contract
@@ -49,10 +49,64 @@ Done when the whole server is `proved (draft law)` under named assumptions, and 
   equality directly. The full `ilk prove` reused the three current cell records and refreshed the loop record.
 
 The [state and buffer induction](task-tick-loop-state.md) and [trace refinement](task-tick-loop-trace.md)
-are checked through `exactLoop` (`e9bf706`). **Still open:** check the actual nonreturning theorem at the
-label gate (the returning-cell `Returns` shape does
-not fit); require an end-to-end statement and negative controls before awarding any rung. Re-run the mutant
-and refresh all affected records. The current loop proof earns no cell rung.
+are checked through `exactLoop` (`e9bf706`).
+
+### Progress and footprint (from `0a20677`)
+
+- `1e86391`: [loopProgress](../proto/tick.ilk/laws/loop_progress.lean) extends every reachable
+  prefix from `ready`. The proof exhibits a permitted reply at each trap and checks resumption
+  for **all** `kernelReply` results. The clock witness writes a zero timespec; other calls
+  admit EINTR in the model. An actual wait can remain pending; see the
+  [syscall assumptions](../proto/tick.ilk/README.md#trace-and-syscall-assumptions).
+- `f254787`: [loopFootprint](../proto/tick.ilk/laws/loop_frame.lean) covers every reachable
+  data access from `traceStart`, including all BL first-return logs, both words of the
+  seconds load and raw syscall buffers. Kernel and instruction steps preserve the full
+  complement of the arena. Read-only response sends use the mapped image.
+- [postSetupLoop](../proto/tick.ilk/laws/loop.aarch64.ilk.lean) combines these with exact
+  trace safety, no exit, send flags and extensions by arbitrary finite numbers of steps
+  from the actual cut state. [loopNonvacuous](../proto/tick.ilk/laws/loop_witness.lean)
+  constructs the registers, empty modes, literals, a successful first wait reporting
+  the timer, and arbitrarily long continuations. This does not assume `kernelOk`,
+  `follows`, callable embedded bodies or the existence of a setup witness.
+- Cake rejected the regenerated [slow-client mutant](../proto/tick.ilk/laws/loop_mutant.py)
+  at word 318 (`aa1003e0` → `17ffff4b`) in exactly `chunkPath_proof`,
+  `closeTickArgs_proof`, `line318`, `sweep318` and `visit318`.
+- Cake: package aligned; `prove proto/tick.ilk --col loop` checked 92 draft laws
+  including the four new results in 113.68 s with subset and axiom gates.
+  `postSetupLoop_proof` uses `propext` and `Quot.sound`. Refreshed the
+  [proof ledger](../proto/ledger.json). No trusted-base, gate or proof-limit change.
+
+**Still open:** prove [setup](task-tick-setup-proof.md) and
+[progress to observable calls](task-tick-loop-productivity.md), then apply a
+[nonreturning proof gate](task-tick-nonreturning-gate.md) to the composed ELF theorem.
+Scheduling, peer receipt and wall time are separate. No whole-server label earned.
+
+## Nonreturning gate review (2026-12-12, `0a20677`)
+
+[labels.py](../ilk/labels.py) uses lexical checks (`about_cell`, `tier_law_kinds`) for
+the returning-cell shapes in [labels.toml](../ilk/labels.toml). A BL returning inside a
+server, or text mentioning `Returns`, `footprint` and `functional`, cannot establish
+that a server refines its contract. Keep this gate intact. A separate nonreturning
+claim would need all of the following:
+
+1. Bind a canonical checked statement to the actual program, entry, mappings, operation
+   semantics and contract. Check its type against that fixed statement, not a name or
+   tokens in the proof. Version these inputs, the subset and axiom checks, and the gate
+   in the evidence identity. Reject stale or mismatched program, proof and ledger data.
+2. Supply a reachable entry witness. For a whole ELF, start at process entry, account
+   for setup errors and prove establishment of the loop invariant on successful setup.
+   A satisfiable post-setup state alone cannot do that.
+3. Cover every reachable prefix and every permitted reply. Require mapped accesses,
+   a frame outside the writable ranges, no exit/fault, and a next internal step or a
+   valid pending call with an inhabited return relation. Exclude vacuity from impossible
+   premises, successful-run filters, and unproved atomic calls.
+4. Require the trace refinement and the observable promises at that scope. A silent
+   self-loop can satisfy finite safety and step availability. For a continuing service,
+   require a well-founded bound to the next observable action under stated returns;
+   any fairness or wall-clock promise needs its own environment model.
+5. Negative controls must include empty entry/reply sets, a stuck or exiting branch,
+   silent spin, out-of-range accesses and bad responses, alongside positive programs.
+   Keep [ratification](../ilk/lean/RATIFY.md) separate from checking the proof.
 
 ## Inputs from task-tick-a64 (2026-12-11): contract gaps the loop proof will meet
 

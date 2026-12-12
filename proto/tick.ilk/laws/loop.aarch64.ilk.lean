@@ -879,3 +879,75 @@ def exactLoop : Prop :=
     prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
     kernelOk (ls ++ [ep,tm]) tr = true ∧ follows 43000 exact ls ep tm [] tr = true ∧
       (∀ f, Wire ls ep tm tr f) ∧ AtMostN 43000 ls ep tm tr
+
+-- Total loop
+-- Availability in the relation is distinct from Linux scheduling a return.
+-- In particular a wait may stay pending. Require a real successor for every
+-- permitted reply, not just for a chosen schedule of error replies.
+def canResume (ep : Nat) (fs ws : List Nat) (s : State) : Prop :=
+  (∃ r m, kernelReply fs ws s r m) ∧
+  ∀ r m, kernelReply fs ws s r m →
+    prefixRun ep 1 fs ws s [⟨request s,r⟩] (resume s (resultX r) m)
+
+def loopProgress : Prop :=
+  ∀ ep n fs ws o tr s, ready o → prefixRun ep n fs ws o tr s →
+    let f := openAfter fs tr
+    let w := tr.foldl (watchAfter ep) ws
+    (atTrap s → userBuffers s ∧ (∀ nr, request s ≠ .other nr) ∧ canResume ep f w s) ∧
+    (¬ atTrap s → ∃ u, internalStep s u) ∧
+    ∃ more u, prefixRun ep 1 f w s more u ∧ prefixRun ep (n+1) fs ws o (tr ++ more) u
+
+-- Data footprint at every cut of the run. BLs are single loop transitions,
+-- but the permission check includes the entire first-return access log.
+def arenaFrame (s t : State) : Prop :=
+  ∀ a : BitVec 64, ¬ writable a.toNat → t.mem a = s.mem a
+
+def bodyFootprint (s : State) (delta : BitVec 64) (body : List (BitVec 32)) : Prop :=
+  let base := s.pc + delta
+  ∀ k t log, Returns ⟨base,body,allowAll⟩ ((s.setX 30 (s.pc+4)).setPC base) k t log → mapped log
+
+def externalFootprint (s : State) (w : BitVec 32) : Prop :=
+  match w with
+  | 0x94000090 => bodyFootprint s (4*144) Cell.TickLoopAarch64.parseBody
+  | 0x9400009d => bodyFootprint s (4*157) Cell.TickLoopAarch64.slotsBody
+  | 0x9400006f => bodyFootprint s (4*111) Cell.TickLoopAarch64.renderBody
+  | 0xf9420b61 => ∀ i, i < 8 → writable ((s.getX 27).toNat + 1040 + i)
+  | _ => False
+
+def localFootprint (s : State) : Prop :=
+  (∀ u a, IlkLean.A64.step loopEnv s = .ok (u,some a) →
+    ∀ i, i < a.bytes → writable (a.addr.toNat+i)) ∧
+  (∀ w, fetch loopEnv s.pc = some w → externalWord w = true → externalFootprint s w) ∧
+  (atTrap s → userBuffers s) ∧
+  (∀ u, internalStep s u → arenaFrame s u) ∧
+  (∀ fs ws ev u, svc fs ws s ev u → arenaFrame s u)
+
+def loopFootprint : Prop :=
+  ∀ ls ep tm o n tr s, traceStart ls ep tm o →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr s →
+    localFootprint s ∧ arenaFrame o s
+
+def loopNonvacuous : Prop :=
+  let ls := [5,6,7,8,9,10,11,12]
+  let fs := ls ++ [3,4]
+  let ws := 4 :: ls
+  let first : Trace := [⟨.epollWait 3 64,.events [4]⟩]
+  ∃ o s, traceStart ls 3 4 o ∧ prefixRun 3 8 fs ws o first s ∧
+    ∀ k, ∃ more u, prefixRun 3 (8+k) fs ws o (first ++ more) u
+
+-- No obligation on the scheduler, no implication from a completed run to
+-- the existence of a syscall return. The extension uses the actual cut state.
+def postSetupLoop : Prop :=
+  loopNonvacuous ∧
+  ∀ ls ep tm o n tr s, traceStart ls ep tm o →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr s →
+    let fs := openAfter (ls ++ [ep,tm]) tr
+    let ws := tr.foldl (watchAfter ep) (tm :: ls)
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ follows 43000 exact ls ep tm [] tr = true ∧
+    (∀ f, Wire ls ep tm tr f) ∧ AtMostN 43000 ls ep tm tr ∧
+    localFootprint s ∧ arenaFrame o s ∧ (fetch loopEnv s.pc).isSome = true ∧
+    (atTrap s → (syscallNumber (s.getX 8) = true ∧ (s.getX 8 = 206 → s.getX 3 = 16448)) ∧
+      (∀ nr, request s ≠ .other nr) ∧ canResume ep fs ws s) ∧
+    (¬ atTrap s → ∃ u, internalStep s u) ∧
+    ∀ k, ∃ more u, prefixRun ep (n+k) (ls ++ [ep,tm]) (tm :: ls) o (tr ++ more) u ∧
+      prefixRun ep k fs ws s more u

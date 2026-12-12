@@ -15,7 +15,7 @@ holds Lean laws, machine-code listings and binaries, plus a Python reference and
 |---|---|---|
 | [laws/_tick.ilk.lean](laws/_tick.ilk.lean) | sizes, the pure cells (parse, render) and the loop monitor (`allowed`, `follows`) | `draft` |
 | [laws/parse.ilk.lean](laws/parse.ilk.lean), [render](laws/render.ilk.lean), [slots](laws/slots.ilk.lean), [loop](laws/loop.ilk.lean) | the laws: shapes for the cells and the loop, and closed laws | `draft` (UNRATIFIED) |
-| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws, three `law_aarch64` proofs and the post-setup `exactLoop` proof | lean-ok; no whole-server label |
+| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws, three `law_aarch64` proofs and `postSetupLoop` | lean-ok; no whole-server label |
 | [impl/aarch64/{parse,render,slots}.ilk.a64.htm](impl/aarch64/) | the pure cells, machine-code listings | `proved (draft law)` |
 | [demo/tick.linux.ilk.a64.htm](demo/tick.linux.ilk.a64.htm) | the whole server: setup, the event loop, the cells embedded, the bytes it sends | conform 11/11 under qemu; 10/11 on renegade |
 | `bin/linux-aarch64/tick` | the static ELF, built by `ilk elf` from that listing (no assembler, linker or libc) | built |
@@ -168,6 +168,45 @@ its own assertion. The induction covers all 187 words, including both edges of c
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
 for changes to read dispatch, the close path, unsigned fd guard, ADD data address, x24 increment,
 count load and serving-client branch.
+
+### Progress at the next instruction
+
+[loopProgress](laws/loop_progress.lean) starts from `ready`, with arbitrary initial open and
+watched lists. At **every** reachable prefix it constructs another step of `prefixRun` and
+extends the original run. This strengthens `controlProgress`: at an embedded BL it uses a
+first return of the actual target, and at the seconds load it uses the eight-byte access.
+It checks the external word's site against the fetched code before using those results.
+
+At a trap the proof establishes the user buffer bounds and excludes `other` **before**
+selecting a reply. The result relation is inhabited: a zero timespec witnesses the clock
+case and `-EINTR` witnesses the other cases in the model. Every `kernelReply` can resume
+via `svc`. The witnesses establish consistency of this abstraction; they do not predict
+which errors Linux can actually return. To apply the step to a running process, the
+kernel must return normally under the [syscall assumptions](#trace-and-syscall-assumptions).
+In particular a wait for readiness may stay pending indefinitely.
+
+[loopFootprint](laws/loop_frame.lean) checks data permissions at every reachable
+`traceStart` prefix. Ordinary loads and stores and both halves of the seconds load
+stay in the arena. The full first-return logs of the three embedded calls allow
+reads from the arena or image and stores only to the arena. `userBuffers` checks
+the raw syscall arguments, including the two read-only image sends. Every internal
+step and permitted kernel return preserves **every byte outside the arena**, as
+does the whole prefix. Instruction fetch uses the separate immutable code lists.
+
+[postSetupLoop](laws/loop.aarch64.ilk.lean) combines these results with `exactLoop`,
+fetch safety, syscall identity and the nonblocking send flags. From **each** cut state
+and its current fd and watch lists, the run can extend by any finite number of loop
+steps. The [nonvacuity witness](laws/loop_witness.lean) constructs a `traceStart`
+state with epoll 3, timer 4 and listeners 5–12, then executes seven instructions and
+a successful wait reporting the timer. Its data memory places the specified response
+bytes and tables at their required addresses. This proves consistency of the entry
+conditions; it does not derive them from the loader or the setup instructions.
+
+An extension of length `k` counts loop steps, including each completed BL as one.
+It need not contain `k` syscalls, or even one. The wake bound counts calls, so it
+does not by itself rule out an infinite stretch of pure steps. The
+[nonreturning gate review](../../.tasks/task-tick-prove-loop.md#nonreturning-gate-review-2026-12-12-0a20677)
+separates these results from whole-server evidence.
 
 ### Open clients and occupied slots
 

@@ -30033,3 +30033,349 @@ theorem exactLoop_proof : exactLoop := by
       refine ⟨watchStep prev.2.1 ((reduceCall seen svc'.1 ev svc'.2.1).trans ok),?_⟩
       simp only [wakeSnoc,List.nil_append,prev.2.2,ok,Bool.true_and]
   refine (inductPast start step' n 0 [] o tr t ⟨rfl,rfl⟩ init run').2.2
+
+-- Total loop
+
+-- Bind external opcodes to their sites using the fetched words. This is
+-- needed even for progress: a second BL with the same displacement would
+-- not have the same target or the same argument proof.
+def boundaryIndex (i : Nat) : Bool :=
+  let p := loopEnv.base + BitVec.ofNat 64 (4*i)
+  let w := (fetch loopEnv p).getD 0
+  !externalWord w || (p == pcAt 183 || p == pcAt 284 || p == pcAt 286 || p == pcAt 289)
+
+theorem externalSite {s : State} {w} (f : fetch loopEnv s.pc = some w) (ext : externalWord w = true) :
+    s.pc = pcAt 183 ∨ s.pc = pcAt 284 ∨ s.pc = pcAt 286 ∨ s.pc = pcAt 289 := by
+  have all : (List.range loopEnv.code.length).all boundaryIndex = true := by decide +kernel
+  have ⟨i,mem,eq⟩ := fetchIndex f
+  have h := List.all_eq_true.mp all i mem
+  simp only [boundaryIndex,eq,f,Option.getD_some,ext,Bool.not_true,Bool.false_or,Bool.or_eq_true,beq_iff_eq] at h
+  refine h.elim (fun a ↦ a.elim (fun b ↦ b.elim Or.inl (fun x ↦ .inr (.inl x)))
+    (fun x ↦ .inr (.inr (.inl x)))) (fun x ↦ .inr (.inr (.inr x)))
+
+theorem completesStep {s i j code Q} (pc : State.pc s = pcAt i)
+    (done : completes s i j code Q) : ∃ t, internalStep s t := by
+  have ⟨_,t,_,_,move⟩ := done.1
+  have same : s.setPC (pcAt i) = s := by simp only [← pc]; refine rfl
+  simp only [same] at move
+  refine ⟨t,move⟩
+
+theorem pureNext {ep n fs ws o tr s} (setup : ready o) (run' : prefixRun ep n fs ws o tr s)
+    (ne : ¬ atTrap s) : ∃ t, internalStep s t := by
+  have reach := (projectPrefix ep n fs ws o tr s 0 setup.1 run').2
+  have either := controlProgress_proof _ s reach
+  refine either.elim (fun cpu ↦ ?_) (fun other ↦ other.elim (fun trap ↦ False.elim (ne trap)) ?_)
+  · have ⟨t,a,h⟩ := cpu
+    refine ⟨t,.inl ⟨a,h⟩⟩
+  refine fun ext ↦ ?_
+  have ⟨w,f,ok⟩ := ext
+  have ⟨start,zero,table,arena,sp,_⟩ := setup
+  refine (externalSite f ok).elim (fun pc ↦ ?_) (fun a ↦ a.elim (fun pc ↦ ?_)
+    (fun b ↦ b.elim (fun pc ↦ ?_) (fun pc ↦ ?_)))
+  · have ⟨_,_,_,_,_,_,done⟩ := reachableParse_proof ep n fs ws o tr s setup run' pc
+    refine completesStep pc done
+  · refine completesStep pc (reachableCount_proof ep n fs ws o tr s start zero table arena sp run' pc).2.2
+  · have ⟨t,h,_⟩ := (secondsAccess_proof ep n fs ws o tr s arena run' pc).2
+    refine ⟨t,h⟩
+  · refine completesStep pc (reachableRender_proof ep n fs ws o tr s setup run' pc).2
+
+-- Zero seconds with a zero timespec witnesses K-clock consistency. EINTR
+-- witnesses the other result relations. Neither choice restricts the run.
+def clockZero (m : Mem) : Mem := fun a =>
+  if 268436495 < a.toNat ∧ a.toNat < 268436512 then 0 else m a
+
+theorem possibleReply (fs ws : List Nat) (s : State) (shape : osShape (s.getX 1).toNat (request s)) :
+    ∃ r m, kernelReply fs ws s r m := by
+  cases c : request s with
+  | clockGettime =>
+    simp only [c,osShape] at shape
+    refine ⟨.time 0,clockZero s.mem,?_⟩
+    simp only [kernelReply,c,shape]
+    refine ⟨rfl,by decide +kernel,fun a outside ↦ ?_,?_⟩
+    · refine if_neg (by omega)
+    · simp only [read32,clockZero,BitVec.reduceAdd,BitVec.reduceToNat,BitVec.reduceOfNat,
+        Nat.reduceAdd,Nat.reduceLT,and_self,↓reduceIte]
+      refine rfl
+  | other nr => simp only [c,osShape] at shape
+  | _ =>
+    refine ⟨.err 4,s.mem,?_⟩
+    simp only [kernelReply,c]
+    refine ⟨rfl,by omega,by omega,True.intro⟩
+
+theorem resumeOne {s fs ws} (ep : Nat) (trap : atTrap s) (r m) (ok : kernelReply fs ws s r m) :
+    prefixRun ep 1 fs ws s [⟨request s,r⟩] (resume s (resultX r) m) :=
+  ⟨_,.inr ⟨⟨request s,r⟩,[],rfl,⟨trap,rfl,ok,rfl⟩,rfl,rfl⟩⟩
+
+theorem loopProgress_proof : loopProgress := by
+  refine fun ep n fs ws o tr s setup run' ↦ ?_
+  have ⟨start,zero,_,base,_⟩ := setup
+  have ⟨_,⟨_,arena,_,lit,water,trail⟩,_⟩ := startIndex rows137to324 classifyTrap initGrid setup run'
+  have os : atTrap s → userBuffers s ∧ (∀ nr, request s ≠ .other nr) ∧
+      canResume ep (openAfter fs tr) (watchTrace ep ws tr) s := by
+    refine fun trap ↦ ⟨kernelBuffers_proof ep n fs ws o tr s start base run' trap,
+      (replyFrame_proof ep n fs ws o tr s start zero base run' lit trap).1,
+      possibleReply _ _ s (classifyTrap s trail water arena lit trap),resumeOne ep trap⟩
+  refine ⟨os,pureNext setup run',?_⟩
+  have step' : ∃ more u, prefixRun ep 1 (openAfter fs tr) (watchTrace ep ws tr) s more u := by
+    refine (Decidable.em (fetch loopEnv s.pc = some 0xd4000001)).elim (fun trap ↦ ?_) (fun ne ↦ ?_)
+    · have ⟨r,m,ok⟩ := (os trap).2.2.1
+      refine ⟨_,_,resumeOne ep trap r m ok⟩
+    · have ⟨u,move⟩ := pureNext setup run' ne
+      refine ⟨[],u,u,.inl ⟨move,rfl,rfl⟩⟩
+  have ⟨more,u,one⟩ := step'
+  refine ⟨more,u,one,extendRun ep n fs ws o tr s run' more u one⟩
+
+theorem bodyMapped {s i j code Q d}
+    (pc : State.pc s = pcAt i) (target : pcAt i + d = pcAt j)
+    (done : completes s i j code Q) : bodyFootprint s d code := by
+  refine fun k t log ret ↦ ?_
+  have next : s.pc + 4 = pcAt (i+1) := by
+    simp only [pc,pcAt,show 0x4000e8 + 4*(i+1) = 0x4000e8 + 4*i + 4 from by omega]
+    simp only [BitVec.ofNat_add]
+    refine rfl
+  have base := (congrArg (fun p ↦ p+d) pc).trans target
+  simp only [base,next] at ret
+  refine (done.2 k t log ret).1
+
+theorem frameBody {s d code t} (map' : bodyFootprint s d code) (body : bodyRun s t d code) :
+    arenaFrame s t := by
+  have ⟨k,log,ret⟩ := body
+  have m := map' k t log ret
+  refine fun a outside ↦ run_mem a k ((s.setX 30 (s.pc+4)).setPC (s.pc+d)) t log ret.2.1 ?_
+  refine fun ac mem st hit ↦ outside (m.2 _ ⟨a.isLt,ac,mem,st,?_⟩)
+  simp only [BitVec.ofNat_toNat,BitVec.setWidth_eq]; refine hit
+
+theorem frameSvc {s t fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (os : svc fs ws s ev t) : arenaFrame s t := by
+  have k := os.2.2.1
+  refine fun a outside ↦ ?_
+  have far : a.toNat < 268435456 ∨ 269496320 ≤ a.toNat := by
+    refine (Decidable.em (a.toNat < 268435456)).elim Or.inl (fun ge ↦ .inr ?_)
+    refine Nat.le_of_not_lt (fun lt ↦ outside ⟨Nat.le_of_not_lt ge,lt⟩)
+  cases c : request s <;> cases r : ev.ret <;>
+    simp only [kernelReply,c,r,kernelStep,osShape,Bool.and_eq_true,decide_eq_true_eq] at k shape <;> first
+    | refine False.elim shape
+    | refine False.elim k.2
+    | refine False.elim (Bool.false_ne_true k.1)
+    | refine congrFun k.2 _
+    | refine congrFun k.2.2.2 _
+    | refine congrFun k.2.2 _
+    | refine k.2.2.2.1 _ (by omega)
+    | refine k.2.1 _ (by omega)
+    | refine k.2.2.1 _ (by omega)
+
+theorem frameCPU {s t a} (step' : IlkLean.A64.step loopEnv s = .ok (t,a))
+    (safe : ∀ u ac, IlkLean.A64.step loopEnv s = .ok (u,some ac) →
+      ∀ i, i < ac.bytes → writable (ac.addr.toNat+i)) : arenaFrame s t := by
+  have ⟨_,_,ex⟩ := step_ok step'
+  refine fun p outside ↦ exec_mem ex p (fun ac eq _ hit ↦ ?_)
+  cases eq
+  have addr := safe t ac step' _ hit
+  have bound := safe t ac step' 0 (Nat.lt_of_le_of_lt (Nat.zero_le _) hit)
+  have lo := ac.addr.isLt
+  have hi := p.isLt
+  simp only [writable,BitVec.toNat_sub] at addr bound
+  refine outside ⟨by omega,by omega⟩
+
+theorem localMap {ls ep tm tr s} (seen : Past ls ep tm tr s) : localFootprint s := by
+  have ⟨o,n,start,run'⟩ := seen
+  have setup := start.1.1.1
+  have ⟨entry,zero,table,arena,sp,_⟩ := setup
+  have access := indexedAccess_proof ep n _ _ o tr s setup run'
+  have ⟨_,⟨_,base,_,lit,water,trail⟩,_⟩ := startIndex rows137to324 classifyTrap initGrid setup run'
+  have calls : ∀ w, fetch loopEnv s.pc = some w → externalWord w = true → externalFootprint s w := by
+    refine fun w f ext ↦ ?_
+    have sites := externalSite f ext
+    refine sites.elim (fun pc ↦ ?_) (fun a ↦ a.elim (fun pc ↦ ?_) (fun b ↦ b.elim (fun pc ↦ ?_) (fun pc ↦ ?_)))
+    · have ⟨_,_,_,_,_,_,done⟩ := reachableParse_proof ep n _ _ o tr s setup run' pc
+      have eq : w = 0x94000090 := Option.some.inj (f.symm.trans (by simp only [pc]; decide +kernel))
+      cases eq
+      refine bodyMapped pc rfl done
+    · have done := (reachableCount_proof ep n _ _ o tr s entry zero table arena sp run' pc).2.2
+      have eq : w = 0x9400009d := Option.some.inj (f.symm.trans (by simp only [pc]; decide +kernel))
+      cases eq
+      refine bodyMapped pc rfl done
+    · have eq : w = 0xf9420b61 := Option.some.inj (f.symm.trans (by simp only [pc]; decide +kernel))
+      cases eq
+      refine (secondsAccess_proof ep n _ _ o tr s arena run' pc).1
+    · have done := (reachableRender_proof ep n _ _ o tr s setup run' pc).2
+      have eq : w = 0x9400006f := Option.some.inj (f.symm.trans (by simp only [pc]; decide +kernel))
+      cases eq
+      refine bodyMapped pc rfl done
+  refine ⟨access.2.2,calls,kernelBuffers_proof ep n _ _ o tr s entry arena run',?_,
+    fun _ _ _ _ os ↦ frameSvc (classifyTrap s trail water base lit os.1) os⟩
+  refine fun t inner ↦ ?_
+  cases inner with
+  | inl cpu =>
+    have ⟨_,st⟩ := cpu
+    refine frameCPU st access.2.2
+  | inr other =>
+    have ⟨w,f,b⟩ := other
+    simp only [boundary] at b
+    split at b
+    · refine frameBody (calls _ f rfl) b
+    · refine frameBody (calls _ f rfl) b
+    · refine frameBody (calls _ f rfl) b
+    · cases b; refine fun _ _ ↦ rfl
+    · cases b
+
+theorem loopFootprint_proof : loopFootprint := by
+  refine fun ls ep tm o n tr t start run' ↦ ⟨localMap ⟨o,n,start,run'⟩,?_⟩
+  refine inductPast (P := fun _ s ↦ arenaFrame o s) start ?_ n 0 [] o tr t ⟨rfl,rfl⟩ (fun _ _ ↦ rfl) run'
+  refine fun h s seen prev more u one a outside ↦ Eq.trans ?_ (prev a outside)
+  have ⟨_,_,_,cpu,os⟩ := localMap seen
+  have ⟨z,move⟩ := one
+  cases move with
+  | inl inner =>
+    have ⟨st,_,e⟩ := inner
+    cases e
+    refine cpu _ st a outside
+  | inr external =>
+    have ⟨_,_,_,svc',_,e⟩ := external
+    cases e
+    refine os _ _ _ _ svc' a outside
+
+-- Consistency witness, not a model of how setup executes. Only data read
+-- by traceStart needs to be initialized. The arena defaults to zero.
+def witnessByte (a : Nat) : BitVec 8 :=
+  if 268443648 ≤ a then 0
+  else if 268435456 ≤ a then
+    if a = 268436633 then 8 else if a = 268436634 then 8 else
+    if a = 268436688 then 1 else if a = 268436689 then 32 else 0
+  else if 0x4009c8 ≤ a then (notFoundResponse.getD (a - 0x4009c8) 0).toBitVec
+  else if 0x400804 ≤ a then (Tick.head.getD (a - 0x400804) 0).toBitVec
+  else if 0x40079c ≤ a then
+    (Cell.TickLoopAarch64.renderBody.getD (29 + (a - 0x40079c)/4) 0).extractLsb' (8 * ((a - 0x40079c)%4)) 8
+  else
+    (Cell.TickLoopAarch64.parseBody.getD (69 + (a - 0x400718)/4) 0).extractLsb' (8 * ((a - 0x400718)%4)) 8
+
+def witnessState : State :=
+  ⟨fun r => match r.val with
+    | 19 => 3
+    | 20 => 4
+    | 21 => 5
+    | 26 => 268443648
+    | 27 => 268435456
+    | _ => 0,
+    269496320,pcAt 137,⟨false,false,false,false⟩,fun _ => 0,0,fun a => witnessByte a.toNat⟩
+
+theorem witnessData (a : Nat) (small : a < 2^64) : witnessState.byteAt a = witnessByte a := by
+  simp only [State.byteAt,witnessState,small,↓reduceIte,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small]
+
+theorem witnessVacant (f : Nat) (hf : f < 43064) : slotMode witnessState.mem f = 0 := by
+  have zero : ∀ j, j < 4 → witnessState.byteAt (268443648 + 16*f+j) = 0 := by
+    refine fun j hj ↦ ?_
+    have lo : 268443648 ≤ 268443648 + 16*f+j := by omega
+    simp only [witnessData (268443648 + 16*f+j) (by omega),witnessByte,lo,↓reduceIte]
+  have word := wordAt_eq witnessState (268443648 + 16*f) (by omega)
+  simp only [slotMode,← word,State.wordAt,zero 1 (by omega),zero 2 (by omega),zero 3 (by omega),
+    show witnessState.byteAt (268443648 + 16*f) = 0 from zero 0 (by omega)]
+  refine rfl
+
+theorem witnessPayload {bs : Bytes} {p n} (len : bs.length = n)
+    (data : ∀ i, i < n → witnessState.byteAt (p+i) = (bs.getD i 0).toBitVec) :
+    payload witnessState p n = bs := by
+  refine List.ext_getElem ?_ ?_
+  · simp only [payload,List.length_map,List.length_range,len]
+  refine fun i _ hi ↦ ?_
+  have lt : i < n := len ▸ hi
+  simp only [payload,List.getElem_map,List.getElem_range,data i lt,List.getD,
+    List.getElem?_eq_getElem hi,Option.getD_some]
+  refine UInt8.ofNat_toNat
+
+theorem witnessStart : traceStart [5,6,7,8,9,10,11,12] 3 4 witnessState := by
+  have parser : parseImage witnessState := by
+    refine fun i hi ↦ ?_
+    have arena : ¬ 268435456 ≤ 0x400718+i := by omega
+    have tbl : ¬ 268443648 ≤ 0x400718+i := by omega
+    have nf : ¬ 0x4009c8 ≤ 0x400718+i := by omega
+    have hd : ¬ 0x400804 ≤ 0x400718+i := by omega
+    have tpl : ¬ 0x40079c ≤ 0x400718+i := by omega
+    simp only [witnessData (0x400718+i) (by omega),witnessByte,arena,tbl,nf,hd,tpl,↓reduceIte,Nat.add_sub_cancel_left]
+  have renderer : renderImage witnessState := by
+    have all : (List.range 12).all (fun j =>
+        witnessState.wordAt (0x40079c + 4*j) == Cell.TickLoopAarch64.renderBody.getD (29+j) 0) = true := by
+      decide +kernel
+    refine fun j hj ↦ beq_iff_eq.mp (List.all_eq_true.mp all j (List.mem_range.mpr hj))
+  have lit : literals witnessState := ⟨parser,renderer,by decide +kernel,by decide +kernel,by decide +kernel⟩
+  have setup : ready witnessState := ⟨rfl,rfl,rfl,rfl,by decide +kernel,lit⟩
+  refine ⟨⟨⟨setup,rfl,witnessVacant⟩,rfl,?_⟩,by decide +kernel,rfl,by decide +kernel,?_,?_⟩
+  · refine witnessPayload (by decide +kernel) (fun i hi ↦ ?_)
+    have a : ¬ 268443648 ≤ 0x400804+i := by omega
+    have b : ¬ 268435456 ≤ 0x400804+i := by omega
+    have c : ¬ 0x4009c8 ≤ 0x400804+i := by omega
+    have d : 0x400804 ≤ 0x400804+i := by omega
+    simp only [witnessData (0x400804+i) (by omega),witnessByte,a,b,c,d,↓reduceIte,Nat.add_sub_cancel_left]
+  · refine fun f mem ↦ ?_
+    have all : ([5,6,7,8,9,10,11,12] ++ [3,4]).all (fun x ↦ decide (x < 43064)) = true := by decide +kernel
+    refine of_decide_eq_true (List.all_eq_true.mp all f mem)
+  · refine witnessPayload (by decide +kernel) (fun i hi ↦ ?_)
+    have a : ¬ 268443648 ≤ 0x4009c8+i := by omega
+    have b : ¬ 268435456 ≤ 0x4009c8+i := by omega
+    have c : 0x4009c8 ≤ 0x4009c8+i := by omega
+    simp only [witnessData (0x4009c8+i) (by omega),witnessByte,a,b,c,↓reduceIte,Nat.add_sub_cancel_left]
+
+theorem openAppend : ∀ fs (h l : Trace), openAfter fs (h ++ l) = openAfter (openAfter fs h) l
+  | _, [], _ => rfl
+  | _, _ :: h, l => openAppend _ h l
+
+theorem extendBy {ep fs ws o n tr s} (setup : ready o) (run' : prefixRun ep n fs ws o tr s) :
+    ∀ k, ∃ more u, prefixRun ep (n+k) fs ws o (tr ++ more) u ∧
+      prefixRun ep k (openAfter fs tr) (watchTrace ep ws tr) s more u
+  | 0 => by
+    refine ⟨[],s,?_,rfl,rfl⟩
+    simp only [List.append_nil]; refine run'
+  | k+1 => by
+    have ⟨more,u,long,tail⟩ := extendBy setup run' k
+    have ⟨extra,v,one,full⟩ := (loopProgress_proof ep _ fs ws o _ u setup long).2.2
+    refine ⟨more ++ extra,v,?_,extendRun ep k _ _ _ _ _ tail extra v ?_⟩
+    · simp only [List.append_assoc] at full
+      refine full
+    · simp only [watchTrace,List.foldl_append,openAppend] at one
+      refine one
+
+-- Start with a positive event batch rather than an endless sequence of
+-- interrupted waits. An epoll_event is sixteen bytes, with the fd at +8.
+def timerReport (m : Mem) : Mem := write32 m 268435464#64 4#32
+
+theorem witnessReport :
+    ∃ t, prefixRun 3 8 ([5,6,7,8,9,10,11,12] ++ [3,4]) [4,5,6,7,8,9,10,11,12]
+      witnessState [⟨.epollWait 3 64,.events [4]⟩] t := by
+  have ⟨s,_,trap,call,buf,_,next⟩ := firstWait_proof witnessState [5,6,7,8,9,10,11,12] 4
+  have wait : request s = .epollWait 3 64 := call
+  have p : (s.getX 1).toNat = 268435456 := (congrArg BitVec.toNat buf).trans rfl
+  refine ⟨resume s (resultX (.events [4])) (timerReport s.mem),
+    (next ⟨.epollWait 3 64,.events [4]⟩ _ ⟨trap,wait.symm,?_,rfl⟩).1⟩
+  simp only [kernelReply,wait,p]
+  refine ⟨by decide +kernel,by decide +kernel,?_,?_,?_⟩
+  · refine fun f mem ↦ ?_
+    have e := List.mem_singleton.mp mem
+    cases e
+    refine List.mem_cons_self
+  · refine fun a outside ↦ write32_other _ _ _ _ ?_
+    have hi := a.isLt
+    simp only [List.length_cons,List.length_nil] at outside
+    simp only [BitVec.toNat_sub,BitVec.reduceToNat]
+    omega
+  · refine fun i f h ↦ ?_
+    cases i with
+    | zero =>
+      have e : 4 = f := Option.some.inj h
+      cases e
+      refine congrArg BitVec.toNat (read32_write32_same s.mem 268435464#64 4#32)
+    | succ i => cases h
+
+theorem loopNonvacuous_proof : loopNonvacuous := by
+  have ⟨s,run'⟩ := witnessReport
+  refine ⟨witnessState,s,witnessStart,run',fun k ↦ ?_⟩
+  have ⟨more,u,full,_⟩ := extendBy witnessStart.1.1.1 run' k
+  refine ⟨more,u,full⟩
+
+theorem postSetupLoop_proof : postSetupLoop := by
+  refine ⟨loopNonvacuous_proof,fun ls ep tm o n tr s start run' ↦ ?_⟩
+  have ⟨k,ok,wire,cap⟩ := exactLoop_proof ls ep tm o n tr s start run'
+  have ⟨mapped',frame⟩ := loopFootprint_proof ls ep tm o n tr s start run'
+  have setup := start.1.1.1
+  have ⟨_,fetch',trap⟩ := prefixSafety_proof ep n _ _ o tr s setup.1 run'
+  have ⟨resume',pure',_⟩ := loopProgress_proof ep n _ _ o tr s setup run'
+  refine ⟨k,ok,wire,cap,mapped',frame,fetch',fun h ↦ ⟨trap h,(resume' h).2⟩,pure',extendBy setup run'⟩
