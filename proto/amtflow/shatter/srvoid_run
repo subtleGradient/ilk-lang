@@ -1,0 +1,25 @@
+#!/bin/bash
+set -eu
+run(){
+    local box=$1 n=$2 mode=$3 u=$4 shift=$5 branch=$6 rho=$7
+    local dir=$box-$n-$mode-$u-$shift root=$PWD kick=$branch
+    if [[ "$rho" != .46 ]]; then dir=b/$dir; fi
+    if [[ "$branch" == zero ]]; then kick=0; fi
+    mkdir -p "$dir"
+    mkdir "$dir/$branch"
+    (cd "$dir/$branch" && "$root/sr$box" "$n" "$mode" "$rho" "$u" "$shift" 1 144 "$kick" >book)
+}
+n=$2
+case "$1" in
+    screen)
+        run 12 "$n" 4 .30 0 zero .46
+        run 12 "$n" 4 .20 0 zero .46
+        run 12 "$n" 0 0 0 zero .46 ;;
+    test)
+        for sign in -1 1; do run 12 "$n" 4 "$3" 0 "$sign" .46; done
+        run 12 "$n" 4 "$3" 1 zero .46
+        if [[ "$n" = 36 ]]; then run 12 36 4 "$3" 0 zero .6065306597126334; fi ;;
+    box)
+        run 16 48 4 "$3" 0 zero .46
+        run 16 48 0 0 0 zero .46 ;;
+esac
