@@ -2,6 +2,8 @@
 
 **Engineering result, not AMT evidence.** [Protocol](MEET.md). The new 3D representation can separate initially coincident material points under computed forces. No crack location, shape of a particle, cavity pressure or turning point is specified. The mesh supplies the possible paths. The unvalidated rule gives separation permission at **zero fracture work** and keeps a permanent record of any past rate crossing. The signed tensile branch extends below zero pressure. These are significant changes from the source.
 
+> **Causality notice (2026-12-12).** The law integrated here is rejected as a causal medium at c = 1. Its longitudinal characteristic is √(1 + 4α/3) c ≈ 1.00485 c at the rest state every run starts from, and reaches 1.58 c relative to the material in the selected replay. Every speed below is a parcel speed and certifies nothing about signals. The runs and receipts are kept as diagnostics only. See [MEET-CAUSAL](MEET-CAUSAL.md).
+
 ## Forward experiment
 
 [Screen](shatter/receipts/meet.jsonl): 4,224 elements, 672 internal parent faces, fixed exterior. Undriven peak speed 4.89×10⁻¹⁵. None of four .1c rms starts opened by .25. Three of four .2c starts failed the speed gate immediately. The remaining seed 12102 reached the all-six tensile criterion at .0625; its first drift produced missing volume 6.49×10⁻⁸ of the box. The half-step repeat in the original protocol was for seed 12101, not this seed. No rate of occurrence follows from a single valid strong start.
