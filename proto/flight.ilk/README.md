@@ -299,11 +299,22 @@ the caller put in x30.
 
 - **conform**: done. The machine code equals React's encoder byte for byte (see Evidence in
   [task-flight-a64](../../.tasks/task-flight-a64.md)).
-- **ilk check, bounded**: not run. Both need cake, which was offline all evening; [spec.ilk](spec.ilk) and
-  [hooks.py](hooks.py) are written and `ilk align` passes, and the laws' Python helpers agree with the cells on the
-  same kind of random inputs `\ev` draws (ref/cells.py's random-byte cases). The bounded harnesses (C, with an
-  independent law: `printf("%.*e")` for the shortest digits) are not written. Blind mutants come after the domains are
-  frozen, from someone else.
+- **ilk check**: all four `sampled` on linux-aarch64 (gold, through tools/gold-slot; cake was offline).
+- **bounded**: all four, on linux-aarch64, run on renegade (Cortex-A53) from static harnesses built on gold
+  ([ref/bounded_remote.py](ref/bounded_remote.py): bounded.py's steps, the build and port check here, the run there;
+  each result JSON names both machines). The law in C ([laws/_flight_law.h](laws/_flight_law.h)) is a third
+  implementation, written from the Lean laws: its shortest digits come from the C library's correctly rounded
+  `printf("%.*e")`, not from Schubfach. Every case runs with each array flush against an unmapped page above, then
+  below, and the call made the hostile way (ilk/bounded/a64_call.h, plus a thunk that keeps x0).
+
+  | cell | cases | domain (laws/<cell>_bounded.py) | renegade seconds |
+  |---|---|---|---|
+  | number | 7 870 192 | every subnormal below 2^20, every exponent x 13 fractions, integers to 2^20 and around 2^20..2^53, powers of ten and 20 neighbours, every 1-3 digit decimal, 4M random | 718 |
+  | quote | 714 197 (x2 for `$`) | every string of 0-2 bytes, 3-byte strings over 32 bytes that matter, every byte at every position of 1..48-byte runs, ED sequences across the 16-byte edge, 300k random | 22 |
+  | textrow | 54 316 | six fillings at every length 1000..1100 and 3000..3100, a lone surrogate at every position, units around 1024, 20k random | 2 |
+  | encode | 1 257 015 (151 380 well-formed, compared byte for byte) | every 1-4 node sequence over 31 records, text rows, 100k random trees, nesting 60..70, every one-byte corruption of 300 trees, room one byte short | 38 |
+
+  Domains frozen at this commit; blind mutants are asked for, not written here.
 - **Not in this subset**: everything README "What the subset leaves out" lists; the streaming interface (the cell
   writes the whole output into one buffer; the arena and the three forward passes allow a resumable version).
 

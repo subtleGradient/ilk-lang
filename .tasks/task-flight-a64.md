@@ -59,3 +59,23 @@ Everything is in [proto/flight.ilk/README.md](../proto/flight.ilk/README.md), "T
   is written `s[:1] * 0 + ret` because a law's left side must name an array.
 - **Cost**: 22:17 to 23:22, about 65 minutes wall clock. Generated tokens were not measured (no count from the
   harness); estimate about 150k.
+
+## Evidence: check and bounded without cake (2026-12-11, 23:23 to about 00:10)
+
+**Status: not done; one step left.** The cells are `sampled` and `bounded`; conform and the speed table were already
+in. Left: the blind mutants (domains frozen at this entry's commit; asked of the orchestrator, not written by this lane),
+and the cake column of the speed table (cake still offline; noted in needs-attention).
+
+- `ilk check proto/flight.ilk` on gold through tools/gold-slot: number 31, quote 56, textrow 14, encode 6 cases, all
+  exact: `sampled` on linux-aarch64. (The \ev lines are few by design; the bounded runs carry the weight.)
+- `bounded`, recorded with `ilk bounded` (ledger, linux-aarch64), each from a static harness built on gold and run on
+  renegade by [bounded_remote.py](../proto/flight.ilk/ref/bounded_remote.py): number **7 870 192** (718 s), quote
+  **714 197** (each with and without `$`, 22 s), textrow **54 316** (2 s), encode **1 257 015** (151 380 well-formed and
+  compared byte for byte; the rest bad, corrupted or short of room, checked for answer and footprint; 38 s). All PASS.
+  Port checks: each harness's C law equals spec.ilk's \law under ilk's checker. Results: `proto/flight.ilk/laws/*_bounded.result.json`.
+- Recording platform: gold and renegade are both `linux-aarch64` for ilk (os_arch), so `ilk bounded` recorded on gold
+  next to gold's `ilk check` record; the JSON says the cases ran on renegade (Cortex-A53, Debian glibc 2.41). No
+  `ilk check` on renegade was needed.
+- New test code: `laws/_flight_law.h` (the laws in C; digits from printf, independent of the cells and of the Python
+  reference), `_flight_bounded.h` (a thunk that keeps x0, which a64_call.h's trampoline does not), four
+  `<cell>_bounded.{c,py}`. Nothing under `ilk/` changed.
