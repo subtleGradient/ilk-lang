@@ -439,4 +439,172 @@ theorem emit (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Wor
       k f log dst.1 dst.2 limit).1
   refine chain (chain (chain (chain a b) c) e) lit
 
+-- Invariant at a pass-1 loop head. Conservatively budget a comma, the
+-- longest token and a bracket per child, plus one whole reservation.
+def Domain (l : Layout) : Prop :=
+  2 ≤ l.1 ∧ l.1 ≤ 65536 ∧ (total l).toNat < 2^27 ∧
+  65552 + 16 * (total l).toNat ≤ (base l).toNat ∧
+  (cap l).toNat ≤ l.1 * 65536 ∧ 0 < (chunk l).toNat
+
+def Room (l : Layout) (pos : Word) (n : Nat) :=
+  (base l).toNat ≤ pos.toNat ∧ pos.toNat + 14 * n + 120 ≤ (cap l).toNat
+
+def Stable (l : Layout) (old new : Mem) : Prop :=
+  ∀ x, x < (base l).toNat → (x < 11264 ∨ 11270 ≤ x) → new x = old x
+
+def Children (mem : Mem) : Word → List Key → Prop
+  | _, [] => True
+  | i, k :: ks => tag mem i = (pick k).1 ∧ Children mem (i+1) ks
+
+def Stack (mem : Mem) (fst : Bool) (n : Nat) :=
+  readBytes mem 11264 4 = n ∧ readBytes mem 11268 1 = 5 ∧ readBytes mem 11269 1 = flag fst
+
+def remain (n : Nat) := BitVec.ofNat 32 (n+1) - 1
+def resultMem (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (r : Word) :=
+  closeMem (decMem (emitMem mem pos fst k) r) (nextPos pos fst k) r
+def resultPos (pos : Word) (fst : Bool) (k : Key) (r : Word) :=
+  endPos (nextPos pos fst k) r
+
+theorem index (l : Layout) (i : Word) (domain : Domain l) (more : i.toNat < (total l).toNat) :
+    (ptr i).toNat = 65552 + 16 * i.toNat ∧ (ptr i).toNat + 8 ≤ (base l).toNat ∧
+    (i+1).toNat = i.toNat + 1 := by
+  have ⟨_,_,small,gap,_⟩ := domain
+  have nodes : (65552 : Word).toNat = 65552 := rfl
+  have one : (1 : Word).toNat = 1 := rfl
+  simp only [ptr, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, nodes, one]
+  and_intros <;> omega
+
+theorem positions (l : Layout) (pos : Word) (fst : Bool) (k : Key) (r : Word) (n : Nat)
+    (room : Room l pos (n+1)) :
+    pos.toNat ≤ (dest pos fst).toNat ∧
+    (nextPos pos fst k).toNat = (dest pos fst).toNat + (pick k).2.2.1.toNat ∧
+    (nextPos pos fst k).toNat + 1 ≤ (cap l).toNat ∧ Room l (resultPos pos fst k r) n := by
+  have ⟨lo,hi⟩ := room
+  have len := (ranges k).2
+  have one : (1 : Word).toNat = 1 := rfl
+  have a : pos.toNat ≤ (dest pos fst).toNat ∧ (dest pos fst).toNat ≤ pos.toNat + 1 := by
+    cases fst <;> simp only [dest, Bool.false_eq_true, ite_false, ite_true, BitVec.toNat_add, one]
+      <;> and_intros <;> omega
+  have b : (nextPos pos fst k).toNat = (dest pos fst).toNat + (pick k).2.2.1.toNat := by
+    simp only [nextPos, BitVec.toNat_add]
+    refine Nat.mod_eq_of_lt (by omega)
+  refine ⟨a.1,b,by omega,?_⟩
+  cases Decidable.em (r = 0) with
+  | inl z =>
+    simp only [Room, resultPos, endPos, ite_eq_left z, BitVec.toNat_add, one]
+    and_intros <;> omega
+  | inr nz =>
+    simp only [Room, resultPos, endPos, ite_eq_right nz]
+    and_intros <;> omega
+
+theorem counterKept (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (lo : 65536 ≤ pos.toNat)
+    (dst : pos.toNat ≤ (dest pos fst).toNat) (x : Nat) (hx : x < 11269) :
+    emitMem mem pos fst k x = mem x := by
+  have out : ¬ ((dest pos fst).toNat ≤ x ∧ x < (dest pos fst).toNat + (pick k).2.2.1.toNat) := by omega
+  have a : ¬ (11269 ≤ x ∧ x < 11269 + 1) := by omega
+  have b : ¬ (pos.toNat ≤ x ∧ x < pos.toNat + 1) := by omega
+  simp only [emitMem, moved, ite_eq_right out]
+  cases fst <;> simp only [punct, Bool.false_eq_true, ite_false, ite_true, writeBytes,
+    ite_eq_right a, ite_eq_right b]
+
+theorem counterBefore (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (lo : 65536 ≤ pos.toNat)
+    (dst : pos.toNat ≤ (dest pos fst).toNat) :
+    readBytes (emitMem mem pos fst k) 11264 4 = readBytes mem 11264 4 := by
+  have h := counterKept mem pos fst k lo dst
+  simp only [readBytes, Nat.reduceAdd, h 11264 (by decide), h 11265 (by decide),
+    h 11266 (by decide), h 11267 (by decide)]
+
+theorem kindAfter (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (r : Word)
+    (lo : 65536 ≤ pos.toNat) (dst : pos.toNat ≤ (dest pos fst).toNat)
+    (kind : readBytes mem 11268 1 = 5) :
+    readBytes (decMem (emitMem mem pos fst k) r) 11268 1 = 5 := by
+  have h : decMem (emitMem mem pos fst k) r 11268 = mem 11268 := by
+    have outside : ¬ (11264 ≤ 11268 ∧ 11268 < 11264 + 4) := by decide +kernel
+    simp only [decMem, writeBytes, ite_eq_right outside, counterKept mem pos fst k lo dst 11268 (by decide)]
+  simp only [readBytes, h] at kind ⊢
+  refine kind
+
+theorem stable (l : Layout) (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (r : Word)
+    (lo : (base l).toNat ≤ pos.toNat) (dst : pos.toNat ≤ (dest pos fst).toNat)
+    (finish : (dest pos fst).toNat ≤ (nextPos pos fst k).toNat) :
+    Stable l mem (resultMem mem pos fst k r) := by
+  refine fun x hx keep => ?_
+  have a : ¬ (11269 ≤ x ∧ x < 11269 + 1) := by cases keep <;> omega
+  have b : ¬ (pos.toNat ≤ x ∧ x < pos.toNat + 1) := by
+    refine fun h => ?_
+    refine Nat.not_le_of_gt (Nat.lt_of_lt_of_le hx lo) h.1
+  have lt := Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le hx lo) dst
+  have c : ¬ ((dest pos fst).toNat ≤ x ∧ x < (dest pos fst).toNat + (pick k).2.2.1.toNat) := by
+    refine fun h => ?_
+    refine Nat.not_le_of_gt lt h.1
+  have e : ¬ (11264 ≤ x ∧ x < 11264 + 4) := by cases keep <;> omega
+  have g : ¬ ((nextPos pos fst k).toNat ≤ x ∧ x < (nextPos pos fst k).toNat + 1) := by
+    refine fun h => ?_
+    refine Nat.not_le_of_gt (Nat.lt_of_lt_of_le lt finish) h.1
+  cases Decidable.em (r = 0) with
+  | inl z =>
+    simp only [resultMem, closeMem, ite_eq_left z, decMem, writeBytes, ite_eq_right g,
+      ite_eq_right e, emitMem, moved, ite_eq_right c]
+    cases fst <;> simp only [punct, Bool.false_eq_true, ite_false, ite_true, writeBytes, ite_eq_right a, ite_eq_right b]
+  | inr nz =>
+    simp only [resultMem, closeMem, ite_eq_right nz, decMem, writeBytes, ite_eq_right e,
+      emitMem, moved, ite_eq_right c]
+    cases fst <;> simp only [punct, Bool.false_eq_true, ite_false, ite_true, writeBytes, ite_eq_right a, ite_eq_right b]
+
+theorem remainNat (n : Nat) (small : n + 1 < 2^27) :
+    (BitVec.ofNat 32 (n+1)).toNat = n+1 ∧ (remain n).toNat = n := by
+  have one : (1 : Word).toNat = 1 := rfl
+  simp only [remain, BitVec.toNat_sub, BitVec.toNat_ofNat, one]
+  and_intros <;> omega
+
+theorem stackNext (mem : Mem) (pos : Word) (fst : Bool) (k : Key) (n : Nat)
+    (lo : 65536 ≤ pos.toNat) (dst : pos.toNat ≤ (dest pos fst).toNat)
+    (stack : Stack mem fst (n+1)) (small : n + 1 < 2^27) (nonempty : 0 < n) :
+    Stack (resultMem mem pos fst k (remain n)) false n := by
+  have rn := (remainNat n small).2
+  have nz : remain n ≠ 0 := by
+    refine fun eq => ?_
+    have z : (remain n).toNat = 0 := congrArg BitVec.toNat eq
+    refine Nat.not_lt_of_ge (Nat.le_of_eq (Eq.trans rn.symm z)) nonempty
+  have bit : readBytes (decMem (emitMem mem pos fst k) (remain n)) 11269 1 = 0 := by
+    have a : ¬ (11264 ≤ 11269 ∧ 11269 < 11264 + 4) := by decide +kernel
+    have b : ¬ ((dest pos fst).toNat ≤ 11269 ∧ 11269 < (dest pos fst).toNat + (pick k).2.2.1.toNat) := by omega
+    have c : ¬ (pos.toNat ≤ 11269 ∧ 11269 < pos.toNat + 1) := by omega
+    have clear : readBytes (punct mem pos fst) 11269 1 = 0 := by
+      cases fst with
+      | true => refine rfl
+      | false =>
+        have h := stack.2.2
+        simp only [readBytes] at h
+        simp only [readBytes, punct, Bool.false_eq_true, ite_false, writeBytes, ite_eq_right c]
+        refine h
+    simp only [readBytes] at clear
+    simp only [readBytes, decMem, writeBytes, ite_eq_right a, emitMem, moved, ite_eq_right b]
+    refine clear
+  simp only [resultMem, closeMem, ite_eq_right nz]
+  refine ⟨Eq.trans (counterRead _ _) rn,kindAfter mem pos fst k _ lo dst stack.2.1,bit⟩
+
+theorem keepChildren (l : Layout) (old new : Mem) (domain : Domain l) (same : Stable l old new)
+    (ks : List Key) (i : Word) (count : i.toNat + ks.length = (total l).toNat)
+    (src : Children old i ks) : Children new i ks := by
+  refine List.rec (motive := fun xs => ∀ j : Word,
+    j.toNat + xs.length = (total l).toNat → Children old j xs → Children new j xs)
+    (fun _ _ _ => True.intro) ?_ ks i count src
+  refine fun k xs ih j len h => ?_
+  simp only [List.length_cons] at len
+  have ⟨addr,endBound,inc⟩ := index l j domain (by omega)
+  have eq := same (ptr j).toNat (by omega) (.inr (by omega))
+  have ht : tag new j = tag old j := by simp only [tag, readBytes, eq]
+  simp only [Children] at h ⊢
+  refine ⟨Eq.trans ht h.1,ih (j+1) (by omega) h.2⟩
+
+theorem keepTable (l : Layout) (old new : Mem) (domain : Domain l) (same : Stable l old new)
+    (tableOk : holds old 288 litTable) : holds new 288 litTable := by
+  refine fun j hj => ?_
+  have len : litTable.length = 59 := rfl
+  have gap := domain.2.2.2.1
+  have h := same (288+j) (by omega) (.inl (by omega))
+  simp only [h]
+  refine tableOk j hj
+
 end Flat
