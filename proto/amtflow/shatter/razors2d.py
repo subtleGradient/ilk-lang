@@ -46,7 +46,7 @@ def marks():
     txt = (HERE.parent / "SHATTER-LEDGER.md").read_text()
     if "**SA-1" not in txt:
         raise SystemExit("no amendment SA-1 in SHATTER-LEDGER.md: the pass marks of E1 and E3 are not frozen; nothing runs")
-    return dict(min_void_cells=4, void_rho_frac=1.0, calm_frac=1e-3, calm_margin=2, outlive_tau=10.0, horizon=100.0, everywhere=0.5, samples=200)
+    return dict(min_void_cells=4, resolved_cells=4.0, calm_frac=1e-3, calm_margin=2, outlive_tau=10.0, horizon=100.0, everywhere=0.5, samples=200, books_gain=0.01)
 
 
 def jobs(seeds=(0,), N=128, variants=("A", "B")):
@@ -80,7 +80,7 @@ def work(a):
     w = ams.Writer(Path(data) / "streams", label=j["id"], run_id=sid, series="shatter-2D-E1E3", synthetic=False, solver=rc["solver"], device="cpu", t_units="t_r",
                    units=dict(length="c t_r", speed="c", density="rho_0"), params=rc)
     out = dict(j, recipe_sha=rc["sha256"], stream=sid, L=L, generic=E.generic(run), blowup=False, broke=False, everywhere=0, samples=0, voids_max=0,
-               first_void=None, calm=None, outlived=None, life=[], exact=None)
+               first_void=None, calm=None, R_calm_cells=None, resolved=None, outlived=None, life=[], exact=None)
     if not out["generic"]:
         w.event("not generic", {}, t=0.0, step=0); w.close("not generic"); return out
     ell = j["scale"]; T = mk["horizon"] * ell                                          # horizon: 100 flow lengths at c
@@ -104,7 +104,8 @@ def work(a):
         if S and out["first_void"] is None:
             out["first_void"] = r.t; out["broke"] = True; w.event("void born", dict(n=len(S)), t=r.t, step=r.steps)
         if out["first_void"] is not None and calm_t is None and load_frac < mk["calm_frac"]:
-            calm_t = r.t; R_calm = q["R_max"]; out["calm"] = calm_t; w.event("calm", dict(R=R_calm), t=r.t, step=r.steps)
+            calm_t = r.t; R_calm = q["R_max"]; out["calm"] = calm_t; out["R_calm_cells"] = R_calm / r.dx; out["resolved"] = R_calm / r.dx >= mk["resolved_cells"]
+            w.event("calm", dict(R=R_calm, cells=R_calm / r.dx, resolved=out["resolved"]), t=r.t, step=r.steps)
         out["life"].append((r.t, len(S), q["R_max"], q["broken"], load_frac))
         if n in frames:
             sm = lambda f: f.reshape(64, j["N"] // 64, 64, j["N"] // 64).mean((1, 3)) if j["N"] >= 64 else f  # noqa: E731
@@ -143,11 +144,13 @@ def verdicts(R):
         v["runs"] += 1
         if not r["generic"]:
             continue
-        v["generic"] += 1; v["blowups"] += r["blowup"]; v["broke"] += r["broke"] and not r["blowup"]; v["calm"] += r["calm"] is not None
-        v["everywhere_runs"] += r["samples"] > 0 and r["everywhere"] >= r["samples"] / 2; v["outlived"] += bool(r["outlived"])
+        if r.get("books", 0) > 0.01 or r["exact"] is False:
+            v["void_runs"] = v.get("void_runs", 0) + 1; continue
+        v["generic"] += 1; v["blowups"] += r["blowup"]; v["broke"] += r["broke"] and not r["blowup"]; v["calm"] += bool(r["calm"] is not None and r.get("resolved"))
+        v["everywhere_runs"] += r["samples"] > 0 and r["everywhere"] >= r["samples"] / 2; v["outlived"] += bool(r["outlived"] and r.get("resolved"))
     for v in V.values():
         v["E1"] = "passes" if v["broke"] > 0 and v["everywhere_runs"] < v["generic"] else "killed"
-        v["E3"] = "passes" if v["outlived"] > 0 else ("killed" if v["calm"] > 0 else "undecided: no run became calm")
+        v["E3"] = "passes" if v["outlived"] > 0 else ("killed at this block and grid (a kill stands only if block 1 and 256 cells agree)" if v["calm"] > 0 else "undecided: no resolved run became calm")
     return V
 
 

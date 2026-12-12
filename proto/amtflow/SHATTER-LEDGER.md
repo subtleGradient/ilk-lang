@@ -68,3 +68,39 @@ One row per value the 1D code can take. Status as above. "Dead on paper": [SHATT
 | T3 | the void as a pressure cut-off (P ≥ 0) | his P_static = α_s²P_c ≥ 0 has no state below zero | "the metric cavitates" (PP l.1082), no law | numerics axis N: density floor of a void | a law of his for the cavity |
 | T4 | breaking test applied locally, cell by cell | a simulation needs a local test | five forms of De used as one | measured across L1 | his answer to "which De" |
 | T5 | swirl inertia ρ_τ in 1D | L9 has no meaning for material swirl | αρ_τ for waves (H28) | none in 1D | — |
+
+## 4. Amendments to the preregistration
+
+**SA-1 (2026-12-12 08:41 EST, stage 2D, razors E1 and E3, before any evidence run).** Seen when written: the known-answer checks of `shatter/planar2d.py` ([check2d.py](shatter/check2d.py), receipt `shatter/receipts/check2d.json`) and the floor of an ideal hollow vortex ([floor2d.py](shatter/floor2d.py), `receipts/floor2d.json`). No evidence run of any kind.
+
+- **Engine (N axes), chosen from the checks only:** MC limiter (minmod is the engine-dependence variant), HLL fluxes, SSP-RK2, CFL 0.4, step at most 0.25 t_r, density floor 1e-6. First pass at 128 cells, box 8 l (16 cells per flow length l).
+- **Floor:** an ideal void keeps its circulation to 3 %, but its radius erodes numerically. With MC, after about 3 turns (the E3 window below) the radius is 0.75 of its start at 4 cells per radius, 0.89 at 8 and 0.91 at 16. A void of fewer than 4 cells' radius is therefore **unresolved**: it can neither pass nor kill E3.
+- **Change to a check, after seeing it:** Rayleigh collapse now counts true vacuum (below 1 % of the cut-off density). The first measure gave 8 % without converging, because medium at zero pressure spills into the void and was counted differently from the 1D code's wall. With vacuum and a 512-cell grid added it agrees with the 1D code to four digits (Richardson already agreed at 256).
+- **Books in 2D:** a shock-capturing scheme dissipates, and the unbooked loss of a smooth flow is 63, 20 and 4 % at 64, 128 and 256 cells. COLLIDER-PLAN's 1 % rule cannot hold. Instead a run is **void** if its books show a **gain** of more than 1 %. The loss is reported, and no decision below may change between 128 and 256 cells.
+- **Ensemble, first pass:** every cell of COLLIDER-PLAN §2 that the plane can hold:
+    - families G1, G2, G12, G3 (offset 0, ½, 1), G4 and G5 at M ∈ {0.1, 0.3, 0.6, 0.9, 1.2}; G6 with ΔP/P_c ∈ {±0.3, ±1, ±3};
+    - scales l ∈ {0.01, 0.1, 1, 10, 100} c t_r; seed block 0, seed 0; variants A and B;
+    - horizon 100 l/c, 200 samples.
+- **A void:** a connected set of at least 4 cells at zero pressure (the medium has let go). Periodic.
+- **E1, per run:**
+    - **breaks:** a void appears before the horizon;
+    - **blows up:** the state becomes non-finite;
+    - **breaks everywhere:** the breaking test holds on at least half the cells for at least half the samples.
+- **E1, per variant:**
+    - **passes** if at least one generic run breaks without blowing up, and not every generic run breaks everywhere;
+    - **killed** otherwise.
+- **E3, per run:**
+    - **calm:** after a void exists, the first sample at which fewer than 1e-3 of the cells outside the voids (and 2 cells around them) are under breaking load;
+    - **τ_R:** R √(ρ₀/P_c), with R the largest void's equivalent radius at calm;
+    - **outlived:** a void exists 10 τ_R after calm;
+    - **did not outlive:** every void is gone by then;
+    - **unresolved:** R is under 4 cells;
+    - **undecided:** never calm.
+- **E3, per variant:**
+    - **passes** if at least one resolved run outlived;
+    - **killed** if it had resolved calm runs, none outlived, and the same holds at seed block 1 and at 256 cells;
+    - **undecided** otherwise.
+- **2D readings of the bases:**
+    - A: α_s from the pressure.
+    - B: the whole speed against v_s. A plane has no distinguished swirl, so this is CA-5's reading (i).
+- **Mirror and determinism:** each run re-runs one sampling interval from a stored state and must match bit for bit, else it is void.

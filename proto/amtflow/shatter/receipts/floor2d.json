@@ -1,0 +1,242 @@
+[
+ {
+  "limiter": "minmod",
+  "N": 64,
+  "cells_per_radius": 4.0,
+  "R0": 0.9356025796273888,
+  "Gamma0": 5.666906580872373,
+  "exact_Gamma": 7.156883292820844,
+  "rows": [
+   {
+    "turns": 1.0,
+    "voids": 4,
+    "R_over_R0": 0.621581560508061,
+    "Gamma_loop_over_start": 0.9975567782012584
+   },
+   {
+    "turns": 2.0,
+    "voids": 4,
+    "R_over_R0": 0.3692744729379982,
+    "Gamma_loop_over_start": 0.956809357194613
+   },
+   {
+    "turns": 3.0,
+    "voids": 0,
+    "R_over_R0": 0.0,
+    "Gamma_loop_over_start": 0.8969634651917917
+   },
+   {
+    "turns": 4.0,
+    "voids": 0,
+    "R_over_R0": 0.0,
+    "Gamma_loop_over_start": 0.8287011502549119
+   },
+   {
+    "turns": 5.0,
+    "voids": 0,
+    "R_over_R0": 0.0,
+    "Gamma_loop_over_start": 0.7740344394245043
+   }
+  ]
+ },
+ {
+  "limiter": "minmod",
+  "N": 128,
+  "cells_per_radius": 8.0,
+  "R0": 0.9461746957575601,
+  "Gamma0": 5.66406641074291,
+  "exact_Gamma": 7.156883292820844,
+  "rows": [
+   {
+    "turns": 1.0,
+    "voids": 4,
+    "R_over_R0": 0.8096638534327413,
+    "Gamma_loop_over_start": 0.9849633663208643
+   },
+   {
+    "turns": 2.0,
+    "voids": 4,
+    "R_over_R0": 0.6871842709362768,
+    "Gamma_loop_over_start": 0.9931074352653186
+   },
+   {
+    "turns": 3.0,
+    "voids": 4,
+    "R_over_R0": 0.6009252125773316,
+    "Gamma_loop_over_start": 1.00559161043468
+   },
+   {
+    "turns": 4.0,
+    "voids": 4,
+    "R_over_R0": 0.510990323891863,
+    "Gamma_loop_over_start": 1.0017446397642455
+   },
+   {
+    "turns": 5.0,
+    "voids": 4,
+    "R_over_R0": 0.3496029493900505,
+    "Gamma_loop_over_start": 0.9886604553887306
+   }
+  ]
+ },
+ {
+  "limiter": "minmod",
+  "N": 256,
+  "cells_per_radius": 16.0,
+  "R0": 0.9501089110461726,
+  "Gamma0": 5.66344199039617,
+  "exact_Gamma": 7.156883292820844,
+  "rows": [
+   {
+    "turns": 1.0,
+    "voids": 4,
+    "R_over_R0": 0.87196936787504,
+    "Gamma_loop_over_start": 0.985093350513652
+   },
+   {
+    "turns": 2.0,
+    "voids": 4,
+    "R_over_R0": 0.8190231364690653,
+    "Gamma_loop_over_start": 0.9814985154454126
+   },
+   {
+    "turns": 3.0,
+    "voids": 4,
+    "R_over_R0": 0.7651140104819756,
+    "Gamma_loop_over_start": 0.9860128994454889
+   },
+   {
+    "turns": 4.0,
+    "voids": 4,
+    "R_over_R0": 0.7310507928372617,
+    "Gamma_loop_over_start": 0.9837919321669203
+   },
+   {
+    "turns": 5.0,
+    "voids": 4,
+    "R_over_R0": 0.616575453011388,
+    "Gamma_loop_over_start": 0.9736864585956118
+   }
+  ]
+ },
+ {
+  "limiter": "mc",
+  "N": 64,
+  "cells_per_radius": 4.0,
+  "R0": 0.9356025796273888,
+  "Gamma0": 5.666906580872373,
+  "exact_Gamma": 7.156883292820844,
+  "rows": [
+   {
+    "turns": 1.0,
+    "voids": 4,
+    "R_over_R0": 0.8528028654224418,
+    "Gamma_loop_over_start": 1.0340127601121551
+   },
+   {
+    "turns": 2.0,
+    "voids": 4,
+    "R_over_R0": 0.7977240352174656,
+    "Gamma_loop_over_start": 1.0674047720974138
+   },
+   {
+    "turns": 3.0,
+    "voids": 4,
+    "R_over_R0": 0.753778361444409,
+    "Gamma_loop_over_start": 1.0867355939488033
+   },
+   {
+    "turns": 4.0,
+    "voids": 4,
+    "R_over_R0": 0.6908492797077574,
+    "Gamma_loop_over_start": 1.0815714679663646
+   },
+   {
+    "turns": 5.0,
+    "voids": 4,
+    "R_over_R0": 0.5640760748177662,
+    "Gamma_loop_over_start": 1.0740084368955598
+   }
+  ]
+ },
+ {
+  "limiter": "mc",
+  "N": 128,
+  "cells_per_radius": 8.0,
+  "R0": 0.9461746957575601,
+  "Gamma0": 5.66406641074291,
+  "exact_Gamma": 7.156883292820844,
+  "rows": [
+   {
+    "turns": 1.0,
+    "voids": 4,
+    "R_over_R0": 0.936897954837013,
+    "Gamma_loop_over_start": 0.9805712095339474
+   },
+   {
+    "turns": 2.0,
+    "voids": 4,
+    "R_over_R0": 0.9159087776022723,
+    "Gamma_loop_over_start": 0.9812792114944344
+   },
+   {
+    "turns": 3.0,
+    "voids": 4,
+    "R_over_R0": 0.8913161304747291,
+    "Gamma_loop_over_start": 0.9979724548139337
+   },
+   {
+    "turns": 4.0,
+    "voids": 4,
+    "R_over_R0": 0.8595864638818418,
+    "Gamma_loop_over_start": 1.0070596239067364
+   },
+   {
+    "turns": 5.0,
+    "voids": 4,
+    "R_over_R0": 0.7817359599705714,
+    "Gamma_loop_over_start": 0.9996320451995936
+   }
+  ]
+ },
+ {
+  "limiter": "mc",
+  "N": 256,
+  "cells_per_radius": 16.0,
+  "R0": 0.9501089110461726,
+  "Gamma0": 5.66344199039617,
+  "exact_Gamma": 7.156883292820844,
+  "rows": [
+   {
+    "turns": 1.0,
+    "voids": 4,
+    "R_over_R0": 0.942565516060351,
+    "Gamma_loop_over_start": 0.9888304409053194
+   },
+   {
+    "turns": 2.0,
+    "voids": 4,
+    "R_over_R0": 0.9248631795170821,
+    "Gamma_loop_over_start": 0.986144492460949
+   },
+   {
+    "turns": 3.0,
+    "voids": 4,
+    "R_over_R0": 0.9060555386500638,
+    "Gamma_loop_over_start": 0.9879466957835897
+   },
+   {
+    "turns": 4.0,
+    "voids": 4,
+    "R_over_R0": 0.8999540851465151,
+    "Gamma_loop_over_start": 0.9817250002580341
+   },
+   {
+    "turns": 5.0,
+    "voids": 4,
+    "R_over_R0": 0.8356716504931926,
+    "Gamma_loop_over_start": 0.9703292289602353
+   }
+  ]
+ }
+]

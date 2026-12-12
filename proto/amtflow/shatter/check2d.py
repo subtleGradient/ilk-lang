@@ -157,7 +157,7 @@ while s1.r[0] > 0.5 * a0 and s1.t < 100:
     s1.step()
 t_half1 = s1.t
 res = []
-for N in G:
+for N in (G + (512,) if FULL else G):                                                    # a collapse is short: one more grid is cheap
     L = 16 * a0; x = (np.arange(N) + 0.5) * L / N; X, Y = np.meshgrid(x, x, indexing="ij"); r2 = (X - L / 2) ** 2 + (Y - L / 2) ** 2
     rho = np.where(r2 < a0 ** 2, 1e-6, 1.0)
     r = P.Run(lw, N, L, rho, np.zeros((N, N)), np.zeros((N, N))); hit = []
