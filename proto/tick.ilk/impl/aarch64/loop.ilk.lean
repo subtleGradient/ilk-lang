@@ -15941,9 +15941,8 @@ theorem line204 : Line historyAt 204 := by
   have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨205,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
   simp only [claim205,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
@@ -19328,6 +19327,9 @@ theorem chunkDue {ls ep tm tr s} (cp : CheckpointAt ls ep tm tr 315 s)
   · refine fun u e ↦ ?_
     simp only [payload,State.byteAt,e]
 def scanAt137 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := paid tr
+def scanAt190 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (((s.getX 13#5).setWidth 32).toNat = verdictOf tr (s.getX 28#5).toNat)
+def scanAt205 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (¬ conditionHolds 1#4 s.nzcv = true → verdictOf tr (s.getX 28#5).toNat = notFound)
+def scanAt206 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)
 def scanAt281 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := stamped tr s.mem
 def scanAt285 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := counted ls ep tm tr (s.getX 25#5).toNat (timeOf s.mem) (countOf s.mem)
 def scanAt287 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := counted ls ep tm tr (s.getX 25#5).toNat (s.getX 1#5).toNat (countOf s.mem)
@@ -19343,8 +19345,8 @@ def scanInv (ls : List Nat) (ep tm : Nat) (tr : Trace) (i : Nat) (s : State) : P
   let page := [[scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
     [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
     [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
-    [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
-    [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
+    [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt190, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
+    [scanAt137, scanAt137, scanAt137, scanAt190, scanAt205, scanAt206, scanAt206, scanAt206, scanAt206, scanAt206, scanAt206, scanAt206, scanAt206, scanAt137, scanAt137, scanAt137],
     [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
     [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
     [scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137, scanAt137],
@@ -19406,7 +19408,7 @@ theorem scan186 (ls ep tm tr s) : scanInv ls ep tm tr 186 s = (paid tr) := rfl
 theorem scan187 (ls ep tm tr s) : scanInv ls ep tm tr 187 s = (paid tr) := rfl
 theorem scan188 (ls ep tm tr s) : scanInv ls ep tm tr 188 s = (paid tr) := rfl
 theorem scan189 (ls ep tm tr s) : scanInv ls ep tm tr 189 s = (paid tr) := rfl
-theorem scan190 (ls ep tm tr s) : scanInv ls ep tm tr 190 s = (paid tr) := rfl
+theorem scan190 (ls ep tm tr s) : scanInv ls ep tm tr 190 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (((s.getX 13#5).setWidth 32).toNat = verdictOf tr (s.getX 28#5).toNat)) := rfl
 theorem scan191 (ls ep tm tr s) : scanInv ls ep tm tr 191 s = (paid tr) := rfl
 theorem scan192 (ls ep tm tr s) : scanInv ls ep tm tr 192 s = (paid tr) := rfl
 theorem scan193 (ls ep tm tr s) : scanInv ls ep tm tr 193 s = (paid tr) := rfl
@@ -19420,16 +19422,16 @@ theorem scan200 (ls ep tm tr s) : scanInv ls ep tm tr 200 s = (paid tr) := rfl
 theorem scan201 (ls ep tm tr s) : scanInv ls ep tm tr 201 s = (paid tr) := rfl
 theorem scan202 (ls ep tm tr s) : scanInv ls ep tm tr 202 s = (paid tr) := rfl
 theorem scan203 (ls ep tm tr s) : scanInv ls ep tm tr 203 s = (paid tr) := rfl
-theorem scan204 (ls ep tm tr s) : scanInv ls ep tm tr 204 s = (paid tr) := rfl
-theorem scan205 (ls ep tm tr s) : scanInv ls ep tm tr 205 s = (paid tr) := rfl
-theorem scan206 (ls ep tm tr s) : scanInv ls ep tm tr 206 s = (paid tr) := rfl
-theorem scan207 (ls ep tm tr s) : scanInv ls ep tm tr 207 s = (paid tr) := rfl
-theorem scan208 (ls ep tm tr s) : scanInv ls ep tm tr 208 s = (paid tr) := rfl
-theorem scan209 (ls ep tm tr s) : scanInv ls ep tm tr 209 s = (paid tr) := rfl
-theorem scan210 (ls ep tm tr s) : scanInv ls ep tm tr 210 s = (paid tr) := rfl
-theorem scan211 (ls ep tm tr s) : scanInv ls ep tm tr 211 s = (paid tr) := rfl
-theorem scan212 (ls ep tm tr s) : scanInv ls ep tm tr 212 s = (paid tr) := rfl
-theorem scan213 (ls ep tm tr s) : scanInv ls ep tm tr 213 s = (paid tr) := rfl
+theorem scan204 (ls ep tm tr s) : scanInv ls ep tm tr 204 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (((s.getX 13#5).setWidth 32).toNat = verdictOf tr (s.getX 28#5).toNat)) := rfl
+theorem scan205 (ls ep tm tr s) : scanInv ls ep tm tr 205 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (¬ conditionHolds 1#4 s.nzcv = true → verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan206 (ls ep tm tr s) : scanInv ls ep tm tr 206 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan207 (ls ep tm tr s) : scanInv ls ep tm tr 207 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan208 (ls ep tm tr s) : scanInv ls ep tm tr 208 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan209 (ls ep tm tr s) : scanInv ls ep tm tr 209 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan210 (ls ep tm tr s) : scanInv ls ep tm tr 210 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan211 (ls ep tm tr s) : scanInv ls ep tm tr 211 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan212 (ls ep tm tr s) : scanInv ls ep tm tr 212 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
+theorem scan213 (ls ep tm tr s) : scanInv ls ep tm tr 213 s = (paid tr ∧ clean (story tr (s.getX 28#5).toNat) ∧ (verdictOf tr (s.getX 28#5).toNat = notFound)) := rfl
 theorem scan214 (ls ep tm tr s) : scanInv ls ep tm tr 214 s = (paid tr) := rfl
 theorem scan215 (ls ep tm tr s) : scanInv ls ep tm tr 215 s = (paid tr) := rfl
 theorem scan216 (ls ep tm tr s) : scanInv ls ep tm tr 216 s = (paid tr) := rfl
@@ -20191,7 +20193,14 @@ theorem sweep189 : Audit scanInv 189 := by
   cases eq
   refine ⟨190,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan190 ls ep tm tr _) prev
+  have ⟨_,_,_,old,hist,members⟩ := cp
+  simp only [book189] at old
+  have member := old.2.2
+  have obs := hist _ (old.1.2.2.1 _ member)
+  simp only [claim189] at obs
+  have data := (obs ((members _).mp member)).2 True.intro
+  simp only [scan190,getX_set]
+  refine ⟨prev,data.1.2.2.2.2,data.2⟩
 theorem sweep190 : Audit scanInv 190 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan190] at prev
@@ -20203,11 +20212,11 @@ theorem sweep190 : Audit scanInv 190 := by
   · cases h
     refine ⟨204,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (scan204 ls ep tm tr _) prev
+    simp only [scan204,getX_set]; refine prev
   cases h
   refine ⟨191,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan191 ls ep tm tr _) prev
+  refine Eq.mpr (scan191 ls ep tm tr _) prev.1
 theorem sweep191 : Audit scanInv 191 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan191] at prev
@@ -20366,12 +20375,13 @@ theorem sweep204 : Audit scanInv 204 := by
   have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨205,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan205 ls ep tm tr _) prev
+  simp only [scan205,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,prev.2.1,fun h ↦ prev.2.2.symm.trans ?_⟩
+  refine Decidable.byContradiction (fun no ↦ h (Eq.mpr (testNE ((s.getX 13#5).setWidth 32) 2#32) no))
 theorem sweep205 : Audit scanInv 205 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan205] at prev
@@ -20383,11 +20393,13 @@ theorem sweep205 : Audit scanInv 205 := by
   · cases h
     refine ⟨217,by decide +kernel,?_,?_⟩
     · simp only [pc_set,setW_eq,pc]; refine rfl
-    refine Eq.mpr (scan217 ls ep tm tr _) prev
+    simp only [scan217,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+    refine prev.1
   cases h
   refine ⟨206,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan206 ls ep tm tr _) prev
+  simp only [scan206,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,prev.2.1,prev.2.2 ‹_›⟩
 theorem sweep206 : Audit scanInv 206 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan206] at prev
@@ -20398,7 +20410,8 @@ theorem sweep206 : Audit scanInv 206 := by
   cases h
   refine ⟨207,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan207 ls ep tm tr _) prev
+  simp only [scan207,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep207 : Audit scanInv 207 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan207] at prev
@@ -20409,7 +20422,8 @@ theorem sweep207 : Audit scanInv 207 := by
   cases h
   refine ⟨208,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan208 ls ep tm tr _) prev
+  simp only [scan208,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep208 : Audit scanInv 208 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan208] at prev
@@ -20420,7 +20434,8 @@ theorem sweep208 : Audit scanInv 208 := by
   cases h
   refine ⟨209,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan209 ls ep tm tr _) prev
+  simp only [scan209,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep209 : Audit scanInv 209 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan209] at prev
@@ -20431,7 +20446,8 @@ theorem sweep209 : Audit scanInv 209 := by
   cases h
   refine ⟨210,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan210 ls ep tm tr _) prev
+  simp only [scan210,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep210 : Audit scanInv 210 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan210] at prev
@@ -20442,7 +20458,8 @@ theorem sweep210 : Audit scanInv 210 := by
   cases h
   refine ⟨211,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan211 ls ep tm tr _) prev
+  simp only [scan211,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep211 : Audit scanInv 211 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan211] at prev
@@ -20453,7 +20470,8 @@ theorem sweep211 : Audit scanInv 211 := by
   cases h
   refine ⟨212,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan212 ls ep tm tr _) prev
+  simp only [scan212,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep212 : Audit scanInv 212 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan212] at prev
@@ -20464,7 +20482,8 @@ theorem sweep212 : Audit scanInv 212 := by
   cases h
   refine ⟨213,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
-  refine Eq.mpr (scan213 ls ep tm tr _) prev
+  simp only [scan213,getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
 theorem sweep213 : Audit scanInv 213 := by
   refine fun ls ep tm tr s pc cp prev ↦ ?_
   simp only [scan213] at prev
@@ -20477,7 +20496,7 @@ theorem sweep213 : Audit scanInv 213 := by
   · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
   simp only [scan214]
   have nr : (s.getX 8).toNat = 206 := tag
-  refine paidStep prev ?_
+  refine paidStep prev.1 ?_
   simp only [os.2.1,request,nr]
   split <;> refine fun e ↦ by cases e
 theorem sweep214 : Audit scanInv 214 := by
@@ -22233,3 +22252,119 @@ theorem exactScan_proof : exactScan := by
   · cases sites with
     | inl pc => refine noDebt (locate loc pc (by omega)) f
     | inr pc => refine noDebt (locate loc pc (by omega)) f
+
+theorem withinCap {ls ep tm tr m x} (b : settled m x (clients ls ep tm tr)) (f : Nat) :
+    overCap 43000 ls ep tm tr f = false := by
+  have le := Nat.le_trans (Nat.le_of_eq b.1.symm) b.2.1
+  simp only [overCap,decide_eq_false (Nat.not_lt.mpr le),Bool.and_false]
+
+theorem atRest {ls ep tm tr m x f} (b : settled m x (clients ls ep tm tr))
+    (live : isConn tr f = true) (v : valid (slot m f) (story tr f) 0) :
+    mustClose 43000 ls ep tm tr f = false ∧ owesFirst 43000 ls ep tm tr f = false := by
+  have cap := withinCap b f
+  cases v with
+  | inl wait =>
+    have verdict' : verdictOf tr f = pending := wait.2
+    have young : age tr f < A := Nat.lt_of_le_of_lt (Nat.le_of_eq wait.1.2.2.2.1) wait.1.2.2.1
+    have ok : hungUp tr f = false := wait.1.2.2.2.2.1
+    have empty : sendsTo f (connSteps tr f) = [] := wait.1.2.2.2.2.2
+    simp only [owesFirst,mustClose,cap,live,verdict',ok,allWhole,empty,decide_eq_false (Nat.not_le.mpr young)]
+    refine ⟨rfl,rfl⟩
+  | inr page =>
+    have yes := (pageEq live).trans page.2
+    simp only [served,Bool.and_eq_true,Bool.not_eq_true',beq_iff_eq] at yes
+    have ⟨⟨⟨⟨_,verdict'⟩,ok⟩,all⟩,first⟩ := yes
+    cases sends : sendsTo f (connSteps tr f) with
+    | nil => simp only [sends] at first; cases first
+    | cons p ps =>
+      simp only [owesFirst,mustClose,cap,live,verdict',ok,all,sends]
+      refine ⟨rfl,rfl⟩
+
+theorem firstDue {ls ep tm tr m x f} (b : settled m x (clients ls ep tm tr))
+    (live : isConn tr f = true) (fresh : clean (story tr f))
+    (v : verdictOf tr f = serve ∨ verdictOf tr f = notFound) :
+    owesFirst 43000 ls ep tm tr f = true := by
+  have ok : hungUp tr f = false := fresh.1
+  have empty : sendsTo f (connSteps tr f) = [] := fresh.2
+  simp only [owesFirst,mustClose,withinCap b f,live,ok,empty,allWhole]
+  cases v with
+  | inl yes => simp only [yes]; refine rfl
+  | inr yes => simp only [yes]; refine rfl
+
+theorem missingBytes {ls ep tm tr t} (seen : Past ls ep tm tr t) (pc : t.pc = pcAt 213) :
+    request t = .sendto (t.getX 0).toNat notFoundResponse := by
+  have ⟨s,n,start,run'⟩ := seen
+  have safe := (indexedAccess_proof ep n _ _ s tr t start.1.1.1 run').1
+  have data : payload t 0x4009c8 101 = notFoundResponse := by
+    refine Eq.trans ?_ start.2.2.2.2.2
+    refine List.map_congr_left fun i mem ↦ ?_
+    have hi := List.mem_range.mp mem
+    have e := safe (0x4009c8+i) (.inl ⟨by omega,by omega⟩)
+    simp only [e]
+  have trail := (recover seen pc (by omega)).2.1.2.2.2.2.2
+  have ⟨_,_,_,⟨_,nr,_,ptr,size,fl,z4,z5⟩,_⟩ :=
+    blockAt (start := 206) (n := 7) trail pc (by decide +kernel) (by decide +kernel) notFoundPath_proof
+  have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+  have flags : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+  have p : (t.getX 1).toNat = 0x4009c8 := (congrArg BitVec.toNat ptr).trans rfl
+  have len : (t.getX 2).toNat = 101 := (congrArg BitVec.toNat size).trans rfl
+  simp only [request,tag,flags,z4,z5,p,len,↓reduceIte,and_true,data]
+
+theorem clientDuties_proof : clientDuties := by
+  refine fun ls ep tm s n tr t start run' ↦ ?_
+  have seen : Past ls ep tm tr t := ⟨s,n,start,run'⟩
+  refine ⟨fun pc f mem ↦ ?_,fun pc ↦ ?_,fun sites ↦ ?_⟩
+  · have ⟨_,_,_,old,hist,members⟩ := recover seen pc (by omega)
+    simp only [book144] at old
+    have live := (members _).mp mem
+    have obs := hist f (old.1.2.2.1 _ mem)
+    simp only [claim144] at obs
+    have rest := atRest old.1 live (obs live)
+    refine ⟨rest.1,rest.2,(exactScan_proof ls ep tm s n tr t start run').2 (.inl pc) f⟩
+  · have ⟨_,ctx,_,old,hist,members⟩ := recover seen pc (by omega)
+    simp only [book171] at old
+    have mem := old.2.2.2
+    have live := (members _).mp mem
+    have obs := hist _ (old.1.2.2.1 _ mem)
+    simp only [claim171] at obs
+    have reserve := (setupSurvives_proof ls ep tm n _ s tr t start.2.1 start.1.1 run').2.1 tm
+      (List.mem_append_right _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
+    refine ⟨?_,fun eq ↦ ?_,live,(atRest old.1 live (obs live).1).1⟩
+    · have arg := locate (atTails ls ep tm n _ s tr t start.2.1 start.1.1 run') pc (by omega)
+      simp only [tail171] at arg
+      have ⟨_,_,_,_,nr,_,_,len,_⟩ :=
+        blockAt (start := 167) (n := 4) ctx.2.2.2.2.2 pc (by decide +kernel) (by decide +kernel) readArgs_proof
+      have tag : (t.getX 8).toNat = 63 := old.2.2.1
+      have fd : t.getX 0 = t.getX 28#5 := arg
+      simp only [request,tag,fd,len]; refine rfl
+    · simp only [eq,reserve.2] at live; cases live
+  · cases sites with
+    | inl pc =>
+      have ⟨_,_,_,old,hist,members⟩ := recover seen pc (by omega)
+      simp only [book198] at old
+      have mem := old.2.2.2
+      have live := (members _).mp mem
+      have obs := hist _ (old.1.2.2.1 _ mem)
+      simp only [claim198] at obs
+      have ⟨fd,_,_,focus⟩ := obs live
+      have ⟨rd,v⟩ := focus True.intro
+      have arg : (t.getX 0).toNat = (t.getX 28#5).toNat := fd
+      have yes : verdictOf tr (t.getX 0).toNat = serve := by simp only [arg]; refine v
+      refine ⟨?_,?_⟩
+      · simp only [arg]; refine firstDue old.1 live rd.2.2.2.2 (.inl v)
+      · simp only [yes,firstBytes,↓reduceIte]
+        refine (headerAtSend_proof ep n _ _ s tr t start.1.1.1 start.1.2.2 run' pc).1
+    | inr pc =>
+      have ⟨_,_,_,old,hist,members⟩ := recover seen pc (by omega)
+      simp only [book213] at old
+      have mem := old.2.2.2
+      have live := (members _).mp mem
+      have obs := hist _ (old.1.2.2.1 _ mem)
+      simp only [claim213] at obs
+      have arg : (t.getX 0).toNat = (t.getX 28#5).toNat := (obs live).1
+      have scan := locate (scanFound seen) pc (by omega)
+      simp only [scan213] at scan
+      have yes : verdictOf tr (t.getX 0).toNat = notFound := by simp only [arg]; refine scan.2.2
+      refine ⟨?_,?_⟩
+      · simp only [arg]; refine firstDue old.1 live scan.2.1 (.inr scan.2.2)
+      · simp only [yes]; refine missingBytes seen pc

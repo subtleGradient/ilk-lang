@@ -820,3 +820,14 @@ def changedCountOrSkipped : Prop :=
   follows 43000 exact [3] 4 5 [] h = true ∧
   follows 43000 exact [3] 4 5 [] changed = false ∧
   follows 43000 exact [3] 4 5 [] skipped = false
+
+def clientDuties : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    (t.pc = pcAt 144 → ∀ f, f ∈ clients ls ep tm tr →
+      mustClose 43000 ls ep tm tr f = false ∧ owesFirst 43000 ls ep tm tr f = false ∧
+      owesChunk tr f = false) ∧
+    (t.pc = pcAt 171 → let f := (t.getX 28#5).toNat
+      request t = .read f RB ∧ f ≠ tm ∧ isConn tr f = true ∧ mustClose 43000 ls ep tm tr f = false) ∧
+    (t.pc = pcAt 198 ∨ t.pc = pcAt 213 → let f := (t.getX 0).toNat
+      owesFirst 43000 ls ep tm tr f = true ∧ request t = .sendto f (firstBytes (verdictOf tr f)))

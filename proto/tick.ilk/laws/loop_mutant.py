@@ -1,4 +1,4 @@
-"""Regress the slow-client close, read dispatch, client guard, ADD address and live count.
+"""Regress client handling, live count, the renderer input and the tick scan.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
 must be in the affected obligations, not stale instruction words.
@@ -40,6 +40,10 @@ def check():
         (245, 0xd28026c9, 0xd28026e9, {"addArgs_proof", "addIndex_proof", "row245"}),
         # ADD X24,X24,1 -> 2: double-count each enrolled fd.
         (261, 0x91000718, 0x91000b18, {"allocSlot_proof", "census261"}),
+        # Load the first event word instead of the count at arena + 1024.
+        (288, 0xb8697b62, 0xb87f7b62, {"renderArgs_proof", "fixedAccess_proof", "sweep288"}),
+        # Skip a serving fd: branch to the next scan iteration, not sendto.
+        (298, 0x54000140, 0x54ffff20, {"line298", "sweep298"}),
     ]
     for site, old, new, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:

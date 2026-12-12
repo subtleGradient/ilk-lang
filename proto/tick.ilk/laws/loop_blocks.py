@@ -289,6 +289,7 @@ def proof(words):
     out.append("\n-- Trace refinement")
     out.append((PKG / "laws/loop_trace.lean").read_text().rstrip())
     out.extend(loop_trace.generate(words, a64_insts.decode))
+    out.append((PKG / "laws/loop_duties.lean").read_text().rstrip())
     out.append("")
     return "\n".join(out)
 

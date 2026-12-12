@@ -5,6 +5,15 @@ from loop_state import TRAPS, extra, intervals, reg
 
 
 def scan(i):
+    if i == 190 or 204 <= i <= 213:
+        f = reg(28)
+        v = f"verdictOf tr {f}"
+        test = f"{v} = notFound"
+        if i in (190,204):
+            test = f"((s.getX 13#5).setWidth 32).toNat = {v}"
+        if i == 205:
+            test = f"¬ conditionHolds 1#4 s.nzcv = true → {test}"
+        return f"paid tr ∧ clean (story tr {f}) ∧ ({test})"
     if i <= 280:
         return "paid tr"
     if i <= 284:
@@ -29,9 +38,33 @@ def scan(i):
 def edge(i, j, jump=False):
     yield f"refine ⟨{j},by decide +kernel,?_,?_⟩"
     yield "· simp only [pc_set,setW_eq,pc]; refine rfl"
-    if i < 280:
+    if i == 189:
+        yield "have ⟨_,_,_,old,hist,members⟩ := cp"
+        yield "simp only [book189] at old"
+        yield "have member := old.2.2"
+        yield "have obs := hist _ (old.1.2.2.1 _ member)"
+        yield "simp only [claim189] at obs"
+        yield "have data := (obs ((members _).mp member)).2 True.intro"
+        yield "simp only [scan190,getX_set]"
+        yield "refine ⟨prev,data.1.2.2.2.2,data.2⟩"
+    elif i == 190:
+        yield "simp only [scan204,getX_set]; refine prev" if jump else "refine Eq.mpr (scan191 ls ep tm tr _) prev.1"
+    elif 204 <= i <= 212:
+        yield f"simp only [scan{j},getX_set,setW_eq,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.shiftLeft_zero,↓reduceIte]"
+        if i == 204:
+            yield "refine ⟨prev.1,prev.2.1,fun h ↦ prev.2.2.symm.trans ?_⟩"
+            yield "refine Decidable.byContradiction (fun no ↦ h (Eq.mpr (testNE ((s.getX 13#5).setWidth 32) 2#32) no))"
+        elif i == 205:
+            yield "refine prev.1" if jump else "refine ⟨prev.1,prev.2.1,prev.2.2 ‹_›⟩"
+        else:
+            yield "refine prev"
+    elif i < 280:
         yield f"refine Eq.mpr (scan{j} ls ep tm tr _) prev"
-        return
+    else:
+        yield from scan_edge(i, j, jump)
+
+
+def scan_edge(i, j, jump):
     yield f"simp only [scan{j},setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]"
     if i == 286:
         yield "simp only [arena]; refine prev"
@@ -91,7 +124,7 @@ def svc(i):
     yield f"  simp only [scan{i+1}]"
     if i < 280:
         yield f"  have nr : (s.getX 8).toNat = {TRAPS[i]} := tag"
-        yield "  refine paidStep prev ?_"
+        yield "  refine paidStep prev.1 ?_" if i == 213 else "  refine paidStep prev ?_"
         yield "  simp only [os.2.1,request,nr]"
         if i not in (171, 219, 268, 274):
             yield "  split <;> refine fun e ↦ by cases e"
@@ -163,7 +196,7 @@ def generate(words, decode):
             yield from embedded(i,w)
         else:
             d = ".movnW 0#2 0#16 3#5" if w == 0x12800003 else decode(w)
-            yield from execute(i,w,d,book_edge=edge,route=True)
+            yield from execute(i,w,d,book_edge=edge,route=True,history=i == 204)
             if not d.startswith(".b "):
                 yield from ("  " + line for line in edge(i,i+1))
     yield from intervals(137,324,"sweeps","sweep","Audit scanInv")
