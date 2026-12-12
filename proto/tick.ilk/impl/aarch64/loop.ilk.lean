@@ -1,6 +1,6 @@
 /-! Proofs of the closed laws of `tick:loop`: the worked traces, by evaluation. They show the loop law accepts a real
 exchange and rejects an echo, a skipped chunk, a wrong count, a kept slow client, a misplaced page, a close without a
-reason and a foreign system call. Nothing here is about machine words. -/
+reason and a foreign system call. The machine-word proofs follow these examples. -/
 
 open IlkLean.Linux Tick
 
@@ -348,6 +348,129 @@ theorem controlProgress_proof : controlProgress := by
       | inl trap => cases trap; refine .inr (.inl he)
       | inr other => refine .inr (.inr ⟨w, rfl, other⟩)
 
+theorem bodyPC {s t : State} {d : BitVec 64} {body : List (BitVec 32)}
+    (h : bodyRun s t d body) : t.pc = s.pc + 4 := by
+  have ⟨_, _, _, _, ret, _⟩ := h
+  refine ret
+
+theorem internalControl {s t : State} (h : internalStep s t) : controlStep s t := by
+  cases h with
+  | inl cpu => refine .inl cpu
+  | inr other =>
+    have ⟨w, f, b⟩ := other
+    simp only [boundary] at b
+    split at b
+    · refine .inr ⟨.inr ⟨_, f, rfl⟩, bodyPC b⟩
+    · refine .inr ⟨.inr ⟨_, f, rfl⟩, bodyPC b⟩
+    · refine .inr ⟨.inr ⟨_, f, rfl⟩, bodyPC b⟩
+    · refine .inr ⟨.inr ⟨_, f, rfl⟩, (congrArg State.pc b).trans rfl⟩
+    · cases b
+
+theorem projectPrefix (ep : Nat) : ∀ n fs ws s tr t i, reachablePC i s →
+    prefixRun ep n fs ws s tr t → kernelOk fs tr = true ∧ reachablePC (i + n) t
+  | 0, _, _, _, _, _, _, hi, h => by
+    have ⟨e, eq⟩ := h
+    cases e
+    cases eq
+    refine ⟨rfl, hi⟩
+  | n + 1, fs, ws, s, tr, t, i, hi, h => by
+    have ⟨u, move⟩ := h
+    have idx : i + (n + 1) = i + 1 + n := by omega
+    simp only [idx]
+    cases move with
+    | inl cpu =>
+      refine projectPrefix ep n fs ws u tr t (i + 1) ⟨s, hi, internalControl cpu.1⟩ cpu.2
+    | inr os =>
+      have ⟨ev, rest, eq, hs, tail⟩ := os
+      cases eq
+      have ⟨move, ok, _⟩ := trapReturn_proof fs ws s ev u hs
+      have ⟨kr, reach⟩ := projectPrefix ep n _ _ u rest t (i + 1) ⟨s, hi, move⟩ tail
+      refine ⟨?_, reach⟩
+      simp only [kernelOk, ok, kr, Bool.true_and]
+
+theorem prefixSafety_proof : prefixSafety := by
+  refine fun ep n fs ws s tr t start h ↦ ?_
+  have ⟨ok, reach⟩ := projectPrefix ep n fs ws s tr t 0 start h
+  have ⟨fetchOk, trap⟩ := noExit_proof _ _ reach
+  refine ⟨ok, fetchOk, fun ht ↦ ⟨trap ht, nonblockingSend_proof _ _ reach ht⟩⟩
+
+theorem loadedClock_proof : loadedClock := by
+  refine fun fs ws s sec m call h ↦ ?_
+  simp only [kernelReply, call] at h
+  have ⟨bound, _, time⟩ := h.2
+  refine ⟨?_, bound⟩
+  have addr : BitVec.ofNat 64 ((s.getX 1).toNat + 4) = s.getX 1 + 4 := by
+    simp only [BitVec.ofNat_add, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+    refine rfl
+  simp only [addr, BitVec.ofNat_toNat, BitVec.setWidth_eq] at time
+  have eq := Nat.shiftLeft_add_eq_or_of_lt (read32 m (s.getX 1)).isLt (read32 m (s.getX 1 + 4)).toNat
+  simp only [seconds, BitVec.toNat_append, ← eq]
+  simp only [Nat.shiftLeft_eq]
+  omega
+
+theorem loopLS (x y : BitVec 64) :
+    (conditionHolds 9#4 (addWithCarry x (~~~y) true).2 = true) = (x.toNat ≤ y.toNat) := by
+  have ls : ∀ f : Flags, (conditionHolds 9#4 f = true) = (f.c = true → f.z = true) := by
+    refine fun ⟨n,z,c,v⟩ ↦ ?_
+    cases c <;> cases z <;> cases n <;> cases v <;> refine propext ?_ <;> decide +kernel
+  simp only [ls, sub_c64, sub_z64]
+  refine propext ⟨fun h ↦ ?_, fun h h' ↦ BitVec.eq_of_toNat_eq (by omega)⟩
+  refine (Decidable.em (y.toNat ≤ x.toNat)).elim (fun e ↦ ?_) (fun _ ↦ ?_)
+  · have eq := h e
+    cases eq
+    omega
+  · omega
+
+theorem prependRun (ep : Nat) (fs ws : List Nat) : ∀ n s t log,
+    run loopEnv n s = .ok (t, log) → ∀ k tr u, prefixRun ep k fs ws t tr u →
+    prefixRun ep (k + n) fs ws s tr u
+  | 0, _, _, _, h, _, _, _, tail => by cases h; refine tail
+  | n + 1, _, _, _, h, k, tr, u, tail => by
+    have ⟨v, a, l, one, rest, _⟩ := run_succ_ok.mp h
+    refine ⟨v, .inl ⟨.inl ⟨a, one⟩, prependRun ep fs ws n _ _ l rest k tr u tail⟩⟩
+
+theorem noInitialClients : ∀ l : List Nat, List.filter (fun _ ↦ false) l = []
+  | [] => rfl
+  | _ :: l => noInitialClients l
+
+theorem entryWait (path : waitArgs) : firstWait := by
+  refine fun s lsts tmr ↦ ?_
+  have ⟨t, log, hr, _, trap, nr, ep, buf, size, timeout, mask, sig, _⟩ := path s
+  have call : request t = .epollWait (s.getX 19).toNat 64 := by
+    simp only [request, nr]
+    have valid : (t.getX 3).toNat = 4294967295 ∧ t.getX 4 = 0 ∧ t.getX 5 = 8 :=
+      ⟨(congrArg BitVec.toNat timeout).trans rfl, mask, sig⟩
+    refine (if_pos valid).trans ?_
+    refine congr (congrArg Call.epollWait (congrArg BitVec.toNat ep)) (congrArg BitVec.toNat size)
+  refine ⟨t, prependRun _ _ _ 7 _ _ log hr 0 [] t ⟨rfl, rfl⟩, trap, call, buf, ?_, ?_⟩
+  · refine ⟨resume t (resultX (.err 4)) t.mem, trap, call.symm, ?_, rfl⟩
+    simp only [kernelReply, call]
+    refine ⟨rfl, by omega, by omega, rfl⟩
+  · refine fun ev u hs ↦ ⟨prependRun _ _ _ 7 _ _ log hr 1 [ev] u ?_, ?_⟩
+    · refine ⟨u, .inr ⟨ev, [], rfl, hs, rfl, rfl⟩⟩
+    · have ec := hs.2.1.trans call
+      have empty : clients lsts (s.getX 19).toNat tmr [] = [] := noInitialClients _
+      have idle : busy 43000 lsts (s.getX 19).toNat tmr [] = false := by
+        simp only [busy, empty]
+        refine rfl
+      have room : decide (sinceWait [] < wakeMax lsts.length) = true := by
+        have pos : 0 < wakeMax lsts.length :=
+          Nat.lt_of_lt_of_le (by decide +kernel : 0 < 2 * N) (Nat.le_add_left _ _)
+        refine decide_eq_true pos
+      cases ev with
+      | mk c r =>
+        have eq : c = .epollWait (s.getX 19).toNat 64 := ec
+        cases eq
+        refine (?_ : (decide (sinceWait [] < wakeMax lsts.length) &&
+          (((s.getX 19).toNat == (s.getX 19).toNat) && (64 == E) &&
+          !busy 43000 lsts (s.getX 19).toNat tmr [] && true) && true) = true)
+        -- Use Nat's direct BEq proof; the generic reflexivity instance via
+        -- Nat.instLawfulEqOrd brings in Classical.choice on Lean 4.34.
+        have same : ((s.getX 19).toNat == (s.getX 19).toNat) = true :=
+          decide_eq_true (Eq.refl (s.getX 19).toNat)
+        simp only [room, idle, same]
+        refine rfl
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -553,6 +676,100 @@ theorem countArgs_proof : countArgs := by
     exec_addImm, word282, word283]
   refine rfl
 
+theorem entry179 : pcAt 179 = 0x4003b4#64 := rfl
+theorem word179 : instAt loopEnv 0x4003b4#64 = some (.orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) := rfl
+theorem word180 : instAt loopEnv 0x4003b8#64 = some (.addImm false 0x004#12 0x0c#5 0x00#5) := rfl
+theorem word181 : instAt loopEnv 0x4003bc#64 = some (.addImm false 0x008#12 0x0c#5 0x01#5) := rfl
+theorem word182 : instAt loopEnv 0x4003c0#64 = some (.addImm true 0x001#12 0x1b#5 0x02#5) := rfl
+
+theorem parseArgs_proof : parseArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, BitVec.reduceHShiftLeft, entry179, exec_orrShift,
+    word179, exec_addImm, word180, word181, word182]
+  refine rfl
+
+theorem entry201 : pcAt 201 = 0x40040c#64 := rfl
+theorem word201 : instAt loopEnv 0x40040c#64 = some (.movz true 0x0#2 0x0002#16 0x09#5) := rfl
+theorem word202 : instAt loopEnv 0x400410#64 = some (.strW 0x1f#5 false 0x0c#5 0x09#5) := rfl
+theorem word203 : instAt loopEnv 0x400414#64 = some (.b 0x3ffffca#26) := rfl
+
+theorem promote_proof : promote := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, entry201, exec_movz,
+    word201, exec_strW, word202, exec_b, word203]
+  refine rfl
+
+theorem entry285 : pcAt 285 = 0x40055c#64 := rfl
+theorem word285 : instAt loopEnv 0x40055c#64 = some (.addImm false 0x440#12 0x1b#5 0x00#5) := rfl
+theorem word286 : fetch loopEnv 0x400560#64 = some 0xf9420b61 := rfl
+theorem word287 : instAt loopEnv 0x400564#64 = some (.movz true 0x0#2 0x0100#16 0x09#5) := rfl
+theorem word288 : instAt loopEnv 0x400568#64 = some (.ldrW 0x09#5 true 0x1b#5 0x02#5) := rfl
+
+theorem renderArgs_proof : renderArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, boundary, entry285,
+    exec_addImm, word285, word286, exec_movz, word287, exec_ldrW,
+    word288]
+  refine fun v hv ↦ ?_
+  cases hv
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, oneWord, getW_eq, getWSP_eq,
+    setW_eq, BitVec.reduceHShiftLeft, spMisaligned_eq, decide_false, Bool.false_and, loopEnv_allow,
+    true_or, or_true, BitVec.add_zero, addWithCarry_sub32, boundary, entry285,
+    exec_addImm, word285, word286, exec_movz, word287, exec_ldrW,
+    word288]
+  refine rfl
+
+theorem entry262 : pcAt 262 = 0x400500#64 := rfl
+theorem word262 : instAt loopEnv 0x400500#64 = some (.addImm false 0x001#12 0x0e#5 0x09#5) := rfl
+theorem word263 : instAt loopEnv 0x400504#64 = some (.subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) := rfl
+theorem word264 : instAt loopEnv 0x400508#64 = some (.bCond 0x7ffda#19 0x9#4) := rfl
+theorem word265 : instAt loopEnv 0x40050c#64 = some (.orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) := rfl
+theorem word266 : instAt loopEnv 0x400510#64 = some (.b 0x3ffffd8#26) := rfl
+
+theorem highWater_proof : highWater := by
+  refine fun s ↦ ?_
+  refine fun hf hn ↦ ?_
+  have inc : (s.getX 14#5 + 1#64).toNat = (s.getX 14#5).toNat + 1 := by
+    simp only [BitVec.toNat_add, BitVec.reduceToNat]; omega
+  refine (Decidable.em ((s.getX 14#5 + 1#64).toNat ≤ (s.getX 25#5).toNat)).elim
+    (fun h ↦ ⟨3, ?_⟩) (fun h ↦ ⟨5, ?_⟩)
+  · simp only [h, quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopLS, entry262, exec_addImm, word262,
+    exec_subsShift, word263, exec_bCond, word264, exec_orrShift, word265,
+    exec_b, word266]
+    refine ⟨rfl, by omega, by omega⟩
+  · simp only [h, quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopLS, entry262, exec_addImm, word262,
+    exec_subsShift, word263, exec_bCond, word264, exec_orrShift, word265,
+    exec_b, word266]
+    refine ⟨rfl, by omega, by omega⟩
+
 theorem entry238 : pcAt 238 = 0x4004a0#64 := rfl
 theorem word238 : instAt loopEnv 0x4004a0#64 = some (.movz true 0x0#2 0xa7f8#16 0x11#5) := rfl
 theorem word239 : instAt loopEnv 0x4004a4#64 = some (.subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) := rfl
@@ -705,3 +922,4 @@ theorem chunkPath_proof : chunkPath := by
     refine rfl
 
 theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof
+theorem firstWait_proof : firstWait := entryWait waitArgs_proof

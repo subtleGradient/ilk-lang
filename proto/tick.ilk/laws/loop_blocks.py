@@ -23,6 +23,10 @@ BLOCKS = {
     "freeClient": (220, 224, MEMORY),
     "allocSlot": (253, 262, MEMORY + ["slotWrites", "BitVec.add_assoc"]),
     "countArgs": (281, 284, []),
+    "parseArgs": (179, 183, ["BitVec.reduceHShiftLeft"]),
+    "promote": (201, 204, MEMORY),
+    "renderArgs": (285, 289, MEMORY + ["boundary"]),
+    "highWater": (262, 267, ["loopLS"]),
     "capFull": (238, 241, ["cond_cs_mk", "decide_eq_true_eq", "closeArgs", "full"]),
     "capSpace": (238, 244, ["cond_cs_mk", "decide_eq_true_eq", "space", "fits"]),
     "headPath": (191, 201, ["sendArgs", "closeArgs", "resume", "cond_ne_mk", "decide_eq_false_iff_not", "not_true_eq_false", "not_false_eq_true"]),
@@ -52,8 +56,8 @@ def proof(words):
                 if i not in emitted:
                     out.append(f"theorem entry{i} : pcAt {i} = {addr} := rfl")
                 rules.append(f"entry{i}")
-            if w == 0xd4000001:
-                lemma = f"theorem word{i} : fetch loopEnv {addr} = some 0xd4000001 := rfl"
+            if w in (0xd4000001, 0xf9420b61):
+                lemma = f"theorem word{i} : fetch loopEnv {addr} = some {w:#x} := rfl"
             else:
                 d = ".movnW 0#2 0#16 3#5" if w == 0x12800003 else a64_insts.decode(w)
                 lemma = f"theorem word{i} : instAt loopEnv {addr} = some ({d}) := rfl"
@@ -69,20 +73,35 @@ def proof(words):
             out.extend(["  refine fun hc hf ↦ ?_",
                         "  have space : ¬ 43000 ≤ (s.getX 24#5).toNat := by omega",
                         "  have fits : ¬ 43064 ≤ (s.getX 0#5).toNat := by omega"])
+        if name == "highWater":
+            rules.remove("loopFlags")
         rules = list(dict.fromkeys(rules))
         text = ",\n    ".join(", ".join(rules[i:i+6]) for i in range(0, len(rules), 6))
+        if name == "highWater":
+            out.extend(["  refine fun hf hn ↦ ?_",
+                        "  have inc : (s.getX 14#5 + 1#64).toNat = (s.getX 14#5).toNat + 1 := by",
+                        "    simp only [BitVec.toNat_add, BitVec.reduceToNat]; omega",
+                        "  refine (Decidable.em ((s.getX 14#5 + 1#64).toNat ≤ (s.getX 25#5).toNat)).elim",
+                        "    (fun h ↦ ⟨3, ?_⟩) (fun h ↦ ⟨5, ?_⟩)"])
+            for _ in range(2):
+                out.extend([f"  · simp only [h, {text}]", "    refine ⟨rfl, by omega, by omega⟩"])
+            out.append("")
+            continue
         out.append(f"  simp only [{text}]")
         if name == "notFoundPath":
             out.append("  refine fun _ ↦ True.intro")
         if name == "overflowClose":
             out.append("  refine fun _ ↦ rfl")
-        if name in ("freeTick", "freeClient", "allocSlot", "countArgs", "capSpace"):
+        if name == "renderArgs":
+            out.extend(["  refine fun v hv ↦ ?_", "  cases hv", f"  simp only [{text}]"])
+        if name in ("freeTick", "freeClient", "allocSlot", "countArgs", "capSpace", "parseArgs", "promote", "renderArgs"):
             out.append("  refine rfl")
         if name in ("chunkPath", "headPath"):
             out.extend(["  refine fun r ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩",
                         f"  · simp only [h, {text}]", f"  · simp only [h, {text}]", "    refine rfl"])
         out.append("")
-    out.append("theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof\n")
+    out.append("theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof")
+    out.append("theorem firstWait_proof : firstWait := entryWait waitArgs_proof\n")
     return "\n".join(out)
 
 

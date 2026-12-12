@@ -129,6 +129,18 @@ limits or user memory. No external kill, signal handler, seccomp rewriting or de
 reads x8 and x0–x5 before the trap (an invalid flag pattern becomes `other`); `kernelReply` constrains the
 answer and `resume` returns to PC+4. This is a package-level assumption, not a new pure ISA admission.
 
+`prefixRun` threads the open descriptors and watched set through the returned calls. Start it with the setup
+descriptors above. A failed ADD leaves the set unchanged; close removes all watches for that fd even on error.
+The package also gives exact-word semantics to the three BLs (relative target, x30 = PC+4, first `Returns`
+of the embedded body) and the unsigned-offset LDR X (two little-endian words). These are additional trusted
+ISA bindings. Counting a completed call as one step does **not** prove a return exists for every reachable call.
+`controlStep` is a coarser projection: it forgets all data on these returns and after traps, retaining only PC+4.
+The data-independent control checks cover both conditional successors.
+
+`Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
+verdict, which forbade an already-sent header after a later byte made the connection `drop`. The checked
+`ex_late_byte` in [the trace law](laws/loop.ilk.lean) demonstrates that case. Later reads still affect close.
+
 - **K-regs:** on normal return only x0 changes among the integer registers; `-errno` is in −4095…−1. The
   binding also preserves SP, flags and SIMD state. **K-mem:** on valid mapped buffers the kernel writes the
   returned read bytes, events (arm64 stride 16, fd at +8), or timespec and nothing outside that result. Errors
@@ -178,7 +190,7 @@ monitor is not written.
 
 The loop law covers one event loop with its own listener, epoll instance and timer. `LoopLaw cap shown` takes the
 design as two parameters:
-- **One loop**: `LoopLaw N exact`. The count each chunk carries is exactly this loop's count of clients being served.
+- **One loop**: `LoopLaw cap exact` (shipped cap 43000, design ceiling `N`). The count each chunk carries is exactly this loop's count of clients being served.
 - **k loops, one per core, each with its own `SO_REUSEPORT` listener on every port**: each loop keeps `LoopLaw (N / k) (among k)`.
   A chunk may count the other loops' clients but never fewer than its own (`ex_among`). The exact sum, with each loop
   publishing its count in shared memory, is a law for that design to add.
@@ -247,7 +259,7 @@ head, the 404 and the request line as data), a read+execute segment at 0x400000 
 embedded between `<ilk-gen use="cell" src="...">` and `</ilk-gen>`, and `ilk elf` refuses the program unless those words
 are the cell's own listing, so the cell's checks and proof are about the words the server runs.
 
-- **One loop**, the simplest design the laws allow (`LoopLaw N exact`): level-triggered `epoll_pwait` (arm64 has no
+- **One loop**, the simplest design the laws allow (`LoopLaw 43000 exact`): level-triggered `epoll_pwait` (arm64 has no
   `epoll_wait`; `epoll_pwait` with a null signal mask is the same call), 8 listeners on consecutive fds (setup checks),
   one timerfd. Setup: `prlimit64` to N + 64 descriptors, the listeners (`SO_REUSEADDR`, `SO_SNDBUF` 4096, backlog 4096),
   epoll, and the timer armed for the next whole realtime second + 1 ms (baseline/protocol.h); any failure exits 1.
@@ -345,7 +357,9 @@ The cap follows from it: a loop meets its period only for `n ≤ (1 s - 50 ms) /
 ## Running it
 
 ```sh
-tools/ilk-remote tosh -- ilk prove proto/tick.ilk                          # three cells and the closed laws
+python3 proto/tick.ilk/laws/loop_words.py                                # check ELF and embedded words
+tools/ilk-remote tosh -- ilk prove proto/tick.ilk                          # cells, examples and loop lemmas
+tools/ilk-remote --no-merge tosh -- python3 proto/tick.ilk/laws/loop_mutant.py
 tools/ilk-remote tosh -- proto/tick.ilk/ref/conform_ref.sh                 # reference vs conform (~2.5 min; --skip slow: 1 min)
 tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/xcheck.py              # Lean vs reference, and the loop law on a real trace
 tools/ilk-remote tosh -- python3 proto/tick.ilk/ref/mutants.py             # conform against broken servers (~12 min)

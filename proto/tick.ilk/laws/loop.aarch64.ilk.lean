@@ -260,3 +260,87 @@ def controlProgress : Prop :=
   ∀ n s, reachablePC n s →
     (∃ t a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
     atTrap s ∨ ∃ w, fetch loopEnv s.pc = some w ∧ externalWord w = true
+
+-- Exact-word extensions, not general BL/LDR decoders. A completed call must
+-- exhibit a first return from the embedded body; existence is a separate goal.
+def bodyRun (s t : State) (delta : BitVec 64) (body : List (BitVec 32)) : Prop :=
+  let base := s.pc + delta
+  ∃ k log, Returns ⟨base, body, allowAll⟩ ((s.setX 30 (s.pc + 4)).setPC base) k t log
+
+def seconds (m : Mem) (p : BitVec 64) : BitVec 64 :=
+  read32 m (p + 4) ++ read32 m p
+
+def boundary (s t : State) (w : BitVec 32) : Prop :=
+  match w with
+  | 0x94000090 => bodyRun s t (4 * 144) Cell.TickLoopAarch64.parseBody
+  | 0x9400009d => bodyRun s t (4 * 157) Cell.TickLoopAarch64.slotsBody
+  | 0x9400006f => bodyRun s t (4 * 111) Cell.TickLoopAarch64.renderBody
+  | 0xf9420b61 => t = (s.setX 1 (seconds s.mem (s.getX 27#5 + 1040#64))).next
+  | _ => False
+
+def internalStep (s t : State) : Prop :=
+  (∃ a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
+  ∃ w, fetch loopEnv s.pc = some w ∧ boundary s t w
+
+def watchAfter (ep : Nat) (ws : List Nat) (ev : IlkLean.Linux.Step) : List Nat :=
+  match ev.call, ev.ret with
+  | .epollAdd e f, .ok 0 => if e = ep then f :: ws else ws
+  | .close f, _ => ws.filter (fun g => g != f)
+  | _, _ => ws
+
+-- One unit per loop instruction (one completed BL counts as one). No
+-- obligations on which calls occur, what bytes they send, or client count.
+def prefixRun (ep : Nat) : Nat → List Nat → List Nat → State → Trace → State → Prop
+  | 0, _, _, s, tr, t => tr = [] ∧ t = s
+  | n + 1, fs, ws, s, tr, t =>
+    ∃ u, (internalStep s u ∧ prefixRun ep n fs ws u tr t) ∨
+      ∃ ev rest, tr = ev :: rest ∧ svc fs ws s ev u ∧
+        prefixRun ep n (stepOpen fs ev) (watchAfter ep ws ev) u rest t
+
+def prefixSafety : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → prefixRun ep n fs ws s tr t →
+    kernelOk fs tr = true ∧ (fetch loopEnv t.pc).isSome = true ∧
+    (atTrap t → syscallNumber (t.getX 8) = true ∧ (t.getX 8 = 206 → t.getX 3 = 16448))
+
+def parseArgs : Prop :=
+  ∀ s : State, quietTo 4 (s.setPC (pcAt 179)) fun t =>
+    t.pc = pcAt 183 ∧ t.getX 0#5 = s.getX 12#5 + 4#64 ∧ t.getX 1#5 = s.getX 12#5 + 8#64 ∧
+    t.getX 2#5 = s.getX 27#5 + 4096#64 ∧ t.getX 3#5 = s.getX 0#5 ∧ t.mem = s.mem
+
+def promote : Prop :=
+  ∀ s : State, Runs loopEnv (oneWord true (s.getX 12#5)) 3 (s.setPC (pcAt 201)) fun t =>
+    t.pc = pcAt 149 ∧ t.mem = write32 s.mem (s.getX 12#5) 2#32 ∧ t.getX 24#5 = s.getX 24#5
+
+def renderArgs : Prop :=
+  ∀ s : State, quietTo 1 (s.setPC (pcAt 285)) fun u =>
+    fetch loopEnv u.pc = some 0xf9420b61 ∧
+    ∀ v, boundary u v 0xf9420b61 →
+    Runs loopEnv (oneWord false (s.getX 27#5 + 1024#64)) 2 v fun t =>
+      t.pc = pcAt 289 ∧ t.getX 0#5 = s.getX 27#5 + 1088#64 ∧
+      t.getX 1#5 = seconds s.mem (s.getX 27#5 + 1040#64) ∧
+      t.getX 2#5 = (read32 s.mem (s.getX 27#5 + 1024#64)).setWidth 64 ∧ t.mem = s.mem
+
+def loadedClock : Prop :=
+  ∀ fs ws s sec m, request s = .clockGettime → kernelReply fs ws s (.time sec) m →
+    (seconds m (s.getX 1)).toNat = sec ∧ sec < 2 ^ 63
+
+def highWater : Prop :=
+  ∀ s : State, (s.getX 14#5).toNat < 43064 → (s.getX 25#5).toNat ≤ 43064 →
+    ∃ n, quietTo n (s.setPC (pcAt 262)) fun t =>
+      t.pc = pcAt 226 ∧ t.mem = s.mem ∧ t.getX 24#5 = s.getX 24#5 ∧
+      (t.getX 25#5).toNat = max (s.getX 25#5).toNat ((s.getX 14#5).toNat + 1) ∧
+      (t.getX 25#5).toNat ≤ 43064
+
+-- Entry witness and universal first-call check. No premise about correctness
+-- of the request, validity of the trace or the availability of a reply.
+def firstWait : Prop :=
+  ∀ (s : State) (lsts : List Nat) (tmr : Nat),
+    let ep := (s.getX 19).toNat
+    let fs := lsts ++ [ep, tmr]
+    let ws := tmr :: lsts
+    ∃ t, prefixRun ep 7 fs ws (s.setPC (pcAt 137)) [] t ∧ atTrap t ∧
+      request t = .epollWait ep 64 ∧ t.getX 1 = s.getX 27 ∧
+      (∃ u, svc fs ws t ⟨.epollWait ep 64, .err 4⟩ u) ∧
+      ∀ ev u, svc fs ws t ev u →
+        prefixRun ep 8 fs ws (s.setPC (pcAt 137)) [ev] u ∧
+        follows 43000 exact lsts ep tmr [] [ev] = true

@@ -1,8 +1,8 @@
 ---
 id: task-tick-prove-loop
 level: low
-status: in-progress
-blocked_by: ["task-tick-prove-cells"]
+status: pending
+blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace"]
 ---
 
 # Prove the AArch64 event loop under the system-call contract
@@ -32,6 +32,26 @@ Done when the whole server is `proved (draft law)` under named assumptions, and 
   pure step or is an identified boundary. Both sides of conditional branches were checked. The control projection
   allows arbitrary register and memory changes on return from traps, BLs and the one LDR X, with only PC+4 fixed.
   It proves neither call termination nor absence of Linux data aborts (the model's memory is total).
+- `eebcee6`: `nonblockingSend` establishes x3 = 16448 (MSG_DONTWAIT | MSG_NOSIGNAL) at every reachable send,
+  without assuming send flags in a kernel hypothesis. `ex_late_byte` exhibits why the [draft Wire law](../proto/tick.ilk/laws/loop.ilk.lean)
+  now uses the verdict at the first send, not a later `drop` verdict.
+- `prefixSafety` on cake: completed prefixes with actual `svc` events project to the control proof and satisfy
+  `kernelOk`. `watchAfter` records successful ADDs and removes closed fds. Exact BL and LDR X bindings are
+  additional package-level trusted semantics; no new Lean axioms, subset admissions or shared ISA changes.
+  `loadedClock` reassembles signed-nonnegative seconds; `parseArgs`, `renderArgs`, `promote` and `highWater`
+  check local transitions, including x25 := max(x25, fd+1) on both paths with a 43064 bound.
+- Rechecked the slow-client word mutation on tosh with `prefixSafety` and the embedded bodies present:
+  only `chunkPath_proof` failed. The [generator](../proto/tick.ilk/laws/loop_blocks.py) is not trusted;
+  each instruction lemma and the independent block postconditions go through Lean.
+- `firstWait` on cake: from arbitrary registers and memory at L5, construct the seven-step prefix, witness
+  EINTR, and for every permitted reply construct the eight-step prefix and prove its `follows 43000 exact`.
+  The axiom gate rejected generic Nat BEq reflexivity via `Nat.instLawfulEqOrd`; the proof uses decidable
+  equality directly. The full `ilk prove` reused the three current cell records and refreshed the loop record.
+
+**Still open:** [state and buffer induction](task-tick-loop-state.md), then [trace refinement](task-tick-loop-trace.md).
+After those, check the actual nonreturning theorem at the label gate (the returning-cell `Returns` shape does
+not fit); require an end-to-end statement and negative controls before awarding any rung. Re-run the mutant
+and refresh all affected records. The current loop proof earns no cell rung.
 
 ## Inputs from task-tick-a64 (2026-12-11): contract gaps the loop proof will meet
 
