@@ -679,6 +679,9 @@ def rr6b(rr5_):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(HERE))
+    import memguard
+    memguard.start()
     a = sys.argv[1:]
     data = None
     if "--data" in a:

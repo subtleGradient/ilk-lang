@@ -620,6 +620,9 @@ def slot(dev):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(HERE))
+    import memguard
+    memguard.start()
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     data = opt("--data", None)
