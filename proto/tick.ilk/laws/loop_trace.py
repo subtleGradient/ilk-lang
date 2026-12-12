@@ -219,3 +219,179 @@ theorem exactScan_proof : exactScan := by
   · cases sites with
     | inl pc => refine noDebt (locate loc pc (by omega)) f
     | inr pc => refine noDebt (locate loc pc (by omega)) f"""
+
+
+def order(i):
+    if 138 <= i <= 144:
+        return "freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5"
+    if i in (236,237):
+        return "acceptedNext tm tr (s.getX 0#5)"
+    if 238 <= i <= 252 or i in (267,268):
+        arg = reg(14 if 245 <= i <= 252 else 0)
+        extra_fact = {
+            **{j: " ∧ s.getX 0#5 = s.getX 19#5" for j in range(248,253)},
+            **{j: f" ∧ {reg(17)} = 43000" for j in (239,240,241)},
+            242: f" ∧ {reg(9)} = 43064",
+            243: " ∧ ¬ conditionHolds 2#4 s.nzcv = true",
+            267: f" ∧ 43000 ≤ {reg(24)}",
+            268: f" ∧ 43000 ≤ {reg(24)}",
+        }.get(i, "")
+        return f"newFd tm tr {arg}{extra_fact}"
+    if i == 275:
+        return "timerNext tm tr (s.getX 0#5)"
+    if i == 276:
+        return "justAccepted tr = none ∧ (ticking tm tr = true ↔ ¬ conditionHolds 1#4 s.nzcv = true)"
+    if 277 <= i <= 280:
+        return "ticking tm tr = true ∧ justAccepted tr = none"
+    return "freeNext tm tr"
+
+
+def order_edge(i, j, jump=False):
+    yield f"refine ⟨{j},by decide +kernel,?_,?_⟩"
+    yield "· simp only [pc_set,setW_eq,pc]; refine rfl"
+    if order(i) == order(j) and "s." not in order(i):
+        yield f"refine Eq.mpr (order{j} ls ep tm tr _) prev"
+        return
+    yield f"simp only [order{j},setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]"
+    if i in (137,247):
+        yield "refine ⟨prev,True.intro⟩"
+    elif i == 237:
+        yield "refine prev.1 (Eq.mp test ‹_›)" if jump else "refine prev.2 (Int.le_of_not_gt (fun h ↦ ‹¬ conditionHolds 11#4 s.nzcv = true› (Eq.mpr test h)))"
+    elif i == 238:
+        yield "refine ⟨prev,rfl⟩"
+    elif i == 240:
+        yield "refine ⟨prev.1,Eq.mp test ‹_›⟩" if jump else "refine prev"
+    elif i == 241:
+        yield "refine ⟨prev.1,?_⟩"
+        yield "have e := prev.2"
+        yield "simp only [BitVec.toNat_add,BitVec.reduceToNat]; omega"
+    elif i == 242:
+        yield "have ⟨_,_,small,_⟩ := b"
+        yield "refine ⟨prev.1,?_⟩"
+        yield "simp only [cmp_cs,prev.2]; omega"
+    elif i == 243:
+        yield "refine False.elim (prev.2 ‹_›)" if jump else "refine prev.1"
+    elif i == 275:
+        yield "refine clockNext (s := s) prev"
+    elif i == 276:
+        yield "refine ⟨Bool.eq_false_iff.mpr (fun h ↦ (prev.2.mp h) ‹_›),prev.1⟩" if jump else "refine ⟨prev.2.mpr ‹_›,prev.1⟩"
+    else:
+        yield "refine prev"
+
+
+def order_svc(i):
+    yield "  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)"
+    yield f"  refine ⟨{i+1},by decide +kernel,?_,?_⟩"
+    yield "  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl"
+    yield f"  simp only [order{i+1}]"
+    if i == 235:
+        yield "  refine acceptNext os tag (classifyTrap s trail water arena lit os.1) tm tr"
+    elif i in (171,274):
+        yield "  have ⟨o,n,start,run'⟩ := past"
+        if i == 274:
+            yield "  refine timerResult os ((setupSurvives_proof ls ep tm n _ o tr s start.2.1 start.1.1 run').2.2 start.1.2.1 pc).1 tr"
+        else:
+            yield "  have ⟨call,ne,_⟩ := (clientDuties_proof ls ep tm o n tr s start run').2.1 pc"
+            yield "  simp only [freeNext,snocTicking,snocAccepted,os.2.1,call]"
+            yield "  cases ev.ret <;> first | refine ⟨rfl,True.intro⟩ | (simp only [neqBool ne,Bool.false_and]; refine ⟨True.intro,True.intro⟩)"
+    else:
+        yield f"  have nr : (s.getX 8).toNat = {TRAPS[i]} := tag"
+        yield "  have c := os.2.1"
+        yield "  simp only [request,nr] at c"
+        pre = "split at c <;> " if i not in (219,268,320) else ""
+        yield f"  {pre}simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩"
+
+
+def order_rows(words, decode):
+    yield from assertions({i: order(i) for i in range(137,324)}, "order")
+    for i, w in enumerate(words,137):
+        yield f"theorem sequence{i} : Audit orderInv {i} := by"
+        yield "  refine fun ls ep tm tr s pc cp prev ↦ ?_"
+        yield f"  simp only [order{i}] at prev"
+        if i == 293:
+            yield "  have water := cp.2.1.2.2.2.2.1"
+        if i in TRAPS or i in (237,240,242):
+            yield "  have ⟨past,ctx,inv,old,hist,members⟩ := cp"
+            yield "  have ⟨table,arena,sp,lit,water,trail⟩ := ctx"
+            yield f"  simp only [book{i}] at old"
+            names = ["b","top","test"] if i == 237 else ["b",*extra(i)]
+            yield "  have " + conjunction(names) + " := old"
+        if i in TRAPS:
+            yield from order_svc(i)
+        elif i in (183,284,286,289):
+            yield f"  have f : fetch loopEnv s.pc = some {w:#x} := by simp only [pc]; decide +kernel"
+            yield "  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)"
+            yield "  simp only [boundary] at call"
+            if i == 286:
+                yield "  cases call"
+                yield from ("  " + line for line in order_edge(i,i+1))
+            else:
+                yield f"  refine ⟨{i+1},by decide +kernel,?_,Eq.mpr (order{i+1} ls ep tm tr _) prev⟩"
+                yield "  refine Eq.trans (bodyPC call) ?_; simp only [pc]; refine rfl"
+        else:
+            d = ".movnW 0#2 0#16 3#5" if w == 0x12800003 else decode(w)
+            yield from execute(i,w,d,book_edge=order_edge,route=True,history=i == 275)
+            if not d.startswith(".b "):
+                yield from ("  " + line for line in order_edge(i,i+1))
+    yield from intervals(137,324,"sequences","sequence","Audit orderInv")
+    yield """
+theorem orderFound {ls ep tm tr s} (seen : Past ls ep tm tr s) : Located (orderInv ls ep tm tr) s :=
+  audited sequences137to324 (fun _ _ _ _ _ ↦ by simp only [order137]; refine ⟨rfl,rfl⟩) seen"""
+    yield """
+theorem immediateDuties_proof : immediateDuties := by
+  refine fun ls ep tm s n tr t start run' trap ↦ ?_
+  have seen : Past ls ep tm tr t := ⟨s,n,start,run'⟩
+  have loc := orderFound seen
+  have idle : t.pc ≠ pcAt 280 → t.pc ≠ pcAt 252 → t.pc ≠ pcAt 268 → freeNext tm tr := by
+    refine fun nc na no ↦ ?_
+    have sites := (checkedFetch trap).1.1
+    simp only [trailCheck,Bool.and_eq_true] at sites
+    have atSite := sites.2
+    have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+    simp only [test,Bool.not_true,Bool.false_or,trapBlocks,List.any_cons,List.any_nil,
+      Bool.or_false,Bool.or_eq_true,beq_iff_eq] at atSite"""
+    for i in TRAPS:
+        if i == 320:
+            yield "    have pc := atSite"
+        else:
+            yield "    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)"
+        if i in (252,268,280):
+            ne = {252: "na",268: "no",280: "nc"}[i]
+            yield f"    · refine False.elim ({ne} pc)"
+        else:
+            yield "    · have v := locate loc pc (by omega)"
+            yield f"      simp only [order{i}] at v"
+            yield "      refine v.1" if i == 144 else "      refine v"
+    yield """
+  have a : t.pc = pcAt 252 → newFd tm tr (t.getX 14#5).toNat ∧ t.getX 0#5 = t.getX 19#5 :=
+    fun pc ↦ locate loc pc (by omega)
+  have b : t.pc = pcAt 268 → newFd tm tr (t.getX 0#5).toNat ∧ 43000 ≤ (t.getX 24#5).toNat :=
+    fun pc ↦ locate loc pc (by omega)
+  have c : t.pc = pcAt 280 → ticking tm tr = true := fun pc ↦ (locate loc pc (by omega)).1
+  have noNew : t.pc = pcAt 280 → justAccepted tr = none := fun pc ↦ (locate loc pc (by omega)).2
+  refine ⟨fun pc ↦ ?_,fun pc ↦ ?_,⟨fun tick ↦ ?_,c⟩,⟨fun new ↦ ?_,fun sites ↦ ?_⟩,fun sites ↦ ?_⟩
+  · have v := locate loc pc (by omega)
+    simp only [order144] at v
+    refine readyWait seen pc v.1 v.2
+  · refine ⟨((setupSurvives_proof ls ep tm n _ s tr t start.2.1 start.1.1 run').2.2 start.1.2.1 pc).1,
+      (exactScan_proof ls ep tm s n tr t start run').2 (.inr pc)⟩
+  · refine Decidable.byContradiction fun nc ↦ ?_
+    have na : t.pc ≠ pcAt 252 := fun p ↦ by cases tick.symm.trans (a p).1.1
+    have no : t.pc ≠ pcAt 268 := fun p ↦ by cases tick.symm.trans (b p).1.1
+    cases tick.symm.trans (idle nc na no).1
+  · refine Decidable.byContradiction fun neither ↦ ?_
+    have nc : t.pc ≠ pcAt 280 := fun p ↦ by simp only [noNew p] at new; cases new
+    have free := idle nc (fun p ↦ neither (.inl p)) (fun p ↦ neither (.inr p))
+    simp only [free.2] at new; cases new
+  · refine sites.elim (fun pc ↦ ?_) (fun pc ↦ ?_)
+    · simp only [(a pc).1.2]; refine rfl
+    · simp only [(b pc).1.2]; refine rfl
+  · refine sites.elim (fun pc ↦ ?_) (fun other ↦ other.elim
+      (fun pc ↦ addNow seen pc trap (a pc).1 (a pc).2)
+      (fun pc ↦ overflowNow seen pc (b pc).1 (b pc).2))
+    have ctx := (recover seen pc (by omega)).2.1
+    have ⟨_,_,_,_,nr,clock,_⟩ :=
+      blockAt (start := 277) (n := 3) ctx.2.2.2.2.2 pc (by decide +kernel) (by decide +kernel) clockArgs_proof
+    have call : request t = .clockGettime := by simp only [request,nr,clock]; refine rfl
+    refine fun _ ↦ ?_
+    simp only [allowed,c pc,call,↓reduceIte]"""

@@ -17489,9 +17489,8 @@ theorem line275 : Line historyAt 275 := by
   have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
   refine hopCPU (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
-  have ⟨_, _, eq, ac⟩ := cmpOnly h
-  cases ac
-  cases eq
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
   refine ⟨276,by decide +kernel,?_,?_⟩
   · simp only [pc_set,setW_eq,pc]; refine rfl
   simp only [claim276,setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
@@ -22729,3 +22728,3064 @@ theorem generationWire_proof : generationWire := by
       simp only [e,nil]; refine streamStep prev seen svc'
   refine (inductPast (P := fun h _ => stream ls ep tm h f) start step' n 0 [] s tr t
     ⟨rfl,rfl⟩ (emptyStream rfl) run').1
+
+-- Between traps only two results prescribe the very next syscall.
+theorem snocLast (tr : Trace) (ev : IlkLean.Linux.Step) : (tr ++ [ev]).getLast? = some ev := by
+  simp only [List.getLast?_append]; refine rfl
+
+theorem snocTicking (tm : Nat) (tr : Trace) (ev : IlkLean.Linux.Step) :
+    ticking tm (tr ++ [ev]) = (match ev.call,ev.ret with
+      | .read g _,.bytes b => g == tm && b.length == 8
+      | _,_ => false) := by
+  cases ev with
+  | mk c r => cases c <;> cases r <;> simp only [ticking,snocLast] <;> refine rfl
+
+theorem snocAccepted (tr : Trace) (ev : IlkLean.Linux.Step) :
+    justAccepted (tr ++ [ev]) = (match ev.call,ev.ret with
+      | .accept4 _,.ok f => some f
+      | _,_ => none) := by
+  cases ev with
+  | mk c r => cases c <;> cases r <;> simp only [justAccepted,snocLast] <;> refine rfl
+
+def freeNext (tm : Nat) (tr : Trace) : Prop := ticking tm tr = false ∧ justAccepted tr = none
+
+def newFd (tm : Nat) (tr : Trace) (f : Nat) : Prop :=
+  ticking tm tr = false ∧ justAccepted tr = some f
+
+def acceptedNext (tm : Nat) (tr : Trace) (x : BitVec 64) : Prop :=
+  ((x.setWidth 32).toInt < 0 → freeNext tm tr) ∧
+  (0 ≤ (x.setWidth 32).toInt → newFd tm tr x.toNat)
+
+theorem acceptNext {s t fs ws ev} (os : svc fs ws s ev t)
+    (tag : (s.getX 8).toNat = 242) (shape : osShape (s.getX 1).toNat (request s)) (tm tr) :
+    acceptedNext tm (tr ++ [ev]) (t.getX 0#5) := by
+  have call : request s = .accept4 (s.getX 0).toNat := by
+    simp only [request, tag] at shape
+    simp only [request, tag]
+    split at shape <;> first | (simp only [‹_ ∧ _ ∧ _›, and_true, ↓reduceIte]) | refine False.elim shape
+  have k := os.2.2.1
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  simp only [acceptedNext,x0,freeNext,newFd,snocTicking,snocAccepted,os.2.1,call]
+  cases r : ev.ret <;> simp only [kernelReply,call,r,kernelStep] at k
+  · have ⟨sign,eq⟩ := smallResult _ k.2.1
+    refine ⟨fun h ↦ False.elim (by omega),fun _ ↦ ⟨True.intro,congrArg some eq.symm⟩⟩
+  · cases k.1
+  · cases k.1
+  · cases k.1
+  · refine ⟨fun _ ↦ ⟨True.intro,rfl⟩,fun h ↦ False.elim ?_⟩
+    have small := errnoBound _ 0 k.2.1 k.2.2.1 h
+    simp only [resultX,BitVec.toNat_neg,BitVec.toNat_ofNat] at small
+    omega
+
+def timerNext (tm : Nat) (tr : Trace) (x : BitVec 64) : Prop :=
+  justAccepted tr = none ∧ (ticking tm tr = true ↔ (x.setWidth 32).toNat = 8)
+
+theorem timerResult {s t fs ws ev tm} (os : svc fs ws s ev t)
+    (call : request s = .read tm 8) (tr : Trace) : timerNext tm (tr ++ [ev]) (t.getX 0#5) := by
+  have k := os.2.2.1
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  simp only [timerNext,x0,snocTicking,snocAccepted,os.2.1,call]
+  cases r : ev.ret <;> simp only [kernelReply,call,r,kernelStep] at k
+  · cases k.1
+  · simp only [selfNat,Bool.true_and,beq_iff_eq,resultX,BitVec.toNat_setWidth,BitVec.toNat_ofNat]
+    have le := of_decide_eq_true k.1
+    refine ⟨True.intro,fun h ↦ by omega,fun h ↦ by omega⟩
+  · cases k.1
+  · cases k.1
+  · refine ⟨True.intro,(fun bad ↦ by cases bad),fun eq ↦ False.elim ?_⟩
+    simp only [resultX,BitVec.toNat_setWidth,BitVec.toNat_neg,BitVec.toNat_ofNat] at eq
+    have pos := k.2.1
+    have bd := k.2.2.1
+    omega
+
+theorem clockNext {tm tr} {s : State} (prev : timerNext tm tr (s.getX 0#5)) :
+    justAccepted tr = none ∧
+    (ticking tm tr = true ↔ ¬ conditionHolds 1#4
+      (addWithCarry ((s.getX 0#5).setWidth 32) (~~~8#32) true).2 = true) := by
+  simp only [testNE]
+  refine ⟨prev.1,fun h ne ↦ ne (prev.2.mp h),fun h ↦ prev.2.mpr (Decidable.byContradiction h)⟩
+
+theorem setupRegister (r : Nat) (lo : 19 ≤ r) (hi : r ≤ 21)
+    (outer : keepsX (loopEnv.code.map decode) r = true)
+    (parser : keepsX (Cell.TickLoopAarch64.parseBody.map decode) r = true)
+    (counter : keepsX (Cell.TickLoopAarch64.slotsBody.map decode) r = true)
+    {ls ep tm o n tr t} (start : traceStart ls ep tm o)
+    (run' : prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr t) : t.xn r = o.xn r := by
+  refine inductPast (P := fun _ s => s.xn r = o.xn r) start ?_ n 0 [] o tr t ⟨rfl,rfl⟩ rfl run'
+  refine fun h s seen prev more u one ↦ Eq.trans ?_ prev
+  have ⟨z,move⟩ := one
+  cases move with
+  | inr os =>
+    have ⟨ev,tail,_,svc',_,e⟩ := os
+    cases e
+    have ne : BitVec.ofNat 5 r ≠ 0 := fun eq ↦ by
+      have x := congrArg BitVec.toNat eq
+      simp only [BitVec.toNat_ofNat,BitVec.reduceToNat] at x; omega
+    refine svcRegs svc' _ ne
+  | inl inner =>
+    have ⟨step',_,e⟩ := inner
+    cases e
+    have reg : ∀ a : State, a.xn r = a.x ⟨r,by omega⟩ := by
+      refine fun a ↦ ?_
+      simp only [State.xn,State.getX,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (show r < 2^5 by omega)]
+      split <;> first | refine rfl | omega
+    simp only [reg]
+    have body : ∀ d code, bodyRun s u d code → keepsX (code.map decode) r = true →
+        u.x ⟨r,by omega⟩ = s.x ⟨r,by omega⟩ := by
+      refine fun d code b keep ↦ ?_
+      have ⟨_,_,_,log,_⟩ := b
+      have keep' := run_keepsX (env := ⟨s.pc+d,code,allowAll⟩) (r := r) (by omega) keep log
+      have ne : BitVec.ofNat 5 r ≠ 30 := fun eq ↦ by
+        have x := congrArg BitVec.toNat eq
+        simp only [BitVec.toNat_ofNat,BitVec.reduceToNat] at x; omega
+      simp only [← reg,State.xn,getX_set,ne,↓reduceIte] at keep'
+      simp only [← reg]
+      refine keep'
+    cases step' with
+    | inl cpu =>
+      have ⟨a,st⟩ := cpu
+      have log : run loopEnv 1 s = .ok (u,logOf a []) := run_succ_ok.mpr ⟨u,a,[],st,rfl,rfl⟩
+      refine run_keepsX (r := r) (by omega) outer log
+    | inr ext =>
+      have ⟨w,fetch',b⟩ := ext
+      simp only [boundary] at b
+      split at b
+      · refine body _ _ b parser
+      · refine body _ _ b counter
+      · have all : (List.range loopEnv.code.length).all renderSite = true := by decide +kernel
+        have ⟨j,hj,off⟩ := fetchIndex fetch'
+        have pc := List.all_eq_true.mp all j hj
+        have same : (0x9400006f#32 != 0x9400006f) = false := rfl
+        simp only [renderSite,off,fetch',Option.getD_some,same,Bool.false_or,beq_iff_eq] at pc
+        have ⟨_,ctx,grid',_⟩ := recover seen pc (by omega)
+        simp only [card289] at grid'
+        have c := renderProgress_proof s ctx.2.2.1 ctx.2.2.2.1.2.1 grid'.2.2
+        simp only [bodyRun,pc] at b
+        have ⟨k,log,ret⟩ := b
+        simp only [← reg]
+        refine (c.2 k u log ret).2.2.2.1 r (by omega) (by omega)
+      · cases b
+        have ne : BitVec.ofNat 5 r ≠ 1 := fun eq ↦ by
+          have x := congrArg BitVec.toNat eq
+          simp only [BitVec.toNat_ofNat,BitVec.reduceToNat] at x; omega
+        simp only [← reg,State.xn,getX_set,ne,↓reduceIte]
+      · cases b
+
+theorem epollIdentity {ls ep tm tr s} (seen : Past ls ep tm tr s) : (s.getX 19#5).toNat = ep := by
+  have ⟨o,n,start,run'⟩ := seen
+  have eq := setupRegister 19 (by omega) (by omega) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) start run'
+  refine (congrArg BitVec.toNat eq).trans start.2.2.1
+
+theorem readyWait {ls ep tm tr s} (seen : Past ls ep tm tr s) (pc : s.pc = pcAt 144)
+    (free : freeNext tm tr) (reg : s.getX 0 = s.getX 19#5) :
+    request s = .epollWait ep E ∧ busy 43000 ls ep tm tr = false := by
+  have ⟨o,n,start,run'⟩ := seen
+  have ctx := (recover seen pc (by omega)).2.1
+  have ⟨x,_,_,_,nr,fd,_,len,d,z,sig,_⟩ :=
+    blockAt (start := 137) (n := 7) ctx.2.2.2.2.2 pc (by decide +kernel) (by decide +kernel) waitArgs_proof
+  refine ⟨?_,?_⟩
+  · have tag : (s.getX 8).toNat = 22 := (congrArg BitVec.toNat nr).trans rfl
+    have timeout : (s.getX 3).toNat = 4294967295 := (congrArg BitVec.toNat d).trans rfl
+    simp only [request,tag,reg,epollIdentity seen,len,timeout,z,sig,↓reduceIte,and_true]; refine rfl
+  · simp only [busy,free.1,free.2,Option.isSome_none,Bool.false_or]
+    refine List.any_eq_false.mpr fun f mem ↦ ?_
+    have ⟨a,b,c⟩ := (clientDuties_proof ls ep tm o n tr s start run').1 pc f mem
+    simp only [a,b,c,Bool.false_or]
+    refine fun e ↦ by cases e
+
+theorem addNow {ls ep tm tr s} (seen : Past ls ep tm tr s) (pc : s.pc = pcAt 252)
+    (trap : atTrap s) (fresh : newFd tm tr (s.getX 14#5).toNat) (reg : s.getX 0#5 = s.getX 19#5) :
+    ∀ r, allowed 43000 exact ls ep tm tr ⟨request s,r⟩ = true := by
+  have ⟨_,ctx,_,old,_⟩ := recover seen pc (by omega)
+  have ⟨_,arena,_,lit,water,trail⟩ := ctx
+  simp only [book252] at old
+  have ⟨⟨xs,e,_,size,_⟩,_,tag,room⟩ := old
+  have le : (clients ls ep tm tr).length ≤ 43000 := by simp only [e,List.length_cons]; omega
+  have ⟨x,_,_,_,_,_,_,arg,_,fd,_⟩ :=
+    blockAt (start := 244) (n := 8) trail pc (by decide +kernel) (by decide +kernel) addArgs_proof
+  have shape := classifyTrap s trail water arena lit trap
+  have nr : (s.getX 8).toNat = 21 := tag
+  have a : (s.getX 0).toNat = ep := (congrArg BitVec.toNat reg).trans (epollIdentity seen)
+  have b : (s.getX 2).toNat = (s.getX 14#5).toNat := congrArg BitVec.toNat (arg.trans fd.symm)
+  have call : request s = .epollAdd ep (s.getX 14#5).toNat := by
+    simp only [request,nr] at shape
+    simp only [request,nr]
+    split at shape <;> first | refine False.elim shape | (simp only [‹_ ∧ _ ∧ _ ∧ _›,and_true,↓reduceIte,a,b])
+  refine fun _ ↦ ?_
+  simp only [allowed,fresh.1,fresh.2,call,overCap,decide_eq_false (Nat.not_lt.mpr le),Bool.and_false,
+    selfNat,Bool.not_false,Bool.and_true,Bool.false_eq_true,↓reduceIte]
+
+theorem overflowNow {ls ep tm tr s} (seen : Past ls ep tm tr s) (pc : s.pc = pcAt 268)
+    (fresh : newFd tm tr (s.getX 0#5).toNat) (full : 43000 ≤ (s.getX 24#5).toNat) :
+    ∀ r, allowed 43000 exact ls ep tm tr ⟨request s,r⟩ = true := by
+  have old := (recover seen pc (by omega)).2.2.2.1
+  simp only [book268] at old
+  have ⟨⟨xs,e,_,size,_⟩,_,tag⟩ := old
+  have over : 43000 < (clients ls ep tm tr).length := by simp only [e,List.length_cons]; omega
+  have nr : (s.getX 8).toNat = 57 := tag
+  have accepted' := fresh.2
+  have hit : overCap 43000 ls ep tm tr (s.getX 0#5).toNat = true := by
+    simp only [justAccepted] at accepted'
+    simp only [overCap,decide_eq_true over,Bool.and_true]
+    cases last : tr.getLast? with
+    | none => simp only [last] at accepted'; cases accepted'
+    | some ev =>
+      cases ev with
+      | mk x r =>
+        simp only [last] at accepted'
+        cases x <;> cases r <;> cases accepted'
+        refine selfNat _
+  have call : request s = .close (s.getX 0#5).toNat := by simp only [request,nr]; refine rfl
+  refine fun _ ↦ ?_
+  simp only [allowed,fresh.1,fresh.2,call,hit,selfNat,Bool.and_true,Bool.false_eq_true,↓reduceIte]
+def orderAt137 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr
+def orderAt138 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5
+def orderAt236 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := acceptedNext tm tr (s.getX 0#5)
+def orderAt238 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat
+def orderAt239 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000
+def orderAt242 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 9#5).toNat = 43064
+def orderAt243 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat ∧ ¬ conditionHolds 2#4 s.nzcv = true
+def orderAt245 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 14#5).toNat
+def orderAt248 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 14#5).toNat ∧ s.getX 0#5 = s.getX 19#5
+def orderAt267 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := newFd tm tr (s.getX 0#5).toNat ∧ 43000 ≤ (s.getX 24#5).toNat
+def orderAt275 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := timerNext tm tr (s.getX 0#5)
+def orderAt276 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := justAccepted tr = none ∧ (ticking tm tr = true ↔ ¬ conditionHolds 1#4 s.nzcv = true)
+def orderAt277 (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := ticking tm tr = true ∧ justAccepted tr = none
+def orderInv (ls : List Nat) (ep tm : Nat) (tr : Trace) (i : Nat) (s : State) : Prop :=
+  let k := i - 137
+  let page := [[orderAt137, orderAt138, orderAt138, orderAt138, orderAt138, orderAt138, orderAt138, orderAt138, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt236, orderAt236, orderAt238, orderAt239, orderAt239, orderAt239, orderAt242, orderAt243, orderAt238, orderAt245, orderAt245, orderAt245, orderAt248],
+    [orderAt248, orderAt248, orderAt248, orderAt248, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt267, orderAt267, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt275, orderAt276, orderAt277, orderAt277, orderAt277, orderAt277],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137],
+    [orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137, orderAt137]].getD (k / 16) []
+  page.getD (k % 16) (fun _ _ _ _ _ => False) ls ep tm tr s
+theorem order137 (ls ep tm tr s) : orderInv ls ep tm tr 137 s = (freeNext tm tr) := rfl
+theorem order138 (ls ep tm tr s) : orderInv ls ep tm tr 138 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order139 (ls ep tm tr s) : orderInv ls ep tm tr 139 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order140 (ls ep tm tr s) : orderInv ls ep tm tr 140 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order141 (ls ep tm tr s) : orderInv ls ep tm tr 141 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order142 (ls ep tm tr s) : orderInv ls ep tm tr 142 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order143 (ls ep tm tr s) : orderInv ls ep tm tr 143 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order144 (ls ep tm tr s) : orderInv ls ep tm tr 144 s = (freeNext tm tr ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order145 (ls ep tm tr s) : orderInv ls ep tm tr 145 s = (freeNext tm tr) := rfl
+theorem order146 (ls ep tm tr s) : orderInv ls ep tm tr 146 s = (freeNext tm tr) := rfl
+theorem order147 (ls ep tm tr s) : orderInv ls ep tm tr 147 s = (freeNext tm tr) := rfl
+theorem order148 (ls ep tm tr s) : orderInv ls ep tm tr 148 s = (freeNext tm tr) := rfl
+theorem order149 (ls ep tm tr s) : orderInv ls ep tm tr 149 s = (freeNext tm tr) := rfl
+theorem order150 (ls ep tm tr s) : orderInv ls ep tm tr 150 s = (freeNext tm tr) := rfl
+theorem order151 (ls ep tm tr s) : orderInv ls ep tm tr 151 s = (freeNext tm tr) := rfl
+theorem order152 (ls ep tm tr s) : orderInv ls ep tm tr 152 s = (freeNext tm tr) := rfl
+theorem order153 (ls ep tm tr s) : orderInv ls ep tm tr 153 s = (freeNext tm tr) := rfl
+theorem order154 (ls ep tm tr s) : orderInv ls ep tm tr 154 s = (freeNext tm tr) := rfl
+theorem order155 (ls ep tm tr s) : orderInv ls ep tm tr 155 s = (freeNext tm tr) := rfl
+theorem order156 (ls ep tm tr s) : orderInv ls ep tm tr 156 s = (freeNext tm tr) := rfl
+theorem order157 (ls ep tm tr s) : orderInv ls ep tm tr 157 s = (freeNext tm tr) := rfl
+theorem order158 (ls ep tm tr s) : orderInv ls ep tm tr 158 s = (freeNext tm tr) := rfl
+theorem order159 (ls ep tm tr s) : orderInv ls ep tm tr 159 s = (freeNext tm tr) := rfl
+theorem order160 (ls ep tm tr s) : orderInv ls ep tm tr 160 s = (freeNext tm tr) := rfl
+theorem order161 (ls ep tm tr s) : orderInv ls ep tm tr 161 s = (freeNext tm tr) := rfl
+theorem order162 (ls ep tm tr s) : orderInv ls ep tm tr 162 s = (freeNext tm tr) := rfl
+theorem order163 (ls ep tm tr s) : orderInv ls ep tm tr 163 s = (freeNext tm tr) := rfl
+theorem order164 (ls ep tm tr s) : orderInv ls ep tm tr 164 s = (freeNext tm tr) := rfl
+theorem order165 (ls ep tm tr s) : orderInv ls ep tm tr 165 s = (freeNext tm tr) := rfl
+theorem order166 (ls ep tm tr s) : orderInv ls ep tm tr 166 s = (freeNext tm tr) := rfl
+theorem order167 (ls ep tm tr s) : orderInv ls ep tm tr 167 s = (freeNext tm tr) := rfl
+theorem order168 (ls ep tm tr s) : orderInv ls ep tm tr 168 s = (freeNext tm tr) := rfl
+theorem order169 (ls ep tm tr s) : orderInv ls ep tm tr 169 s = (freeNext tm tr) := rfl
+theorem order170 (ls ep tm tr s) : orderInv ls ep tm tr 170 s = (freeNext tm tr) := rfl
+theorem order171 (ls ep tm tr s) : orderInv ls ep tm tr 171 s = (freeNext tm tr) := rfl
+theorem order172 (ls ep tm tr s) : orderInv ls ep tm tr 172 s = (freeNext tm tr) := rfl
+theorem order173 (ls ep tm tr s) : orderInv ls ep tm tr 173 s = (freeNext tm tr) := rfl
+theorem order174 (ls ep tm tr s) : orderInv ls ep tm tr 174 s = (freeNext tm tr) := rfl
+theorem order175 (ls ep tm tr s) : orderInv ls ep tm tr 175 s = (freeNext tm tr) := rfl
+theorem order176 (ls ep tm tr s) : orderInv ls ep tm tr 176 s = (freeNext tm tr) := rfl
+theorem order177 (ls ep tm tr s) : orderInv ls ep tm tr 177 s = (freeNext tm tr) := rfl
+theorem order178 (ls ep tm tr s) : orderInv ls ep tm tr 178 s = (freeNext tm tr) := rfl
+theorem order179 (ls ep tm tr s) : orderInv ls ep tm tr 179 s = (freeNext tm tr) := rfl
+theorem order180 (ls ep tm tr s) : orderInv ls ep tm tr 180 s = (freeNext tm tr) := rfl
+theorem order181 (ls ep tm tr s) : orderInv ls ep tm tr 181 s = (freeNext tm tr) := rfl
+theorem order182 (ls ep tm tr s) : orderInv ls ep tm tr 182 s = (freeNext tm tr) := rfl
+theorem order183 (ls ep tm tr s) : orderInv ls ep tm tr 183 s = (freeNext tm tr) := rfl
+theorem order184 (ls ep tm tr s) : orderInv ls ep tm tr 184 s = (freeNext tm tr) := rfl
+theorem order185 (ls ep tm tr s) : orderInv ls ep tm tr 185 s = (freeNext tm tr) := rfl
+theorem order186 (ls ep tm tr s) : orderInv ls ep tm tr 186 s = (freeNext tm tr) := rfl
+theorem order187 (ls ep tm tr s) : orderInv ls ep tm tr 187 s = (freeNext tm tr) := rfl
+theorem order188 (ls ep tm tr s) : orderInv ls ep tm tr 188 s = (freeNext tm tr) := rfl
+theorem order189 (ls ep tm tr s) : orderInv ls ep tm tr 189 s = (freeNext tm tr) := rfl
+theorem order190 (ls ep tm tr s) : orderInv ls ep tm tr 190 s = (freeNext tm tr) := rfl
+theorem order191 (ls ep tm tr s) : orderInv ls ep tm tr 191 s = (freeNext tm tr) := rfl
+theorem order192 (ls ep tm tr s) : orderInv ls ep tm tr 192 s = (freeNext tm tr) := rfl
+theorem order193 (ls ep tm tr s) : orderInv ls ep tm tr 193 s = (freeNext tm tr) := rfl
+theorem order194 (ls ep tm tr s) : orderInv ls ep tm tr 194 s = (freeNext tm tr) := rfl
+theorem order195 (ls ep tm tr s) : orderInv ls ep tm tr 195 s = (freeNext tm tr) := rfl
+theorem order196 (ls ep tm tr s) : orderInv ls ep tm tr 196 s = (freeNext tm tr) := rfl
+theorem order197 (ls ep tm tr s) : orderInv ls ep tm tr 197 s = (freeNext tm tr) := rfl
+theorem order198 (ls ep tm tr s) : orderInv ls ep tm tr 198 s = (freeNext tm tr) := rfl
+theorem order199 (ls ep tm tr s) : orderInv ls ep tm tr 199 s = (freeNext tm tr) := rfl
+theorem order200 (ls ep tm tr s) : orderInv ls ep tm tr 200 s = (freeNext tm tr) := rfl
+theorem order201 (ls ep tm tr s) : orderInv ls ep tm tr 201 s = (freeNext tm tr) := rfl
+theorem order202 (ls ep tm tr s) : orderInv ls ep tm tr 202 s = (freeNext tm tr) := rfl
+theorem order203 (ls ep tm tr s) : orderInv ls ep tm tr 203 s = (freeNext tm tr) := rfl
+theorem order204 (ls ep tm tr s) : orderInv ls ep tm tr 204 s = (freeNext tm tr) := rfl
+theorem order205 (ls ep tm tr s) : orderInv ls ep tm tr 205 s = (freeNext tm tr) := rfl
+theorem order206 (ls ep tm tr s) : orderInv ls ep tm tr 206 s = (freeNext tm tr) := rfl
+theorem order207 (ls ep tm tr s) : orderInv ls ep tm tr 207 s = (freeNext tm tr) := rfl
+theorem order208 (ls ep tm tr s) : orderInv ls ep tm tr 208 s = (freeNext tm tr) := rfl
+theorem order209 (ls ep tm tr s) : orderInv ls ep tm tr 209 s = (freeNext tm tr) := rfl
+theorem order210 (ls ep tm tr s) : orderInv ls ep tm tr 210 s = (freeNext tm tr) := rfl
+theorem order211 (ls ep tm tr s) : orderInv ls ep tm tr 211 s = (freeNext tm tr) := rfl
+theorem order212 (ls ep tm tr s) : orderInv ls ep tm tr 212 s = (freeNext tm tr) := rfl
+theorem order213 (ls ep tm tr s) : orderInv ls ep tm tr 213 s = (freeNext tm tr) := rfl
+theorem order214 (ls ep tm tr s) : orderInv ls ep tm tr 214 s = (freeNext tm tr) := rfl
+theorem order215 (ls ep tm tr s) : orderInv ls ep tm tr 215 s = (freeNext tm tr) := rfl
+theorem order216 (ls ep tm tr s) : orderInv ls ep tm tr 216 s = (freeNext tm tr) := rfl
+theorem order217 (ls ep tm tr s) : orderInv ls ep tm tr 217 s = (freeNext tm tr) := rfl
+theorem order218 (ls ep tm tr s) : orderInv ls ep tm tr 218 s = (freeNext tm tr) := rfl
+theorem order219 (ls ep tm tr s) : orderInv ls ep tm tr 219 s = (freeNext tm tr) := rfl
+theorem order220 (ls ep tm tr s) : orderInv ls ep tm tr 220 s = (freeNext tm tr) := rfl
+theorem order221 (ls ep tm tr s) : orderInv ls ep tm tr 221 s = (freeNext tm tr) := rfl
+theorem order222 (ls ep tm tr s) : orderInv ls ep tm tr 222 s = (freeNext tm tr) := rfl
+theorem order223 (ls ep tm tr s) : orderInv ls ep tm tr 223 s = (freeNext tm tr) := rfl
+theorem order224 (ls ep tm tr s) : orderInv ls ep tm tr 224 s = (freeNext tm tr) := rfl
+theorem order225 (ls ep tm tr s) : orderInv ls ep tm tr 225 s = (freeNext tm tr) := rfl
+theorem order226 (ls ep tm tr s) : orderInv ls ep tm tr 226 s = (freeNext tm tr) := rfl
+theorem order227 (ls ep tm tr s) : orderInv ls ep tm tr 227 s = (freeNext tm tr) := rfl
+theorem order228 (ls ep tm tr s) : orderInv ls ep tm tr 228 s = (freeNext tm tr) := rfl
+theorem order229 (ls ep tm tr s) : orderInv ls ep tm tr 229 s = (freeNext tm tr) := rfl
+theorem order230 (ls ep tm tr s) : orderInv ls ep tm tr 230 s = (freeNext tm tr) := rfl
+theorem order231 (ls ep tm tr s) : orderInv ls ep tm tr 231 s = (freeNext tm tr) := rfl
+theorem order232 (ls ep tm tr s) : orderInv ls ep tm tr 232 s = (freeNext tm tr) := rfl
+theorem order233 (ls ep tm tr s) : orderInv ls ep tm tr 233 s = (freeNext tm tr) := rfl
+theorem order234 (ls ep tm tr s) : orderInv ls ep tm tr 234 s = (freeNext tm tr) := rfl
+theorem order235 (ls ep tm tr s) : orderInv ls ep tm tr 235 s = (freeNext tm tr) := rfl
+theorem order236 (ls ep tm tr s) : orderInv ls ep tm tr 236 s = (acceptedNext tm tr (s.getX 0#5)) := rfl
+theorem order237 (ls ep tm tr s) : orderInv ls ep tm tr 237 s = (acceptedNext tm tr (s.getX 0#5)) := rfl
+theorem order238 (ls ep tm tr s) : orderInv ls ep tm tr 238 s = (newFd tm tr (s.getX 0#5).toNat) := rfl
+theorem order239 (ls ep tm tr s) : orderInv ls ep tm tr 239 s = (newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000) := rfl
+theorem order240 (ls ep tm tr s) : orderInv ls ep tm tr 240 s = (newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000) := rfl
+theorem order241 (ls ep tm tr s) : orderInv ls ep tm tr 241 s = (newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 17#5).toNat = 43000) := rfl
+theorem order242 (ls ep tm tr s) : orderInv ls ep tm tr 242 s = (newFd tm tr (s.getX 0#5).toNat ∧ (s.getX 9#5).toNat = 43064) := rfl
+theorem order243 (ls ep tm tr s) : orderInv ls ep tm tr 243 s = (newFd tm tr (s.getX 0#5).toNat ∧ ¬ conditionHolds 2#4 s.nzcv = true) := rfl
+theorem order244 (ls ep tm tr s) : orderInv ls ep tm tr 244 s = (newFd tm tr (s.getX 0#5).toNat) := rfl
+theorem order245 (ls ep tm tr s) : orderInv ls ep tm tr 245 s = (newFd tm tr (s.getX 14#5).toNat) := rfl
+theorem order246 (ls ep tm tr s) : orderInv ls ep tm tr 246 s = (newFd tm tr (s.getX 14#5).toNat) := rfl
+theorem order247 (ls ep tm tr s) : orderInv ls ep tm tr 247 s = (newFd tm tr (s.getX 14#5).toNat) := rfl
+theorem order248 (ls ep tm tr s) : orderInv ls ep tm tr 248 s = (newFd tm tr (s.getX 14#5).toNat ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order249 (ls ep tm tr s) : orderInv ls ep tm tr 249 s = (newFd tm tr (s.getX 14#5).toNat ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order250 (ls ep tm tr s) : orderInv ls ep tm tr 250 s = (newFd tm tr (s.getX 14#5).toNat ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order251 (ls ep tm tr s) : orderInv ls ep tm tr 251 s = (newFd tm tr (s.getX 14#5).toNat ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order252 (ls ep tm tr s) : orderInv ls ep tm tr 252 s = (newFd tm tr (s.getX 14#5).toNat ∧ s.getX 0#5 = s.getX 19#5) := rfl
+theorem order253 (ls ep tm tr s) : orderInv ls ep tm tr 253 s = (freeNext tm tr) := rfl
+theorem order254 (ls ep tm tr s) : orderInv ls ep tm tr 254 s = (freeNext tm tr) := rfl
+theorem order255 (ls ep tm tr s) : orderInv ls ep tm tr 255 s = (freeNext tm tr) := rfl
+theorem order256 (ls ep tm tr s) : orderInv ls ep tm tr 256 s = (freeNext tm tr) := rfl
+theorem order257 (ls ep tm tr s) : orderInv ls ep tm tr 257 s = (freeNext tm tr) := rfl
+theorem order258 (ls ep tm tr s) : orderInv ls ep tm tr 258 s = (freeNext tm tr) := rfl
+theorem order259 (ls ep tm tr s) : orderInv ls ep tm tr 259 s = (freeNext tm tr) := rfl
+theorem order260 (ls ep tm tr s) : orderInv ls ep tm tr 260 s = (freeNext tm tr) := rfl
+theorem order261 (ls ep tm tr s) : orderInv ls ep tm tr 261 s = (freeNext tm tr) := rfl
+theorem order262 (ls ep tm tr s) : orderInv ls ep tm tr 262 s = (freeNext tm tr) := rfl
+theorem order263 (ls ep tm tr s) : orderInv ls ep tm tr 263 s = (freeNext tm tr) := rfl
+theorem order264 (ls ep tm tr s) : orderInv ls ep tm tr 264 s = (freeNext tm tr) := rfl
+theorem order265 (ls ep tm tr s) : orderInv ls ep tm tr 265 s = (freeNext tm tr) := rfl
+theorem order266 (ls ep tm tr s) : orderInv ls ep tm tr 266 s = (freeNext tm tr) := rfl
+theorem order267 (ls ep tm tr s) : orderInv ls ep tm tr 267 s = (newFd tm tr (s.getX 0#5).toNat ∧ 43000 ≤ (s.getX 24#5).toNat) := rfl
+theorem order268 (ls ep tm tr s) : orderInv ls ep tm tr 268 s = (newFd tm tr (s.getX 0#5).toNat ∧ 43000 ≤ (s.getX 24#5).toNat) := rfl
+theorem order269 (ls ep tm tr s) : orderInv ls ep tm tr 269 s = (freeNext tm tr) := rfl
+theorem order270 (ls ep tm tr s) : orderInv ls ep tm tr 270 s = (freeNext tm tr) := rfl
+theorem order271 (ls ep tm tr s) : orderInv ls ep tm tr 271 s = (freeNext tm tr) := rfl
+theorem order272 (ls ep tm tr s) : orderInv ls ep tm tr 272 s = (freeNext tm tr) := rfl
+theorem order273 (ls ep tm tr s) : orderInv ls ep tm tr 273 s = (freeNext tm tr) := rfl
+theorem order274 (ls ep tm tr s) : orderInv ls ep tm tr 274 s = (freeNext tm tr) := rfl
+theorem order275 (ls ep tm tr s) : orderInv ls ep tm tr 275 s = (timerNext tm tr (s.getX 0#5)) := rfl
+theorem order276 (ls ep tm tr s) : orderInv ls ep tm tr 276 s = (justAccepted tr = none ∧ (ticking tm tr = true ↔ ¬ conditionHolds 1#4 s.nzcv = true)) := rfl
+theorem order277 (ls ep tm tr s) : orderInv ls ep tm tr 277 s = (ticking tm tr = true ∧ justAccepted tr = none) := rfl
+theorem order278 (ls ep tm tr s) : orderInv ls ep tm tr 278 s = (ticking tm tr = true ∧ justAccepted tr = none) := rfl
+theorem order279 (ls ep tm tr s) : orderInv ls ep tm tr 279 s = (ticking tm tr = true ∧ justAccepted tr = none) := rfl
+theorem order280 (ls ep tm tr s) : orderInv ls ep tm tr 280 s = (ticking tm tr = true ∧ justAccepted tr = none) := rfl
+theorem order281 (ls ep tm tr s) : orderInv ls ep tm tr 281 s = (freeNext tm tr) := rfl
+theorem order282 (ls ep tm tr s) : orderInv ls ep tm tr 282 s = (freeNext tm tr) := rfl
+theorem order283 (ls ep tm tr s) : orderInv ls ep tm tr 283 s = (freeNext tm tr) := rfl
+theorem order284 (ls ep tm tr s) : orderInv ls ep tm tr 284 s = (freeNext tm tr) := rfl
+theorem order285 (ls ep tm tr s) : orderInv ls ep tm tr 285 s = (freeNext tm tr) := rfl
+theorem order286 (ls ep tm tr s) : orderInv ls ep tm tr 286 s = (freeNext tm tr) := rfl
+theorem order287 (ls ep tm tr s) : orderInv ls ep tm tr 287 s = (freeNext tm tr) := rfl
+theorem order288 (ls ep tm tr s) : orderInv ls ep tm tr 288 s = (freeNext tm tr) := rfl
+theorem order289 (ls ep tm tr s) : orderInv ls ep tm tr 289 s = (freeNext tm tr) := rfl
+theorem order290 (ls ep tm tr s) : orderInv ls ep tm tr 290 s = (freeNext tm tr) := rfl
+theorem order291 (ls ep tm tr s) : orderInv ls ep tm tr 291 s = (freeNext tm tr) := rfl
+theorem order292 (ls ep tm tr s) : orderInv ls ep tm tr 292 s = (freeNext tm tr) := rfl
+theorem order293 (ls ep tm tr s) : orderInv ls ep tm tr 293 s = (freeNext tm tr) := rfl
+theorem order294 (ls ep tm tr s) : orderInv ls ep tm tr 294 s = (freeNext tm tr) := rfl
+theorem order295 (ls ep tm tr s) : orderInv ls ep tm tr 295 s = (freeNext tm tr) := rfl
+theorem order296 (ls ep tm tr s) : orderInv ls ep tm tr 296 s = (freeNext tm tr) := rfl
+theorem order297 (ls ep tm tr s) : orderInv ls ep tm tr 297 s = (freeNext tm tr) := rfl
+theorem order298 (ls ep tm tr s) : orderInv ls ep tm tr 298 s = (freeNext tm tr) := rfl
+theorem order299 (ls ep tm tr s) : orderInv ls ep tm tr 299 s = (freeNext tm tr) := rfl
+theorem order300 (ls ep tm tr s) : orderInv ls ep tm tr 300 s = (freeNext tm tr) := rfl
+theorem order301 (ls ep tm tr s) : orderInv ls ep tm tr 301 s = (freeNext tm tr) := rfl
+theorem order302 (ls ep tm tr s) : orderInv ls ep tm tr 302 s = (freeNext tm tr) := rfl
+theorem order303 (ls ep tm tr s) : orderInv ls ep tm tr 303 s = (freeNext tm tr) := rfl
+theorem order304 (ls ep tm tr s) : orderInv ls ep tm tr 304 s = (freeNext tm tr) := rfl
+theorem order305 (ls ep tm tr s) : orderInv ls ep tm tr 305 s = (freeNext tm tr) := rfl
+theorem order306 (ls ep tm tr s) : orderInv ls ep tm tr 306 s = (freeNext tm tr) := rfl
+theorem order307 (ls ep tm tr s) : orderInv ls ep tm tr 307 s = (freeNext tm tr) := rfl
+theorem order308 (ls ep tm tr s) : orderInv ls ep tm tr 308 s = (freeNext tm tr) := rfl
+theorem order309 (ls ep tm tr s) : orderInv ls ep tm tr 309 s = (freeNext tm tr) := rfl
+theorem order310 (ls ep tm tr s) : orderInv ls ep tm tr 310 s = (freeNext tm tr) := rfl
+theorem order311 (ls ep tm tr s) : orderInv ls ep tm tr 311 s = (freeNext tm tr) := rfl
+theorem order312 (ls ep tm tr s) : orderInv ls ep tm tr 312 s = (freeNext tm tr) := rfl
+theorem order313 (ls ep tm tr s) : orderInv ls ep tm tr 313 s = (freeNext tm tr) := rfl
+theorem order314 (ls ep tm tr s) : orderInv ls ep tm tr 314 s = (freeNext tm tr) := rfl
+theorem order315 (ls ep tm tr s) : orderInv ls ep tm tr 315 s = (freeNext tm tr) := rfl
+theorem order316 (ls ep tm tr s) : orderInv ls ep tm tr 316 s = (freeNext tm tr) := rfl
+theorem order317 (ls ep tm tr s) : orderInv ls ep tm tr 317 s = (freeNext tm tr) := rfl
+theorem order318 (ls ep tm tr s) : orderInv ls ep tm tr 318 s = (freeNext tm tr) := rfl
+theorem order319 (ls ep tm tr s) : orderInv ls ep tm tr 319 s = (freeNext tm tr) := rfl
+theorem order320 (ls ep tm tr s) : orderInv ls ep tm tr 320 s = (freeNext tm tr) := rfl
+theorem order321 (ls ep tm tr s) : orderInv ls ep tm tr 321 s = (freeNext tm tr) := rfl
+theorem order322 (ls ep tm tr s) : orderInv ls ep tm tr 322 s = (freeNext tm tr) := rfl
+theorem order323 (ls ep tm tr s) : orderInv ls ep tm tr 323 s = (freeNext tm tr) := rfl
+theorem sequence137 : Audit orderInv 137 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order137] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨138,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order138,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev,True.intro⟩
+theorem sequence138 : Audit orderInv 138 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order138] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1b03e1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨139,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order139,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence139 : Audit orderInv 139 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order139] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800802 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0040#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨140,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order140,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence140 : Audit orderInv 140 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order140] at prev
+  have f : fetch loopEnv s.pc = some 0x12800003 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movnW 0#2 0#16 3#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movnW] at h
+  cases h
+  refine ⟨141,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order141,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence141 : Audit orderInv 141 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order141] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨142,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order142,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence142 : Audit orderInv 142 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order142] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800105 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0008#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨143,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order143,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence143 : Audit orderInv 143 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order143] at prev
+  have f : fetch loopEnv s.pc = some 0xd28002c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0016#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨144,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order144,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence144 : Audit orderInv 144 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order144] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book144] at old
+  have ⟨b, top, tag⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨145,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order145]
+  have nr : (s.getX 8).toNat = 22 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence145 : Audit orderInv 145 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order145] at prev
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨146,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order146 ls ep tm tr _) prev
+theorem sequence146 : Audit orderInv 146 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order146] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffeed := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff7#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order137 ls ep tm tr _) prev
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨147,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order147 ls ep tm tr _) prev
+theorem sequence147 : Audit orderInv 147 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order147] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0003f6 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x16#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨148,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order148 ls ep tm tr _) prev
+theorem sequence148 : Audit orderInv 148 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order148] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800017 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order149 ls ep tm tr _) prev
+theorem sequence149 : Audit orderInv 149 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order149] at prev
+  have f : fetch loopEnv s.pc = some 0xeb1602ff := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x16#5 0x00#6 0x17#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨150,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order150 ls ep tm tr _) prev
+theorem sequence150 : Audit orderInv 150 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order150] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffe60 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff3#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨137,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order137 ls ep tm tr _) prev
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨151,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order151 ls ep tm tr _) prev
+theorem sequence151 : Audit orderInv 151 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order151] at prev
+  have f : fetch loopEnv s.pc = some 0xd37ef6eb := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ubfm 0x3e#6 0x3d#6 0x17#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl
+  simp only [exec_ubfm, masks, BitVec.reduceToNat, lsl2] at h
+  cases h
+  refine ⟨152,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order152 ls ep tm tr _) prev
+theorem sequence152 : Audit orderInv 152 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order152] at prev
+  have f : fetch loopEnv s.pc = some 0x9100096b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x002#12 0x0b#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨153,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order153 ls ep tm tr _) prev
+theorem sequence153 : Audit orderInv 153 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order153] at prev
+  have f : fetch loopEnv s.pc = some 0xb86b7b6a := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x0b#5 true 0x1b#5 0x0a#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨154,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order154 ls ep tm tr _) prev
+theorem sequence154 : Audit orderInv 154 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order154] at prev
+  have f : fetch loopEnv s.pc = some 0x910006f7 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x17#5 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨155,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order155 ls ep tm tr _) prev
+theorem sequence155 : Audit orderInv 155 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order155] at prev
+  have f : fetch loopEnv s.pc = some 0xeb14015f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x14#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨156,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order156 ls ep tm tr _) prev
+theorem sequence156 : Audit orderInv 156 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order156] at prev
+  have f : fetch loopEnv s.pc = some 0x54000e40 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00072#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨270,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order270 ls ep tm tr _) prev
+  cases h
+  refine ⟨157,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order157 ls ep tm tr _) prev
+theorem sequence157 : Audit orderInv 157 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order157] at prev
+  have f : fetch loopEnv s.pc = some 0xeb15014b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x15#5 0x00#6 0x0a#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨158,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order158 ls ep tm tr _) prev
+theorem sequence158 : Audit orderInv 158 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order158] at prev
+  have f : fetch loopEnv s.pc = some 0x7100217f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x008#12 0x0b#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨159,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order159 ls ep tm tr _) prev
+theorem sequence159 : Audit orderInv 159 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order159] at prev
+  have f : fetch loopEnv s.pc = some 0x54000823 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00041#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨224,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order224 ls ep tm tr _) prev
+  cases h
+  refine ⟨160,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order160 ls ep tm tr _) prev
+theorem sequence160 : Audit orderInv 160 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order160] at prev
+  have f : fetch loopEnv s.pc = some 0xeb19015f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨161,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order161 ls ep tm tr _) prev
+theorem sequence161 : Audit orderInv 161 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order161] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffe82 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff4#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  have untaken : ¬ conditionHolds 2#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨162,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order162 ls ep tm tr _) prev
+theorem sequence162 : Audit orderInv 162 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order162] at prev
+  have f : fetch loopEnv s.pc = some 0x8b0a134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0a#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨163,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order163 ls ep tm tr _) prev
+theorem sequence163 : Audit orderInv 163 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order163] at prev
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨164,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order164 ls ep tm tr _) prev
+theorem sequence164 : Audit orderInv 164 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order164] at prev
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨165,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order165 ls ep tm tr _) prev
+theorem sequence165 : Audit orderInv 165 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order165] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffe00 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff0#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  cases h
+  refine ⟨166,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order166 ls ep tm tr _) prev
+theorem sequence166 : Audit orderInv 166 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order166] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0a03fc := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x1c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨167,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order167 ls ep tm tr _) prev
+theorem sequence167 : Audit orderInv 167 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order167] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨168,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order168 ls ep tm tr _) prev
+theorem sequence168 : Audit orderInv 168 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order168] at prev
+  have f : fetch loopEnv s.pc = some 0x91400761 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm true 0x001#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨169,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order169 ls ep tm tr _) prev
+theorem sequence169 : Audit orderInv 169 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order169] at prev
+  have f : fetch loopEnv s.pc = some 0xd2820002 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x1000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨170,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order170 ls ep tm tr _) prev
+theorem sequence170 : Audit orderInv 170 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order170] at prev
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨171,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order171 ls ep tm tr _) prev
+theorem sequence171 : Audit orderInv 171 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order171] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book171] at old
+  have ⟨b, top, tag, member⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨172,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order172]
+  have ⟨o,n,start,run'⟩ := past
+  have ⟨call,ne,_⟩ := (clientDuties_proof ls ep tm o n tr s start run').2.1 pc
+  simp only [freeNext,snocTicking,snocAccepted,os.2.1,call]
+  cases ev.ret <;> first | refine ⟨rfl,True.intro⟩ | (simp only [neqBool ne,Bool.false_and]; refine ⟨True.intro,True.intro⟩)
+theorem sequence172 : Audit orderInv 172 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order172] at prev
+  have f : fetch loopEnv s.pc = some 0x91002c09 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x00b#12 0x00#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨173,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order173 ls ep tm tr _) prev
+theorem sequence173 : Audit orderInv 173 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order173] at prev
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨174,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order174 ls ep tm tr _) prev
+theorem sequence174 : Audit orderInv 174 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order174] at prev
+  have f : fetch loopEnv s.pc = some 0x54000520 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00029#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨215,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order215 ls ep tm tr _) prev
+  cases h
+  refine ⟨175,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order175 ls ep tm tr _) prev
+theorem sequence175 : Audit orderInv 175 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order175] at prev
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨176,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order176 ls ep tm tr _) prev
+theorem sequence176 : Audit orderInv 176 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order176] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffca0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffe5#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  cases h
+  refine ⟨177,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order177 ls ep tm tr _) prev
+theorem sequence177 : Audit orderInv 177 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order177] at prev
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨178,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order178 ls ep tm tr _) prev
+theorem sequence178 : Audit orderInv 178 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order178] at prev
+  have f : fetch loopEnv s.pc = some 0x540004ed := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00027#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order217 ls ep tm tr _) prev
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨179,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order179 ls ep tm tr _) prev
+theorem sequence179 : Audit orderInv 179 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order179] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨180,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order180 ls ep tm tr _) prev
+theorem sequence180 : Audit orderInv 180 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order180] at prev
+  have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨181,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order181 ls ep tm tr _) prev
+theorem sequence181 : Audit orderInv 181 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order181] at prev
+  have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨182,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order182 ls ep tm tr _) prev
+theorem sequence182 : Audit orderInv 182 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order182] at prev
+  have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨183,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order183 ls ep tm tr _) prev
+theorem sequence183 : Audit orderInv 183 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order183] at prev
+  have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  refine ⟨184,by decide +kernel,?_,Eq.mpr (order184 ls ep tm tr _) prev⟩
+  refine Eq.trans (bodyPC call) ?_; simp only [pc]; refine rfl
+theorem sequence184 : Audit orderInv 184 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order184] at prev
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨185,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order185 ls ep tm tr _) prev
+theorem sequence185 : Audit orderInv 185 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order185] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨186,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order186 ls ep tm tr _) prev
+theorem sequence186 : Audit orderInv 186 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order186] at prev
+  have f : fetch loopEnv s.pc = some 0xb869798d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨187,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order187 ls ep tm tr _) prev
+theorem sequence187 : Audit orderInv 187 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order187] at prev
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨188,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order188 ls ep tm tr _) prev
+theorem sequence188 : Audit orderInv 188 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order188] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffb20 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffd9#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  cases h
+  refine ⟨189,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order189 ls ep tm tr _) prev
+theorem sequence189 : Audit orderInv 189 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order189] at prev
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨190,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order190 ls ep tm tr _) prev
+theorem sequence190 : Audit orderInv 190 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order190] at prev
+  have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨204,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order204 ls ep tm tr _) prev
+  cases h
+  refine ⟨191,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order191 ls ep tm tr _) prev
+theorem sequence191 : Audit orderInv 191 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order191] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨192,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order192 ls ep tm tr _) prev
+theorem sequence192 : Audit orderInv 192 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order192] at prev
+  have f : fetch loopEnv s.pc = some 0x100020e1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .adr 0x0#2 0x00107#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨193,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order193 ls ep tm tr _) prev
+theorem sequence193 : Audit orderInv 193 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order193] at prev
+  have f : fetch loopEnv s.pc = some 0xd2803822 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x01c1#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨194,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order194 ls ep tm tr _) prev
+theorem sequence194 : Audit orderInv 194 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order194] at prev
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨195,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order195 ls ep tm tr _) prev
+theorem sequence195 : Audit orderInv 195 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order195] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨196,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order196 ls ep tm tr _) prev
+theorem sequence196 : Audit orderInv 196 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order196] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨197,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order197 ls ep tm tr _) prev
+theorem sequence197 : Audit orderInv 197 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order197] at prev
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨198,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order198 ls ep tm tr _) prev
+theorem sequence198 : Audit orderInv 198 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order198] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book198] at old
+  have ⟨b, top, tag, member⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨199,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order199]
+  have nr : (s.getX 8).toNat = 206 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence199 : Audit orderInv 199 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order199] at prev
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨200,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order200 ls ep tm tr _) prev
+theorem sequence200 : Audit orderInv 200 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order200] at prev
+  have f : fetch loopEnv s.pc = some 0x54000221 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00011#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order217 ls ep tm tr _) prev
+  cases h
+  refine ⟨201,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order201 ls ep tm tr _) prev
+theorem sequence201 : Audit orderInv 201 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order201] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨202,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order202 ls ep tm tr _) prev
+theorem sequence202 : Audit orderInv 202 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order202] at prev
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨203,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order203 ls ep tm tr _) prev
+theorem sequence203 : Audit orderInv 203 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order203] at prev
+  have f : fetch loopEnv s.pc = some 0x17ffffca := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffca#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order149 ls ep tm tr _) prev
+theorem sequence204 : Audit orderInv 204 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order204] at prev
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨205,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order205 ls ep tm tr _) prev
+theorem sequence205 : Audit orderInv 205 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order205] at prev
+  have f : fetch loopEnv s.pc = some 0x54000181 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000c#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨217,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order217 ls ep tm tr _) prev
+  cases h
+  refine ⟨206,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order206 ls ep tm tr _) prev
+theorem sequence206 : Audit orderInv 206 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order206] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨207,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order207 ls ep tm tr _) prev
+theorem sequence207 : Audit orderInv 207 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order207] at prev
+  have f : fetch loopEnv s.pc = some 0x10002d21 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .adr 0x0#2 0x00169#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨208,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order208 ls ep tm tr _) prev
+theorem sequence208 : Audit orderInv 208 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order208] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800ca2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0065#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨209,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order209 ls ep tm tr _) prev
+theorem sequence209 : Audit orderInv 209 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order209] at prev
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨210,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order210 ls ep tm tr _) prev
+theorem sequence210 : Audit orderInv 210 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order210] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨211,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order211 ls ep tm tr _) prev
+theorem sequence211 : Audit orderInv 211 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order211] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨212,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order212 ls ep tm tr _) prev
+theorem sequence212 : Audit orderInv 212 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order212] at prev
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨213,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order213 ls ep tm tr _) prev
+theorem sequence213 : Audit orderInv 213 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order213] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book213] at old
+  have ⟨b, top, tag, member⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨214,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order214]
+  have nr : (s.getX 8).toNat = 206 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence214 : Audit orderInv 214 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order214] at prev
+  have f : fetch loopEnv s.pc = some 0x14000003 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x0000003#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨217,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order217 ls ep tm tr _) prev
+theorem sequence215 : Audit orderInv 215 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order215] at prev
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨216,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order216 ls ep tm tr _) prev
+theorem sequence216 : Audit orderInv 216 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order216] at prev
+  have f : fetch loopEnv s.pc = some 0x54fff7a0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffbd#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  cases h
+  refine ⟨217,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order217 ls ep tm tr _) prev
+theorem sequence217 : Audit orderInv 217 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order217] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨218,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order218 ls ep tm tr _) prev
+theorem sequence218 : Audit orderInv 218 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order218] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨219,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order219 ls ep tm tr _) prev
+theorem sequence219 : Audit orderInv 219 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order219] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book219] at old
+  have ⟨b, top, tag, arg, member⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨220,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order220]
+  have nr : (s.getX 8).toNat = 57 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence220 : Audit orderInv 220 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order220] at prev
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨221,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order221 ls ep tm tr _) prev
+theorem sequence221 : Audit orderInv 221 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order221] at prev
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨222,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order222 ls ep tm tr _) prev
+theorem sequence222 : Audit orderInv 222 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order222] at prev
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨223,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order223 ls ep tm tr _) prev
+theorem sequence223 : Audit orderInv 223 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order223] at prev
+  have f : fetch loopEnv s.pc = some 0x17ffffb6 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffb6#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨149,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order149 ls ep tm tr _) prev
+theorem sequence224 : Audit orderInv 224 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order224] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0a03ef := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨225,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order225 ls ep tm tr _) prev
+theorem sequence225 : Audit orderInv 225 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order225] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800010 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order226 ls ep tm tr _) prev
+theorem sequence226 : Audit orderInv 226 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order226] at prev
+  have f : fetch loopEnv s.pc = some 0x7101021f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x040#12 0x10#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨227,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order227 ls ep tm tr _) prev
+theorem sequence227 : Audit orderInv 227 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order227] at prev
+  have f : fetch loopEnv s.pc = some 0x54fff640 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffb2#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  cases h
+  refine ⟨228,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order228 ls ep tm tr _) prev
+theorem sequence228 : Audit orderInv 228 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order228] at prev
+  have f : fetch loopEnv s.pc = some 0x91000610 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x10#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨229,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order229 ls ep tm tr _) prev
+theorem sequence229 : Audit orderInv 229 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order229] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0f03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨230,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order230 ls ep tm tr _) prev
+theorem sequence230 : Audit orderInv 230 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order230] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800001 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨231,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order231 ls ep tm tr _) prev
+theorem sequence231 : Audit orderInv 231 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order231] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800002 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨232,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order232 ls ep tm tr _) prev
+theorem sequence232 : Audit orderInv 232 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order232] at prev
+  have f : fetch loopEnv s.pc = some 0xd28024c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0126#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨233,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order233 ls ep tm tr _) prev
+theorem sequence233 : Audit orderInv 233 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order233] at prev
+  have f : fetch loopEnv s.pc = some 0xb8697b63 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨234,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order234 ls ep tm tr _) prev
+theorem sequence234 : Audit orderInv 234 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order234] at prev
+  have f : fetch loopEnv s.pc = some 0xd2801e48 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00f2#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨235,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order235 ls ep tm tr _) prev
+theorem sequence235 : Audit orderInv 235 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order235] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book235] at old
+  have ⟨b, top, tag⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨236,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order236]
+  refine acceptNext os tag (classifyTrap s trail water arena lit os.1) tm tr
+theorem sequence236 : Audit orderInv 236 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order236] at prev
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨237,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order237,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence237 : Audit orderInv 237 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order237] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book237] at old
+  have ⟨b, top, test⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54fff50b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffa8#19 0xb#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [order149,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine prev.1 (Eq.mp test ‹_›)
+  cases h
+  refine ⟨238,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order238,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev.2 (Int.le_of_not_gt (fun h ↦ ‹¬ conditionHolds 11#4 s.nzcv = true› (Eq.mpr test h)))
+theorem sequence238 : Audit orderInv 238 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order238] at prev
+  have f : fetch loopEnv s.pc = some 0xd294ff11 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0xa7f8#16 0x11#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨239,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order239,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev,rfl⟩
+theorem sequence239 : Audit orderInv 239 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order239] at prev
+  have f : fetch loopEnv s.pc = some 0xeb11031f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨240,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order240,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence240 : Audit orderInv 240 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order240] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book240] at old
+  have ⟨b, top, test⟩ := old
+  have f : fetch loopEnv s.pc = some 0x54000362 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0001b#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [order267,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine ⟨prev.1,Eq.mp test ‹_›⟩
+  cases h
+  refine ⟨241,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order241,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence241 : Audit orderInv 241 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order241] at prev
+  have f : fetch loopEnv s.pc = some 0x91010229 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x040#12 0x11#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨242,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order242,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.1,?_⟩
+  have e := prev.2
+  simp only [BitVec.toNat_add,BitVec.reduceToNat]; omega
+theorem sequence242 : Audit orderInv 242 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order242] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book242] at old
+  have ⟨b, top, room⟩ := old
+  have f : fetch loopEnv s.pc = some 0xeb09001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨243,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order243,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  have ⟨_,_,small,_⟩ := b
+  refine ⟨prev.1,?_⟩
+  simp only [cmp_cs,prev.2]; omega
+theorem sequence243 : Audit orderInv 243 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order243] at prev
+  have f : fetch loopEnv s.pc = some 0x54000302 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x00018#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨267,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [order267,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine False.elim (prev.2 ‹_›)
+  cases h
+  refine ⟨244,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order244,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev.1
+theorem sequence244 : Audit orderInv 244 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order244] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0003ee := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨245,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order245,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence245 : Audit orderInv 245 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order245] at prev
+  have f : fetch loopEnv s.pc = some 0xd28026c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0136#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨246,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order246,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence246 : Audit orderInv 246 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order246] at prev
+  have f : fetch loopEnv s.pc = some 0xb8297b6e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x1b#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨247,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order247,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence247 : Audit orderInv 247 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order247] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨248,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order248,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev,True.intro⟩
+theorem sequence248 : Audit orderInv 248 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order248] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800021 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0001#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨249,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order249,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence249 : Audit orderInv 249 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order249] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0e03e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨250,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order250,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence250 : Audit orderInv 250 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order250] at prev
+  have f : fetch loopEnv s.pc = some 0x91134363 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x4d0#12 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨251,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order251,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence251 : Audit orderInv 251 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order251] at prev
+  have f : fetch loopEnv s.pc = some 0xd28002a8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0015#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨252,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order252,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence252 : Audit orderInv 252 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order252] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book252] at old
+  have ⟨b, top, tag, room⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨253,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order253]
+  have nr : (s.getX 8).toNat = 21 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence253 : Audit orderInv 253 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order253] at prev
+  have f : fetch loopEnv s.pc = some 0x8b0e134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨254,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order254 ls ep tm tr _) prev
+theorem sequence254 : Audit orderInv 254 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order254] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800029 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0001#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨255,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order255 ls ep tm tr _) prev
+theorem sequence255 : Audit orderInv 255 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order255] at prev
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨256,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order256 ls ep tm tr _) prev
+theorem sequence256 : Audit orderInv 256 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order256] at prev
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨257,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order257 ls ep tm tr _) prev
+theorem sequence257 : Audit orderInv 257 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order257] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨258,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order258 ls ep tm tr _) prev
+theorem sequence258 : Audit orderInv 258 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order258] at prev
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨259,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order259 ls ep tm tr _) prev
+theorem sequence259 : Audit orderInv 259 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order259] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨260,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order260 ls ep tm tr _) prev
+theorem sequence260 : Audit orderInv 260 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order260] at prev
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨261,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order261 ls ep tm tr _) prev
+theorem sequence261 : Audit orderInv 261 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order261] at prev
+  have f : fetch loopEnv s.pc = some 0x91000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨262,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order262 ls ep tm tr _) prev
+theorem sequence262 : Audit orderInv 262 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order262] at prev
+  have f : fetch loopEnv s.pc = some 0x910005c9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0e#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨263,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order263 ls ep tm tr _) prev
+theorem sequence263 : Audit orderInv 263 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order263] at prev
+  have f : fetch loopEnv s.pc = some 0xeb19013f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨264,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order264 ls ep tm tr _) prev
+theorem sequence264 : Audit orderInv 264 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order264] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffb49 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffda#19 0x9#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨226,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order226 ls ep tm tr _) prev
+  cases h
+  refine ⟨265,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order265 ls ep tm tr _) prev
+theorem sequence265 : Audit orderInv 265 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order265] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0903f9 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨266,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order266 ls ep tm tr _) prev
+theorem sequence266 : Audit orderInv 266 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order266] at prev
+  have f : fetch loopEnv s.pc = some 0x17ffffd8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffd8#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order226 ls ep tm tr _) prev
+theorem sequence267 : Audit orderInv 267 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order267] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨268,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order268,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine prev
+theorem sequence268 : Audit orderInv 268 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order268] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book268] at old
+  have ⟨b, top, tag⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨269,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order269]
+  have nr : (s.getX 8).toNat = 57 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence269 : Audit orderInv 269 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order269] at prev
+  have f : fetch loopEnv s.pc = some 0x17ffffd5 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffd5#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨226,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order226 ls ep tm tr _) prev
+theorem sequence270 : Audit orderInv 270 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order270] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1403e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨271,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order271 ls ep tm tr _) prev
+theorem sequence271 : Audit orderInv 271 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order271] at prev
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨272,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order272 ls ep tm tr _) prev
+theorem sequence272 : Audit orderInv 272 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order272] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800102 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0008#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨273,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order273 ls ep tm tr _) prev
+theorem sequence273 : Audit orderInv 273 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order273] at prev
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨274,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order274 ls ep tm tr _) prev
+theorem sequence274 : Audit orderInv 274 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order274] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book274] at old
+  have ⟨b, top, tag⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨275,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order275]
+  have ⟨o,n,start,run'⟩ := past
+  refine timerResult os ((setupSurvives_proof ls ep tm n _ o tr s start.2.1 start.1.1 run').2.2 start.1.2.1 pc).1 tr
+theorem sequence275 : Audit orderInv 275 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order275] at prev
+  have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨276,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order276,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine clockNext (s := s) prev
+theorem sequence276 : Audit orderInv 276 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order276] at prev
+  have f : fetch loopEnv s.pc = some 0x54fff021 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ff81#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    simp only [order149,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+    refine ⟨Bool.eq_false_iff.mpr (fun h ↦ (prev.2.mp h) ‹_›),prev.1⟩
+  cases h
+  refine ⟨277,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  simp only [order277,setW_eq,getX_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]
+  refine ⟨prev.2.mpr ‹_›,prev.1⟩
+theorem sequence277 : Audit orderInv 277 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order277] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800000 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨278,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order278 ls ep tm tr _) prev
+theorem sequence278 : Audit orderInv 278 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order278] at prev
+  have f : fetch loopEnv s.pc = some 0x91104361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x410#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨279,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order279 ls ep tm tr _) prev
+theorem sequence279 : Audit orderInv 279 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order279] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800e28 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0071#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨280,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order280 ls ep tm tr _) prev
+theorem sequence280 : Audit orderInv 280 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order280] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book280] at old
+  have ⟨b, top, tag⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨281,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order281]
+  have nr : (s.getX 8).toNat = 113 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence281 : Audit orderInv 281 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order281] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1a03e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨282,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order282 ls ep tm tr _) prev
+theorem sequence282 : Audit orderInv 282 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order282] at prev
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨283,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order283 ls ep tm tr _) prev
+theorem sequence283 : Audit orderInv 283 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order283] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1903e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨284,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order284 ls ep tm tr _) prev
+theorem sequence284 : Audit orderInv 284 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order284] at prev
+  have f : fetch loopEnv s.pc = some 0x9400009d := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  refine ⟨285,by decide +kernel,?_,Eq.mpr (order285 ls ep tm tr _) prev⟩
+  refine Eq.trans (bodyPC call) ?_; simp only [pc]; refine rfl
+theorem sequence285 : Audit orderInv 285 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order285] at prev
+  have f : fetch loopEnv s.pc = some 0x91110360 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x440#12 0x1b#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨286,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order286 ls ep tm tr _) prev
+theorem sequence286 : Audit orderInv 286 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order286] at prev
+  have f : fetch loopEnv s.pc = some 0xf9420b61 := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  cases call
+  refine ⟨287,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order287 ls ep tm tr _) prev
+theorem sequence287 : Audit orderInv 287 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order287] at prev
+  have f : fetch loopEnv s.pc = some 0xd2802009 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0100#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨288,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order288 ls ep tm tr _) prev
+theorem sequence288 : Audit orderInv 288 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order288] at prev
+  have f : fetch loopEnv s.pc = some 0xb8697b62 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨289,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order289 ls ep tm tr _) prev
+theorem sequence289 : Audit orderInv 289 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order289] at prev
+  have f : fetch loopEnv s.pc = some 0x9400006f := by simp only [pc]; decide +kernel
+  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  refine ⟨290,by decide +kernel,?_,Eq.mpr (order290 ls ep tm tr _) prev⟩
+  refine Eq.trans (bodyPC call) ?_; simp only [pc]; refine rfl
+theorem sequence290 : Audit orderInv 290 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order290] at prev
+  have f : fetch loopEnv s.pc = some 0xd280000f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨291,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order291 ls ep tm tr _) prev
+theorem sequence291 : Audit orderInv 291 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order291] at prev
+  have f : fetch loopEnv s.pc = some 0xeb1901ff := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x19#5 0x00#6 0x0f#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨292,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order292 ls ep tm tr _) prev
+theorem sequence292 : Audit orderInv 292 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order292] at prev
+  have f : fetch loopEnv s.pc = some 0x54ffee20 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ff71#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨149,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order149 ls ep tm tr _) prev
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨293,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order293 ls ep tm tr _) prev
+theorem sequence293 : Audit orderInv 293 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order293] at prev
+  have water := cp.2.1.2.2.2.2.1
+  have f : fetch loopEnv s.pc = some 0x8b0f134c := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addShift 0x0f#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have bound := water.1
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨294,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order294 ls ep tm tr _) prev
+theorem sequence294 : Audit orderInv 294 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order294] at prev
+  have f : fetch loopEnv s.pc = some 0xaa0f03f0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨295,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order295 ls ep tm tr _) prev
+theorem sequence295 : Audit orderInv 295 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order295] at prev
+  have f : fetch loopEnv s.pc = some 0x910005ef := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨296,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order296 ls ep tm tr _) prev
+theorem sequence296 : Audit orderInv 296 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order296] at prev
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨297,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order297 ls ep tm tr _) prev
+theorem sequence297 : Audit orderInv 297 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order297] at prev
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨298,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order298 ls ep tm tr _) prev
+theorem sequence298 : Audit orderInv 298 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order298] at prev
+  have f : fetch loopEnv s.pc = some 0x54000140 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x0000a#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨308,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order308 ls ep tm tr _) prev
+  cases h
+  refine ⟨299,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order299 ls ep tm tr _) prev
+theorem sequence299 : Audit orderInv 299 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order299] at prev
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨300,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order300 ls ep tm tr _) prev
+theorem sequence300 : Audit orderInv 300 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order300] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffee1 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff7#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order291 ls ep tm tr _) prev
+  cases h
+  refine ⟨301,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order301 ls ep tm tr _) prev
+theorem sequence301 : Audit orderInv 301 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order301] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨302,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order302 ls ep tm tr _) prev
+theorem sequence302 : Audit orderInv 302 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order302] at prev
+  have f : fetch loopEnv s.pc = some 0xb869798e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .ldrW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨303,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order303 ls ep tm tr _) prev
+theorem sequence303 : Audit orderInv 303 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order303] at prev
+  have f : fetch loopEnv s.pc = some 0x910005ce := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x001#12 0x0e#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨304,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order304 ls ep tm tr _) prev
+theorem sequence304 : Audit orderInv 304 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order304] at prev
+  have f : fetch loopEnv s.pc = some 0xb829798e := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨305,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order305 ls ep tm tr _) prev
+theorem sequence305 : Audit orderInv 305 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order305] at prev
+  have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨306,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order306 ls ep tm tr _) prev
+theorem sequence306 : Audit orderInv 306 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order306] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffe23 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7fff1#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order291 ls ep tm tr _) prev
+  cases h
+  refine ⟨307,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order307 ls ep tm tr _) prev
+theorem sequence307 : Audit orderInv 307 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order307] at prev
+  have f : fetch loopEnv s.pc = some 0x1400000b := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x000000b#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨318,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order318 ls ep tm tr _) prev
+theorem sequence308 : Audit orderInv 308 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order308] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨309,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order309 ls ep tm tr _) prev
+theorem sequence309 : Audit orderInv 309 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order309] at prev
+  have f : fetch loopEnv s.pc = some 0x91110361 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .addImm false 0x440#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨310,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order310 ls ep tm tr _) prev
+theorem sequence310 : Audit orderInv 310 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order310] at prev
+  have f : fetch loopEnv s.pc = some 0xd28005e2 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x002f#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨311,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order311 ls ep tm tr _) prev
+theorem sequence311 : Audit orderInv 311 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order311] at prev
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨312,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order312 ls ep tm tr _) prev
+theorem sequence312 : Audit orderInv 312 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order312] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨313,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order313 ls ep tm tr _) prev
+theorem sequence313 : Audit orderInv 313 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order313] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨314,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order314 ls ep tm tr _) prev
+theorem sequence314 : Audit orderInv 314 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order314] at prev
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨315,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order315 ls ep tm tr _) prev
+theorem sequence315 : Audit orderInv 315 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order315] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book315] at old
+  have ⟨b, top, tag, member, ptr⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨316,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order316]
+  have nr : (s.getX 8).toNat = 206 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  split at c <;> simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence316 : Audit orderInv 316 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order316] at prev
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨317,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order317 ls ep tm tr _) prev
+theorem sequence317 : Audit orderInv 317 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order317] at prev
+  have f : fetch loopEnv s.pc = some 0x54fffcc0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .bCond 0x7ffe6#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨291,by decide +kernel,?_,?_⟩
+    · simp only [pc_set,setW_eq,pc]; refine rfl
+    refine Eq.mpr (order291 ls ep tm tr _) prev
+  cases h
+  refine ⟨318,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order318 ls ep tm tr _) prev
+theorem sequence318 : Audit orderInv 318 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order318] at prev
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨319,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order319 ls ep tm tr _) prev
+theorem sequence319 : Audit orderInv 319 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order319] at prev
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨320,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order320 ls ep tm tr _) prev
+theorem sequence320 : Audit orderInv 320 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order320] at prev
+  have ⟨past,ctx,inv,old,hist,members⟩ := cp
+  have ⟨table,arena,sp,lit,water,trail⟩ := ctx
+  simp only [book320] at old
+  have ⟨b, top, tag, arg, member, ptr⟩ := old
+  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨321,by decide +kernel,?_,?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl
+  simp only [order321]
+  have nr : (s.getX 8).toNat = 57 := tag
+  have c := os.2.1
+  simp only [request,nr] at c
+  simp only [freeNext,snocTicking,snocAccepted,c] <;> refine ⟨True.intro,True.intro⟩
+theorem sequence321 : Audit orderInv 321 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order321] at prev
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨322,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order322 ls ep tm tr _) prev
+theorem sequence322 : Audit orderInv 322 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order322] at prev
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨323,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order323 ls ep tm tr _) prev
+theorem sequence323 : Audit orderInv 323 := by
+  refine fun ls ep tm tr s pc cp prev ↦ ?_
+  simp only [order323] at prev
+  have f : fetch loopEnv s.pc = some 0x17ffffe0 := by simp only [pc]; decide +kernel
+  refine hopCPU (i := .b 0x3ffffe0#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨291,by decide +kernel,?_,?_⟩
+  · simp only [pc_set,setW_eq,pc]; refine rfl
+  refine Eq.mpr (order291 ls ep tm tr _) prev
+
+theorem sequences137to148 : interval (Audit orderInv) 137 148 :=
+  unionInterval (unitInterval sequence137)
+    (unionInterval (unitInterval sequence138)
+    (unionInterval (unitInterval sequence139)
+    (unionInterval (unitInterval sequence140)
+    (unionInterval (unitInterval sequence141)
+    (unionInterval (unitInterval sequence142)
+    (unionInterval (unitInterval sequence143)
+    (unionInterval (unitInterval sequence144)
+    (unionInterval (unitInterval sequence145)
+    (unionInterval (unitInterval sequence146)
+    (unitInterval sequence147))))))))))
+
+theorem sequences148to160 : interval (Audit orderInv) 148 160 :=
+  unionInterval (unitInterval sequence148)
+    (unionInterval (unitInterval sequence149)
+    (unionInterval (unitInterval sequence150)
+    (unionInterval (unitInterval sequence151)
+    (unionInterval (unitInterval sequence152)
+    (unionInterval (unitInterval sequence153)
+    (unionInterval (unitInterval sequence154)
+    (unionInterval (unitInterval sequence155)
+    (unionInterval (unitInterval sequence156)
+    (unionInterval (unitInterval sequence157)
+    (unionInterval (unitInterval sequence158)
+    (unitInterval sequence159)))))))))))
+
+theorem sequences137to160 : interval (Audit orderInv) 137 160 :=
+  unionInterval sequences137to148 sequences148to160
+
+theorem sequences160to171 : interval (Audit orderInv) 160 171 :=
+  unionInterval (unitInterval sequence160)
+    (unionInterval (unitInterval sequence161)
+    (unionInterval (unitInterval sequence162)
+    (unionInterval (unitInterval sequence163)
+    (unionInterval (unitInterval sequence164)
+    (unionInterval (unitInterval sequence165)
+    (unionInterval (unitInterval sequence166)
+    (unionInterval (unitInterval sequence167)
+    (unionInterval (unitInterval sequence168)
+    (unionInterval (unitInterval sequence169)
+    (unitInterval sequence170))))))))))
+
+theorem sequences171to183 : interval (Audit orderInv) 171 183 :=
+  unionInterval (unitInterval sequence171)
+    (unionInterval (unitInterval sequence172)
+    (unionInterval (unitInterval sequence173)
+    (unionInterval (unitInterval sequence174)
+    (unionInterval (unitInterval sequence175)
+    (unionInterval (unitInterval sequence176)
+    (unionInterval (unitInterval sequence177)
+    (unionInterval (unitInterval sequence178)
+    (unionInterval (unitInterval sequence179)
+    (unionInterval (unitInterval sequence180)
+    (unionInterval (unitInterval sequence181)
+    (unitInterval sequence182)))))))))))
+
+theorem sequences160to183 : interval (Audit orderInv) 160 183 :=
+  unionInterval sequences160to171 sequences171to183
+
+theorem sequences137to183 : interval (Audit orderInv) 137 183 :=
+  unionInterval sequences137to160 sequences160to183
+
+theorem sequences183to194 : interval (Audit orderInv) 183 194 :=
+  unionInterval (unitInterval sequence183)
+    (unionInterval (unitInterval sequence184)
+    (unionInterval (unitInterval sequence185)
+    (unionInterval (unitInterval sequence186)
+    (unionInterval (unitInterval sequence187)
+    (unionInterval (unitInterval sequence188)
+    (unionInterval (unitInterval sequence189)
+    (unionInterval (unitInterval sequence190)
+    (unionInterval (unitInterval sequence191)
+    (unionInterval (unitInterval sequence192)
+    (unitInterval sequence193))))))))))
+
+theorem sequences194to206 : interval (Audit orderInv) 194 206 :=
+  unionInterval (unitInterval sequence194)
+    (unionInterval (unitInterval sequence195)
+    (unionInterval (unitInterval sequence196)
+    (unionInterval (unitInterval sequence197)
+    (unionInterval (unitInterval sequence198)
+    (unionInterval (unitInterval sequence199)
+    (unionInterval (unitInterval sequence200)
+    (unionInterval (unitInterval sequence201)
+    (unionInterval (unitInterval sequence202)
+    (unionInterval (unitInterval sequence203)
+    (unionInterval (unitInterval sequence204)
+    (unitInterval sequence205)))))))))))
+
+theorem sequences183to206 : interval (Audit orderInv) 183 206 :=
+  unionInterval sequences183to194 sequences194to206
+
+theorem sequences206to218 : interval (Audit orderInv) 206 218 :=
+  unionInterval (unitInterval sequence206)
+    (unionInterval (unitInterval sequence207)
+    (unionInterval (unitInterval sequence208)
+    (unionInterval (unitInterval sequence209)
+    (unionInterval (unitInterval sequence210)
+    (unionInterval (unitInterval sequence211)
+    (unionInterval (unitInterval sequence212)
+    (unionInterval (unitInterval sequence213)
+    (unionInterval (unitInterval sequence214)
+    (unionInterval (unitInterval sequence215)
+    (unionInterval (unitInterval sequence216)
+    (unitInterval sequence217)))))))))))
+
+theorem sequences218to230 : interval (Audit orderInv) 218 230 :=
+  unionInterval (unitInterval sequence218)
+    (unionInterval (unitInterval sequence219)
+    (unionInterval (unitInterval sequence220)
+    (unionInterval (unitInterval sequence221)
+    (unionInterval (unitInterval sequence222)
+    (unionInterval (unitInterval sequence223)
+    (unionInterval (unitInterval sequence224)
+    (unionInterval (unitInterval sequence225)
+    (unionInterval (unitInterval sequence226)
+    (unionInterval (unitInterval sequence227)
+    (unionInterval (unitInterval sequence228)
+    (unitInterval sequence229)))))))))))
+
+theorem sequences206to230 : interval (Audit orderInv) 206 230 :=
+  unionInterval sequences206to218 sequences218to230
+
+theorem sequences183to230 : interval (Audit orderInv) 183 230 :=
+  unionInterval sequences183to206 sequences206to230
+
+theorem sequences137to230 : interval (Audit orderInv) 137 230 :=
+  unionInterval sequences137to183 sequences183to230
+
+theorem sequences230to241 : interval (Audit orderInv) 230 241 :=
+  unionInterval (unitInterval sequence230)
+    (unionInterval (unitInterval sequence231)
+    (unionInterval (unitInterval sequence232)
+    (unionInterval (unitInterval sequence233)
+    (unionInterval (unitInterval sequence234)
+    (unionInterval (unitInterval sequence235)
+    (unionInterval (unitInterval sequence236)
+    (unionInterval (unitInterval sequence237)
+    (unionInterval (unitInterval sequence238)
+    (unionInterval (unitInterval sequence239)
+    (unitInterval sequence240))))))))))
+
+theorem sequences241to253 : interval (Audit orderInv) 241 253 :=
+  unionInterval (unitInterval sequence241)
+    (unionInterval (unitInterval sequence242)
+    (unionInterval (unitInterval sequence243)
+    (unionInterval (unitInterval sequence244)
+    (unionInterval (unitInterval sequence245)
+    (unionInterval (unitInterval sequence246)
+    (unionInterval (unitInterval sequence247)
+    (unionInterval (unitInterval sequence248)
+    (unionInterval (unitInterval sequence249)
+    (unionInterval (unitInterval sequence250)
+    (unionInterval (unitInterval sequence251)
+    (unitInterval sequence252)))))))))))
+
+theorem sequences230to253 : interval (Audit orderInv) 230 253 :=
+  unionInterval sequences230to241 sequences241to253
+
+theorem sequences253to265 : interval (Audit orderInv) 253 265 :=
+  unionInterval (unitInterval sequence253)
+    (unionInterval (unitInterval sequence254)
+    (unionInterval (unitInterval sequence255)
+    (unionInterval (unitInterval sequence256)
+    (unionInterval (unitInterval sequence257)
+    (unionInterval (unitInterval sequence258)
+    (unionInterval (unitInterval sequence259)
+    (unionInterval (unitInterval sequence260)
+    (unionInterval (unitInterval sequence261)
+    (unionInterval (unitInterval sequence262)
+    (unionInterval (unitInterval sequence263)
+    (unitInterval sequence264)))))))))))
+
+theorem sequences265to277 : interval (Audit orderInv) 265 277 :=
+  unionInterval (unitInterval sequence265)
+    (unionInterval (unitInterval sequence266)
+    (unionInterval (unitInterval sequence267)
+    (unionInterval (unitInterval sequence268)
+    (unionInterval (unitInterval sequence269)
+    (unionInterval (unitInterval sequence270)
+    (unionInterval (unitInterval sequence271)
+    (unionInterval (unitInterval sequence272)
+    (unionInterval (unitInterval sequence273)
+    (unionInterval (unitInterval sequence274)
+    (unionInterval (unitInterval sequence275)
+    (unitInterval sequence276)))))))))))
+
+theorem sequences253to277 : interval (Audit orderInv) 253 277 :=
+  unionInterval sequences253to265 sequences265to277
+
+theorem sequences230to277 : interval (Audit orderInv) 230 277 :=
+  unionInterval sequences230to253 sequences253to277
+
+theorem sequences277to288 : interval (Audit orderInv) 277 288 :=
+  unionInterval (unitInterval sequence277)
+    (unionInterval (unitInterval sequence278)
+    (unionInterval (unitInterval sequence279)
+    (unionInterval (unitInterval sequence280)
+    (unionInterval (unitInterval sequence281)
+    (unionInterval (unitInterval sequence282)
+    (unionInterval (unitInterval sequence283)
+    (unionInterval (unitInterval sequence284)
+    (unionInterval (unitInterval sequence285)
+    (unionInterval (unitInterval sequence286)
+    (unitInterval sequence287))))))))))
+
+theorem sequences288to300 : interval (Audit orderInv) 288 300 :=
+  unionInterval (unitInterval sequence288)
+    (unionInterval (unitInterval sequence289)
+    (unionInterval (unitInterval sequence290)
+    (unionInterval (unitInterval sequence291)
+    (unionInterval (unitInterval sequence292)
+    (unionInterval (unitInterval sequence293)
+    (unionInterval (unitInterval sequence294)
+    (unionInterval (unitInterval sequence295)
+    (unionInterval (unitInterval sequence296)
+    (unionInterval (unitInterval sequence297)
+    (unionInterval (unitInterval sequence298)
+    (unitInterval sequence299)))))))))))
+
+theorem sequences277to300 : interval (Audit orderInv) 277 300 :=
+  unionInterval sequences277to288 sequences288to300
+
+theorem sequences300to312 : interval (Audit orderInv) 300 312 :=
+  unionInterval (unitInterval sequence300)
+    (unionInterval (unitInterval sequence301)
+    (unionInterval (unitInterval sequence302)
+    (unionInterval (unitInterval sequence303)
+    (unionInterval (unitInterval sequence304)
+    (unionInterval (unitInterval sequence305)
+    (unionInterval (unitInterval sequence306)
+    (unionInterval (unitInterval sequence307)
+    (unionInterval (unitInterval sequence308)
+    (unionInterval (unitInterval sequence309)
+    (unionInterval (unitInterval sequence310)
+    (unitInterval sequence311)))))))))))
+
+theorem sequences312to324 : interval (Audit orderInv) 312 324 :=
+  unionInterval (unitInterval sequence312)
+    (unionInterval (unitInterval sequence313)
+    (unionInterval (unitInterval sequence314)
+    (unionInterval (unitInterval sequence315)
+    (unionInterval (unitInterval sequence316)
+    (unionInterval (unitInterval sequence317)
+    (unionInterval (unitInterval sequence318)
+    (unionInterval (unitInterval sequence319)
+    (unionInterval (unitInterval sequence320)
+    (unionInterval (unitInterval sequence321)
+    (unionInterval (unitInterval sequence322)
+    (unitInterval sequence323)))))))))))
+
+theorem sequences300to324 : interval (Audit orderInv) 300 324 :=
+  unionInterval sequences300to312 sequences312to324
+
+theorem sequences277to324 : interval (Audit orderInv) 277 324 :=
+  unionInterval sequences277to300 sequences300to324
+
+theorem sequences230to324 : interval (Audit orderInv) 230 324 :=
+  unionInterval sequences230to277 sequences277to324
+
+theorem sequences137to324 : interval (Audit orderInv) 137 324 :=
+  unionInterval sequences137to230 sequences230to324
+
+theorem orderFound {ls ep tm tr s} (seen : Past ls ep tm tr s) : Located (orderInv ls ep tm tr) s :=
+  audited sequences137to324 (fun _ _ _ _ _ ↦ by simp only [order137]; refine ⟨rfl,rfl⟩) seen
+
+theorem immediateDuties_proof : immediateDuties := by
+  refine fun ls ep tm s n tr t start run' trap ↦ ?_
+  have seen : Past ls ep tm tr t := ⟨s,n,start,run'⟩
+  have loc := orderFound seen
+  have idle : t.pc ≠ pcAt 280 → t.pc ≠ pcAt 252 → t.pc ≠ pcAt 268 → freeNext tm tr := by
+    refine fun nc na no ↦ ?_
+    have sites := (checkedFetch trap).1.1
+    simp only [trailCheck,Bool.and_eq_true] at sites
+    have atSite := sites.2
+    have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+    simp only [test,Bool.not_true,Bool.false_or,trapBlocks,List.any_cons,List.any_nil,
+      Bool.or_false,Bool.or_eq_true,beq_iff_eq] at atSite
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order144] at v
+      refine v.1
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order171] at v
+      refine v
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order198] at v
+      refine v
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order213] at v
+      refine v
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order219] at v
+      refine v
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order235] at v
+      refine v
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · refine False.elim (na pc)
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · refine False.elim (no pc)
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order274] at v
+      refine v
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · refine False.elim (nc pc)
+    refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+    · have v := locate loc pc (by omega)
+      simp only [order315] at v
+      refine v
+    have pc := atSite
+    · have v := locate loc pc (by omega)
+      simp only [order320] at v
+      refine v
+
+  have a : t.pc = pcAt 252 → newFd tm tr (t.getX 14#5).toNat ∧ t.getX 0#5 = t.getX 19#5 :=
+    fun pc ↦ locate loc pc (by omega)
+  have b : t.pc = pcAt 268 → newFd tm tr (t.getX 0#5).toNat ∧ 43000 ≤ (t.getX 24#5).toNat :=
+    fun pc ↦ locate loc pc (by omega)
+  have c : t.pc = pcAt 280 → ticking tm tr = true := fun pc ↦ (locate loc pc (by omega)).1
+  have noNew : t.pc = pcAt 280 → justAccepted tr = none := fun pc ↦ (locate loc pc (by omega)).2
+  refine ⟨fun pc ↦ ?_,fun pc ↦ ?_,⟨fun tick ↦ ?_,c⟩,⟨fun new ↦ ?_,fun sites ↦ ?_⟩,fun sites ↦ ?_⟩
+  · have v := locate loc pc (by omega)
+    simp only [order144] at v
+    refine readyWait seen pc v.1 v.2
+  · refine ⟨((setupSurvives_proof ls ep tm n _ s tr t start.2.1 start.1.1 run').2.2 start.1.2.1 pc).1,
+      (exactScan_proof ls ep tm s n tr t start run').2 (.inr pc)⟩
+  · refine Decidable.byContradiction fun nc ↦ ?_
+    have na : t.pc ≠ pcAt 252 := fun p ↦ by cases tick.symm.trans (a p).1.1
+    have no : t.pc ≠ pcAt 268 := fun p ↦ by cases tick.symm.trans (b p).1.1
+    cases tick.symm.trans (idle nc na no).1
+  · refine Decidable.byContradiction fun neither ↦ ?_
+    have nc : t.pc ≠ pcAt 280 := fun p ↦ by simp only [noNew p] at new; cases new
+    have free := idle nc (fun p ↦ neither (.inl p)) (fun p ↦ neither (.inr p))
+    simp only [free.2] at new; cases new
+  · refine sites.elim (fun pc ↦ ?_) (fun pc ↦ ?_)
+    · simp only [(a pc).1.2]; refine rfl
+    · simp only [(b pc).1.2]; refine rfl
+  · refine sites.elim (fun pc ↦ ?_) (fun other ↦ other.elim
+      (fun pc ↦ addNow seen pc trap (a pc).1 (a pc).2)
+      (fun pc ↦ overflowNow seen pc (b pc).1 (b pc).2))
+    have ctx := (recover seen pc (by omega)).2.1
+    have ⟨_,_,_,_,nr,clock,_⟩ :=
+      blockAt (start := 277) (n := 3) ctx.2.2.2.2.2 pc (by decide +kernel) (by decide +kernel) clockArgs_proof
+    have call : request t = .clockGettime := by simp only [request,nr,clock]; refine rfl
+    refine fun _ ↦ ?_
+    simp only [allowed,c pc,call,↓reduceIte]

@@ -291,6 +291,8 @@ def proof(words):
     out.extend(loop_trace.generate(words, a64_insts.decode))
     out.append((PKG / "laws/loop_duties.lean").read_text().rstrip())
     out.append((PKG / "laws/loop_wire.lean").read_text().rstrip())
+    out.append((PKG / "laws/loop_order.lean").read_text().rstrip())
+    out.extend(loop_trace.order_rows(words, a64_insts.decode))
     out.append("")
     return "\n".join(out)
 

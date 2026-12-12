@@ -836,3 +836,13 @@ def generationWire : Prop :=
   ∀ ls ep tm s n tr t, traceStart ls ep tm s →
     prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
     kernelOk (ls ++ [ep,tm]) tr = true ∧ ∀ f, Wire ls ep tm tr f
+
+def immediateDuties : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t → atTrap t →
+    (t.pc = pcAt 144 → request t = .epollWait ep E ∧ busy 43000 ls ep tm tr = false) ∧
+    (t.pc = pcAt 274 → request t = .read tm 8 ∧ ∀ f, owesChunk tr f = false) ∧
+    (ticking tm tr = true ↔ t.pc = pcAt 280) ∧
+    ((justAccepted tr).isSome = true ↔ t.pc = pcAt 252 ∨ t.pc = pcAt 268) ∧
+    (t.pc = pcAt 280 ∨ t.pc = pcAt 252 ∨ t.pc = pcAt 268 →
+      ∀ r, allowed 43000 exact ls ep tm tr ⟨request t,r⟩ = true)
