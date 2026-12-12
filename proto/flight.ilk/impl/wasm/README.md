@@ -238,9 +238,49 @@ page count after each call, concatenation and exhaustion. They include 4,088/4,0
 and 8,185/8,186 at `prepare` transitions, and 20,000 children with large chunks. For a
 single piece of `undefined` literals, the last reservation at 6,772 children reaches
 15 bytes below the four-page end (cache refresh); at 6,773 it exceeds the end by 14 bytes
-(growth). Node observes page counts, not the cache itself. All four controls still require
+(growth). Node observes page counts, not the cache itself. The four earlier controls require
 specific Lean rejections. No model or trusted byte-extraction change. Reused instances,
 nesting, strings and numbers remain outside the stream theorem. No general encoder verdict.
+
+## Checked string segments and examples
+
+[Quote.lean](../../ref/wasm/Quote.lean) uses function 8 (`$textrow`) and function 9
+(`$quote`, 500 bytes at offset 1723). The [driver](../../ref/wasm/prove.py) checks signatures
+and locals, extracts active data at `[256,512)` in segment order and records the body hashes.
+Lean checks the decoded prefixes against instruction lists, keeping the actual remaining
+instructions. The standalone examples invoke the decoded body directly.
+
+**Symbolic segments.** `Quote.enterQuote` starts in `next` at PC 137, tag 4, depth zero,
+with a valid cached limit, at most 65,536 pages and `pos + 6*len + 120 ≤ 2^32`.
+For `len < 1024` bytes, it composes `Flat.stringReserve`, the offset load, the early
+`$textrow` return and the leading-dollar test through `call 9` in `68 + ensureCost` steps.
+It assumes the offset field and the first source byte are readable, even at length zero
+because the checked code loads that byte unconditionally. The source uses Wasm i32
+addition; this segment alone does not establish that it denotes the intended heap slice.
+
+With an arbitrary continuation, `Quote.beginLoop` checks the opening two-byte store
+(`"` and `$`) and cursor arithmetic in 15 steps. `Quote.cutover` proves the next six
+steps select PC 69 for fewer than 16 bytes, PC 21 otherwise, for ordered cursors with
+distance below `2^31` (signed comparison). `Quote.speculative` checks six more steps
+to PC 27 given readable and writable 16-byte ranges: the entire vector is copied before
+any escape test. These are separate segments, not yet a loop invariant.
+
+**Finite evidence against the [draft laws](../../laws/_flight.ilk.lean).** Kernel reduction
+compares every returned byte, end pointer and ordered store address/width with `Flight.quote`
+and explicit logs at fixed addresses. Cases include all single ASCII bytes, both sides of
+`ED 9F BF` / `ED A0 80`, lengths 15/16/17, a backslash first encountered in each SIMD lane,
+and `ED BF BF` starting in lane 15. Four well-formed examples additionally check
+`prepare`, upload, `start(4096)`, `next`, `out` and final zero against `Flight.encode`:
+empty, dollar then quote, the split surrogate, and an object sharing the dollar/quote
+slice between key and value. The object log includes the traversal stack stores.
+
+The [receipt](../../ref/results/wasm-lit.json) includes 48 Node streams at chunks 1 and
+`0xffffffff`, probing UTF-16 counts, the 1024/3072-byte shortcuts and lone surrogates.
+Changing the 1024 shortcut to 1025 fails in Node. Lean rejects byte 2048 changing the
+escape prefix and byte 1759 raising the SIMD threshold to 17. The latter still emits
+correct bytes but replaces the block store with scalar stores; both changed observations
+are checked separately. No general string-stream verdict: mask/ctz, arbitrary scalar
+escapes, source preservation, text classification and resumption still need composition.
 
 ## Design
 

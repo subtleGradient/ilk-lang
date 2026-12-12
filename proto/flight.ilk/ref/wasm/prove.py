@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, fixed roots, flat-array streams and negative controls. See impl/wasm/README.md."""
+"""Replay $lit, fixed roots, flat arrays, quoting and controls. See impl/wasm/README.md."""
 import argparse
 import json
 from pathlib import Path
@@ -104,20 +104,22 @@ def callers(module):
             "start": function(module, 1, ("i32",), ("i32",), ("i32",)),
             "out": function(module, 2, (), ("i32",), ()),
             "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
-            "next": function(module, 5, (), ("i32",), ("i32",) * 8)}
+            "next": function(module, 5, (), ("i32",), ("i32",) * 8),
+            "textrow": function(module, 8, ("i32",) * 2, ("i32",), ("i32",) * 4 + ("v128", "i32")),
+            "quote": function(module, 9, ("i32",) * 4, ("i32",), ("i32",) * 4 + ("v128", "i32"))}
 
 
 def wat(text):
     return bytes(wasmgate.mclist.fmt_text("<ilk-mc>\n" + text, LISTING, "wasm")[1].words)
 
 
-def literals(module):
+def literals(module, first=288, stop_at=347):
     # Active segments are applied in order. Refuse a different instantiation
     # contract rather than trusting a particular segment index or disjointness.
     m = wasm.decode(module)
     if len(m.of("memory")) != 1 or m.of("start"):
         raise ValueError("expected one memory and no start function")
-    table = bytearray(59)
+    table = bytearray(stop_at - first)
     for segment in m.of("data"):
         mode, _, expr, data = segment.v
         if mode != 0 or len(expr) != 1 or expr[0].op.name != "i32.const":
@@ -126,9 +128,9 @@ def literals(module):
         stop = start + len(data)
         if stop > m.of("memory")[0].v[0] * 65536:
             raise ValueError("segment out of bounds")
-        lo, hi = max(288, start), min(347, stop)
+        lo, hi = max(first, start), min(stop_at, stop)
         if lo < hi:
-            table[lo - 288:hi - 288] = data[lo - start:hi - start]
+            table[lo - first:hi - first] = data[lo - start:hi - start]
     return table
 
 
@@ -294,6 +296,114 @@ def array_cases(original):
     return cases
 
 
+def string_cases(original):
+    # Values, not keys. Count JS units independently of the encoded byte length.
+    cases = [("A", n) for n in (0, 15, 16, 17, 1023, 1024, 1025)]
+    cases += [(c, n) for c in ("€", "😀") for n in (511, 512, 1023, 1024)]
+    cases += [("ed", n) for n in (15, 1023, 3068, 3069, 11000)]
+    cases += [('$"\\\n\x1f', 3), ("3072-edge", 2), ("3072-edge", 3), ("3072-edge", 4)]
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const results = [];
+      for (const [c, n] of JSON.parse(process.argv[1])) {
+        const lone = c === 'ed';
+        const str = lone ? 'A'.repeat(n) + '\ud800' :
+                    c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
+        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from([237,160,128])])
+                           : Buffer.from(str);
+        const text = !lone && str.length >= 1024;
+        const expected = text ? `1:T${bytes.length.toString(16)},${str}0:"$1"\n`
+                              : '0:' + JSON.stringify((str.startsWith('$') ? '$' : '') + str) + '\n';
+        for (const chunk of [1, 0xffffffff]) {
+          const {prepare,start,next,out,memory} = new WebAssembly.Instance(m).exports;
+          const a = prepare(32+bytes.length);
+          const v = new DataView(memory.buffer,a);
+          v.setUint32(0,0x31544c46,true);
+          v.setUint32(4,1,true);
+          v.setUint32(8,bytes.length,true);
+          v.setUint8(16,4);
+          v.setUint32(20,bytes.length,true);
+          new Uint8Array(memory.buffer,a+32,bytes.length).set(bytes);
+          if (start(chunk)) throw Error('start');
+          const pieces = [];
+          for (let i=0;i<4;++i) {
+            const len = next();
+            if (!len) break;
+            pieces.push(Buffer.from(new Uint8Array(memory.buffer,out(),len)));
+          }
+          if (pieces.length === 4) throw Error('no zero');
+          results.push([bytes.length,str.length,chunk,pieces.map(p=>p.length),
+                        Buffer.concat(pieces).equals(Buffer.from(expected))]);
+        }
+      }
+      console.log(JSON.stringify(results));
+    """
+    def run(data, inputs):
+        return json.loads(subprocess.check_output(
+            ["node", "-e", probe, json.dumps(inputs)], input=data))
+
+    rows = run(original, cases)
+    if len(rows) != 2 * len(cases) or not all(r[-1] for r in rows):
+        raise ValueError(f"string mismatch: {[r for r in rows if not r[-1]]}")
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i32.lt_u (local.get $len) (i32.const 1024))"
+    if source.count(old) != 1:
+        raise ValueError(old)
+    mutant = wat(source.replace(old, old.replace("1024", "1025")))
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    start, code = callers(original)["textrow"]
+    changed = run(mutant, [("A", 1024)])
+    if not start <= off < start + len(code) or any(r[-1] for r in changed):
+        raise ValueError("expected textrow threshold mismatch")
+    return {"cases": cases, "columns": ["bytes", "units", "chunk", "pieces", "exact"], "rows": rows,
+            "node_mutant": {"sha256": labels.sha(mutant), "offset": off,
+                            "edit": "byte shortcut 1024 -> 1025", "rows": changed}}
+
+
+def quote_controls(original, quoting, subset):
+    # Replay only the named witness, and prove the changed observation too.
+    source = LISTING.with_name("encode.wat").read_text()
+    cases = [
+        ("shortEscape", "(i32.or (i32.const 92) (i32.shl (local.get $e)", "92", "93",
+         "check [34] false [(0,2),(1,2),(3,1)] 100 [34,93,34,34]"),
+        ("block16", "(i32.ge_s (i32.sub (local.get $end) (local.get $src)) (i32.const 16))",
+         "16", "17", "check (List.replicate 16 65) false "
+         "((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900"),
+    ]
+    results = []
+    for name, old, a, b, observation in cases:
+        if source.count(old) != 1:
+            raise ValueError(old)
+        data = wat(source.replace(old, old.replace(a, b)))
+        off, = (i for i, (x, y) in enumerate(zip(original, data, strict=True)) if x != y)
+        start, code = callers(data)["quote"]
+        if not start <= off < start + len(code):
+            raise ValueError("expected one changed byte in quote")
+        witness, = (line for line in quoting.splitlines() if line.startswith(f"theorem {name} "))
+        src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
+               + f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
+               + f"def quoteBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
+               + "namespace Lit\nabbrev Word := BitVec 32\nend Lit\n"
+               + quoting.split("theorem empty")[0]
+               + f"theorem changed : {observation} = true := by decide +kernel\n")
+        line = src.count("\n") + 1
+        src += witness + "\nend Quote\n"
+        findings = subset_gate.check_source(src, "pkg", subset)
+        if findings:
+            raise ValueError(str(findings))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "QuoteCheck.lean"
+            path.write_text(src)
+            p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if p.returncode != 1 or p.stdout.count("error:") != 1 or not re.search(
+                rf"QuoteCheck\.lean:{line}:\d+: error: .*decide.*false", p.stdout, re.S):
+            raise RuntimeError(f"expected Quote.{name} rejection: " + p.stdout[:1000])
+        results.append({"sha256": labels.sha(data), "offset": off, "edit": f"{a} -> {b}",
+                        "observed": observation, "rejected": "Quote." + name})
+    return results
+
+
 def wrong_count(original):
     source = LISTING.with_name("encode.wat").read_text()
     old = "(i32.sub (i32.load (local.get $top)) (i32.const 1))"
@@ -334,7 +444,7 @@ def wrong_count(original):
 
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-              HERE / "Flat.lean", HERE / "Array.lean", PKG / "laws/_flight.ilk.lean",
+              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -358,6 +468,7 @@ def main():
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
     arrays = array_cases(module)
+    strings = string_cases(module)
     subset = subset_gate.load_subset()
     findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
     if findings:
@@ -373,6 +484,9 @@ def main():
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
+    quoting = (HERE / "Quote.lean").read_text()
+    quote_mutants = quote_controls(module, quoting, subset)
+    quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
@@ -391,6 +505,10 @@ def main():
                 if data in (module, count):
                     src += "\n" + flat
                     audited += flat_names
+                if data == module:
+                    src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
+                    src += quoting
+                    audited += quote_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
@@ -405,7 +523,7 @@ def main():
             findings = subset_gate.audit_axioms(p.stdout, audited, subset)
             if findings:
                 raise RuntimeError(str(findings))
-            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat."))]
+            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat.", "'Quote."))]
             print(p.stdout.strip())
         elif data == mutant:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
@@ -432,12 +550,15 @@ def main():
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
-                         "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
+                          "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
+                          "short root dispatch through quote entry; finite quote and string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
-               "audit": audit,
+                "audit": audit,
+                "quote_mutants": quote_mutants,
+                "string_node_cases": strings,
                "array_node_cases": arrays,
                "array_mutant": count_control,
                "resume_mutant": cursor_control,
@@ -449,7 +570,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor and array-counter mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape and SIMD threshold mutants.")
 
 
 if __name__ == "__main__":
