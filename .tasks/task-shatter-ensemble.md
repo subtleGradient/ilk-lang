@@ -7,6 +7,6 @@ blocked_by: ["task-shatter-collider-plan"]
 
 # The generic ensemble of starting flows
 
-Generators for families G1–G8 of [COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §2 in 2D, axisymmetric and 3D, each a pure function of (cell, seed) with a version; the seed ledger in blocks of 8; and the genericity check (no void, no closed vortex tube above the noise, no excess knotting or linking at t = 0). No generator takes a target or a shape as input.
+Version random 3D disturbances as functions of family, physical scale, amplitude and seed. Start each run at uniform reference pressure, zero velocity, strain and memory. Verify intact full occupancy and no structure before driving. Use random potential impulses and independent generic flow collisions first; declare any externally supplied angular momentum. Include no-drive, weak, mirrored and no-break controls. Never seed a core, knot, cut, prestretch or target site. No silent speed rescaling.
 
-Done when every family passes the genericity check on its development block, the same recipe gives the same field on tosh and cake, and the ledger exists.
+Done with [seed ledger](../proto/amtflow/COLLIDER-PLAN.md) in blocks of eight, development seeds retired from confirmation, physical-mode parity across grids and hosts, launch budgets and all rejections accounted for.

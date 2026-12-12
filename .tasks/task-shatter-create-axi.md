@@ -1,9 +1,11 @@
 ---
 id: task-shatter-create-axi
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-collide-axi", "task-cavity-events"]
 ---
+
+Replaced by the [unrestricted ensemble](task-shatter-ensemble.md).
 
 # S4a: creation in axisymmetric flows
 

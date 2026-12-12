@@ -1,7 +1,7 @@
 ---
 id: task-shatter-opening
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 

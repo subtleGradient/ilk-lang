@@ -1,12 +1,14 @@
 ---
 id: task-random-fracture
 level: low
-status: in-progress
-blocked_by: ["task-random-load"]
+status: pending
+blocked_by: ["task-random-load", "task-shatter-baseline", "task-shatter-opening"]
 ---
 
 [Moving-face representation checks](../proto/amtflow/MATERIAL-FACES.md) passed for prescribed geometry only. Loaded refinement, sliding contact, fluid rearrangement and fracture dynamics remain open.
 
 [First dynamic separation](../proto/amtflow/MEET-RESULTS.md) passed temporal checks at fixed mesh. Mechanism probe only: zero fracture cost, signed pressure, no validated phase or AMT evolution. Spatial convergence, finite work and recontact remain open.
 
-Continue [random loading](../proto/amtflow/RANDOM-LOAD.md) **from rest**, not from imported threshold snapshots. Require stable undisturbed matter, causal propagation, finite-strain stress and local energy accounting for elastic storage, fracture and unloading. Check actual stiffness and loss before separation. Compare fast/slow and strong/weak disturbances plus matched no-break law. No preselected cut, pressure clipping, deleted mass or injected vorticity. Preserve moving faces and momentum through any closure. Only after this works test fresh seeds for independently tracked enclosed vacuum, new circulation, survival and box-independent recovery.
+Continue [random loading](../proto/amtflow/RANDOM-LOAD.md) **from rest** on a baseline-passing law. Derive and implement a local transition with finite separation work independent of mesh subdivision. Measure stiffness, loss and stress retention over fast/slow load–hold–unload cycles, distinguishing rate and state De from actual solid-like behavior, yield and new free surfaces. Compare strong/weak disturbances and matched no-break controls. No preselected cut, deleted mass or injected vorticity.
+
+Done with signed traction, independent volume checks, fracture and unloading energy books, convergence and a positive or falsified opening recipe. Only a passing continuation feeds [contact](task-shatter-contact.md). Keep the zero-cost limit diagnostic.

@@ -1,9 +1,11 @@
 ---
 id: task-shatter-collide-axi
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-axi", "task-shatter-debris"]
 ---
+
+Superseded by [3D discovery](task-shatter-collide-3d.md); axial symmetry is not an evidence gate.
 
 # Evidence on an axis: jets, pulses, impacts; box on box
 

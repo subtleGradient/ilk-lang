@@ -1,9 +1,11 @@
 ---
 id: task-shatter-rules
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-shatter-plan", "task-shatter-ledger", "task-shatter-prereg", "task-shatter-closure"]
 ---
+
+Historical rules only. [New 3D freeze](task-shatter-freeze.md) controls admission.
 
 # Rules: axioms, tweak ledger, frozen scorecard
 

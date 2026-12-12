@@ -1,11 +1,13 @@
 ---
 id: task-shatter-create-3d
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-collide-3d"]
 ---
 
 # S4b: creation in 3D
+
+Duplicate work order retired; creation and [secondary interactions](task-shatter-interactions.md) have separate provenance.
 
 The same families without axial symmetry, to see whether cavitation knots a void by itself. Starts are checked to hold no knotted vortex line.
 

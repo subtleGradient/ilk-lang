@@ -1,9 +1,11 @@
 ---
 id: task-shatter-razor-map
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-collider-plan", "task-shatter-planar"]
 ---
+
+Old 2D scheduler retired. Freeze and calibrate the actual selection procedure under [the new protocol](task-shatter-freeze.md).
 
 # The scheduler and the razor map
 

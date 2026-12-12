@@ -2,7 +2,7 @@
 id: task-shatter-gate
 level: low
 status: pending
-blocked_by: ["task-shatter-collide-3d", "task-shatter-prereg", "task-alt-charge-map", "task-shatter-null"]
+blocked_by: ["task-shatter-interactions", "task-shatter-species", "task-shatter-freeze", "task-alt-charge-map", "task-shatter-calibrate"]
 ---
 
 # The holdout gate

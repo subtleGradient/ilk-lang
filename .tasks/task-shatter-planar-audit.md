@@ -1,11 +1,13 @@
 ---
 id: task-shatter-planar-audit
 level: low
-status: blocked
+status: stale
 blocked_by: ["task-shatter-prereg"]
 ---
 
 # Validate what SA-1 can say about voids before promoting E1/E3
+
+SA-1/2 are quarantined. No SA-3 dependency on the new path. Carry the adversarial cases to [3D detection](task-shatter-detect.md).
 
 Audit [SA-1](../proto/amtflow/SHATTER-LEDGER.md) receipts separately by grid, seed block and recipe. Preserve the frozen result beside diagnostics. Exercise [razors2d.py](../proto/amtflow/shatter/razors2d.py) on a hole replaced by another, a periodic wrap, a late calm with less than 10 τ_R remaining, all-ineligible rows, a blow-up and missing replay. Track lineage and resolution through the full interval; record reopening, split and merger ambiguities. Compare P = 0 area with true low-density area, wall speed, and mass inside. Check the opening interface of G4 and clipped G6 at t = 0. Hash shared physical modes across grids; count identical starts only once for recurrence.
 

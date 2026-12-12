@@ -7,6 +7,8 @@ blocked_by: []
 
 # Strict planar2d and 1D shatter paths, gated evidence
 
+Reconciled scope: verify that historical entrypoints remain gated and confirm no regularized fallback is reachable from the current 3D runner. A disabled path with a rejection receipt suffices. Do not wait on Tom for a dissipation choice or Binyamin for a birth law; keep unvalidated paths diagnostic. Actual evolution is tracked under [fracture](task-random-fracture.md).
+
 The shatter lane's part of [task-amtflow-no-fudge](task-amtflow-no-fudge.md), whose policy and cross-lane graph are Tom's. Rule: [AGENTS.md](../proto/amtflow/AGENTS.md). Receipt: [SHATTER-STRICT.md](../proto/amtflow/SHATTER-STRICT.md).
 
 Done when:

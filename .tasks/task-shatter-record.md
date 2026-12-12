@@ -7,6 +7,6 @@ blocked_by: ["task-shatter-collider-plan"]
 
 # Recipes and the determinism check
 
-One module every runner uses: `run.json` as a complete recipe with its hash ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md) §6); the determinism check per build and host (`exact` or `close`, with the event-log comparison); the T0 records (`diag`, books, events, structure table); the T1 summary writer; regeneration of a run at T2 from its recipe.
+Use [compact MEET](../proto/amtflow/MEET-RESULTS.md) as the reference. Record a hashed recipe, seed block, source/build identity, units, time, independent tensor components and only irreducible material, topology or restart state. Justify each field by what cannot be reconstructed; static data once per mesh epoch. Unknown channels stay absent. Compute tensor matrices, stress, events, geometry, scores and movies on demand. This supersedes redundant T0/T1 payloads in [the earlier plan](../proto/amtflow/COLLIDER-PLAN.md).
 
-Done when a run on each host carries its determinism result, a deliberately non-reproducible run is caught, and T0 and T1 sizes are measured against the budget.
+Done with a schema and replay test on both hosts, measured bytes, an intentionally broken replay detected, and event and conservation comparisons under frozen exact/close tolerances. Include a split and recontact checkpoint test before promotion.

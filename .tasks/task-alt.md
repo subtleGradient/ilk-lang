@@ -11,4 +11,4 @@ The user (2026-12-12): keep simulating and find any way to the desired results, 
 
 The plan is [ALTERNATIVES.md](../proto/amtflow/ALTERNATIVES.md): twenty media sliced twelve ways, ten reality razors, a written distance to his theory, eight ranked paths and three runs to start. It runs beside [task-shatter](task-shatter.md), under its rules on planted shapes, knobs, holdout, storage and scheduling.
 
-Done when every path opened has been cut by the reality razors or has survived them, the survivors are ranked by distance, each wall has gone to Binyamin as a PROPOSED tweak, and the report names the least-unlike survivor or says there is none yet.
+Done when every path opened has been cut by the reality razors or has survived them, the survivors are ranked by distance, each wall has a proposed next test, and the report names the least-unlike survivor or says there is none yet. Show Tom any proposed correspondence before sending. Neither a post nor a reply is a gate.

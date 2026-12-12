@@ -1,9 +1,11 @@
 ---
 id: task-shatter-sweep
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-shatter-paper", "task-shatter-radial", "task-shatter-sweep1d"]
 ---
+
+Superseded by [independent reverse probes](task-shatter-probes.md). No planted selection campaign.
 
 # Breadth first: the latent space in 1D
 

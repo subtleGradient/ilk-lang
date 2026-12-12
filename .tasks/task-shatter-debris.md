@@ -1,9 +1,11 @@
 ---
 id: task-shatter-debris
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-collide-2d", "task-shatter-null"]
 ---
+
+The null failed. [Fresh calibration](task-shatter-calibrate.md) is required before any species classification.
 
 # Species: clustering and the recurrence test
 

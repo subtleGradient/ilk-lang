@@ -1,9 +1,11 @@
 ---
 id: task-shatter-axi
 level: low
-status: pending
+status: stale
 blocked_by: ["task-shatter-radial", "task-shatter-closure", "task-shatter-planar-audit"]
 ---
+
+The pressure-cutoff route is retired. [Full-volume checks](task-shatter-3d.md) do not require axial symmetry.
 
 # The axisymmetric compressible solver
 

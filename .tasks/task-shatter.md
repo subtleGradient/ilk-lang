@@ -2,18 +2,24 @@
 id: task-shatter
 level: high
 status: pending
-blocked_by: ["task-shatter-rules", "task-shatter-sweep", "task-shatter-particles", "task-shatter-creation", "task-shatter-collider", "task-shatter-replay"]
+blocked_by: ["task-shatter-engine", "task-shatter-replay", "task-shatter-collider", "task-shatter-reverse", "task-shatter-particles", "task-shatter-reality"]
 ---
 
-# The shatter model: a fluid that breaks at De = 1, searched for our universe's mechanics
+# Can one continuum spontaneously make stable matter?
 
-The user's model (2026-12-11): there is only a fluid, his AMT medium. Past its breaking point, De = 1, it shatters, which cavitates. A cavity is a void whose surface slips, with the flow at its surface at c. The right cavitation pattern makes a toroidal vortex, and the right vortex is stable. Start from all his equations, then slightly tweaked versions across the latent space, until something has the mechanics of our universe: electrons, positrons, protons, antiprotons.
+**Controlling work order, 2026-12-12.** Reality is a hard filter. Among survivors prefer the smallest departure from Binyamin's Lean and TeX, then fewer assumptions and independent constants. Optimize computation for learning. De crossing → solid-like response → fracture → empty volume → attempted collapse → spin → stability → distinct species are **separate questions**, not implications. Even the existence of vortices as survivors is open.
 
-The plan is [SHATTER-PLAN.md](../proto/amtflow/SHATTER-PLAN.md): four axioms, eleven axes, a scorecard split into dev and holdout with a knob-against-target rule, and stages from 1D to creation.
+The [first dynamic gap](../proto/amtflow/MEET-RESULTS.md) is an engineering check: zero fracture cost, signed pressure, pinned mesh, no contact continuation or validated AMT feedback. [A bounded parcel speed did not bound signals](../proto/amtflow/SRVOID-MODES.md). [Selection calibration failed](task-shatter-null.md). No qualified stable particle, species or holdout pass.
 
-Done when the search has stopped by its own rules (a variant passed a holdout gate, or diminishing returns, or a no-go), and the report says what matched, with how many knobs, and what killed each region of the space.
+1. [Engine](task-shatter-engine.md) and [minimal replay](task-shatter-replay.md). Start with [channel closure](task-shatter-channels.md), [mesh challenge](task-shatter-mesh.md) and [recipe checks](task-shatter-record.md).
+2. [Forward discovery](task-shatter-collider.md) starts at unstrained rest; [reverse investigation](task-shatter-reverse.md) independently predicts necessary loads and failure modes. Compare [predictions with natural survivors](task-shatter-meet.md) under one measurement contract.
+3. [Persistence, stability and species](task-shatter-particles.md) precede [interactions and held-out reality](task-shatter-reality.md). Success is an independently replayable medium and generic disturbance recipe producing recurrent physical predictions without supplying structures.
 
-Added 2026-12-11 ([COLLIDER-PLAN.md](../proto/amtflow/COLLIDER-PLAN.md)): the search runs as razors, shapes are collided and not presumed, and every run is replayable.
+An experiment closes with a reproducible pass, scoped falsification or explicitly unresolved limit. `done` on a measurement does **not** license a failed gate. On failure record the counterexample and mark the dependent campaign stale or reblock it on a concrete repair and fresh freeze. Keep the ambition open; a negative branch is not a discovery. No waiting for correspondence.
+
+## Anti-goals
+
+No seeded shapes, prestretch, prescribed circulation, collapse redirection, tethers or target-specific knobs in discovery. No pressure-as-vacuum, rate-as-fracture, helicity-as-charge, replacement-as-survival or box support as self-binding. No singularity patches or storing derivable fields ([rules](../proto/amtflow/AGENTS.md)). Never retune pass marks after a look, hide failed starts or spend a large campaign on a known-invalid law. Reduced-dimensional and planted campaigns remain instruments only. Earlier [shatter plan](../proto/amtflow/SHATTER-PLAN.md) and [collider plan](../proto/amtflow/COLLIDER-PLAN.md) supply historical protocols; require a new [freeze](task-shatter-freeze.md) for this graph.
 
 ## User decisions (2026-12-11)
 

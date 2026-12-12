@@ -1,9 +1,11 @@
 ---
 id: task-shatter-sweep1d
 level: low
-status: in-progress
+status: stale
 blocked_by: ["task-shatter-radial", "task-shatter-prereg"]
 ---
+
+Stopped, not awaiting restart. Regularized probes and partial confirmations are [diagnostics only](../proto/amtflow/SHATTER-STRICT.md).
 
 # S1: the first sweep
 
