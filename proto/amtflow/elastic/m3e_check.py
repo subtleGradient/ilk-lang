@@ -19,17 +19,17 @@ ic = NU.build("n", amp="A2", sigma_ratio=1.5)
 def campaign(N, cfl, dt, ic=ic, h=None):
     g = S.Grid(N, 4.0, "cpu", dt)
     uh = S.blobs(g, *(q[None] for q in ic["w"])); m = m3e.Model("M3e", ic["Gamma"], ic["M"]); f = m.flow(g, uh)
-    K0, worst, k = 0.5 * float(f.inner(uh, uh)), 0.0, 1
+    K0, worst = 0.5 * float(f.inner(uh, uh)), 0.0
     h = h or T
-    while k * h < T * (1 + 1e-9):
-        while float(f.t) < k * h * (1 - 1e-7):
-            f.step(cfl=cfl, t_end=k * h, dt_max=m.dt_max(f, cfl))
+    for k in range(1, round(T / h) + 1):
+        target = float(f.t.new_tensor(k * h))
+        while float(f.t) < target:
+            f.step(cfl=cfl, t_end=target, dt_max=m.dt_max(f, cfl))
         K, E = 0.5 * float(f.inner(f.uh, f.uh)), f.elastic()
         lost = float(f.dissipated(torch.as_tensor(E / m3e.TR)))
         e = (K0 - K - E - lost) / lost                        # run.py's energy_budget_err
         if float(f.t) > NU.TAU0:
             worst = max(worst, abs(e))
-        k += 1
     return f, m, uh, K, E, (K0 - K - E - lost) / K0, worst
 
 

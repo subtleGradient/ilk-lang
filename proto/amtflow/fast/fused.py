@@ -1,11 +1,10 @@
 """fused: the M3e step's real-valued point formulas as one compiled kernel each, behind the same interface. torch.compile (Metal on MPS,
 Triton on a Volta-or-newer CUDA card; the GTX 1080 is too old for Triton, so there `install()` does nothing and says so).
 
-    import fused; fused.install()          # before the first step; replaces ve.local_rate and ve.stress with compiled versions
-    AMTFLOW_FUSE=1 python elastic/m3e.py ...   # the way m3e.py can ask for it, once its owner adds the two lines
+    import fused; fused.install()          # compile ve._local_rate and ve.stress, leaving the domain checks eager
+    AMTFLOW_NOFUSE=1 python elastic/m3e.py ...   # opt out of automatic Metal fusion
 
-Same arithmetic, fused: results differ from eager by float32 rounding of the reordered operations (about 1e-7 relative), checked by
-fuse_m3e.py and m3e_fused_bench.py. The tier that ran is recorded: install() returns "compiled:<device>" or "eager:<why>"."""
+install() returns "compiled:<device>" or "eager:<why>". Historical timings and parity predate strict-2; see STRICT-CROSS.md."""
 from __future__ import annotations
 
 import sys
@@ -29,13 +28,14 @@ def install(device=None):
     if dev.type == "cpu":
         return "eager: no GPU"
     if not _orig:
-        _orig.update(local_rate=ve.local_rate, stress=ve.stress)
-        ve.local_rate = torch.compile(_orig["local_rate"], dynamic=False)
+        # Compile only the arithmetic, never the strict domain check in local_rate.
+        _orig.update(_local_rate=ve._local_rate, stress=ve.stress)
+        ve._local_rate = torch.compile(_orig["_local_rate"], dynamic=False)
         ve.stress = torch.compile(_orig["stress"], dynamic=False)
     return f"compiled:{dev.type}"
 
 
 def uninstall():
     if _orig:
-        ve.local_rate, ve.stress = _orig["local_rate"], _orig["stress"]
+        ve._local_rate, ve.stress = _orig["_local_rate"], _orig["stress"]
         _orig.clear()

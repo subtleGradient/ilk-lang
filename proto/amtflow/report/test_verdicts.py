@@ -24,6 +24,17 @@ from planted import CONTROLS, GRIDS, T, plant  # noqa: E402
 
 
 class Planted(unittest.TestCase):
+    def test_undefined_controls_cannot_decide(self):
+        ev = plant(effect=0.0, d_pn=0.4)
+        for r in ev.res:
+            for key in ("pp", "nn", "num"):
+                r.D["D_sh"][key][:] = 0
+            self.assertTrue(np.isnan(V.scr(r, "D_sh")).all())
+            r.mirror_lr["w999"][:] = np.nan
+            self.assertTrue(np.isnan(V.lr_floor(r, "w999")).all())
+        self.assertEqual(V.h0_verdict(ev)["verdict"], "undecided")
+        self.assertEqual(V.h1a_verdict(ev)["verdict"], "undecided")
+
     def test_no_difference_supports_H0(self):
         ev = plant(effect=0.0)
         r = V.h0_verdict(ev)
@@ -248,6 +259,8 @@ class Rules(unittest.TestCase):
         e = V.events_from_series(t, flicker, 0.1, 20)
         self.assertIsNone(e["t_untie"])                      # 2 samples only: not 3 consecutive
         self.assertTrue(e["censored"])
+        missing = dict(flicker, adet=np.where(t > 8, math.nan, 3), ncomp=np.ones(len(t)))
+        self.assertIsNone(V.events_from_series(t, missing, 0.1, 20)["t_untie"])
         near = dict(flicker, dmin=np.where(t < 5, 1.0, 0.05))
         self.assertEqual(V.events_from_series(t, near, 0.1, 20)["near_miss"], float(t[t >= 5][0]))
 
@@ -320,6 +333,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(V.overall([row("a", "undecided", "controls_incomplete")])["verdict"], "undecided")
 
     def test_distances_and_stats(self):
+        self.assertTrue(math.isnan(V.js_distance([0, 0], [0, 1])))
+        self.assertTrue(math.isnan(V.rel_l2([0, 0], [0, 0])))
+        self.assertTrue(math.isnan(V.hedges_g([1, 1], [1, 1])))
         self.assertAlmostEqual(V.js_distance([1, 0], [0, 1]), 1.0)
         self.assertEqual(V.js_distance([1, 2, 3], [2, 4, 6]), 0.0)
         self.assertAlmostEqual(V.rel_l2([3, 4], [0, 0]), 1.0)

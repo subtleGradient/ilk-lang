@@ -2,14 +2,14 @@
 """3D: a vortex ring or a knot of GOVERNING section 4 (reading R1) in the elastic medium.
   knot.py IC AMP LAW/SCHEME N[,N] T_tau0 TAG [beta=0.1] [throttle] [box=4] [dev=cuda] [every=0.5] [sig=1] [cfl=0.4]
 beta: solvent viscosity as a share of nu_visc (0: his Maxwell stress is the only dissipation). throttle: solvent as level M3 had it
-(alpha_s beta nu_visc, floor 1e-3). On a GPU: float32, holds the host's GPU lock only while running, one grid at a time."""
+(alpha_s beta nu_visc, floor 1e-3 in legacy replay only). Diagnostic only. On a GPU: float32, holds the host's GPU lock only while running, one grid at a time."""
 import fcntl, json, math, os, sys, time
 from pathlib import Path
 import numpy as np, torch
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "amt")]
 from ve import *
-from cases import ALPHA, NUV, RE, TAU0, save
+from cases import ALPHA, NUV, RE, TAU0, save, stop
 import nucleon as NU, solver as CS                            # read-only copies of the campaign's initial conditions
 
 def velocity(ic, N, L, dev, dtype):
@@ -47,6 +47,8 @@ def main(a):
             print(f"{ic_name} {amp} {a[2]} N {N} t {v['t']/TAU0:5.2f}", {q: float(f"{v[q]:.4g}") for q in ("K", "E_el", "wmax", "umax", "smax", "trC_max", "detC_min", "V_not_spd", "V_det_below_1", "budget", "lost_num", "tail_w", "tail_s") if q in v}, f"{time.time() - t0:.0f} s", flush=True)
         try:
             on(f); f.run(T_ * TAU0, every=every * TAU0, on=on, cfl=cfl); r.update(ser[-1])
+        except Unresolved as e:
+            stop(f"knot-{tag}", rows, r, f, e, T_tau0=T_, L=L)
         except FloatingPointError as e:
             r["blowup"] = str(e); print(e, flush=True)
         r.update(partial=False, wall=time.time() - t0); rows.append(r)

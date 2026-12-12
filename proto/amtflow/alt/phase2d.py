@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run 2 of ALT-PREREG.md section 4.2: the phase fluid (P3, M05) in 2D, labelled `evidence`; and its `planted` checks.
+"""Run 2 of ALT-PREREG.md section 4.2: the phase fluid (P3, M05). Run, ref and table held; checks and one diagnostic only.
 
     python alt/phase2d.py run [--device cuda|mps|cpu] [--level 0|1] [--cells a,b] [--variants base,mirror,turn] [--data DIR]
     python alt/phase2d.py ref [--data DIR]          float64 CPU reference: seed 0 of every cell at 512^2 (one core)
@@ -22,6 +22,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent.parent / "amtstream")]
+from quarantine import held  # noqa: E402
 REC = HERE / "receipts"
 PREREG = "f97b45ae8eeec8e8a16583ff7150d65eb0cfc9cfcbcb6cbd93d56cff6087b1dd"
 LBOX, T_END, FDT = 16.0, float(os.environ.get("ALT_T_END", 64.0)), 0.5   # ALT_T_END: smoke and profiling only
@@ -59,7 +60,7 @@ def cell_id(f, M, xi):
 
 def recipe(f, M, xi, seed, N, dt, variant, device, prec):
     r = dict(path="P3", medium="GP", family=f, M=M, xi=xi, seed=seed, N=N, dt=dt, L=BOXES[xi], T=T_END, frame_dt=FDT, variant=variant,
-             device=device, precision=prec, label="evidence" if variant in ("base", "mirror", "turn") else "planted",
+             device=device, precision=prec, label="diagnostic",
              code_sha256=code_sha(), commit=os.environ.get("AMTFLOW_COMMIT"), prereg_sha256=PREREG)
     r["sha256"] = hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest()
     return r
@@ -178,6 +179,10 @@ class GP:
         return norm, E, jx, jy
 
     def windings(self, psi):
+        # angle(0) is a library convention, not an observation of zero winding.
+        bad = (psi == 0) | ~self.t.isfinite(psi)
+        if bool(bad.any()):
+            raise BlowUp(f"unresolved: undefined phase at lane/cell {bad.nonzero()[0].tolist()}")
         th = self.t.angle(psi)
         w = lambda a: self.t.remainder(a + math.pi, 2 * math.pi) - math.pi
         dxp = w(self.t.roll(th, -1, -2) - th)
@@ -228,10 +233,11 @@ def circulation(psi_np, gx, gy, kappa, pos, dx, r):
         i0, j0, i1, j1 = i0 % N, j0 % N, (i0 + 1) % N, (j0 + 1) % N
         return f[i0, j0] * (1 - fu) * (1 - fv) + f[i1, j0] * fu * (1 - fv) + f[i0, j1] * (1 - fu) * fv + f[i1, j1] * fu * fv
     rl = interp(rho)
-    if rl.min() <= HOLE:
+    if not np.isfinite(rl).all() or rl.min() <= HOLE:
         return None
     tx, ty = -np.sin(a), np.cos(a)
-    return float(((interp(jx) * tx + interp(jy) * ty) / rl).sum() * (2 * np.pi * r / n) / (2 * np.pi * kappa))
+    gamma = float(((interp(jx) * tx + interp(jy) * ty) / rl).sum() * (2 * np.pi * r / n) / (2 * np.pi * kappa))
+    return gamma if math.isfinite(gamma) else None
 
 
 def core_radius(rho, pos, dx, rmax):
@@ -267,7 +273,9 @@ def transform(psi, variant):
 
 
 def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
-    """B seeds of one cell at once. Returns one summary dict per seed."""
+    """In-memory diagnostics only. No evidence streams, even for CPU references."""
+    if data is not None:
+        raise SystemExit("P3 batch: evidence held; see STRICT-CROSS.md")
     import torch
     import amtstream as ams
     from scipy.spatial import cKDTree
@@ -282,6 +290,8 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
     W0 = sim.windings(psi).cpu().numpy()
     gen = [dict(vortex_plaquettes=int(np.abs(W0[b]).sum()), min_rho=float((np.abs(psi0[b]) ** 2).min())) for b in range(B)]
     n0, E0, jx0, jy0 = (v.cpu().numpy() for v in sim.books(psi))
+    if not np.all(np.isfinite(n0) & (n0 > 0)):
+        raise BlowUp(f"unresolved: invalid initial norm {n0.tolist()}")
     nsteps = int(round(FDT / dt))
     nf = int(round(T_END / FDT))
     rec = [dict(frames=[], tracks={}, nxt=0, prev=None, holes=[], circ=[], cores=[]) for _ in range(B)]
@@ -388,7 +398,7 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
                  P_drift=float(max(math.hypot(x["jx"] - jx0[b], x["jy"] - jy0[b]) for x in F_)),
                  broke=bool(any(x["holes"] for x in F_[1:])), first_hole_t=next((x["t"] for x in F_[1:] if x["holes"]), None),
                  nvort_max=int(max(x["nplus"] + x["nminus"] for x in F_)), nvort_end=int(F_[-1]["nplus"] + F_[-1]["nminus"]),
-                 net_always_zero=bool(all(x["net"] == 0 for x in F_)), pair_frac=float(np.mean(dq == dm)) if dq.size else 1.0,
+                 net_always_zero=bool(all(x["net"] == 0 for x in F_)), pair_frac=float(np.mean(dq == dm)) if dq.size else None,
                  tracks=len(tr), long_tracks=len(long_), life_max=float(max(life)) if life else 0.0,
                  spinless_max_life=sp_life, spinless_end=F_[-1]["spinless"],
                  circ=R["circ"][:400], cores=R["cores"][:400],
@@ -424,6 +434,7 @@ def spinless_life(hl):
 
 # ------------------------------------------------------------------------------------------------------------- drivers
 
+@held("P3")
 def run(device, level, cell_list, data, prec="f32", variants=("base",), seeds=tuple(range(8))):
     import gpuslot
     REC.mkdir(exist_ok=True)
@@ -548,10 +559,11 @@ def checks(device, N=512):
         cores.append(dict(v=v_, width_along=wx, width_across=wy))
     rows["galilean_cores"] = cores
     REC.mkdir(exist_ok=True)
-    (REC / f"p3-checks-N{N}.json").write_text(json.dumps(dict(label="planted", N=N, **rows), indent=1, default=float) + "\n")
+    (REC / f"p3-checks-strict-N{N}.json").write_text(json.dumps(dict(label="planted", N=N, **rows), indent=1, default=float) + "\n")
     print(json.dumps(rows, indent=1, default=float))
 
 
+@held("P3")
 def table():
     rows = []
     for p in sorted(REC.glob("p3-*.jsonl")):

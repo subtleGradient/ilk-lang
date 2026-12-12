@@ -92,6 +92,11 @@ class Elastic(S.Flow):
         """b on the grid"""
         return self.g.phys(dh) + self.one
 
+    def validate_candidate(self, q):
+        super().validate_candidate(q)
+        # Check the actual end state, after the same Hou-Li filter used by step.
+        ve.check_root(Pts, self.root(q[0, 3:] * self.hl))
+
     def step(self, **k):
         dt = super().step(**k)
         e = self.elastic()

@@ -20,3 +20,9 @@ Source at `02617fb`: [preprint](../repos/asymmetric-tensor/AsymmetricTensor/Asym
 ## Evidence: campaign, elastic and loop paths (2026-12-12)
 
 [NO-FUDGE-AUDIT.md](../proto/amtflow/NO-FUDGE-AUDIT.md): 12 sites audited, the M2 throttle floor and the α_s² clips removed (strict mode, `Unresolved` exit 6), legacy replay behind `AMTFLOW_LEGACY_FLOORS=1` with `solver_identity` recorded (replay agrees with a stored run to 6e-16), M2 held and its two running jobs parked at checkpoints, loop deployed with its accepted-commit list preserved. N 96 boundary tests on tosh: M2b A1 and A2 both stop unresolved at t = 0. Open: shatter, amtline, alternatives paths; a prereg for M2 below α_s² = 0.
+
+## Evidence: cross-path follow-up (2026-12-12)
+
+[STRICT-CROSS.md](../proto/amtflow/STRICT-CROSS.md) records `strict-2` campaign and elastic boundary checks, checkpoint and report gates, P1/P3/P4 evidence holds, historical scope and fresh-seed requirements. Cake CPU: 186 Torch cases passed, including all seven draft columns. The draft has no C99 implementation. The N24 M2b probe stopped unresolved at initialization with its input preserved. No interface-opening law follows from the source comparisons above.
+
+**Still in progress:** `strict-2` accelerated parity and provenance are unverified; those runs cannot score. The CUDA/Metal receipts cover `strict-1` only. See [shatter strict](task-shatter-strict.md) for the separate shatter/native verification and [surface controls](task-shatter-surface1d.md) for G1, `lrun` and flux-loss evidence.

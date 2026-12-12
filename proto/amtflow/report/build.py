@@ -80,10 +80,10 @@ def summarize(run_dir: Path) -> dict:
     keys = sorted({k for r in rows for k in r.meta["values"]})
     nn = lambda v: math.nan if v is None else ams.num(v)  # noqa: E731  (a solver may write null for "not measured")
     diag = {"t": [_tau(r, meta) for r in rows], **{k: [nn(r.meta["values"].get(k)) for r in rows] for k in keys}}
-    # no-fudge rule: a run without solver_identity "strict-1" was made with the alpha_s^2 clip (and, at M2, the viscosity floor).
+    # Only recognized strict versions attest to unclipped alpha_s^2.
     # Its clipped diagnostics are not data: they read NaN here, whatever the run's other columns say
     ident = meta.get("params", {}).get("solver_identity") or "legacy-floors"
-    if ident != "strict-1":
+    if ident not in ("strict-1", "strict-2"):
         for k in ("as_min", "as_min_M2a", "Vcav", "Vcav_M2a", "V_floor"):
             if k in diag:
                 diag[k] = [math.nan] * len(diag[k])
@@ -97,15 +97,21 @@ def summarize(run_dir: Path) -> dict:
     events = [{"name": e["name"], "t": None if e.get("t") is None else float(ams.num(e["t"])) / S.TAU0, "data": e.get("data")}
               for e in run.events()]
     end = run.end
-    status = "running" if end is None else ("unresolved" if str(end["data"].get("status", "")).startswith("unresolved") else "aborted" if str(end["data"].get("status", "")).startswith(("abort", "error"))
-                                            or any(e["name"] == "abort" for e in events) else "done")
+    status = "running"
+    if end is not None:
+        result = str(end["data"].get("status", ""))
+        status = "done" if result == "ok" and not any(e["name"] == "abort" for e in events) else "aborted"
+        if result.startswith("unresolved"):
+            status = "unresolved"
     excluded = any(e["name"] == "tripwire" and isinstance(e.get("data"), dict) and e["data"].get("pass") is False for e in events)
     # M3e at A1 is a stress test outside his compliance law: void if det C < 0.99 on more than 0.1 % of the volume at any time
     probs_extra = []
     if (S.parse_run_id(meta.get("run", "")) or {}).get("level") == "M3e" and (S.parse_run_id(meta["run"]) or {}).get("amp") == "A1":
         vol = float(meta.get("params", {}).get("box_fm", 4.0)) ** 3
-        vb = [x for x in diag.get("V_det_below_1", []) if x is not None and x == x]
-        if vb and max(vb) / vol > 1e-3:
+        vb = diag.get("V_det_below_1", [])
+        if not vb or not all(math.isfinite(x) for x in vb) or not (0 < vol < math.inf):
+            probs_extra.append("void: missing det C volume check for A1")
+        elif max(vb) / vol > 1e-3:
             probs_extra.append(f"void: det C < 0.99 on {100 * max(vb) / vol:.2g} % of the volume (limit 0.1 %); A1 is outside his compliance law")
     return {"run": meta["run"], "host": socket.gethostname(), "path": str(run.dir.resolve()),
             "bytes": sum(f.stat().st_size for f in run.dir.rglob("*") if f.is_file()),
@@ -158,9 +164,24 @@ class Pool:
                 s["problems"] = s["problems"] + ["smoke_only"]
             ident = s["meta"].get("params", {}).get("solver_identity") or "legacy-floors"
             lvl = (S.parse_run_id(s["run"]) or {}).get("level", "")
-            if ident != "strict-1" and lvl.startswith(("M2", "M3")) and lvl != "M3e":
-                s["problems"] = s["problems"] + ["legacy-floors: made with the M2 viscosity floor and the alpha_s^2 clip; a diagnostic, never a verdict input (no-fudge rule)"]
-            if s["status"] == "unresolved":
+            params = s["meta"].get("params", {})
+            if ident not in ("legacy-floors", "strict-1", "strict-2"):
+                s["problems"] = s["problems"] + [f"unknown solver identity: {ident}"]
+            if lvl.startswith(("M2", "M3")) and lvl != "M3e":
+                s["problems"] = s["problems"] + [f"{ident}: throttle campaign held pending a fresh freeze (STRICT-CROSS)"]
+            if lvl == "M3e" and (ident != "strict-2" or [
+                    t.get("prov") for t in params.get("amt_terms") or []
+                    if isinstance(t, dict) and t.get("term") == "numerics: point formulas"] != ["eager"]):
+                s["problems"] = s["problems"] + ["M3e requires checked root stages and eager provenance (STRICT-CROSS)"]
+            if ident == "strict-2" and params.get("solver_backend") != "cpu":
+                s["problems"] = s["problems"] + ["strict-2: CPU only until accelerated boundary parity is verified"]
+            if s["status"] == "done":
+                diag = s.get("diag", {})
+                t = np.asarray(diag.get("t", []), float)
+                if not len(t) or not np.isfinite(t).all() or not (np.diff(t) > 0).all() or any(
+                        len(diag.get(k, [])) != len(t) or not np.isfinite(diag[k]).all() for k in ("ncomp", "adet", "wmax")):
+                    s["problems"] = s["problems"] + ["incomplete lifetime observations"]
+            if s["status"] == "unresolved" or any(e["name"] == "unresolved" for e in s.get("events", [])):
                 s["problems"] = s["problems"] + ["unresolved: the model is singular here; not a result (see its receipt)"]
         # a stream without its end record (running, or stopped part-way: incomplete) is never read as finished
         self.real = [s for s in summaries if not s["synthetic"] and not s["problems"] and s["status"] == "done"]
@@ -228,7 +249,8 @@ def mirror_precision_test(summaries):
     precisions, and the float64 residual's growth against the float64 chaos twin by GROWTH_DEF.
     round-off: the start drops by >= 1e4 with float64 and the float64 residual does not grow faster than chaos.
     asymmetry: the start drops by < 1e2. Otherwise, or with runs missing: incomplete."""
-    ids = {s["run"]: s for s in summaries if not s["synthetic"]}
+    ids = {s["run"]: s for s in summaries if not s["synthetic"] and s["status"] == "done"
+           and not (set(s["problems"]) - {"smoke_only"})}
     metrics = ["E", "Z", "H", "w999", "s999", "wmax", "smax", "eps"]
     out = {}
     for st in sorted({tuple(r.split(".")[1:4]) for r in ids if r.split(".")[4] == "N96"}):
@@ -311,7 +333,7 @@ def stratum_evidence(pool: Pool, st):
                 for m in S.PRIMARY_SCALARS:
                     x = V.mirror_residual(m, _series(a, m, k), _series(c, m, k))     # relative (§7.4, A30)
                     x = np.pad(x, (0, nT - k), constant_values=np.nan)
-                    mir[m] = x if m not in mir else np.fmax(mir[m], x)
+                    mir[m] = x if m not in mir else np.maximum(mir[m], x)
             runs += [x["run"] for pair in chaos_pairs[kind] for x in pair]
         D = {}
         for d in S.DISTANCES:
@@ -359,9 +381,9 @@ def stratum_evidence(pool: Pool, st):
                         r.D[d]["num"] = np.interp(r.t, td, x)
     for r in res:                                   # distances without both same-kind controls cannot give an SCR
         for d in list(r.D):
-            if r.D[d].get("pp") is None or r.D[d].get("nn") is None:
-                r.D[d]["pp"] = r.D[d]["pp"] if r.D[d].get("pp") is not None else np.zeros(len(r.t))
-                r.D[d]["nn"] = r.D[d]["nn"] if r.D[d].get("nn") is not None else np.zeros(len(r.t))
+            for key in ("pp", "nn"):
+                if r.D[d].get(key) is None:
+                    r.D[d][key] = np.full(len(r.t), np.nan)
             r.D[d].setdefault("num", None)
     # numerical error bar per t from the three finest grids (PREREG §7.2), relative
     if len(res) >= 3:
@@ -374,7 +396,7 @@ def stratum_evidence(pool: Pool, st):
                 rr = V.richardson([r.grid for r in fin], vals)
                 rel[i] = rr["gci"] / abs(rr["extrap"]) if rr["extrap"] else math.inf
             for r in res:
-                r.num_rel[m] = np.pad(rel, (0, len(r.t) - k), constant_values=rel[-1])[:len(r.t)]
+                r.num_rel[m] = np.pad(rel[:len(r.t)], (0, max(0, len(r.t) - k)), constant_values=np.nan)
     fin2 = grids[-2:]
     pmed = [pool.base(st, "p_med", N) for N in fin2]
     swaps_ok = all(any(pool.control(st, ic, N, f"swap:{x}") for N in grids) for x in S.SWAPS if x != "X_sgn" or st[1] == "R2" for ic in ("p", "n"))
@@ -451,7 +473,7 @@ def stratum_evidence(pool: Pool, st):
                 med = np.median(np.stack([_series(s, m, k) for s in pm]), 0)
                 lr = V.lr_of(med, np.median(r.n[m][:, :k], 0))
                 F = V.lr_floor(r, m)[:k]
-                fin_ = np.isfinite(lr[W[:k]])
+                fin_ = np.isfinite(lr[W[:k]]) & np.isfinite(F[W[:k]])
                 computable |= bool(fin_.any())
                 if np.any((np.abs(lr) > F)[W[:k]] & fin_):
                     ok = False
@@ -491,9 +513,9 @@ def real_tables(pool: Pool, evs: dict):
             for m in S.PRIMARY_SCALARS:
                 lr, F = V.lr_median(r, m), V.lr_floor(r, m)
                 a, b = np.nanmean(r.p[m][:, W], 1), np.nanmean(r.n[m][:, W], 1)
-                with np.errstate(invalid="ignore", divide="ignore"):
-                    above = float(np.mean((np.abs(lr) >= 3 * F)[W])) if W.any() else None
-                    rtf = float(np.nanmean(np.abs(lr[W]) / F[W])) if W.any() else None
+                measured = W.any() and np.isfinite(lr[W]).all() and np.isfinite(F[W]).all()
+                above = float(np.mean(((lr != 0) & (np.abs(lr) >= 3 * F))[W])) if measured else None
+                rtf = float(np.mean(np.abs(lr[W]) / F[W])) if measured and np.all(F[W] > 0) else None
                 er = ev.effect_rich.get(m, (None, None))
                 T["pn"].append(P.row(sid, r.grid, len(r.life_p), False, ev.runs, metric=m, p=float(a.mean()), n=float(b.mean()),
                                      log_ratio=float(np.nanmean(lr[W])) if W.any() else None, floor=float(np.mean(F[W])) if W.any() else None,

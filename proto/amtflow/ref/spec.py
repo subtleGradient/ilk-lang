@@ -128,7 +128,8 @@ def k_hist(u, B, N, M, lo, per):
     SS = ((G + G.swapaxes(1, 2)) ** 2).sum((1, 2)) / 4
     out = np.zeros((B, 2, M))
     for j, q in enumerate((w2, SS)):
-        i = np.clip(np.floor(per * 0.5 * np.log2(np.maximum(q, 1e-30)) - lo), 0, M - 1).astype(int)
+        with np.errstate(divide="ignore"):  # log2(0) = -inf goes to the first bin
+            i = np.clip(np.floor(per * 0.5 * np.log2(q) - lo), 0, M - 1).astype(int)
         for b in range(B):
             out[b, j] = np.bincount(i[b].ravel(), minlength=M)
     return out

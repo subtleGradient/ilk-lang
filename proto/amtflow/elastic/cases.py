@@ -6,6 +6,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ve import *
+from strict import IDENTITY
 ALPHA = 1 / 137.035999084; HBARC, MN, ME = 197.3269804, 939.56542052, 0.51099895
 VS, RE, RT = math.sqrt(ALPHA), ALPHA * HBARC / ME, HBARC / (math.sqrt(3) * MN)
 NUV, GAM1, GAM2 = HBARC / (2 * MN), TAU * HBARC / MN, TAU * RT * VS                    # his nu_visc, Gamma at A1 and A2
@@ -14,8 +15,19 @@ TAU0 = 0.37758
 def save(name, rows, **k):
     import platform, hashlib
     (HERE / "receipts").mkdir(exist_ok=True)
-    (HERE / "receipts" / f"{name}.json").write_text(json.dumps(dict(case=name, host=platform.node(), time=time.strftime("%FT%T%z"), torch=torch.__version__,
+    (HERE / "receipts" / f"{name}-{IDENTITY}.json").write_text(json.dumps(dict(case=name, solver_identity=IDENTITY, scope="diagnostic", host=platform.node(), time=time.strftime("%FT%T%z"), torch=torch.__version__,
         ve_sha256=hashlib.sha256((HERE / "ve.py").read_bytes()).hexdigest()[:16], cases_sha256=hashlib.sha256((HERE / "cases.py").read_bytes()).hexdigest()[:16], **k, rows=rows), indent=1, default=float) + "\n")
+
+def stop(name, rows, row, f, error, **params):
+    """Keep the independent fields before the rejected step, even on the diagnostic benches."""
+    import numpy as np
+    state = HERE.parent / "out" / f"{name}-{f.g.N}-{time.time_ns()}-unresolved.npz"
+    state.parent.mkdir(exist_ok=True)
+    np.savez(state, uh=f.uh.cpu().numpy(), Sh=f.Sh.cpu().numpy(), t=f.t, step=f.steps)
+    row.update(unresolved=dict(error.state, reason=error.what, t=f.t, step=f.steps, N=f.g.N, L=f.g.L,
+                               recipe=sys.argv[1:], state=str(state)))
+    save(name, rows + [row], **params)
+    raise SystemExit(6) from error
 
 def mill():
     """frozen four-roll mill u = a (sin x cos y, -cos x sin y): at the origin C_xx grows as exp((2 a - 1/tr) t) exactly"""
@@ -30,6 +42,8 @@ def mill():
                 try:
                     f.run(T_); v = f.look(); C = conf(f.law, g, g.ph(f.Sh)); i = 0 if k == "ucm" else 1
                     r.update(v, C0=float(C[i][i][0, 0]), err=float(C[i][i][0, 0]) / ex - 1)
+                except Unresolved as e:
+                    stop("mill", rows, r, f, e)
                 except FloatingPointError as e:
                     r["blowup"] = str(e)
                 rows.append(r); print(f"Wi {Wi} {k} {sc:4s} N {N:3d}  C at centre {r.get('C0', math.nan):.5g} (exact {ex:.5g}, err {r.get('err', math.nan):+.1e})  det min {r.get('detC_min', math.nan):+.2e}  area not SPD {r.get('V_not_spd', math.nan):.3f}  det<1 {r.get('V_det_below_1', math.nan):.3f}  tail {r.get('tail_s', math.nan):.1e} {r.get('blowup', '')}", flush=True)
@@ -45,6 +59,8 @@ def tsmill():
                 f = Flow(g, 0 * u, Law(k, 0.5 / Wi, Wi), nu=1.0, force=2 * u); r = dict(Wi=Wi, law=k, N=N); ser = []
                 try:
                     f.run(10.0, every=2.0, on=lambda f: ser.append(f.look())); r.update(ser[-1], series=ser)
+                except Unresolved as e:
+                    stop("tsmill", rows, dict(r, series=ser), f, e)
                 except FloatingPointError as e:
                     r["blowup"] = str(e); r["series"] = ser
                 rows.append(r); print(f"TS Wi {Wi} {k} N {N:3d}", {a: float(f"{r[a]:.5g}") for a in ("K", "E_el", "trC_max", "smax", "detC_min", "V_det_below_1", "budget", "lost_num", "tail_s") if a in r}, r.get("blowup", ""), flush=True)
@@ -70,6 +86,8 @@ def pair(amps, kinds, Ns, T_=10.0, L=2.0, filt=True, tag="", beta=0.1):
                 f = Flow(g, u, Law(k, ALPHA, RE, sc), nu=beta * NUV, filt=filt); ser = []; r = dict(amp=amp, law=k, scheme=sc, N=N, filt=filt); t0 = time.time()
                 try:
                     f.run(T_ * TAU0, every=T_ * TAU0 / 10, on=lambda f: ser.append(f.look())); r.update(ser[-1], series=ser)
+                except Unresolved as e:
+                    stop("pair" + tag, rows, dict(r, series=ser), f, e, T_tau0=T_, L=L, solvent_beta=beta)
                 except FloatingPointError as e:
                     r["blowup"] = str(e); r["series"] = ser
                 r["wall"] = time.time() - t0; rows.append(r)

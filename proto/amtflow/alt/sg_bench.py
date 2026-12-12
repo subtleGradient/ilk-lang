@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run 1 of ALT-PREREG.md section 4.1: the razor bench on sine-Gordon, labelled `known-answer`.
+Frozen run/push/table commands held (STRICT-CROSS.md); one and waves are diagnostic only.
 
     python alt/sg_bench.py run PROCS SHARD NSHARDS [--data DIR]   its share of the jobs (deterministic split), PROCS processes
     python alt/sg_bench.py push PROCS [SHARD NSHARDS] [--data DIR]   the `planted` push runs (prereg 4.1, A1), for the RR5 bins
@@ -23,7 +24,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent.parent / "amtstream")]
+sys.path[:0] = [str(HERE), str(HERE.parent.parent / "amtstream")]
+from quarantine import held  # noqa: E402
 REC = HERE / "receipts"
 MEDIA = {"SG": (0.0, 0.0), "B1": (0.01, 0.0), "B2": (0.0, 0.5)}
 AMPS = [0.5, 1.0, 2.0, 4.0, 8.0]
@@ -266,6 +268,8 @@ def match(prev_x, prev_q, prev_id, x, q, maxd=0.75):
 # ------------------------------------------------------------------------------------------------------------------- one run
 
 def simulate(j, data=None, F=None, T_end=T, push_tag=None):
+    if data is not None or j.get("label") != "smoke":
+        raise SystemExit("P1 simulate: frozen bench held; see STRICT-CROSS.md")
     import amtstream as ams
     rc = recipe(j)
     eta, ell = MEDIA[j["medium"]]
@@ -376,9 +380,9 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
     bmeas = breather_measure(frames)
     # pair books: changes in (nk, nak) between frames
     dk = np.diff([fr_["nk"] for fr_ in frames]); dak = np.diff([fr_["nak"] for fr_ in frames])
-    pair_ok = float(np.mean(dk == dak)) if dk.size else 1.0
-    if not frames:
-        frames = [dict(t=0.0, H=H0, nk=0, nak=0, net=0, nbr=0, br=[])]
+    if blew or not dk.size or not math.isfinite(H0) or H0 <= 0:
+        raise FloatingPointError(f"unresolved bench at step {step}, t={t}: {blew or 'missing frames or invalid H0'}")
+    pair_ok = float(np.mean(dk == dak))
     Hs = np.array([fr_["H"] for fr_ in frames])
     if blew is not None and w is not None:
         w.event("blow-up", blew, t=t, step=step)
@@ -461,6 +465,7 @@ def work(a):
     return o
 
 
+@held("P1")
 def run(procs, shard, nshards, data, extra=None):
     J = extra if extra is not None else [j for i, j in enumerate(jobs()) if i % nshards == shard]
     if extra is None:  # mirrored starts, seeds 0-1, base grid (RR3)
@@ -508,12 +513,13 @@ def waves(data):
                     vg_th = (k + 2 * ell ** 2 * k ** 3) / om * sgn
                     rows.append(dict(medium=med_name, N=N, dt=dt, k=kk, vg=vg, vg_theory=vg_th))
     REC.mkdir(exist_ok=True)
-    (REC / "sg-waves.json").write_text(json.dumps(dict(label="planted", rows=rows), indent=1) + "\n")
+    (REC / "sg-waves-strict.json").write_text(json.dumps(dict(label="planted", rows=rows), indent=1) + "\n")
     print(json.dumps(rows[:6]))
 
 
 # ------------------------------------------------------------------------------------------------------------------- the table
 
+@held("P1")
 def table():
     rows, seen = [], set()
     for p in sorted(REC.glob("sg-a4-*.jsonl" if A4 else "sg-[0-9p]*.jsonl")):

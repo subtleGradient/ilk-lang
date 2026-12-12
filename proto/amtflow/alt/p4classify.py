@@ -12,8 +12,18 @@ NEAR, DQ, DE = 1.5, 0.2, 0.05
 def coverage(frames, t0, t1, cadence=CADENCE):
     """True if frames hold one observation per cadence step on [t0, t1] (both ends included), each with a texture list"""
     want = int(round((t1 - t0) / cadence)) + 1
-    ts = sorted(round(f["t"] / cadence) for f in frames if t0 - 1e-9 <= f["t"] <= t1 + 1e-9 and "tex" in f)
-    return len(ts) == want and ts == list(range(int(round(t0 / cadence)), int(round(t0 / cadence)) + want))
+    # Stored frame times are rounded to nine decimal places by director.py.
+    return (want > 1 and len(frames) == want and frames[-1]["t"] == t1
+            and all(f["t"] == round(t0 + i * cadence, 9) and "tex" in f for i, f in enumerate(frames)))
+
+
+def observed(f):
+    """A detector overflow ('many'), zero reference energy, or NaN is not absence."""
+    def finite(x):
+        return isinstance(x, (float, int)) and math.isfinite(x)
+    return (isinstance(f.get("tex"), list) and finite(f.get("Q"))
+            and all("many" not in x and finite(x.get("Q")) and finite(x.get("E")) and x["E"] > 0
+                    and isinstance(x.get("c"), (tuple, list)) and len(x["c"]) == 3 and all(map(finite, x["c"])) for x in f["tex"]))
 
 
 def prep_end(frames, t_prep):
@@ -46,16 +56,19 @@ def lane(r):
     tp, te = r["T_prep"], r["T_prep"] + r["T_ev"]
     v = dict(id=r["id"], N=r["N"], zeta=r["zeta"], A=r["A"], mirror=r["mirror"], admissible=r["admissible"], unresolved=r.get("unresolved"),
              charged_at_start=r.get("charged_at_start", []))
+    if r.get("unresolved") is not None:
+        return dict(v, E1=None, E3=None, RR4_Q=None, why="unresolved stop")
     if not r["admissible"]:
         return dict(v, E1=None, E3=None, RR4_Q=None, why="not admissible (start past the wall)")
     frames = r["frames"]
     pe = prep_end(frames, tp)
-    if pe is None:
-        return dict(v, E1=None, E3=None, RR4_Q=None, why="no frame at the end of prep")
+    if pe is None or not observed(pe):
+        return dict(v, E1=None, E3=None, RR4_Q=None, why="missing or undefined prep observation")
     charged = [x for x in pe["tex"] if math.isfinite(x["Q"]) and abs(x["Q"]) >= 0.5]
     v.update(E1=bool(charged), charged_at_prep_end=[round(x["Q"], 3) for x in charged])
-    ev = [f for f in frames if tp + 1e-9 < f["t"] <= te + 1e-9]
-    if r.get("unresolved") is not None or not coverage([pe] + ev, tp, te):
+    ev = frames[frames.index(pe) + 1:]
+    if (not coverage([pe] + ev, tp, te) or r.get("completed") is False
+            or not all(f.get("stage") == "evidence" and observed(f) for f in ev)):
         return dict(v, E3=None, RR4_Q=None, why="evidence stage incomplete (unresolved stop or missing frames)")
     v["E3"] = any(persists(x, ev) for x in charged) if charged else False
     Qs = [f["Q"] for f in [pe] + ev]

@@ -91,16 +91,28 @@ def jdump(path, obj):
     os.replace(t, path)
 
 
-def resume_writer(root, rid, seq, meta_units):
+def resume_writer(root, rid, seq, checkpoint_identity):
     """reopen a run's stream at record number `seq`: later records (made after the checkpoint) are dropped"""
     d = Path(root) / rid
     w = object.__new__(ams.Writer)
     w.root, w.id, w.dir = Path(root), rid, d
     w.meta = json.loads((d / "run.json").read_text())
+    # Check before truncating the stream: a legacy resume into a strict stream would
+    # otherwise publish regularized arithmetic with the original strict identity.
+    params = w.meta["params"]
+    stream_identity = {k: params.get(k) for k in checkpoint_identity}
+    if (checkpoint_identity != stream_identity or checkpoint_identity["solver_identity"] != IDENTITY
+            or w.meta.get("synthetic") or w.meta.get("run") != rid):
+        raise ValueError("incompatible solver checkpoint/stream; use a separate fresh run")
     w.synthetic, w.compress, w.t_units = False, False, w.meta["t_units"]
     keep = []
     for line in (d / "records.jsonl").read_bytes().splitlines(True):
-        if len(keep) < seq and line.endswith(b"\n"):
+        if not line.endswith(b"\n"):
+            continue
+        record = json.loads(line)
+        if record["kind"] == "end" or record["kind"] == "event" and record["name"] == "unresolved":
+            raise ValueError("cannot resume a closed or unresolved stream")
+        if len(keep) < seq:
             keep.append(line)
     if len(keep) < seq:
         raise RuntimeError("stream shorter than its checkpoint")
@@ -153,6 +165,11 @@ class Run:
         self.stopping = False
 
     # ---- start or resume
+    def identity(self):
+        return dict(solver_identity=IDENTITY, solver_backend=self.g.dev.type, amt_terms=self.model.prov,
+                    grid_N=self.g.N, box_fm=self.box, level=self.level, cfl=self.cfl, tier=self.a.tier,
+                    precision="float64" if self.v["f64"] else "float32", recipe_id=self.a.id)
+
     def lock(self):
         """one process per run: a second one on the same stream would interleave its records"""
         import fcntl
@@ -170,19 +187,22 @@ class Run:
         if self.a.fresh:
             shutil.rmtree(d, ignore_errors=True); shutil.rmtree(self.ck, ignore_errors=True)
         if (self.ck / "state.json").exists() and d.exists():
-            z = np.load(self.ck / "field.npz")
             self.st = json.loads((self.ck / "state.json").read_text())
+            if self.st.get("identity") != self.identity():
+                raise ValueError("missing or incompatible checkpoint identity; use a separate fresh run")
+            z = np.load(self.ck / "field.npz")
             uh = torch.as_tensor(z["uh"], device=self.dev)
             self.flow = self.model.flow(self.g, uh, tracers=z["X"] if "X" in z else None)
             self.flow.t += self.st["t"]; self.flow.steps = self.st["step"]
             self.flow.diss += self.st["Eint"] / self.g.L ** 3
             self.meter = M.Meter(self.g, self.w_ref, self.st["w0"], self.st["centroid"])
             self.model.start(self.flow, self.st["w0"])
-            self.w = resume_writer(st, rid, self.st["seq"], None)
+            self.w = resume_writer(st, rid, self.st["seq"], self.st["identity"])
             self.last_line = None
             print(f"resumed {rid} at t = {self.st['t'] / TAU0:.2f} tau0", flush=True)
             return
-        shutil.rmtree(d, ignore_errors=True)                                      # a start without a checkpoint is worth nothing
+        if d.exists() or (self.ck / "state.json").exists():
+            raise ValueError("unpaired stream/checkpoint; preserve it and choose a fresh data directory")
         g, ic = self.g, self.ic
         uh = 0
         if ic["w"] is not None:
@@ -251,10 +271,10 @@ class Run:
                    "mirror" if v["mirror"] or d["ic"].endswith("_bar") else "bundle" if v["swap"] == "bundle" else f"swap:{v['swap']}" if v["swap"] else
                    next((f"ladder:{n}" for k, n in lad.items() if k in (d["variant"] or "")), "none"))
         p = dict(self.ic["params"])
-        p.update(ic=d["ic"], level=self.level, nu=self.model.nu, Re_Gamma=self.Gam / self.model.nu, amt_terms=self.model.prov, grid_N=d["N"], box_fm=self.box,
-                 dt="adaptive: cfl dx / max(|ux|+|uy|+|uz|)" + self.model.dt_note, cfl=self.cfl, dealias="2/3 sphere" if v["sphere"] else "2/3 cube",
-                 precision="float64" if v["f64"] else "float32", perturb_amp=self.amp, perturb_seed=self.pseed, control=control, pair_with=self.a.pair_with,
-                 stage=self.a.stage, tier=self.a.tier, prereg_sha256=PREREG_SHA, solver_identity=IDENTITY, amendments=AMENDMENTS, tau0_fm_c=TAU0, t_planck_fm_c=1.6163e-20, alpha=NU.ALPHA,
+        p.update(self.identity(), ic=d["ic"], nu=self.model.nu, Re_Gamma=self.Gam / self.model.nu,
+                 dt="adaptive: cfl dx / max(|ux|+|uy|+|uz|)" + self.model.dt_note, dealias="2/3 sphere" if v["sphere"] else "2/3 cube",
+                 perturb_amp=self.amp, perturb_seed=self.pseed, control=control, pair_with=self.a.pair_with,
+                 stage=self.a.stage, prereg_sha256=PREREG_SHA, amendments=AMENDMENTS, tau0_fm_c=TAU0, t_planck_fm_c=1.6163e-20, alpha=NU.ALPHA,
                  t_end_tau0=self.a.t_end, cells_per_sigma=self.sig / self.g.dx, smoke_only=bool(self.sig / self.g.dx < 4), slices=self.planes(),
                  units=dict(length="fm", speed="c", time="fm/c", solver="the solver runs in these units directly; box side = box_fm"),
                  numerics=dict(hist_edges="128 log bins over [1e-5, 10] x w_ref, w_ref = Gamma_n/(pi sigma_n^2) of the amplitude, so that all kinds share bins",
@@ -393,11 +413,11 @@ class Run:
         tt, say = t / TAU0, lambda n, **k: (self.w.event(n, dict(k, t_tau0=tt, **{a: V[a] for a in ("dmin", "Wr", "ncomp", "adet", "Gc")}), t=t, step=step),
                                             st["events"].append([n, tt]))
         st["hist"].append([tt, *key])
-        st["gaps"].append(V["dmin"] if V["dmin"] == V["dmin"] else 1e9)
+        st["gaps"].append(V["dmin"] if math.isfinite(V["dmin"]) else None)
         st["dmin_ok"] = bool(V["dmin"] > 3 * self.sig and list(key) == list(st["knot0"]))
         if V["dmin"] < 2 * self.sig and st["gap_below"] is None:
             st["gap_below"] = tt
-        if not V["dmin"] < 2 * self.sig and list(key) == list(st["knot0"]):
+        if math.isfinite(V["dmin"]) and V["dmin"] >= 2 * self.sig and list(key) == list(st["knot0"]):
             if st["gap_below"] is not None and st["t_near"] is None and st["t_rec"] is None:
                 st["t_near"] = st["gap_below"]; say("near_miss", since=st["gap_below"])
             st["gap_below"] = None
@@ -406,7 +426,7 @@ class Run:
             st["t_untie"] = bad[0][0]; say("untie", t_untie=bad[0][0], states=bad)
             # t_rec: the first time that has d_min < 2 sigma AND the change within the next 2 tau0 (his neutron starts at
             # exactly 2 sigma, so the gap condition alone holds from t = 0)
-            g_ = [h[0] for h, m in zip(st["hist"], st["gaps"]) if m < 2 * self.sig and bad[0][0] - 2.0 - 1e-6 <= h[0] <= bad[0][0]]
+            g_ = [h[0] for h, m in zip(st["hist"], st["gaps"]) if m is not None and m < 2 * self.sig and bad[0][0] - 2.0 - 1e-6 <= h[0] <= bad[0][0]]
             if g_ and st["t_rec"] is None:
                 st["t_rec"] = g_[0]; say("rec", t_rec=g_[0])
         st["last_vals"].update({k: V[k] for k in ("Wr", "dmin", "ncomp", "adet", "Gc")})
@@ -445,6 +465,10 @@ class Run:
 
     def check(self, t, v):
         st = self.st
+        if STRICT:
+            for quantity in ("E", "eps", "wmax", "div_rms", "E_elastic"):
+                if quantity in v and not math.isfinite(v[quantity]):
+                    raise Unresolved("nonfinite global diagnostic", quantity=quantity, value=str(v[quantity]))
         if not math.isfinite(v["E"]):
             raise FloatingPointError
         if v["div_rms"] > 1e-5:
@@ -457,6 +481,8 @@ class Run:
         else:
             lost = st["E0"] - E
             v["energy_budget_err"] = (lost - st["Eint"]) / (max(st["Eint"], 1e-30) if not STRICT else st["Eint"]) if (st["Eint"] != 0 or not STRICT) else float("nan")
+            if STRICT and t > TAU0 and not math.isfinite(v["energy_budget_err"]):
+                raise Unresolved("undefined energy balance", quantity="Eint", value=st["Eint"])
             if t > TAU0 and abs(v["energy_budget_err"]) > 0.01:
                 self.abort("energy balance dE/dt = -eps not closed to 1 %", err=v["energy_budget_err"], E0=st["E0"], E=E, dissipated=st["Eint"])
         if st["t_core"] is None and v["wmax"] < 0.1 * st["w0"]:
@@ -597,7 +623,7 @@ class Run:
         if f.X is not None:
             z["X"] = f.X.cpu().numpy()
         np.savez(tmp / "field.npz", **z)
-        st.update(t=float(f.t.max()), step=f.steps, seq=self.w.seq, wall=time.time() - self.w.t0)
+        st.update(t=float(f.t.max()), step=f.steps, seq=self.w.seq, wall=time.time() - self.w.t0, identity=self.identity())
         (tmp / "state.json").write_text(json.dumps(ams._jsonable(st)))
         old = self.ck.with_name(self.ck.name + ".old")
         if self.ck.exists():
@@ -614,7 +640,7 @@ class Run:
         tt = st.get("t", 0.0) / TAU0
         el = time.time() - self.t0
         done = tt - self.tt0
-        jdump(self.statusf, dict(run=self.a.id, state=state, horizon_tau0=self.a.t_end, step=st.get("step", 0), heartbeat=time.time(),
+        jdump(self.statusf, dict(run=self.a.id, state=state, solver_identity=IDENTITY, horizon_tau0=self.a.t_end, step=st.get("step", 0), heartbeat=time.time(),
               receipt=str(self.receipt) if self.receipt else None, **{"message": None, "exit": None, **{q: k.pop(q) for q in ("message", "exit") if q in k}}, pid=os.getpid(), host=os.uname().nodename, updated=time.strftime("%FT%T%z"),
               t_tau0=tt, t_end_tau0=self.a.t_end, steps=st.get("step", 0), wall_s=el, s_per_tau0=el / done if done > 0.2 else None,
               eta_s=(self.a.t_end - tt) * el / done if done > 0.2 else None, events=st["events"], t_rec=st["t_rec"], t_untie=st["t_untie"], t_core=st["t_core"],
@@ -637,13 +663,26 @@ class Run:
         beat = ck = time.time()
         ckn = None
         h = CAD["diag"] * TAU0
+        end = float(f.t.new_tensor(self.t_end))
+        if STRICT and (not math.isfinite(end) or end <= 0):
+            raise Unresolved("invalid horizon", quantity="t_end", value=self.t_end)
         while True:
             k = int(round(st["t"] / h)) + 1
-            if k * h > self.t_end * (1 + 1e-9):
-                break
-            while float(f.t.max()) < k * h * (1 - 1e-7):
-                f.step(cfl=self.cfl * st["dt_scale"], t_end=k * h, dt_max=self.model.dt_max(f, self.cfl * st["dt_scale"]))
+            if STRICT:
+                if st["t"] == end:
+                    break
+                target = min(float(f.t.new_tensor(k * h)), end)
+                if target <= st["t"]:
+                    raise Unresolved("sampling clock cannot advance", quantity="target", value=target)
+            else:
+                if k * h > self.t_end * (1 + 1e-9):
+                    break
+                target = k * h
+            while float(f.t.max()) < (target if STRICT else target * (1 - 1e-7)):
+                f.step(cfl=self.cfl * st["dt_scale"], t_end=target, dt_max=self.model.dt_max(f, self.cfl * st["dt_scale"]))
             if not bool(torch.isfinite(f.w_max).all()) or float(f.w_max) > 1e4 * st["w0"]:
+                if STRICT:
+                    raise Unresolved("peak vorticity guard", quantity="w_max", value=float(f.w_max))
                 raise FloatingPointError
             self.sample()
             now = time.time()
@@ -742,6 +781,10 @@ def main():
     S_ = Path(a.status) if a.status else Path(a.data).expanduser() / "status" / f"{a.id}.json"
     if not loop and not a.fresh and S_.exists():
         s = json.loads(S_.read_text())
+        if s.get("solver_identity", "legacy-floors") != IDENTITY:
+            ap.error("existing run has another solver identity; choose a separate data directory")
+        if s["state"] == "unresolved":
+            sys.exit(6)
         if s["state"] in ("done", "aborted", "blowup") and s.get("t_end_tau0", 0) >= a.t_end:
             print(a.id, "already", s["state"]); sys.exit(dict(done=0, aborted=3, blowup=4)[s["state"]])
     try:
@@ -774,18 +817,21 @@ def main():
     except Unresolved as e:
         # no-fudge rule: the model is singular or undefined here. Stop, keep the diagnostic state, never a physical result
         code = 6
-        t_ = float(r.st.get("t", 0)) / TAU0
+        # A stage can fail between two samples; report the actual accepted clock.
+        r.st.update(t=float(r.flow.t.max()), step=r.flow.steps)
+        t_ = r.st["t"] / TAU0
         # AGENTS.md: record the offending quantity, location, time, step, resolution and recipe, and preserve the last valid state
         e.state.update(t_tau0=t_, step=r.st.get("step"), resolution_N=r.g.N, box_fm=r.box, dx_fm=r.g.dx, cell_position_fm=(
             [round(float(i) * r.g.dx, 6) for i in e.state["cell_index"][-3:]] if e.state.get("cell_index") else None),
             recipe=dict(run=a.id, level=r.level, reading=r.d["reading"], amplitude=r.d["amp"], ic=r.d["ic"],
                         seed=r.d["seed"], cfl=r.cfl, precision=str(r.g.dt), solver_identity=IDENTITY, commit=os.environ.get("AMTFLOW_COMMIT"),
                         model_terms=getattr(r.model, "prov", None)),
+            state_kind="accepted" if r.flow.steps else "initial input, not established valid",
             last_valid_state=str(r.ck / "last_valid_unresolved.npz"))
         try:                                                        # the state before the step that could not be taken
             r.ck.mkdir(parents=True, exist_ok=True)
-            np.savez(r.ck / "last_valid_unresolved.npz", uh=r.flow.uh.cpu().numpy(), t=float(r.flow.t.max()) if hasattr(r.flow.t, "max") else float(r.flow.t),
-                     step=int(r.flow.steps))
+            tracers = {} if r.flow.X is None else dict(X=r.flow.X.cpu().numpy())
+            np.savez(r.ck / "last_valid_unresolved.npz", uh=r.flow.uh.cpu().numpy(), t=r.st["t"], step=r.flow.steps, **tracers)
         except Exception as ex_:  # noqa: BLE001
             e.state["last_valid_state"] = f"not written: {ex_!r}"
         r.w.event("unresolved", dict(reason=e.what, **e.state), t=r.st.get("t", 0), step=r.st.get("step"))

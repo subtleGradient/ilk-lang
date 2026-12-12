@@ -1,12 +1,22 @@
-"""The gate of ALT-PREREG 4.3.1: exit 0 only if the covariant fix passed its planted checks (receipts/p4-fixchecks.json)."""
+"""ALT-PREREG 4.3.1: exit 0 only for current planted checks, never for the historical receipt."""
 import json
 import math
 import sys
-from pathlib import Path
+from director import FIXCHECKS, PREREG, code_sha
 
-d = json.loads((Path(__file__).resolve().parent / "receipts" / "p4-fixchecks.json").read_text())
+if not FIXCHECKS.is_file():
+    raise SystemExit("FAIL: no current planted receipt; evidence held")
+d = json.loads(FIXCHECKS.read_text())
 fp32 = d.get("device") != "cpu"
 fails = []
+if d.get("label") != "planted" or d.get("prereg_sha256") != PREREG or d.get("code_sha256") != code_sha():
+    fails.append("unverified planted recipe or code identity")
+if d.get("device") not in ("cpu", "cuda", "mps"):
+    fails.append("unknown device")
+if sorted((w["component"], w["direction"]) for w in d["waves"]) != [(i, k) for i in (0, 1) for k in ("diag", "x", "y")]:
+    fails.append("wave controls incomplete")
+if sorted(b["v"] for b in d["boost"]) != [0.3, 0.6]:
+    fails.append("boost controls incomplete")
 if not d["static_energy"]["rel"] < 1e-9 or not d["static_force_rel"] < 1e-9:
     fails.append(f"static energy/force differ from spec.py: {d['static_energy']['rel']}, {d['static_force_rel']}")
 for w in d["waves"]:
@@ -29,6 +39,9 @@ cal = d.get("texture_calibration")
 if cal is None:
     fails.append("no texture calibration")
 else:
+    for name in ("trivial", "Q1", "Q2", "pair"):
+        if not all(math.isfinite(x) for x in [cal[name]["Q"], *cal[name]["tex"]]):
+            fails.append(f"undefined charge in {name}")
     if abs(cal["trivial"]["Q"]) > 0.15 or any(abs(q) >= 0.5 for q in cal["trivial"]["tex"]):
         fails.append(f"trivial field reads {cal['trivial']}")
     b1 = [q for q in cal["Q1"]["tex"] if abs(q) >= 0.5]
@@ -39,5 +52,5 @@ else:
     big = [q for q in cal["pair"]["tex"] if abs(q) >= 0.5]
     if not (len(big) == 2 and abs(big[0] + 1) < 0.15 and abs(big[1] - 1) < 0.15):
         fails.append(f"+1/-1 pair reads {cal['pair']}")
-print("PASS" if not fails else "FAIL\n" + "\n".join(fails))
+print("PASS (planted only; evidence held)" if not fails else "FAIL\n" + "\n".join(fails))
 sys.exit(1 if fails else 0)

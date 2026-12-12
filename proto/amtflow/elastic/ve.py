@@ -33,7 +33,7 @@ from __future__ import annotations
 import sys as _sys
 from pathlib import Path as _P
 _sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
-from strict import STRICT, Unresolved
+from strict import STRICT, Unresolved, require_valid
 import math
 
 import torch
@@ -43,8 +43,12 @@ TAU = 2 * math.pi
 
 class Law:
     def __init__(self, kind="ucm", mu=1.0, tr=1.0, scheme="sqrt"):
+        if STRICT and not (math.isfinite(mu) and mu > 0 and tr > 0):
+            raise Unresolved("invalid elastic coefficients", quantity="mu,tr", value=(mu, tr))
         self.kind, self.mu, self.tr, self.scheme = kind, mu, tr, scheme
         self.conf = kind in ("ucm", "alm")
+        if STRICT and self.conf and scheme not in ("sqrt", "tau", "log"):
+            raise ValueError(f"unknown conformation scheme: {scheme}")
         if not self.conf:
             self.scheme = "tau"
 
@@ -63,7 +67,8 @@ class Box:
         for q in self.k:
             self.keep = self.keep * (q.abs() <= self.K * k0 * 1.0001)
         self.k2 = sum(q ** 2 for q in self.k)
-        self.k2i = torch.where(self.k2 > 0, 1 / self.k2.clamp_min(1e-30), 0 * self.k2)
+        k2 = self.k2 if STRICT else self.k2.clamp_min(1e-30)
+        self.k2i = torch.where(self.k2 > 0, 1 / torch.where(self.k2 > 0, k2, 1), 0 * self.k2)
         # Hou & Li 2007: a smooth cut that leaves 2/3 of the kept modes untouched to 1e-5 and is spectrally small in the grid
         r = torch.stack([(q.abs() / (self.K * k0)).expand(self.k2.shape) for q in self.k]).amax(0).clamp_max(1.0)
         self.hl = torch.exp(-36 * r ** 36) * self.keep
@@ -157,7 +162,31 @@ def rot(R, D):
     return mul(mul(R, D), T(R))
 
 
+def check_root(g, S):
+    """The branch from rest is SPD. Check the actual rotation divisor too:
+    tr(b) I - b can lose rank in finite precision even for positive b."""
+    M = matv(g, S)
+    def positive(name, x):
+        require_valid(name, x, torch.isfinite(x) & (x > 0))
+    positive("b00", M[0][0])
+    if g.d == 3:
+        positive("minor2(b)", M[0][0] * M[1][1] - M[0][1] ** 2)
+    positive("det(b)", det(M))
+    t = sum(M[i][i] for i in range(g.d))
+    if g.d == 2:
+        positive("tr(b)", t)
+    else:
+        positive("det(tr(b)I-b)", det([[(t if i == j else 0) - M[i][j] for j in range(3)] for i in range(3)]))
+
+
 def local_rate(law, g, S, G):
+    # Kept outside the compiled kernel so neither a fallback nor fusion can bypass it.
+    if STRICT and law.scheme == "sqrt":
+        check_root(g, S)
+    return _local_rate(law, g, S, G)
+
+
+def _local_rate(law, g, S, G):
     """everything in d(state)/dt but advection, at points: S packed state, G[i][j] = d_j u_i. Returns packed."""
     d, mu, tr = len(G), law.mu, law.tr
     M = matv(g, S)
@@ -233,7 +262,7 @@ class Flow:
     """state: uh [d, ...], Sh [n_sym, ...] spectra. frozen: u is prescribed and not advanced. kappa: stress diffusion."""
 
     def __init__(self, g, u, law, nu=0.0, force=None, frozen=False, kappa=0.0, filt=True, S=None, throttle=None):
-        self.throttle = throttle                  # (nu0, floor, alpha, w_c): nu_eff = max(alpha_s, floor) nu0 as level M2b, explicit
+        self.throttle = throttle                  # (nu0, legacy floor, alpha, w_c): nu_eff = alpha_s nu0, explicit
         self.g, self.law, self.nu, self.frozen, self.kappa, self.filt = g, law, nu, frozen, kappa, filt
         self.uh = g.proj(g.sp(u))
         self.Sh = g.sp(rest(law, g, (g.N,) * g.d) if S is None else S)
@@ -266,6 +295,17 @@ class Flow:
         w = torch.tensor([1.0 if i == j else 2.0 for i, j in self.g.sy], device=self.g.dev, dtype=self.g.dt)
         return S * w.reshape(-1, *[1] * self.g.d)
 
+    def viscosity(self, u, G):
+        nu0, fl, al, wc = self.throttle
+        u2 = sum(q ** 2 for q in u)
+        w2 = sum((G[i][j] - G[j][i]) ** 2 for i, j in self.g.sy if i < j)
+        chi = w2 / (w2 + wc * wc)
+        c = 1 - (1 - chi) * u2 - chi * u2 / al
+        if STRICT:
+            require_valid("alpha_s^2", c, torch.isfinite(c) & (c >= 0))
+            return c.sqrt() * nu0
+        return c.clamp_min(0).sqrt().clamp_min(fl) * nu0
+
     def rhs(self, uh, Sh, first=False):
         g, law, d = self.g, self.law, self.g.d
         u = g.ph(uh)
@@ -280,18 +320,7 @@ class Flow:
         law._key = law._val = None
         ne = self.nu
         if self.throttle:
-            nu0, fl, al, wc = self.throttle
-            u2 = sum(q ** 2 for q in u)
-            w2 = sum((G[i][j] - G[j][i]) ** 2 for i, j in g.sy if i < j)
-            chi = w2 / (w2 + wc * wc)
-            if STRICT:
-                c = 1 - (1 - chi) * u2 - chi * u2 / al
-                if float(c.min()) < 0:
-                    raise Unresolved("alpha_s^2 < 0: his compliance law has no real value", alpha_s2_min=float(c.min()),
-                                     volume_fraction=float((c < 0).float().mean()), source="tex CM l.199, PP l.155")
-                ne = c.sqrt() * nu0
-            else:
-                ne = (1 - (1 - chi) * u2 - chi * u2 / al).clamp_min(0).sqrt().clamp_min(fl) * nu0
+            ne = self.viscosity(u, G)
             v = torch.stack([ne * (G[i][j] + G[j][i]) for i, j in g.sy])
         if first:
             self.umax = float(sum(q.abs() for q in u).max())
@@ -316,40 +345,58 @@ class Flow:
         """advection plus elastic waves, whose speed is sqrt(mu C_nn) <= sqrt(|s| d + mu); and the local rates"""
         if self.frozen:
             return 0.5 * cfl * self.g.dx / (self.umax + (1e-30 if not STRICT else 0.0)) if (self.umax > 0 or not STRICT) else math.inf
-        lim = 1 / (self.g.d * (self.g.K * self.g.k0) ** 2 * self.throttle[0]) * cfl / 0.5 if self.throttle else 1e30
+        lim = 1 / (self.g.d * (self.g.K * self.g.k0) ** 2 * self.throttle[0]) * cfl / 0.5 if self.throttle and self.throttle[0] else (math.inf if STRICT else 1e30)
         return min(lim, cfl * self.g.dx / (self.umax + 1.8 * math.sqrt(self.smax * self.g.d + self.law.mu) + (1e-30 if not STRICT else 0.0)))   # strict: the elastic wave speed is > 0 (mu > 0)
 
     def step(self, cfl=0.4, dt=None, t_end=None):
         g = self.g
         a = self.rhs(self.uh, self.Sh, first=True)
-        h = dt or min(self.dt_max(cfl), 0.2 * self.law.tr)
+        if STRICT and (not math.isfinite(self.umax) or not math.isfinite(self.smax) or self.smax > 1e12):
+            raise Unresolved("elastic resource guard", quantity="umax,smax", value=(self.umax, self.smax))
+        h = dt if dt is not None else min(self.dt_max(cfl), 0.2 * self.law.tr)
         if t_end is not None:
             h = min(h, t_end - self.t)
+        if STRICT and (not math.isfinite(self.t + h) or self.t + h <= self.t):
+            raise Unresolved("elastic clock cannot advance", quantity="dt", value=h, t=self.t, step=self.steps)
         r0 = (self.rate_visc, self.rate_relax, self.rate_work)
-        if getattr(self, "_r", None):                                                     # trapezoid over the last step
-            for k, x, y in zip(("visc", "relax", "work"), self._r[1], r0):
-                self.lost[k] += self._r[0] * (x + y) / 2
-        self._r = (h, r0)
         Eu, Es = torch.exp(-self.nu * g.k2 * h / 2), torch.exp(-self.kappa * g.k2 * h / 2)
         u, S = self.uh, self.Sh
         b = self.rhs(Eu * (u + h / 2 * a[0]), Es * (S + h / 2 * a[1]))
         c = self.rhs(Eu * u + h / 2 * b[0], Es * S + h / 2 * b[1])
         e = self.rhs(Eu * (Eu * u + h * c[0]), Es * (Es * S + h * c[1]))
-        self.uh = Eu * (Eu * (u + h / 6 * a[0]) + h / 3 * (b[0] + c[0])) + h / 6 * e[0] if not self.frozen else u
+        un = Eu * (Eu * (u + h / 6 * a[0]) + h / 3 * (b[0] + c[0])) + h / 6 * e[0] if not self.frozen else u
         S = Es * (Es * (S + h / 6 * a[1]) + h / 3 * (b[1] + c[1])) + h / 6 * e[1]
-        self.Sh = S
+        Sn = S * g.hl if self.filt else S
+        if STRICT:
+            for name, x in (("velocity", un), ("elastic state", Sn)):
+                require_valid(name, x, torch.isfinite(x), index="mode_index")
+            if self.law.scheme == "sqrt":
+                check_root(g, g.ph(Sn))
+            if self.throttle:
+                self.viscosity(g.ph(un), [[g.ph(1j * k * v) for k in g.k] for v in un])
+        if getattr(self, "_r", None):                                                     # trapezoid over the last step
+            for k, x, y in zip(("visc", "relax", "work"), self._r[1], r0):
+                self.lost[k] += self._r[0] * (x + y) / 2
+        self._r = (h, r0)
+        self.uh, self.Sh = un, S
         if self.filt:
             e0 = self.energy()[1]
-            self.Sh = S * g.hl
+            self.Sh = Sn
             self.lost["num"] += e0 - self.energy()[1]
         self.t += h
         self.steps += 1
 
     def run(self, t_end, every=None, on=None, cfl=0.4):
+        if STRICT and (not math.isfinite(t_end) or t_end <= self.t or (every is not None and not (0 < every < math.inf))):
+            raise Unresolved("invalid sampling interval", quantity="t_end", value=t_end)
         n = max(1, round((t_end - self.t) / every)) if every else 1
         ts = [self.t + (t_end - self.t) * (i + 1) / n for i in range(n)]
+        if STRICT:
+            ts[-1] = t_end
         for s in ts:
-            while self.t < s - 1e-12 * max(1, s):
+            if STRICT and s <= self.t:
+                raise Unresolved("sampling clock cannot advance", quantity="target", value=s)
+            while self.t < (s if STRICT else s - 1e-12 * max(1, s)):
                 self.step(cfl, t_end=s)
                 if not math.isfinite(self.umax) or not math.isfinite(self.smax) or self.smax > 1e12:
                     raise FloatingPointError(f"blow-up at t = {self.t:.4g}")
@@ -369,9 +416,16 @@ class Flow:
         e = (self.uh.real ** 2 + self.uh.imag ** 2).sum(0) * g.wt * g.k2
         es = (self._dbl(self.Sh.real ** 2 + self.Sh.imag ** 2)).sum(0) * g.wt * (g.k2 > 0)
         hi = g.k2 > (0.8 * g.K * g.k0) ** 2
+        def tail(x):
+            total = x.sum()
+            if STRICT and not total:
+                return math.nan
+            return float(x[hi.expand(x.shape)].sum() / (total if STRICT else total.clamp_min(1e-37)))
+        norm = self.E0 + abs(L["work"])
+        residual = self.E0 + L["work"] - K - E - L["visc"] - L["relax"] - L["num"]
         out = dict(t=self.t, steps=self.steps, K=K, E_el=E, **{f"lost_{k}": v for k, v in L.items()}, umax=self.umax, smax=self.smax,
-                   budget=(self.E0 + L["work"] - K - E - L["visc"] - L["relax"] - L["num"]) / max(self.E0 + abs(L["work"]), 1e-300),
-                   tail_w=float(e[hi.expand(e.shape)].sum() / e.sum().clamp_min(1e-37)), tail_s=float(es[hi.expand(es.shape)].sum() / es.sum().clamp_min(1e-37)))
+                   budget=residual / (norm if STRICT else max(norm, 1e-300)) if norm or not STRICT else math.nan,
+                   tail_w=tail(e), tail_s=tail(es))
         if law.conf:
             C = conf(law, g, S)
             D = torch.exp(sum(S[g.ix[i, i]] for i in range(g.d))) if law.scheme == "log" else det(C)

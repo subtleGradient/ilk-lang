@@ -14,7 +14,7 @@ spectrum), Flow(decay=...) replaces nu k^2 by any real linear decay rate, and an
 """
 from __future__ import annotations
 
-from strict import STRICT
+from strict import STRICT, Unresolved, require_valid
 import math
 
 import numpy as np
@@ -232,6 +232,12 @@ class Flow:
             um = um.clamp_min(1e-12)    # legacy replay only
         return cfl * self.g.dx / um.reshape(-1, 1, 1, 1, 1)         # strict: u = 0 gives dt = inf (no advective limit); dt_max or t_end bound it
 
+    def validate_candidate(self, q):
+        require_valid("state spectrum", q, torch.isfinite(q), index="mode_index")
+        for term in self.terms:
+            if hasattr(term, "validate_candidate"):
+                term.validate_candidate(*self.fields(q))
+
     def step(self, dt=None, cfl=0.8, t_end=None, dt_max=None):
         g, uh = self.g, self.uh
         uw = self.fields(uh)
@@ -243,6 +249,13 @@ class Flow:
             dt = self._per_run(dt)
         if t_end is not None:
             dt = torch.minimum(dt, (t_end - self.t).clamp_min(0))
+        if STRICT:
+            # In a batch only lanes already at the sampling time may wait.
+            waiting = (self.t == t_end) if t_end is not None else torch.zeros_like(self.t, dtype=torch.bool)
+            advancing = torch.isfinite(self.t + dt) & (self.t + dt > self.t)
+            require_valid("dt", dt.flatten(), (advancing | (waiting & (dt == 0))).flatten(), index="lane")
+            if not bool(advancing.any()):
+                raise Unresolved("no active lane can advance", quantity="dt", step=self.steps)
         self.w_max = (uw[1] ** 2).sum(1).amax((-3, -2, -1)).sqrt()
         X0 = self.X
         if X0 is not None:
@@ -251,9 +264,6 @@ class Flow:
         k = self.nonlin(uh, uw)
         del uw
         rate = self.inner(uh, self.decay[:, :3] * uh[:, :3]) + sum(getattr(T, "power", 0.0) for T in self.terms) + self.extra_rate()
-        if self._pend is not None:
-            self.diss = self.dissipated(rate)
-        self._pend = (dt, rate)
         acc = E * uh + (dt / 6) * (E * k)                  # carries E once; the second E is applied at the end
         q = E * (uh + dt / 2 * k)
         k = self.nonlin(q)
@@ -263,18 +273,47 @@ class Flow:
         acc += (dt / 3) * k
         q = E * (E * uh + dt * k)
         k = self.nonlin(q)
-        self.uh = E * acc + (dt / 6) * k
-        self.t = self.t + dt
-        self.steps += 1
+        candidate = E * acc + (dt / 6) * k
+        if STRICT:
+            self.validate_candidate(candidate)
+            require_valid("dissipation rate", rate, torch.isfinite(rate), index="lane_index")
         if X0 is not None:                                 # Heun along the path
             h = dt.reshape(-1, 1, 1)
-            u1 = g.phys(self.uh[:, :3])
-            self.X = X0 + h / 2 * (v0 + sample(g, u1, X0 + h * v0))
+            u1 = g.phys(candidate[:, :3])
+            X1 = X0 + h / 2 * (v0 + sample(g, u1, X0 + h * v0))
+            if STRICT:
+                require_valid("tracer", X1, torch.isfinite(X1), index="tracer_index")
+        if self._pend is not None:
+            self.diss = self.dissipated(rate)
+        self._pend = (dt, rate)
+        self.uh = candidate
+        self.t = self.t + dt
+        self.steps += 1
+        if X0 is not None:
+            self.X = X1
         return dt
 
     def run(self, t_end, cfl=0.8, every=None, on=None, dt_max=None, max_steps=10 ** 9):
         """advance every run to t_end; call on(self) at multiples of `every` (hit exactly), and at the end"""
         t0 = float(self.t.max())
+        if STRICT:
+            if not math.isfinite(t_end) or t_end < t0 or (every is not None and not (0 < every < math.inf)):
+                raise Unresolved("invalid sampling interval", quantity="t_end", value=t_end)
+            i = 0
+            while True:
+                i += 1
+                s = min(t0 + i * every, t_end) if every else t_end
+                target = float(self.t.new_tensor(s))
+                if not math.isfinite(target) or target <= float(self.t.min()) or target < float(self.t.max()):
+                    raise Unresolved("sampling clock cannot advance", quantity="target", value=s)
+                while float(self.t.min()) < target:
+                    if self.steps >= max_steps:
+                        raise Unresolved("step budget exhausted", quantity="steps", value=self.steps, target=target)
+                    self.step(cfl=cfl, t_end=target, dt_max=dt_max)
+                if on:
+                    on(self)
+                if target == float(self.t.new_tensor(t_end)):
+                    return
         stops = [t_end] if not every else [t0 + every * (i + 1) for i in range(int(round((t_end - t0) / every)))]
         for s in stops:
             while self.steps < max_steps:

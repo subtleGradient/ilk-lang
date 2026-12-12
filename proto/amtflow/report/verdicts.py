@@ -58,26 +58,29 @@ def hedges_g(a, b):
         return math.nan
     sp = math.sqrt(((na - 1) * a.var(ddof=1) + (nb - 1) * b.var(ddof=1)) / (na + nb - 2))
     if sp == 0:
-        return math.inf if a.mean() != b.mean() else 0.0
+        return math.nan
     return float((a.mean() - b.mean()) / sp * (1 - 3 / (4 * (na + nb) - 9)))
 
 
 def js_distance(p, q):
     """Jensen-Shannon distance, base 2 (A19)."""
     p, q = np.asarray(p, float).ravel(), np.asarray(q, float).ravel()
+    if any(not (0 < a.sum() < math.inf) or np.any(a < 0) for a in (p, q)):
+        return math.nan
     p, q = p / p.sum(), q / q.sum()
     m = 0.5 * (p + q)
     def kl(a, b):
         k = a > 0
         return float((a[k] * np.log2(a[k] / b[k])).sum())
-    return math.sqrt(max(0.0, 0.5 * kl(p, m) + 0.5 * kl(q, m)))
+    js = 0.5 * kl(p, m) + 0.5 * kl(q, m)
+    return math.sqrt(js) if js >= 0 else math.nan
 
 
 def rel_l2(a, b):
     """D_sh's relative L2 distance (A16): |a - b| / max(|a|, |b|)."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     d = max(np.linalg.norm(a), np.linalg.norm(b))
-    return float(np.linalg.norm(a - b) / d) if d else 0.0
+    return float(np.linalg.norm(a - b) / d) if 0 < d < math.inf else math.nan
 
 
 def d_spec(Ea, Eb):
@@ -130,7 +133,10 @@ def events_from_series(t, d, sigma0, horizon, level="M0r2000"):
     t = np.asarray(t, float)
     out = {"t_rec": None, "near_miss": None, "t_untie": None, "t_core": None, "t_cav": None}
     if "ncomp" in d and "adet" in d:
-        bad = (np.asarray(d["ncomp"]) != d["ncomp"][0]) | (np.asarray(d["adet"]) != d["adet"][0])
+        bad = np.zeros(len(t), bool)
+        for key in ("ncomp", "adet"):
+            x = np.asarray(d[key], float)
+            bad |= np.isfinite(x) & np.isfinite(x[0]) & (x != x[0])
         for i in range(len(t) - 2):
             if bad[i] and bad[i + 1] and bad[i + 2]:
                 out["t_untie"] = float(t[i])
@@ -278,28 +284,28 @@ def lr_median(r: Res, m):
 
 def lr_floor(r: Res, m):
     """F_m(t) in log units (PREREG §6): max of the chaos spread (A8: largest |ln(m_a/m_a')|), the numerical error
-    bar ln(1 + GCI/|m|), the mirror asymmetry. Unknown parts count as 0 (the controls gate catches their absence)."""
+    bar ln(1 + GCI/|m|), the mirror asymmetry. Missing controls cannot lower a floor."""
     T = len(r.t)
-    parts = [np.zeros(T)]
-    if m in r.same_lr and np.size(r.same_lr[m]):
-        parts.append(np.nanmax(np.abs(np.atleast_2d(r.same_lr[m])), 0))
-    if r.num_rel.get(m) is not None:
-        parts.append(np.log1p(np.abs(np.asarray(r.num_rel[m], float))))
-    if r.mirror_lr.get(m) is not None:
-        parts.append(np.log1p(np.abs(np.asarray(r.mirror_lr[m], float))))    # relative residual -> log units
+    if (not np.size(r.same_lr.get(m, [])) or r.num_rel.get(m) is None or r.mirror_lr.get(m) is None):
+        return np.full(T, np.nan)
+    parts = [np.max(np.abs(np.atleast_2d(r.same_lr[m])), 0),
+             np.log1p(np.abs(np.asarray(r.num_rel[m], float))),
+             np.log1p(np.abs(np.asarray(r.mirror_lr[m], float)))]
     if r.reading in ("a005", "a007") and r.pmed_lr.get(m) is not None:   # A-005: sensitivity to a 0.14 % change
         parts.append(np.abs(np.asarray(r.pmed_lr[m], float)))
-    return np.max(np.stack([np.nan_to_num(x, nan=0.0) for x in parts]), 0)
+    return np.max(np.stack(parts), 0)
 
 
 def scr(r: Res, d):
     D = r.D[d]
-    parts = [np.asarray(D[k], float) for k in ("pp", "nn", "num") if D.get(k) is not None]
+    if any(D.get(k) is None for k in ("pp", "nn", "num")):
+        return np.full(len(r.t), np.nan)
+    parts = [np.asarray(D[k], float) for k in ("pp", "nn", "num")]
     if r.reading in ("a005", "a007") and r.pmed_D.get(d) is not None:
         parts.append(np.asarray(r.pmed_D[d], float))
     den = np.maximum.reduce(parts)
     with np.errstate(divide="ignore", invalid="ignore"):
-        return np.where(den > 0, np.asarray(D["pn"], float) / den, np.inf)
+        return np.where((den > 0) & np.isfinite(den), np.asarray(D["pn"], float) / den, np.nan)
 
 
 def window(r: Res, horizon):
@@ -514,6 +520,8 @@ def gate(h, ev: StratumEvidence):
         return _row(h, ev, "undecided", "negative_control_failed",
                     detail={"a005": f"scaled-box p_med, D_sh in fm: {ev.pmed_scaled_explains}",
                             "a007": f"scaled-box p_med, D_sh in the knot's own units: {ev.pmed_scaled_explains_a007}"}.get(ev.reading))
+    if ev.negative_control_pass is None:
+        return _row(h, ev, "undecided", "controls_incomplete", detail="negative control unmeasured")
     if not controls_complete(ev):
         return _row(h, ev, "undecided", "controls_incomplete",
                     detail=[k for k in ["chaos", "ladder", "swaps", "mirror", "seeds", "negative_control"] if not ev.controls.get(k)])
@@ -547,14 +555,17 @@ def h0_verdict(ev: StratumEvidence):
             W = effect_window(r, ev.horizon, m)
             usable = W & ~saturated(r)                          # A9
             if m == "D_sh":
-                above = scr(r, m) >= 3
+                ratio = scr(r, m)
+                above = np.isfinite(ratio) & (ratio >= 3)
             else:
                 lr, F = lr_median(r, m), lr_floor(r, m)
                 with np.errstate(invalid="ignore"):
                     above = np.abs(lr) >= 3 * F
-                above &= np.isfinite(lr)
-            fr.append(float((above & usable).sum() / max(1, W.sum())))
-        if min(fr) >= 0.2:
+                above &= np.isfinite(lr) & (lr != 0)
+            if not W.any():
+                break
+            fr.append(float((above & usable).sum() / W.sum()))
+        if len(fr) == len(fin) and min(fr) >= 0.2:
             cands.append((m, min(fr)))
     for m, frac in sorted(cands, key=lambda x: -x[1]):
         if not ev.converged.get(m if m != "D_sh" else "D_sh", False):
@@ -582,7 +593,7 @@ def h0_verdict(ev: StratumEvidence):
         for r in fin:
             W = effect_window(r, ev.horizon, m)
             lr = lr_median(r, m)[W]
-            if not np.all(np.isfinite(lr)) or np.any(np.abs(lr) >= LN11):
+            if not W.any() or not np.all(np.isfinite(lr)) or np.any(np.abs(lr) >= LN11):
                 blockers.append(("inside_floor", f"{m} |LR| >= ln 1.1 or undefined at N={r.grid}"))
                 break
             p, n = np.asarray(r.p[m])[:, W], np.asarray(r.n[m])[:, W]
@@ -595,8 +606,9 @@ def h0_verdict(ev: StratumEvidence):
             if d not in r.D:
                 continue
             W = window(r, ev.horizon)
-            if np.any(scr(r, d)[W] >= 1.5):
-                blockers.append(("inside_floor", f"SCR {d} >= 1.5 at N={r.grid}"))
+            ratio = scr(r, d)[W]
+            if not W.any() or not np.all(np.isfinite(ratio)) or np.any(ratio >= 1.5):
+                blockers.append(("inside_floor", f"SCR {d} >= 1.5 or undefined at N={r.grid}"))
                 break
     if not blockers:
         return _row("H0", ev, "supported", None, grade=grade(ev, metrics), deciding_metric="all primary scalars and distances",
@@ -652,7 +664,7 @@ def both_readings(fn, ev: StratumEvidence, **kw):
 
 
 def _tmeans(r: Res, m, W):
-    return np.nanmean(np.asarray(r.p[m])[:, W], 1), np.nanmean(np.asarray(r.n[m])[:, W], 1)
+    return np.mean(np.asarray(r.p[m])[:, W], 1), np.mean(np.asarray(r.n[m])[:, W], 1)
 
 
 def h1a_verdict(ev: StratumEvidence):
@@ -668,9 +680,11 @@ def h1a_verdict(ev: StratumEvidence):
         W = window(r, ev.horizon)
         for m in ms:
             a, b = _tmeans(r, m, W)
+            fl = float(np.mean(lr_floor(r, m)[W])) if W.any() else math.nan
+            if not (np.isfinite(fl) and np.isfinite(a).all() and np.isfinite(b).all() and np.all(b > 0)):
+                return _row("H1a", ev, "undecided", "inside_floor", detail=f"undefined {m} ratio or floor at N={r.grid}")
             ratio = float(a.mean() / b.mean())
             ci = bootstrap(lambda x, y: float(x.mean() / y.mean()), a, b, seed=r.grid + 7)
-            fl = float(np.nanmean(lr_floor(r, m)[W])) if W.any() else 0.0
             stats[(r.grid, m)] = (ratio, ci, fl)
     sup = all(stats[(r.grid, m)][0] >= 2 and stats[(r.grid, m)][1][0] > 1.5 and math.log(stats[(r.grid, m)][0]) >= 3 * stats[(r.grid, m)][2]
               for r in fin for m in ms)

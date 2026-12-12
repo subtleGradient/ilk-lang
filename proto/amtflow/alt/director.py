@@ -6,8 +6,7 @@
     python alt/director.py fixchecks [--device D]     planted checks of the covariant fix (4.3.1): static energy = spec.py's; Hamiltonian
                                                      conserved; small waves at one speed; a relaxed Q = 1 knot at rest; the same knot
                                                      boosted to 0.3c and 0.6c
-    python alt/director.py run --N 64 [--device D] [--data DIR]   evidence: zeta x A batches of 8 seeds + 2 mirrored
-    python alt/director.py table                       receipts/p4-*.jsonl -> receipts/p4.json
+    run, evidence_batch and table held (STRICT-CROSS.md); planted checks do not authorize evidence.
 
 The fix: L = -h^3 sum_cells [ f(zeta s4)/zeta + q4 ],  s4 = sum_i |D_i n|^2 - |u(x)|^2,
 q4 = sum_{i<j} |D_i n x D_j n|^2 - sum_i 1/2 (|u(x) x D_i n|^2 + |u(x + e_i) x D_i n|^2),  c = 1, u = n_t.
@@ -26,7 +25,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(ROOT / "amtstream"), str(ROOT / "clebsch" / "ref")]
+from quarantine import held  # noqa: E402
 REC = HERE / "receipts"
+FIXCHECKS = REC / "p4-fixchecks-strict.json"
 PREREG = "f97b45ae8eeec8e8a16583ff7150d65eb0cfc9cfcbcb6cbd93d56cff6087b1dd"
 BOX = 9.45
 ZETAS, AMPS = [0.02, 0.05], [1.0, 2.0, 4.0]
@@ -46,6 +47,7 @@ def solve3(K, b):
     g, h, i = K[..., 2, 0], K[..., 2, 1], K[..., 2, 2]
     A_, B_, C_ = e * i - f * h, -(d * i - f * g), d * h - e * g
     det = a * A_ + bb * B_ + c * C_
+    require_domain("det K", det, det > 0)
     inv = [[A_, -(bb * i - c * h), bb * f - c * e], [B_, a * i - c * g, -(a * f - c * d)], [C_, -(a * h - bb * g), a * e - bb * d]]
     x = [(inv[r][0] * b[..., 0] + inv[r][1] * b[..., 1] + inv[r][2] * b[..., 2]) / det for r in range(3)]
     import torch
@@ -58,6 +60,13 @@ class Unresolved(Exception):
     def __init__(self, what, **diag):
         super().__init__(what)
         self.what, self.diag = what, diag
+
+
+def require_domain(name, field, valid):
+    bad = ~field.isfinite() | ~valid
+    if bool(bad.any()):
+        ix = tuple(bad.cpu().nonzero()[0].tolist())
+        raise Unresolved(f"undefined {name}", quantity=name, lane_cell=ix, value=float(field[ix]))
 
 
 _SLOT = [None, 0]                        # the GPU slot held by this process (checked every 50 steps: yield to an exclusive job)
@@ -96,10 +105,12 @@ class Director:
         return self.t.where(eps < 1, 0.25 * eps * (2 - eps) * (3 / (a * a) - 1), self.t.full_like(eps, float("inf")))
 
     def df(self, eps):
+        require_domain("director load", eps, eps < 1)
         a = 1 - eps
         return 0.5 * (3 / (a * a * a) - a)
 
     def d2f(self, eps):
+        require_domain("director load", eps, eps < 1)
         a = 1 - eps
         return 0.5 * (9 / (a ** 4) + 1)
 
@@ -152,6 +163,8 @@ class Director:
             if bool(done.all()):
                 break
         self.unconverged = ~done
+        if not bool(done.all()):
+            raise Unresolved("momentum solve did not converge", lanes=(~done).nonzero().flatten().tolist(), iterations=max_it)
         return u
 
     def cell_terms(self, a, u):
@@ -207,7 +220,9 @@ class Director:
         k4n, k4p = self.rhs(n + dt * k3n, pi + dt * k3p, k3n, damp)
         n = n + dt / 6 * (k1n + 2 * k2n + 2 * k3n + k4n)
         pi = pi + dt / 6 * (k1p + 2 * k2p + 2 * k3p + k4p)
-        n = n / n.norm(dim=1, keepdim=True)
+        norm = n.norm(dim=1)
+        require_domain("director norm", norm, norm > 0)
+        n = n / norm[:, None]
         pi = (pi - self.dot(pi, n)[:, None] * n) * self.inner
         return n, pi, k4n
 
@@ -391,7 +406,7 @@ def check(device):
                     "Euler-Lagrange equation of a Lorentz-invariant action, so a moving knot need not contract or keep its energy at gamma E0.")
     out["verdict"] = "fails: not the wave equation of his action with one speed; fix 4.3.1 applies"
     REC.mkdir(exist_ok=True)
-    (REC / "p4-check.json").write_text(json.dumps(dict(label="planted", **out), indent=1) + "\n")
+    (REC / "p4-check-strict.json").write_text(json.dumps(dict(label="planted", **out), indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
@@ -564,7 +579,8 @@ def fixchecks(device):
                           Q=float(hopf(n, h)[0])))
     res["boost"] = boost
     REC.mkdir(exist_ok=True)
-    (REC / "p4-fixchecks.json").write_text(json.dumps(dict(label="planted", device=device, **res), indent=1, default=float) + "\n")
+    FIXCHECKS.write_text(json.dumps(dict(label="planted", device=device, code_sha256=code_sha(),
+                                         prereg_sha256=PREREG, **res), indent=1, default=float) + "\n")
     print(json.dumps(res, indent=1, default=float))
 
 
@@ -618,6 +634,7 @@ def recipe(N, zeta, A, seeds, mirror, device, prec):
     return r
 
 
+@held("P4")
 def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
     """one batch of seeds. Per lane: admissible (start load < 0.9) or never stepped; stepped until T_PREP + T_EV, or stopped at the first
     undefined or unresolved continuation (wall crossed, time coefficient <= 0, momentum solve not converged, non-finite), keeping its
@@ -717,6 +734,7 @@ def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
     return out
 
 
+@held("P4")
 def run(N, device, data, zetas=ZETAS, amps=AMPS):
     import gpuslot
     REC.mkdir(exist_ok=True)
@@ -746,6 +764,7 @@ def run(N, device, data, zetas=ZETAS, amps=AMPS):
                       "dead", [o["dead"] for o in outs], flush=True)
 
 
+@held("P4")
 def table():
     import p4classify as pc
     rows = []

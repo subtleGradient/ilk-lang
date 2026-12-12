@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The A-006 runs read by the campaign's own judge (report/build.py and verdicts.py, unmodified), kept apart from the report.
 
-    python elastic/m3e_read.py [--data ~/amtflow-data/m3e] [--out elastic/receipts/m3e-read.json]
+    python elastic/m3e_read.py [--data ~/amtflow-data/m3e] [--out elastic/receipts/m3e-read-strict-2.json]
 
 Three things are told to the judge: that a level called M3e exists; that the run `box4.005514` is the scaled-box twin of A-005 (a run
 started outside the loop labels itself ladder:box); and that a variant may contain a dot (schema.RUN_ID refuses `box4.005514`).
@@ -26,15 +26,16 @@ EXTRA = ["E_elastic", "detC_min", "V_det_below_1", "V_not_spd", "stress_max", "e
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--data", default="~/amtflow-data/m3e"); ap.add_argument("--out", default=str(HERE / "receipts" / "m3e-read.json"))
+    ap = argparse.ArgumentParser(); ap.add_argument("--data", default="~/amtflow-data/m3e"); ap.add_argument("--out", default=str(HERE / "receipts" / "m3e-read-strict-2.json"))
     a = ap.parse_args(); D = Path(a.data).expanduser()
     B.summarize_root(D / "streams", D / "summaries")
     sums = B.load_summaries([D / "summaries"])
     for s in sums:
         if ".box4.005514" in s["run"]:
             s["meta"]["params"]["control"] = "pmed_scaled"
+    pool = B.Pool(sums)
     health = []
-    for s in sums:
+    for s in pool.real:
         d = {k: np.asarray(v, float) for k, v in s["diag"].items()}
         t, at = d["t"], lambda m, x: float(d[m][int(np.argmin(abs(d["t"] - x)))])
         e = V.events_from_series(s["diag"]["t"], s["diag"], s["diag"]["sigma_core"][0], 10.0)
@@ -46,14 +47,14 @@ def main():
         h = health[-1]
         print(f"{h['run']:34s} {h['status']:7s} energy err {h['energy_err_max'] or math.nan:.1e}  det C min {h['detC_min']:.4f}  not positive {h['V_not_spd_max']:.1g} fm^3  peak stress {h['stress_max_over_mu']:.3f} mu  E/E0(10) {h['E_over_E0'].get(10, math.nan):.4f}  "
               f"untie {e['t_untie']}  rec {e['t_rec']}  core {e['t_core']}  {'; '.join(h['problems'])}")
-    pool = B.Pool(sums)
     pool.precision = B.mirror_precision_test(sums)          # as build.assemble does
     ev = B.stratum_evidence(pool, ST)
-    ids = {s["run"]: s for s in sums}; k = "{}.M3e.R1.A2.N144.s0{}".format
-    if k("p_med", ".box4.005514") in ids:
+    ids = {s["run"]: s for s in pool.real}; k = "{}.M3e.R1.A2.N144.s0{}".format
+    sc = None
+    if k("p_med", ".box4.005514") in ids and k("n", "") in ids:
         t, x = B.distance_series(ids[k("n", "")], ids[k("p_med", ".box4.005514")], "D_sh"); sc = {float(q): float(v) for q, v in zip(t, x)}
         print("D_sh of n against the scaled-box p_med, N 144: largest up to 2.5 tau0", f"{max(v for q, v in sc.items() if q <= 2.5):.1e}", " over the run", f"{max(sc.values()):.1e}")
-    out = dict(scaled_box_D_sh=sc if k("p_med", ".box4.005514") in ids else None, stratum=S.stratum_id(ST), health=health, rejected=pool.rejected)
+    out = dict(scaled_box_D_sh=sc, stratum=S.stratum_id(ST), health=health, rejected=pool.rejected)
     if ev:
         T = B.real_tables(pool, {ST: ev}); rows = B.real_verdicts(pool, {ST: ev}, T)
         out.update(controls=ev.controls, converged=ev.converged, negative_control_pass=ev.negative_control_pass, pmed_scaled_explains=ev.pmed_scaled_explains, lifetimes=T.get("lifetimes"), verdicts=rows, distances=[])

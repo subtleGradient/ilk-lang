@@ -9,7 +9,7 @@ M3   M2b as solvent (beta = 0.1) + upper-convected Maxwell stress               
 """
 from __future__ import annotations
 
-from strict import STRICT, Unresolved
+from strict import STRICT, Unresolved, require_valid
 import re
 
 import torch
@@ -46,6 +46,7 @@ class Throttle(S.Term):
         if STRICT:
             # CM l.199 / PP l.155: nu_eff = alpha_s nu with alpha_s^2 = 1 - Ma^2 - M_s^2. alpha_s^2 = 0 is exact (nu_eff = 0). Where
             # alpha_s^2 < 0 the law has no real value: unresolved, not a floor.
+            require_valid("alpha_s^2", c, torch.isfinite(c))
             cm = float(c.min())
             if cm < 0:
                 i = int(c.argmin())                    # c is [B, N, N, N]: where the offending quantity is smallest
@@ -57,6 +58,10 @@ class Throttle(S.Term):
                                  reading="M2a" if self.reading == 0 else "M2b", source="tex CM l.199, PP l.155; chi and omega_c are OURS")
             return c.sqrt() * self.hi
         return (c.sqrt() * self.hi).clamp_min(self.lo)
+
+    def validate_candidate(self, u, w):
+        # A weighted RK sum can cross the boundary even when its four stages did not.
+        self.nu((u ** 2).sum(1), (w ** 2).sum(1))
 
     def spec(self, flow, uh, u, w):
         g, uh = flow.g, uh[:, :3]
@@ -171,7 +176,11 @@ class Model:
         d = self._dt * cfl / 0.5
         if self.level == "M3":                                                     # elastic waves: speed sqrt(tr tau + mu)
             g = flow.g
-            tr = g.phys(flow.uh[:, 3:6].sum(1, keepdim=True)).amax().clamp_min(0)
+            tr = g.phys(flow.uh[:, 3:6].sum(1, keepdim=True)).amax()
+            if STRICT:
+                require_valid("max tr(tau)", tr, torch.isfinite(tr) & (tr >= 0), index="global_index")
+            else:
+                tr = tr.clamp_min(0)
             um = flow.g.phys(flow.uh[:, :3]).abs().sum(1).amax()
             d = min(d, float(cfl * g.dx / (um + 1.7 * (tr + MU_S).sqrt())))
         return d

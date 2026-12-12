@@ -4,12 +4,11 @@ branch that the source (TeX or Lean) justifies, or stops the run as UNRESOLVED w
 physical result. NaN stays NaN ("unknown"), an infinity stays an infinity.
 
 STRICT is the default. AMTFLOW_LEGACY_FLOORS=1 restores the pre-rule arithmetic bit for bit, for replaying historical runs
-only; every run records `solver_identity` ("strict-1" or "legacy-floors") in run.json, and a legacy-floors run is never a
-verdict input. The audit is NO-FUDGE-AUDIT.md."""
+only; every run records `solver_identity` in run.json. See NO-FUDGE-AUDIT.md and STRICT-CROSS.md."""
 import os
 
 STRICT = os.environ.get("AMTFLOW_LEGACY_FLOORS") != "1"
-IDENTITY = "strict-1" if STRICT else "legacy-floors"
+IDENTITY = "strict-2" if STRICT else "legacy-floors"
 
 
 class Unresolved(Exception):
@@ -19,3 +18,11 @@ class Unresolved(Exception):
     def __init__(self, what, **state):
         super().__init__(what)
         self.what, self.state = what, state
+
+
+def require_valid(quantity, field, valid, *, index="cell_index"):
+    """Locate the first invalid value only on the failure path (including on Metal)."""
+    if not bool(valid.all()):
+        ix = tuple((~valid).cpu().nonzero()[0].tolist())
+        raise Unresolved(f"{quantity} outside numerical domain", quantity=quantity,
+                         value=str(field[ix].item()), **{index: list(ix)})
