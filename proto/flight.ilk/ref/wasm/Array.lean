@@ -145,6 +145,7 @@ def Trace (M : Module) (l : Layout) : Nat → Runner → Row → Prop
   | 0, run, bs => bs = [] ∧ ∃ t, run 17 = Resume.done t 0 []
   | n+1, run, bs => ∃ fuel t len log part rest,
       run fuel = Resume.done t len log ∧ 0 < len.toNat ∧
+      (base l).toNat + len.toNat ≤ t.pages * 65536 ∧
       invoke M 2 [] (Resume.returned t len) 2 = Resume.done t (base l) [] ∧
       len.toNat = List.length part ∧ holds t.mem (base l).toNat part ∧
       bs = part ++ rest ∧ Trace M l n (call M (Resume.returned t (base l))) rest
@@ -167,7 +168,7 @@ theorem precede {M : Module} {l : Layout} {s t : State} {n : Nat} {log : List St
 theorem collectFinish (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
     (s : State) (a : Row) (pre : Acc l mem pos a) (fin : Finish (Resume.code m d) l mem pos s) :
     Pending (Resume.code m d) l s (a ++ [10]) := by
-  have ⟨size,positive,done,zero⟩ := fin
+  have ⟨size,positive,fit,done,zero⟩ := fin
   have kept : Acc l (Resume.newline mem pos) pos a := by
     refine transfer pre ?_
     refine fun x low lt => ?_
@@ -177,7 +178,7 @@ theorem collectFinish (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Wo
   have eq := bytes.1
   refine fun log => ?_
   refine ⟨0,20,stopped l (Resume.newline mem pos),pos+1-base l,log ++ [⟨pos.toNat,1⟩],
-    a ++ [10],[],done log,positive,rfl,by omega,bytes.2,(List.append_nil _).symm,rfl,_,zero⟩
+    a ++ [10],[],done log,positive,fit,rfl,by omega,bytes.2,(List.append_nil _).symm,rfl,_,zero⟩
 
 def cursor (s : State) : Word :=
   match s.frames with
@@ -201,7 +202,7 @@ theorem collectCut (m : Module) (d : Func) (l : Layout) (mem : Mem)
     refine precede link.2 (tail a pre)
   | inr h =>
     simp only [boundary,ite_eq_right h] at link
-    have ⟨eq,len,positive,done,restartEq⟩ := link
+    have ⟨eq,len,positive,fit,done,restartEq⟩ := link
     cases eq
     have blank : Acc l mem (base l) [] := by
       refine ⟨rfl,fun j hj => ?_⟩
@@ -212,7 +213,7 @@ theorem collectCut (m : Module) (d : Func) (l : Layout) (mem : Mem)
     have ⟨n,trace⟩ := resumed
     have size := pre.1
     refine fun log => ?_
-    refine ⟨n+1,12,world l mem i sp,pos-base l,log,a,bs,done log,positive,rfl,by omega,pre.2,rfl,trace⟩
+    refine ⟨n+1,12,world l mem i sp,pos-base l,log,a,bs,done log,positive,fit,rfl,by omega,pre.2,rfl,trace⟩
 
 theorem collectWalk (m : Module) (d : Func) (l : Layout) (ks : List Key) (fst : Bool)
     (i : Word) (s : State) (small : ks.length < 2^27) (walk : Walk (Resume.code m d) l ks fst i s) :

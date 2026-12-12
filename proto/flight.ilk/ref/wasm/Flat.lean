@@ -62,6 +62,7 @@ def boundary (M : Module) (l : Layout) (mem : Mem) (saved sp pos i : Word) (t : 
     nextState = again l mem i sp (base l) i zeroes ∧
     (pos - base l).toNat = pos.toNat - (base l).toNat ∧
     0 < (pos - base l).toNat ∧
+    (base l).toNat + (pos - base l).toNat ≤ l.1 * 65536 ∧
     (∀ log, runGo M 12 (check l mem saved sp pos i t) log =
       (.done [.i32 (pos - base l)] (yielded l mem sp pos i), log)) ∧
     (∀ f, invoke M 5 [] (yielded l mem sp pos i) (f + 13) = runGo M f nextState [])
@@ -77,7 +78,7 @@ theorem restart (m : Module) (d : Func) (l : Layout) (mem : Mem) (sp pos i : Wor
 
 theorem cut (m : Module) (d : Func) (l : Layout) (mem : Mem)
     (saved sp pos i : Word) (t : Tail) (lo : (base l).toNat ≤ pos.toNat)
-    (positive : 0 < (chunk l).toNat) :
+    (positive : 0 < (chunk l).toNat) (high : pos.toNat ≤ l.1 * 65536) :
     ∃ s, boundary (Resume.code m d) l mem saved sp pos i t s := by
   have diff : (pos - base l).toNat = pos.toNat - (base l).toNat := by
     simp only [BitVec.toNat_sub]
@@ -98,7 +99,7 @@ theorem cut (m : Module) (d : Func) (l : Layout) (mem : Mem)
   | inr h =>
     refine ⟨again l mem i sp (base l) i zeroes, ?_⟩
     simp only [boundary, ite_eq_right h]
-    refine ⟨True.intro, diff, by omega, ?_, restart m d l mem sp pos i⟩
+    refine ⟨True.intro, diff, by omega, by omega, ?_, restart m d l mem sp pos i⟩
     refine fun log => ?_
     refine Eq.trans (test 7 log) ?_
     simp only [diff, decide_eq_false h, unpad]
@@ -740,6 +741,7 @@ def Finish (M : Module) (l : Layout) (mem : Mem) (pos : Word) (s : State) :=
   let n := pos + 1 - base l
   let final := stopped l (Resume.newline mem pos)
   n.toNat = pos.toNat + 1 - (base l).toNat ∧ 0 < n.toNat ∧
+  (base l).toNat + n.toNat ≤ l.1 * 65536 ∧
   (∀ log, runGo M 20 s log = Resume.done final n (log ++ [⟨pos.toNat,1⟩])) ∧
   invoke M 5 [] (Resume.returned final n) 17 = Resume.done final 0 []
 
@@ -775,7 +777,7 @@ theorem finish (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos : Wor
   have e : ∀ x log, runGo (Resume.code m d) 13
       (atPC (world l x saved 0) pos (total l) t 406 [⟨413,0,0⟩]) log =
       Resume.done (stopped l x) (pos+1-base l) (pad log 12) := fun _ _ => rfl
-  refine ⟨size,by omega,?_,?_⟩
+  refine ⟨size,by omega,by omega,?_,?_⟩
   · refine fun log => ?_
     refine Eq.trans (h 13 log) ?_
     simp only [e,unpad,List.nil_append]
@@ -843,9 +845,11 @@ theorem inductStep (m : Module) (d : Func) (l : Layout) (domain : Domain l)
   have ⟨dst,finish,_,space⟩ := positions l pos fst k (remain ks.length) ks.length room
   have endBound : (dest pos fst).toNat ≤ (nextPos pos fst k).toNat := by omega
   have same := stable l mem pos fst k (remain ks.length) room.1 dst endBound
+  have hi := space.2
+  have valid := domain.2.2.2.2.1
   have ⟨s,link⟩ := cut m d l (resultMem mem pos fst k (remain ks.length)) saved
     (depth (remain ks.length)) (resultPos pos fst k (remain ks.length)) (i+1)
-    (tailFor mem i t k (remain ks.length)) space.1 positive
+    (tailFor mem i t k (remain ks.length)) space.1 positive (by omega)
   have lo : 65536 ≤ pos.toNat := Nat.le_trans (by omega : 65536 ≤ (base l).toNat) room.1
   have carry := stackNext mem pos fst k ks.length lo dst stack small
   have remaining := keepChildren l mem _ domain same ks (i+1) nextCount rest
@@ -1046,7 +1050,8 @@ theorem empty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
     refine tableOk j hj
   have ih := traverse m d l domain []
   simp only [Resume.binding] at ih ⊢
-  have ⟨s,link⟩ := cut m d l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0) space.1 positive
+  have hi := space.2
+  have ⟨s,link⟩ := cut m d l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0) space.1 positive (by omega)
   refine ⟨pair m d l mem pos (by omega),?_,?_,s,link,?_⟩
   · have inside : pos.toNat ≤ pos.toNat ∧ pos.toNat < pos.toNat+2 := by and_intros <;> omega
     simp only [pairMem,writeBytes,ite_eq_left inside,Nat.sub_self]
