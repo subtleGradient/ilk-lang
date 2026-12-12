@@ -8,7 +8,7 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "94ff314b466c78c8b03afcd460891da620baabb3111e06dbad706b0ffea52636",
+    "proto/flight.ilk/ref/wasm/prove.py": "3d2259eec76927b1dcf949cf321f93de255e232da98030af4e1a0def7e490195",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "466ccb4514bb1c55e041228a868613f9179aae33cd2dffda7dbd50ad3bb4b167",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
@@ -19,7 +19,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "$lit and next fixed-literal segments; no encoder proof",
+  "scope": "fresh canonical 32-byte null/false/true/undefined streams; all i32 chunks; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -125,6 +125,26 @@
     "'Resume.collect' depends on axioms: [propext, Quot.sound]",
     "'Resume.stream' depends on axioms: [propext, Quot.sound]"
   ],
+  "resume_mutant": {
+    "sha256": "05eb5dd31ef53683e2112a0b62f7495bbdc3484301746e322aed738f927dda7f",
+    "offset": 1269,
+    "edit": "save $a instead of $i",
+    "chunk": 6,
+    "node": [
+      [
+        "0:null",
+        "\n",
+        ""
+      ],
+      [
+        "0:null",
+        "null\n",
+        ""
+      ]
+    ],
+    "rejected": "Resume.yieldPath",
+    "original_node_cases": 28
+  },
   "caller_mutant": {
     "sha256": "1bd5a24941b79674b068b298a53fecc5204769d71cb95dfba4a86bf36278d3e0",
     "offset": 890,
