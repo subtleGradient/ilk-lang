@@ -91,6 +91,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node", default="node")
     ap.add_argument("--run", default="")
+    ap.add_argument("--bin", help="another build of the program (an A/B variant)")
+    ap.add_argument("--no-react", action="store_true", help="the cell only (an A/B variant); React's columns are left out")
     ap.add_argument("--seconds", type=float, default=2.0)
     ap.add_argument("--only")
     ap.add_argument("--out")
@@ -103,14 +105,17 @@ def main():
     lines = "".join(json.dumps({"name": k, "arena": base64.b64encode(x).decode(), "seconds": a.seconds}) + "\n"
                     for k, x in arenas.items())
     env = dict(os.environ, NODE_ENV="production")
-    pr = subprocess.run([a.node, "--conditions=react-server", "bench.mjs"], input=lines.encode(), cwd=HERE / "react",
-                        env=env, capture_output=True)
-    if pr.returncode:
-        sys.stderr.write(pr.stderr.decode())
-        return 1
-    react = {d["name"]: d for d in map(json.loads, pr.stdout.decode().split("\n")[:-1])}
+    if a.no_react:
+        react = {k: None for k in arenas}
+    else:
+        pr = subprocess.run([a.node, "--conditions=react-server", "bench.mjs"], input=lines.encode(), cwd=HERE / "react",
+                            env=env, capture_output=True)
+        if pr.returncode:
+            sys.stderr.write(pr.stderr.decode())
+            return 1
+        react = {d["name"]: d for d in map(json.loads, pr.stdout.decode().split("\n")[:-1])}
     # the cell
-    p = cells.Prog(a.run)
+    p = cells.Prog(a.run, a.bin)
     rows = []
     for k, x in arenas.items():
         st, out = p.encode(x)
@@ -119,6 +124,11 @@ def main():
         reps = max(3, int(a.seconds * 1e9 / max(ns1, 1)))
         ns, st, _ = p.bench(x, reps)
         rx = react[k]
+        if rx is None:
+            row = {"name": k, "out_bytes": len(out), "a64_values_s": reps / ns * 1e9, "a64_MB_s": len(out) * reps / ns * 1e3}
+            rows.append(row)
+            print(f"{k:42s} out {len(out):>9} B  a64 {row['a64_MB_s']:9.1f} MB/s {row['a64_values_s']:11.1f}/s", flush=True)
+            continue
         wa = base64.b64decode(rx["written_arena"])
         assert F.validate(wa) is None and F.encode(wa) == out, ("writeArena", k)
         assert rx["bytes"] == len(out), (k, rx["bytes"], len(out))

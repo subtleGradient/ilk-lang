@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-12 04:06:25 +0000",
+ "host": "renegade",
+ "machine": "aarch64",
+ "run": "",
+ "node": "v26.13.0",
+ "seconds_per_case": 2.0,
+ "a64_rss_hwm": 2818048,
+ "rows": [
+  {
+   "name": "listing (500 products)",
+   "arena_bytes": 414333,
+   "out_bytes": 234567,
+   "a64_values_s": 385.7165968672904,
+   "a64_MB_s": 90.4763849773697,
+   "react_values_s": 52.16519084212532,
+   "react_MB_s": 12.23623232026481,
+   "write_arena_us": 14967.736114285715,
+   "react_rss_hwm": 230256640,
+   "speedup": 7.3941375587915985
+  },
+  {
+   "name": "comment thread (nested)",
+   "arena_bytes": 439998,
+   "out_bytes": 343085,
+   "a64_values_s": 635.4249559324041,
+   "a64_MB_s": 218.0047710060689,
+   "react_values_s": 68.9703174513894,
+   "react_MB_s": 23.662681362809934,
+   "write_arena_us": 10684.2845106383,
+   "react_rss_hwm": 310468608,
+   "speedup": 9.213020606730636
+  },
+  {
+   "name": "deep (100 chains x 64 levels)",
+   "arena_bytes": 203232,
+   "out_bytes": 25704,
+   "a64_values_s": 881.9971440571001,
+   "a64_MB_s": 22.6708545908437,
+   "react_values_s": 35.873117268508366,
+   "react_MB_s": 0.9220826062697391,
+   "write_arena_us": 4841.454246376811,
+   "react_rss_hwm": 381796352,
+   "speedup": 24.586576556907463
+  },
+  {
+   "name": "wide (100 000 small ints)",
+   "arena_bytes": 1600032,
+   "out_bytes": 588894,
+   "a64_values_s": 71.16342365680546,
+   "a64_MB_s": 41.907713210950796,
+   "react_values_s": 17.158262977109757,
+   "react_MB_s": 10.104398117642074,
+   "write_arena_us": 22586.21651111111,
+   "react_rss_hwm": 422871040,
+   "speedup": 4.14747248901256
+  },
+  {
+   "name": "numbers (50 000 random doubles)",
+   "arena_bytes": 800032,
+   "out_bytes": 1171112,
+   "a64_values_s": 64.28401273706825,
+   "a64_MB_s": 75.28377872453349,
+   "react_values_s": 19.806269333889812,
+   "react_MB_s": 23.19535969215036,
+   "write_arena_us": 13517.118513513513,
+   "react_rss_hwm": 422871040,
+   "speedup": 3.2456396332586537
+  },
+  {
+   "name": "escapes (1000 x 500 chars, half escaped)",
+   "arena_bytes": 516032,
+   "out_bytes": 912306,
+   "a64_values_s": 130.41113672247113,
+   "a64_MB_s": 118.97486249873076,
+   "react_values_s": 58.33168665973262,
+   "react_MB_s": 53.21634772979402,
+   "write_arena_us": 3867.8546177606177,
+   "react_rss_hwm": 422871040,
+   "speedup": 2.2356825970625707
+  },
+  {
+   "name": "text rows (100 x 10 KB)",
+   "arena_bytes": 1025632,
+   "out_bytes": 1025474,
+   "a64_values_s": 486.89567834391426,
+   "a64_MB_s": 499.2988588540471,
+   "react_values_s": 177.46947302354764,
+   "react_MB_s": 181.99033037934947,
+   "write_arena_us": 3966.937157480315,
+   "react_rss_hwm": 422871040,
+   "speedup": 2.743546087384337
+  },
+  {
+   "name": "unicode (1000 x 300 CJK/emoji)",
+   "arena_bytes": 916694,
+   "out_bytes": 903666,
+   "a64_values_s": 796.4022934283508,
+   "a64_MB_s": 719.6816748932241,
+   "react_values_s": 68.05241139616768,
+   "react_MB_s": 61.496650396729265,
+   "write_arena_us": 11252.508820224719,
+   "react_rss_hwm": 422871040,
+   "speedup": 11.70277844810066
+  },
+  {
+   "name": "small props (one element's)",
+   "arena_bytes": 192,
+   "out_bytes": 62,
+   "a64_values_s": 1002941.9377027965,
+   "a64_MB_s": 62.18240013757339,
+   "react_values_s": 1902.9138243319053,
+   "react_MB_s": 0.11798065710857812,
+   "write_arena_us": 36.06476687824581,
+   "react_rss_hwm": 422871040,
+   "speedup": 527.0558891729738
+  }
+ ]
+}

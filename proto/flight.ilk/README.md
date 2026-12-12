@@ -181,6 +181,132 @@ all inputs (each is stated for one input and tested); `Functional`/`StreamLaw` f
 The machine-level safety laws (every load in the arena, every store in the output buffer, termination on every
 well-formed arena) are HOOKs for the cells, as in tick.
 
+## The AArch64 encoder (task-flight-a64, 2026-12-11)
+
+Listings only, like tick: no assembler, no linker, no libc. Four cells in [impl/aarch64/](impl/aarch64/), and one
+program that only moves bytes for the tests.
+
+| cell | what | size | code / data words |
+|---|---|---|---|
+| [number](impl/aarch64/number.ilk.a64.htm) | `numberText`: f64 bits in, text out | 11 508 B | 323 / 2554 (the g table is 9 872 B) |
+| [quote](impl/aarch64/quote.ilk.a64.htm) | an inline string: JSON quoting, `$` escape, lone surrogates as `\udxxx` | 2 464 B | 100 / 516 (a 2 KB escape table) |
+| [textrow](impl/aarch64/textrow.ilk.a64.htm) | is it a text row: at least 1024 UTF-16 units and no lone surrogate | 376 B | 94 / 0 |
+| [encode](impl/aarch64/encode.ilk.a64.htm) | the arena in, all of React's rows out; the other three embedded word for word | **15 476 B** | 795 / 3074 (its own: 278 code words) |
+| [demo/flight.linux.ilk.a64.htm](demo/flight.linux.ilk.a64.htm) → `bin/linux-aarch64/flight` | test driver: stdin records to the cells ([ref/cells.py](ref/cells.py)) | 30 700 B ELF | built by `ilk elf` |
+
+**Calling convention.** AAPCS64 leaf functions: `number(bits, out) -> len`, `quote(s, n, out, dollar) -> len`,
+`textrow(s, n) -> 0|1`, `encode(arena, len, out, cap) -> len | -1 | -2`. Each writes a zero word after its text, so a
+law can compare whole words ([spec.ilk](spec.ilk)). `encode` checks the header, every string slice against the heap,
+tags, nesting depth (64) and node count, returns -1 for an arena no well-formed arena could be, and -2 unless
+`cap >= bound(arena) + 64` (the 64 is room for the cells' 16-byte stores). So on any input it reads only the arena
+and writes only `out[0 .. bound + 64)`. It does not check the parts of `WellFormed` that cannot hurt memory (WTF-8
+validity, key order and uniqueness): there its output is garbage, as the law allows.
+
+**Cells inside a cell.** A cell may not `bl` (the listing rule), and `<ilk-gen>` blocks do not nest. So `encode`
+holds `number`, `quote` and `textrow` in one-level `<ilk-gen use="cell">` blocks and enters each with `adr x30, back`
+then `b cell`: what `bl` does, spelled in two words. A proof can therefore reuse each cell's own proof at the call
+sites. [ref/embed.py](ref/embed.py) keeps the copies equal to the cells' listings (`ilk elf`'s own check refuses a cell
+path, so it runs the same comparison), and puts `encode` into the program with its wrapper lines dropped, so
+`ilk elf --check` sees equal words. This convention is new; the listing rule may want to name it.
+
+**Three passes over the 16-byte nodes**, all forward: A sums `bound` and checks each string's slice; B writes the text
+rows (only string nodes of 1024 bytes or more are even looked at); C writes row 0, keeping the top of the container
+stack in one register (values left, "nothing written yet", array or object) and the rest in a 512-byte frame.
+
+### Numbers: the method, and why
+
+The digits are **Schubfach** (R. Giulietti, "The Schubfach way to render doubles", 2020; the algorithm of the JDK's
+`DoubleToDecimal` since JDK 19), changed in one place for JavaScript: the step that tries one digit fewer runs from
+`s >= 10` instead of `s >= 100`, because Java asks for at least two digits and ECMA-262 for the fewest (Java prints
+4.9E-324, JavaScript 5e-324). Integers below 2^53 skip it: every integer there is a double, so no shorter decimal rounds
+to one, and the integer is its own shortest digits. [ref/schubfach.py](ref/schubfach.py) is the algorithm with the
+cell's 64-bit arithmetic, equal to the exact reference on 210 344 numbers (every subnormal below 4096, every power of
+two and its neighbours, and random ones).
+
+Chosen with the proof in view:
+
+| method | per number | what a proof needs |
+|---|---|---|
+| exact integer search (the law's own `shortest`) | bignums of up to 1 100 bits, tens of divisions: far slower | nothing beyond the law: the cell would be the law |
+| Grisu3 with a bignum fallback (V8's) | fast on 99.5%, slow on the rest | two algorithms, and the fallback is the bignum one anyway |
+| Ryū | fast | larger tables (two of them) and Ryū's correctness theorem |
+| **Schubfach** | fast: one 128-bit table entry, three 64x128 products, a few compares | one table (617 entries, each a closed claim the kernel can evaluate: `g = floor(10^-k 2^r) + 1`), UMULH in the model, and the paper's theorem (about two pages; not yet formalized) |
+
+The rest of the cell is ordinary: divisions by 10, 10^8 and 10^16 are multiply-high by constants (exact for the
+ranges used, checked in Python), the 17 digits are written in pairs from a "00".."99" table, NEON finds the first and
+last nonzero digit, and ECMA's four layouts are written with 16-byte stores.
+
+### Speed on renegade (Cortex-A53, 4 x 1.3 GHz, `ondemand`, untuned), 2026-12-11
+
+React: `react-server-dom-webpack` 19.3.0-canary-b5cdbc46 in Node 26.13 on the same machine, production,
+`renderToPipeableStream` until the stream ends. The cell: `encode`, timed inside the program (`CLOCK_MONOTONIC` around
+`reps` calls, no I/O). Same values, same output bytes (checked each time). writeArena: what the JavaScript host in
+[arena.mjs](ref/react/arena.mjs) takes to turn the same JS value into an arena, the price of calling the cell from JS
+objects. [results/a64/bench-renegade.json](ref/results/a64/renegade/bench-renegade.json).
+
+| value | output | React | a64 | speedup | writeArena (JS) |
+|---|---|---|---|---|---|
+| listing: 500 products (realistic) | 234 567 B | 12.2 MB/s, 52/s | **90.5 MB/s, 386/s** | **7.4x** | 13.0 ms |
+| comment thread, nested (realistic) | 343 085 B | 23.7 MB/s | 218 MB/s | 9.2x | 10.0 ms |
+| one element's props (realistic, tiny) | 62 B | 1 903/s | 1 002 942/s | 527x | 0.04 ms |
+| deep: 100 chains x 64 levels | 25 704 B | 0.92 MB/s | 22.7 MB/s | 24.6x | 4.1 ms |
+| wide: 100 000 small ints | 588 894 B | 10.1 MB/s | 41.9 MB/s | 4.1x | 21.9 ms |
+| numbers: 50 000 random doubles | 1 171 112 B | 23.2 MB/s | 75.3 MB/s | 3.2x | 12.7 ms |
+| escapes: 1000 x 500 chars, half escaped | 912 306 B | 53.2 MB/s | 119 MB/s | 2.2x | 3.9 ms |
+| text rows: 100 x 10 KB | 1 025 474 B | 182 MB/s | 499 MB/s | 2.7x | 4.2 ms |
+| unicode: 1000 x 300 CJK and emoji | 903 666 B | 61.5 MB/s | 720 MB/s | 11.7x | 11.3 ms |
+
+Memory: the program's RSS high-water mark was 2.8 MB over the whole run (its buffers included); React's Node process
+reached 230 MB on the first value and 423 MB by the end (`react_rss_hwm`, which also counts writeArena's garbage). The encoder itself needs only the arena, the output and
+608 bytes of stack (plus 64 for `number`).
+
+**Read this before quoting a speedup.** From JavaScript objects, building the arena costs more than the cell: for the
+listing 13.0 ms of writeArena plus 2.6 ms of encode against React's 19.2 ms, so about 1.2x end to end on this core. The
+large factors are for a host that has its data as an arena already (written where the data is produced, or by a
+faster native writer) or for the WebAssembly build. The first writeArena (JS arrays and DataView) took 35 ms; the
+typed-array one 13 ms.
+
+**What each speed step bought** (renegade, same corpus; earlier runs in the commit log):
+
+| step | listing | small ints | escapes | kept |
+|---|---|---|---|---|
+| first working version (Schubfach for every number, byte loops) | 77.5 MB/s | 18.4 MB/s | 101 MB/s (later run) | |
+| integers below 2^53 skip Schubfach; multiply-high for /10, /10^8, /10^16; NEON digit scan and 16-byte copies | 85.6 | 30.5 | 101 | yes |
+| 256-entry escape table; integers below 10^8 take one 8-digit pass; keys tested first in the dispatch | 94.2 | 42.3 | 122 | yes |
+| NEON 16-byte scan in `quote` (A/B against the same build with the scan turned off) | see Evidence | | | |
+
+### What the proof will need (the cells as they are)
+
+`ilk fmt` notes that none of the four can be proved yet. [ref/model_gaps.py](ref/model_gaps.py) lists, per cell, the
+Arm encodings the Lean model ([ilk/lean/test/encodings.txt](../../ilk/lean/test/encodings.txt)) does not decode:
+**53 encoding groups** over the four cells ([results/a64/model-gaps.json](ref/results/a64/model-gaps.json)); 379 of
+encode's 795 code words. Most are ordinary integer and memory forms the model has not admitted yet (`strb`
+post-index, `sub` immediate, `cmp`, `cbz`, `tbz`, `ldr`/`str` immediate, `ldp`/`stp`, `csel`, `cset`, `msub`, `adr`,
+register-offset loads). Five are not in the A64 table either, so they are `.inst` words with a note:
+
+| instruction | where | why | the proof's cost |
+|---|---|---|---|
+| UMULH | number (9) | the 64 x 128 products of Schubfach, and every multiply-high division | one instruction in the model; every product lemma uses it |
+| CLZ, RBIT | number, quote, textrow (8) | the index of the first or last set nibble of a NEON mask | bit-counting lemmas |
+| SHRN (8h to 8b, by 4) | quote, textrow, number (6) | a 16-byte compare mask squeezed to a 64-bit word, 4 bits per byte | a vector-narrowing model |
+| FMOV (d to x) | same places | the squeezed mask to a general register | a register-file transfer |
+
+Also new for a proof: the speculative 16-byte stores (bytes past the text, inside the stated room: a footprint
+argument, not a value argument), the `adr x30` + `b` calls between cells, and `ret` from embedded cells to an address
+the caller put in x30.
+
+### Status of this part (2026-12-11)
+
+- **conform**: done. The machine code equals React's encoder byte for byte (see Evidence in
+  [task-flight-a64](../../.tasks/task-flight-a64.md)).
+- **ilk check, bounded**: not run. Both need cake, which was offline all evening; [spec.ilk](spec.ilk) and
+  [hooks.py](hooks.py) are written and `ilk align` passes, and the laws' Python helpers agree with the cells on the
+  same kind of random inputs `\ev` draws (ref/cells.py's random-byte cases). The bounded harnesses (C, with an
+  independent law: `printf("%.*e")` for the shortest digits) are not written. Blind mutants come after the domains are
+  frozen, from someone else.
+- **Not in this subset**: everything README "What the subset leaves out" lists; the streaming interface (the cell
+  writes the whole output into one buffer; the arena and the three forward passes allow a resumable version).
+
 ## Evidence (2026-12-11, tosh, Node v26.13.0, React 19.3.0-canary-b5cdbc46-20261210, production)
 
 | run | result | file |
