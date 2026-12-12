@@ -676,4 +676,182 @@ theorem prepareArray (m : Module) (d : Func) (mem : Mem) (size : Word)
   simp only [Resume.binding]
   refine Eq.trans (init 50) (Eq.trans (enter 43) (Eq.trans (a 32) (Eq.trans (b 23) (Eq.trans (c 14) e))))
 
+def starting (mem : Mem) (size arg : Word) (pc : Nat) (n : Word) (st : List Val := []) : State :=
+  { readyState mem size 3 Resume.cap with frames := [⟨1,pc,[.i32 arg,.i32 n],[],0,1⟩], stack := st }
+
+theorem headerLoad (m : Module) (d : Func) (mem : Mem) (size arg : Word)
+    (pc : Nat) (n x v : Word) (st : List Val) (which : pc = 8 ∨ pc = 16 ∨ pc = 38)
+    (ok : x.toNat+4 ≤ 196608) (value : BitVec.ofNat 32 (readBytes mem x.toNat 4) = v) :
+    Steps (Resume.code m d) 1 (starting mem size arg pc n (.i32 x :: st))
+      (starting mem size arg (pc+1) n (.i32 v :: st)) := by
+  have h : step (Resume.code m d) (starting mem size arg pc n (.i32 x :: st)) =
+      if inBounds (readyState mem size 3 Resume.cap) x.toNat 4 then
+        Outcome.next (starting mem size arg (pc+1) n (.i32 (BitVec.ofNat 32 (readBytes mem x.toNat 4)) :: st)) []
+      else .trap "out of bounds load" := by
+    cases which with
+    | inl a => cases a <;> refine rfl
+    | inr b => cases b with
+      | inl a => cases a <;> refine rfl
+      | inr a => cases a <;> refine rfl
+  have fits : inBounds (readyState mem size 3 Resume.cap) x.toNat 4 = true := by
+    have limit : 3 * 65536 = 196608 := by decide +kernel
+    simp only [inBounds,readyState,limit,decide_eq_true ok]
+  simp only [value] at h
+  refine single (Eq.trans h (ite_eq_left fits))
+
+def declared (n : Word) : Wide := 16 + n.setWidth 64 * 16
+
+theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n : Word)
+    (len : size.toNat = 16+16*n.toNat) (positive : 0 < n.toNat) (small : n.toNat < 2^27)
+    (magic : BitVec.ofNat 32 (readBytes mem 65536 4) = 827608134)
+    (nodes : BitVec.ofNat 32 (readBytes mem 65540 4) = n)
+    (heap : BitVec.ofNat 32 (readBytes mem 65544 4) = 0) :
+    Steps (Resume.code m d) 33 (starting mem size arg 0 0) (starting mem size arg 48 n) := by
+  have a : Steps (Resume.code m d) 3 (starting mem size arg 0 0)
+      (starting mem size arg 3 0 [.i32 (boolI32 (decide (size.toNat < 16)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have long : ¬ size.toNat < 16 := by omega
+  simp only [decide_eq_false long] at a
+  have b : Steps (Resume.code m d) 2 (starting mem size arg 3 0 [.i32 0])
+      (starting mem size arg 8 0 [.i32 65536]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have c := headerLoad m d mem size arg 8 0 65536 827608134 [] (.inl rfl) (by decide +kernel) magic
+  have e : Steps (Resume.code m d) 4 (starting mem size arg 9 0 [.i32 827608134])
+      (starting mem size arg 16 0 [.i32 65540]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have g := headerLoad m d mem size arg 16 0 65540 n [] (.inr (.inl rfl)) (by decide +kernel) nodes
+  have h : Steps (Resume.code m d) 4 (starting mem size arg 17 0 [.i32 n])
+      (starting mem size arg 21 n [.i32 (boolI32 (decide (n.toNat ≥ 134217728)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have below : ¬ n.toNat ≥ 134217728 := Nat.not_le_of_gt small
+  simp only [decide_eq_false below] at h
+  have j : Steps (Resume.code m d) 3 (starting mem size arg 21 n [.i32 0])
+      (starting mem size arg 27 n [.i32 (boolI32 (decide (n = 0)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have nz : n ≠ 0 := by
+    refine fun eq => ?_
+    refine Nat.ne_of_gt positive (congrArg BitVec.toNat eq)
+  simp only [decide_eq_false nz] at j
+  have k : Steps (Resume.code m d) 8 (starting mem size arg 27 n [.i32 0])
+      (starting mem size arg 38 n [.i32 65544,.i64 (declared n)]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have load := headerLoad m d mem size arg 38 n 65544 0 [.i64 (declared n)]
+    (.inr (.inr rfl)) (by decide +kernel) heap
+  have test : Steps (Resume.code m d) 5 (starting mem size arg 39 n [.i32 0,.i64 (declared n)])
+      (starting mem size arg 44 n [.i32 (boolI32 (decide (declared n + 0 ≠ size.setWidth 64)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have fits : declared n + 0 = size.setWidth 64 := by
+    refine BitVec.eq_of_toNat_eq ?_
+    have x : (16 : Wide).toNat = 16 := rfl
+    have zero : (0 : Wide).toNat = 0 := rfl
+    simp only [declared,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_setWidth,x,zero]
+    omega
+  simp only [decide_eq_false (not_not_intro fits)] at test
+  have last : Steps (Resume.code m d) 1 (starting mem size arg 44 n [.i32 0])
+      (starting mem size arg 48 n) := by
+    refine single rfl
+  have head := chain (chain (chain a b) c) (chain e g)
+  have middle := chain (chain h j) k
+  have tail := chain (chain load test) last
+  refine chain head (chain middle tail)
+
+def initialized (mem : Mem) (size n arg : Word) : State :=
+  ⟨[],[],[.i32 size,.i32 65552,.i32 n,.i32 (ptr n),.i32 0,.i32 0,.i32 0,.i32 0,
+    .i32 (outputBase size),.i32 Resume.cap,.i32 (Resume.normalized arg)],mem,3⟩
+
+theorem startReturn (m : Module) (d : Func) (mem : Mem) (size n arg : Word) :
+    runGo (Resume.code m d) 25 (starting mem size arg 48 n) [] =
+      Resume.done (initialized mem size n arg) 0 [] := by
+  have selected : (if arg ≠ 0 then Val.i32 arg else Val.i32 1) = .i32 (Resume.normalized arg) := by
+    cases Decidable.em (arg ≠ 0) with
+    | inl h => simp only [Resume.normalized,ite_eq_left h]
+    | inr h => simp only [Resume.normalized,ite_eq_right h]
+  have last : runGo (Resume.code m d) 25 (starting mem size arg 48 n) [] =
+      Resume.done { initialized mem size n arg with
+        globals := [.i32 size,.i32 65552,.i32 n,.i32 (ptr n),.i32 0,.i32 0,.i32 0,.i32 0,
+          .i32 (outputBase size),.i32 Resume.cap,if arg ≠ 0 then Val.i32 arg else Val.i32 1] } 0 [] := rfl
+  simp only [last,selected]
+  refine rfl
+
+theorem startArray (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (ks : List Key)
+    (ok : Canonical a ks) (small : ks.length ≤ 4089) (upload : holds mem 65536 a) :
+    invoke (Resume.actual m d) 1 [.i32 arg]
+      (Resume.returned (readyState mem (BitVec.ofNat 32 a.length) 3 Resume.cap) 65536) 58 =
+    Resume.done (passZero (layout ks.length arg) mem) 0 [] := by
+  have ⟨_,len,magic,count,heap,_⟩ := ok
+  have n : (BitVec.ofNat 32 (ks.length+1)).toNat = ks.length+1 := by
+    simp only [BitVec.toNat_ofNat]
+    refine Nat.mod_eq_of_lt (by omega)
+  have fit : (BitVec.ofNat 32 a.length).toNat = 16+16*(BitVec.ofNat 32 (ks.length+1)).toNat := by
+    simp only [n,BitVec.toNat_ofNat]
+    omega
+  have x : BitVec.ofNat 32 (readBytes mem 65536 4) = 827608134 :=
+    congrArg (BitVec.ofNat 32) (Eq.trans (readLe mem a upload 0 4 (by omega)) magic)
+  have y : BitVec.ofNat 32 (readBytes mem 65540 4) = BitVec.ofNat 32 (ks.length+1) :=
+    congrArg (BitVec.ofNat 32) (Eq.trans (readLe mem a upload 4 4 (by omega)) count)
+  have z : BitVec.ofNat 32 (readBytes mem 65544 4) = 0 :=
+    congrArg (BitVec.ofNat 32) (Eq.trans (readLe mem a upload 8 4 (by omega)) heap)
+  have h := startChecks m d mem _ arg _ fit (by omega) (by omega) x y z
+  have sizeEq : 16 + 16 * BitVec.ofNat 32 (ks.length+1) = BitVec.ofNat 32 a.length := by
+    refine BitVec.eq_of_toNat_eq ?_
+    have v : (16 : Word).toNat = 16 := rfl
+    simp only [BitVec.toNat_add,BitVec.toNat_mul,n,v,fit]
+    omega
+  have heapEq : 65552 + 16 * BitVec.ofNat 32 (ks.length+1) = ptr (BitVec.ofNat 32 (ks.length+1)) := by
+    refine BitVec.eq_of_toNat_eq ?_
+    have v : (16 : Word).toNat = 16 := rfl
+    simp only [ptr,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,v]
+    omega
+  simp only [Resume.binding]
+  refine Eq.trans (h 25 []) (Eq.trans (startReturn m d mem _ _ arg) ?_)
+  simp only [passZero,total,base,cap,chunk,layout,sizeEq,heapEq,len]
+  refine rfl
+
+def writeArena (mem : Mem) (a : Row) : Mem := fun x =>
+  if 65536 ≤ x ∧ x < 65536+a.length then (a.getD (x-65536) 0).toBitVec else mem x
+
+theorem uploaded (mem : Mem) (a : Row) (tableOk : holds mem 288 litTable) :
+    holds (writeArena mem a) 65536 a ∧ holds (writeArena mem a) 288 litTable := by
+  refine ⟨fun j hj => ?_,fun j hj => ?_⟩
+  · have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
+    simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
+    refine rfl
+  · have len : litTable.length = 59 := rfl
+    have outside : ¬ (65536 ≤ 288+j ∧ 288+j < 65536+a.length) := by omega
+    simp only [writeArena,ite_eq_right outside]
+    refine tableOk j hj
+
+theorem arrayStream (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (ks : List Key)
+    (ok : Canonical a ks) (small : ks.length ≤ 4089) (tableOk : holds mem 288 litTable) :
+    let M := Resume.actual m d
+    let size := BitVec.ofNat 32 a.length
+    let prepared := readyState mem size 3 Resume.cap
+    let l := layout ks.length arg
+    let started := passZero l (writeArena mem a)
+    invoke M 0 [.i32 size] (Resume.fresh mem) 58 = Resume.done prepared 65536 [] ∧
+    invoke M 1 [.i32 arg] { Resume.returned prepared 65536 with mem := writeArena prepared.mem a } 58 =
+      Resume.done started 0 [] ∧
+    Streams M l (call M (Resume.returned started 0)) (Flight.encode a) := by
+  have ⟨domain,count,room⟩ := bounds ks.length arg small
+  have ⟨arena,table⟩ := uploaded mem a tableOk
+  have addr : (outputBase (BitVec.ofNat 32 a.length)).toNat = 65632 + 16*ks.length := by
+    simp only [ok.2.1]
+    refine baseNat ks.length arg small
+  refine ⟨prepareArray m d mem _ (by omega) (by omega),startArray m d _ arg a ks ok small arena,
+    nextTrace m d _ _ a ks ok domain count room arena table⟩
+
 end Flat
