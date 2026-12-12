@@ -34,9 +34,13 @@ def is_nan(bits):
     return bits & NAN_EXP == NAN_EXP and bits & ((1 << 52) - 1) != 0
 
 
-def same_result(a, b, js):
+def same_result(a, b, js, exact=False):
+    """exact: the instruction's NaN results are deterministic (f64.const, f64.reinterpret_i64 keep the bits), so the
+    bits must match where both sides show them."""
     if a == b:
         return True
+    if exact and not js:
+        return False
     ta, va = a.split(":")
     tb, vb = b.split(":")
     if ta != "f64" or tb != "f64":
@@ -61,6 +65,7 @@ class Verdict:
 
     def module(self, t, mo, outs, names):
         mid = t["id"]
+        exact = "f64.trunc" not in t["subjects"]
         for ci, c in enumerate(t["cases"]):
             k = 16 if t["family"] == "const" else 1
             for s in t["subjects"]:
@@ -70,7 +75,7 @@ class Verdict:
                 e = o["out"][ci]
                 js = not ("wasmtime" in nm and "wasmtime" in names[0])
                 self.engine_cases += 1
-                if not (e[0] == ref[0] and len(e[1]) == len(ref[1]) and all(same_result(x, y, js) for x, y in zip(ref[1], e[1]))
+                if not (e[0] == ref[0] and len(e[1]) == len(ref[1]) and all(same_result(x, y, js, exact) for x, y in zip(ref[1], e[1]))
                         and e[2] == ref[2] and same_memory(ref[3], e[3]) and e[4:] == ref[4:]):
                     if len(self.bad_engines) < 50:
                         self.bad_engines.append({"id": mid, "case": ci, "c": c, names[0]: ref, nm: e, "subjects": t["subjects"]})
@@ -84,7 +89,7 @@ class Verdict:
                 for nm, o in zip(names, outs):
                     e = o["out"][ci]
                     js = "wasmtime" not in nm
-                    if len(e[1]) != len(m[1]) or not all(same_result(x, y, js) for x, y in zip(m[1], e[1])):
+                    if len(e[1]) != len(m[1]) or not all(same_result(x, y, js, exact) for x, y in zip(m[1], e[1])):
                         why = f"results ({nm})"
                         break
                 if why is None and m[2] != ref[2]:

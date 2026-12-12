@@ -198,7 +198,7 @@ def fam_const(out, r, n, only, kinds=("i32", "i64")):
             funcs = []
             for fv in chunks(mod, 16):
                 if t == "f64":
-                    lits = " ".join(f"f64.const {wasm.fnum(v, 64)}" for v in fv)
+                    lits = " ".join(f"f64.const {wasm.fnum(v, 64)}" for v in fv)       # exact bits, NaN payloads too
                 else:
                     sgn = lambda v: v - (1 << w) if v >> (w - 1) else v
                     lits = " ".join(f"{t}.const {sgn(v)}" for v in fv)
@@ -513,9 +513,133 @@ def fam_control(out, r, n, only):
         out.module("control", ["br_table", "block", "end"], "(module " + "\n".join(funcs) + ")", cs)
 
 
+# ------------------------------------------------------------------------------------------------ simd (phase 2)
+BYTE_POOL = [0, 1, 0x7F, 0x80, 0x81, 0xFE, 0xFF, 0x20, 0x22, 0x5C, 0xED, 0xF0, 0xC0, 0xBF, 0x40, 0x3F]
+
+
+def vbytes(r, n=16):
+    k = r.r.randrange(4)
+    if k == 0:
+        return bytes(r.r.choice(BYTE_POOL) for _ in range(n))
+    if k == 1:
+        return bytes([r.r.choice(BYTE_POOL)] * n)
+    return bytes(r.r.getrandbits(8) if r.r.random() < 0.6 else r.r.choice(BYTE_POOL) for _ in range(n))
+
+
+def fam_simd(out, r, n, only):
+    want = set(PHASE2)
+    if only and not (want & set(only)):
+        return
+    # lane-wise operators: a at base, b at base + 16, the result stored at base + 32 (or returned as an i32)
+    for name in ("i8x16.eq", "i8x16.lt_s", "i8x16.lt_u", "i8x16.ge_u", "v128.or", "v128.any_true", "i8x16.bitmask"):
+        if only and name not in only:
+            continue
+        if name in ("v128.any_true", "i8x16.bitmask"):
+            wat = f"(module (memory 1) (func (param i32) (result i32) local.get 0 v128.load {name}))"
+        else:
+            wat = (f"(module (memory 1) (func (param i32) local.get 0 local.get 0 v128.load local.get 0 v128.load offset=16 "
+                   f"{name} v128.store offset=32))")
+        cs = []
+        for i in range(n + 2000):
+            base = r.r.randrange(0, PAGE - 48)
+            a = vbytes(r)
+            b = bytes(a[j] if r.r.random() < 0.3 else x for j, x in enumerate(vbytes(r)))      # equal lanes are likely
+            if i < 256:                                                                        # edge: every byte against
+                a = bytes([i] * 16)                                                            # the pool, lane by lane
+                b = bytes(BYTE_POOL)
+            win = [base, (a + b + bytes(16)).hex()]
+            cs.append(case(0, [("i32", base)], win))
+        for part in chunks(cs, 4096):
+            out.module("simd", [name, "v128.load"] + ([] if "any" in name or "bitmask" in name else ["v128.store"]), wat, part,
+                       writes=name not in ("v128.any_true", "i8x16.bitmask"))
+    # loads and stores at edge and random offsets, in bounds and around the end of memory: v128.load copies through
+    # v128.store at a fixed place, and the other way round
+    if not only or {"v128.load", "v128.store"} & set(only):
+        offs = OFFSETS + [r.r.randrange(0, 70000) for _ in range(11)]
+        for which in ("load", "store"):
+            if which == "load":
+                funcs = [f"(func (param i32 i32) local.get 1 local.get 0 v128.load offset={o} align={1 << r.r.randrange(5)} v128.store)" for o in offs]
+            else:
+                funcs = [f"(func (param i32 i32) local.get 0 local.get 1 v128.load v128.store offset={o} align={1 << r.r.randrange(5)})" for o in offs]
+            cs = []
+            for fi, args, win in mem_cases(r, n + len(offs) * 50, offs, 16, lambda a: [("i32", a)]):
+                fixed = win[0] + 48 if win[0] + 64 <= PAGE else win[0]                         # in the window
+                cs.append(case(fi, args + [("i32", fixed)], win))
+            for part in chunks(cs, 4096):
+                out.module("simd", ["v128.load", "v128.store"], "(module (memory 1)\n" + "\n".join(funcs) + ")", part, writes=True)
+    if not only or "v128.const" in only:
+        vals = [bytes([x] * 16) for x in BYTE_POOL] + [vbytes(r) for _ in range(n)]
+        for mod in chunks(vals, 16 * 64):
+            funcs = []
+            for fv in chunks(mod, 16):
+                body = " ".join(f"local.get 0 v128.const i32x4 {' '.join(hex(w) for w in struct.unpack('<4I', v))} v128.store offset={16 * j}"
+                                for j, v in enumerate(fv))
+                funcs.append(f"(func (param i32) {body})")
+            out.module("const", ["v128.const", "v128.store"], "(module (memory 1)\n" + "\n".join(funcs) + ")",
+                       [case(i, [("i32", 1024)], [1024, bytes(256).hex()]) for i in range(len(funcs))], writes=True)
+
+
+# ------------------------------------------------------------------------------------------------ floats (phase 3)
+def f64pool():
+    import math
+    b = lambda x: struct.unpack("<Q", struct.pack("<d", x))[0]
+    vs = {0, 1 << 63, b(1.0), b(-1.0), b(0.5), b(-0.5), b(0.999999), b(-0.999999), b(1.5), b(2.5), b(-1.5), b(1e300),
+          b(math.inf), b(-math.inf), 0x7FF8000000000000, 0xFFF8000000000000, 0x7FF0000000000001, 0x7FF4000000000000,
+          0x7FFFFFFFFFFFFFFF, 0xFFF0000000000001, 1, 0x000FFFFFFFFFFFFF, 0x0010000000000000, 0x8000000000000001,
+          0x7FEFFFFFFFFFFFFF, 0xFFEFFFFFFFFFFFFF, b(2.0 ** 52), b(2.0 ** 53), b(2.0 ** 63), b(2.0 ** 64), b(-(2.0 ** 63))}
+    for x in (2.0 ** 52, 2.0 ** 53, 2.0 ** 63, 2.0 ** 64, 1.0, 0.5, 4503599627370495.5, 1e16, 1e19, 1.8446744073709552e19):
+        for d in (-3, -2, -1, 1, 2, 3):
+            vs.add((b(x) + d) & M64)
+            vs.add((b(-x) + d) & M64)
+    return sorted(vs)
+
+
+FP = None
+
+
+def fval(r):
+    global FP
+    FP = FP or f64pool()
+    k = r.r.randrange(6)
+    if k < 2:
+        return r.r.choice(FP)
+    if k == 2:                                  # a random value of a random size, either sign
+        return (r.r.getrandbits(1) << 63) | (r.r.randrange(0, 2047) << 52) | r.r.getrandbits(52)
+    if k == 3:                                  # around integers and the conversion's edges
+        import math
+        x = r.r.choice((1.0, 2.0 ** 52, 2.0 ** 63, 2.0 ** 64, 1e10)) * r.r.uniform(-1.5, 1.5)
+        return struct.unpack("<Q", struct.pack("<d", x))[0]
+    return r.r.getrandbits(64)
+
+
+def fam_float(out, r, n, only):
+    shapes = {
+        "f64.reinterpret_i64": ("(param i64) (result f64) local.get 0 f64.reinterpret_i64", 1),
+        "f64.trunc": ("(param i64) (result f64) local.get 0 f64.reinterpret_i64 f64.trunc", 1),
+        "i64.trunc_f64_u": ("(param i64) (result i64) local.get 0 f64.reinterpret_i64 i64.trunc_f64_u", 1),
+        "f64.eq": ("(param i64 i64) (result i32) local.get 0 f64.reinterpret_i64 local.get 1 f64.reinterpret_i64 f64.eq", 2),
+        "f64.lt": ("(param i64 i64) (result i32) local.get 0 f64.reinterpret_i64 local.get 1 f64.reinterpret_i64 f64.lt", 2),
+    }
+    for name, (sig, k) in shapes.items():
+        if only and name not in only:
+            continue
+        global FP
+        FP = FP or f64pool()
+        edge = [(a,) for a in FP] if k == 1 else [(a, b) for a in FP for b in FP[::2]]
+        rnd = []
+        for _ in range(n):
+            a = fval(r)
+            rnd.append((a,) if k == 1 else (a, a if r.r.random() < 0.1 else (a ^ (1 << 63)) if r.r.random() < 0.1 else fval(r)))
+        subj = list(dict.fromkeys([name, "f64.reinterpret_i64"]))
+        for part in chunks(edge + rnd, 4096):
+            out.module("float", subj, f"(module (func {sig}))", [case(0, [("i64", v) for v in vs]) for vs in part])
+    if not only or "f64.const" in only:
+        fam_const(out, r, n, only, kinds=("f64",))
+
+
 # ------------------------------------------------------------------------------------------------ main
 FAMILIES = {1: [fam_unop, fam_binop, fam_const, fam_locals, fam_globals, fam_select, fam_load, fam_store, fam_grow, fam_bulk,
-                fam_control]}
+                fam_control], 2: [fam_simd], 3: [fam_float]}
 
 
 def main():
