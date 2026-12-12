@@ -153,6 +153,7 @@ def main():
            "verdict": "DECODE PARITY PASS" if not bad and len(got) == len(bs) else "DECODE PARITY FAIL"}
     print(json.dumps(rep, indent=1)[:4000])
     if a.json:
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
         Path(a.json).write_text(json.dumps(rep, indent=1) + "\n")
     return 0 if not bad and len(got) == len(bs) else 1
 
