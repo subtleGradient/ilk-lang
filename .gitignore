@@ -14,3 +14,4 @@ __pycache__/
 
 # IAEA decay_rads response cache; rebuilt by nuclear/papers/fetch_decay_rads.py, hashes in nuclear/cards/data/decay_rads_manifest.csv
 /nuclear/cards/data/raw/decay_rads/
+/repos/react

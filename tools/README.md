@@ -137,6 +137,12 @@ moved, it squash-merges the new revision into `lane/nuclear` with `tools/subtree
 fast-forwards the lane. Other branches get the update when they merge. Receipts keep their pinned revisions. A
 conflict or diverged upstream changes nothing and shows only in the automation's last output.
 
+## Outside repositories: `tools/repos-pull`
+
+Reference repositories under `repos/` that are gitignored (for example `repos/react`) are listed in `repos/repos.tsv` with a pinned commit.
+`tools/repos-pull` clones any that are missing at their pin (blobs on demand), `--check` reports without changing anything, and `--update` moves each to its
+branch tip and prints the new pin to commit. To add one: a line in `repos.tsv`, a `/repos/<name>` line in `.gitignore`, then `tools/repos-pull`.
+
 ## Markdown navigation
 
 ```sh

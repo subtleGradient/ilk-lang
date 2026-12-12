@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# repos-pull: bring back the outside repositories that live under repos/ but are not tracked here.
+#
+#   tools/repos-pull            clone each missing repository at its pinned revision (shallow, blobs on demand)
+#   tools/repos-pull --update   also move each one to the tip of its branch and print the new pin to commit here
+#   tools/repos-pull --check    say which are missing or not at their pin; change nothing
+#
+# The list is repos/repos.tsv: name, url, branch, pinned commit. A repository listed there is gitignored (/.gitignore)
+# and read-only reference material: evidence, not code we ship. Work that cites it names the pinned commit.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode=${1:-pull}
+while IFS=$'\t' read -r name url branch pin; do
+    [[ -z "$name" || "$name" == \#* ]] && continue
+    dir=repos/$name
+    git check-ignore -q "$dir" || { echo "repos-pull: $dir is not gitignored; add /$dir to .gitignore" >&2; exit 2; }
+    if [[ ! -d "$dir/.git" ]]; then
+        [[ "$mode" == --check ]] && { echo "missing  $name (pin $pin)"; continue; }
+        git clone -q --filter=blob:none --no-checkout "$url" "$dir"
+        git -C "$dir" checkout -q "$pin"
+        echo "cloned   $name at $pin"
+    fi
+    have=$(git -C "$dir" rev-parse HEAD)
+    if [[ "$mode" == --update ]]; then
+        git -C "$dir" fetch -q --filter=blob:none origin "$branch"
+        git -C "$dir" checkout -q FETCH_HEAD
+        new=$(git -C "$dir" rev-parse HEAD)
+        [[ "$new" == "$pin" ]] && echo "current  $name" || echo "moved    $name $pin -> $new (update repos/repos.tsv and commit)"
+    elif [[ "$have" == "$pin" ]]; then
+        echo "pinned   $name"
+    else
+        echo "differs  $name: at $have, pin $pin"
+    fi
+done < repos/repos.tsv
