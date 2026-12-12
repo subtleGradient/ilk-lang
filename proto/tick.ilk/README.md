@@ -164,7 +164,8 @@ errors and zero; the parser receives 1–4096 bytes in the full X register copie
 regenerates the Lean proof. Each row checks the fetched instruction and proves that every successor establishes
 its own assertion. The induction covers all 187 words, including both edges of conditional branches.
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
-for changes to read dispatch, the close path, unsigned fd guard, ADD data address and x24 increment.
+for changes to read dispatch, the close path, unsigned fd guard, ADD data address, x24 increment,
+count load and serving-client branch.
 
 ### Open clients and occupied slots
 
@@ -237,8 +238,28 @@ Only the fd being processed can have a transient parser or send mismatch.
   filtered by `Tick.served` **immediately before the clock**. Every first return from
   the embedded count writes `Tick.tickCount` for that trace at `268436480`.
 
-These draft laws concern reachable prefixes. The [trace task](../../.tasks/task-tick-loop-trace.md)
-still has to show which chunks are owed, what each send carries and why clients close.
+### From the count to the wire
+
+`traceStart` adds the epoll register, eight consecutive listeners starting at x21, setup fds
+below 43064, and the 101 literal 404 bytes at `0x4009c8`. These results start with the timer
+and listeners watched. The [prefix induction](laws/loop_trace.lean) recovers the earlier
+invariants from the actual run, without a `follows` premise.
+
+- `exactScan` follows the clock and count through both loads and the render call. At 315
+  the requested bytes satisfy `tickChunkOk exact` and the fd owes this chunk. The
+  [scan rows](laws/loop_trace.py) keep a frontier: every previously served fd below it
+  has had a send attempt; ahead of it, service is unchanged and no send has occurred.
+  A short write counts as an attempt, not a full delivery. At 144 and 274 no chunk is owed.
+- [clientDuties](laws/loop_duties.lean) checks eligibility at the client read and identifies
+  the first bytes due at both response sites. At wait, no client owes a close, first
+  response or chunk.
+- [generationWire](laws/loop_wire.lean) derives `kernelOk` and `Wire` for every fd at every
+  prefix. A stream that can still be extended covers a suffix of ticks, possibly with the
+  last tick still pending. The next clock requires the previous scan to have discharged it.
+  Close preserves the byte prefix; reuse starts an empty history. `delivered` counts only
+  bytes accepted by the kernel. Actual receipt uses K-wire; scheduling and latency are separate.
+
+The [trace task](../../.tasks/task-tick-loop-trace.md) tracks the remaining `follows` obligations.
 
 ### Trace and syscall assumptions
 

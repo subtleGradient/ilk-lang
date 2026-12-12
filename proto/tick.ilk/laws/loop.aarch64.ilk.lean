@@ -831,3 +831,8 @@ def clientDuties : Prop :=
       request t = .read f RB ∧ f ≠ tm ∧ isConn tr f = true ∧ mustClose 43000 ls ep tm tr f = false) ∧
     (t.pc = pcAt 198 ∨ t.pc = pcAt 213 → let f := (t.getX 0).toNat
       owesFirst 43000 ls ep tm tr f = true ∧ request t = .sendto f (firstBytes (verdictOf tr f)))
+
+def generationWire : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ ∀ f, Wire ls ep tm tr f
