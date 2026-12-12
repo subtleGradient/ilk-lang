@@ -4,131 +4,225 @@
 <style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
 <script defer src="../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="flight">
-<ilk-note>flight: the cells as a static Linux program (no libc), for conform and the benchmark. Not the product: the product</ilk-note>
-<ilk-note>is the encode cell. Records on stdin: u32 op, u32 length, the payload. Each answer on stdout: u32 length, bytes.</ilk-note>
-<ilk-note>op 1 numbers: payload = binary64s; answer = for each, u8 length and its text (the number cell)</ilk-note>
-<ilk-note>op 0 or end of input: exit 0. Any read or write error: exit 1.</ilk-note>
-<ilk-note>Registers: x27 the input buffer (64 MiB at 0x10000000), x26 the output buffer (at 0x14000000), x19 op, x20 length.</ilk-note>
+<ilk-note>flight: the cells as a static Linux program (no libc), for conform and the benchmark. The product is the encode</ilk-note>
+<ilk-note>cell; this program only moves bytes. Records on stdin: u32 op, u32 length, the payload (at most 64 MiB - 256).</ilk-note>
+<ilk-note>Each answer on stdout: u32 length, then the bytes. ref/cells.py speaks it.</ilk-note>
+<ilk-note>op 1 numbers: payload = binary64s; answer = for each, u8 length and its text (number cell)</ilk-note>
+<ilk-note>op 2 quote: payload = u8 dollar, the string; answer = the quoted text (quote cell)</ilk-note>
+<ilk-note>op 3 textrow: payload = the string; answer = one byte, 1 or 0 (textrow cell)</ilk-note>
+<ilk-note>op 4 encode: payload = an arena; answer = u32 status (0, or 1 bad arena, 2 no room), the output (encode cell)</ilk-note>
+<ilk-note>op 5 bench: payload = u32 reps, an arena; answer = u64 ns for reps encodes (CLOCK_MONOTONIC), u32 status, the output</ilk-note>
+<ilk-note>op 0 or end of input: exit 0. A read or write error, or an unknown op: exit 1.</ilk-note>
+<ilk-note>x27 input (0x10000000, 64 MiB; a timespec pair at its top), x26 output (0x14000000, 704 MiB), x19 op, x20 length.</ilk-note>
 <ilk-region name="bss" access="rw">0x10000000 0x30000000</ilk-region>
 mov x27, #0x10000000
 mov x26, #0x14000000
 L1:
 mov x0, x27
 mov x1, #8
-bl L7
+bl L15
 cmp x0, #8
-b.ne L5
+b.ne L13
 ldr w19, [x27]
 ldr w20, [x27, #4]
-cbz w19, L5
-mov x9, #0x4000000
+cbz w19, L13
+mov x9, #0x3ffff00
 cmp x20, x9
-b.hi L6
+b.hi L14
 mov x0, x27
 mov x1, x20
-bl L7
+bl L15
 cmp x0, x20
-b.ne L6
+b.ne L14
 cmp w19, #1
 b.eq L2
-b L6
-<ilk-note>x21 the next answer byte, x22 the next input number, x23 numbers left</ilk-note>
+cmp w19, #2
+b.eq L4
+cmp w19, #3
+b.eq L5
+cmp w19, #4
+b.eq L6
+cmp w19, #5
+b.eq L7
+b L14
 L2:
 add x21, x26, #4
 mov x22, x27
 lsr x23, x20, #3
 L3:
-cbz x23, L4
+cbz x23, L12
 ldr x0, [x22], #8
 add x1, x21, #1
-bl L14
+bl L22
 strb w0, [x21]
 add x21, x21, #1
 add x21, x21, x0
 sub x23, x23, #1
 b L3
-<ilk-note>x21 = the end of the answer; its length goes first</ilk-note>
 L4:
+cbz x20, L14
+ldrb w3, [x27]
+add x0, x27, #1
+sub x1, x20, #1
+add x2, x26, #4
+bl L70
+add x21, x26, #4
+add x21, x21, x0
+b L12
+L5:
+mov x0, x27
+mov x1, x20
+bl L84
+strb w0, [x26, #4]
+add x21, x26, #5
+b L12
+L6:
+mov x0, x27
+mov x1, x20
+add x2, x26, #8
+mov x3, #0x2c000000
+sub x3, x3, #8
+bl L98
+add x21, x26, #8
+bl L10
+b L12
+<ilk-note>x24 reps left, x25 the arena, x23 its length; timespecs at x28 and x28 + 16</ilk-note>
+L7:
+cmp x20, #4
+b.cc L14
+ldr w24, [x27]
+add x25, x27, #4
+sub x23, x20, #4
+mov x28, #65280
+movk x28, #5119, lsl #16
+mov x0, #1
+mov x1, x28
+mov x8, #113
+svc #0
+mov x0, #0
+L8:
+cbz x24, L9
+mov x0, x25
+mov x1, x23
+add x2, x26, #16
+mov x3, #0x2c000000
+sub x3, x3, #16
+bl L98
+sub x24, x24, #1
+b L8
+L9:
+mov x22, x0
+mov x0, #1
+add x1, x28, #16
+mov x8, #113
+svc #0
+ldp x9, x10, [x28]
+ldp x11, x12, [x28, #16]
+sub x11, x11, x9
+mov x9, #51712
+movk x9, #15258, lsl #16
+mul x11, x11, x9
+add x11, x11, x12
+sub x11, x11, x10
+stur x11, [x26, #4]
+mov x0, x22
+add x21, x26, #16
+add x26, x26, #8
+bl L10
+sub x26, x26, #8
+b L12
+<ilk-note>x0 = encode's result: store the status at x26 + 4 and advance x21 past the output</ilk-note>
+L10:
+mov w9, #0
+tbz x0, #63, L11
+neg x9, x0
+mov x0, #0
+L11:
+str w9, [x26, #4]
+add x21, x21, x0
+ret
+<ilk-note>x21 = the end of the answer; its length goes first</ilk-note>
+L12:
 sub x1, x21, x26
 sub x1, x1, #4
 str w1, [x26]
 mov x0, x26
 sub x1, x21, x26
-bl L10
+bl L18
 cmp x0, #0
-b.ne L6
+b.ne L14
 b L1
-L5:
+L13:
 mov x0, #0
 mov x8, #93
 svc #0
-L6:
+L14:
 mov x0, #1
 mov x8, #93
 svc #0
-<ilk-note>read x1 bytes into x0; returns x0 = bytes read (less only at end of input). Uses x9-x12.</ilk-note>
-L7:
+<ilk-note>read x1 bytes into x0; returns x0 = bytes read (fewer only at end of input). Uses x9-x12.</ilk-note>
+L15:
 mov x10, x0
 mov x11, x1
 mov x12, #0
-L8:
+L16:
 cmp x12, x11
-b.cs L9
+b.cs L17
 mov x0, #0
 add x1, x10, x12
 sub x2, x11, x12
 mov x8, #63
 svc #0
 cmp x0, #0
-b.le L9
+b.le L17
 add x12, x12, x0
-b L8
-L9:
+b L16
+L17:
 mov x0, x12
 ret
 <ilk-note>write x1 bytes from x0; returns x0 = 0, or 1 on error</ilk-note>
-L10:
+L18:
 mov x10, x0
 mov x11, x1
-L11:
-cbz x11, L12
+L19:
+cbz x11, L20
 mov x0, #1
 mov x1, x10
 mov x2, x11
 mov x8, #64
 svc #0
 cmp x0, #0
-b.le L13
+b.le L21
 add x10, x10, x0
 sub x11, x11, x0
-b L11
-L12:
+b L19
+L20:
 mov x0, #0
 ret
-L13:
+L21:
 mov x0, #1
 ret
-L14:
+L22:
 <ilk-gen use="cell" src="../impl/aarch64/number.ilk.a64.htm">
 mov x15, x1
 lsr x2, x0, #52
 and x2, x2, #0x7ff
 and x3, x0, #0xfffffffffffff
 cmp x2, #2047
-b.eq L52
+b.eq L60
 lsl x4, x0, #1
-cbz x4, L53
-tbz x0, #63, L15
+cbz x4, L61
+tbz x0, #63, L23
 mov w4, #45
 strb w4, [x1], #1
-L15:
-cbz x2, L16
+L23:
+cbz x2, L24
 orr x3, x3, #0x10000000000000
 sub x2, x2, #1075
-b L17
-L16:
+b L25
+L24:
 mov x2, #-1074
-L17:
+L25:
 and x4, x3, #0x1
 lsl x5, x3, #2
 add x6, x5, #2
@@ -138,18 +232,18 @@ movk x9, #154, lsl #32
 mul x8, x2, x9
 mov x10, #0x10000000000000
 cmp x3, x10
-b.ne L18
+b.ne L26
 add x10, x2, #1074
-cbz x10, L18
+cbz x10, L26
 sub x7, x5, #1
 mov x10, #22393
 movk x10, #63480, lsl #16
 movk x10, #63, lsl #32
 sub x8, x8, x10
-b L19
-L18:
+b L27
+L26:
 sub x7, x5, #2
-L19:
+L27:
 asr x8, x8, #41
 neg x10, x8
 mov x11, #19405
@@ -159,7 +253,7 @@ mul x10, x10, x11
 asr x10, x10, #38
 add x10, x10, x2
 add x10, x10, #2
-adr x11, L61
+adr x11, L69
 add x12, x8, #324
 add x11, x11, x12, lsl #4
 ldp x12, x13, [x11]
@@ -194,7 +288,7 @@ lsr x2, x9, #2
 add x7, x7, x4
 sub x6, x6, x4
 cmp x2, #10
-b.cc L20
+b.cc L28
 mov x10, #10
 udiv x11, x2, x10
 mul x11, x11, x10
@@ -206,11 +300,11 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L20
+b.eq L28
 cmp x13, #0
 csel x2, x11, x12, ne
-b L23
-L20:
+b L31
+L28:
 add x12, x2, #1
 lsl x13, x2, #2
 cmp x7, x13
@@ -219,20 +313,20 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L21
+b.eq L29
 cmp x13, #0
 csel x2, x2, x12, ne
-b L23
-L21:
+b L31
+L29:
 add x13, x2, x12
 sub x13, x9, x13, lsl #1
 cmp x13, #0
-b.lt L23
-b.gt L22
-tbz w2, #0, L23
-L22:
+b.lt L31
+b.gt L30
+tbz w2, #0, L31
+L30:
 mov x2, x12
-L23:
+L31:
 sub sp, sp, #32
 mov x9, #0x6fc10000
 movk x9, #34546, lsl #32
@@ -245,11 +339,11 @@ udiv x12, x11, x9
 msub x13, x12, x9, x11
 add w10, w10, #48
 strb w10, [sp]
-adr x14, L60
+adr x14, L68
 add x3, sp, #1
 mov x11, x12
 mov x16, #2
-L24:
+L32:
 mov x4, #47291
 movk x4, #1677, lsl #16
 mul x4, x11, x4
@@ -279,23 +373,23 @@ strh w10, [x3, #6]
 add x3, x3, #8
 mov x11, x13
 sub x16, x16, #1
-cbnz x16, L24
+cbnz x16, L32
 mov x3, sp
-L25:
+L33:
 ldrb w9, [x3]
 cmp w9, #48
-b.ne L26
+b.ne L34
 add x3, x3, #1
-b L25
-L26:
+b L33
+L34:
 add x4, sp, #16
-L27:
+L35:
 ldrb w9, [x4]
 cmp w9, #48
-b.ne L28
+b.ne L36
 sub x4, x4, #1
-b L27
-L28:
+b L35
+L36:
 sub x4, x4, x3
 add x4, x4, #1
 mov x9, sp
@@ -303,73 +397,38 @@ sub x9, x3, x9
 add x5, x8, #17
 sub x5, x5, x9
 cmp x5, #21
-b.gt L42
+b.gt L50
 cmp x5, x4
-b.lt L32
+b.lt L40
 mov x6, x4
-L29:
-cbz x6, L30
+L37:
+cbz x6, L38
 ldrb w9, [x3], #1
 strb w9, [x1], #1
 sub x6, x6, #1
-b L29
-L30:
+b L37
+L38:
 sub x6, x5, x4
 mov w9, #48
-L31:
-cbz x6, L51
+L39:
+cbz x6, L59
 strb w9, [x1], #1
 sub x6, x6, #1
-b L31
-L32:
+b L39
+L40:
 cmp x5, #0
-b.le L37
+b.le L45
 mov x6, x5
-L33:
-cbz x6, L34
+L41:
+cbz x6, L42
 ldrb w9, [x3], #1
 strb w9, [x1], #1
 sub x6, x6, #1
-b L33
-L34:
+b L41
+L42:
 mov w9, #46
 strb w9, [x1], #1
 sub x6, x4, x5
-L35:
-cbz x6, L36
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L35
-L36:
-b L51
-L37:
-add x6, x5, #6
-cmp x6, #0
-b.le L42
-mov w9, #48
-strb w9, [x1], #1
-mov w9, #46
-strb w9, [x1], #1
-neg x6, x5
-mov w9, #48
-L38:
-cbz x6, L39
-strb w9, [x1], #1
-sub x6, x6, #1
-b L38
-L39:
-mov x6, x4
-L40:
-cbz x6, L41
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L40
-L41:
-b L51
-L42:
-mov x6, #1
 L43:
 cbz x6, L44
 ldrb w9, [x3], #1
@@ -377,98 +436,133 @@ strb w9, [x1], #1
 sub x6, x6, #1
 b L43
 L44:
-cmp x4, #1
-b.eq L46
+b L59
+L45:
+add x6, x5, #6
+cmp x6, #0
+b.le L50
+mov w9, #48
+strb w9, [x1], #1
 mov w9, #46
 strb w9, [x1], #1
-sub x6, x4, #1
-L45:
-cbz x6, L46
+neg x6, x5
+mov w9, #48
+L46:
+cbz x6, L47
+strb w9, [x1], #1
+sub x6, x6, #1
+b L46
+L47:
+mov x6, x4
+L48:
+cbz x6, L49
 ldrb w9, [x3], #1
 strb w9, [x1], #1
 sub x6, x6, #1
-b L45
-L46:
+b L48
+L49:
+b L59
+L50:
+mov x6, #1
+L51:
+cbz x6, L52
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L51
+L52:
+cmp x4, #1
+b.eq L54
+mov w9, #46
+strb w9, [x1], #1
+sub x6, x4, #1
+L53:
+cbz x6, L54
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L53
+L54:
 mov w9, #101
 strb w9, [x1], #1
 sub x5, x5, #1
 mov w9, #43
-tbz x5, #63, L47
+tbz x5, #63, L55
 mov w9, #45
 neg x5, x5
-L47:
+L55:
 strb w9, [x1], #1
 cmp x5, #100
-b.cc L48
+b.cc L56
 mov x9, #100
 udiv x10, x5, x9
 msub x5, x10, x9, x5
 add w10, w10, #48
 strb w10, [x1], #1
-b L49
-L48:
+b L57
+L56:
 cmp x5, #10
-b.cc L50
-L49:
+b.cc L58
+L57:
 add x10, x14, x5, lsl #1
 ldrh w10, [x10]
 strh w10, [x1]
 add x1, x1, #2
-b L51
-L50:
+b L59
+L58:
 add w10, w5, #48
 strb w10, [x1], #1
-L51:
+L59:
 add sp, sp, #32
 sub x0, x1, x15
 ret
-L52:
-adr x9, L55
+L60:
+adr x9, L63
 mov x10, #6
-cbnz x3, L54
-adr x9, L56
+cbnz x3, L62
+adr x9, L64
 mov x10, #11
-tbz x0, #63, L54
-adr x9, L57
+tbz x0, #63, L62
+adr x9, L65
 mov x10, #12
-b L54
-L53:
-adr x9, L58
+b L62
+L61:
+adr x9, L66
 mov x10, #1
-tbz x0, #63, L54
-adr x9, L59
+tbz x0, #63, L62
+adr x9, L67
 mov x10, #5
-L54:
+L62:
 ldp x11, x12, [x9]
 stp x11, x12, [x1]
 mov x0, x10
 ret
-L55:
+L63:
 .word 0x614e2422
 .word 0x0000224e
 .word 0x00000000
 .word 0x00000000
-L56:
+L64:
 .word 0x6e492422
 .word 0x696e6966
 .word 0x00227974
 .word 0x00000000
-L57:
+L65:
 .float 709186.1
 .word 0x6e69666e
 .word 0x22797469
 .word 0x00000000
-L58:
+L66:
 .word 0x00000030
 .word 0x00000000
 .word 0x00000000
 .word 0x00000000
-L59:
+L67:
 .word 0x302d2422
 .word 0x00000022
 .word 0x00000000
 .word 0x00000000
-L60:
+L68:
 .word 0x31303030
 .word 0x33303230
 .word 0x35303430
@@ -519,7 +613,7 @@ L60:
 .word 0x35393439
 .word 0x37393639
 .float 0.0001766392
-L61:
+L69:
 .word 0x5a718dd4
 .word 0x4f0cedc9
 .word 0x9aa0d1b5
@@ -2988,5 +3082,3734 @@ L61:
 .word 0x7fbbd8fe
 .word 0x04eec3df
 .float 1024930.44
+</ilk-gen>
+L70:
+<ilk-gen use="cell" src="../impl/aarch64/quote.ilk.a64.htm">
+mov x9, x2
+mov w5, #34
+strb w5, [x2], #1
+cbz x3, L71
+mov w5, #36
+strb w5, [x2], #1
+L71:
+add x4, x0, x1
+mov w5, #34
+dup v16.16b, w5
+mov w5, #92
+dup v17.16b, w5
+mov w5, #237
+dup v18.16b, w5
+mov w5, #224
+dup v19.16b, w5
+L72:
+sub x5, x4, x0
+cmp x5, #16
+b.cc L74
+ld1 {v0.16b}, [x0]
+st1 {v0.16b}, [x2]
+cmeq v1.16b, v0.16b, v16.16b
+cmeq v2.16b, v0.16b, v17.16b
+orr v1.16b, v1.16b, v2.16b
+cmeq v2.16b, v0.16b, v18.16b
+orr v1.16b, v1.16b, v2.16b
+and v3.16b, v0.16b, v19.16b
+cmeq v3.16b, v3.16b, #0
+orr v1.16b, v1.16b, v3.16b
+.inst 0x0f0c8421
+.inst 0x9e660026
+cbnz x6, L73
+add x0, x0, #16
+add x2, x2, #16
+b L72
+L73:
+.inst 0xdac000c6
+.inst 0xdac010c6
+lsr x6, x6, #2
+add x0, x0, x6
+add x2, x2, x6
+b L75
+L74:
+cbz x5, L81
+ldrb w6, [x0]
+cmp w6, #32
+b.cc L75
+cmp w6, #34
+b.eq L75
+cmp w6, #92
+b.eq L75
+cmp w6, #237
+b.eq L75
+strb w6, [x2], #1
+add x0, x0, #1
+b L72
+L75:
+ldrb w6, [x0]
+cmp w6, #237
+b.eq L78
+mov w7, #92
+strb w7, [x2], #1
+add x0, x0, #1
+cmp w6, #34
+b.eq L76
+cmp w6, #92
+b.eq L76
+adr x7, L82
+ldrb w8, [x7, x6]
+cbz w8, L77
+strb w8, [x2], #1
+b L72
+L76:
+strb w6, [x2], #1
+b L72
+L77:
+mov w7, #117
+strb w7, [x2], #1
+mov w7, #48
+strb w7, [x2], #1
+strb w7, [x2], #1
+adr x7, L83
+lsr w8, w6, #4
+ldrb w8, [x7, x8]
+strb w8, [x2], #1
+and w8, w6, #0xf
+ldrb w8, [x7, x8]
+strb w8, [x2], #1
+b L72
+L78:
+sub x5, x4, x0
+cmp x5, #3
+b.cc L80
+ldrb w7, [x0, #1]
+ldrb w8, [x0, #2]
+cmp w7, #160
+b.cc L79
+mov w5, #92
+strb w5, [x2], #1
+mov w5, #117
+strb w5, [x2], #1
+mov w5, #100
+strb w5, [x2], #1
+adr x5, L83
+lsr w6, w7, #2
+and w6, w6, #0xf
+ldrb w6, [x5, x6]
+strb w6, [x2], #1
+and w6, w7, #0x3
+lsl w6, w6, #2
+lsr w1, w8, #4
+and w1, w1, #0x3
+orr w6, w6, w1
+ldrb w6, [x5, x6]
+strb w6, [x2], #1
+and w6, w8, #0xf
+ldrb w6, [x5, x6]
+strb w6, [x2], #1
+add x0, x0, #3
+b L72
+L79:
+strb w6, [x2], #1
+strb w7, [x2], #1
+strb w8, [x2], #1
+add x0, x0, #3
+b L72
+L80:
+strb w6, [x2], #1
+add x0, x0, #1
+b L72
+L81:
+mov w5, #34
+strb w5, [x2], #1
+sub x0, x2, x9
+ret
+L82:
+.word 0x00000000
+.word 0x00000000
+.word 0x006e7462
+.word 0x00007266
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+L83:
+.word 0x33323130
+.word 0x37363534
+.word 0x62613938
+.word 0x66656463
+</ilk-gen>
+L84:
+<ilk-gen use="cell" src="../impl/aarch64/textrow.ilk.a64.htm">
+cmp x1, #1024
+b.cc L97
+add x4, x0, x1
+mov x5, x0
+mov w6, #237
+dup v16.16b, w6
+L85:
+sub x7, x4, x5
+cmp x7, #16
+b.cc L87
+ld1 {v0.16b}, [x5]
+cmeq v1.16b, v0.16b, v16.16b
+.inst 0x0f0c8421
+.inst 0x9e660028
+cbnz x8, L86
+add x5, x5, #16
+b L85
+L86:
+.inst 0xdac00108
+.inst 0xdac01108
+lsr x8, x8, #2
+add x5, x5, x8
+b L88
+L87:
+cbz x7, L89
+ldrb w8, [x5]
+cmp w8, #237
+b.eq L88
+add x5, x5, #1
+b L85
+L88:
+add x5, x5, #1
+cmp x5, x4
+b.cs L89
+ldrb w8, [x5]
+and w8, w8, #0xe0
+cmp w8, #160
+b.eq L97
+b L85
+L89:
+mov x6, #3072
+cmp x1, x6
+b.cs L96
+movi v6.16b, #0
+movi v7.16b, #0
+mov w6, #192
+dup v17.16b, w6
+mov w6, #128
+dup v18.16b, w6
+mov w6, #240
+dup v19.16b, w6
+mov x5, x0
+mov x9, #0
+L90:
+sub x7, x4, x5
+cmp x7, #16
+b.cc L91
+ld1 {v0.16b}, [x5]
+and v1.16b, v0.16b, v17.16b
+cmeq v1.16b, v1.16b, v18.16b
+sub v6.16b, v6.16b, v1.16b
+and v2.16b, v0.16b, v19.16b
+cmeq v2.16b, v2.16b, v19.16b
+sub v7.16b, v7.16b, v2.16b
+add x5, x5, #16
+b L90
+L91:
+cbz x7, L94
+ldrb w8, [x5]
+and w6, w8, #0xc0
+cmp w6, #128
+b.ne L92
+sub x9, x9, #1
+L92:
+and w6, w8, #0xf0
+cmp w6, #240
+b.ne L93
+add x9, x9, #1
+L93:
+add x5, x5, #1
+sub x7, x7, #1
+b L91
+L94:
+sub sp, sp, #32
+st1 {v6.16b}, [sp]
+mov x5, #0
+add x7, sp, #16
+st1 {v7.16b}, [x7]
+L95:
+ldrb w6, [sp, x5]
+sub x9, x9, x6
+add x7, sp, #16
+ldrb w6, [x7, x5]
+add x9, x9, x6
+add x5, x5, #1
+cmp x5, #16
+b.cc L95
+add sp, sp, #32
+add x9, x9, x1
+cmp x9, #1024
+b.cc L97
+L96:
+mov x0, #1
+ret
+L97:
+mov x0, #0
+ret
+</ilk-gen>
+L98:
+<ilk-gen use="cell" src="../impl/aarch64/encode.ilk.a64.htm">
+sub sp, sp, #608
+stp x19, x20, [sp]
+stp x21, x22, [sp, #16]
+stp x23, x24, [sp, #32]
+stp x25, x26, [sp, #48]
+stp x27, x28, [sp, #64]
+str x30, [sp, #80]
+add x25, sp, #96
+cmp x1, #16
+b.cc L135
+ldr w9, [x0]
+mov w10, #19526
+movk w10, #12628, lsl #16
+cmp w9, w10
+b.ne L135
+ldr w9, [x0, #4]
+ldr w28, [x0, #8]
+ldr w10, [x0, #12]
+cbnz w10, L135
+cbz w9, L135
+tbnz w9, #31, L135
+tbnz w28, #31, L135
+add x10, x28, x9, lsl #4
+add x10, x10, #16
+cmp x10, x1
+b.ne L135
+add x20, x0, #16
+add x21, x20, x9, lsl #4
+mov x19, x21
+mov x22, x2
+mov x23, x2
+mov x24, #0
+mov x10, #3
+mov x11, x20
+L99:
+cmp x11, x21
+b.cs L101
+ldrb w12, [x11]
+ldr w13, [x11, #4]
+ldr x14, [x11, #8]
+add x11, x11, #16
+cmp w12, #8
+b.hi L135
+cmp w12, #4
+b.eq L100
+cmp w12, #8
+b.eq L100
+add x10, x10, #32
+b L99
+L100:
+lsr x15, x14, #32
+cbnz x15, L135
+add x15, x14, x13
+cmp x15, x28
+b.hi L135
+add x15, x13, x13, lsl #1
+add x10, x10, x15, lsl #1
+add x10, x10, #32
+b L99
+L101:
+cmp x10, x3
+b.hi L136
+mov x26, x20
+L102:
+cmp x20, x21
+b.cs L108
+ldrb w9, [x20]
+ldr w27, [x20, #4]
+ldr x28, [x20, #8]
+add x20, x20, #16
+cmp w9, #4
+b.ne L102
+cmp x27, #1024
+b.cc L102
+add x0, x19, x28
+mov x1, x27
+adr x30, L103
+b L206
+L103:
+cbz x0, L102
+add x24, x24, #1
+mov x0, x24
+adr x30, L104
+b L138
+L104:
+mov w9, #21562
+strh w9, [x22]
+add x22, x22, #2
+mov x0, x27
+adr x30, L105
+b L138
+L105:
+mov w9, #44
+strb w9, [x22], #1
+add x9, x19, x28
+mov x10, x27
+L106:
+cmp x10, #16
+b.cc L107
+ld1 {v0.16b}, [x9], #16
+st1 {v0.16b}, [x22], #16
+sub x10, x10, #16
+b L106
+L107:
+cbz x10, L102
+ldrb w11, [x9], #1
+strb w11, [x22], #1
+sub x10, x10, #1
+b L107
+L108:
+mov x20, x26
+mov w9, #14896
+strh w9, [x22]
+add x22, x22, #2
+mov x24, #0
+mov x26, #0
+L109:
+cmp x20, x21
+b.cs L135
+ldrb w9, [x20]
+ldr w28, [x20, #4]
+ldr x10, [x20, #8]
+add x20, x20, #16
+cbz x26, L112
+cmp w9, #8
+b.eq L110
+tbz x27, #33, L112
+L110:
+tbnz x27, #32, L111
+mov w11, #44
+strb w11, [x22], #1
+b L112
+L111:
+and x27, x27, #0xfffffffeffffffff
+L112:
+cmp w9, #4
+b.eq L121
+cmp w9, #3
+b.eq L117
+cmp w9, #8
+b.eq L119
+cmp w9, #5
+b.eq L127
+cmp w9, #6
+b.eq L128
+cmp w9, #0
+b.eq L113
+cmp w9, #1
+b.eq L115
+cmp w9, #2
+b.eq L114
+cmp w9, #7
+b.eq L116
+b L135
+L113:
+mov w11, #30062
+movk w11, #27756, lsl #16
+str w11, [x22]
+add x22, x22, #4
+b L132
+L114:
+mov w11, #29300
+movk w11, #25973, lsl #16
+str w11, [x22]
+add x22, x22, #4
+b L132
+L115:
+mov w11, #24934
+movk w11, #29548, lsl #16
+str w11, [x22]
+mov w11, #101
+strb w11, [x22, #4]
+add x22, x22, #5
+b L132
+L116:
+mov x11, #9250
+movk x11, #28277, lsl #16
+movk x11, #25956, lsl #32
+movk x11, #26982, lsl #48
+str x11, [x22]
+mov w11, #25966
+movk w11, #8804, lsl #16
+str w11, [x22, #8]
+add x22, x22, #12
+b L132
+L117:
+mov x0, x10
+mov x1, x22
+adr x30, L118
+b L144
+L118:
+add x22, x22, x0
+b L132
+L119:
+add x0, x19, x10
+mov x1, x28
+mov x2, x22
+mov x3, #0
+adr x30, L120
+b L192
+L120:
+add x22, x22, x0
+mov w11, #58
+strb w11, [x22], #1
+b L109
+L121:
+cmp x28, #1024
+b.cc L124
+add x0, x19, x10
+mov x1, x28
+str x10, [sp, #88]
+adr x30, L122
+b L206
+L122:
+ldr x10, [sp, #88]
+cbz x0, L124
+add x24, x24, #1
+mov w11, #9250
+strh w11, [x22]
+add x22, x22, #2
+mov x0, x24
+adr x30, L123
+b L138
+L123:
+mov w11, #34
+strb w11, [x22], #1
+b L132
+L124:
+add x0, x19, x10
+mov x1, x28
+mov x2, x22
+mov x3, #0
+cbz x28, L125
+ldrb w11, [x0]
+cmp w11, #36
+cset x3, eq
+L125:
+adr x30, L126
+b L192
+L126:
+add x22, x22, x0
+b L132
+L127:
+mov w11, #91
+mov x12, #0x200000000
+b L129
+L128:
+mov w11, #123
+mov x12, #0
+L129:
+cbz x28, L131
+cmp x26, #64
+b.cs L135
+cbz x26, L130
+str x27, [x25, x26, lsl #3]
+L130:
+add x26, x26, #1
+orr x27, x28, x12
+orr x27, x27, #0x100000000
+strb w11, [x22], #1
+b L109
+L131:
+strb w11, [x22], #1
+add w11, w11, #2
+strb w11, [x22], #1
+L132:
+cbz x26, L134
+sub x27, x27, #1
+tst x27, #0xffffffff
+b.ne L109
+mov w11, #125
+tbz x27, #33, L133
+mov w11, #93
+L133:
+strb w11, [x22], #1
+sub x26, x26, #1
+cbz x26, L134
+ldr x27, [x25, x26, lsl #3]
+b L132
+L134:
+cmp x20, x21
+b.ne L135
+mov w11, #10
+strb w11, [x22], #1
+sub x0, x22, x23
+b L137
+L135:
+mov x0, #-1
+b L137
+L136:
+mov x0, #-2
+L137:
+ldp x19, x20, [sp]
+ldp x21, x22, [sp, #16]
+ldp x23, x24, [sp, #32]
+ldp x25, x26, [sp, #48]
+ldp x27, x28, [sp, #64]
+ldr x30, [sp, #80]
+add sp, sp, #608
+ret
+L138:
+mov x9, #60
+L139:
+cbz x9, L140
+lsr x10, x0, x9
+cbnz x10, L140
+sub x9, x9, #4
+b L139
+L140:
+adr x11, L143
+L141:
+lsr x10, x0, x9
+and x10, x10, #0xf
+ldrb w10, [x11, x10]
+strb w10, [x22], #1
+cbz x9, L142
+sub x9, x9, #4
+b L141
+L142:
+ret
+L143:
+.word 0x33323130
+.word 0x37363534
+.word 0x62613938
+.word 0x66656463
+L144:
+mov x15, x1
+lsr x2, x0, #52
+and x2, x2, #0x7ff
+and x3, x0, #0xfffffffffffff
+cmp x2, #2047
+b.eq L182
+lsl x4, x0, #1
+cbz x4, L183
+tbz x0, #63, L145
+mov w4, #45
+strb w4, [x1], #1
+L145:
+cbz x2, L146
+orr x3, x3, #0x10000000000000
+sub x2, x2, #1075
+b L147
+L146:
+mov x2, #-1074
+L147:
+and x4, x3, #0x1
+lsl x5, x3, #2
+add x6, x5, #2
+mov x9, #34043
+movk x9, #8346, lsl #16
+movk x9, #154, lsl #32
+mul x8, x2, x9
+mov x10, #0x10000000000000
+cmp x3, x10
+b.ne L148
+add x10, x2, #1074
+cbz x10, L148
+sub x7, x5, #1
+mov x10, #22393
+movk x10, #63480, lsl #16
+movk x10, #63, lsl #32
+sub x8, x8, x10
+b L149
+L148:
+sub x7, x5, #2
+L149:
+asr x8, x8, #41
+neg x10, x8
+mov x11, #19405
+movk x11, #39544, lsl #16
+movk x11, #212, lsl #32
+mul x10, x10, x11
+asr x10, x10, #38
+add x10, x10, x2
+add x10, x10, #2
+adr x11, L191
+add x12, x8, #324
+add x11, x11, x12, lsl #4
+ldp x12, x13, [x11]
+lsl x5, x5, x10
+lsl x6, x6, x10
+lsl x7, x7, x10
+.inst 0x9bc57dae
+mul x16, x12, x5
+.inst 0x9bc57d91
+add x14, x14, x16, lsr #1
+add x9, x17, x14, lsr #63
+tst x14, #0x7fffffffffffffff
+cset x14, ne
+orr x9, x9, x14
+.inst 0x9bc77dae
+mul x16, x12, x7
+.inst 0x9bc77d91
+add x14, x14, x16, lsr #1
+add x7, x17, x14, lsr #63
+tst x14, #0x7fffffffffffffff
+cset x14, ne
+orr x7, x7, x14
+.inst 0x9bc67dae
+mul x16, x12, x6
+.inst 0x9bc67d91
+add x14, x14, x16, lsr #1
+add x6, x17, x14, lsr #63
+tst x14, #0x7fffffffffffffff
+cset x14, ne
+orr x6, x6, x14
+lsr x2, x9, #2
+add x7, x7, x4
+sub x6, x6, x4
+cmp x2, #10
+b.cc L150
+mov x10, #10
+udiv x11, x2, x10
+mul x11, x11, x10
+add x12, x11, #10
+lsl x13, x11, #2
+cmp x7, x13
+cset x13, ls
+lsl x14, x12, #2
+cmp x14, x6
+cset x14, ls
+cmp x13, x14
+b.eq L150
+cmp x13, #0
+csel x2, x11, x12, ne
+b L153
+L150:
+add x12, x2, #1
+lsl x13, x2, #2
+cmp x7, x13
+cset x13, ls
+lsl x14, x12, #2
+cmp x14, x6
+cset x14, ls
+cmp x13, x14
+b.eq L151
+cmp x13, #0
+csel x2, x2, x12, ne
+b L153
+L151:
+add x13, x2, x12
+sub x13, x9, x13, lsl #1
+cmp x13, #0
+b.lt L153
+b.gt L152
+tbz w2, #0, L153
+L152:
+mov x2, x12
+L153:
+sub sp, sp, #32
+mov x9, #0x6fc10000
+movk x9, #34546, lsl #32
+movk x9, #35, lsl #48
+udiv x10, x2, x9
+msub x11, x10, x9, x2
+mov x9, #57600
+movk x9, #1525, lsl #16
+udiv x12, x11, x9
+msub x13, x12, x9, x11
+add w10, w10, #48
+strb w10, [sp]
+adr x14, L190
+add x3, sp, #1
+mov x11, x12
+mov x16, #2
+L154:
+mov x4, #47291
+movk x4, #1677, lsl #16
+mul x4, x11, x4
+lsr x4, x4, #40
+mov x5, #10000
+msub x5, x4, x5, x11
+mov x6, #5243
+mov x9, #100
+mul x7, x4, x6
+lsr x7, x7, #19
+msub x10, x7, x9, x4
+add x7, x14, x7, lsl #1
+ldrh w7, [x7]
+strh w7, [x3]
+add x10, x14, x10, lsl #1
+ldrh w10, [x10]
+strh w10, [x3, #2]
+mul x7, x5, x6
+lsr x7, x7, #19
+msub x10, x7, x9, x5
+add x7, x14, x7, lsl #1
+ldrh w7, [x7]
+strh w7, [x3, #4]
+add x10, x14, x10, lsl #1
+ldrh w10, [x10]
+strh w10, [x3, #6]
+add x3, x3, #8
+mov x11, x13
+sub x16, x16, #1
+cbnz x16, L154
+mov x3, sp
+L155:
+ldrb w9, [x3]
+cmp w9, #48
+b.ne L156
+add x3, x3, #1
+b L155
+L156:
+add x4, sp, #16
+L157:
+ldrb w9, [x4]
+cmp w9, #48
+b.ne L158
+sub x4, x4, #1
+b L157
+L158:
+sub x4, x4, x3
+add x4, x4, #1
+mov x9, sp
+sub x9, x3, x9
+add x5, x8, #17
+sub x5, x5, x9
+cmp x5, #21
+b.gt L172
+cmp x5, x4
+b.lt L162
+mov x6, x4
+L159:
+cbz x6, L160
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L159
+L160:
+sub x6, x5, x4
+mov w9, #48
+L161:
+cbz x6, L181
+strb w9, [x1], #1
+sub x6, x6, #1
+b L161
+L162:
+cmp x5, #0
+b.le L167
+mov x6, x5
+L163:
+cbz x6, L164
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L163
+L164:
+mov w9, #46
+strb w9, [x1], #1
+sub x6, x4, x5
+L165:
+cbz x6, L166
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L165
+L166:
+b L181
+L167:
+add x6, x5, #6
+cmp x6, #0
+b.le L172
+mov w9, #48
+strb w9, [x1], #1
+mov w9, #46
+strb w9, [x1], #1
+neg x6, x5
+mov w9, #48
+L168:
+cbz x6, L169
+strb w9, [x1], #1
+sub x6, x6, #1
+b L168
+L169:
+mov x6, x4
+L170:
+cbz x6, L171
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L170
+L171:
+b L181
+L172:
+mov x6, #1
+L173:
+cbz x6, L174
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L173
+L174:
+cmp x4, #1
+b.eq L176
+mov w9, #46
+strb w9, [x1], #1
+sub x6, x4, #1
+L175:
+cbz x6, L176
+ldrb w9, [x3], #1
+strb w9, [x1], #1
+sub x6, x6, #1
+b L175
+L176:
+mov w9, #101
+strb w9, [x1], #1
+sub x5, x5, #1
+mov w9, #43
+tbz x5, #63, L177
+mov w9, #45
+neg x5, x5
+L177:
+strb w9, [x1], #1
+cmp x5, #100
+b.cc L178
+mov x9, #100
+udiv x10, x5, x9
+msub x5, x10, x9, x5
+add w10, w10, #48
+strb w10, [x1], #1
+b L179
+L178:
+cmp x5, #10
+b.cc L180
+L179:
+add x10, x14, x5, lsl #1
+ldrh w10, [x10]
+strh w10, [x1]
+add x1, x1, #2
+b L181
+L180:
+add w10, w5, #48
+strb w10, [x1], #1
+L181:
+add sp, sp, #32
+sub x0, x1, x15
+ret
+L182:
+adr x9, L185
+mov x10, #6
+cbnz x3, L184
+adr x9, L186
+mov x10, #11
+tbz x0, #63, L184
+adr x9, L187
+mov x10, #12
+b L184
+L183:
+adr x9, L188
+mov x10, #1
+tbz x0, #63, L184
+adr x9, L189
+mov x10, #5
+L184:
+ldp x11, x12, [x9]
+stp x11, x12, [x1]
+mov x0, x10
+ret
+L185:
+.word 0x614e2422
+.word 0x0000224e
+.word 0x00000000
+.word 0x00000000
+L186:
+.word 0x6e492422
+.word 0x696e6966
+.word 0x00227974
+.word 0x00000000
+L187:
+.float 709186.1
+.word 0x6e69666e
+.word 0x22797469
+.word 0x00000000
+L188:
+.word 0x00000030
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+L189:
+.word 0x302d2422
+.word 0x00000022
+.word 0x00000000
+.word 0x00000000
+L190:
+.word 0x31303030
+.word 0x33303230
+.word 0x35303430
+.word 0x37303630
+.float 0.000168056
+.word 0x31313031
+.word 0x33313231
+.word 0x35313431
+.word 0x37313631
+.float 0.00016900968
+.word 0x31323032
+.word 0x33323232
+.word 0x35323432
+.word 0x37323632
+.float 0.00016996337
+.word 0x31333033
+.word 0x33333233
+.word 0x35333433
+.word 0x37333633
+.float 0.00017091706
+.word 0x31343034
+.word 0x33343234
+.word 0x35343434
+.word 0x37343634
+.float 0.00017187075
+.word 0x31353035
+.word 0x33353235
+.word 0x35353435
+.word 0x37353635
+.float 0.00017282444
+.word 0x31363036
+.word 0x33363236
+.word 0x35363436
+.word 0x37363636
+.float 0.00017377813
+.word 0x31373037
+.word 0x33373237
+.word 0x35373437
+.word 0x37373637
+.float 0.00017473182
+.word 0x31383038
+.word 0x33383238
+.word 0x35383438
+.word 0x37383638
+.float 0.0001756855
+.word 0x31393039
+.word 0x33393239
+.word 0x35393439
+.word 0x37393639
+.float 0.0001766392
+L191:
+.word 0x5a718dd4
+.word 0x4f0cedc9
+.word 0x9aa0d1b5
+.word 0x5b01e8b0
+.word 0xf71c1621
+.word 0x7e7b160e
+.word 0xf767b5ee
+.word 0x119ca780
+.float -5634.213
+.word 0x652f44d8
+.word 0x2c52f7f2
+.word 0x0e16ec67
+.word 0x37c00e29
+.word 0x50f29d7a
+.word 0xf0425ff5
+.word 0x581256b8
+.word 0xf96671ba
+.float 6.065378
+.float -2.8296854
+.word 0x79a84560
+.word 0xf570b5f7
+.word 0x679cf287
+.word 0xcd21c281
+.word 0x75da089a
+.word 0x9126f7f9
+.word 0x52e3f539
+.word 0xa41b0201
+.float 1395.415
+.float 7.374216
+.float 51.99158
+.word 0xe9af34cd
+.word 0x36f1f106
+.word 0xce465c20
+.word 0x6a198bce
+.word 0xa918547b
+.word 0x57e981a4
+.word 0x71d1e34d
+.word 0x54e13ca5
+.word 0x541376c9
+.word 0x2cbace1d
+.word 0x8e4182a4
+.float 462.77902
+.float 194.77121
+.word 0x23c8a4e4
+.word 0xe39c043a
+.word 0x6ca56c58
+.word 0x6b9e08b0
+.word 0x060dd4a0
+.word 0xe9499cfb
+.word 0x56eabd13
+.float -0.015529
+.word 0x1e7176e6
+.word 0x2107b0c8
+.float 4370.9077
+.float -2086844.1
+.word 0x7ec12beb
+.word 0x01a5e7a7
+.word 0x6f40f205
+.word 0xa9979635
+.word 0x7e01dfdf
+.word 0x9aeb1fb9
+.word 0x5900c19d
+.word 0x547944f7
+.float 11842329
+.word 0xaf227fc7
+.float 46030.09
+.word 0xa9fa9d93
+.word 0x55c3c27a
+.word 0xb1d0cc72
+.word 0x71ec7cf2
+.word 0x765dc8ea
+.word 0x560603f7
+.word 0x8e40a38e
+.word 0x5b239728
+.word 0x2b7e3a55
+.word 0x7804cff9
+.word 0x0b66e93f
+.float 477741.8
+.word 0x55fe9511
+.word 0x13370cc7
+.word 0x123e41fe
+.word 0x74a86f90
+.float -0.024723103
+.word 0x51f1ae0b
+.float 25.425777
+.word 0x5d538c73
+.word 0x63d539af
+.word 0x74c15809
+.word 0x016f8665
+.float 5545620.5
+.word 0x8310faf3
+.float 411.7502
+.word 0x024c0a3c
+.word 0x77752ea8
+.word 0x381b2b1e
+.word 0x0616333f
+.word 0x01d66e96
+.word 0x5f90f220
+.word 0xf9af55b1
+.word 0x3811c298
+.word 0x67debede
+.word 0x4c73f4e6
+.word 0x2e25de28
+.word 0x600e3547
+.word 0xa6313164
+.word 0x7a532170
+.float 1754631.9
+.word 0x3349eed8
+.word 0x84f42783
+.word 0x61dc1ac0
+.float 0.0022239804
+.float 80.77319
+.word 0x6a5cec69
+.word 0x4e49af00
+.word 0x95a7ccf5
+.word 0x1bb46fe6
+.float 399.75513
+.word 0x7d42b19a
+.float -0.011699279
+.word 0x2c53e63d
+.word 0xcfd31a20
+.word 0x64355ae1
+.word 0xfcffbeaa
+.word 0x237651ca
+.word 0x0ca8e1b3
+.word 0x502aaf1b
+.word 0x30cc9888
+.word 0x35f8416f
+.float 0.051734693
+.float 2.53355
+.word 0xf3d6e06d
+.word 0x5e603458
+.word 0x621fd937
+.word 0x669d0918
+.float -0.00020580545
+.float 2941373
+.word 0xe8197a92
+.word 0x52173a79
+.word 0x2ddfd796
+.word 0x6e8f9f2a
+.word 0xece12edb
+.float 21.52284
+.word 0xf17fdfab
+.word 0x720c7f54
+.word 0xae3517c6
+.word 0x69137e0c
+.word 0x1bffcc45
+.word 0x1ce0cbbb
+.word 0x24f74638
+.word 0x540f980a
+.word 0xafffd69e
+.word 0x171a3c95
+.word 0xea5f6b60
+.float 191.67511
+.word 0xf3331218
+.word 0x127b63aa
+.word 0xdd657899
+.word 0x6b991487
+.word 0x51eb5026
+.word 0x6a5f05de
+.word 0xb11dfa14
+.word 0x5614106c
+.word 0xa7ef7352
+.word 0x5518d17e
+.word 0x8db194dd
+.float 1766.8105
+.word 0x1ff2c2a8
+.word 0x2a7a4132
+.word 0xe2b5bafb
+.word 0x6e2e2980
+.word 0x331e043f
+.word 0x5d906850
+.word 0xb55e2f2f
+.word 0x5824ee00
+.word 0x8f4b3699
+.word 0x647386a6
+.word 0x2ab1bf59
+.float 16888.8
+.word 0xd908f87b
+.word 0x36c2d21e
+.word 0xdde93228
+.word 0x70d31c29
+.word 0x280e5a5d
+.word 0x579e1cfe
+.float 10548461
+.word 0x5a427cee
+.word 0x200b7b7e
+.word 0x2c7e7d98
+.word 0xa280c3f1
+.float 185538.97
+.word 0x19a2c932
+.word 0x09fecae0
+.word 0xd0ce064e
+.word 0x73884dfd
+.float -79.02873
+.float 177.26796
+.word 0x73d8050b
+.word 0x5c6d0b31
+.word 0xcee4d891
+.word 0x4f5a9d47
+.word 0x29799da2
+.float 1972920.1
+.word 0x7250ad41
+.word 0x72aee439
+.word 0xa8c295d1
+.word 0x764e22ce
+.word 0x83b44868
+.word 0x377e39f5
+.word 0x53cede41
+.word 0x5ea4e8a5
+.word 0x3629d387
+.word 0x12cb6191
+.float 139.89453
+.float 24002824
+.word 0xf8217605
+.word 0x756f8140
+.word 0x9e796e67
+.word 0x792500d3
+.word 0x59cf233c
+.word 0x6f18cece
+.word 0xb1fabeb9
+.word 0x60ea670f
+.float 111057.98
+.float 0.7775245
+.word 0xf4c89894
+.word 0x4d885272
+.word 0x064720ca
+.word 0x329f3cad
+.word 0xee0dc0ed
+.word 0x7c0d50b7
+.word 0xa3a50143
+.word 0x37652de1
+.float -0.23574501
+.word 0x633dda2c
+.word 0x4fb73436
+.word 0x2c50f181
+.word 0x31f45283
+.word 0x4f64ae8a
+.word 0x0c92902b
+.float 0.034559254
+.word 0xe986ea6b
+.word 0x7f077da9
+.word 0xe0ea8045
+.word 0x7b48e334
+.word 0x2138bb89
+.word 0x659f97bb
+.word 0x4d88669d
+.float 553410.6
+.word 0x80fa2fa1
+.word 0x514c7962
+.word 0xa46d1ee4
+.word 0x20d27cee
+.word 0x33fb594d
+.float 8.623708
+.word 0x838a7f1d
+.word 0x670eca58
+.word 0x532bc216
+.word 0x680ff788
+.word 0x6c10cb62
+.word 0x0b4add5a
+.word 0xdc2301ab
+.word 0x533ff939
+.float -0.026640084
+.word 0x22a24aae
+.float 1487709.9
+.float 76.78941
+.word 0x63e1c9d8
+.word 0x354ea225
+.float 94.08417
+.word 0x6a8f537d
+.word 0x9fcfa95a
+.word 0x554a9d08
+.word 0xcefcef46
+.word 0x553f75fd
+.word 0xe63fbaae
+.word 0x776ee406
+.word 0x0bfd8c38
+.float 715.0749
+.word 0x1e996225
+.word 0x5f8be99f
+.float 14494.488
+.word 0x6d1e07ab
+.word 0x64289d08
+.word 0x327975cb
+.word 0xd1e86190
+.word 0x574b3955
+.word 0x1ced4a6d
+.word 0x28612b09
+.word 0xdb204e0d
+.float 6840.933
+.word 0xb0bdd524
+.word 0x06b4226d
+.word 0x5e9a167b
+.word 0x6fbc7259
+.word 0x1ac95506
+.word 0x24536a49
+.word 0xe54811fc
+.word 0x59638ead
+.word 0x7bd44405
+.word 0x1d0f883a
+.word 0x1dd34196
+.float 66993.086
+.word 0xfca9d004
+.float 3978456.2
+.float -860200.6
+.word 0x726af411
+.word 0xfaa94cd3
+.float 469.84225
+.word 0x6ddb353b
+.word 0x5b88c341
+.float -277381.28
+.word 0x4fef230c
+.word 0xf17c2a96
+.float 762716.8
+.word 0x6d3926ee
+.word 0x0cbf4f3d
+.word 0xe8c6aa89
+.word 0x7529efaf
+.float 224709.94
+.word 0x61321862
+.word 0x53d22207
+.word 0x5dbb2626
+.word 0x06af8dfd
+.word 0x675b46b5
+.word 0x0fdb4e6c
+.float 8261442.5
+.word 0x05593e64
+.word 0x52af6bc4
+.word 0x7fc54a47
+.word 0x77f9ca6e
+.float 0.0059201033
+.word 0x377f12d3
+.word 0x66376e9f
+.word 0x5ffb0858
+.word 0x9634cabd
+.float 8168.282
+.word 0xeb5f8bb2
+.float 105290696
+.word 0x782a3bcb
+.word 0x6b329b68
+.float 3674.7698
+.word 0x7adaebf6
+.word 0x59dd2c77
+.word 0x2b842bda
+.word 0x045156a7
+.word 0x6248bcc5
+.word 0xae4a89f9
+.float 0.014266176
+.word 0x03744552
+.word 0x4ea09704
+.word 0x583ba194
+.word 0x6387ca25
+.word 0xd253a21e
+.word 0x7dcdbe6c
+.float -3.4907792
+.word 0x05a6103b
+.word 0x0ea94e7e
+.word 0x64a49857
+.word 0x99e5ed8a
+.word 0x37b80cfc
+.word 0x72210b98
+.word 0x5083ad12
+.word 0xe184be08
+.word 0x2c933d96
+.word 0xf4e73c79
+.float 3.6459506
+.word 0x1ad09807
+.word 0x7075cadf
+.word 0x2171fa5c
+.word 0x670ef203
+.word 0x2ae759a4
+.word 0x4d894498
+.word 0xb45b2eb0
+.word 0x52725b35
+.word 0x5585e150
+.float 0.13224058
+.word 0x9048f226
+.float 30.635628
+.word 0xaad1810d
+.word 0x64d2bb42
+.word 0x1a0e503e
+.word 0x698822d4
+.float 1043.2526
+.word 0x07b79204
+.word 0xae71d9cb
+.word 0x546ce8a9
+.word 0xd0685344
+.word 0x1fc60e69
+.word 0xf1f4ae3c
+.float 276.6541
+.word 0x0d20429d
+.word 0x196b3ebb
+.word 0xe9877d2d
+.word 0x6c1085f7
+.word 0x15006a94
+.word 0x0f11fdf8
+.word 0xee05fdbd
+.word 0x56739e5f
+.float 513.3322
+.word 0x58db3193
+.word 0xf19e6497
+.float 2708.7185
+.word 0x3666aa9c
+.word 0x60af5adc
+.word 0xb5ca3a8c
+.word 0x6ea878cc
+.word 0x8a3dddc7
+.word 0x344bc493
+.word 0x2b082ed6
+.word 0x5886c70a
+.word 0xa1cb17d2
+.word 0x5d096a0f
+.word 0xef39bf12
+.float 26908.414
+.word 0xb4a27975
+.word 0x173abb3f
+.float 18821178
+.word 0x71505aee
+.word 0x2103f588
+.word 0x0b912b99
+.word 0x093face4
+.word 0x5aa6af25
+.word 0xb4032ad3
+.word 0x0940efad
+.word 0x6dcc8a50
+.float 273095.3
+.word 0x900288a9
+.word 0x07672624
+.word 0xe2e0dd4c
+.word 0x74088e43
+.word 0xb337410e
+.word 0x723ea36d
+.word 0x1be71770
+.word 0x5cd3a503
+.word 0xf5c5cda5
+.word 0x5b654f8a
+.word 0xe31f45f3
+.float 3193498
+.word 0x916b0aeb
+.word 0x62b772d5
+.word 0x38320986
+.word 0x76d1770e
+.word 0x1bde77dd
+.word 0x0458b7bc
+.word 0x2cf4d46b
+.word 0x5f0df8d8
+.word 0x164b9318
+.word 0x1d13c630
+.float -0.07063662
+.word 0x4c0b2d79
+.word 0xdea2dc13
+.word 0x30dc9e8c
+.word 0xfc1aa97f
+.word 0x79ab7bf5
+.word 0x31049351
+.word 0x0160fdae
+.float -1433023.9
+.word 0x6155fcc4
+.word 0xf403a90e
+.word 0x1ab3fe24
+.word 0xa158be65
+.word 0x4dde63d0
+.word 0x9002eda5
+.word 0x6229981d
+.word 0x9bc130a2
+.word 0x7c97061a
+.word 0xb337e2a1
+.word 0x69dc2695
+.word 0x163426e8
+.word 0x63ac04e2
+.word 0x28f9821b
+.word 0x54b01ede
+.word 0xde901f20
+.word 0x4fbcd0b4
+.float -0.0008590949
+.float 384.1929
+.word 0x6419cb67
+.word 0x7f948121
+.word 0x5d68549d
+.word 0x1f99c11c
+.word 0xe9ae3c52
+.word 0x6610674d
+.word 0x7ded107e
+.float 65799052
+.word 0x21583042
+.word 0x51a6b90b
+.word 0xfe574065
+.word 0x09fc00b5
+.word 0x811359ce
+.float 13.136141
+.word 0x9845cd1d
+.float 0.0026855806
+.word 0x34ebc2e3
+.word 0x68837c37
+.float -3.7450306
+.word 0x784ccdb5
+.word 0x5d8968b6
+.word 0x539c635f
+.word 0x00595877
+.word 0x2d0a3e2b
+.word 0xb13aba2b
+.float 113.755264
+.word 0x99e11393
+.float 0.07900111
+.word 0xb52ac378
+.word 0x6b059dea
+.word 0xf634ec1e
+.word 0x629c7888
+.word 0xf755692d
+.word 0x559e17ee
+.word 0x2b5d89b1
+.word 0x3549fa07
+.word 0xf91120f1
+.float 1017.8991
+.word 0xef7e07c1
+.word 0x1107fb38
+.word 0xf4e834b5
+.word 0x6d9728df
+.word 0x7f300c68
+.word 0x01a65ec1
+.word 0x2a535d5d
+.word 0x57ac20b3
+.word 0x65c009ed
+.word 0x4e1eb234
+.word 0x21dc4ab1
+.float 10451.34
+.word 0x1e333b24
+.word 0x24e55b5d
+.word 0x9c93aab5
+.word 0x70387bc6
+.word 0xfd1ec506
+.word 0x216ef894
+.word 0xb076222a
+.word 0x59c6c96b
+.word 0x30e56a6c
+.word 0x4df26077
+.word 0x8d2b4e88
+.float 107637.47
+.word 0x5a5121f0
+.float 0.21435688
+.word 0x15121740
+.word 0x72e9f794
+.word 0x2a1b697f
+.word 0x63c59a32
+.word 0xaa74df67
+.word 0x5bee5fa9
+.word 0x54e2bacc
+.word 0x03047b5b
+.word 0xeec3e5ec
+.float 1142775.2
+.word 0x10b5623d
+.word 0x0269fc49
+.word 0x7e063cac
+.word 0x75abff91
+.word 0xb45569fb
+.word 0x6a432d41
+.word 0xcb38308a
+.word 0x5e2332da
+.float -247.53119
+.word 0x21cf5767
+.float 0.0105561325
+.float 13589474
+.word 0x692c6cca
+.word 0x67d912b9
+.word 0xf9e185cf
+.word 0x787ef969
+.word 0xa8471476
+.word 0x595b5128
+.float -118588.49
+.word 0x60659454
+.word 0xed05a9f8
+.word 0x6115da86
+.word 0xd31fb1cc
+.word 0x4d1e1043
+.float -0.077212475
+.word 0x4dab1538
+.word 0x51cc4fad
+.word 0x7b634d39
+.word 0x95c9cf52
+.word 0x62ab5527
+.word 0x0e3d0c8b
+.word 0x62b5d761
+.word 0x116e3f75
+.word 0x0222aa86
+.word 0xd830d6d5
+.word 0x4ef7df80
+.word 0xdabe992a
+.word 0x4e822204
+.word 0xf38157bc
+.word 0x7e59659a
+.word 0x9130f510
+.word 0x17369cd4
+.float -102.93708
+.word 0x65145148
+.float 7.623932
+.word 0x5f5ee3dd
+.word 0xcf0b196e
+.word 0x50dd0dd3
+.word 0x9a5cc5cd
+.word 0x1918b64a
+.word 0xa5a27abe
+.float 5.52635
+.word 0xaeb09e3e
+.float 50936.23
+.word 0x0903f797
+.word 0x67815961
+.word 0x1780fd2f
+.word 0x253e59f9
+.word 0x6d9cc612
+.word 0x52cde11a
+.word 0xdf9a6426
+.word 0x50feae60
+.float -0.14747946
+.float 47.57586
+.word 0x7faeb685
+.word 0x5a65584d
+.word 0x968b3af9
+.word 0x69fd4917
+.word 0x65e4573b
+.word 0x10a226e2
+.word 0xaba29594
+.word 0x54caa0df
+.word 0xeb1d1295
+.word 0x0d4e8581
+.float -0.015877372
+.float 426.60544
+.float -0.00923206
+.word 0x243ed134
+.word 0x94034ed2
+.word 0x6c887bff
+.word 0x60253682
+.word 0x06cae854
+.word 0x1002a574
+.word 0x56d39666
+.word 0xe6842b9b
+.word 0x6bd586a9
+.float 2.033079
+.float 3937.1199
+.word 0x52035616
+.word 0x09779eee
+.word 0xccd02ff1
+.word 0x6f234fde
+.word 0xb66bbcef
+.word 0x5bf297e3
+.float 0.059411578
+.word 0x58e90cb2
+.word 0x2b8963f3
+.word 0x165bacb6
+.word 0xfdf5e13e
+.float 41174.953
+.word 0xefa11cc2
+.float 2402.2354
+.word 0x2fefceca
+.word 0x71ce24bb
+.word 0x7f682e03
+.float 0.0032748955
+.float -1.8987986
+.word 0x5b0b5095
+.float -55402508
+.word 0x15dee61a
+.word 0x665c0977
+.float 437968.53
+.word 0x7042accf
+.word 0x2b18b815
+.word 0xa3c6758b
+.word 0x74895ce8
+.word 0x806aae18
+.word 0x5e8df355
+.word 0x1c9ec46f
+.word 0x5d3ab0ba
+.word 0x66bbbe7a
+.word 0x653e5c44
+.word 0x7d4bd059
+.float 4893975
+.word 0x1efc9861
+.word 0x3765169d
+.word 0x2edfb3c2
+.word 0x77555d17
+.word 0xfe60f3cf
+.word 0x256e8a94
+.word 0x257fc301
+.word 0x5f777dac
+.word 0xfeb3f63f
+.word 0x6abed543
+.word 0xeacc9c01
+.word 0x4c5f97bc
+.word 0xfef65e99
+.float 0.00622151
+.word 0x77adc668
+.word 0x7a328c61
+.word 0x97f0975b
+.word 0x5fac9619
+.word 0x92f16b86
+.word 0x61c209e7
+.float 13956.671
+.word 0x7fbd44e1
+.float 54.684002
+.word 0x4e34d4b9
+.word 0x0514dbbf
+.word 0x7fca9d81
+.word 0x9d5dfa46
+.word 0x7d21545b
+.word 0x6e87c5ff
+.word 0x32ddc8ce
+.word 0xe44b2e9e
+.word 0x641aa9e2
+.word 0x25396b32
+.word 0x5be4a0a5
+.word 0x836f587e
+.word 0x501554b5
+.word 0x842def5c
+.word 0x7cb6e6ea
+.word 0x35f2ad32
+.float 2.2666361
+.word 0x368b25e3
+.word 0x30925255
+.word 0x89844850
+.word 0x6681b41b
+.word 0xf0dea304
+.word 0x4db6ea21
+.word 0xd469d373
+.word 0x52015ce2
+.word 0x2718826a
+.word 0x57c5881b
+.word 0x76bb0f8f
+.float 19.336283
+.word 0x527a01ef
+.word 0x5fd139af
+.word 0x5791b27f
+.word 0x68f78122
+.word 0x50c3364a
+.float 68136744
+.word 0x79415b99
+.word 0x53f9341b
+.word 0xda35c508
+.word 0x239b2b1d
+.word 0x2dcde2e1
+.float 173.76283
+.word 0xae916a6d
+.word 0x02e288e4
+.float 825008.06
+.word 0x6b7c6ba8
+.word 0x174f10ae
+.word 0x516a74a1
+.word 0x076def34
+.word 0x55fd22ed
+.float 6939.268
+.float 10.122779
+.float 0.00015711547
+.float 1620.0731
+.word 0x9e4714eb
+.word 0x1a819252
+.word 0x8ea1322e
+.word 0x6e10d08b
+.word 0xfd3e87dd
+.word 0x5d9c1d50
+.word 0xd880f4f2
+.word 0x580d73a2
+.word 0xfdcb9fe4
+.word 0x17b01773
+.word 0x139a5d8e
+.float 15434.327
+.word 0x97d61984
+.float 10654.29
+.word 0xec2a2f4a
+.word 0x70b50ee4
+.float -1.4762458
+.float 0.033778626
+.float -0.029119601
+.word 0x5a2a7250
+.word 0x6630c47f
+.float 3910628.2
+.word 0x63f209c9
+.float 165844.2
+.word 0xeb5a36cc
+.word 0x21f2260d
+.word 0x6cb6760e
+.word 0x73698815
+.float 3538.2798
+.word 0x69837016
+.word 0xf091f80b
+.word 0x5c546cdd
+.word 0xd1175062
+.word 0x6e02c011
+.float -3.8246114
+.float 1811580.5
+.word 0x0dac404e
+.word 0x719bccdb
+.word 0x67213d7f
+.word 0x762e9fd4
+.word 0xe2ad33b0
+.word 0x68f947c4
+.word 0x5280fdff
+.word 0x5e8bb310
+.word 0x4ef0f627
+.word 0x6d94396a
+.word 0xa8673199
+.float 21359436
+.word 0xa58d91b9
+.float 0.14080021
+.word 0xda3eb5c2
+.word 0x7904bc3d
+.word 0x6f48e927
+.word 0x3019e317
+.word 0xe1cbc49b
+.word 0x60d09697
+.word 0x590720ec
+.float 2.3235884
+.word 0xb4a303af
+.word 0x4d73abac
+.word 0x7a6c1a57
+.word 0x4cdd5e23
+.word 0x2104d2b2
+.word 0x7bec45e1
+.word 0x2a46908a
+.float 102701.24
+.word 0x80d0a88e
+.word 0x63236b1a
+.word 0x5505406f
+.word 0x6ca0787f
+.word 0x00a6ed3f
+.word 0x4f4f88e2
+.word 0x773766bf
+.word 0x0a19f9ff
+.word 0x010b1531
+.word 0x7ee5a7d0
+.word 0xf1f23dfe
+.word 0x5cf65ccb
+.word 0x00d5aa8e
+.word 0x65848640
+.word 0xf4c1cb32
+.word 0x172b7d6f
+.word 0xcd77bba4
+.word 0x5136d1cc
+.float -412.46997
+.word 0x78ef978c
+.word 0x0ac62fb7
+.float 7.7704883
+.word 0xcfd83020
+.word 0x13f2dfa3
+.word 0x77a37f8b
+.word 0x67f43fbe
+.word 0x1959e699
+.float 0.00025291013
+.word 0x5fb5ffa2
+.word 0x5329cc98
+.word 0xade18548
+.word 0x6136e0d1
+.float 76335736
+.float 67.91968
+.word 0xf181376d
+.word 0x00f8b3da
+.word 0xe0e8f54b
+.word 0x6a72f166
+.word 0x1c01f247
+.word 0x1b27862b
+.word 0x1a53f76f
+.word 0x5528c11f
+.word 0x1667f506
+.word 0x2f52d1bc
+.float 199857.39
+.float 642.414
+.float 2559.4512
+.word 0x0c424163
+.word 0x0d3846f4
+.word 0x6d00f732
+.word 0x08332526
+.word 0x7a039bd2
+.word 0xd76038c3
+.word 0x5733f8f4
+.word 0xa028ea85
+.word 0x7b361641
+.word 0xac4cfa36
+.float 6245.6953
+.word 0x8020bb9e
+.word 0x2f5e7834
+.word 0xe07b29f0
+.word 0x6f9eaf4d
+.word 0x99cdf8fc
+.float 26522586
+.word 0x806287f3
+.word 0x594bbf71
+.word 0x7b0b2d96
+.word 0x563b7b24
+.word 0xcd1b9ff6
+.float 61388.35
+.word 0x626f57ac
+.word 0x11c92f50
+.word 0xe1c5ccbd
+.word 0x724c7a2a
+.word 0x03e55912
+.word 0x02db7ee7
+.word 0xe7d17097
+.word 0x5b7061bb
+.word 0x031de0dc
+.word 0x1be2cbec
+.word 0x530df3ac
+.float 682825.4
+.word 0x9c17e716
+.word 0x164f0989
+.word 0x1e7cb913
+.word 0x750aba8a
+.float -18002.469
+.float 0.049623925
+.word 0xe530940f
+.word 0x5da22ed4
+.word 0x6ba3b726
+.float 5328328.5
+.word 0x1dc07672
+.float 7606971.5
+.word 0x561c9285
+.word 0x6ee87c74
+.word 0x62cd8a51
+.word 0x77d9d58b
+.float -0.030580536
+.word 0x3173fa53
+.word 0xb5713b74
+.word 0x5fe177a2
+.word 0x30c869a0
+.word 0x278ffb76
+.word 0x5df42f90
+.word 0x4cb45fb5
+.word 0xf3d387b3
+.word 0x1fa662c4
+.word 0xc986b280
+.word 0x7aba32bb
+.word 0x1fb8d91f
+.word 0x32a3d13b
+.word 0xa1388ecd
+.word 0x622e8efc
+.word 0x4c93e0e6
+.word 0x0ee9742f
+.word 0xe760723d
+.word 0x4e8ba596
+.word 0x0a0fe71e
+.word 0x58bac359
+.word 0xa5671d2f
+.word 0x7dac3c24
+.word 0x101971c9
+.float 10.676308
+.word 0xeab8e426
+.word 0x6489c9b6
+.word 0x73478e3b
+.word 0x00ef0e86
+.float -0.0060764453
+.word 0x506e3af8
+.word 0x8f6c71c9
+.word 0x1a58d86b
+.word 0x6305b0bc
+.float 3.3778794
+.word 0x0c56c16e
+.word 0x1513e056
+.word 0x04d5e793
+.word 0x66f37eaf
+.word 0xad579be2
+.float 0.0032196364
+.word 0xd0ab1fa9
+.word 0x525c6558
+.word 0x2446164f
+.word 0x15dc006e
+.word 0x0d55b2ed
+.float 28.439589
+.word 0xb69e783f
+.word 0x5e4999f1
+.word 0x1555eb15
+.word 0x696c06d8
+.word 0x2430c065
+.word 0x7d428fe9
+.word 0x111188de
+.word 0x54566be0
+.word 0x835a3384
+.word 0x31020cba
+.word 0xda746d7e
+.float 248.3371
+.word 0xcf7b5c69
+.word 0x5a680a2e
+.float -474.96866
+.word 0x6bf3bd47
+.word 0xb25efa42
+.word 0x770cdd17
+.word 0x9cbdfccb
+.word 0x565c976c
+.float -28.697758
+.word 0x1270b0df
+.word 0x16fe63d5
+.float 2413.9712
+.word 0x9b1e10ce
+.word 0x5b8d5a4c
+.word 0x57fd6c89
+.word 0x6e8aff43
+.float -2023.2402
+.word 0x127bc3ad
+.float 14613.707
+.word 0x586f329c
+.word 0xd0ca52f3
+.word 0x0ec96957
+.word 0x38504576
+.float 24493.844
+.word 0x73d50f29
+.float 0.5294109
+.word 0x26e6d58a
+.word 0x71322c4d
+.word 0x1fbb4b75
+.word 0x31a5a58f
+.word 0x5252446e
+.word 0x5a8e89d7
+.word 0xe62f6f91
+.word 0x5aeaead8
+.word 0x750e9d25
+.float 247839.48
+.word 0x51bf8c74
+.word 0x2f22557a
+.word 0x54e42ea2
+.word 0x73e9a632
+.word 0x1c65ad86
+.word 0x1836ef2a
+.word 0x771cf21b
+.word 0x5cbaeb5b
+.word 0xe3848ad2
+.word 0x2cf8bf54
+.word 0x927d8e7c
+.float 2869419.8
+.word 0x4f9d3bdb
+.word 0x23fa32aa
+.word 0xea627d93
+.word 0x76b1d118
+.word 0x18fb92f8
+.word 0x5329eaaa
+.word 0x21e86476
+.word 0x5ef4a747
+.float 44968.773
+.word 0x0f54bbbb
+.word 0xe7ed1d2b
+.float 32364656
+.float 0.000115836825
+.word 0x25dd62fc
+.float 1.7639242
+.word 0x798b138e
+.word 0x8e517bdf
+.word 0x22fbd193
+.word 0xffe7d36a
+.word 0x613c0fa4
+.word 0x71dac97f
+.word 0x4f2fdadc
+.word 0x998642bb
+.word 0x4dc9a61d
+.word 0x27e23acc
+.word 0x58f3157d
+.float -60.104267
+.word 0x7c75d695
+.word 0xd969f7ad
+.word 0x74b82261
+.word 0xcec0556b
+.word 0x63917877
+.word 0xadee5fbe
+.word 0x10934eb4
+.word 0x0bcd1122
+.word 0x4fa79393
+.word 0x8b251965
+.float 3.841343
+.word 0x12e1b504
+.word 0x7f7285b8
+.word 0x11d4f56e
+.word 0x00bc8db4
+.word 0x75815d9c
+.word 0x65f537c6
+.word 0xa7dd9125
+.word 0x66fd3e29
+.word 0x91344ae3
+.word 0x5190f96b
+.word 0x864ada84
+.word 0x6bfdcb54
+.float 7.707313
+.float 12.048715
+.word 0x9ea2486a
+.word 0x6ffe3c43
+.word 0x67f103b2
+.word 0x6867a5a8
+.word 0xfdd073dc
+.word 0x7ffd2d38
+.word 0x53273628
+.word 0x53861e20
+.word 0x97d9f64a
+.word 0x6664242d
+.word 0x75b8f820
+.float 104.84707
+.word 0xdfe191d5
+.word 0x51e9b68a
+.word 0x55f4c034
+.word 0x6ae91c52
+.word 0x6635b621
+.word 0x1ca92411
+.word 0x77f70029
+.word 0x558749db
+.word 0x1e915e81
+.word 0x63ba8341
+.word 0xf9926687
+.float 944.92316
+.word 0x7edab201
+.word 0x6962029a
+.word 0x28ea3da6
+.word 0x6d79f823
+.word 0x97c45001
+.word 0x0f03375d
+.word 0x8721caeb
+.word 0x5794c682
+.word 0xdfd04001
+.word 0x259c2c4a
+.word 0xd2816f22
+.float 9255.701
+.word 0xb30d0001
+.word 0x5149bd08
+.word 0x50cf1837
+.word 0x701a97b1
+.word 0xeb480001
+.word 0x3542c80d
+.word 0x0d7279c5
+.word 0x59aedfc1
+.word 0x22a00001
+.word 0x7768a00b
+.float 0.119717054
+.float 97842.805
+.word 0xe8800001
+.word 0x79208008
+.word 0x6321e38c
+.word 0x72cb5bd8
+.word 0x74000001
+.word 0x5b673341
+.word 0x828182d6
+.word 0x5bd5e313
+.word 0x90000001
+.word 0x7c528f67
+.word 0x68679bdf
+.float 1015437.75
+.float 2.0000002
+.word 0x16a872b9
+.word 0x0d7292fe
+.word 0x758ca7c7
+.word 0x00000001
+.word 0x5773eac2
+.word 0x71287598
+.word 0x5e0a1fd2
+.word 0x00000001
+.float 7882.676
+.word 0x5a86c47a
+.float 12274856
+.word 0x00000001
+.word 0x04c51120
+.word 0x5da46d90
+.word 0x785ee10d
+.word 0x00000001
+.word 0x07a1b500
+.word 0xe4838ad9
+.word 0x604be73d
+.word 0x00000001
+.word 0x52e7c400
+.word 0x1d3608ae
+.word 0x4d0985cb
+.word 0x00000001
+.word 0x0f1fd000
+.word 0x61f00de3
+.word 0x7b426fab
+.word 0x00000001
+.word 0x31cc8000
+.word 0x1b267182
+.word 0x629b8c89
+.word 0x00000001
+.word 0x5b0a0000
+.word 0x15b85ace
+.word 0x4ee2d6d4
+.word 0x00000001
+.word 0x7c080000
+.word 0x22c0914b
+.word 0x7e37be20
+.word 0x00000001
+.word 0x13400000
+.word 0x8233a76f
+.word 0x64f964e6
+.word 0x00000001
+.word 0x29000000
+.word 0x9b5c85f2
+.word 0x50c783eb
+.word 0x00000001
+.word 0x54000000
+.word 0x7c4a04c2
+.float 4.9878826
+.word 0x00000001
+.word 0x10000000
+.word 0xfa10079d
+.word 0x6765c793
+.word 0x00000001
+.word 0x00000000
+.float -144203.56
+.word 0x52b7d2dc
+.word 0x00000001
+.word 0x00000000
+.word 0xa00a4250
+.float 43.164734
+.word 0x00000001
+.word 0x00000000
+.word 0x6676d080
+.word 0x69e10de7
+.word 0x00000001
+.word 0x00000000
+.word 0x852bda00
+.word 0x54b40b1f
+.word 0x00000001
+.word 0x00000000
+.word 0x37564800
+.float 390.4695
+.word 0x00000001
+.word 0x00000000
+.word 0x8bbd4000
+.word 0x6c6b935b
+.word 0x00000001
+.word 0x00000000
+.word 0xd6310000
+.word 0x56bc75e2
+.word 0x00000001
+.word 0x00000000
+.float 1952
+.float 3641.0942
+.word 0x00000001
+.word 0x00000000
+.float 0.0024414062
+.word 0x6f05b59d
+.word 0x00000001
+.word 0x00000000
+.word 0x62800000
+.word 0x58d15e17
+.word 0x00000001
+.word 0x00000000
+.word 0x82000000
+.float 36324.87
+.word 0x00000001
+.word 0x00000000
+.word 0xd0000000
+.word 0x71afd498
+.word 0x00000001
+.word 0x00000000
+.float 2
+.word 0x5af3107a
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.float 398236.66
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x746a5288
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x5d21dba0
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.float 4243008
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x77359400
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x5f5e1000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x4c4b4000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x7a120000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x61a80000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x4e200000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x7d000000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x64000000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x50000000
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.float 2
+.word 0x00000001
+.word 0x00000000
+.word 0x66666666
+.word 0x66666666
+.word 0x33333334
+.word 0x33333333
+.word 0xb851eb85
+.word 0x51eb851e
+.float -71.68
+.word 0x0f5c28f5
+.float -21495.807
+.float 17.151999
+.word 0x020c49bb
+.word 0x5916872b
+.word 0x710cb295
+.word 0x68db8bac
+.word 0xd013a92b
+.word 0x74f0d844
+.word 0x8da3c211
+.word 0x53e2d623
+.word 0x0cdc8755
+.float 487.75168
+.word 0xd7b634da
+.float 155.86917
+.word 0x70b06c44
+.word 0x698fe692
+.word 0xf2bd215e
+.word 0x6b5fca6a
+.word 0x811a46d4
+.word 0x0f4ca41d
+.float -44.226067
+.word 0x55e63b88
+.word 0xcdae9f10
+.float 0.9395033
+.word 0x9b5a52cb
+.float 1473.4883
+.float 0.16142292
+.word 0x4c5a02a2
+.word 0x5ef6eadf
+.word 0x6df37f67
+.word 0x96a21347
+.word 0x2d5cd103
+.word 0xe592557f
+.word 0x57f5ff85
+.float 3303.364
+.float 0.11125643
+.word 0xb7a84465
+.float 14233.504
+.word 0xd10b9175
+.word 0x7e4fe1ed
+.word 0x25da0709
+.word 0x709709a1
+.word 0x81ac1bef
+.float 2513503
+.word 0x84ae6c07
+.word 0x5a126e1a
+.word 0x67bce326
+.word 0x54e12130
+.word 0x9d58566c
+.float 146169.92
+.word 0x52fd8285
+.float 462.60742
+.word 0x6226f0ad
+.word 0x734aca5f
+.word 0x1e626a6d
+.word 0x530baf9a
+.word 0x1b525a24
+.word 0x5c3bd519
+.word 0x7eb521f1
+.float 59.937187
+.float 584424.2
+.float 1650408.9
+.word 0x9890e7f4
+.word 0x4ebfcc8b
+.word 0xdb4ab0d2
+.word 0x760f253e
+.word 0xf41b0cba
+.float 6700348
+.float 559319.3
+.word 0x5e728432
+.word 0x29af3d62
+.word 0x223d2ec7
+.float 0.0009050066
+.word 0x4b8ed028
+.float -0.0018508286
+.word 0x34fdbf05
+.word 0x5d7b9658
+.word 0x78e48040
+.float -1466.7753
+.word 0x54c931a2
+.float 6595209.5
+.word 0x60b6cd00
+.word 0x03c5e0a5
+.word 0x5d6dc14f
+.word 0xa23a9da9
+.word 0x4d5f0a66
+.word 0x9c9e4d51
+.word 0x31249aa5
+.word 0x69f762a8
+.word 0x7bcb43d7
+.word 0x60fd4882
+.word 0x4ea0f76f
+.float -0.002629216
+.word 0x63090312
+.word 0x80caa068
+.word 0x254d92bf
+.float -492025.12
+.word 0x4f3a68db
+.word 0x33d54d20
+.word 0x1dd7a899
+.float 16.049328
+.word 0x7ec3daf9
+.word 0x86221500
+.word 0x62f2a75b
+.word 0x9acd1d9f
+.word 0x65697bfa
+.word 0x04e810cd
+.word 0x025bb916
+.word 0xaf0a7e18
+.word 0x51212ffb
+.word 0x6a5340a4
+.word 0x684960de
+.word 0x25a1fe7a
+.float 7.229686
+.word 0x21dc33b6
+.word 0x203ab3e5
+.word 0xa29cca5d
+.word 0x67d88f56
+.word 0x696052bd
+.word 0x19f7863b
+.word 0xe87d6eb0
+.word 0x5313a5de
+.float -0.0013691601
+.word 0x7b2c6b62
+.word 0xed31255a
+.float 61.529583
+.word 0xfbc2c450
+.word 0x2f56bc4e
+.word 0xe1e83bc3
+.word 0x6a5696df
+.word 0x92d13a1a
+.word 0x655793b1
+.word 0xb4b9c969
+.word 0x5512124c
+.word 0x75742e7b
+.word 0x377942f4
+.word 0x2a2e3aba
+.float 569.82874
+.word 0x5df68b96
+.word 0x5f943590
+.word 0xa9e3912a
+.word 0x6ce3ee76
+.word 0x63241289
+.word 0x65b9ef4d
+.word 0x54b60dbb
+.word 0x571cbec5
+.word 0x82834207
+.word 0x6afb25d7
+.word 0xdd5e7163
+.float 5651.0767
+.word 0xcecf6806
+.word 0x08c8eb12
+.float -309470.53
+.word 0x6f80f42f
+.word 0xb14bd9a3
+.word 0x5adb11b7
+.word 0xa078e30e
+.word 0x5933f68c
+.word 0x8dd647b5
+.word 0x157c0e2c
+.word 0x4d2d8271
+.float 56517.24
+.word 0xa4ab6c91
+.word 0x5dfcd823
+.word 0x15159d82
+.word 0x722e0862
+.word 0x6ddf141b
+.word 0x632e269f
+.word 0xddaae468
+.word 0x5b5806b4
+.word 0xf17f4349
+.word 0x4f581ee5
+.word 0xb1558386
+.float 603017
+.float -11.163142
+.word 0x72ace584
+.word 0x4eef38d7
+.word 0x74eb8db4
+.word 0x9b842d2a
+.word 0x6aae3c07
+.word 0xd8bf60ac
+.word 0x5d893e29
+.word 0x16035755
+.word 0x55583006
+.word 0x13cc4d56
+.float 6953181.5
+.word 0xde6912ab
+.word 0x7779c004
+.word 0x52e07bbe
+.word 0x77b9e92b
+.word 0x63db5111
+.word 0x258f99a1
+.float 51.296673
+.word 0x5fc7edbc
+.word 0x1caf740d
+.word 0x37a61481
+.word 0x683dbfd5
+.word 0x4c9ff163
+.word 0xe3bf900b
+.word 0x7951aa00
+.word 0xa6c932ef
+.word 0x7a998238
+.word 0xd2cc19ab
+.word 0x754f7667
+.word 0x523a8f26
+.word 0x6214682d
+.word 0x0f09ae22
+.word 0x2aa5f853
+.word 0xdb620c1e
+.word 0x4e76b9bd
+.word 0xa5a1581b
+.word 0x55519375
+.word 0x5f034697
+.word 0x7d8ac2c9
+.float 0.011068766
+.float 0.0055457037
+.word 0xb2690545
+.word 0x646f023a
+.word 0x9691149e
+.word 0x7c916096
+.word 0x5b87376b
+.word 0x5058ce95
+.word 0xaba743b2
+.word 0x16dab3ab
+.word 0xaf9f5f88
+.float 3.110087
+.word 0xefb902f5
+.word 0x78aef622
+.word 0xb29898db
+.word 0x66d812aa
+.word 0xb2c19e54
+.word 0x0de4bd04
+.word 0x5bad4715
+.word 0x52467555
+.word 0x8f014b76
+.word 0x57ea30d0
+.word 0x7c8a9f44
+.float 26.245832
+.word 0x0c01092c
+.float 13628.963
+.float -50226.027
+.word 0x694ff258
+.float 14851.668
+.word 0x23bb1fc3
+.word 0xd29cf4d2
+.word 0x543ff513
+.word 0xd1ecd88a
+.word 0x4fc8e635
+.word 0x754a5d75
+.float 230.36586
+.word 0xa7f0ad3b
+.word 0x263a51c4
+.word 0x5543c8bb
+.word 0x6bd6fc42
+.word 0x731aaec4
+.word 0x56c3b607
+.word 0x77696d62
+.word 0x5645969b
+.word 0x8f488bd0
+.word 0x789c919f
+.word 0x5f878ab5
+.float 2119.5303
+.word 0xd906d640
+.float 29139.848
+.float -36717704
+.word 0x6e6d8d93
+.word 0x5b3e239a
+.float 0.18071105
+.float 0.02617841
+.word 0x5857a476
+.word 0x7c31b615
+.float 14735015
+.float -3230315.8
+.float 22081.783
+.word 0x968e2b44
+.word 0x55e7121f
+.word 0x106ea919
+.word 0x711405b6
+.word 0xf0e3786d
+.word 0x0971b698
+.word 0x0d255414
+.word 0x5a766af8
+.word 0x8d82c6bd
+.word 0x078e2bad
+.word 0xa41ddcdc
+.float 228079.89
+.word 0xd79bd231
+.word 0x6c71bc8a
+.float 0.0003841026
+.word 0x73cac65c
+.word 0x8c2c8382
+.word 0x2d82c744
+.float -108699.805
+.word 0x5ca23849
+.word 0xa356cf9b
+.float 0.1271706
+.word 0x06437185
+.float 2545678.8
+.word 0x82abd949
+.word 0x7e682d9c
+.word 0xa39f1c09
+.word 0x76923391
+.word 0x6aac8edb
+.float 3150398.5
+.word 0x82e5b007
+.word 0x5edb5c74
+.word 0xeef07249
+.word 0x55003a61
+.word 0x35848cd2
+.word 0x4be2b05d
+.word 0xf259f507
+.word 0x773361e7
+.word 0x55a0e151
+.word 0x796ab3c8
+.word 0x508fee71
+.float 0.36057013
+.word 0x114d810d
+.word 0x6122296d
+.word 0x73a6585b
+.word 0x7efa16eb
+.word 0xdaa4673e
+.word 0x4db4edf0
+.word 0x8fb846af
+.word 0x3261abef
+.float -744.9811
+.word 0x7c54afe7
+.word 0xe5f3a44b
+.word 0x1d691318
+.word 0xd02e98a1
+.word 0x6376f31f
+.word 0x1e5c836f
+.word 0x64540f47
+.word 0x73587a1b
+.word 0x4f925c19
+.float 16594419
+.word 0x0376729f
+.word 0xebc0c35e
+.word 0x7f50935b
+.word 0x1261efeb
+.word 0x38bd8432
+.float -0.018824527
+.word 0x65da0f7c
+.word 0x0eb4bfef
+.word 0x13cad028
+.word 0xfd482b1d
+.word 0x517b3f96
+.word 0x0bc3ccbf
+.word 0x5ca24020
+.word 0x6439bc17
+.float 10.9624195
+.word 0xa3030a33
+.word 0x63b50019
+.word 0xd38f9359
+.word 0x684bd683
+.word 0x04d1a9ea
+.word 0x1f880029
+.word 0xdc72dc47
+.word 0x536fdecf
+.word 0x03daee55
+.word 0x32d33354
+.word 0x16c249d2
+.float 95.94814
+.word 0x03158b77
+.word 0x5bdc2910
+.float -0.12857558
+.word 0x6acca251
+.word 0xd1bc1258
+.word 0x12f9db4c
+.word 0xfe695440
+.word 0x557081da
+.word 0xa7c9a847
+.word 0x7594af70
+.word 0xfebaa9cd
+.float 872.02313
+.word 0x863aed06
+.float 987.79297
+.float -6431089
+.word 0x6d5ccf2c
+.word 0xa3917b3c
+.float 0.0008236587
+.float 0.0063540344
+.word 0x577d728a
+.word 0x82dac8fd
+.word 0x7b7988a4
+.word 0x630cf79b
+.float 8126.654
+.word 0xcf156d97
+.word 0x15fad3b6
+.word 0x3814bf5e
+.word 0x6ffcbb92
+.word 0xe4ef15be
+.word 0x565e1f8a
+.word 0xf9aa32b2
+.word 0x5996fc74
+.word 0xb725aaff
+.word 0x11e4e608
+.word 0x6154f55b
+.float 88058.33
+.word 0x928488cc
+.word 0x27ea51a0
+.word 0xceee555e
+.word 0x72acc843
+.word 0x84074146
+.word 0x7310829a
+.word 0x0bf1dde5
+.word 0x5bbd6d03
+.word 0xd005cdd2
+.float 60.90203
+.word 0xa327e4b7
+.float 935283.3
+.float 2.0725498
+.word 0x4ec2e2f2
+.word 0xd1d96df2
+.word 0x756d5855
+.word 0x333aa10c
+.float 6862222.5
+.word 0xdb1457f5
+.word 0x5df11377
+.float -74.651634
+.word 0x2241227d
+.float 452761.3
+.float 10961606
+.word 0x35443e1c
+.word 0x4e9a81fe
+.float 14.107487
+.word 0x783ed13d
+.word 0xeed39694
+.word 0x175d9cc9
+.word 0xcde7c69c
+.word 0x603240fd
+.word 0x8bdc7876
+.word 0x7917b0a1
+.word 0x0b1fd217
+.float 128452184
+.word 0x6fe39392
+.word 0x1412f3b4
+.word 0x7832e9be
+.word 0x7b219ade
+.word 0x7fd285b6
+.word 0x535185ed
+.word 0xf9c25498
+.word 0x628148b1
+.word 0x997537c5
+.float 83.80926
+.word 0x949b76e0
+.word 0x4ecdd3c1
+.word 0xe12a9304
+.word 0x3552e512
+.word 0x20f8be33
+.word 0x7e161f9c
+.word 0x3510eb39
+.word 0x6eeb081e
+.word 0x1a609829
+.word 0x64de7fb0
+.word 0xf740bc2e
+.float 0.63447404
+.word 0x151a1354
+.word 0x50b1ffc0
+.word 0x2c33c9be
+.word 0x3281f0b7
+.float 595.4416
+.float 4.4499755
+.word 0x568fd498
+.float 32.388058
+.word 0xd354939f
+.word 0x674a3d1e
+.word 0x8a7fba8d
+.word 0x1ccf4898
+.word 0x0f76dc7f
+.word 0x52a1ca7f
+.float 0.004680877
+.word 0x30a5d3ad
+.word 0xa5f8b065
+.float 38.758198
+.word 0x96144e6f
+.word 0x73b7dc8a
+.float 0.02357208
+.word 0x69c4da3c
+.word 0x2353b0b1
+.word 0x52bfc744
+.word 0x63cdae96
+.word 0x549d7b63
+.word 0x4f7626f4
+.word 0x75663903
+.word 0xb63e2545
+.float 354.37115
+.word 0xd92b525d
+.float 839.1126
+.float -0.04302562
+.word 0x6c4eb26a
+.float -27.864346
+.float 0.0005967905
+.word 0x9759c94e
+.word 0x56a55b88
+.word 0x34b254f2
+.word 0x61b05b26
+.word 0xdf7b0772
+.float 3345.3765
+.word 0x908eaa5b
+.word 0x1af37c1e
+.word 0x325e7250
+.word 0x6ee8233e
+.word 0xb41776f8
+.word 0x2b1f2cfd
+.word 0x5b7ec1d9
+.word 0x58b9b5cb
+.word 0x29ac5f2d
+.word 0x6f4c23fe
+.word 0xe2cbce47
+.float 32123.916
+.word 0x87bd18f1
+.word 0x72a34ffe
+.word 0x6adfb073
+.word 0x71918c89
+.word 0xa5fb5b1b
+.word 0x04387ffd
+.word 0x557fc05c
+.word 0x5adad6d4
+.word 0x84c915af
+.word 0x03606664
+.word 0x779966b0
+.float 358546.1
+.word 0x3707448c
+.word 0x02b3851d
+.word 0xf28f0ab3
+.word 0x744b506b
+.float -0.23635587
+.word 0x1dec082e
+.word 0x28726ef5
+.word 0x5d090d23
+.word 0x985b3905
+.word 0x64bcd358
+.word 0x205b8bf7
+.float 3893511
+.word 0xad15c738
+.word 0x6a30a913
+.word 0x33c5acbf
+.word 0x7715d360
+.word 0x7b560b8c
+.word 0x5d1aa81f
+.float -132.53983
+.word 0x5f44a919
+.word 0xfc44d609
+.word 0x7daeece5
+.word 0x359d3b5b
+.word 0x4c36edae
+.word 0x969d7808
+.word 0x7e258a51
+.word 0xef61f893
+.word 0x79f17c49
+.word 0xf0fbf33f
+.word 0x16a276e8
+.word 0xf2b4c6dc
+.word 0x618dfd07
+.word 0xf3fcc299
+.word 0x121b9253
+.word 0x28909f16
+.word 0x4e0b30d3
+.word 0x29970214
+.float 21.957159
+.word 0x0db431bd
+.word 0x7cdeb485
+.word 0xa8f19ced
+.word 0x4f7f739e
+.float 0.16577679
+.word 0x63e55d37
+.float -0.0008350006
+.float 1.1965727
+.word 0xfe87cde9
+.word 0x4feab0f8
+.word 0xfb7be98d
+.word 0x7fadbaa2
+.float -3979459.8
+.word 0x7fdde7f4
+.word 0x925fdc15
+.word 0x7f7c5dd1
+.word 0x085be8d9
+.word 0x664b1ff7
+.float 28.78597
+.float 59635972
+.word 0x06afed7a
+.word 0x51d5b32c
+.word 0x34b83aef
+.word 0x704f9834
+.word 0x9ef32462
+.float 15.484994
+.word 0xf6f9c8bf
+.word 0x26a6135c
+.word 0xfe51d3d0
+.word 0x68bf9da8
+.word 0x8b294132
+.float 0.10474659
+.float -16034163
+.word 0x53cc7e20
+.word 0x08edcdc2
+.float 9569358
+.word 0xa2c3bac2
+.float 137.99414
+.float 0.00082337565
+.word 0x6f419d0b
+.word 0xd1392ad1
+.word 0x6b4330cd
+.float -383.49756
+.word 0x320294de
+.float 7.829181
+.word 0x55cf5a3e
+.word 0xcfcc995a
+.float 19.45815
+.word 0x672ed3b9
+.float 1327.056
+.word 0x0ca3ade1
+.word 0x1ae2eea3
+.float 0.3463345
+.word 0x6dd63612
+.word 0xadd2afcf
+.word 0x77d17dd1
+.word 0x32277567
+.word 0x57de91a8
+.float -0.18959902
+.word 0x797464a7
+.float -23.14586
+.float 13033.931
+.word 0x31ce84ff
+.float 73889.05
+.word 0x6928445c
+.word 0x70790c5c
+.word 0x4fb0d4cc
+.word 0x0c1a1a70
+.word 0xedb9d049
+.word 0x59fa7049
+.word 0xd95a43d6
+.word 0x567b4859
+.word 0xf161736e
+.float 128794.055
+.word 0x7aae9cab
+.word 0x11fc39e1
+.word 0x8235857d
+.word 0x732c14d9
+.float -810.3167
+.word 0x032d2968
+.word 0x34f79dfd
+.word 0x5c2343e1
+.word 0xd03ba9d1
+.word 0x4f575453
+.word 0x5d92e4ca
+.float 1489404.9
+.float 2.745792
+.word 0x72ac4376
+.float -481341.34
+.word 0x75efb30b
+.word 0xcd192b49
+.word 0x0446d256
+.word 0x6d88d2ef
+.word 0x5e595c09
+.float 0.08483167
+.word 0x1d057512
+.word 0x8ad3dbf2
+.float 16429063
+.word 0x97be302f
+.float 3846403.5
+.word 0xde1fc650
+.word 0x78c44cd8
+.word 0xf2c9e6b1
+.word 0x771139b0
+.word 0x18196b73
+.word 0x609d0a47
+.word 0x8f07ebc1
+.word 0x78da948d
+.float 16047.09
+.word 0x4d4a6e9f
+.word 0x0c065634
+.word 0x60aedd3e
+.word 0x70c46094
+.word 0x7baa4a98
+.word 0x79a3bd20
+.word 0x344afb96
+.word 0x8d69e6dd
+.word 0x62eea213
+.word 0x614fca80
+.word 0x103bfc78
+.word 0x0abb1f17
+.word 0x4f254e76
+.word 0x810ca200
+.word 0x26966393
+.float 890.37726
+.word 0x7ea21723
+.word 0x9b476999
+.word 0x2423d285
+.word 0x037ee01d
+.word 0x654e78e9
+.word 0x7c392148
+.word 0x69b64204
+.word 0x9c658017
+.word 0x510b93ed
+.word 0x96941aa0
+.word 0x6e2b6803
+.float 1923483.9
+.float 6.689446
+.word 0x1210154d
+.word 0x71bc5336
+.word 0xdcaae166
+.word 0x67bce64e
+.word 0x5019bbae
+.word 0x1c608523
+.word 0xe3bbe784
+.word 0x52fd850b
+.float 2.321664
+.word 0x7d1a041c
+.word 0xe9631f9d
+.float 57.10394
+.word 0x0010781d
+.float 4115871.2
+.float 46.049397
+.word 0x6a3a43e6
+.word 0x001a59c8
+.word 0x5d91f0c8
+.word 0x01c68ede
+.word 0x54fb6985
+.word 0x334847d4
+.word 0x17a7f3d3
+.word 0x67d20be4
+.float 504.6595
+.float -80.11223
+.word 0x79532975
+.word 0x0c83463b
+.word 0x6cc6ed77
+.word 0x3766c256
+.word 0x0eeb7589
+.word 0xa39c382f
+.word 0x57058ac5
+.word 0x2c523512
+.word 0x25892ad4
+.word 0x1c7cf9bf
+.float 5057.077
+.word 0x2374f742
+.word 0x37a0ef10
+.word 0xfa618f98
+.word 0x6f6340fc
+.word 0x38bb2536
+.word 0x59017e80
+.word 0x951ad946
+.word 0x591c33fd
+.word 0x93c8ea91
+.word 0x7a679866
+.float 597.91595
+.float 51651.19
+.word 0xdca0bba8
+.word 0x151fad1e
+.float 0.00035851743
+.word 0x720f9eb5
+.float -59282.645
+.word 0x0832ae97
+.word 0x94965f84
+.word 0x5b3fb22a
+.word 0x05ec7551
+.word 0x068ef213
+.word 0xaa11e603
+.float 523789.84
+.word 0xd189f774
+.word 0x1ed8c1a8
+.float 207.83757
+.word 0x74cc692c
+.word 0x1c0ff253
+.float 8008839
+.word 0x690cab89
+.word 0x5d705423
+.word 0x16732843
+.word 0x225d20d8
+.word 0x873d5607
+.float 6300071.5
+.word 0xab8f5369
+.word 0x35174d79
+.word 0x0b955672
+.word 0x779a054c
+.float 5699.882
+.word 0x21bee25c
+.float 0.015104379
+.word 0x5fae6aa3
+.word 0x9e2818d8
+.word 0x3498b516
+.word 0x96c5f9e2
+.word 0x4c8b8882
+.float 13846291
+.word 0x5d46f745
+.word 0x8ad65c9d
+.word 0x7a78da6a
+.float 3360.7075
+.word 0x7ba4bed5
+.float 0.006795942
+.word 0x61fa4855
+.word 0x0441a2a8
+.word 0x2fb6ff11
+.word 0x63188d31
+.word 0x4e61d377
+.word 0x9d014eed
+.word 0x72f8cc0d
+.word 0x9e8daeb6
+.word 0x7d695258
+.float -133215.52
+.word 0x1e5ae015
+.word 0x7ed7bef8
+.word 0x645441e0
+.word 0xa001acb4
+.word 0x1848b344
+.word 0xcbdfcbf9
+.word 0x504367e6
+.word 0xb3348a2a
+.word 0x603a2903
+.word 0xa3196ffb
+.float 2.8425732
+.word 0x28f6d4ee
+.word 0x002e8736
+.word 0x3828b32b
+.word 0x66bcadf4
+.word 0xdb2487e3
+.word 0x19e40b89
+.float -17274.867
+.word 0x52308b29
+.word 0x7c1d3983
+.word 0x14b66fa1
+.word 0x9ed25e30
+.float 24.05436
+.word 0x967dc79c
+.word 0x1091f2e7
+.word 0x315096b3
+.word 0x6933e554
+.word 0xf0c93f5f
+.word 0x341cb7d8
+.word 0x5aa6def5
+.word 0x54298443
+.float -5.031189
+.word 0x767d5fe0
+.word 0x7bb8b25e
+.float 212.41331
+.word 0x0080cc66
+.word 0x2b977fe7
+.word 0x92c11d63
+.word 0x6bba42e5
+.word 0xcd9ae0a3
+.word 0x5f58cca4
+.word 0xdbcdb11c
+.word 0x562e9bea
+.word 0x7148b3b6
+.float 52177012
+.word 0x7ca48db0
+.float 1936.6979
+.word 0x276d5c92
+.float 0.032624904
+.word 0xfaa0e2b3
+.word 0x6e5023bb
+.float 0.58351
+.word 0x7b3c35e8
+.word 0x621a4ef6
+.word 0x58401c96
+.word 0x65aab3ed
+.word 0x2f635e53
+.word 0x4e7b725e
+.float 19672.234
+.word 0xeaeef658
+.word 0x591c4b75
+.word 0xe3f8b6fd
+.word 0x70f5e726
+.float 1420.3171
+.word 0x74fa1256
+.word 0x832d5f31
+.word 0x5a5e5285
+.word 0x9d5ad4eb
+.float 502.5146
+.word 0x9c244c27
+.float 208340.86
+.word 0x177bdd89
+.word 0x4ffc34b2
+.word 0x603a1372
+.word 0x73abeebf
+.word 0x8bf96274
+.word 0x4cc6bab6
+.word 0x4cfb42c2
+.word 0x5c898bcc
+.word 0xd6611b90
+.word 0x0a38955e
+.word 0xd72f689b
+.float 2222274.2
+.word 0x784dafa7
+.word 0x21c6dde5
+.word 0x2518a75e
+.word 0x76729e76
+.word 0x8d49190b
+.word 0x693e2fd5
+.word 0x8413b918
+.word 0x5ec2185e
+.word 0x0aa0e0d5
+.word 0x5431bfde
+.word 0x36762dad
+.float 27063242
+.float 0.0054901917
+.word 0x29c1664b
+.word 0xf0bd15e2
+.word 0x794a5ca1
+.float -7572.6133
+.word 0x0f9bd6de
+.word 0x26fdab1b
+.word 0x61084a1b
+.word 0x04bd50ba
+.word 0x2616457f
+.word 0xebfe227c
+.word 0x4da03b48
+.word 0xd09773c8
+.word 0x1e783798
+.float 14554.594
+.word 0x7c33920e
+.word 0x80f252d9
+.word 0x30c058f4
+.word 0x384f884d
+.word 0x635c74d8
+.word 0x67284247
+.word 0x0d66ad90
+.word 0x9372d370
+.word 0x4f7d2a46
+.word 0x52869b6c
+.word 0x711ef140
+.word 0x85848581
+.word 0x7f2eaa0a
+.word 0x50d75f14
+.word 0x34fe4ecd
+.word 0xd136d134
+.word 0x65beee6e
+.word 0x73df7f43
+.word 0x2a650bd7
+.word 0xda9240f6
+.word 0x51658b8b
+.float -153.1977
+.word 0x551da312
+.word 0xaedb672b
+.float 9.8772545
+.word 0x35adc217
+.word 0x5db14f42
+.word 0x7e2bd845
+.word 0x68300ec7
+.float -0.0122810695
+.word 0x7c4ee536
+.word 0x64efe037
+.word 0x5359a56c
+.word 0x303a9208
+.word 0x7d0bea92
+.word 0x50bfe693
+.float 87.05847
+.word 0x269541a0
+.word 0x173cbba8
+.word 0xe79970eb
+.word 0x6ab02fe6
+.word 0xa422029a
+.float 0.3897907
+.word 0xec7ac0bc
+.word 0x5559bfeb
+.word 0xe9b4cee1
+.word 0x3239421e
+.float -0.04272517
+.float 799.199
+.word 0x5490a581
+.word 0x5b6101b2
+.float -208080.56
+.word 0x6d3fadfa
+.word 0x541aa268
+.word 0x2bce691d
+.word 0xa03c29b6
+.word 0x576624c8
+.word 0xdce21b87
+.word 0x563eba7d
+.word 0x8030215e
+.float 7530.078
+.word 0x171b4939
+.word 0x78322ecb
+.word 0x33803564
+.word 0x6fdee767
+.word 0x24f87527
+.word 0x59e9e478
+.float -102.48342
+.word 0x597f1f85
+.word 0xb72d2a86
+.word 0x6187e9f9
+.word 0x9bd72c69
+.float 78284.03
+.word 0x2c242205
+.word 0x346cbb2e
+.word 0x2c8b7a42
+.word 0x728e3cd4
+.word 0xe039d007
+.word 0x20adf849
+.word 0x8a092e9b
+.word 0x5ba4fd76
+.word 0x19c7d99f
+.word 0x33be603b
+.float 0.0028464606
+.float 855212.3
+.word 0x7b0647b3
+.float 127.35036
+.word 0x91f745e5
+.word 0x754e113b
+.word 0x5e7072b8
+.word 0x5197856a
+.float 18.327303
+.word 0x5dd80dc9
+.word 0x7ec05bc6
+.word 0x27ac6abb
+.word 0x9adbb1da
+.float 9649722
+.float -26881136
+.word 0x52f05562
+.word 0x5e2c4fc4
+.word 0x781ec9f7
+.word 0xdfae89f3
+.word 0x1e4d556a
+.word 0xb1bd0c9c
+.word 0x6018a192
+.word 0x7fbed4c3
+.word 0x7ea44455
+.word 0x27ca707d
+.word 0x4ce08142
+.word 0x32ff109c
+.float 23935522
+.float 1.3304926
+.word 0x7b00ced0
+.word 0x51981a93
+.word 0x5f8a94e8
+.word 0xcc883e11
+.word 0x62670bd9
+.word 0x0e134875
+.word 0x32d543ed
+.word 0xd6d364da
+.word 0x4eb8d647
+.word 0xd80f6d2b
+.word 0x5bddcff0
+.word 0x8aebd491
+.word 0x7df48a0c
+.float -2.385661
+.word 0x12fc7fe7
+.word 0xa25643a7
+.word 0x64c3a1a3
+.word 0x99ad5889
+.word 0x28c9ffec
+.word 0xb511cfb9
+.word 0x509c814f
+.word 0x7af113a1
+.word 0x0707fff0
+.float -568.9965
+.float 3.9563138
+.word 0x2f2742e7
+.word 0x1f39998d
+.word 0xa016cc71
+.word 0x672eb9ff
+.word 0x4b7204a4
+.word 0x7ec28f48
+.word 0xb345705b
+.word 0x528bc7ff
+.word 0x6f8e6a1d
+.word 0x189ba5d3
+.word 0x8f6ac048
+.float 34.356247
+.float -1.2900907
+.word 0x7a161e42
+.word 0x18aacd41
+.word 0x69a8ae14
+.word 0x32a1cf81
+.float 214.58913
+.word 0xad557101
+.word 0x5486f1a9
+.word 0x288172ce
+.word 0x1c454574
+.word 0xf1112734
+.float 318.31036
+.float -0.0004927016
+.word 0x169dd129
+.word 0x1b4ea520
+.word 0x6c31d92b
+.word 0x9001daa1
+.word 0x242fb50f
+.word 0xaf721db3
+.word 0x568e4755
+.float 2.0231752
+.word 0x368c90d9
+.float -1.1132251
+.float 3049.9666
+.word 0x999ac95d
+.word 0x120a0d7a
+.word 0x98e3fd0e
+.word 0x6eca98bf
+.word 0xf5c47561
+.word 0x50101590
+.word 0x7a4ffda5
+.word 0x58a213cc
+.word 0xf7d05de8
+.word 0x26734473
+.float -196600.45
+.float 29703.918
+.word 0x5fd9e4b9
+.word 0x6b8f69f6
+.word 0xd9fffcfc
+.word 0x71734c8a
+.word 0xcc8fd45c
+.float 5704.392
+.float 131067.17
+.word 0x5ac2a3a2
+.word 0x0a0ca9e3
+.word 0x6af50283
+.word 0x6ccccadf
+.float 318896.84
+.word 0x6e7087e9
+.word 0x08c40202
+.float 89122.78
+.word 0x742c5692
+.word 0xe3e73fdb
+.word 0x746cd003
+.word 0xd2f1a783
+.word 0x5cf04541
+.word 0x4fec3315
+.word 0x76bd7336
+.word 0x758e1f9c
+.float 3568704.2
+.word 0x0cbcf5ab
+.word 0x5efdf5c5
+.word 0x88e365c7
+.word 0x76f61b35
+.word 0xadfb22ab
+.float 11530145
+.word 0xa0b5eb06
+.word 0x5f2b48f7
+.word 0xf195b555
+.word 0x08f3261a
+.word 0x1a2b226b
+.word 0x4c22a0c6
+.word 0x5ade2aab
+.word 0x20c284e2
+.word 0xf6ab6a45
+.word 0x79d1013c
+.word 0x5e304444
+.word 0x1ad0d49d
+.word 0x9222bb6a
+.word 0x617400fd
+.word 0xe4f369d0
+.float 342147.9
+.float 22.673208
+.word 0x4df66731
+.word 0x50c2bb0d
+.word 0x53b8d9fe
+.word 0x69223792
+.word 0x7cbd71e8
+.word 0x1ad12b48
+.word 0x52c15cca
+.float -0.0009900944
+.word 0x63cac186
+.word 0x7bda8906
+.word 0x75677d6e
+.word 0xfb9b04d8
+.word 0x4fd5679e
+.word 0x63153a6c
+.word 0x5dec6458
+.word 0x5f5e6e27
+.word 0x7fbbd8fe
+.word 0x04eec3df
+.float 1024930.44
+L192:
+mov x9, x2
+mov w5, #34
+strb w5, [x2], #1
+cbz x3, L193
+mov w5, #36
+strb w5, [x2], #1
+L193:
+add x4, x0, x1
+mov w5, #34
+dup v16.16b, w5
+mov w5, #92
+dup v17.16b, w5
+mov w5, #237
+dup v18.16b, w5
+mov w5, #224
+dup v19.16b, w5
+L194:
+sub x5, x4, x0
+cmp x5, #16
+b.cc L196
+ld1 {v0.16b}, [x0]
+st1 {v0.16b}, [x2]
+cmeq v1.16b, v0.16b, v16.16b
+cmeq v2.16b, v0.16b, v17.16b
+orr v1.16b, v1.16b, v2.16b
+cmeq v2.16b, v0.16b, v18.16b
+orr v1.16b, v1.16b, v2.16b
+and v3.16b, v0.16b, v19.16b
+cmeq v3.16b, v3.16b, #0
+orr v1.16b, v1.16b, v3.16b
+.inst 0x0f0c8421
+.inst 0x9e660026
+cbnz x6, L195
+add x0, x0, #16
+add x2, x2, #16
+b L194
+L195:
+.inst 0xdac000c6
+.inst 0xdac010c6
+lsr x6, x6, #2
+add x0, x0, x6
+add x2, x2, x6
+b L197
+L196:
+cbz x5, L203
+ldrb w6, [x0]
+cmp w6, #32
+b.cc L197
+cmp w6, #34
+b.eq L197
+cmp w6, #92
+b.eq L197
+cmp w6, #237
+b.eq L197
+strb w6, [x2], #1
+add x0, x0, #1
+b L194
+L197:
+ldrb w6, [x0]
+cmp w6, #237
+b.eq L200
+mov w7, #92
+strb w7, [x2], #1
+add x0, x0, #1
+cmp w6, #34
+b.eq L198
+cmp w6, #92
+b.eq L198
+adr x7, L204
+ldrb w8, [x7, x6]
+cbz w8, L199
+strb w8, [x2], #1
+b L194
+L198:
+strb w6, [x2], #1
+b L194
+L199:
+mov w7, #117
+strb w7, [x2], #1
+mov w7, #48
+strb w7, [x2], #1
+strb w7, [x2], #1
+adr x7, L205
+lsr w8, w6, #4
+ldrb w8, [x7, x8]
+strb w8, [x2], #1
+and w8, w6, #0xf
+ldrb w8, [x7, x8]
+strb w8, [x2], #1
+b L194
+L200:
+sub x5, x4, x0
+cmp x5, #3
+b.cc L202
+ldrb w7, [x0, #1]
+ldrb w8, [x0, #2]
+cmp w7, #160
+b.cc L201
+mov w5, #92
+strb w5, [x2], #1
+mov w5, #117
+strb w5, [x2], #1
+mov w5, #100
+strb w5, [x2], #1
+adr x5, L205
+lsr w6, w7, #2
+and w6, w6, #0xf
+ldrb w6, [x5, x6]
+strb w6, [x2], #1
+and w6, w7, #0x3
+lsl w6, w6, #2
+lsr w1, w8, #4
+and w1, w1, #0x3
+orr w6, w6, w1
+ldrb w6, [x5, x6]
+strb w6, [x2], #1
+and w6, w8, #0xf
+ldrb w6, [x5, x6]
+strb w6, [x2], #1
+add x0, x0, #3
+b L194
+L201:
+strb w6, [x2], #1
+strb w7, [x2], #1
+strb w8, [x2], #1
+add x0, x0, #3
+b L194
+L202:
+strb w6, [x2], #1
+add x0, x0, #1
+b L194
+L203:
+mov w5, #34
+strb w5, [x2], #1
+sub x0, x2, x9
+ret
+L204:
+.word 0x00000000
+.word 0x00000000
+.word 0x006e7462
+.word 0x00007266
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+L205:
+.word 0x33323130
+.word 0x37363534
+.word 0x62613938
+.word 0x66656463
+L206:
+cmp x1, #1024
+b.cc L219
+add x4, x0, x1
+mov x5, x0
+mov w6, #237
+dup v16.16b, w6
+L207:
+sub x7, x4, x5
+cmp x7, #16
+b.cc L209
+ld1 {v0.16b}, [x5]
+cmeq v1.16b, v0.16b, v16.16b
+.inst 0x0f0c8421
+.inst 0x9e660028
+cbnz x8, L208
+add x5, x5, #16
+b L207
+L208:
+.inst 0xdac00108
+.inst 0xdac01108
+lsr x8, x8, #2
+add x5, x5, x8
+b L210
+L209:
+cbz x7, L211
+ldrb w8, [x5]
+cmp w8, #237
+b.eq L210
+add x5, x5, #1
+b L207
+L210:
+add x5, x5, #1
+cmp x5, x4
+b.cs L211
+ldrb w8, [x5]
+and w8, w8, #0xe0
+cmp w8, #160
+b.eq L219
+b L207
+L211:
+mov x6, #3072
+cmp x1, x6
+b.cs L218
+movi v6.16b, #0
+movi v7.16b, #0
+mov w6, #192
+dup v17.16b, w6
+mov w6, #128
+dup v18.16b, w6
+mov w6, #240
+dup v19.16b, w6
+mov x5, x0
+mov x9, #0
+L212:
+sub x7, x4, x5
+cmp x7, #16
+b.cc L213
+ld1 {v0.16b}, [x5]
+and v1.16b, v0.16b, v17.16b
+cmeq v1.16b, v1.16b, v18.16b
+sub v6.16b, v6.16b, v1.16b
+and v2.16b, v0.16b, v19.16b
+cmeq v2.16b, v2.16b, v19.16b
+sub v7.16b, v7.16b, v2.16b
+add x5, x5, #16
+b L212
+L213:
+cbz x7, L216
+ldrb w8, [x5]
+and w6, w8, #0xc0
+cmp w6, #128
+b.ne L214
+sub x9, x9, #1
+L214:
+and w6, w8, #0xf0
+cmp w6, #240
+b.ne L215
+add x9, x9, #1
+L215:
+add x5, x5, #1
+sub x7, x7, #1
+b L213
+L216:
+sub sp, sp, #32
+st1 {v6.16b}, [sp]
+mov x5, #0
+add x7, sp, #16
+st1 {v7.16b}, [x7]
+L217:
+ldrb w6, [sp, x5]
+sub x9, x9, x6
+add x7, sp, #16
+ldrb w6, [x7, x5]
+add x9, x9, x6
+add x5, x5, #1
+cmp x5, #16
+b.cc L217
+add sp, sp, #32
+add x9, x9, x1
+cmp x9, #1024
+b.cc L219
+L218:
+mov x0, #1
+ret
+L219:
+mov x0, #0
+ret
 </ilk-gen>
 </ilk-mc>

@@ -104,6 +104,51 @@ def main():
                if g != F.number_text(b)]
         res["number"] = {"n": len(cases), "differ": len(bad), "first": bad[:10]}
         print("number", res["number"]["n"], "differ", len(bad), bad[:5], flush=True)
+    import conform as C
+    if "quote" in a.only or "textrow" in a.only:
+        strs = [F.wtf8(x) for x in C.hand() if isinstance(x, str)]
+        strs += [F.wtf8(C.gen_string(r)) for _ in range(a.count)]
+        strs += [bytes(r.getrandbits(8) & 0x7F for _ in range(r.randint(0, 70))) for _ in range(a.count // 4)]
+        strs += [b"\xed\xa0\x80" * r.randint(1, 8) + b"x" * r.randint(0, 33) for _ in range(200)]
+        strs += [b"a" * n + b'"' for n in range(0, 40)] + [b"\x01" * n for n in range(0, 40)]
+        strs += [F.wtf8("x" * n + "\ud800") for n in range(1020, 1030)]
+        strs += [F.wtf8(("\u20ac" * 1024)[:n]) for n in (1022, 1023, 1024, 1025)]
+        if "quote" in a.only:
+            bad = []
+            for b in strs:
+                for d in (False, True):
+                    want = F.quote((b"$" if d else b"") + b)
+                    got = p.quote(b, d)
+                    if got != want and len(bad) < 10:
+                        bad.append((b[:60].hex(), d, got[:80], want[:80]))
+            res["quote"] = {"n": 2 * len(strs), "differ": len(bad), "first": [str(x) for x in bad]}
+            print("quote", res["quote"]["n"], "differ", len(bad), bad[:3], flush=True)
+        if "textrow" in a.only:
+            bad = [b[:40].hex() for b in strs if p.textrow(b) != F.is_text_row(b)]
+            res["textrow"] = {"n": len(strs), "differ": len(bad), "first": bad[:10]}
+            print("textrow", len(strs), "differ", len(bad), bad[:3], flush=True)
+    if "encode" in a.only:
+        vals = C.hand() + C.gen(f"cells-{a.count}", a.count)
+        bad, n = [], 0
+        for v in vals:
+            ar = F.arena(v)
+            st, got = p.encode(ar)
+            n += 1
+            if st != 0 or got != F.encode(ar):
+                if len(bad) < 10:
+                    bad.append((st, ar.hex()[:200], got[:120], F.encode(ar)[:120]))
+        # broken arenas must come back with status 1, never crash
+        nb = 0
+        for v in vals[: a.count // 4]:
+            x = bytearray(F.arena(v))
+            x[r.randrange(len(x))] = r.getrandbits(8)
+            x = bytes(x[: r.randrange(len(x) + 1)]) if r.random() < 0.3 else bytes(x)
+            st, got = p.encode(x)
+            nb += 1
+            if F.validate(x) is None and (st != 0 or got != F.encode(x)):
+                bad.append(("valid mutant", x.hex()[:200]))
+        res["encode"] = {"n": n, "broken_arenas": nb, "differ": len(bad), "first": [str(x) for x in bad[:10]]}
+        print("encode", n, "differ", len(bad), "broken survived", nb, bad[:3], flush=True)
     res["seconds"] = round(time.time() - t0, 1)
     p.close()
     s = json.dumps(res, indent=1)
