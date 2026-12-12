@@ -375,7 +375,10 @@ def queue():
             continue
         lvl = x["stratum"][0]
         y = dict(x)
-        if lvl.startswith("M0"):
+        if lvl.startswith(("M2", "M3")) and lvl != "M3e":
+            y["hold"] = ("held 2026-12-12 (no-fudge rule): the M2 throttle carries a viscosity floor (terms.FLOOR) that hides the "
+                         "alpha_s^2 <= 0 singularity; strict mode stops such runs as unresolved. A hold, not an exclusion")
+        elif lvl.startswith("M0"):
             y["hold"] = "held 2026-12-11: plain Navier-Stokes (the user: only the AMT fluid matters); a hold, not an exclusion"
         rest.append(y)
     for x in T + C + rest:
