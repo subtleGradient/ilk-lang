@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""The shatter model in 2D planar flow: a compressible medium with his Maxwell stress that breaks (COLLIDER-PLAN, stage 2D). float64, numba.
+
+Units c = rho_0 = t_r = 1 (lengths in c t_r = r_e). A periodic square of side L on N x N cells.
+
+  mass, momentum   d(rho)/dt + div(rho u) = 0;  d(rho u)/dt + div(rho u u + P I) = div s.   P = law(rho), cut at 0: where the medium
+                   has let go it carries no pressure and its density can fall towards zero (the void; ledger T3). HLL fluxes with
+                   minmod-limited reconstruction of rho, u, v, which keep the density positive next to a void; a density floor (axis N2)
+  strain           C (xx, xy, yy, zz) at cells: dC/dt = -u.grad C - C G - G^T C - (C - 1)/t_r (lower convected, G_ij = d_j u_i);
+                   stress s = -mu dev(C det(C)^(-1/3)), whose work is the change of the elastic energy mu/2 (tr C det^(-1/3) - 3)
+  breaking         per cell, the test of axis L1 on what axis L2 loads (as core1d.py), frozen for a step; healing (L4); the law for broken
+                   medium (L3: Y, T, Q, K); relaxation exactly, split in two halves; strain of broken medium forgotten, its energy booked
+  time             SSP-RK2; dt from the fastest signal (flow, sound, shear wave) and at most dtmax t_r
+
+Laws are core1d.Law, so a variant means the same thing in 1D and 2D. Load "shear" (base B) counts the whole speed against v_s: in a
+plane there is no distinguished swirl, so this is CA-5's reading (i). Load "vort" and relaxation "by place" need a centre: not in 2D."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from numba import njit
+
+from core1d import ALPHA0, LOAD, PRESS, TEST, Law, energy, pressure, sound2  # noqa: F401
+
+LAWS2 = {"Y": 0, "T": 1, "Q": 2, "K": 3}
+
+
+# ---------------------------------------------------------------------------------------------------------- kernels
+@njit(cache=True)
+def minmod(a, b):
+    if a * b <= 0.0:
+        return 0.0
+    return a if abs(a) < abs(b) else b
+
+
+@njit(cache=True)
+def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis):
+    """HLL flux of (rho, rho u, rho v) across a face normal to x (axis 0) or y (axis 1)"""
+    pl, pr = pressure(rl, kind, pc), pressure(rr, kind, pc)
+    cl, cr = math.sqrt(sound2(rl, kind, pc)), math.sqrt(sound2(rr, kind, pc))
+    nl, nr = (ul, ur) if axis == 0 else (vl, vr)
+    sl = min(nl - cl, nr - cr); sr = max(nl + cl, nr + cr)
+    fl0 = rl * nl; fr0 = rr * nr
+    fl1 = rl * ul * nl + (pl if axis == 0 else 0.0); fr1 = rr * ur * nr + (pr if axis == 0 else 0.0)
+    fl2 = rl * vl * nl + (pl if axis == 1 else 0.0); fr2 = rr * vr * nr + (pr if axis == 1 else 0.0)
+    if sl >= 0.0:
+        return fl0, fl1, fl2, sl, sr
+    if sr <= 0.0:
+        return fr0, fr1, fr2, sl, sr
+    d = sr - sl
+    return ((sr * fl0 - sl * fr0 + sl * sr * (rr - rl)) / d, (sr * fl1 - sl * fr1 + sl * sr * (rr * ur - rl * ul)) / d,
+            (sr * fl2 - sl * fr2 + sl * sr * (rr * vr - rl * vl)) / d, sl, sr)
+
+
+@njit(cache=True)
+def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC):
+    """dU (rho, rho u, rho v) and dC; returns the fastest signal speed"""
+    N = U.shape[1]
+    rho = np.empty((N, N)); u = np.empty((N, N)); v = np.empty((N, N))
+    for i in range(N):
+        for j in range(N):
+            r = max(U[0, i, j], floor); rho[i, j] = r; u[i, j] = U[1, i, j] / r; v[i, j] = U[2, i, j] / r
+    dU[:] = 0.0
+    smax = 0.0
+    for axis in range(2):
+        for i in range(N):
+            for j in range(N):
+                # face between cell (i, j) and its neighbour +1 along axis
+                if axis == 0:
+                    im, ip, ipp = (i - 1) % N, (i + 1) % N, (i + 2) % N
+                    A = (rho[im, j], u[im, j], v[im, j]); B = (rho[i, j], u[i, j], v[i, j]); Cc = (rho[ip, j], u[ip, j], v[ip, j]); D = (rho[ipp, j], u[ipp, j], v[ipp, j])
+                else:
+                    jm, jp, jpp = (j - 1) % N, (j + 1) % N, (j + 2) % N
+                    A = (rho[i, jm], u[i, jm], v[i, jm]); B = (rho[i, j], u[i, j], v[i, j]); Cc = (rho[i, jp], u[i, jp], v[i, jp]); D = (rho[i, jpp], u[i, jpp], v[i, jpp])
+                L = [0.0, 0.0, 0.0]; R = [0.0, 0.0, 0.0]
+                for q in range(3):
+                    L[q] = B[q] + 0.5 * minmod(B[q] - A[q], Cc[q] - B[q])
+                    R[q] = Cc[q] - 0.5 * minmod(Cc[q] - B[q], D[q] - Cc[q])
+                L[0] = max(L[0], floor); R[0] = max(R[0], floor)
+                f0, f1, f2, sl, sr = hll(L[0], L[1], L[2], R[0], R[1], R[2], kind, pc, axis)
+                smax = max(smax, abs(sl), abs(sr))
+                if axis == 0:
+                    dU[0, i, j] -= f0 / dx; dU[1, i, j] -= f1 / dx; dU[2, i, j] -= f2 / dx
+                    dU[0, ip, j] += f0 / dx; dU[1, ip, j] += f1 / dx; dU[2, ip, j] += f2 / dx
+                else:
+                    dU[0, i, j] -= f0 / dx; dU[1, i, j] -= f1 / dx; dU[2, i, j] -= f2 / dx
+                    dU[0, i, jp] += f0 / dx; dU[1, i, jp] += f1 / dx; dU[2, i, jp] += f2 / dx
+    # stress
+    sxx = np.empty((N, N)); sxy = np.empty((N, N)); syy = np.empty((N, N))
+    for i in range(N):
+        for j in range(N):
+            cxx, cxy, cyy, czz = C[0, i, j], C[1, i, j], C[2, i, j], C[3, i, j]
+            det = (cxx * cyy - cxy * cxy) * czz
+            f = det ** (-1.0 / 3.0) if det > 0 else 1.0
+            t3 = f * (cxx + cyy + czz) / 3.0
+            m = mu[i, j]
+            sxx[i, j] = -m * (f * cxx - t3); sxy[i, j] = -m * f * cxy; syy[i, j] = -m * (f * cyy - t3)
+            if m > 0:
+                smax = max(smax, abs(u[i, j]) + abs(v[i, j]) + math.sqrt(3.0 * m * max(f * max(cxx, cyy, czz), 1.0) / rho[i, j]))
+    for i in range(N):
+        im, ip = (i - 1) % N, (i + 1) % N
+        for j in range(N):
+            jm, jp = (j - 1) % N, (j + 1) % N
+            dU[1, i, j] += ((sxx[ip, j] - sxx[im, j]) + (sxy[i, jp] - sxy[i, jm])) / (2 * dx) * inert[i, j]
+            dU[2, i, j] += ((sxy[ip, j] - sxy[im, j]) + (syy[i, jp] - syy[i, jm])) / (2 * dx) * inert[i, j]
+            # strain: G_ij = d_j u_i, central
+            gxx = (u[ip, j] - u[im, j]) / (2 * dx); gxy = (u[i, jp] - u[i, jm]) / (2 * dx)
+            gyx = (v[ip, j] - v[im, j]) / (2 * dx); gyy = (v[i, jp] - v[i, jm]) / (2 * dx)
+            cxx, cxy, cyy = C[0, i, j], C[1, i, j], C[2, i, j]
+            # - C G - G^T C, C symmetric 2x2 block
+            dC[0, i, j] = -2.0 * (cxx * gxx + cxy * gyx)
+            dC[1, i, j] = -(cxx * gxy + cxy * gyy + gxx * cxy + gyx * cyy)
+            dC[2, i, j] = -2.0 * (cxy * gxy + cyy * gyy)
+            dC[3, i, j] = 0.0
+            # advection, first-order upwind
+            for q in range(4):
+                c0 = C[q, i, j]
+                ddx = (c0 - C[q, im, j]) if u[i, j] > 0 else (C[q, ip, j] - c0)
+                ddy = (c0 - C[q, i, jm]) if v[i, j] > 0 else (C[q, i, jp] - c0)
+                dC[q, i, j] -= (u[i, j] * ddx + v[i, j] * ddy) / dx
+    return smax
+
+
+@njit(cache=True)
+def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor):
+    """alpha_s^2 and the breaking test, per cell"""
+    N = U.shape[1]
+    a2 = np.empty((N, N)); brk = np.zeros((N, N), np.bool_)
+    for i in range(N):
+        im, ip = (i - 1) % N, (i + 1) % N
+        for j in range(N):
+            jm, jp = (j - 1) % N, (j + 1) % N
+            r = max(U[0, i, j], floor); u = U[1, i, j] / r; v = U[2, i, j] / r
+            s2 = u * u + v * v
+            if load == 0:
+                x = pressure(r, kind, pc) / pc
+            elif load == 1:
+                x = 1.0 - s2 / alpha
+            else:
+                x = 1.0 - s2
+            a2[i, j] = x
+            if test == 0:
+                brk[i, j] = x <= (alpha / de) ** 2
+            elif test == 1:
+                brk[i, j] = x <= 0.0
+            elif test == 2:
+                ru, rd = max(U[0, ip, j], floor), max(U[0, im, j], floor); qu, qd = max(U[0, i, jp], floor), max(U[0, i, jm], floor)
+                gxx = (U[1, ip, j] / ru - U[1, im, j] / rd) / (2 * dx); gyy = (U[2, i, jp] / qu - U[2, i, jm] / qd) / (2 * dx)
+                gxy = (U[1, i, jp] / qu - U[1, i, jm] / qd) / (2 * dx); gyx = (U[2, ip, j] / ru - U[2, im, j] / rd) / (2 * dx)
+                sh = math.sqrt(2 * (gxx * gxx + gyy * gyy) + (gxy + gyx) ** 2)
+                brk[i, j] = tr * sh >= de
+            elif test == 3:
+                cxx, cxy, cyy, czz = C[0, i, j], C[1, i, j], C[2, i, j], C[3, i, j]
+                f = ((cxx * cyy - cxy * cxy) * czz) ** (-1.0 / 3.0)
+                tau = 0.5 * math.sqrt((f * (cxx - cyy)) ** 2 + 4 * (f * cxy) ** 2)    # largest shear stress / mu
+                brk[i, j] = alpha * tau >= tk * alpha * pc
+            if pressure(r, kind, pc) <= 0.0:
+                brk[i, j] = True                                                         # the void is broken medium
+    return a2, brk
+
+
+class Run:
+    """state: U (3, N, N) = rho, rho u, rho v; C (4, N, N); last_broken (N, N)"""
+
+    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25):
+        if law.load not in ("P", "shear", "dh") or law.broken not in LAWS2 or law.place:
+            raise ValueError("not defined in 2D: load vort, relaxation by place, broken laws N, I, H14 (ledger)")
+        self.law, self.N, self.L, self.dx, self.floor, self.cfl, self.dtmax = law, N, float(L), L / N, floor, cfl, dtmax
+        self.kind = PRESS[law.press]
+        self.U = np.stack([rho, rho * u, rho * v]).astype(np.float64)
+        self.C = np.zeros((4, N, N)); self.C[0] = self.C[2] = self.C[3] = 1.0
+        self.last = np.full((N, N), -1e300)
+        self.t, self.steps, self.lost, self.floor_mass = 0.0, 0, 0.0, 0.0
+        self.coefficients(update=True)
+        self.E0 = self.books()["total"]
+
+    # ---- broken medium
+    def coefficients(self, update=False):
+        L = self.law
+        a2, now = state_fields(self.U, self.C, self.kind, L.pc, LOAD[L.load], TEST[L.test], L.de, L.tresca_k, L.alpha, L.tr, self.dx, self.floor)
+        last = self.last.copy(); last[now] = self.t
+        brk = now | ((self.t - last <= L.heal) if L.heal >= 0 else (last > -1e299))
+        if update:
+            self.last, self.a2, self.brk = last, a2, brk
+        s = np.sqrt(np.clip(a2, 0, 1))
+        mu = np.full(a2.shape, L.alpha * L.mu)
+        tr = np.full(a2.shape, L.tr)
+        b = LAWS2[L.broken]
+        if b in (0, 1, 2):
+            mu[brk] = 0.0
+        if b == 1:
+            tr = tr * np.maximum(s, 1e-12)
+        if b == 2:
+            mu = mu * s * s
+        return mu, tr, np.ones(a2.shape), brk
+
+    def relax(self, tr, h, mu, brk):
+        E = self.elastic(mu)
+        f = np.exp(-h / tr)
+        for q in (0, 2, 3):
+            self.C[q] = 1 + (self.C[q] - 1) * f
+        self.C[1] *= f
+        if LAWS2[self.law.broken] in (0, 1, 2):
+            self.C[0][brk] = 1.0; self.C[1][brk] = 0.0; self.C[2][brk] = 1.0; self.C[3][brk] = 1.0
+        self.lost += E - self.elastic(mu)
+
+    def step(self, t_end=None):
+        mu, tr, inert, brk = self.coefficients(update=True)
+        dU, dC = np.empty_like(self.U), np.empty_like(self.C)
+        smax = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC)
+        h = self.cfl * self.dx / max(smax, 1e-300)
+        if math.isfinite(self.law.tr):
+            h = min(h, self.dtmax * self.law.tr)
+        if t_end is not None:
+            h = min(h, t_end - self.t)
+        self.relax(tr, h / 2, mu, brk)
+        U0, C0 = self.U.copy(), self.C.copy()
+        rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC)
+        U1 = U0 + h * dU; C1 = C0 + h * dC; self._floor(U1)
+        rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC)
+        self.U = 0.5 * U0 + 0.5 * (U1 + h * dU); self.C = 0.5 * C0 + 0.5 * (C1 + h * dC); self._floor(self.U)
+        self.t += h; self.steps += 1
+        mu2, tr2, _, brk2 = self.coefficients(update=True)
+        self.relax(tr2, h / 2, mu2, brk2)
+        if not (np.isfinite(self.U).all() and np.isfinite(self.C).all()):
+            raise FloatingPointError("blow-up")
+        return h
+
+    def _floor(self, U):
+        low = U[0] < self.floor
+        if low.any():
+            self.floor_mass += float((self.floor - U[0][low]).sum()) * self.dx ** 2
+            U[0][low] = self.floor
+
+    def run(self, t_end, every, on=None, max_steps=10 ** 9):
+        n = int(round(self.t / every))
+        while self.t < t_end - 1e-12 * t_end and self.steps < max_steps:
+            s = min(t_end, (n + 1) * every)
+            while self.t < s - 1e-12 * max(s, 1):
+                self.step(t_end=s)
+            n += 1
+            if on and on(self) is False:
+                break
+        return self
+
+    # ---- numbers
+    def prim(self):
+        r = np.maximum(self.U[0], self.floor)
+        return r, self.U[1] / r, self.U[2] / r
+
+    def elastic(self, mu=None):
+        if mu is None:
+            mu = self.coefficients()[0]
+        C = self.C; det = (C[0] * C[2] - C[1] ** 2) * C[3]
+        f = np.where(det > 0, det, 1.0) ** (-1 / 3)
+        return float((0.5 * mu * (f * (C[0] + C[2] + C[3]) - 3)).sum() * self.dx ** 2)
+
+    def books(self):
+        r, u, v = self.prim()
+        e = _energy_grid(r, self.kind, self.law.pc)
+        o = dict(kinetic=float((0.5 * r * (u * u + v * v)).sum() * self.dx ** 2), internal=float((r * e).sum() * self.dx ** 2), elastic=self.elastic())
+        o["total"] = o["kinetic"] + o["internal"] + o["elastic"]
+        return o
+
+    def vorticity(self):
+        r, u, v = self.prim()
+        return ((np.roll(v, -1, 0) - np.roll(v, 1, 0)) - (np.roll(u, -1, 1) - np.roll(u, 1, 1))) / (2 * self.dx)
+
+    def look(self):
+        b = self.books(); r, u, v = self.prim()
+        cs = np.sqrt(_sound_grid(r, self.kind, self.law.pc))
+        return dict(t=self.t, steps=self.steps, mass=float(self.U[0].sum() * self.dx ** 2), px=float(self.U[1].sum() * self.dx ** 2), py=float(self.U[2].sum() * self.dx ** 2),
+                    broken=float(self.brk.mean()), void=float(self.void_mask().mean()), mach_max=float((np.sqrt(u * u + v * v)).max()),
+                    books=(b["total"] + self.lost - self.E0) / max(abs(self.E0), 1e-300), lost=self.lost, floor_mass=self.floor_mass, **{f"E_{k}": x for k, x in b.items()},
+                    cs_min=float(cs.min()))
+
+    def void_mask(self):
+        r, _, _ = self.prim()
+        return _pressure_grid(r, self.kind, self.law.pc) <= 0.0
+
+    def state(self):
+        return dict(U=self.U.copy(), C=self.C.copy(), last=self.last.copy(), t=self.t, steps=self.steps, lost=self.lost, floor_mass=self.floor_mass)
+
+    def load(self, s):
+        for k, x in s.items():
+            setattr(self, k, x.copy() if isinstance(x, np.ndarray) else x)
+        self.coefficients(update=True)
+
+
+@njit(cache=True)
+def _energy_grid(r, kind, pc):
+    out = np.empty_like(r)
+    for i in range(r.shape[0]):
+        for j in range(r.shape[1]):
+            out[i, j] = energy(r[i, j], kind, pc)
+    return out
+
+
+@njit(cache=True)
+def _sound_grid(r, kind, pc):
+    out = np.empty_like(r)
+    for i in range(r.shape[0]):
+        for j in range(r.shape[1]):
+            out[i, j] = sound2(r[i, j], kind, pc)
+    return out
+
+
+@njit(cache=True)
+def _pressure_grid(r, kind, pc):
+    out = np.empty_like(r)
+    for i in range(r.shape[0]):
+        for j in range(r.shape[1]):
+            out[i, j] = pressure(r[i, j], kind, pc)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------- structures
+def structures(run, min_cells=4):
+    """connected voids (periodic): area, equivalent radius, centroid, circulation around (vorticity summed over the void dilated by two
+    cells), handedness"""
+    from scipy import ndimage
+    m = run.void_mask(); N = run.N
+    if not m.any():
+        return []
+    big = np.tile(m, (3, 3)); lab, n = ndimage.label(big)
+    core = lab[N:2 * N, N:2 * N]; w = run.vorticity(); out = []; seen = set()
+    for k in np.unique(core[core > 0]):
+        sel = lab == k
+        ii, jj = np.nonzero(sel)
+        cells = frozenset((a % N, b % N) for a, b in zip(ii, jj))
+        if cells in seen or len(cells) < min_cells:
+            continue
+        seen.add(cells)
+        mm = np.zeros((N, N), bool)
+        for a, b in cells:
+            mm[a, b] = True
+        ring = ndimage.binary_dilation(np.tile(mm, (3, 3)), iterations=2)[N:2 * N, N:2 * N] | mm
+        G = float(w[ring].sum() * run.dx ** 2)
+        A = len(cells) * run.dx ** 2
+        out.append(dict(area=A, R=math.sqrt(A / math.pi), x=float((ii.mean() % N) * run.dx), y=float((jj.mean() % N) * run.dx), Gamma=G, hand=int(np.sign(G)) if abs(G) > 1e-12 else 0, cells=len(cells)))
+    return out
