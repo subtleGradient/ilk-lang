@@ -149,8 +149,22 @@ For the stack check, SP must be at or above the arena end (`269496320`); use tha
 because all three cells are frameless and their buffers are below it. `prefixSP` checks SP preservation
 through completed calls as well as the loop. `prefixWater` follows the unsigned fd test and bounds x25 by
 43064 even when ADD fails. `reachableCount` uses these invariants to discharge the count call at word 284.
-It counts mode-2 words below x25. Relating those words to the trace and deriving the parser and renderer
-preconditions at every BL are part of the [state induction](../../.tasks/task-tick-loop-state.md).
+It counts mode-2 words below x25. Relating those words to the trace remains part of the
+[state induction](../../.tasks/task-tick-loop-state.md).
+
+`ready` in the [binding](laws/loop.aarch64.ilk.lean) uses only the entry PC, x25–27, SP lower bound,
+parser table, renderer template and three setup words. `indexedAccess` tracks the event cursor, checked
+client fd, allocation and tick scan through `prefixRun`. It preserves every image byte and the accept
+flags, ADD mask and high data word. The low data word is mutable: `replyFrame` checks that the store
+matches the actual fd before using the ADD reply frame. `reachableParse` and `reachableRender` give
+first-return witnesses and the cell guarantees at words 183 and 289. A negative wait/read result fails
+the signed W guard; a successful length is bounded in the X register copied by the caller.
+
+[loop_index.py](laws/loop_index.py) supplies a register assertion at each PC. [loop_blocks.py](laws/loop_blocks.py)
+regenerates the Lean proof. Each row checks the fetched instruction and proves that every successor establishes
+its own assertion. The induction covers all 187 words, including both edges of conditional branches.
+The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
+for changes to the close path, unsigned fd guard and ADD data address.
 
 `Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
 verdict, which forbade an already-sent header after a later byte made the connection `drop`. The checked

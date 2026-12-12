@@ -505,3 +505,27 @@ def replyFrame : Prop :=
   ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 → s.getX 27 = 268435456 →
     prefixRun ep n fs ws s tr t → literals t → atTrap t →
     (∀ nr, request t ≠ .other nr) ∧ ∀ ds watches ev u, svc ds watches t ev u → unchanged t u
+
+def indexedAccess : Prop :=
+  ∀ ep n fs ws s tr t, ready s → prefixRun ep n fs ws s tr t →
+    unchanged s t ∧ literals t ∧
+    ∀ u a, IlkLean.A64.step loopEnv t = .ok (u, some a) →
+      ∀ i, i < a.bytes → writable (a.addr.toNat + i)
+
+def reachableParse : Prop :=
+  ∀ ep n fs ws s tr t, ready s → prefixRun ep n fs ws s tr t → t.pc = pcAt 183 →
+    let fd := (t.xn 28).toNat
+    fd < 43064 ∧ (t.xn 0).toNat = 268443652 + 16 * fd ∧ (t.xn 1).toNat = 268443656 + 16 * fd ∧
+    (t.xn 2).toNat = 268439552 ∧ (t.xn 3).toNat ≤ 4096 ∧
+    completes t 183 327 Cell.TickLoopAarch64.parseBody fun u log =>
+      tick.parse.footprint (t.xn 0).toNat (t.xn 1).toNat (t.xn 2).toNat (t.xn 3).toNat
+        0x400718 (loaded log) (stored log) t.byteAt u.byteAt ∧
+      tick.parse.functional (t.xn 0).toNat (t.xn 1).toNat (t.xn 2).toNat (t.xn 3).toNat
+        t.wordAt u.wordAt t.byteAt
+
+def reachableRender : Prop :=
+  ∀ ep n fs ws s tr t, ready s → prefixRun ep n fs ws s tr t → t.pc = pcAt 289 →
+    (t.xn 0).toNat = 268436544 ∧
+    completes t 289 400 Cell.TickLoopAarch64.renderBody fun u log =>
+      tick.render.footprint 268436544 0x40079c (loaded log) (stored log) t.byteAt u.byteAt ∧
+      tick.render.functional 268436544 (t.xn 1).toNat (t.xn 2).toNat u.byteAt

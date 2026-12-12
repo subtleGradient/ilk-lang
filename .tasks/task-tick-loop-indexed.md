@@ -17,3 +17,11 @@ contents before using a reply frame. Do not assume the reply leaves the image in
 
 Done when `prefixRun` from setup suffices for the remaining mapped accesses and actual
 `parseProgress` and `renderProgress` instances at 183 and 289, checked by both gates with ledger evidence.
+
+## Evidence from `49185a4`
+
+- `5041f38`, cake: `replyFrame` in the [loop binding](../proto/tick.ilk/laws/loop.aarch64.ilk.lean).
+  From the live constants at the trap, reconstruct the request using the mandatory argument trail.
+  For ADD, x14 is below 43064 and the low data word written at +1240 is exactly x2. For accept,
+  x3 comes from the setup word at +1176. None of the twelve sites admits `other`. The length
+  checks on wait/read and fixed clock range then bound kernel writes away from all constants.

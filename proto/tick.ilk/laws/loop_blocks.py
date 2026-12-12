@@ -5,6 +5,7 @@ from loop_words import PKG, ROOT, extract, elf
 
 sys.path.insert(0, str(ROOT / "ilk/lean/test"))
 import a64_insts
+import loop_index
 
 PROOF = PKG / "impl/aarch64/loop.ilk.lean"
 MARK = "-- Generated below by laws/loop_blocks.py."
@@ -224,6 +225,7 @@ def proof(words):
                     "      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,",
                     "      getXSP_eq, arena, idx, loopEnv_allow]",
                     "    refine ⟨_, rfl⟩"])
+    out.extend(loop_index.index(words, a64_insts.decode))
     out.append("")
     return "\n".join(out)
 
