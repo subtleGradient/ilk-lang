@@ -1,5 +1,7 @@
 # amtflow: razors, the collider and what we keep
 
+**2026-12-12 starting-state correction (supersedes §1–2 where inconsistent).** For the current collider question every run starts at uniform stable rest under reference pressure with zero tensor strain, zero stress memory and no defects. Excite it with reproducible random disturbances, then let it evolve freely. No supplied cavity even for selecting launches, no prestretch, no implanted vortex. Record rate crossing, actual change of material response, fracture, open volume, attempted closure, circulation and subsequent survival separately. A planted-wall probe cannot serve as a stage of this experiment. See [first random loading test](RANDOM-LOAD.md).
+
 Drafted 2026-12-11, UNRATIFIED; rewritten the same day after the user's corrections. Nothing here has been run. It extends [SHATTER-PLAN.md](SHATTER-PLAN.md): the axioms, axes L1–L11, scorecard, knob rule and holdout rule there stand. Where the two differ on order or on what counts as evidence, this file wins. Estimates are marked.
 
 The user's rules, in their words:
@@ -72,7 +74,7 @@ Order: 2D planar (minutes per run, estimate), then axisymmetric, then 3D.
 
 ## 4. Razors on evidence
 
-Rules as before: razors only kill; a kill must reproduce at a second seed block and a second grid; every pass mark is written before the razor runs (the first ten in `SHATTER-PREREG.md`, later ones by amendment). The map (`report/razor-map.json`, `.md`) records per razor the pass mark, the variants tested, the kill rule in axis terms, its validation sample of 20 fresh variants, the evidence runs and the current survivors. A razor that kills nothing is retired as a finding. One that kills everything is an **unsliceable wall**: it goes to `walls.md` as a candidate missing ingredient, with the smallest change that would let anything pass, and to the user.
+Rules as before: razors only kill; a kill must reproduce at a second seed block and a second grid; every pass mark is written before the razor runs (the first ten in [`SHATTER-PREREG.md`](SHATTER-PREREG.md), later ones by amendment). The map (`report/razor-map.json`, `.md`) records per razor the pass mark, the variants tested, the kill rule in axis terms, its validation sample of 20 fresh variants, the evidence runs and the current survivors. A razor that kills nothing is retired as a finding. One that kills everything is an **unsliceable wall**: it goes to `walls.md` as a candidate missing ingredient, with the smallest change that would let anything pass, and to the user.
 
 | # | Razor, on the generic ensemble | Stage | A "no" kills |
 |---|---|---|---|
