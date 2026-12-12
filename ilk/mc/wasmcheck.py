@@ -158,13 +158,14 @@ def canonical(b: bytes) -> bytes:
 
 
 def wabt_same(got: bytes, want: bytes) -> bool:
-    """WABT's bytes and ours differ only in WABT's two known choices (see KNOWN)."""
+    """WABT's bytes and ours differ only in WABT's three known choices (see KNOWN)."""
     try:
         a, m = wasm.decode(canonical(got)), wasm.decode(want)
     except wasm.Bad:
         return False
     types = [f.v for f in m.of("type")]
     for f in m.funcs():
+        f.body = [x for k, x in enumerate(f.body) if not (x.op.name == "else" and k + 1 < len(f.body) and f.body[k + 1].op.name == "end")]
         for ins in f.body:
             t = ins.imm[0] if ins.op.imm == "bt" else None
             if isinstance(t, int) and t < len(types) and not types[t][0] and len(types[t][1]) <= 1:
@@ -192,9 +193,9 @@ def agree_parse(part, b, td, want=None, name="t"):
                       "`(after func)`: its bytes are not compared for a module with a custom section before its last section")
             continue
         if tool == "wat2wasm" and isinstance(got, bytes) and got != want and wabt_same(got, want):
-            KNOWN.add("WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, and `block (type N)` as the short block "
-                      "type when type N has no params and at most one result (wasm-tools keeps the index the text names): modules "
-                      "that differ only so are counted as agreeing")
+            KNOWN.add("WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, `block (type N)` as the short block "
+                      "type when type N has no params and at most one result, and no `else` when its branch is empty (wasm-tools "
+                      "writes what the text says): modules that differ only so are counted as agreeing")
             continue
         if got != want:
             ok = False
