@@ -3,9 +3,42 @@
 in shared memory, traces the lines (topo.py), and returns numbers plus the polyline record. Also: closed-form checks."""
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 import topo
+
+# TRACKER v1 (default, what every campaign run used): Gc and axial_flux are medians over 16 stations placed from the first
+# point of the traced line; dmin is the nearest pair of the 480 line points. Both depend on where the line starts, which
+# is not covariant under a reflection (diagnose/mirror_t0.py: translation 1e-14, reflection 1e-3). v2 (AMTFLOW_TRACKER=v2,
+# for new seeds under a new dated prereg only): the median over every one of the line's points, and dmin from the line
+# spectrally upsampled x16 around the candidate pairs. Nothing else changes.
+TRACKER = os.environ.get("AMTFLOW_TRACKER", "v1")
+
+
+def min_gap_fine(X, excl, up=16):
+    """smallest distance between points of a closed curve more than arc length `excl` apart, on the curve spectrally upsampled
+    `up` times but only around the pairs the plain point search finds within 5 % of its minimum"""
+    n = len(X)
+    step = np.linalg.norm(np.roll(X, -1, 0) - X, axis=1).mean()
+    d = np.linalg.norm(X[:, None] - X[None], axis=-1)
+    k = abs(np.arange(n)[:, None] - np.arange(n)[None])
+    d[np.minimum(k, n - k) * step < excl] = np.inf
+    d0 = d.min()
+    F = np.fft.fft(X, axis=0)
+    G = np.zeros((n * up, 3), complex)
+    G[: n // 2] = F[: n // 2]
+    G[-(n // 2):] = F[-(n // 2):]
+    Y = np.fft.ifft(G, axis=0).real * up
+    best = d0
+    for i, j in zip(*np.nonzero(d <= d0 * 1.05)):
+        ia, ja = np.arange(i * up - up, i * up + up + 1) % len(Y), np.arange(j * up - up, j * up + up + 1) % len(Y)
+        dd = np.linalg.norm(Y[ia][:, None] - Y[ja][None], axis=-1)
+        kk = abs(ia[:, None] - ja[None])
+        dd[np.minimum(kk, len(Y) - kk) * (step / up) < excl] = np.inf          # the exclusion applies to the dense points too
+        best = min(best, float(dd.min()))
+    return best
 
 
 FILTER = 0.7          # traced field = vorticity x exp(-k^2 (FILTER sigma)^2/4): a tube of width sigma is seen 1.22 sigma wide.
@@ -75,7 +108,7 @@ def core_job(f, L, sig0, Gam, wc, sig_t, n_out=480, frac=0.45):
     # strand gap: on one line, points more than L/6 apart along it; between lines, all pairs (periodic)
     gap = np.inf
     for _, X, s in curves:
-        gap = min(gap, topo.min_gap(X, s / 6))
+        gap = min(gap, min_gap_fine(X, s / 6) if TRACKER == "v2" else topo.min_gap(X, s / 6))
     link = []
     for a in range(len(curves)):
         for b in range(a):
@@ -91,7 +124,7 @@ def core_job(f, L, sig0, Gam, wc, sig_t, n_out=480, frac=0.45):
         rr = (np.arange(6) + 0.5) / 6 * 1.5 * sig0
         for _, X, s in curves:
             T, _, _ = _curv(X, s)
-            m = max(1, int(round(16 * s / tot)))
+            m = max(1, int(round(16 * s / tot))) if TRACKER != "v2" else len(X)
             for i in (np.arange(m) * len(X) // m):
                 a, b = topo._frame(T[i])
                 ring = np.cos(th)[:, None] * a + np.sin(th)[:, None] * b

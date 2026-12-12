@@ -7,8 +7,9 @@ set -euo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 C=$(git rev-parse --short "${1:-HEAD}")
 # the solver's identity: every commit since its files last changed counts as the same solver (ACCEPT_COMMITS)
+# cores.py is not listed: its tracker v2 is off unless AMTFLOW_TRACKER=v2, so the file's default behaviour is the pinned one
 SOLVER=(proto/amtflow/run.py proto/amtflow/solver.py proto/amtflow/terms.py proto/amtflow/nucleon.py proto/amtflow/measure.py
-        proto/amtflow/cores.py proto/amtflow/topo.py proto/amtflow/prov.py proto/amtflow/ref proto/amtflow/data proto/amtflow.ilk
+        proto/amtflow/topo.py proto/amtflow/prov.py proto/amtflow/ref proto/amtflow/data proto/amtflow.ilk
         proto/amtstream/amtstream.py)
 LAST=$(git log -1 --format=%h "$C" -- "${SOLVER[@]}")
 ACCEPT=$(git log --format=%h "$LAST^..$C" | tr '\n' ' ')
