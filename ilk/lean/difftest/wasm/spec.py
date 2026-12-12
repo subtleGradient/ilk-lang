@@ -179,7 +179,8 @@ def main():
                     st["left out: module"] += 1
                     continue
                 f = cur[1]["exports"].get(act["field"])
-                if f is None or f not in cur[2] or (cur[6] and cur[3]):
+                plain = all(x["type"] in ("i32", "i64", "f32", "f64", "v128") for x in act["args"] + c.get("expected", []))
+                if f is None or f not in cur[2] or (cur[6] and cur[3]) or not plain:
                     st["left out: instructions"] += 1
                     cur[6] = True
                     continue
