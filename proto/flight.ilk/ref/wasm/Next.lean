@@ -26,6 +26,7 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .globalSet x, .globalSet y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .i32 x, .load .i32 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .i32_8u x, .load .i32_8u y => if h : x = y then some ⟨h ▸ rfl⟩ else none
+  | .load .i32_16u x, .load .i32_16u y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .i64 x, .load .i64 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .load .v128 x, .load .v128 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .v128 x, .store .v128 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
@@ -47,6 +48,7 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .iBin .w32 .and, .iBin .w32 .and => some ⟨rfl⟩
   | .iBin .w32 .or, .iBin .w32 .or => some ⟨rfl⟩
   | .iBin .w32 .shl, .iBin .w32 .shl => some ⟨rfl⟩
+  | .iBin .w32 .shrU, .iBin .w32 .shrU => some ⟨rfl⟩
   | .iBin .w64 .add, .iBin .w64 .add => some ⟨rfl⟩
   | .iBin .w64 .mul, .iBin .w64 .mul => some ⟨rfl⟩
   | .iRel .w32 .eq, .iRel .w32 .eq => some ⟨rfl⟩

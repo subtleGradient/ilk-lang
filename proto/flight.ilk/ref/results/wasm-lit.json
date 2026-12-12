@@ -8,15 +8,16 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "6ac3495aa2d8dcfd5cc4845afb1c598601789760727ac008434173ea374451b2",
+    "proto/flight.ilk/ref/wasm/prove.py": "908d1518bb8d5271348cf813762972220793f3b73610ae2881e091f86a882697",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
-    "proto/flight.ilk/ref/wasm/Next.lean": "15f34777564e7ede29e04b866777ae22659b74b3b428890e7bd3532c29074559",
+    "proto/flight.ilk/ref/wasm/Next.lean": "13ea650f3bcf059557c57570b15c9e74d976559ea696c94cec71ddc836b614fc",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
     "proto/flight.ilk/ref/wasm/Flat.lean": "373ba94855963714d5fec97455c0654fa8de5bfe5b8a379ca34d3e76188f2107",
     "proto/flight.ilk/ref/wasm/Array.lean": "7b853109200b0d27d880ece26a8d0b3d6fa3b7c105819c0061782d5454239ba0",
-    "proto/flight.ilk/ref/wasm/Quote.lean": "d7b2f47431954fcb81eaa38eba9272764bebe43b79e6f24248cfad53386c20b4",
+    "proto/flight.ilk/ref/wasm/Quote.lean": "386ed96a90f602f5ee7ddcc726e63cea06a9f34534461fb6b0f13c011d962b6f",
     "proto/flight.ilk/ref/wasm/Scan.lean": "3fe3fe34e3bb9c89a9169227e8f0b60e8cafddaca919441f5618abfa90c4788f",
     "proto/flight.ilk/ref/wasm/Window.lean": "284793fe40309791aa4ff80a02cad488a70f908a94513028b16d46b3bdaf617b",
+    "proto/flight.ilk/ref/wasm/Scalar.lean": "53c42d3148709814cd2bd6ac819885852a5201259541bdbb00938397e6e9df4b",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -265,7 +266,10 @@
     "'Quote.initialWindow' depends on axioms: [propext, Quot.sound]",
     "'Quote.emptyDollar' depends on axioms: [propext, Quot.sound]",
     "'Quote.slide' depends on axioms: [propext, Quot.sound]",
-    "'Quote.blockProgress' depends on axioms: [propext, Quot.sound]"
+    "'Quote.blockProgress' depends on axioms: [propext, Quot.sound]",
+    "'Quote.fetchByte' depends on axioms: [propext, Quot.sound]",
+    "'Quote.plainByte' depends on axioms: [propext, Quot.sound]",
+    "'Quote.escapePair' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {

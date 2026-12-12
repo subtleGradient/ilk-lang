@@ -60,6 +60,13 @@ def candidate(module, index, symbol):
             text = ".end_"
         elif op == "br_table":
             text = f".brTable {list(args[0])} {args[1]}"
+        elif op == "v128.const":
+            text = f".v128Const {int.from_bytes(args[0], 'little')}"
+        elif op in ("v128.load", "v128.store"):
+            text = f".{op[5:]} .v128 {args[1]}"
+        elif op in ("v128.or", "i8x16.bitmask", "i8x16.eq", "i8x16.lt_u"):
+            text = {"v128.or": ".vOr", "i8x16.bitmask": ".vBitmask",
+                    "i8x16.eq": ".vRel .eq", "i8x16.lt_u": ".vRel .ltU"}[op]
         elif op.startswith(("i32.", "i64.")):
             ty, name = op.split(".")
             if name == "const":
@@ -72,9 +79,11 @@ def candidate(module, index, symbol):
                 text = ".i64ExtendI32 false"
             elif name == "eqz":
                 text = ".iEqz .w32"
+            elif name == "ctz":
+                text = ".iUn .w32 .ctz"
             else:
-                group = "iRel" if name in ("eq", "ne", "lt_u", "ge_u") else "iBin"
-                text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U')}"
+                group = "iRel" if name in ("eq", "ne", "lt_u", "ge_u", "ge_s") else "iBin"
+                text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U').replace('_s', 'S')}"
         else:
             name = {"return": "ret", "br_if": "brIf", "memory.copy": "memoryCopy"}.get(op, op)
             text = "." + name.replace(".get", "Get").replace(".set", "Set")
@@ -445,7 +454,7 @@ def wrong_count(original):
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
-             HERE / "Window.lean", PKG / "laws/_flight.ilk.lean",
+             HERE / "Window.lean", HERE / "Scalar.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -485,7 +494,8 @@ def main():
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
-    quoting = "\n".join((HERE / name).read_text() for name in ("Quote.lean", "Scan.lean", "Window.lean"))
+    quoting = "\n".join((HERE / name).read_text() for name in
+                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
@@ -508,7 +518,7 @@ def main():
                     audited += flat_names
                 if data == module:
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
-                    src += quoting
+                    src += candidate(data, 9, "quoteBody") + quoting
                     audited += quote_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
