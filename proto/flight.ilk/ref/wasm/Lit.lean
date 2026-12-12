@@ -91,4 +91,60 @@ theorem table :
       Flight.numberText 0x7ff8000000000000 ++ Flight.numberText 0x7ff0000000000000 ++
       Flight.numberText 0xfff0000000000000 ++ Flight.numberText 0x8000000000000000 := rfl
 
+-- An internal call starts after `call` consumed the arguments. `s.stack`
+-- is the saved operand stack and `caller` already points at the continuation.
+def active (s : State) (caller : Frame) (dst src n : Word) (pc : Nat) : State :=
+  { s with frames := ⟨6, pc, args dst src n, [], s.stack.length, 1⟩ :: caller :: s.frames }
+
+def copying (s : State) (caller : Frame) (dst src n : Word) : State :=
+  { active s caller dst src n 3 with stack := [.i32 n, .i32 src, .i32 dst] ++ s.stack }
+
+def resume (s : State) (caller : Frame) (dst src n : Word) : State :=
+  { s with mem := moved s.mem dst src n, stack := .i32 (dst + n) :: s.stack,
+           frames := caller :: s.frames }
+
+def exiting (s : State) (caller : Frame) (dst src n : Word) : State :=
+  { active s caller dst src n 7 with
+    stack := .i32 (dst + n) :: s.stack, mem := moved s.mem dst src n }
+
+theorem pop (s : State) (caller : Frame) (dst src n : Word) :
+    leave (exiting s caller dst src n)
+      ⟨6, 7, args dst src n, [], s.stack.length, 1⟩ (caller :: s.frames) =
+      .next (resume s caller dst src n) [] := by
+  simp only [leave, List.length_cons, Nat.lt_irrefl, ite_false, Nat.add_sub_cancel_left,
+    List.take_succ_cons, List.take_zero, List.drop_succ_cons, List.drop_zero, List.cons_append,
+    List.nil_append, resume, active, exiting]
+
+theorem returning (m : Module) (a b c d e f : Func) (s : State) (caller : Frame)
+    (dst src n : Word) (fuel : Nat) (log : List Store) :
+    runGo (install m a b c d e f) (fuel + 4)
+      { active s caller dst src n 4 with mem := moved s.mem dst src n } log =
+    runGo (install m a b c d e f) fuel (resume s caller dst src n) log := by
+  have last : step (install m a b c d e f)
+      (exiting s caller dst src n) = Outcome.next (resume s caller dst src n) [] :=
+    pop s caller dst src n
+  have three : runGo (install m a b c d e f) (fuel + 4)
+      { active s caller dst src n 4 with mem := moved s.mem dst src n } log =
+    runGo (install m a b c d e f) (fuel + 1)
+      (exiting s caller dst src n) (((log ++ []) ++ []) ++ []) := rfl
+  refine Eq.trans three ?_
+  simp only [runGo, last, List.append_nil]
+
+theorem internal (m : Module) (a b c d e f : Func) (s : State) (caller : Frame)
+    (dst src n : Word) (fuel : Nat) (log : List Store) (bounds : fits s dst src n = true) :
+    runGo (install m a b c d e f) (fuel + 8) (active s caller dst src n 0) log =
+    runGo (install m a b c d e f) fuel (resume s caller dst src n) (log ++ writes dst n) := by
+  have three : runGo (install m a b c d e f) (fuel + 8) (active s caller dst src n 0) log =
+    runGo (install m a b c d e f) (fuel + 5) (copying s caller dst src n)
+      (((log ++ []) ++ []) ++ []) := rfl
+  have copy : step (install m a b c d e f) (copying s caller dst src n) =
+      if fits s dst src n then
+        .next { active s caller dst src n 4 with mem := moved s.mem dst src n } (writes dst n)
+      else .trap "out of bounds memory.copy" := rfl
+  have four : runGo (install m a b c d e f) (fuel + 5) (copying s caller dst src n) log =
+      runGo (install m a b c d e f) (fuel + 4)
+        { active s caller dst src n 4 with mem := moved s.mem dst src n } (log ++ writes dst n) := by
+    simp only [runGo, copy, bounds, ite_true]
+  simp only [three, List.append_nil, four, returning]
+
 end Lit
