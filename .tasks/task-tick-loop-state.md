@@ -50,4 +50,14 @@ Done when the subset and axiom gates check the induction and progress on the shi
   x25, x26, x27 and SP alone, every reachable BL at 284 has a first return; every such return counts
   mode-2 slots in `[0,x25)` with mapped accesses. No Linux fd-limit premise needed for the x25 bound.
   This is `lean-ok` against draft laws, no loop rung. Open here: x24/live generations (including ADD
-  failure, transient accepts and stale events), modes, parser state, ages, serving snapshot and `AtMostN`.
+   failure, transient accepts and stale events), modes, parser state, ages, serving snapshot and `AtMostN`.
+
+## Evidence from `5d30462`
+
+- `e78071f` on cake: `generations` and `modeTransitions` in the
+  [loop binding](../proto/tick.ilk/laws/loop.aarch64.ilk.lean) checked through the subset and axiom
+  gates. For distinct initial descriptors and `kernelOk`, clients are duplicate-free and membership
+  is exactly `isConn`. Reaccepting a released number resets its connection history. Even an error
+  close erases the number. The mode-store lemmas handle install, promotion and release; kernel
+  replies and the three checked cell footprints preserve every mode word. These lemmas alone do
+  not establish reachability.

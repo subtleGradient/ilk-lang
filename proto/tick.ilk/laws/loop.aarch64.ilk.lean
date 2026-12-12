@@ -568,3 +568,27 @@ def modeTransitions : Prop :=
     (admitting m x cs f → x < 43000 → settled (write32 m p 1) (x+1) cs) ∧
     (settled m x cs → f ∈ cs → settled (write32 m p 2) x cs) ∧
     (retiring m x cs f → 0 < x ∧ x ≤ 43000 ∧ settled (write32 m p 0) (x-1) cs)
+
+def accepted (m : Mem) (x : Nat) (cs : List Nat) (r : BitVec 64) : Prop :=
+  ((r.setWidth 32).toInt < 0 ∧ settled m x cs) ∨
+  (0 ≤ (r.setWidth 32).toInt ∧ admitting m x cs r.toNat)
+
+def clearing (m : Mem) (x : Nat) (cs : List Nat) : Prop :=
+  0 < x ∧ x ≤ 43000 ∧ settled m (x-1) cs
+
+def balance (i : Nat) (s : State) (cs : List Nat) : Prop :=
+  let x := (s.getX 24#5).toNat
+  if i = 236 ∨ i = 237 then accepted s.mem x cs (s.getX 0#5)
+  else if (238 ≤ i ∧ i ≤ 244) ∨ i = 267 ∨ i = 268 then admitting s.mem x cs (s.getX 0#5).toNat
+  else if 245 ≤ i ∧ i ≤ 255 then admitting s.mem x cs (s.getX 14#5).toNat
+  else if 256 ≤ i ∧ i ≤ 261 then settled s.mem (x+1) cs
+  else if i = 220 ∨ i = 221 then retiring s.mem x cs (s.getX 28#5).toNat
+  else if i = 321 then retiring s.mem x cs (s.getX 16#5).toNat
+  else if i = 222 ∨ i = 322 then clearing s.mem x cs
+  else settled s.mem x cs
+
+def liveBalance : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t →
+    (t.getX 24#5).toNat ≤ 43000 ∧ AtMostN 43000 ls ep tm tr ∧
+    ∀ i, 137 ≤ i → i < 324 → t.pc = pcAt i → balance i t (clients ls ep tm tr)

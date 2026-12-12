@@ -166,6 +166,25 @@ its own assertion. The induction covers all 187 words, including both edges of c
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
 for changes to the close path, unsigned fd guard and ADD data address.
 
+### Open clients and occupied slots
+
+`clients` counts open generations, including an fd returned by accept **before** the loop tests the
+cap. The epoll watch list is different: a failed ADD leaves the fd unwatched, but the code still
+installs the slot. `generations` proves that close retires the current generation even on error and
+that a later accept on the same number starts with an empty history.
+
+`balance` describes the state **on entry** to a word. Normally x24 is the open-client count, and
+mode 1 or 2 identifies exactly the open clients. The exceptions explain why the cap on open fds
+has one extra place:
+
+| Words | Difference from the ordinary state |
+| --- | --- |
+| 236–237 | Negative accept result: no change. Success: one extra open fd. |
+| 238–255, 267–268 | The new fd has no occupied slot yet. At 268 the loop closes it without decrementing x24. |
+| 256–261 | Its mode word is installed; x24 still needs the increment. |
+| 220–221, 321 | The kernel released the fd; the slot and x24 still include it. |
+| 222, 322 | The slot is clear; x24 still needs the decrement. |
+
 `Wire` classifies the request bytes read before the connection's first send. At `e9dfe97` it used the final
 verdict, which forbade an already-sent header after a later byte made the connection `drop`. The checked
 `ex_late_byte` in [the trace law](laws/loop.ilk.lean) demonstrates that case. Later reads still affect close.

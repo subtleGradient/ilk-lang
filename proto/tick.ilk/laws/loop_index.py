@@ -160,13 +160,15 @@ def advance(i, j, jump=False):
             yield "  refine Nat.lt_of_not_ge h"
 
 
-def cpu(i, w, d):
+def execute(i, w, d, book=False):
     op = d.split()[0][1:]
     yield f"  have f : fetch loopEnv s.pc = some {w:#x} := by simp only [pc]; decide +kernel"
-    yield f"  refine normalRow (i := {d}) f rfl (by decide +kernel) ?_"
+    row = "bookCPU" if book else "normalRow"
+    yield f"  refine {row} (i := {d}) f rfl (by decide +kernel) ?_"
     yield "  refine fun t a h ↦ ?_"
     rules = [f"exec_{op}"]
-    if i in (145, 177):
+    flags = (164, 222, 236, 297, 299, 322) if book else (145, 177)
+    if i in flags:
         rules.extend(["getWSP_eq", "getXSP_eq", "BitVec.reduceEq", "Bool.false_eq_true",
                       "↓reduceIte", "BitVec.reduceSetWidth", "BitVec.reduceNot"])
     if op in ("strW", "ldrW"):
@@ -181,18 +183,16 @@ def cpu(i, w, d):
     if op == "ubfm":
         yield "  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl"
         rules.extend(["masks", "BitVec.reduceToNat", "lsl2"])
-    if i == 253:
+    if i == 253 and not book:
         yield "  have fd := water.2"
         yield "  have ph : phase (pcAt 253) = 14 := by decide +kernel"
         yield "  simp only [pc, ph, live] at fd"
     if i == 293:
         yield "  have bound := water.1"
-    if op == "subsImmW" and i not in (145, 177):
+    if op == "subsImmW" and i not in flags:
         yield "  have ⟨_, _, eq, ac⟩ := cmpOnly h"
         yield "  cases ac"
         yield "  cases eq"
-        yield "  refine ⟨True.intro, ?_⟩"
-        yield from ("  " + line for line in advance(i, i+1))
         return
     yield "  simp only [" + ", ".join(rules) + "] at h"
     if op in ("bCond", "b"):
@@ -202,16 +202,30 @@ def cpu(i, w, d):
         if op == "bCond":
             yield "  split at h"
             yield "  · cases h"
-            yield "    refine ⟨True.intro, ?_⟩"
-            yield from ("    " + line for line in advance(i, target, True))
+            yield from edge(i, target, True, book, "    ")
             if i in (146, 150, 161, 178, 292):
                 yield f"  have untaken : ¬ conditionHolds {w % 16}#4 s.nzcv = true := ‹_›"
         else:
             yield "  cases h"
-            yield "  refine ⟨True.intro, ?_⟩"
-            yield from ("  " + line for line in advance(i, target, True))
+            yield from edge(i, target, True, book, "  ")
             return
     yield "  cases h"
+
+
+def edge(i, j, jump, book, indent):
+    if book:
+        from loop_state import advance_book
+        yield from (indent + line for line in advance_book(i, j, jump))
+    else:
+        yield indent + "refine ⟨True.intro, ?_⟩"
+        yield from (indent + line for line in advance(i, j, jump))
+
+
+def cpu(i, w, d):
+    yield from execute(i, w, d)
+    op = d.split()[0][1:]
+    if op == "b":
+        return
     if op in ("ldrW", "strW"):
         yield "  refine ⟨?_, ?_⟩"
         if i in (255, 256, 258, 260, 296, 302, 304, 321):
