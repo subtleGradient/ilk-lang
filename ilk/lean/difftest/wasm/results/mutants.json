@@ -1,0 +1,557 @@
+{
+ "mutants": 37,
+ "caught": 37,
+ "results": [
+  {
+   "mutant": "i32 shift uses a 64-bit mask",
+   "caught": true,
+   "how": "460 cases differ",
+   "first": {
+    "id": "binop-14",
+    "case": 64,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.shl"
+    ]
+   }
+  },
+  {
+   "mutant": "shr_s shifts in zeros",
+   "caught": true,
+   "how": "816 cases differ",
+   "first": {
+    "id": "binop-39",
+    "case": 3196,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i64.shr_s"
+    ]
+   }
+  },
+  {
+   "mutant": "div_u by zero gives 0",
+   "caught": true,
+   "how": "71 cases differ",
+   "first": {
+    "id": "binop-31",
+    "case": 0,
+    "why": "trap",
+    "subjects": [
+     "i64.div_u"
+    ]
+   }
+  },
+  {
+   "mutant": "lt_s compares unsigned",
+   "caught": true,
+   "how": "1674 cases differ",
+   "first": {
+    "id": "binop-18",
+    "case": 35,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.lt_s"
+    ]
+   }
+  },
+  {
+   "mutant": "ge_u is strict",
+   "caught": true,
+   "how": "72 cases differ",
+   "first": {
+    "id": "binop-51",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i64.ge_u"
+    ]
+   }
+  },
+  {
+   "mutant": "gt_s compares unsigned",
+   "caught": true,
+   "how": "1659 cases differ",
+   "first": {
+    "id": "binop-20",
+    "case": 35,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.gt_s"
+    ]
+   }
+  },
+  {
+   "mutant": "le_u is strict",
+   "caught": true,
+   "how": "71 cases differ",
+   "first": {
+    "id": "binop-49",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i64.le_u"
+    ]
+   }
+  },
+  {
+   "mutant": "clz of 0 is 0",
+   "caught": true,
+   "how": "1 cases differ",
+   "first": {
+    "id": "unop-1",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.clz"
+    ]
+   }
+  },
+  {
+   "mutant": "ctz counts from 1",
+   "caught": true,
+   "how": "242 cases differ",
+   "first": {
+    "id": "unop-2",
+    "case": 1,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.ctz"
+    ]
+   }
+  },
+  {
+   "mutant": "popcnt misses the top bit",
+   "caught": true,
+   "how": "99 cases differ",
+   "first": {
+    "id": "unop-3",
+    "case": 70,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.popcnt"
+    ]
+   }
+  },
+  {
+   "mutant": "extend_s zero-extends",
+   "caught": true,
+   "how": "88 cases differ",
+   "first": {
+    "id": "unop-7",
+    "case": 70,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i64.extend_i32_s"
+    ]
+   }
+  },
+  {
+   "mutant": "wrap keeps the high half",
+   "caught": true,
+   "how": "336 cases differ",
+   "first": {
+    "id": "unop-6",
+    "case": 1,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.wrap_i64"
+    ]
+   }
+  },
+  {
+   "mutant": "eqz inverted",
+   "caught": true,
+   "how": "243 cases differ",
+   "first": {
+    "id": "unop-4",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.eqz"
+    ]
+   }
+  },
+  {
+   "mutant": "load8_u reads two bytes",
+   "caught": true,
+   "how": "828 cases differ",
+   "first": {
+    "id": "load-61",
+    "case": 3,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.load8_u"
+    ]
+   }
+  },
+  {
+   "mutant": "store16 writes one byte",
+   "caught": true,
+   "how": "863 cases differ",
+   "first": {
+    "id": "store-65",
+    "case": 1,
+    "why": "window",
+    "subjects": [
+     "i32.store16"
+    ]
+   }
+  },
+  {
+   "mutant": "bounds off by one",
+   "caught": true,
+   "how": "58 cases differ",
+   "first": {
+    "id": "load-59",
+    "case": 11,
+    "why": "trap",
+    "subjects": [
+     "i32.load"
+    ]
+   }
+  },
+  {
+   "mutant": "effective address wraps at 2^32",
+   "caught": true,
+   "how": "486 cases differ",
+   "first": {
+    "id": "load-59",
+    "case": 3,
+    "why": "trap",
+    "subjects": [
+     "i32.load"
+    ]
+   }
+  },
+  {
+   "mutant": "memory.copy checks the destination only",
+   "caught": true,
+   "how": "12 cases differ",
+   "first": {
+    "id": "bulk-67",
+    "case": 12,
+    "why": "trap",
+    "subjects": [
+     "memory.copy"
+    ]
+   }
+  },
+  {
+   "mutant": "memory.fill leaves the last byte",
+   "caught": true,
+   "how": "54 cases differ",
+   "first": {
+    "id": "bulk-68",
+    "case": 1,
+    "why": "window",
+    "subjects": [
+     "memory.fill"
+    ]
+   }
+  },
+  {
+   "mutant": "memory.grow returns the new size",
+   "caught": true,
+   "how": "36 cases differ",
+   "first": {
+    "id": "grow-66",
+    "case": 1,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "memory.grow",
+     "memory.size"
+    ]
+   }
+  },
+  {
+   "mutant": "memory.grow refuses reaching the maximum",
+   "caught": true,
+   "how": "21 cases differ",
+   "first": {
+    "id": "grow-66",
+    "case": 9,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "memory.grow",
+     "memory.size"
+    ]
+   }
+  },
+  {
+   "mutant": "select inverted",
+   "caught": true,
+   "how": "165 cases differ",
+   "first": {
+    "id": "select-57",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "select"
+    ]
+   }
+  },
+  {
+   "mutant": "br_table's default is label 0",
+   "caught": true,
+   "how": "209 cases differ",
+   "first": {
+    "id": "control-78",
+    "case": 0,
+    "why": "trap",
+    "subjects": [
+     "block",
+     "br",
+     "br_if",
+     "br_table",
+     "call",
+     "else",
+     "end",
+     "i32.const",
+     "if",
+     "local.get",
+     "local.set",
+     "loop",
+     "return",
+     "select"
+    ]
+   }
+  },
+  {
+   "mutant": "a branch drops its values",
+   "caught": true,
+   "how": "362 cases differ",
+   "first": {
+    "id": "control-69",
+    "case": 1,
+    "why": "trap",
+    "subjects": [
+     "block",
+     "br",
+     "br_if",
+     "br_table",
+     "call",
+     "else",
+     "end",
+     "i32.const",
+     "if",
+     "local.get",
+     "local.set",
+     "loop",
+     "return",
+     "select"
+    ]
+   }
+  },
+  {
+   "mutant": "a loop's label continues after it",
+   "caught": true,
+   "how": "59 cases differ",
+   "first": {
+    "id": "control-69",
+    "case": 0,
+    "why": "trap",
+    "subjects": [
+     "block",
+     "br",
+     "br_if",
+     "br_table",
+     "call",
+     "else",
+     "end",
+     "i32.const",
+     "if",
+     "local.get",
+     "local.set",
+     "loop",
+     "return",
+     "select"
+    ]
+   }
+  },
+  {
+   "mutant": "an if without else runs its end when false",
+   "caught": true,
+   "how": "48 cases differ",
+   "first": {
+    "id": "control-69",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "block",
+     "br",
+     "br_if",
+     "br_table",
+     "call",
+     "else",
+     "end",
+     "i32.const",
+     "if",
+     "local.get",
+     "local.set",
+     "loop",
+     "return",
+     "select"
+    ]
+   }
+  },
+  {
+   "mutant": "call takes the arguments reversed",
+   "caught": true,
+   "how": "2 cases differ",
+   "first": {
+    "id": "control-69",
+    "case": 4,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "block",
+     "br",
+     "br_if",
+     "br_table",
+     "call",
+     "else",
+     "end",
+     "i32.const",
+     "if",
+     "local.get",
+     "local.set",
+     "loop",
+     "return",
+     "select"
+    ]
+   }
+  },
+  {
+   "mutant": "results last first",
+   "caught": true,
+   "how": "16 cases differ",
+   "first": {
+    "id": "const-53",
+    "case": 0,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.const"
+    ]
+   }
+  },
+  {
+   "mutant": "global.set is lost",
+   "caught": true,
+   "how": "448 cases differ",
+   "first": {
+    "id": "globals-56",
+    "case": 8,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "global.get",
+     "global.set"
+    ]
+   }
+  },
+  {
+   "mutant": "negative i32.const read as 0",
+   "caught": true,
+   "how": "42 cases differ",
+   "first": {
+    "id": "const-53",
+    "case": 4,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i32.const"
+    ]
+   }
+  },
+  {
+   "mutant": "LEB128's unused bits not checked",
+   "caught": true,
+   "how": "decode parity",
+   "body": "2080808080100b",
+   "decoded": "local.get 4294967296; end"
+  },
+  {
+   "mutant": "signed lanes compared unsigned",
+   "caught": true,
+   "how": "2064 cases differ",
+   "first": {
+    "id": "simd-101",
+    "case": 0,
+    "why": "window",
+    "subjects": [
+     "i8x16.lt_s",
+     "v128.load",
+     "v128.store"
+    ]
+   }
+  },
+  {
+   "mutant": "true lane is one",
+   "caught": true,
+   "how": "1884 cases differ",
+   "first": {
+    "id": "simd-100",
+    "case": 0,
+    "why": "window",
+    "subjects": [
+     "i8x16.eq",
+     "v128.load",
+     "v128.store"
+    ]
+   }
+  },
+  {
+   "mutant": "bitmask reverses lanes",
+   "caught": true,
+   "how": "1360 cases differ",
+   "first": {
+    "id": "simd-106",
+    "case": 259,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "i8x16.bitmask",
+     "v128.load"
+    ]
+   }
+  },
+  {
+   "mutant": "float equality compares bits",
+   "caught": true,
+   "how": "2 cases differ",
+   "first": {
+    "id": "float-114",
+    "case": 389,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "f64.eq",
+     "f64.reinterpret_i64"
+    ]
+   }
+  },
+  {
+   "mutant": "trunc loses negative zero",
+   "caught": true,
+   "how": "30 cases differ",
+   "first": {
+    "id": "float-111",
+    "case": 69,
+    "why": "results (wasmtime 51.0.0)",
+    "subjects": [
+     "f64.trunc",
+     "f64.reinterpret_i64"
+    ]
+   }
+  },
+  {
+   "mutant": "conversion traps at 2^63",
+   "caught": true,
+   "how": "17 cases differ",
+   "first": {
+    "id": "float-112",
+    "case": 45,
+    "why": "trap",
+    "subjects": [
+     "i64.trunc_f64_u",
+     "f64.reinterpret_i64"
+    ]
+   }
+  }
+ ]
+}

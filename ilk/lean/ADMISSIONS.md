@@ -427,3 +427,69 @@ shift is 0 whatever S is). `tick:slots` needed nothing new.
 - **Axioms reported:** none of its own; definitions only. `tick:render` and `tick:parse` proved with them report
   `propext` and `Quot.sound`; `bias` and `gather` re-proved on the new model report the same.
 - **Supersedes:** none (A-0001 and A-0011 stand; the table is now 43).
+
+## A-0014 2026-12-12 admit isa `flight:encode/wasm scalar, memory and control` (lib)
+
+`unreachable`, `block`, `loop`, `if`, `else`, `end`, `br`, `br_if`, `br_table`, `return`, `call`,
+`select` (untyped), `local.get`, `local.set`, `global.get`, `global.set`,
+`i32.load`, `i64.load`, `i32.load8_u`, `i32.load16_u`, `i32.store`, `i32.store8`, `i32.store16`,
+`memory.size`, `memory.grow`, `memory.copy`, `memory.fill`, `i32.const`, `i64.const`,
+`i32.clz`, `i32.ctz`, `i32.popcnt`, `i32.add`, `i32.sub`, `i32.mul`, `i32.and`, `i32.or`, `i32.shl`, `i32.shr_u`,
+`i64.add`, `i64.sub`, `i64.mul`, `i64.div_u`, `i64.and`, `i64.or`, `i64.shl`, `i64.shr_s`, `i64.shr_u`,
+`i32.eqz`, `i32.eq`, `i32.ne`, `i32.lt_s`, `i32.lt_u`, `i32.gt_s`, `i32.gt_u`, `i32.le_s`, `i32.ge_s`, `i32.ge_u`,
+`i64.eqz`, `i64.ne`, `i64.lt_s`, `i64.gt_u`, `i64.le_u`, `i64.ge_u`, `i32.wrap_i64`, `i64.extend_i32_s`, `i64.extend_i32_u`.
+
+- **Tier:** single, lane `lane/flight-wasm-model`. **Review:** none.
+- **Hardware diff test:** WebAssembly has no hardware target. For A-0014 through A-0016 the
+  [engine test](difftest/wasm/README.md) uses V8, SpiderMonkey, JavaScriptCore and Wasmtime on tosh.
+  `WASM_JOBS=6 ilk/lean/difftest/wasm/run.sh -n 100000`, job `d20261211-234440-b5c7b9`, December 11–12:
+  [5,480,546 calls](difftest/wasm/results/phase1.json), 525,161 traps, zero disagreements. The later
+  decoder fix rejects an unmatched `else`; no engine-valid body changes. All three groups also ran
+  [decoder parity](difftest/wasm/results/parity.json) and the [core suite](difftest/wasm/results/spec.json)
+  in `d20261212-095628-05b13d`. See the [mutant witnesses](difftest/wasm/results/mutants.json).
+- **Gate tests:** `python3 ilk/test_ilk.py` checks [the list](subset.toml) against the decoder and admissions.
+- **Need:** the [Flight encoder](../../proto/flight.ilk/impl/wasm/encode.ilk.wasm.htm) and its
+  [encode law](../../proto/flight.ilk/laws/encode.ilk.lean). **Pain:** all 14 functions end with `end`;
+  without these semantics the bytes cannot be related to a returned document.
+- **Fear:** the [model](IlkLean/Wasm/README.md) and module extraction enter the trusted base of a Wasm proof.
+  We assume engine consensus represents the spec. A shared bug, unvisited branch, wrong extraction or an
+  unobserved intermediate state could hide a false result. Assume valid bodies, sufficient call stack and
+  successful growth within the maximum. No validator or resource-exhaustion proof.
+- **Cheaper alternative tried:** the listing decoder supplies bytes and operands but cannot execute the law.
+- **Removal trigger:** a deterministic disagreement or loss of the last use; withdraw affected instructions.
+- **Axioms reported:** definitions only; no new axiom. **Supersedes:** none.
+
+## A-0015 2026-12-12 admit isa `flight:encode/wasm SIMD` (lib)
+
+`v128.load`, `v128.store`, `v128.const`, `i8x16.eq`, `i8x16.lt_s`, `i8x16.lt_u`, `i8x16.ge_u`,
+`v128.or`, `v128.any_true`, `i8x16.bitmask`.
+
+- **Tier:** single, lane `lane/flight-wasm-model`. **Review:** none.
+- **Hardware diff test:** tosh, December 12, `WASM_JOBS=3 ilk/lean/difftest/wasm/run.sh --phase 2`.
+  Engine outputs `d20261212-095538-d8beda`, expanded decoder replay `d20261212-095843-db6206`,
+  comparison `d20261212-100602-ac14f0` ([923,451 calls](difftest/wasm/results/phase2.json), zero disagreements).
+- **Need:** Flight's [string law](../../proto/flight.ilk/laws/string.ilk.lean). **Pain:** the encoder uses
+  three bitmasks and seven vector constants; omitting any used opcode rejects the containing function.
+- **Fear:** A-0014's engine consensus assumption plus lane order, signed comparisons and masks. Vectors
+  cross the test boundary through memory, so complementary load/store bugs could cancel.
+- **Cheaper alternative tried:** the scalar subset refused the vector functions. Scalarizing would change the bytes.
+- **Removal trigger:** any deterministic disagreement or the last use disappearing.
+- **Axioms reported:** definitions only; no new axiom. **Supersedes:** none.
+
+## A-0016 2026-12-12 admit isa `flight:encode/wasm binary64` (lib)
+
+`f64.const`, `f64.reinterpret_i64`, `f64.eq`, `f64.lt`, `f64.trunc`, `i64.trunc_f64_u`.
+
+- **Tier:** single, lane `lane/flight-wasm-model`. **Review:** none.
+- **Hardware diff test:** tosh, December 12, `WASM_JOBS=3 ilk/lean/difftest/wasm/run.sh --phase 3`.
+  Engine outputs `d20261212-095545-c06764`, expanded decoder replay and comparison `d20261212-095843-db6206`:
+  [523,554 calls](difftest/wasm/results/phase3.json), 47,554 traps, zero disagreements.
+- **Need:** Flight's [number law](../../proto/flight.ilk/laws/number.ilk.lean). **Pain:** the encoder uses
+  each of these six instructions once; the integer subset alone cannot decode that path.
+- **Fear:** A-0014's engine consensus assumption plus NaN nondeterminism. The model quiets the input
+  payload for truncation; a proof depending on that choice may not transfer. JS exposes NaN classification,
+  not reliable payloads. Wasmtime checks exact bits for constants and reinterprets, quiet NaNs for truncation.
+- **Cheaper alternative tried:** integer-only decoding refused the float bodies. Replacing them with bit
+  arithmetic would prove a different listing.
+- **Removal trigger:** any disagreement outside the spec's allowed results or loss of the last use.
+- **Axioms reported:** definitions only; no new axiom. **Supersedes:** none.

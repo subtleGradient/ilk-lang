@@ -612,6 +612,36 @@ class SubsetGate(unittest.TestCase):
         for enc in table:
             self.assertIn(f"`{enc}`", admissions, f"{enc} has no ADMISSIONS.md entry")
 
+    def test_wasm_decoder_list_is_exactly_the_admitted(self):
+        # The WebAssembly model decodes only what `admitted` (IlkLean/Wasm/Decode.lean) names, and that list must equal
+        # subset.toml [wasm], each name with an ADMISSIONS.md entry (its evidence: the engines' difftest, lean/difftest/wasm/).
+        import re
+        lean = Path(__file__).resolve().parent / "lean"
+        src = (lean / "IlkLean/Wasm/Decode.lean").read_text()
+        block = src[src.index("def admitted"):src.index("]", src.index("def admitted"))]
+        names = re.findall(r'"([a-z0-9_.]+)"', block)
+        self.assertEqual(sorted(names), sorted(self.subset["wasm"]["allowed"]))
+        self.assertEqual(len(names), len(set(names)))
+        arms = set(re.findall(r'ok(?:Idx|Mem)? "([a-z0-9_.]+)"', src))
+        self.assertLessEqual(set(names), arms, "an admitted name no decoder arm reads")
+        admissions = (lean / "ADMISSIONS.md").read_text()
+        for n in names:
+            self.assertIn(f"`{n}`", admissions, f"{n} has no ADMISSIONS.md entry")
+
+    def test_wasm_admissions_have_four_engine_evidence(self):
+        results = Path(__file__).resolve().parent / "lean/difftest/wasm/results"
+        covered = set()
+        for path in sorted(results.glob("phase[0-9].json")):
+            report = json.loads(path.read_text())
+            self.assertEqual(report["verdict"], "WASM DIFFTEST PASS", path)
+            self.assertEqual({s.split()[0] for s in report["engines"]},
+                             {"wasmtime", "v8", "spidermonkey", "javascriptcore"})
+            self.assertEqual(report["engine_comparisons"], 3 * report["cases"])
+            self.assertFalse(report["errors"] or report["short_coverage"] or
+                             report["first_engine_disagreements"] or report["first_model_disagreements"])
+            covered.update(n for n, count in report["coverage"].items() if count >= 100000)
+        self.assertEqual(covered, set(self.subset["wasm"]["allowed"]))
+
     def test_axiom_judgement(self):
         out = ("'a' does not depend on any axioms\n'b' depends on axioms: [propext, Quot.sound]\n"
                "'c' depends on axioms: [propext, Classical.choice]\n"
