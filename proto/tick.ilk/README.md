@@ -210,6 +210,12 @@ every age and every other parser word. At 284, `countClock` identifies a success
 and proves that every live generation's age advanced by one, with `got` and `served` unchanged.
 The slot scan has yet to apply that tick to waiting clients.
 
+`freshAllocation` starts at reachable word 253. The current generation has no reads, sends,
+hangup or ticks. The nine allocation instructions overwrite the old parser state and age,
+including when the same number was used before. `setupSurvives` shows that no setup fd
+becomes a client and that x20 is preserved. With x20 initially naming the timer, the
+eight-byte timer read is disjoint from all client reads.
+
 `generationIO` characterizes the first successful send and later sends. A whole header makes
 `served` true before word 202 sets mode 2. A positive read after the header or a short chunk
 can make `served` false while the client remains open. The [serving task](../../.tasks/task-tick-loop-serving.md)

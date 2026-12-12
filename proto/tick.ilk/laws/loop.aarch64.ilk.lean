@@ -115,7 +115,7 @@ def readArgs : Prop :=
 def timerArgs : Prop :=
   ∀ s : State, quietTo 4 (s.setPC (pcAt 270)) fun t =>
     atTrap t ∧ t.getX 8 = 63 ∧ t.getX 0 = s.getX 20#5 ∧ t.getX 1 = s.getX 27#5 + 1024#64 ∧
-    t.getX 2 = 8 ∧ t.mem = s.mem
+    t.getX 2 = 8 ∧ t.mem = s.mem ∧ t.getX 0 = t.getX 20#5
 
 def clockArgs : Prop :=
   ∀ s : State, quietTo 3 (s.setPC (pcAt 277)) fun t =>
@@ -738,3 +738,25 @@ def headerAtSend : Prop :=
       sendsTo f (connSteps tr f) = [] →
       (served (tr ++ [ev]) f = true ↔
         u.getX 0 = 449#64 ∧ verdictOf tr f = serve ∧ hungUp tr f = false)
+
+-- Every actual allocation, including reuse and a failed epoll ADD.
+def freshAllocation : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t → t.pc = pcAt 253 →
+    let f := (t.getX 14#5).toNat
+    let p := t.getX 26#5 + (t.getX 14#5 <<< 4)
+    isConn tr f = true ∧ got tr f = [] ∧ age tr f = 0 ∧
+    sendsTo f (connSteps tr f) = [] ∧ hungUp tr f = false ∧
+    Runs loopEnv (slotWrites p) 9 t fun u =>
+      u.pc = pcAt 262 ∧ slotMode u.mem f = 1 ∧ waitingAt u.mem tr f 0 ∧
+      ∀ g, g < 43064 → g ≠ f → ∀ off, off ≤ 12 → field u.mem g off = field t.mem g off
+
+-- In particular, a timer read cannot change a client's parser history,
+-- even when a stale client event is processed after a descriptor reuse.
+def setupSurvives : Prop :=
+  ∀ ls ep tm n ws s tr t, (ls ++ [ep, tm]).Nodup → vacantStart s →
+    prefixRun ep n (ls ++ [ep, tm]) ws s tr t →
+    t.getX 20#5 = s.getX 20#5 ∧
+    (∀ f, f ∈ ls ++ [ep,tm] → f ∈ openAfter (ls ++ [ep,tm]) tr ∧ isConn tr f = false) ∧
+    ((s.getX 20#5).toNat = tm → t.pc = pcAt 274 →
+      request t = .read tm 8 ∧ ∀ f, f ∈ clients ls ep tm tr → f ≠ tm)

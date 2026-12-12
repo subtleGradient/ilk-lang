@@ -39,3 +39,30 @@ Derive these facts from the run. Leave scheduling and latency separate.
   of the live lists, and the one-tick age change with `served` and `got` unchanged. Both
   start at `vacantStart` with distinct setup fds; neither assumes the shape of the trace.
   The [route generator](../proto/tick.ilk/laws/loop_route.py) is outside the trusted base.
+- `b1977c2`, tosh, 75 draft laws through both gates. `parseDispatch` proves every first
+  return reaches the dispatch for its actual verdict: pending → 149, serve → 191, 404 → 206,
+  drop → 217. Its additional history conclusion is **conditional** on the packed entry
+  word representing the preceding bytes. `headerAtSend` proves the actual send bytes at
+  198 from `ready` plus the initial image payload at `0x400804`; for a live generation
+  with no previous sends, `served` after this send is equivalent to x0 = 449, a serving
+  verdict and no hangup. `ageTransition` checks words 302–306 from a waiting slot, x9 = 3
+  and x12 pointing at it: the age advances once, all other ages are framed, and the fifth
+  tick takes the close path. This is a local transfer, not yet the scan induction.
+  [Ledger](../proto/ledger.json) text `39c69184a922362c02ad32f16923e0d97b54d9225ca984a92b9420e3dd799946`.
+- Counterexamples to using open membership as a proxy for `served`: `transientService`
+  checks the trace after a late byte and after a 46-of-47-byte send. In both the fd is
+  still open and `served` is false. After the whole header send `served` is already true;
+  promotion is a later store. These are checked trace examples, not machine reachability
+  witnesses. No counterexample to the stable snapshot follows from them.
+- Tosh checked `freshAllocation` and `setupSurvives` (77 draft laws, subset and axiom
+  gates; [ledger](../proto/ledger.json) text
+  `3ce49769fd76dc8523259b602325a74c7f6e0bf95b45bd8bba1908f4c297d58c`). From every
+  reachable word 253 the generation is live, with no bytes, sends, hangup or ticks, even
+  on reuse or failed ADD. Nine instructions install a waiting slot with the right packed
+  state and age, framing the other slots. Every close targets a current client. Setup
+  descriptors stay open and never become clients. x20 survives, so if it initially holds
+  `tm`, the read at 274 cannot be a client read. The renderer writes x20 internally;
+  use its proved return ABI, **not** a static no-write assertion. No new trusted code,
+  semantic assumptions, axiom admissions or ratification. On x86 tosh the native listing
+  gate for the three AArch64 callees is skipped; the separate [ELF binding](../proto/tick.ilk/laws/loop_words.py)
+  still checks the shipped words.
