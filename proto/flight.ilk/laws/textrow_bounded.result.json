@@ -1,0 +1,33 @@
+{
+ "kind": "bounded",
+ "cell": "flight:textrow/aarch64",
+ "platform": "linux-aarch64",
+ "cell_hash": "3be5e40204677b2d",
+ "domain": "A: every length 1000..1100 and 3000..3100 of six fillings (all 'a'; all 80; F0 9F 98 80 repeated; E2 82 AC repeated; C3 A9 repeated; 'a' with ED A0 80 in the middle); B: for lengths 1024, 1025, 3071, 3072, ED then A0, BF, 9F or C0 at every position; C: the 4-byte filling at every length 2040..2060 with an 'a' at every position 0..15; D: 20 000 splitmix64 strings (seed 2026121103) of length 1000..3200. The string against an unmapped page above, then below; law: _flight_law.h law_textrow",
+ "cases": 54316,
+ "parts": {
+  "A": "1212",
+  "B": "32768",
+  "C": "336",
+  "D": "20000",
+  "seconds": "2.4"
+ },
+ "seconds": 4.0,
+ "port_check_cases": 14,
+ "mutants": {},
+ "built_on": "gold 7.3.0-11-1-ARCH aarch64",
+ "ran_on": "renegade 6.18.43-current-rockchip64 aarch64; CPU part\t: 0xd03",
+ "build": "cc -O2 -static (the harness and the listing's words), copied over",
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.1.1 20260430",
+  "as": "GNU assembler (GNU Binutils) 2.46.0",
+  "glslc": "2026.4",
+  "kernel": "7.3.0-11-1-ARCH",
+  "host": "j313 t8103 arm-platform aarch64",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.32.0",
+  "ilk.py": "cdaf93f6380a3b40"
+ }
+}

@@ -7320,7 +7320,20 @@
    ],
    "fails": [],
    "checked": "2026-12-11 23:23",
-   "toolchain": "86d9e425224a"
+   "toolchain": "86d9e425224a",
+   "bounded": {
+    "status": "pass",
+    "hash": "77101a5fa56de2a8",
+    "check": {
+     "version": "81a84a38471e",
+     "harness": "4bd335d5ac37ac3d"
+    },
+    "domain": "each with dollar 0 and 1: A: every string of 0, 1 or 2 bytes; B: every 3-byte string over 32 bytes that matter (00 01 08 09 0A 0C 0D 1F 20 22 24 2F 5C 61 7F 80 9F A0 BF C0 C2 DF E0 E2 ED EE EF F0 F4 F5 FE FF); C: every byte at every position of a run of 'a' of every length 1..48; D: ED x y at every position of a run of 'a' of every length 14..40, x in {80 9F A0 BF C0}, y in {80 BF 22 0A}; E: 300 000 splitmix64 strings (seed 2026121102) of length 0..300. String and output each against an unmapped page above, then below; law: _flight_law.h law_quote",
+    "count": 714197,
+    "artifact": "proto/flight.ilk/laws/quote_bounded.result.json",
+    "artifact_sha256": "4c3df8ae3023f030",
+    "checked": "2026-12-11 23:41"
+   }
   },
   "flight:textrow/aarch64@linux-aarch64": {
    "status": "pass",
@@ -7337,7 +7350,20 @@
    ],
    "fails": [],
    "checked": "2026-12-11 23:23",
-   "toolchain": "86d9e425224a"
+   "toolchain": "86d9e425224a",
+   "bounded": {
+    "status": "pass",
+    "hash": "3be5e40204677b2d",
+    "check": {
+     "version": "81a84a38471e",
+     "harness": "3eb1236d685eb381"
+    },
+    "domain": "A: every length 1000..1100 and 3000..3100 of six fillings (all 'a'; all 80; F0 9F 98 80 repeated; E2 82 AC repeated; C3 A9 repeated; 'a' with ED A0 80 in the middle); B: for lengths 1024, 1025, 3071, 3072, ED then A0, BF, 9F or C0 at every position; C: the 4-byte filling at every length 2040..2060 with an 'a' at every position 0..15; D: 20 000 splitmix64 strings (seed 2026121103) of length 1000..3200. The string against an unmapped page above, then below; law: _flight_law.h law_textrow",
+    "count": 54316,
+    "artifact": "proto/flight.ilk/laws/textrow_bounded.result.json",
+    "artifact_sha256": "f392db51fb523866",
+    "checked": "2026-12-11 23:41"
+   }
   },
   "flight:encode/aarch64@linux-aarch64": {
    "status": "pass",
