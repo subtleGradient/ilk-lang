@@ -30,6 +30,7 @@ for N in $STEPS; do
     ( sleep $(python3 -c "print($N / $RATE + 3.7)"); $SSH "python3 ~/tickbase/tickprof.py $SPID $((WINDOW - 1))" > $O/$LABEL-$N.prof 2>&1 ) & PROFP=$!
   fi
   LINKIF=$(ip -o addr | awk -v h="${RHOST%.*}." 'index($4, h) == 1 {print $2; exit}')
+  $SSH "grep -E '^(Slab|SUnreclaim|MemAvailable):' /proc/meminfo" > $O/$LABEL-$N.mem0   # the kernel's memory before the clients
   TX0=$(cat /sys/class/net/$LINKIF/statistics/tx_packets); RX0=$($SSH 'cat /sys/class/net/end0/statistics/rx_packets')
   taskset -c $GEN_CPU $O/loadgen ${GEN_ARGS:-} -H $RHOST -p $PORTS $SRC_ARGS -O $OFFV -n $N -r $RATE -d $WINDOW -w 3 -c $GEN_CPU > $O/$LABEL-$N.out 2>$O/$LABEL-$N.err; rc=$?
   [ -n "${PROF:-}" ] && wait $PROFP

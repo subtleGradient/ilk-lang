@@ -64,6 +64,10 @@ def freqs():
     return out
 
 
+def slab_kb():
+    return {l.split(":")[0]: int(l.split()[1]) for l in open("/proc/meminfo") if l.split(":")[0] in ("Slab", "SUnreclaim", "MemAvailable")}
+
+
 def sockstat():
     d = {}
     for line in open("/proc/net/sockstat"):
@@ -156,6 +160,7 @@ def main():
         "cpu_irq": {c: round(v[5], 3) for c, v in per.items()}, "cpu_softirq": {c: round(v[6], 3) for c, v in per.items()},
         "qdisc_delta_packets_drops_overlimits": qd or q1.get("error"),
         "tcp_delta": {k: n1[k] - n0[k] for k in n1},
+        "meminfo_kb": slab_kb(),
         "tcp_inuse": ss.get("TCP", {}).get("inuse"), "tcp_mem_kb": ss.get("TCP", {}).get("mem", 0) * PAGE // 1024,
     }))
 

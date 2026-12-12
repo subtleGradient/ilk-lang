@@ -17,8 +17,8 @@
 <ilk-region name="bss" access="rw">0x10000000 1060864</ilk-region>
 mov x27, #0x10000000
 add x26, x27, #2, lsl #12
-<ilk-note>RLIMIT_NOFILE = N + 64 = 65600, so every fd accept4 returns indexes a slot</ilk-note>
-mov x9, #0x10000
+<ilk-note>RLIMIT_NOFILE = cap + 64 = 43064, so every fd accept4 returns indexes a slot</ilk-note>
+mov x9, #43000
 add x9, x9, #64
 str x9, [x27, #1184]
 str x9, [x27, #1192]
@@ -280,8 +280,9 @@ mov x8, #242
 svc #0
 cmp w0, #0
 b.lt L6
-<ilk-note>one too many (N open already), or a fd past the slots (RLIMIT_NOFILE rules that out): close at once</ilk-note>
-mov x17, #0x10000
+<ilk-note>one too many (the cap open already), or a fd past cap + 64 (RLIMIT_NOFILE rules that out): close at once.</ilk-note>
+<ilk-note>The cap, 43 000, is what one A53 loop sends to within one period (task-tick-renegade: LoopLaw 43000 exact; N stays 65 536)</ilk-note>
+mov x17, #43000
 cmp x24, x17
 b.cs L12
 add x9, x17, #64

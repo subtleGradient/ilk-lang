@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """variants: the speed experiments of task-tick-renegade as named edits to the committed program listing, each built
-by `ilk elf` into bench/out/tick-<name> (test tooling; nothing here is the server). An edit is (old lines, new lines),
+by `ilk elf` into bench/out/tick-<name> (test tooling; nothing here is the server). The edits apply to the program as
+it was at BASE (master 73996f4, the first AArch64 server, `v0`), read from git, so they stay reproducible after the kept
+design changed the listing; `final` is the committed listing itself. An edit is (old lines, new lines),
 matched on whole lines once, as bounded.mutate does; a variant is a list of edits applied in order, and may name a base
 variant. The design kept is folded into demo/tick.linux.ilk.a64.htm and its variant left here for the record.
 
@@ -116,7 +118,8 @@ K3 = [("cmp w28, #4\nb.eq parent\n", "cmp w28, #3\nb.eq parent\n"), ("cmp w12, #
 # one loop capped at 45 000 clients: what one A53 loop can reach in a period at ~18.75 us each (the law's N is 65 536)
 CAP45 = [("mov x17, #0x10000\n", "mov x17, #45000\n")]
 
-VARIANTS = {"v0cap45": CAP45, "v0": [], "k4": K4, "k4pin": K4 + PIN, "k2": K4 + K2, "v0pin3": V0PIN3, "k2pin": K4 + K2 + pin_from(2),
+BASE = "73996f4"
+VARIANTS = {"final": [], "v0cap45": CAP45, "v0": [], "k4": K4, "k4pin": K4 + PIN, "k2": K4 + K2, "v0pin3": V0PIN3, "k2pin": K4 + K2 + pin_from(2),
             "k3pin": K4 + K3 + pin_from(1)}
 
 
@@ -137,7 +140,9 @@ def build(name):
         (tmp / "demo").mkdir()
         (tmp / "impl").symlink_to(PKG / "impl")
         prog = tmp / "demo" / "tick.linux.ilk.a64.htm"
-        prog.write_text(apply((PKG / "demo" / prog.name).read_text(), VARIANTS[name]))
+        base = (PKG / "demo" / prog.name).read_text() if name == "final" else subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{BASE}:proto/tick.ilk/demo/{prog.name}"], capture_output=True, text=True, check=True).stdout
+        prog.write_text(apply(base, VARIANTS[name]))
         subprocess.run([sys.executable, str(ROOT / "ilk" / "ilk.py"), "fmt", str(prog)], check=True, stdout=subprocess.DEVNULL)
         shutil.copy(prog, out / f"tick-{name}.linux.ilk.a64.htm")
         data = elf.build(prog, out / f"tick-{name}")
