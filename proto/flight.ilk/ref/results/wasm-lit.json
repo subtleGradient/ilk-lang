@@ -10,9 +10,9 @@
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
     "proto/flight.ilk/ref/wasm/prove.py": "da1280cb044fba14b486ff07490a98bffda1dddd55f038a96ef257be01184b11",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
-    "proto/flight.ilk/ref/wasm/Next.lean": "466ccb4514bb1c55e041228a868613f9179aae33cd2dffda7dbd50ad3bb4b167",
+    "proto/flight.ilk/ref/wasm/Next.lean": "163fcde904873ecd67bbe3ce91c35b14b94ce451de7f7e21b267996e4a13eefa",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
-    "proto/flight.ilk/ref/wasm/Flat.lean": "3fa6ab491d4e576b5c941e2395810c41df29c728743820c3dc6328ccb464e632",
+    "proto/flight.ilk/ref/wasm/Flat.lean": "0fe677aaf5fedbab6ebff134952570524bf0197e86aadd7a2cdc57424fccf107",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -133,7 +133,9 @@
     "'Flat.cut' depends on axioms: [propext, Quot.sound]",
     "'Flat.subtract' depends on axioms: [propext, Quot.sound]",
     "'Flat.decrement' depends on axioms: [propext, Quot.sound]",
-    "'Flat.counterRead' depends on axioms: [propext, Quot.sound]"
+    "'Flat.counterRead' depends on axioms: [propext, Quot.sound]",
+    "'Flat.fetch' depends on axioms: [propext, Quot.sound]",
+    "'Flat.reserve' depends on axioms: [propext, Quot.sound]"
   ],
   "array_mutant": {
     "sha256": "89aec67f009e83c245c7ab1ea6fd20be51064ca360f58828fe3b96f7413ba2eb",

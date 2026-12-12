@@ -156,4 +156,94 @@ theorem counterRead (mem : Mem) (r : Word) :
     Nat.reducePow, ite_eq_left a, ite_eq_left b, ite_eq_left c, ite_eq_left d, BitVec.toNat_ofNat]
   omega
 
+def ptr (i : Word) := (65552 : Word) + (i <<< 4)
+def field (mem : Mem) (i : Word) := BitVec.ofNat 32 (readBytes mem ((ptr i).toNat + 4) 4)
+def tag (mem : Mem) (i : Word) := BitVec.ofNat 32 (readBytes mem (ptr i).toNat 1)
+def fetched (mem : Mem) (i : Word) (t : Tail) (k : Key) : Tail :=
+  (ptr i,(pick k).1,field mem i,t.2.2.2.1,t.2.2.2.2.1,t.2.2.2.2.2)
+def reading (s : State) (pos i : Word) (t : Tail) (pc : Nat) (st : List Val) :=
+  atPC s pos (i+1) (ptr i,t.2) pc outer st
+
+theorem fetch (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
+    (t : Tail) (k : Key) (more : i.toNat < (total l).toNat)
+    (space : (ptr i).toNat + 8 ≤ l.1 * 65536) (value : tag mem i = (pick k).1) :
+    Steps (Resume.code m d) 20 (again l mem saved 1 pos i t)
+      (atPC (world l mem saved 1) pos (i+1) (fetched mem i t k) 137) := by
+  have cmp : ∀ s : State, Steps (Resume.code m d) 1
+      (atPC s pos i t 120 outer [.i32 0]) (atPC s pos i t 121) := by
+    refine fun s => ?_
+    refine single rfl
+  have enter : Steps (Resume.code m d) 3 (again l mem saved 1 pos i t)
+      (atPC (world l mem saved 1) pos i t 120 outer [.i32 0]) := by
+    have h : Steps (Resume.code m d) 3 (again l mem saved 1 pos i t)
+        (atPC (world l mem saved 1) pos i t 120 outer
+          [.i32 (boolI32 (decide (i.toNat ≥ (total l).toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [decide_eq_false (Nat.not_le_of_gt more)] at h
+    refine h
+  have addr : ∀ s : State, s = world l mem saved 1 →
+      Steps (Resume.code m d) 11 (atPC s pos i t 121) (reading s pos i t 132 [.i32 (ptr i)]) := by
+    refine fun s h => ?_
+    cases h
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have load : step (Resume.code m d) (reading (world l mem saved 1) pos i t 132 [.i32 (ptr i)]) =
+      if inBounds (world l mem saved 1) (ptr i).toNat 1 then
+        Outcome.next (reading (world l mem saved 1) pos i t 133 [.i32 (tag mem i)]) []
+      else .trap "out of bounds load" := rfl
+  have ok : inBounds (world l mem saved 1) (ptr i).toNat 1 = true :=
+    decide_eq_true (by omega : (ptr i).toNat + 1 ≤ l.1 * 65536)
+  have firstLoad := Eq.trans load (ite_eq_left ok)
+  simp only [value] at firstLoad
+  have mid : ∀ s : State, Steps (Resume.code m d) 2 (reading s pos i t 133 [.i32 (pick k).1])
+      (reading s pos i (t.1,(pick k).1,t.2.2) 135 [.i32 (ptr i)]) := by
+    refine fun s => ?_
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have loadA : step (Resume.code m d)
+      (reading (world l mem saved 1) pos i (t.1,(pick k).1,t.2.2) 135 [.i32 (ptr i)]) =
+      if inBounds (world l mem saved 1) ((ptr i).toNat + 4) 4 then
+        Outcome.next (reading (world l mem saved 1) pos i (t.1,(pick k).1,t.2.2) 136 [.i32 (field mem i)]) []
+      else .trap "out of bounds load" := rfl
+  have fitsA : inBounds (world l mem saved 1) ((ptr i).toNat + 4) 4 = true := decide_eq_true space
+  refine chain (chain (chain enter (cmp _)) (addr _ rfl))
+    (chain (chain (single firstLoad) (mid _)) (chain (single (Eq.trans loadA (ite_eq_left fitsA))) (single rfl)))
+
+def item (p : Word) (k : Key) (u : Word) (t : Tail) : Tail :=
+  (p,(pick k).1,u,t.2.2.2)
+
+theorem reserve (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i p u : Word)
+    (t : Tail) (k : Key) (room : pos.toNat + 120 ≤ (cap l).toNat) :
+    Steps (Resume.code m d) 30
+      (atPC (world l mem saved 1) pos i (item p k u t) 137)
+      (atPC (world l mem saved 1) pos i (item p k u t) 154) := by
+  have h : Steps (Resume.code m d) 28
+      (atPC (world l mem saved 1) pos i (item p k u t) 137)
+      (checking (world l mem saved 1) ⟨5,154,.i32 pos :: .i32 i :: locals (item p k u t),outer,0,1⟩
+        pos 11 0 [.i32 (testCap pos (cap l))] []) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine Next.reserve m Resume.prep Resume.beginFn Resume.address d (world l mem saved 1)
+      pos (cap l) (.i32 i) (.i32 p) (.i32 t.2.2.2.1) (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2)
+      u k f log 1
+  have wide : ((cap l).setWidth 64).toNat = (cap l).toNat := by
+    simp only [BitVec.toNat_setWidth]
+    omega
+  have hit : testCap pos (cap l) = 1 := by
+    simp only [testCap, irel, targetNat, wide, decide_eq_true room]
+    refine rfl
+  simp only [hit] at h
+  have ret : Steps (Resume.code m d) 2
+      (checking (world l mem saved 1) ⟨5,154,.i32 pos :: .i32 i :: locals (item p k u t),outer,0,1⟩
+        pos 11 0 [.i32 1] [])
+      (atPC (world l mem saved 1) pos i (item p k u t) 154) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  refine chain h ret
+
 end Flat

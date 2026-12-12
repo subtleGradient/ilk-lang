@@ -160,10 +160,10 @@ theorem literal (m : Module) (a b c d : Func) (s : State) (pos : Word)
 -- Root case: sp = 0. Keep all unrelated globals and locals symbolic.
 abbrev Wide := BitVec 64
 
-def env (s : State) (cap : Word) : State :=
+def env (s : State) (cap : Word) (depth : Word := 0) : State :=
   { clean s with globals := [s.globals[0]?.getD (.i32 0), s.globals[1]?.getD (.i32 0),
     s.globals[2]?.getD (.i32 0), s.globals[3]?.getD (.i32 0), s.globals[4]?.getD (.i32 0),
-    s.globals[5]?.getD (.i32 0), s.globals[6]?.getD (.i32 0), .i32 0,
+    s.globals[5]?.getD (.i32 0), s.globals[6]?.getD (.i32 0), .i32 depth,
     s.globals[8]?.getD (.i32 0), .i32 cap, s.globals[10]?.getD (.i32 0)] }
 
 def target (pos : Word) : Wide := pos.setWidth 64 + 104 + 16
@@ -182,10 +182,10 @@ def testCap (pos cap : Word) := boolI32 (irel .leU (target pos) (cap.setWidth 64
 def testSize (pos : Word) (pages : Nat) := boolI32 (irel .gtU (target pos) (capacity pages))
 
 theorem reserve (m : Module) (a b c d : Func) (s : State) (pos cap : Word)
-    (i p v w z : Val) (u : Word) (k : Bool × Bool) (fuel : Nat) (log : List Store) :
+    (i p v w z : Val) (u : Word) (k : Bool × Bool) (fuel : Nat) (log : List Store) (depth : Word := 0) :
     runGo (program m a b c d) (fuel + 28)
-      { env s cap with frames := [frame 137 pos (pick k).1 i p (.i32 u) v w z outer] } log =
-    runGo (program m a b c d) fuel (checking (env s cap)
+      { env s cap depth with frames := [frame 137 pos (pick k).1 i p (.i32 u) v w z outer] } log =
+    runGo (program m a b c d) fuel (checking (env s cap depth)
       (frame 154 pos (pick k).1 i p (.i32 u) v w z outer) pos 11 0 [.i32 (testCap pos cap)] [])
       (pad log 28) := by
   cases k with
