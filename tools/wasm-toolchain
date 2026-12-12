@@ -16,6 +16,9 @@ PINS=(
   "wasi-sdk 35.0 https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz 92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72"
   "jsshell 162.0 https://archive.mozilla.org/pub/firefox/releases/162.0/jsshell/jsshell-linux-x86_64.zip 54b20bfc52a41ef85f4da963c93fdbbed20502be863ede8b92b2b9f12ffddf66"
 )
+WASMTIME_PY="wasmtime==51.0.0 --hash=sha256:cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c"
+# Wasmtime (Cranelift), the engine that is not a browser's: its Python embedding, the PyPI wheel above (manylinux x86-64),
+# in a venv of its own at $ILK_WASM/wasmtime-py-51.0.0 (pip --require-hashes). The WebAssembly model's difftest drives it.
 # The engines besides: Node (V8) and Chromium are the host's; JavaScriptCore is WebKitGTK's shell (/usr/lib/webkit2gtk-4.1/jsc
 # on tosh); SpiderMonkey is Mozilla's jsshell above (the `js` binary of Firefox 162.0, sha256 from that release's SHA256SUMS).
 
@@ -42,11 +45,18 @@ case "${1:-}" in
       [ "$(echo "$inner" | wc -l)" = 1 ] && [ -d "$inner" ] && mv "$inner" "$dest" || mv "$tmp/x" "$dest"
       rm -rf "$tmp"
       echo "$name $ver: installed, sha256 $sha"
-    done ;;
+    done
+    if [ ! -x "$ROOT/wasmtime-py-51.0.0/bin/python" ]; then
+      python3 -m venv "$ROOT/wasmtime-py-51.0.0"
+      echo "$WASMTIME_PY" > "$ROOT/wasmtime-py-51.0.0/requirements.txt"
+      "$ROOT/wasmtime-py-51.0.0/bin/pip" install -q --require-hashes -r "$ROOT/wasmtime-py-51.0.0/requirements.txt"
+      echo "wasmtime-py 51.0.0: installed"
+    else echo "wasmtime-py 51.0.0: present"; fi ;;
   env) echo "export PATH=\"$(bins)\$PATH\"" ;;
   versions)
     export PATH="$(bins)$PATH"
     wasm-tools --version; echo "wabt $(wat2wasm --version)"; wasm-opt --version; clang --version | head -1
+    echo "wasmtime: $("$ROOT/wasmtime-py-51.0.0/bin/python" -c 'import wasmtime; print(wasmtime.__version__)' 2>&1)"
     echo "spidermonkey: $(js --version 2>&1 | head -1)"; echo "node $(node --version)"; chromium --version 2>/dev/null || true ;;
   *) sed -n 2,9p "$0"; exit 2 ;;
 esac

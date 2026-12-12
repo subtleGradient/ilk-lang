@@ -12,3 +12,7 @@ root = "A64Diff"
 [[lean_exe]]
 name = "fmuldiff"
 root = "FmulDiff"
+
+[[lean_exe]]
+name = "wasmdiff"
+root = "WasmDiff"

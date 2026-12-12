@@ -283,11 +283,13 @@ def step (m : Module) (s : State) : Outcome :=
     | .vBitmask, .v128 x :: st' => go [.i32 (vbitmask x)] st'
     | _, _ => .invalid "operand types"
 
--- What a run comes to: the results, or a trap, or an invalid body, or out of fuel; and the stores it made, in order.
+-- What a run comes to: the results, or a trap, or an invalid body, or out of fuel, with the state then (a step that
+-- traps changes nothing, so a trap's state holds every store before it, as an engine's memory does); and the stores
+-- it made, in order.
 inductive RunResult where
   | done (results : List Val) (s : State)
-  | trap (why : String)
-  | invalid (why : String)
+  | trap (why : String) (s : State)             -- the state before the instruction that trapped: it changed nothing
+  | invalid (why : String) (s : State)
   | fuel (s : State)
 
 def runGo (m : Module) : Nat → State → List Store → RunResult × List Store
@@ -296,14 +298,14 @@ def runGo (m : Module) : Nat → State → List Store → RunResult × List Stor
     match step m s with
     | .next s' st => runGo m k s' (log ++ st)
     | .done vs s' => (.done vs s', log)
-    | .trap w => (.trap w, log)
-    | .invalid w => (.invalid w, log)
+    | .trap w => (.trap w s, log)
+    | .invalid w => (.invalid w s, log)
 
 -- Invoke function g with arguments `args` (first argument first) on globals, memory and size `s0` gives (4.5.5),
 -- for at most `fuel` steps.
 def invoke (m : Module) (g : Nat) (args : List Val) (s0 : State) (fuel : Nat) : RunResult × List Store :=
   match m.funcs[g]? with
-  | none => (.invalid "no function", [])
+  | none => (.invalid "no function" s0, [])
   | some fn =>
     runGo m fuel { s0 with stack := [],
                            frames := [{ func := g, pc := 0, locals := args ++ fn.locals.map ValTy.zero, labels := [],
