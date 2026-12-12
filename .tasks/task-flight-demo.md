@@ -17,8 +17,7 @@ What it needs beyond today's subset, each as laws first (progressively):
 - **Both directions:** each side encodes and decodes. React's reply format (`ReactFlightReplyServer`) is the anchor for the return path; say where the
   demo goes beyond React, for example remote references to live objects and calls on them, and give those their own laws.
 - **Lifetimes:** when a remote reference is released, and what happens to pending holes when a link drops.
-- **Transport:** WebRTC data channels and/or a link over the tailnet ("tailcat" in the request; confirm with the user whether that is Tailscale or a tool
-  by that name). Peers must be authenticated: exposing "anything to anywhere" means only to peers the user trusts. Say how.
+- **Transport:** WebRTC data channels and/or tailcat, a real tool by Tailscale (user, 2026-12-11), over the tailnet. Pin the version used. Peers must be authenticated: exposing "anything to anywhere" means only to peers the user trusts. Say how.
 
 The machine-code encoder does the encoding wherever it can; say which parts stay in JavaScript and why. Show it working between two different runtimes
 (for example Node on tosh and a browser, or Bun on cake and Node on renegade).
