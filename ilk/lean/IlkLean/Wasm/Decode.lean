@@ -227,6 +227,7 @@ def resolveGo (n : Nat) : Nat → Nat → List Nat → List Instr → Option (Li
         match is[o]? with
         | some (.if_ bt 0 _) => resolveGo n fuel (i + 1) stack (is.set o (.if_ bt i 0))
         | _ => none
+      | some (.else_ _), [] => none                          -- an else outside every block (found by decode_parity.py)
       | some .end_, [] => if i + 1 = n then some is else none
       | some .end_, o :: rest =>
         match is[o]? with
