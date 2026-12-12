@@ -768,23 +768,29 @@ class ContinuumCascadeEngine:
             vl4 += we * ((sl_ss ** k) * p_ss + (sl_pn ** k) * p_pn)
         ul4_d = np.sum((4 * np.pi * (rc ** 2) * dr * rd)[None, :, None] * vl4 *
                        (0.5 * w_mu)[None, None, :], axis=(1, 2))
-        vx3 = r1_mu * (np.interp(d12, self.rf, v2x, right=0.0) + vl4)
+        vx_nuc = r1_mu * (np.interp(d12, self.rf, v2x, right=0.0) + vl4)
 
         vc_rf = self.gm_f @ self.sog["VCoul_erf"]
-        sg_c3 = ie["coul_3b"] * self._sfold(rc, rc, rd, 2.0 * (g5f @ self.fits["s_pn"]) +
-                                            0.5 * (2.0 - px) * (g5f @ self.fits["s_pp"]))
+        sg_c3 = ie["coul_3b"] * self._sfold(
+            rc, rc, rd, 2.0 * (g5f @ self.fits["s_pn"]) +
+            pss * 0.5 * (2.0 - px) * (g5f @ self.fits["s_pp"])
+        )
         vcf = self._sfold(rc, rc, rd, vc_rf) / nc
         zc = 2.0 * na_c
-        spv = (0.5 * (1.0 - 0.5 * px) * (g5f @ self.fits["s_pp"]) if is_p
+        spv = ((1.0 - 0.5 * px) * (g5f @ self.fits["s_pp"]) if is_p
                else (g5f @ self.fits["s_pn"]))
-        npp = 0.5 * (zc - 1) * (zc - 2) if is_p else 0.5 * zc * (zc - 1.5)
+        npp = 0.5 * (zc - 1) * (zc - 2) if (is_p and is_hole) else 0.5 * zc * (zc - 1.5)
         vc3s = ie["coul_3b"] * npp * self._sfold(rc, rc, (rd / nc) * vcf, spv)
         if is_p:
-            sc12 = 1.0 + 0.5 * (sg_c3[:, None] + sg_c3[None, :])
-            vx3 = vx3 - r1_mu * sc12[:, :, None] * np.interp(d12, self.rf, vc_rf, right=0.0)
-            vcd = zc * (1.0 + sg_c3) * vcf + vc3s
+            vc_d12 = np.interp(d12, self.rf, vc_rf, right=0.0)
+            g_deb = (R_E_HORIZON ** 2) / (d12 ** 2 + R_E_HORIZON ** 2)
+            vc_eff = (1.0 + 0.5 * g_deb * np.interp(m12, rc, sg_c3, right=0.0)) * vc_d12
+            w_sph = (4.0 * np.pi * (rc ** 2) * dr * (rd / nc))[None, :, None]
+            vcd_el = zc * np.sum(w_sph * vc_eff * (0.5 * w_mu)[None, None, :], axis=(1, 2))
+            vx_coul = -r1_mu * vc_eff
         else:
-            vcd = vc3s
+            vcd_el = np.zeros(ng)
+            vx_coul = np.zeros_like(vx_nuc)
         w_tau = 0.75 + (1.0 / 3.0) * (0.25 - 1.0 / (4.0 * na_c))
         dtp = np.zeros(ng) if is_hole else -w_tau * self._sfold(rc, rc, td / ((1 + sgr) ** 2), s1q)
 
@@ -838,20 +844,22 @@ class ContinuumCascadeEngine:
                 psm, wl = np.eye(ng) - (uo @ uo.T), 1e4 * (uo @ uo.T)
             else:
                 psm, wl = np.eye(ng), 0.0
-            kvx = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx3 @ pw)
+            kvx_n = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx_nuc @ pw)
+            kvx_c = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx_coul @ pw)
             for jt in ([0.5] if ell == 0 else [ell + 0.5, ell - 0.5]):
                 lsv = 0.5 * (jt * (jt + 1.0) - ell * (ell + 1.0) - 0.75)
                 top = hk0 + np.diag(hb * ft * ell * (ell + 1.0) / (rc ** 2))
-                vop = np.diag(u2d + ul4_d + dtp + vcd - 3 * HB2_2M0 * (-dldr / rc) * lsv) + kvx
+                vop_n = np.diag(u2d + ul4_d + dtp + vc3s - 3 * HB2_2M0 * (-dldr / rc) * lsv) + kvx_n
+                vop_c = np.diag(vcd_el) + kvx_c
                 if partial_occ is not None and (ell, jt) in partial_occ:
                     evk, vck = eigh(ko)
                     neig = np.ones(ng)
                     neig[-1] = 1.0 - partial_occ[(ell, jt)]
                     nh = (vck * np.sqrt(neig)[None, :]) @ vck.T
                     nih = (vck / np.sqrt(neig)[None, :]) @ vck.T
-                    heff = 0.5 * (nih @ top @ nh + nh @ top @ nih) + nh @ vop @ nh
+                    heff = 0.5 * (nih @ top @ nh + nh @ top @ nih) + nh @ vop_n @ nh + vop_c
                 else:
-                    heff = top + vop
+                    heff = top + vop_n + vop_c
                 hp = 0.5 * ((psm @ heff @ psm + wl) + (psm @ heff @ psm + wl).T)
                 ev, vec = eigh(hp)
                 u = vec[:, 0]
@@ -1017,6 +1025,21 @@ class ContinuumCascadeEngine:
         o17 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False)
         ca41 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False)
         sc41 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True)
+        n13 = self._solve_schur_hf_saito(
+            rc_qp, pts_12, 3, e12, {0: 1, 1: 0}, True, False, {(1, 0.5): 0.22}
+        )
+        n15 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False, True)
+        o15 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, True, True)
+        f17 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, True)
+        k39 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False, True)
+        ca39 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True, True)
+        self.mirror_dec = [
+            ("A=13 (13N - 13C) [0p_1/2 open-shell]", n13[(1, 0.5)][0] - c13[(1, 0.5)][0], 3.003),
+            ("A=15 (15O - 15N) [0p_1/2^-1 hole]   ", o15[(1, 0.5)][0] - n15[(1, 0.5)][0], 3.536),
+            ("A=17 (17F - 17O) [0d_5/2 particle]  ", f17[(2, 2.5)][0] - o17[(2, 2.5)][0], 3.542),
+            ("A=39 (39Ca - 39K)[0d_3/2^-1 hole]   ", ca39[(2, 1.5)][0] - k39[(2, 1.5)][0], 7.314),
+            ("A=41 (41Sc - 41Ca)[0f_7/2 particle] ", sc41[(3, 3.5)][0] - ca41[(3, 3.5)][0], 7.278),
+        ]
 
         ep_13c, _, u13c, sgn12, *_ = c13[(1, 0.5)]
         ep_17o, _, u17o, sgn16, *_ = o17[(2, 2.5)]
@@ -1311,6 +1334,11 @@ def main():
         pct = 100.0 * (eg - ex) / ex
         print(f"     {lbl} : {eg:7.1f} / {ex:7.1f} keV ({pct:+6.2f}%) | {escape_str(eg)}")
 
+    print("\n  1B. Mirror Coulomb Displacement Ledger (AMT + Deborah-Screened 3B Anti-Screening):")
+    print("     " + "-" * 94)
+    for mlbl, dmod, dexp in eng.mirror_dec:
+        mpct = 100.0 * (dmod - dexp) / dexp
+        print(f"     {mlbl} : {dmod:6.3f} / {dexp:6.3f} MeV ({mpct:+6.2f}%)")
     gae7 = GA_GV_MOD / np.sqrt(1.0 + 0.165)
     w_pre7 = ((GF_CONT ** 2) * (M_E ** 5) / (2 * np.pi ** 3)) * (O_NP_MOD ** 2) * 0.96
     g7_gs = w_pre7 * (1.0 + (gae7 ** 2) * (5.0 / 3.0)) * electron_capture_phase_space(0.86189, 4)
