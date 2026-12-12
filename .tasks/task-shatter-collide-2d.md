@@ -2,7 +2,7 @@
 id: task-shatter-collide-2d
 level: low
 status: pending
-blocked_by: ["task-shatter-planar", "task-shatter-ensemble", "task-shatter-detect", "task-shatter-store", "task-shatter-razor-map", "task-shatter-prereg", "task-shatter-closure", "task-shatter-planar-audit", "task-amtflow-no-fudge"]
+blocked_by: ["task-shatter-planar", "task-shatter-ensemble", "task-shatter-detect", "task-shatter-store", "task-shatter-razor-map", "task-shatter-prereg", "task-shatter-closure", "task-shatter-planar-audit", "task-amtflow-no-fudge", "task-shatter-opening"]
 ---
 
 # Evidence in 2D: razors E1 to E7
