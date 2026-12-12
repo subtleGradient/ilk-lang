@@ -27,6 +27,6 @@ then composes these against the package laws and checks freshness and rejection 
 - Replay on tosh: `Next.traverseRoot` on decoded bytes, 41 audited theorems across caller and leaf,
   only `propext` and `Quot.sound`. Byte 890 changed null to true in Node with the same output length;
   Lean rejected `Next.enter`. The original leaf control also failed at `Lit.witness` as required.
-- The fixed-root segment is conditional on the pass-1 entry state. Continue with
-  [yield and resumption](task-flight-wasm-prove-resume.md), then generalize to nonzero depth,
+- [Yield and resumption](task-flight-wasm-prove-resume.md) now establishes entry and exhaustion
+  for fresh canonical fixed roots with no heap. Generalize to nonzero depth, other arena sizes,
   arbitrary valid node indices, text scanning, escaping, hex and number formatting. No encoder label.
