@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """mclist: machine-code listings (<col>.ilk.<isa>.htm), words <-> text, exactly. Stdlib only; Python 3.11+ (tomllib).
 
+The extension names the isa: <name>.ilk.a64.htm (below) or <name>.ilk.wasm.htm (a WebAssembly module in the text format; its
+convention is ilk/mc/wasm.py's docstring, and it shares the header, elements, errors and commands here).
+
 Design: proto/notes/ilk-mc-listing-design.md. The encoding table is ilk/mc/a64.toml (one table, two interpreters: this
 file and the viewer ilk-mc.js; no per-instruction code here). To write a listing, read AUTHORING.md
 beside this file, start from this and run `ilk fmt FILE`:

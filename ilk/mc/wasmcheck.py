@@ -65,7 +65,7 @@ function wasiRun(bytes, out) {
 }
 """
 FAILS = []
-KNOWN = set()               # limits of a tool, seen and set aside
+KNOWN = __import__("collections").Counter()     # limits of a tool, seen and set aside: how often
 
 
 def run(cmd, **kw):
@@ -126,8 +126,8 @@ def normalize_print(text):
 
 def agree_print(part, b, td, name="p"):
     if any(f.v[2] == 12 for f in wasm.decode(b).of("custom")):
-        KNOWN.add("wasm-tools print names a custom section after the data count section `(after <the section before>)`, "
-                  "which wasm-tools parse puts elsewhere; the listing writes `(before code)`: such modules are not compared in print")
+        KNOWN.update(("wasm-tools print names a custom section after the data count section `(after <the section before>)`, "
+                  "which wasm-tools parse puts elsewhere; the listing writes `(before code)`: such modules are not compared in print",))
         return True
     p = Path(td) / f"{name}.wasm"
     p.write_bytes(b)
@@ -195,13 +195,13 @@ def agree_parse(part, b, td, want=None, name="t"):
     text = body_text(b)
     for tool, got in tool_bytes(text, td, name).items():
         if tool == "wat2wasm" and placed_early(b):
-            KNOWN.add("WABT 1.0.42 puts every custom section last, whatever its place says, and refuses `(before first)` and "
-                      "`(after func)`: its bytes are not compared for a module with a custom section before its last section")
+            KNOWN.update(("WABT 1.0.42 puts every custom section last, whatever its place says, and refuses `(before first)` and "
+                      "`(after func)`: its bytes are not compared for a module with a custom section before its last section",))
             continue
         if tool == "wat2wasm" and isinstance(got, bytes) and got != want and wabt_same(got, want):
-            KNOWN.add("WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, `block (type N)` as the short block "
+            KNOWN.update(("WABT 1.0.42 writes a table index of 64 to 127 as a two-byte LEB128, `block (type N)` as the short block "
                       "type when type N has no params and at most one result, and no `else` when its branch is empty (wasm-tools "
-                      "writes what the text says): modules that differ only so are counted as agreeing")
+                      "writes what the text says): modules that differ only so are counted as agreeing",))
             continue
         if got != want:
             ok = False
@@ -402,8 +402,8 @@ def main(argv):
             rand(td, count)
         if "engines" in parts:
             engines(td)
-    for k in sorted(KNOWN):
-        print(f"known: {k}")
+    for k, n in sorted(KNOWN.items()):
+        print(f"known ({n} times): {k}")
     print(f"wasmcheck: {len(FAILS)} disagreement(s)")
     return 1 if FAILS else 0
 
