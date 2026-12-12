@@ -1,0 +1,809 @@
+{
+ "prereg_sha256": "f97b45ae8eeec8e8a16583ff7150d65eb0cfc9cfcbcb6cbd93d56cff6087b1dd",
+ "results": {
+  "SG": {
+   "N8192-dt0.02": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.003743673037927533,
+     "medium_dissipation_max": 0.0,
+     "kink_rest_trend_median": 0.01282665119226532,
+     "n_kink_tracks": 38,
+     "breather_rest_trend_median": 0.0015545636217441112,
+     "n_breather_tracks": 21,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 327,
+     "seed_spread": 0.01329908051882422,
+     "pass": true
+    },
+    "RR3": {
+     "E_kink": 7.942831488101974,
+     "E_anti": 15.081657814785103,
+     "dE": 0.8987760016534141,
+     "dw": 0.6587475295675419,
+     "n": [
+      309,
+      18
+     ],
+     "pass": false,
+     "mirror_runs": {
+      "n": 10,
+      "swapped_end_frac": 1.0,
+      "H0_equal": true
+     }
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 7.950296888295139,
+     "w_rest": 0.9972730139951279,
+     "n_rest": 327,
+     "breather_rest_ratio": 1.0011984143110748,
+     "bins": {
+      "0.3": {
+       "n": 708,
+       "source": "free",
+       "n_breathers": 25,
+       "width_ratio": 1.0042565598263973,
+       "energy_ratio": 1.0037200006827556,
+       "pass": true,
+       "period_ratio": 1.0039623621628802,
+       "period_pass": true
+      },
+      "0.6": {
+       "n": 92,
+       "source": "push",
+       "n_breathers": 0,
+       "width_ratio": 0.9952680003120189,
+       "energy_ratio": 0.9979057038645673,
+       "pass": true
+      },
+      "0.9": {
+       "n": 26,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 1.005161155417168,
+       "energy_ratio": 1.012672470408005,
+       "pass": true
+      }
+     },
+     "pass": true
+    },
+    "RR6a": {
+     "n": 149,
+     "dv_median": 0.00011269393089335944,
+     "dv_max": 0.011350435586447105,
+     "frac_over": 0.013422818791946308,
+     "pass": true
+    },
+    "RR6b": {
+     "ratios": {
+      "0.3": 1.0002930365465925
+     },
+     "pass": true
+    },
+    "RR7": {
+     "vg_max": 1.011046453977782,
+     "fore_aft_max_diff": 1.3322676295501878e-15,
+     "pass_": false
+    }
+   },
+   "N8192-dt0.01": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.0013373089043393217,
+     "medium_dissipation_max": 0.0,
+     "kink_rest_trend_median": 0.008363205788609235,
+     "n_kink_tracks": 45,
+     "breather_rest_trend_median": 0.0028036018005205636,
+     "n_breather_tracks": 21,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 411,
+     "seed_spread": 0.012722485229879026,
+     "pass": true
+    },
+    "RR3": {
+     "E_kink": 7.9643174261077085,
+     "E_anti": 7.9778627224454635,
+     "dE": 0.0017007479251583179,
+     "dw": 0.033412481340420574,
+     "n": [
+      325,
+      86
+     ],
+     "pass": false
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 7.967714624219536,
+     "w_rest": 0.9960320176013474,
+     "n_rest": 411,
+     "breather_rest_ratio": 1.001086260280577,
+     "bins": {
+      "0.3": {
+       "n": 846,
+       "source": "free",
+       "n_breathers": 19,
+       "width_ratio": 1.005646825835973,
+       "energy_ratio": 1.0018360751857267,
+       "pass": true,
+       "period_ratio": 1.004084248468478,
+       "period_pass": true
+      },
+      "0.6": {
+       "n": 39,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 0.9728028205516375,
+       "energy_ratio": 0.9772367579407276,
+       "pass": false
+      },
+      "0.9": {
+       "n": 26,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 1.0062712974231778,
+       "energy_ratio": 1.0106541092300312,
+       "pass": true
+      }
+     },
+     "pass": false
+    },
+    "RR6a": {
+     "n": 158,
+     "dv_median": 8.536782447600422e-05,
+     "dv_max": 0.005263470041430379,
+     "frac_over": 0.006329113924050633,
+     "pass": true
+    },
+    "RR6b": {
+     "ratios": {
+      "0.3": 1.0015562213727367
+     },
+     "pass": true
+    },
+    "RR7": {
+     "vg_max": 1.0012663551124374,
+     "fore_aft_max_diff": 8.215650382226158e-15,
+     "pass_": true
+    }
+   },
+   "N16384-dt0.01": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.0013376808113495955,
+     "medium_dissipation_max": 0.0,
+     "kink_rest_trend_median": 0.008240721772781503,
+     "n_kink_tracks": 45,
+     "breather_rest_trend_median": 0.0028216293148102226,
+     "n_breather_tracks": 21,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 423,
+     "seed_spread": 0.012753995181571567,
+     "pass": true
+    },
+    "RR3": {
+     "E_kink": 7.966594900988174,
+     "E_anti": 7.971945156579794,
+     "dE": 0.0006715862495979404,
+     "dw": 0.031173111855791864,
+     "n": [
+      324,
+      99
+     ],
+     "pass": false
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 7.967781422201087,
+     "w_rest": 0.9960223925398609,
+     "n_rest": 423,
+     "breather_rest_ratio": 1.0010791459454298,
+     "bins": {
+      "0.3": {
+       "n": 857,
+       "source": "free",
+       "n_breathers": 19,
+       "width_ratio": 1.0049627418722562,
+       "energy_ratio": 1.0019105797048735,
+       "pass": true,
+       "period_ratio": 1.0033811848353407,
+       "period_pass": true
+      },
+      "0.6": {
+       "n": 39,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 0.9728747104655031,
+       "energy_ratio": 0.9786783290725064,
+       "pass": false
+      },
+      "0.9": {
+       "n": 26,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 1.0062221304979224,
+       "energy_ratio": 1.0106402105518508,
+       "pass": true
+      }
+     },
+     "pass": false
+    },
+    "RR6a": {
+     "n": 162,
+     "dv_median": 9.315938649417932e-05,
+     "dv_max": 0.005265081163685806,
+     "frac_over": 0.006172839506172839,
+     "pass": true
+    },
+    "RR6b": {
+     "ratios": {
+      "0.3": 1.0015762275203268
+     },
+     "pass": true
+    },
+    "RR7": {
+     "vg_max": 1.0012663551124528,
+     "fore_aft_max_diff": 2.7755575615628914e-15,
+     "pass_": true
+    }
+   }
+  },
+  "B1": {
+   "N8192-dt0.02": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.0017479149563366745,
+     "medium_dissipation_max": 0.9093090473759974,
+     "kink_rest_trend_median": 0.021312340064572055,
+     "n_kink_tracks": 98,
+     "breather_rest_trend_median": 0.2902923213888747,
+     "n_breather_tracks": 3,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 6021,
+     "seed_spread": 0.006720706517268756,
+     "pass": true
+    },
+    "RR3": {
+     "E_kink": 7.990476491714797,
+     "E_anti": 7.979338193903876,
+     "dE": 0.0013939466341550237,
+     "dw": 0.00027233179154514996,
+     "n": [
+      2622,
+      3399
+     ],
+     "pass": true,
+     "mirror_runs": {
+      "n": 10,
+      "swapped_end_frac": 1.0,
+      "H0_equal": true
+     }
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 7.982666585662351,
+     "w_rest": 0.994544846631956,
+     "n_rest": 6021,
+     "breather_rest_ratio": 1.0025675870510273,
+     "bins": {
+      "0.3": {
+       "n": 44,
+       "source": "free",
+       "n_breathers": 1,
+       "width_ratio": 1.0103323929577361,
+       "energy_ratio": 0.9881629849191746,
+       "pass": true
+      },
+      "0.6": {
+       "n": 20,
+       "source": "push",
+       "n_breathers": 0,
+       "width_ratio": 0.9954263575066563,
+       "energy_ratio": 0.9918743328107127,
+       "pass": true
+      },
+      "0.9": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      }
+     },
+     "pass": null
+    },
+    "RR6a": {
+     "n": 232,
+     "dv_median": 0.022121305146628654,
+     "dv_max": 0.07130645701432897,
+     "frac_over": 1.0,
+     "pass": false
+    },
+    "RR6b": {
+     "pass": null,
+     "ratios": {}
+    },
+    "RR7": {
+     "vg_max": 1.0110464111296384,
+     "fore_aft_max_diff": 2.4424906541753444e-15,
+     "pass_": false
+    }
+   },
+   "N8192-dt0.01": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.00046573225359661984,
+     "medium_dissipation_max": 0.9093498288465512,
+     "kink_rest_trend_median": 0.0262076666915547,
+     "n_kink_tracks": 105,
+     "breather_rest_trend_median": 0.8387203962663833,
+     "n_breather_tracks": 1,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 6570,
+     "seed_spread": 0.005419534566129923,
+     "pass": true
+    },
+    "RR3": {
+     "E_kink": 7.990440391109761,
+     "E_anti": 7.980557250603653,
+     "dE": 0.0012368705631174554,
+     "dw": 0.0018252086765490842,
+     "n": [
+      2937,
+      3633
+     ],
+     "pass": true
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 7.983977441501333,
+     "w_rest": 0.9951017889599538,
+     "n_rest": 6570,
+     "breather_rest_ratio": 1.0026698737526483,
+     "bins": {
+      "0.3": {
+       "n": 43,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 1.001099485938529,
+       "energy_ratio": 0.9973167790038775,
+       "pass": true
+      },
+      "0.6": {
+       "n": 5,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 0.9714322466928745,
+       "energy_ratio": 0.9277068853827726,
+       "pass": false
+      },
+      "0.9": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      }
+     },
+     "pass": null
+    },
+    "RR6a": {
+     "n": 253,
+     "dv_median": 0.022412780452283607,
+     "dv_max": 0.06772879514736835,
+     "frac_over": 1.0,
+     "pass": false
+    },
+    "RR6b": {
+     "pass": null,
+     "ratios": {}
+    },
+    "RR7": {
+     "vg_max": 1.001266302496589,
+     "fore_aft_max_diff": 8.881784197001252e-16,
+     "pass_": true
+    }
+   },
+   "N16384-dt0.01": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.00046593370506108875,
+     "medium_dissipation_max": 0.9093498288470674,
+     "kink_rest_trend_median": 0.023807113684803517,
+     "n_kink_tracks": 105,
+     "breather_rest_trend_median": 0.5604355229383903,
+     "n_breather_tracks": 1,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 6570,
+     "seed_spread": 0.005478959189331265,
+     "pass": true
+    },
+    "RR3": {
+     "E_kink": 7.990341098400385,
+     "E_anti": 7.980650929244852,
+     "dE": 0.0012127353558751247,
+     "dw": 0.0016731216898089709,
+     "n": [
+      2936,
+      3634
+     ],
+     "pass": true
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 7.983963524135384,
+     "w_rest": 0.9951448035641342,
+     "n_rest": 6570,
+     "breather_rest_ratio": 1.0025531402155716,
+     "bins": {
+      "0.3": {
+       "n": 43,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 1.0009945773267954,
+       "energy_ratio": 0.9972523093342596,
+       "pass": true
+      },
+      "0.6": {
+       "n": 5,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 0.9719600826838187,
+       "energy_ratio": 0.9285116552130486,
+       "pass": false
+      },
+      "0.9": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      }
+     },
+     "pass": null
+    },
+    "RR6a": {
+     "n": 253,
+     "dv_median": 0.02241283135040878,
+     "dv_max": 0.06772847715642233,
+     "frac_over": 1.0,
+     "pass": false
+    },
+    "RR6b": {
+     "pass": null,
+     "ratios": {}
+    },
+    "RR7": {
+     "vg_max": 1.0012663024965471,
+     "fore_aft_max_diff": 1.1102230246251565e-15,
+     "pass_": true
+    }
+   }
+  },
+  "B2": {
+   "N8192-dt0.02": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.0006862264499267117,
+     "medium_dissipation_max": 0.0,
+     "kink_rest_trend_median": 0.008077000887685877,
+     "n_kink_tracks": 9,
+     "breather_rest_trend_median": 0.007836249102656656,
+     "n_breather_tracks": 3,
+     "pass": true
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 110,
+     "seed_spread": 0.10556751557233696,
+     "pass": false
+    },
+    "RR3": {
+     "E_kink": 8.267715456422568,
+     "E_anti": 8.054078484674575,
+     "dE": 0.02583990376471348,
+     "dw": 0.027676492720624793,
+     "n": [
+      93,
+      17
+     ],
+     "pass": false,
+     "mirror_runs": {
+      "n": 10,
+      "swapped_end_frac": 1.0,
+      "H0_equal": true
+     }
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 8.250022017208046,
+     "w_rest": 1.086791669440447,
+     "n_rest": 110,
+     "breather_rest_ratio": 0.9831316283086798,
+     "bins": {
+      "0.3": {
+       "n": 5,
+       "source": "free",
+       "n_breathers": 6,
+       "width_ratio": 1.0574984759998096,
+       "energy_ratio": 1.031544374833383,
+       "pass": false,
+       "period_ratio": 0.9486469169837224,
+       "period_pass": false
+      },
+      "0.6": {
+       "n": 8,
+       "source": "free",
+       "n_breathers": 0,
+       "width_ratio": 1.035780863543439,
+       "energy_ratio": 0.9394275571282393,
+       "pass": false
+      },
+      "0.9": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      }
+     },
+     "pass": null
+    },
+    "RR6a": {
+     "n": 13,
+     "dv_median": 0.0001598594554824695,
+     "dv_max": 0.0009167845198935209,
+     "frac_over": 0.0,
+     "pass": true
+    },
+    "RR6b": {
+     "ratios": {
+      "0.3": 1.114744018103371
+     },
+     "pass": false
+    },
+    "RR7": {
+     "vg_max": 13.269336202888846,
+     "fore_aft_max_diff": 0.001855991316631389,
+     "pass_": false
+    }
+   },
+   "N8192-dt0.01": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.00016496819014997827,
+     "medium_dissipation_max": 0.0,
+     "kink_rest_trend_median": 0.012348356235012918,
+     "n_kink_tracks": 8,
+     "breather_rest_trend_median": 0.005697698054539846,
+     "n_breather_tracks": 2,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 177,
+     "seed_spread": 0.10400257890052264,
+     "pass": false
+    },
+    "RR3": {
+     "E_kink": 8.544741017690738,
+     "E_anti": 8.332709219327262,
+     "dE": 0.024814303666371273,
+     "dw": 0.032044084593753054,
+     "n": [
+      125,
+      52
+     ],
+     "pass": false
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 8.503615061956047,
+     "w_rest": 1.0991392224169838,
+     "n_rest": 177,
+     "breather_rest_ratio": null,
+     "bins": {
+      "0.3": {
+       "n": 6,
+       "source": "free",
+       "n_breathers": 1,
+       "width_ratio": 1.00722810424807,
+       "energy_ratio": 0.9854743065072337,
+       "pass": true
+      },
+      "0.6": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      },
+      "0.9": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      }
+     },
+     "pass": null
+    },
+    "RR6a": {
+     "n": 16,
+     "dv_median": 0.00039025662550575685,
+     "dv_max": 0.0022234761782760626,
+     "frac_over": 0.0,
+     "pass": true
+    },
+    "RR6b": {
+     "pass": null,
+     "ratios": {}
+    },
+    "RR7": {
+     "vg_max": 13.269406820740453,
+     "fore_aft_max_diff": 0.0018695758688753727,
+     "pass_": false
+    }
+   },
+   "N16384-dt0.01": {
+    "runs": 40,
+    "RR1": {
+     "books_residual_max": 0.00016449880558804352,
+     "medium_dissipation_max": 0.0,
+     "kink_rest_trend_median": 0.012271640314096971,
+     "n_kink_tracks": 8,
+     "breather_rest_trend_median": 0.005636170285933525,
+     "n_breather_tracks": 2,
+     "pass": false
+    },
+    "RR2": {
+     "charges": [
+      -1,
+      1
+     ],
+     "all_unit": true,
+     "n_rest": 177,
+     "seed_spread": 0.10365924489322352,
+     "pass": false
+    },
+    "RR3": {
+     "E_kink": 8.545333188921392,
+     "E_anti": 8.332536802365052,
+     "dE": 0.024902058451298302,
+     "dw": 0.03222093701055137,
+     "n": [
+      125,
+      52
+     ],
+     "pass": false
+    },
+    "RR4": {
+     "net_zero_every_frame": true,
+     "pair_frac_min": 1.0,
+     "pass": true
+    },
+    "RR5": {
+     "E_rest": 8.501410331222568,
+     "w_rest": 1.099145222076123,
+     "n_rest": 177,
+     "breather_rest_ratio": null,
+     "bins": {
+      "0.3": {
+       "n": 6,
+       "source": "free",
+       "n_breathers": 1,
+       "width_ratio": 1.0071677854531662,
+       "energy_ratio": 0.9856883023199727,
+       "pass": true
+      },
+      "0.6": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      },
+      "0.9": {
+       "n": 0,
+       "source": "push",
+       "n_breathers": 0,
+       "pass": null
+      }
+     },
+     "pass": null
+    },
+    "RR6a": {
+     "n": 16,
+     "dv_median": 0.00039017390922941805,
+     "dv_max": 0.00222353103007078,
+     "frac_over": 0.0,
+     "pass": true
+    },
+    "RR6b": {
+     "pass": null,
+     "ratios": {}
+    },
+    "RR7": {
+     "vg_max": 13.268942037623377,
+     "fore_aft_max_diff": 0.0009347918326962912,
+     "pass_": false
+    }
+   }
+  }
+ }
+}

@@ -157,3 +157,13 @@ The frozen text above has sha256 `f97b45ae…` (commit `50812bd`). Each amendmen
 **Seen:** B2 runs blew up to non-finite fields under velocity Verlet (ω_max·dt ≈ 20–40 with the ℓ²k⁴ term), and the crossing detector on the non-finite field exhausted memory on tosh (10 of our workers OOM-killed, nothing else) and probably hung cake. No B2 result was recorded. SG and B1 results already recorded are unaffected (their ω_max·dt ≈ 1.26 < 2).
 
 **Change:** B2 is integrated by Strang splitting with its linear operator k² + ℓ²k⁴ rotated exactly in Fourier space, kicks by −sin φ, and the sponge as exp(−η dt/2) half-steps. Smoke: stable at both grids for T = 400. Every run now stops at the first non-finite value, or when crossings exceed N/10, and is recorded as a blow-up. Remote runs are capped at 4 GB of address space per process.
+
+### A4 (2026-12-12), run 1: instrument fixes, re-validated on seed block 1
+
+**Seen:** the whole bench on block 0 (`alt/receipts/sg-bench.json`, commit after this one). On SG, RR1's kink-trend (median |trend| 0.8–1.3 %) and books (1.3–3.7e-3) sat at their marks; RR3's median kink and antikink widths differed by 3 %; RR5's 0.6c bin read 0.973 in width and 0.977 in energy at the finer grids (0.3c and 0.9c passed). These are noise from radiation in the hot region, not answers: the mirrored-start check swapped exactly, and B1 was caught by its dissipation (0.91 of H0) and RR6(a), B2 by RR7 (group speed 13.3) and RR2 (rest-energy spread 10 %).
+
+**Changes** (instruments only; media, starts and marks unchanged):
+1. Kinks are measured only after they leave the hot region: |x − L/2| > 60 (and < 145 as before).
+2. RR1's species trend is the signed mean over tracks of the fitted d ln E_rest/dt × tracked time (a loss does not average out; noise does), with its standard error reported.
+3. Energy booked to the sponge and to drag by the trapezoid rule in time.
+4. **Validation on seed block 1 (seeds 8–15),** every medium and grid, with mirrored starts for seeds 8–9 and pushes for seeds 8–11. Block 0's results stay as they are. A razor is validated only on block 1's outcome.

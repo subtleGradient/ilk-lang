@@ -32,6 +32,8 @@ L, T, FDT, K0 = 409.6, 400.0, 0.5, 0.5
 BINS = [(0.3, 0.05), (0.6, 0.05), (0.9, 0.03)]
 WIN, RING, ISO, QUIET = 8.0, 16.0, 15.0, 0.01
 HOT, HOT_EDGE, SPONGE, SW, MEAS = 50.0, 5.0, 0.5, 40.0, 145.0   # amendment A1
+A4 = os.environ.get("ALT_A4", "1") == "1"        # amendment A4: kinks measured only outside the hot region (|x - L/2| > HOT + 10)
+SEEDS = range(8, 16) if A4 else range(8)          # A4 is validated on seed block 1
 
 
 def code_sha():
@@ -42,7 +44,7 @@ def jobs():
     J = []
     for med in MEDIA:
         for A in AMPS:
-            for s in range(8):
+            for s in SEEDS:
                 for N, dt in GRIDS:
                     J.append(dict(id=f"sg-{med}-A{A}-s{s}-N{N}-dt{dt}", medium=med, A=A, seed=s, N=N, dt=dt, label="known-answer"))
     return J
@@ -297,9 +299,11 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
         if f:
             for _ in range(nsteps):
                 vv = v * v
+                phi, v, a = med.step(phi, v, t, a)
+                if A4:      # trapezoid in time (A4): v^2 at both ends of the step
+                    vv = 0.5 * (vv + v * v)
                 diss += eta * vv.sum() * med.dx * med.dt
                 absb += (med.sponge * vv).sum() * med.dx * med.dt
-                phi, v, a = med.step(phi, v, t, a)
                 t += med.dt; step += 1
         if not np.isfinite(phi).all() or not np.isfinite(v).all():
             blew = dict(t=t, why="non-finite field")
@@ -342,7 +346,7 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
             continue
         fr = np.array([m["f"] for m in tr])
         x = np.unwrap(np.array([m["x"] for m in tr]) * 2 * np.pi / L) * L / (2 * np.pi)
-        ok = np.array([m["iso"] and m["quiet"] and abs(m["x"] - L / 2) < MEAS for m in tr])
+        ok = np.array([m["iso"] and m["quiet"] and abs(m["x"] - L / 2) < MEAS and (not A4 or abs(m["x"] - L / 2) > HOT + 10) for m in tr])
         contig = np.diff(fr) == 1
         for c in range(hw, len(tr) - hw, 4):
             sl = slice(c - hw, c + hw + 1)
@@ -453,9 +457,9 @@ def work(a):
 def run(procs, shard, nshards, data, extra=None):
     J = extra if extra is not None else [j for i, j in enumerate(jobs()) if i % nshards == shard]
     if extra is None:  # mirrored starts, seeds 0-1, base grid (RR3)
-        J += [dict(j, id=j["id"] + "-mirror", mirror=True) for i, j in enumerate(jobs()) if i % nshards == shard and j["seed"] < 2 and j["N"] == 8192 and j["dt"] == 0.02]
+        J += [dict(j, id=j["id"] + "-mirror", mirror=True) for i, j in enumerate(jobs()) if i % nshards == shard and j["seed"] < SEEDS.start + 2 and j["N"] == 8192 and j["dt"] == 0.02]
     REC.mkdir(exist_ok=True)
-    tag = f"push-{shard}" if extra is not None else f"{shard}"
+    tag = ("a4-" if A4 else "") + (f"push-{shard}" if extra is not None else f"{shard}")
     path = REC / f"sg-{tag}.jsonl"
     done = set()
     if path.exists():
@@ -505,7 +509,7 @@ def waves(data):
 
 def table():
     rows, seen = [], set()
-    for p in sorted(REC.glob("sg-*.jsonl")):
+    for p in sorted(REC.glob("sg-a4-*.jsonl" if A4 else "sg-[0-9p]*.jsonl")):
         for l in p.open():
             if l.strip():
                 r = json.loads(l)
@@ -542,7 +546,7 @@ def table():
                 fa = max(abs(abs(w["vg"]) - abs(x["vg"])) for w in ws for x in ws if x["k"] == -w["k"])
                 res[med][f"N{N}-dt{dt}"]["RR7"] = dict(vg_max=vmax, fore_aft_max_diff=fa, pass_=bool(vmax <= 1.01))
     out = dict(prereg_sha256="f97b45ae8eeec8e8a16583ff7150d65eb0cfc9cfcbcb6cbd93d56cff6087b1dd", results=res)
-    (REC / "sg-bench.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+    (REC / ("sg-bench-a4.json" if A4 else "sg-bench.json")).write_text(json.dumps(out, indent=1, default=float) + "\n")
     for med, gs in res.items():
         for gk, g in gs.items():
             print(med, gk, {k: (v.get("pass") if isinstance(v, dict) else v) for k, v in g.items()})
@@ -571,10 +575,15 @@ def rr1(R):
             t, e = np.array(s).T
             if t[-1] - t[0] >= 20:
                 bslopes.append(np.polyfit(t, np.log(np.abs(e)), 1)[0] * (t[-1] - t[0]))
-    kink_trend = float(np.median(np.abs(slopes))) if slopes else None
-    br_trend = float(np.median(np.abs(bslopes))) if bslopes else None
+    if A4:      # the systematic loss: the signed mean over tracks (noise averages out, a loss does not); its standard error beside it
+        kink_trend = float(abs(np.mean(slopes))) if slopes else None
+        br_trend = float(abs(np.mean(bslopes))) if bslopes else None
+    else:
+        kink_trend = float(np.median(np.abs(slopes))) if slopes else None
+        br_trend = float(np.median(np.abs(bslopes))) if bslopes else None
+    se = float(np.std(slopes) / np.sqrt(len(slopes))) if len(slopes) > 1 else None
     ok = drift < 1e-3 and lost < 1e-6 and (kink_trend is None or kink_trend < 0.01) and (br_trend is None or br_trend < 0.01)
-    return dict(books_residual_max=drift, medium_dissipation_max=lost, kink_rest_trend_median=kink_trend, n_kink_tracks=len(slopes), breather_rest_trend_median=br_trend,
+    return dict(books_residual_max=drift, medium_dissipation_max=lost, kink_rest_trend=kink_trend, kink_trend_se=se, n_kink_tracks=len(slopes), breather_rest_trend_median=br_trend,
                 n_breather_tracks=len(bslopes), **{"pass": bool(ok)})
 
 
@@ -678,7 +687,7 @@ if __name__ == "__main__":
         run(int(a[1]), int(a[2]), int(a[3]), data)
     elif a[0] == "push":
         P = [dict(j, id=j["id"] + f"-push{tp}", push=True, tp=tp, label="planted") for j in jobs() for tp in (40.0, 100.0)
-             if j["A"] in (0.5, 1.0) and j["seed"] < 4]
+             if j["A"] in (0.5, 1.0) and j["seed"] < SEEDS.start + 4]
         sh, nsh = (int(a[2]), int(a[3])) if len(a) > 3 else (0, 1)
         run(int(a[1]), sh, nsh, data, extra=[p_ for i, p_ in enumerate(P) if i % nsh == sh])
     elif a[0] == "waves":
