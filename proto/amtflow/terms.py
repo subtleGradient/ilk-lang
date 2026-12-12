@@ -48,9 +48,13 @@ class Throttle(S.Term):
             # alpha_s^2 < 0 the law has no real value: unresolved, not a floor.
             cm = float(c.min())
             if cm < 0:
+                i = int(c.argmin())                    # c is [B, N, N, N]: where the offending quantity is smallest
+                ix = [int(q) for q in torch.unravel_index(torch.tensor(i), c.shape)]
+                chi = float(w2.flatten()[i] / (w2.flatten()[i] + self.wc * self.wc)) if self.wc else None
                 raise Unresolved("alpha_s^2 < 0: his compliance law has no real value (flow beyond the wall-speed bound)",
-                                 alpha_s2_min=cm, volume_fraction=float((c < 0).float().mean()), reading="M2a" if self.reading == 0 else "M2b",
-                                 source="tex CM l.199, PP l.155")
+                                 quantity="alpha_s^2", value_min=cm, cell_index=ix, cell_fraction_negative=float((c < 0).float().mean()),
+                                 u_over_vs_at_min=float(u2.flatten()[i].sqrt() / M.ALPHA ** 0.5), chi_at_min=chi, omega_c=self.wc,
+                                 reading="M2a" if self.reading == 0 else "M2b", source="tex CM l.199, PP l.155; chi and omega_c are OURS")
             return c.sqrt() * self.hi
         return (c.sqrt() * self.hi).clamp_min(self.lo)
 

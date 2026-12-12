@@ -775,7 +775,20 @@ def main():
         # no-fudge rule: the model is singular or undefined here. Stop, keep the diagnostic state, never a physical result
         code = 6
         t_ = float(r.st.get("t", 0)) / TAU0
-        r.w.event("unresolved", dict(reason=e.what, t_tau0=t_, step=r.st.get("step"), **e.state), t=r.st.get("t", 0), step=r.st.get("step"))
+        # AGENTS.md: record the offending quantity, location, time, step, resolution and recipe, and preserve the last valid state
+        e.state.update(t_tau0=t_, step=r.st.get("step"), resolution_N=r.g.N, box_fm=r.box, dx_fm=r.g.dx, cell_position_fm=(
+            [round(float(i) * r.g.dx, 6) for i in e.state["cell_index"][-3:]] if e.state.get("cell_index") else None),
+            recipe=dict(run=a.id, level=r.level, reading=r.d["reading"], amplitude=r.d["amp"], ic=r.d["ic"],
+                        seed=r.d["seed"], cfl=r.cfl, precision=str(r.g.dt), solver_identity=IDENTITY, commit=os.environ.get("AMTFLOW_COMMIT"),
+                        model_terms=getattr(r.model, "prov", None)),
+            last_valid_state=str(r.ck / "last_valid_unresolved.npz"))
+        try:                                                        # the state before the step that could not be taken
+            r.ck.mkdir(parents=True, exist_ok=True)
+            np.savez(r.ck / "last_valid_unresolved.npz", uh=r.flow.uh.cpu().numpy(), t=float(r.flow.t.max()) if hasattr(r.flow.t, "max") else float(r.flow.t),
+                     step=int(r.flow.steps))
+        except Exception as ex_:  # noqa: BLE001
+            e.state["last_valid_state"] = f"not written: {ex_!r}"
+        r.w.event("unresolved", dict(reason=e.what, **e.state), t=r.st.get("t", 0), step=r.st.get("step"))
         r.w.close("unresolved: " + e.what[:80])
         r.receipt = r.receipts / f"{a.id}.unresolved.json"
         jdump(r.receipt, dict(run=a.id, state="unresolved", reason=e.what, t_tau0=t_, diagnostic=e.state, last=r.st.get("last_vals"),

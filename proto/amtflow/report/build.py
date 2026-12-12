@@ -80,6 +80,13 @@ def summarize(run_dir: Path) -> dict:
     keys = sorted({k for r in rows for k in r.meta["values"]})
     nn = lambda v: math.nan if v is None else ams.num(v)  # noqa: E731  (a solver may write null for "not measured")
     diag = {"t": [_tau(r, meta) for r in rows], **{k: [nn(r.meta["values"].get(k)) for r in rows] for k in keys}}
+    # no-fudge rule: a run without solver_identity "strict-1" was made with the alpha_s^2 clip (and, at M2, the viscosity floor).
+    # Its clipped diagnostics are not data: they read NaN here, whatever the run's other columns say
+    ident = meta.get("params", {}).get("solver_identity") or "legacy-floors"
+    if ident != "strict-1":
+        for k in ("as_min", "as_min_M2a", "Vcav", "Vcav_M2a", "V_floor"):
+            if k in diag:
+                diag[k] = [math.nan] * len(diag[k])
     synthetic = bool(meta.get("synthetic")) or any(r.meta.get("synthetic") for r in run.records())
     dist = {}
     for name in ("hist_w", "hist_s", "hist_qr"):
@@ -149,6 +156,12 @@ class Pool:
                 s["problems"] = s["problems"] + [f"made by commit {cm or '?'}, not the deployed solver"]
             if s["meta"].get("params", {}).get("smoke_only"):
                 s["problems"] = s["problems"] + ["smoke_only"]
+            ident = s["meta"].get("params", {}).get("solver_identity") or "legacy-floors"
+            lvl = (S.parse_run_id(s["run"]) or {}).get("level", "")
+            if ident != "strict-1" and lvl.startswith(("M2", "M3")) and lvl != "M3e":
+                s["problems"] = s["problems"] + ["legacy-floors: made with the M2 viscosity floor and the alpha_s^2 clip; a diagnostic, never a verdict input (no-fudge rule)"]
+            if s["status"] == "unresolved":
+                s["problems"] = s["problems"] + ["unresolved: the model is singular here; not a result (see its receipt)"]
         # a stream without its end record (running, or stopped part-way: incomplete) is never read as finished
         self.real = [s for s in summaries if not s["synthetic"] and not s["problems"] and s["status"] == "done"]
         self.rejected = {s["run"]: (["synthetic"] if s["synthetic"] else []) + s["problems"] + ([s["status"]] if s["status"] != "done" else [])
@@ -460,7 +473,7 @@ def real_tables(pool: Pool, evs: dict):
                                  s["diag"]["t"][-1] if s["diag"]["t"] else 0, rid.get("level", ""))
         trip = [x for x in s["events"] if x["name"] == "tripwire"]
         T["runs"].append(P.row(".".join([rid.get("level", "?"), rid.get("reading", "?"), rid.get("amp", "?")]), prm.get("grid_N"), 1, False, [s["run"]],
-                               id=s["run"], status=s["status"], stage=prm.get("stage"), tier=prm.get("tier"), wall_s=s.get("wall_s"),
+                               id=s["run"], status=s["status"], solver_identity=prm.get("solver_identity") or "legacy-floors", stage=prm.get("stage"), tier=prm.get("tier"), wall_s=s.get("wall_s"),
                                steps=None, bytes=s["bytes"], t_rec=e["t_rec"], t_untie=e["t_untie"], t_core=e["t_core"], t_cav=e["t_cav"],
                                t_life=e["t_life"], censored=e["censored"],
                                tripwire=("fail" if any(isinstance(x["data"], dict) and x["data"].get("pass") is False for x in trip) else "pass") if trip else None,

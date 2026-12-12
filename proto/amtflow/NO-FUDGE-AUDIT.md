@@ -42,7 +42,37 @@ Tracker v2 (the mirror fix, `AMTFLOW_TRACKER=v2`) has no floors.
 | M2b p A2, strict | **unresolved at t = 0**: α_s² min −1.62, 0.28 % of the volume |
 | the same two, legacy | run to the end |
 
-**So every M2b run so far depended on the floor** for at least 0.28 % of the volume at t = 0, A2 included. They are diagnostics only. M0, M1, M1b and M3e dynamics did not use any of the removed floors; for them only the `as_min`/`Vcav`/`alpha_s2` diagnostics change (raw values).
+**What these two probes show, and no more.** The two N 96 proton probes directly show these volume fractions: α_s² < 0 over 2.9 % of the cells at A1 and 0.28 % at A2, at t = 0. Nothing here is a universal lower bound on the negative volume, and no activation of the floor is inferred for any other run, grid or time. The legacy M2a/M2b runs are quarantined as diagnostics because they *could* have used the floor (it was in the code path), not because a count of activations was made. The two parked N 144 runs, for example, were not shown to activate it. M0, M1, M1b and M3e dynamics do not contain the removed floors; for them only the `as_min`/`Vcav`/`alpha_s2` diagnostics change.
+
+## The A2 initial state, from the initial field itself (`diagnose/m2b_t0.py`, CPU float64, no time stepping)
+
+Prescribed and OURS, stated apart:
+
+| Quantity | Value | Status |
+|---|---|---|
+| Γ at A2 = 2π r_t v_s, v_s = √α = 0.08542 c (the nominal wall speed) | prescribed Γ/(2πσ) = 1.000 v_s at σ = r_t | **prescribed** (PREREG §2 A2, NG l.472) |
+| the Gaussian core, σ = r_t | | OURS (his leading order, GOVERNING §4) |
+| M_s² = u²/v_s² as the shear load, Ma² = u² | | his law's two terms (CM l.199: α_s² = 1 − Ma² − M_s²) |
+| **χ = ω²/(ω² + ω_c²), ω_c = 0.05 ω₀** | χ ≈ 0.97 at the minimum | **OURS**: the weight that applies the M_s² load only where there is vorticity (A-001 reading M2b); neither the form of χ nor the 5 % is in his texts |
+| M2a: χ ≡ 1 everywhere | | OURS (the other reading) |
+
+Measured at t = 0 (p, A2; n in brackets). The same numbers at N 96, 144 and 192 (grid-independent to 4 digits, since the initial field is analytic):
+
+- **Peak |u|** is 0.1423 c = **1.67 v_s** (n: 1.47 v_s), not the 0.638 v_s a single isolated Gaussian tube with Γ/(2πσ) = v_s would give. The excess factor of about 2.6 is the knot's own induced velocity (the other strands and the curvature), not a resolution effect.
+- **It sits off the core**, at 1.2–1.5 σ from the centre line, on the outside of the tube where the strands of the trefoil are closest, not at the nominal wall (r = σ) of an isolated tube.
+- **At the α_s² minimum** (−1.62; n −1.10), about 1.2 σ from the centre line: |u| = 1.64 v_s, χ = 0.970, the Ma² part is 6e-4 and the M_s² part is **2.62**. So the load is entirely the shear term M_s²; Ma² is negligible (v_s² = α = 1/137).
+- **Negative α_s² covers 0.28 % of the volume** (n: 0.38 %), where |u|/v_s lies between 1.00 and 1.67 and χ ≥ 0.53. In M2a's reading (χ ≡ 1) the same cells are 0.36 % (n 0.57 %).
+- At A1 (N 96, p only) the prescribed Γ/(2πσ) is 20.3 v_s, the peak |u| is 33.8 v_s, the minimum α_s² is −1075, and 2.9 % of the volume is negative (and χ plays no role at the minimum: M_s² is 1076).
+
+So A2 is not "the wall speed capped at v_s" in the flow: the cap is prescribed on one tube's Γ, and the knot's induction takes the actual speed to 1.5–1.7 v_s. That is the geometry of the IC, not a bug; whether his A2 means a cap on the speed in the field (not stated in his text) is a question for GOVERNING, not for the code.
+
+## Unresolved records (AGENTS.md)
+
+AGENTS.md asks for the offending quantity, location, time, step, resolution and recipe, the last valid state preserved, and "unresolved" reported (never survival or rejection). An unresolved run now writes, in its `unresolved` event and in `receipts/aborts/RUN.unresolved.json`: `quantity`, `value_min`, `cell_index`, `cell_position_fm`, `cell_fraction_negative`, `u_over_vs_at_min`, `chi_at_min`, `omega_c`, `t_tau0`, `step`, `resolution_N`, `box_fm`, `dx_fm`, a `recipe` (run, level, reading, amplitude, IC, seed, CFL, precision, solver identity, commit, model terms with provenance), and `last_valid_state`, a file with the field before the step that could not be taken. Checked on tosh with the N 96 A2 proton. The report marks such a run `unresolved` and never reads it as a result.
+
+## Report gating of legacy results
+
+`report/build.py`: a run without `solver_identity = strict-1` is `legacy-floors`. At M2a/M2b/M3 it is rejected from every statistic (listed with the reason); at every other level its dynamics are kept but its `as_min`, `as_min_M2a`, `Vcav`, `Vcav_M2a`, `V_floor` series read NaN (so no verdict metric can use a clipped diagnostic). The `runs` table carries `solver_identity`. Test: `report/test_build.py::NoFudgeGate`.
 
 ## Scope, jobs and amendments
 

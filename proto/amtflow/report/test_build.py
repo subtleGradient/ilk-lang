@@ -190,5 +190,29 @@ class EndToEnd(unittest.TestCase):
         self.assertTrue((out / "gaps.md").is_file())
 
 
+class NoFudgeGate(unittest.TestCase):
+    """Legacy-floor results never enter a verdict; clipped diagnostics read NaN; an unresolved run is not a result."""
+
+    def test_legacy_and_unresolved_are_gated(self):
+        import gzip
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "streams"
+            root.mkdir()
+            ids = {"legacy_m2": "n.M2b.R1.A2.N144.s0", "legacy_m0": "n.M0r2000.R1.A1.N144.s0"}
+            for rid in ids.values():
+                write_run(root, rid)                                    # no solver_identity: a legacy run
+            B.summarize_root(root, Path(tmp) / "sums")
+            sums = B.load_summaries([Path(tmp) / "sums"])
+            by = {x["run"]: x for x in sums}
+            m2, m0 = by[ids["legacy_m2"]], by[ids["legacy_m0"]]
+            pool = B.Pool(sums)
+            self.assertTrue(any("legacy-floors" in p for p in pool.rejected[ids["legacy_m2"]]), pool.rejected)
+            self.assertIn(ids["legacy_m0"], pool.ids)                    # M0 dynamics were never touched by a floor
+            for k in ("as_min", "Vcav"):
+                self.assertTrue(all(x != x for x in m0["diag"][k]), k)   # but its clipped diagnostics are NaN
+            m2["status"] = "unresolved"
+            self.assertTrue(any("unresolved" in p for p in B.Pool([m2]).rejected[ids["legacy_m2"]]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
