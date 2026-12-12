@@ -5777,7 +5777,7 @@
   },
   "amtline:lrun/c99@darwin-arm64": {
    "status": "fail",
-   "hash": "1a382cbe0a9b2c20",
+   "hash": "a07ab96c6c908eef",
    "cases": 40,
    "worst_excess": 3.868545725276954e-11,
    "evidence": [
@@ -5786,7 +5786,7 @@
    "fails": [
     "case 29 {'B': 8, 'N': 40, 'R': 6, 'law': 6, 'hold': 0, 'kind': 0, 'wall': 1, 'face': 2, 'prof': 1, 'maxsteps': 400, 'n0': 10}: rec.astype(np.int32).view(np.float64)[:, 0]: 1/896 out of tolerance; first at (827,) got np.float64(0.04013866930250192) want np.float64(0.040138669222677795)"
    ],
-   "checked": "2026-12-11 19:13",
+   "checked": "2026-12-11 19:23",
    "toolchain": "34bf4c149c1f"
   },
   "amtline:crun/c99@darwin-arm64": {
@@ -5798,12 +5798,12 @@
     "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 19:14",
+   "checked": "2026-12-11 19:23",
    "toolchain": "34bf4c149c1f"
   },
   "amtline:lrun/c99@linux-x86_64": {
    "status": "fail",
-   "hash": "cb4b40edefbbf85b",
+   "hash": "049cf5a60e355a90",
    "cases": 40,
    "worst_excess": 1.8688453180131607e-11,
    "evidence": [
@@ -5812,12 +5812,12 @@
    "fails": [
     "case 29 {'B': 8, 'N': 40, 'R': 6, 'law': 6, 'hold': 0, 'kind': 0, 'wall': 1, 'face': 2, 'prof': 1, 'maxsteps': 400, 'n0': 10}: rec.astype(np.int32).view(np.float64)[:, 0]: 1/896 out of tolerance; first at (827,) got np.float64(0.04013866930250192) want np.float64(0.0401386692426748)"
    ],
-   "checked": "2026-12-11 19:14",
+   "checked": "2026-12-11 19:24",
    "toolchain": "716681393114"
   },
   "amtline:lrun/x86_64_v3@linux-x86_64": {
    "status": "fail",
-   "hash": "70a7239ac4c3fa99",
+   "hash": "6c5aab77b530e784",
    "cases": 40,
    "worst_excess": 1.8688453180131607e-11,
    "evidence": [
@@ -5826,7 +5826,7 @@
    "fails": [
     "case 29 {'B': 8, 'N': 40, 'R': 6, 'law': 6, 'hold': 0, 'kind': 0, 'wall': 1, 'face': 2, 'prof': 1, 'maxsteps': 400, 'n0': 10}: rec.astype(np.int32).view(np.float64)[:, 0]: 1/896 out of tolerance; first at (827,) got np.float64(0.04013866930250192) want np.float64(0.0401386692426748)"
    ],
-   "checked": "2026-12-11 19:14",
+   "checked": "2026-12-11 19:24",
    "toolchain": "716681393114"
   },
   "amtline:crun/x86_64_v3@linux-x86_64": {
@@ -5838,7 +5838,7 @@
     "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 19:15",
+   "checked": "2026-12-11 19:24",
    "toolchain": "716681393114"
   },
   "amtline:crun/c99@linux-x86_64": {
@@ -5850,7 +5850,7 @@
     "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 19:15",
+   "checked": "2026-12-11 19:24",
    "toolchain": "716681393114"
   }
  },
@@ -8446,6 +8446,28 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
    "failed": 2,
    "unit": "e61bd13bd7421152",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "716681393114"
+  },
+  {
+   "at": "2026-12-11 19:23:43",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 1,
+   "unit": "3fd9b2285ccd5cd3",
+   "platform": "darwin-arm64",
+   "toolchain": "34bf4c149c1f"
+  },
+  {
+   "at": "2026-12-11 19:24:56",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 2,
+   "unit": "e592edfa536ab590",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "716681393114"
   }
