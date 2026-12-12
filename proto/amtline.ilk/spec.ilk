@@ -34,7 +34,9 @@
 \ev     rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U3(0.1, 0.4); drv ~ U3(0.02, 0.4); cfl ~ U3(0.2, 0.5); tm ~ U3(0.05, 0.25); ro ~ U3(5, 15) · tol abs 1e-12, rel 1e-9
 \cap    (the \ev runs are short by design: past a few hundred steps any rounding, numpy's own included, is amplified beyond any tolerance in
         the ill-conditioned corners of the parameter space; the evidence for the long runs of the sweeps is proto/amtline/compare.py on the
-        real jobs, against the same law)
+        real jobs, against the same law). Since the exact binary64 parameters (2026-12-11 evening) case 29 (law N, driven wall, face rule max) misses
+        by 1 value in 896 at 1.5e-9 relative: the numpy oracle itself gives that value 5e-10 apart on tosh and on cake (its banded solve), while the
+        cells' bits agree on both. The tolerance was left as it was, so the cell records FAIL; nothing in the shatter sweeps uses lrun
         leaf · reads phys drv cfl tm ro · writes rec · 1 <= B, 2 <= N <= 4096, n0 >= 1, R >= 1, a0 > 0, every > 0, ro > a0, 0 <= modes in range ·
         allocates one scratch block of about 1.4 KB per shell and per lane and the widened parameters (8 bytes each), freed before it returns · no other syscalls, no globals
 
