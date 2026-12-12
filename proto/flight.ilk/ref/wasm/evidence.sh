@@ -6,6 +6,7 @@
 #            whole JavaScript path (value -> the wrapper's own arena -> pieces of 1 to 16384 bytes)
 #   numbers  100,000,000 numbers against V8's JSON.stringify (numbers.mjs)
 #   browser  hand + 100,000 vectors with React's bytes, in headless Chromium (browser.mjs)
+#   test_js  the JavaScript host on shapes conform doesn't make, and what it must refuse (test_js.mjs)
 #   bench    the speed table (bench.mjs), with the host's load before and after
 set -u
 cd "$(dirname "$0")/.."
@@ -23,6 +24,8 @@ open(p, "a").write("\n")
 EOF
 }
 rc=0
+(cd react && NODE_ENV=production node --conditions=react-server ../wasm/test_js.mjs) > $R/wasm-test-js.txt 2>&1 || rc=1
+tail -1 $R/wasm-test-js.txt
 for m in arena value; do
   python3 conform.py --count 1000000 --jobs 3 --seed flight-1m --impl "node wasm/impl.mjs $m" --out $R/wasm-conform-$m-1m.json || rc=1
   stamp $R/wasm-conform-$m-1m.json

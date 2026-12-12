@@ -8,7 +8,8 @@
 //   writeArena(value)          -> Uint8Array      the input arena of `value` (../README.md, "The input arena")
 //
 // `value` is the basic subset: null, booleans, undefined, numbers, strings (lone surrogates kept), arrays and plain
-// objects, nested at most 64 deep, no cycles and no shared containers. Anything else throws a TypeError, because React
+// objects, nested at most 64 deep, each array and object met once (no cycles, nothing shared). Anything else throws a
+// TypeError, because React
 // would write rows this encoder doesn't write (Date, Map, promises, elements, ...). The module (encode.wasm) is the one
 // built from impl/wasm/encode.ilk.wasm.htm by `ilk wasm`; its interface is described at the top of impl/wasm/encode.wat.
 
@@ -29,6 +30,7 @@ class ArenaWriter {
     this.heap = new Uint8Array(4096);
     this.h = 0;
     this.keys = new Map();               // key -> heap offset and length, so repeated keys are stored once
+    this.seen = new Set();               // containers met so far: React refers to a second meeting, which this subset can't
   }
   node(tag, a, lo, hi) {
     if (this.n * 4 + 4 > this.nodes.length) {
@@ -97,6 +99,8 @@ class ArenaWriter {
       case 'object':
         if (x === null) return this.node(0, 0, 0, 0);
         if (depth >= MAX_DEPTH) throw new TypeError('flight: nested deeper than 64');
+        if (this.seen.has(x)) throw new TypeError('flight: the same array or object twice (React writes a reference; outside the basic subset)');
+        this.seen.add(x);
         if (Array.isArray(x)) {
           const len = x.length;
           this.node(5, len, 0, 0);
@@ -104,8 +108,8 @@ class ArenaWriter {
           return;
         }
         {
-          const proto = Object.getPrototypeOf(x);
-          if (proto !== Object.prototype && proto !== null) throw new TypeError('flight: not a plain object');
+          // React too refuses classes and null prototypes ("Only plain objects ... can be passed")
+          if (Object.getPrototypeOf(x) !== Object.prototype) throw new TypeError('flight: not a plain object');
           const keys = Object.keys(x);
           this.node(6, keys.length, 0, 0);
           for (let i = 0; i < keys.length; i++) {
