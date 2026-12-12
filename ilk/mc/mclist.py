@@ -1068,8 +1068,12 @@ def prologue(path, cell: str, isa_name: str = "a64") -> list:
 
 def render_listing(path, cell: str, words, kinds, items=None, isa_name: str = "a64", gens=()) -> str:
     """The whole file text. `path` fixes the one variable prologue line (the viewer script's relative path)."""
-    kinds = list(kinds)
-    return "\n".join(prologue(path, cell, isa_name) + render_body(words, kinds, items, isa_name, gens) + ["</ilk-mc>"]) + "\n"
+    if isa_name == "wasm":
+        import wasm
+        body = wasm.render_body(bytes(words), items, item_line)
+    else:
+        body = render_body(words, list(kinds), items, isa_name, gens)
+    return "\n".join(prologue(path, cell, isa_name) + body + ["</ilk-mc>"]) + "\n"
 
 
 # ------------------------------------------------------------------------------------------------ text -> words
@@ -1176,7 +1180,6 @@ def _element(s: str):
 def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
     """Read a listing leniently: (Listing, [(line, error)], [(line, remark)]). Every line is read, so every error is
     reported. With an error the Listing has a zero word at that line. `cell` overrides the name in the file."""
-    table = isa(isa_name)
     raw = text.removeprefix("﻿").split("\n")
     errs, notes = [], []
     start = next((k for k, l in enumerate(raw) if l.lstrip().startswith("<ilk-mc")), None)
@@ -1188,7 +1191,7 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
         while start + 1 < len(raw) and (HEADER.match(raw[start + 1].lstrip()) or not raw[start + 1].strip()):
             start += 1
         if cell is None:
-            errs.append((1, 'the listing must start with `<ilk-mc isa="a64" cell="NAME">`'))
+            errs.append((1, f'the listing must start with `<ilk-mc isa="{isa_name}" cell="NAME">`'))
     else:
         m = OPEN.fullmatch(raw[start].strip())
         attrs = dict(re.findall(r'([a-z]+)="([^"]*)"', m[1])) if m else {}
@@ -1199,6 +1202,9 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
         elif cell and attrs.get("cell", cell) != cell:
             notes.append((start + 1, f"the cell is {cell}, from the file's path, not {attrs['cell']}"))
         cell = cell or attrs.get("cell")
+    if isa_name == "wasm":
+        return _parse_wasm(raw, start, cell, errs, notes)
+    table = isa(isa_name)
     items, gens, lines, pending, ended = {}, [], [], [], False      # lines: (file line, text) of each word
     labs: dict = {}                             # name -> (offset, file line)
     open_gen = None
@@ -1276,6 +1282,39 @@ def parse(text: str, path, isa_name: str = "a64", cell: "str | None" = None):
     return lst, sorted(errs), notes
 
 
+def _parse_wasm(raw, start, cell, errs, notes):
+    """parse() for the isa wasm, after the header: the body is a module in the text format (wasm.py). Notes and
+    annotations, and `;;` comments, bind to the first unit (wasm.py: a field, a function's line, its locals or an
+    instruction) that starts on their line or after it, as for Arm they bind to the next word."""
+    import wasm
+    body, elems, ended = [], [], False
+    for n, l in enumerate(raw[start + 1:], start + 2):
+        s = l.strip()
+        if not s:
+            continue
+        if ended:
+            errs.append((n, "nothing may follow `</ilk-mc>`"))
+        elif s == "</ilk-mc>":
+            ended = True
+        elif GEN.fullmatch(s) or s == "</ilk-gen>":
+            errs.append((n, "<ilk-gen> is not read in a WebAssembly listing yet"))
+        elif s.startswith("<"):
+            try:
+                elems.append((n, _element(s)))
+            except Bad as ex:
+                errs.append((n, str(ex)))
+        else:
+            body.append((n, l))
+    module, src, werrs, comments = wasm.read_body(body)
+    errs += werrs
+    items: dict = {}
+    for n, it in sorted(elems + [(n, ("ilk-note", (), t)) for n, t in comments], key=lambda x: x[0]):
+        k = min(((ln, j) for j, ln in enumerate(src) if ln >= n), default=(0, len(src)))[1]
+        items.setdefault(k, []).append(it)
+    lst = Listing(cell or "cell", "wasm", module or b"", [], items, src)
+    return lst, sorted(set(errs)), notes
+
+
 def read_listing(text: str, path, isa_name: str = "a64") -> Listing:
     """Read a canonical listing. Anything else raises ListingError with file:line. Nothing is ignored."""
     lst, errs, _ = parse(text, path, isa_name)
@@ -1309,9 +1348,26 @@ def words_of(path, isa_name: str = "a64") -> list:
 
 # ------------------------------------------------------------------------------------------------ the formatter
 
+ISAS = ("a64", "wasm")                  # the listings this file reads; the extension names the isa: <name>.ilk.<isa>.htm
+
+
+def isa_of(path) -> str:
+    """The isa a listing's file name says: `<name>.ilk.<isa>.htm`; a64 for any other name."""
+    m = re.search(r"\.ilk\.([a-z0-9]+)\.htm$", str(path))
+    return m[1] if m and m[1] in ISAS else "a64"
+
+
+def size_text(lst) -> str:
+    if lst.isa == "wasm":
+        return f"{len(lst.words)} bytes, {len(lst.lines or ())} units"
+    return f"{len(lst.words)} word{'s' if len(lst.words) != 1 else ''}"
+
+
 def fmt_text(text: str, path, isa_name: str = "a64"):
     """(the canonical text, Listing, remarks) of an author's text, or ListingError with every error."""
     cell = path_cell(path)
+    if isa_name == "wasm" and not cell and not re.search(r'<ilk-mc[^>]*\bcell="\w+"', text):
+        cell = re.sub(r"\W", "_", Path(path).name.split(".")[0])     # a module is named for its file
     lst, errs, notes = parse(text, path, isa_name, cell)
     if cell:
         errs = sorted(errs + [(n, f"`{op}` is for whole programs; a cell calls nothing, the system included") for n, op in program_lines(lst)])
@@ -1342,15 +1398,15 @@ def lint(lst) -> list:
 def cmd_fmt(paths, check=False) -> int:
     """`ilk fmt [--check] PATH...`: each PATH a listing, or a folder: every listing under it. Rewrites a file in place only when
     it has no error. Exit 1 on an error, or with --check on a file that is not canonical (and then nothing is written)."""
-    files = [f for p in map(Path, paths) for f in (sorted(p.rglob("*.ilk.a64.htm")) if p.is_dir() else [p])]
+    files = [f for p in map(Path, paths) for f in (sorted(x for i in ISAS for x in p.rglob(f"*.ilk.{i}.htm")) if p.is_dir() else [p])]
     if not files:
-        print("fmt: no listing (*.ilk.a64.htm) there", file=sys.stderr)
+        print(f"fmt: no listing ({', '.join(f'*.ilk.{i}.htm' for i in ISAS)}) there", file=sys.stderr)
         return 2
     rc = 0
     for f in files:
         try:
             old = read_text(f)
-            new, lst, notes = fmt_text(old, f)
+            new, lst, notes = fmt_text(old, f, isa_of(f))
         except OSError as ex:
             print(f"{f}: {ex.strerror}", file=sys.stderr)
             rc = 1
@@ -1363,7 +1419,7 @@ def cmd_fmt(paths, check=False) -> int:
             print(f"{f}:{n}: note: {m}")
         if path_cell(f) and (m := model_note(lst)):
             print(f"{f}: note: this cell {m}")
-        n = f"{len(lst.words)} word{'s' if len(lst.words) != 1 else ''}"
+        n = size_text(lst)
         if new == old:
             print(f"{f}: ok, {n}")
         elif check:
@@ -1374,7 +1430,7 @@ def cmd_fmt(paths, check=False) -> int:
             tmp.write_text(new, encoding="utf-8", newline="\n")
             os.replace(tmp, f)
             print(f"{f}: ok, {n}; rewritten in the canonical form (read it again before you edit it)")
-        for k, m in lint(parse(new, f)[0]):
+        for k, m in lint(parse(new, f)[0]) if lst.isa == "a64" else ():
             print(f"{f}:{k}: note: {m}")
     return rc
 
@@ -1419,15 +1475,48 @@ def write_cell(path, cell: str, words, kinds, isa_name: str = "a64"):
     return True, msgs
 
 
+def from_module(module, path=None) -> int:
+    """`ilk fmt --from MODULE.wasm [LISTING]`: write the listing of a module's bytes (beside it, `<stem>.ilk.wasm.htm`, by
+    default). A listing already there with notes or annotations is not overwritten: they would be lost."""
+    import wasm
+    src = Path(module)
+    out = Path(path) if path else src.with_name(src.name.removesuffix(".wasm") + ".ilk.wasm.htm")
+    if isa_of(out) != "wasm":
+        print(f"fmt: {out}: a WebAssembly listing is named <name>.ilk.wasm.htm", file=sys.stderr)
+        return 2
+    b = src.read_bytes()
+    try:
+        wasm.decode(b)
+    except wasm.Bad as ex:
+        print(f"{src}: byte {ex.at}: {ex}", file=sys.stderr)
+        return 1
+    if out.is_file():
+        try:
+            if read_file(out, "wasm").items:
+                print(f"fmt: {out} has notes or annotations; move it away first", file=sys.stderr)
+                return 1
+        except ListingError:
+            pass
+    cell = re.sub(r"\W", "_", out.name.split(".")[0])
+    out.write_text(render_listing(out, cell, b, [], {}, "wasm"), encoding="utf-8", newline="\n")
+    print(f"{out}: written from {src} ({len(b)} bytes)")
+    return 0
+
+
 def main(argv) -> int:
+    if len(argv) >= 4 and argv[1] == "fmt" and argv[2] == "--from":
+        return from_module(argv[3], argv[4] if len(argv) > 4 else None)
     if len(argv) >= 3 and argv[1] == "fmt":
         return cmd_fmt([a for a in argv[2:] if a != "--check"], "--check" in argv)
     if len(argv) >= 3 and argv[1] == "words":
         try:
-            lst = read_file(argv[2])
+            lst = read_file(argv[2], isa_of(argv[2]))
         except ListingError as ex:
             print(ex, file=sys.stderr)
             return 1
+        if lst.isa == "wasm":
+            import wasm
+            return wasm.cmd_words(lst.words, argv[3:])
         for w, k in zip(lst.words, lst.kinds):
             print(f"{w:08x} {k}" if "--kinds" in argv else f"{w:08x}")
         return 0
@@ -1435,8 +1524,8 @@ def main(argv) -> int:
         bad = 0
         for f in argv[2:]:
             try:
-                lst = read_file(f)
-                print(f"{f}: ok, {len(lst.words)} words")
+                lst = read_file(f, isa_of(f))
+                print(f"{f}: ok, {size_text(lst)}")
             except ListingError as ex:
                 print(ex, file=sys.stderr)
                 bad += 1
