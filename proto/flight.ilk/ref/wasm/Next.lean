@@ -65,6 +65,13 @@ def nextFn : Func :=
 def program (m : Module) (a b c d : Func) :=
   install { m with maxPages := 65536 } a b c d ensure nextFn
 
+def decoded (m : Module) (a b c d : Func) :=
+  install { m with maxPages := 65536 } a b c d ensure
+    ⟨[], [.i32], List.replicate 8 .i32, (decodeBody nextBytes).getD []⟩
+
+theorem binding (m : Module) (a b c d : Func) : decoded m a b c d = program m a b c d := by
+  simp only [decoded, equal, program, nextFn]
+
 def outer : List Label := [⟨116,0,0⟩, ⟨403,0,0⟩, ⟨413,0,0⟩]
 
 def frame (pc : Nat) (pos tag : Word) (i p u v w z : Val) (ls : List Label) : Frame :=
@@ -535,9 +542,9 @@ theorem traverseRoot (m : Module) (a b c d : Func) (mem : Mem) (pages : Nat)
     (space : pos.toNat + 120 ≤ 2^32) :
     let s := root mem pages alen heap cursor tid out chunk
     let t := chunkTest s pos cap v w z k
-    runGo (program m a b c d) (fuel + 32 + cost s pos cap + 48)
+    runGo (decoded m a b c d) (fuel + 32 + cost s pos cap + 48)
       { env s cap with frames := [frame 117 pos oldTag (.i32 0) p u v w z outer] } log =
-    runGo (program m a b c d) fuel t (log ++ writes pos (pick k).2.2.1) ∧
+    runGo (decoded m a b c d) fuel t (log ++ writes pos (pick k).2.2.1) ∧
     (pos + (pick k).2.2.1).toNat = pos.toNat + (Flight.scalar arena 0 0).1.length ∧
     holds t.mem pos.toNat (Flight.scalar arena 0 0).1 ∧
     holds t.mem 288 litTable ∧ holds t.mem 65536 arena := by
@@ -548,7 +555,8 @@ theorem traverseRoot (m : Module) (a b c d : Func) (mem : Mem) (pages : Nat)
       moved mem pos (pick k).2.1 (pick k).2.2.1 := copy
   have ⟨result,keep⟩ := output mem pos k tableOk lo
   refine ⟨?_, ?_, ?_⟩
-  · refine Eq.trans (fetch m a b c d mem pages alen heap cursor tid out chunk pos cap oldTag p u v w z
+  · simp only [binding]
+    refine Eq.trans (fetch m a b c d mem pages alen heap cursor tid out chunk pos cap oldTag p u v w z
       (fuel + 32 + cost (root mem pages alen heap cursor tid out chunk) pos cap + 28) log minPages) ?_
     simp only [arenaTag mem arena k input len tag]
     refine Eq.trans path ?_

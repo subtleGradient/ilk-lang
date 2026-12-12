@@ -149,6 +149,33 @@ def controls(original):
     return mutant
 
 
+def wrong_address(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(call $lit (local.get $pos) (i32.const 288) (i32.const 4))"
+    if source.count(old) != 1:
+        raise ValueError("expected one null call")
+    mutant = wat(source.replace(old, old.replace("288", "292")))
+    start, code = callers(original)["next"]
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    if not start <= off < start + len(code):
+        raise ValueError("expected one changed byte in next")
+    for data, expected in [(original, b"0:null\n"), (mutant, b"0:true\n")]:
+        result = subprocess.check_output(["node", "-e", """
+          const m = new WebAssembly.Module(require('fs').readFileSync(0));
+          const {prepare, start, next, out, memory} = new WebAssembly.Instance(m).exports;
+          const base = prepare(32);
+          const input = new DataView(memory.buffer, base, 32);
+          input.setUint32(0, 0x31544c46, true);
+          input.setUint32(4, 1, true);
+          if (start(1024) !== 0) throw Error('start');
+          const length = next();
+          process.stdout.write(Buffer.from(memory.buffer, out(), length));
+        """], input=data)
+        if result != expected:
+            raise ValueError(f"unexpected root output {result!r}")
+    return mutant, off
+
+
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
@@ -170,6 +197,7 @@ def main():
         print("$lit receipt inputs match; Lean not run. No encoder proof.")
         return
     mutant = controls(module)
+    wrong, changed_byte = wrong_address(module)
     subset = subset_gate.load_subset()
     findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
     if findings:
@@ -181,13 +209,13 @@ def main():
              "Lit.pop", "Lit.returning", "Lit.internal"]
     extra = (HERE / "Next.lean").read_text()
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
-    for data in (module, mutant):
+    for data in (module, mutant, wrong):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
                f"def litBytes : IlkLean.Wasm.Bytes := {list(body)}\n" + proof)
         audited = names
-        if data == module:
+        if data != mutant:
             for name, (_, code) in callers(data).items():
                 chunks = [str(list(code[i:i + 64])) for i in range(0, len(code), 64)]
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
@@ -206,13 +234,19 @@ def main():
                 raise RuntimeError(p.stdout[:3000])
             audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next."))]
             print(p.stdout.strip())
-        else:
+        elif data == mutant:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
             lines = src.splitlines()
             witness, = (i for i, line in enumerate(lines, 1) if "some 103 := rfl" in line)
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{witness}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected witness rejection: " + p.stdout[:1000])
+        else:
+            # The candidate must still decode. Only the checked call arguments disagree.
+            line = src[:src.index("  | mk x y =>", src.index("theorem enter "))].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Next.enter rejection: " + p.stdout[:1000])
     offset, body = leaf(module)
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
@@ -221,11 +255,15 @@ def main():
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
-               "audit": audit, "mutant": {"sha256": labels.sha(mutant), "edit": "i32.add -> i32.sub",
+               "audit": audit,
+               "caller_mutant": {"sha256": labels.sha(wrong), "offset": changed_byte,
+                                 "edit": "null source 288 -> 292", "node": ["0:null\n", "0:true\n"],
+                                 "rejected": "Next.enter"},
+               "mutant": {"sha256": labels.sha(mutant), "edit": "i32.add -> i32.sub",
                                            "node": [103, 97], "rejected": "Lit.witness"}}
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
-    print("$lit witness: 103; mutant: 97, rejected. No encoder proof.")
+    print("$lit: 103 vs 97; next: null vs true. Both mutants rejected. No encoder proof.")
 
 
 if __name__ == "__main__":
