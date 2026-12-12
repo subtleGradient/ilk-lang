@@ -383,6 +383,8 @@ def quote_controls(original, quoting, subset):
         ("lastLane", "(i32.ctz (local.get $m))", "ctz", "clz",
          "check (List.replicate 15 65 ++ [34]) false [(0,2),(1,16),(17,1)] 160 "
          "([34] ++ List.replicate 15 65 ++ [34,34])"),
+        ("surrogate", "(i32.ge_u (i32.load8_u offset=1 (local.get $src)) (i32.const 0xa0))",
+         "0xa0", "0xa1", "check [237,160,128] false [(0,2),(1,1),(2,2),(4,1)] 140 [34,237,160,128,34]"),
     ]
     results = []
     for name, old, a, b, observation in cases:
@@ -460,7 +462,8 @@ def wrong_count(original):
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
-             HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Loop.lean", PKG / "laws/_flight.ilk.lean",
+             HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "Loop.lean",
+             PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -501,7 +504,7 @@ def main():
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
-                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Loop.lean"))
+                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "Loop.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
@@ -590,7 +593,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold and ctz mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz and surrogate mutants.")
 
 
 if __name__ == "__main__":
