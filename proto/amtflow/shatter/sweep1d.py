@@ -223,9 +223,11 @@ def main():
             v["persists_at"] = [a for a in map(str, SIZES) if v["at"].get(a) == "persists"]
             ps = set(v["persists_at"])
             v["two_scales"] = "0.0745" in ps and "137.04" in ps
-            sel = lambda a: a in ps and all(SIZES[i] not in map(float, ps) for i in (SIZES.index(float(a)) - 1, SIZES.index(float(a)) + 1) if 0 <= i < len(SIZES))  # noqa: E731
+            # as frozen (SHATTER-PREREG section 3): persists at the size and DIES at both scanned neighbours ("does not persist" was used
+            # until 2026-12-12, which also counted slowly dying neighbours; corrected after review, see SHATTER-S1.md)
+            sel = lambda a: a in ps and all(v["at"].get(str(SIZES[i])) == "dies" for i in (SIZES.index(float(a)) - 1, SIZES.index(float(a)) + 1) if 0 <= i < len(SIZES))  # noqa: E731
             v["size_selects_137"], v["size_selects_planted"] = sel("137.04"), sel("152.197")
-            v["gamma_selects"] = {a: (v["at"].get(a) == "persists" and v["off"].get(f"{a}x0.5") != "persists" and v["off"].get(f"{a}x2.0") != "persists") for a in map(str, OFF)}
+            v["gamma_selects"] = {a: (v["at"].get(a) == "persists" and v["off"].get(f"{a}x0.5") == "dies" and v["off"].get(f"{a}x2.0") == "dies") for a in map(str, OFF)}
         ideal_ok = {f"{k}": classify(q) for k, q in ideal.items()}
         out = dict(prereg="e142224280f0c186", runs=len(R), not_exact=[q["id"] for q in R.values() if not q["exact"]], ideal=ideal_ok, variants=V,
                    survivors=sorted(((vid, v["k"], v["persists_at"]) for vid, v in V.items() if v["persists_at"]), key=lambda x: (x[1], x[0])),
