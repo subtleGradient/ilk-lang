@@ -173,3 +173,22 @@ The frozen text above has sha256 `f97b45ae…` (commit `50812bd`). Each amendmen
 **Seen:** relaxing the package's Q = 1 ansatz with the covariant dynamics (damped) stalls by dt underflow at ζ = 0.05, directly or by continuation in ζ. The ansatz releases energy fast enough that ζ s₄ < −0.316, where f′(ζ s₄) < 0 and the kinetic matrix stops being positive: the covariant reading has a wall in the time direction as well as in space (|n_t|² ≤ |∇n|² + 0.316/ζ).
 
 **Change:** the planted knot is relaxed as the package relaxes it, by arrested Newton flow on the static energy. The rest and boost checks then run under the covariant dynamics as frozen. Evidence runs are unchanged: their prep stage is the damped covariant dynamics, and a loss of hyperbolicity there is recorded as an event (§4.3.1).
+
+### A6 (2026-12-12): Tom's rule, no fudge factors to avoid infinities; and the P4 audit
+
+**Seen:** the rule ([proto/amtflow/AGENTS.md](AGENTS.md)); [REVIEW-ASTRA.md](REVIEW-ASTRA.md); the audit of `alt/` against both. Historical receipts are kept as they are. Their status:
+
+| Item | Before | Now | Historical receipts |
+|---|---|---|---|
+| phase-fluid circulation | velocity divided by max(ρ, 1e-6) | current and density interpolated to the loop and divided there; ρ ≤ HOLE on the loop means unresolved (counted) | `circ` fields of every P3 receipt quarantined (diagnostic only) |
+| phase-fluid float32 norm | restored every frame (A2) | no repair; a norm drift above 1e-3 (float32) or 1e-9 (float64) stops the batch as unresolved | the 144 GPU float32 runs (corrections up to 1.5e-4 per frame) quarantined; the 26 float64 references are clean apart from `circ` |
+| bench γ | 1/√max(1e-12, 1 − v²) | a fitted \|v\| ≥ 1 is an invalid measurement, counted | none affected: 0 of 72 545 measurements had \|v\| ≥ 1 |
+| diagnostic denominators | max(·, 1e-30) / 1e-300 | explicit zero cases (None) | none |
+| director momentum solve | 4 fixed iterations | iterated to max\|Δu\| ≤ tol·max\|u\| (1e-12 in float64, 1e-6 in float32), else the lane stops unresolved | — |
+| director hyperbolicity | the lower bound 2f′ − 4ζf″\|u\|² | the exact smallest tangent eigenvalue of the velocity Hessian; ≤ 0 stops the lane as unresolved | — |
+| director lanes | one dead lane suppressed texture reads for all; inadmissible lanes were stepped | per-lane stops at the last valid state; inadmissible lanes never stepped; textures read every frame, including the end of prep | no evidence receipts existed |
+| local Hopf charge | B masked, then used as is | the masked B projected to its divergence-free part; the dilation is the prereg's 2 cells (the code had 1 length unit) | — |
+| persistence (E3) | `okp = True` on an empty track; compared with a fixed centroid | `p4classify.py`: complete coverage required, else undecided; tracked as it moves; planted tests | — |
+| planted knot | ansatz past the wall (load 25.8 at R = 1); infinite energy accepted | R the first of 1, 1.25, 1.5, 2 with start load < 0.5, else unresolved; an infinite energy is a rise | the earlier fix-check receipts are void |
+| exact limits kept | sin(Ωdt)/Ω → dt at Ω = 0; FFT k = 0 mode where every numerator is exactly zero | unchanged, documented | — |
+| sponge (A1) | absorbing layer at the bench's ends | kept for the bench only (a declared open-boundary model, not a singularity device; measurements excluded there); a question for Tom | bench |
