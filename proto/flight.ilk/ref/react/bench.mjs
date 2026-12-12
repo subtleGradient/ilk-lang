@@ -51,5 +51,6 @@ for await (const line of rl) {
   const r = await timeIt(() => render(value), c.seconds);
   const w = await timeIt(async () => writeArena(value), Math.min(1, c.seconds));
   process.stdout.write(JSON.stringify({name: c.name, bytes, reps: r.reps, ns: r.ns,
+    written_arena: Buffer.from(writeArena(value)).toString('base64'),
     write_arena_ns: w.ns / w.reps, rss_hwm: process.resourceUsage().maxRSS * 1024}) + '\n');
 }

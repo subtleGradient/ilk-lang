@@ -119,6 +119,8 @@ def main():
         reps = max(3, int(a.seconds * 1e9 / max(ns1, 1)))
         ns, st, _ = p.bench(x, reps)
         rx = react[k]
+        wa = base64.b64decode(rx["written_arena"])
+        assert F.validate(wa) is None and F.encode(wa) == out, ("writeArena", k)
         assert rx["bytes"] == len(out), (k, rx["bytes"], len(out))
         row = {"name": k, "arena_bytes": len(x), "out_bytes": len(out),
                "a64_values_s": reps / ns * 1e9, "a64_MB_s": len(out) * reps / ns * 1e3,
