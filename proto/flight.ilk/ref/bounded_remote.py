@@ -9,7 +9,7 @@ Steps, as bounded.py's run():
   1. build the committed listing's words with laws/COL_bounded.c, twice: a static executable (it runs on the other
      host, whose C library is older) and a shared library for the port check;
   2. port check, here: the harness's ilk_COL__ref under ilk's own checker against spec.ilk's \\law, on the \\ev rand lines;
-  3. each mutant (laws/COL_bounded.py's MUTANTS, empty until the blind ones are asked for): \\ev rand here, the bounded
+  3. each mutant (blind/COL/edits.py): \\ev rand here, the bounded
      executable there; a crash or a hang counts as caught;
   4. the bounded run there;
   5. laws/COL_bounded.result.json, with the host that ran it, and the `ilk bounded` command that records it. Gold and
@@ -34,6 +34,7 @@ import bounded  # noqa: E402
 import ilk  # noqa: E402
 import mcgate  # noqa: E402
 import mclist  # noqa: E402
+from conform_mutants import mutants  # noqa: E402
 
 TIER = "aarch64"
 
@@ -62,7 +63,9 @@ def remote(host, exe: Path, timeout):
     subprocess.run(["scp", "-q", str(exe), f"{host}:{name}"], check=True)
     t0 = time.time()
     r = subprocess.run(["ssh", host, f"timeout {timeout} {name}; rc=$?; rm -f {name}; exit $rc"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, errors="backslashreplace")  # malformed digits from number M3/M4
+    if r.returncode == 255:
+        raise RuntimeError(f"ssh failed: {r.stderr}")
     return r.returncode, r.stdout, r.stderr, time.time() - t0
 
 
@@ -84,7 +87,7 @@ def main(argv):
             print(f"the harness's C law differs from \\law: {fails[:1]}")
             return 1
         print(f"port check: ilk_{col}__ref == \\law on {ported} cases", flush=True)
-        for name, m in mod.MUTANTS.items():
+        for name, m in mutants(col).items():
             mexe, mlib = build(prog, col, bounded.mutate(listing, m["edits"]), listing, tmp / name)
             rr = bounded.verdict([sys.executable, bounded.__file__, "rand", PKG, col, mlib], 300)
             rc, out, err, secs = remote(host, mexe, mod.TIMEOUT)

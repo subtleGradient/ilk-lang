@@ -1,0 +1,18 @@
+MUTANTS: dict = {
+    'M1-ed-lookahead-4': {"why": 'ED lookahead counts the lead byte twice (brief line 95)',
+        "edits": [('cmp x5, #3\n', 'cmp x5, #4\n')]},
+    'M2-surrogate-le-A0': {"why": 'Surrogate threshold uses <= instead of < (brief line 100)',
+        "edits": [('b.cc L7\n', 'b.ls L7\n')]},
+    'M3-ctl-mask-nibble': {"why": 'Control-byte mask checks the high nibble (brief line 38)',
+        "edits": [('mov w5, #224\n', 'mov w5, #240\n')]},
+    'M4-u-swapped': {"why": '\\u stored with its bytes swapped (brief line 102)',
+        "edits": [('mov w5, #30044\n', 'mov w5, #23669\n')]},
+    'M5-y-nibble-mask': {"why": 'Third hex digit masks a whole nibble (brief line 115)',
+        "edits": [('and w1, w1, #0x3\n', 'and w1, w1, #0xf\n')]},
+    'M6-esc-uppercase': {"why": 'One table escape uses uppercase hex (brief line 201)',
+        "edits": [('.word 0x06006231\n', '.word 0x06004231\n')]},
+    'M7-index-shift-3': {"why": 'Wrong scale from the bit mask to the byte index (brief line 68)',
+        "edits": [('lsr x6, x6, #2\n', 'lsr x6, x6, #3\n')]},
+    'M8-ed-not-in-neon': {"why": 'ED dropped from the NEON needs-care set (brief lines 49-50)',
+        "edits": [('cmeq v2.16b, v0.16b, v18.16b\norr v1.16b, v1.16b, v2.16b\n', '')]},
+}

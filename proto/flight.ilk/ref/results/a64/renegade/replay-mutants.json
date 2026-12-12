@@ -1,0 +1,177 @@
+{
+ "host": "renegade",
+ "platform": "linux-aarch64",
+ "toolchain": {
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "as": "GNU assembler (GNU Binutils for Debian) 2.44",
+  "glslc": null,
+  "kernel": "6.18.43-current-rockchip64",
+  "host": "roc-rk3328-cc rk3328 aarch64",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "ilk.py": "95cd6102229aa6d0"
+ },
+ "cells": {
+  "number": {
+   "base": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "8 equal"
+   },
+   "M1-n-lt-21": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x4415af1d78b58c40 hi got 1e+20 want 100000000000000000000"
+   },
+   "M2-minus6-le": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x3e7ad7f29abcaf48 hi got 0.00 want 1e-7"
+   },
+   "M3-s-le-1e8": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x4197d78400000000 hi got \\xd4\\x8d000000 want 100000000"
+   },
+   "M4-recip100-down": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x4059000000000000 hi got \\xd4\\x8d want 100"
+   },
+   "M5-zero-test-bits": {
+    "rand_rc": 1,
+    "rand": "case 10 {'bits': -9223372036854775808}: o[:(ret + 3) // 4]: 2/2 out of tolerance; first at (0,) got np.float64(761606445.0) want np.float64(808264738.0)",
+    "bounded_witness": "FAIL return value: bits=0x8000000000000000 hi got -1e-3 want \"$-0\""
+   },
+   "M6-nan-quiet-bit": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x7ff0000000000001 hi got \"$Infi want \"$NaN\""
+   },
+   "M7-exp-10-one-digit": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x3ddb7cdfd9d7bdbb hi got 1e-: want 1e-10"
+   },
+   "M8-upper-end-open": {
+    "rand_rc": 0,
+    "rand": "31 cases equal",
+    "bounded_witness": "FAIL return value: bits=0x44b52d02c7e14af6 hi got 9.999 want 1e+23"
+   }
+  },
+  "quote": {
+   "base": {
+    "rand_rc": 0,
+    "rand": "56 cases equal"
+   },
+   "M1-ed-lookahead-4": {
+    "rand_rc": 1,
+    "rand": "ValueError: operands could not be broadcast together with shapes (6,) (5,)"
+   },
+   "M2-surrogate-le-A0": {
+    "rand_rc": 0,
+    "rand": "56 cases equal"
+   },
+   "M3-ctl-mask-nibble": {
+    "rand_rc": 1,
+    "rand": "ValueError: operands could not be broadcast together with shapes (7,) (9,)"
+   },
+   "M4-u-swapped": {
+    "rand_rc": 1,
+    "rand": "case 35 {'n': 100, 'dollar': 1}: o[:(ret + 3) // 4]: 2/37 out of tolerance; first at (19,) got np.float64(1976152038.0) want np.float64(1556721638.0)"
+   },
+   "M5-y-nibble-mask": {
+    "rand_rc": 1,
+    "rand": "case 38 {'n': 1000, 'dollar': 0}: o[:(ret + 3) // 4]: 1/418 out of tolerance; first at (410,) got np.float64(-919116446.0) want np.float64(-919128478.0)"
+   },
+   "M6-esc-uppercase": {
+    "rand_rc": 1,
+    "rand": "case 21 {'n': 17, 'dollar': 1}: o[:(ret + 3) // 4]: 1/10 out of tolerance; first at (4,) got np.float64(1321812529.0) want np.float64(1321820721.0)"
+   },
+   "M7-index-shift-3": {
+    "rand_rc": 1,
+    "rand": "ValueError: operands could not be broadcast together with shapes (8,) (9,)"
+   },
+   "M8-ed-not-in-neon": {
+    "rand_rc": 1,
+    "rand": "ValueError: operands could not be broadcast together with shapes (36,) (37,)"
+   }
+  },
+  "textrow": {
+   "base": {
+    "rand_rc": 0,
+    "rand": "14 cases equal"
+   },
+   "M1-threshold-ls": {
+    "rand_rc": 0,
+    "rand": "14 cases equal"
+   },
+   "M2-lanes-15": {
+    "rand_rc": 0,
+    "rand": "14 cases equal"
+   },
+   "M3-shortcut-2048": {
+    "rand_rc": 0,
+    "rand": "14 cases equal"
+   },
+   "M4-surrogate-mask-f0": {
+    "rand_rc": 1,
+    "rand": "case 5 {'n': 2047}: s[:1] * 0 + ret: 1/1 out of tolerance; first at (0,) got np.float64(1.0) want np.float64(0.0)"
+   },
+   "M5-lead4-mask-e0": {
+    "rand_rc": 0,
+    "rand": "14 cases equal"
+   },
+   "M6-ed-transposed": {
+    "rand_rc": 1,
+    "rand": "case 5 {'n': 2047}: s[:1] * 0 + ret: 1/1 out of tolerance; first at (0,) got np.float64(1.0) want np.float64(0.0)"
+   },
+   "M7-no-rbit": {
+    "rand_rc": 1,
+    "rand": "case 5 {'n': 2047}: s[:1] * 0 + ret: 1/1 out of tolerance; first at (0,) got np.float64(1.0) want np.float64(0.0)"
+   },
+   "M8-tail-skips-lead4": {
+    "rand_rc": 0,
+    "rand": "14 cases equal"
+   }
+  },
+  "encode": {
+   "base": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M1-cap-exact-fit": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M2-textrow-1024-pass-c": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M3-depth-off-by-one": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M4-surrogate-A0": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M5-units-lead-e0": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M6-int-1e8": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M7-empty-closer-plus-1": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   },
+   "M8-id-not-reset": {
+    "rand_rc": 0,
+    "rand": "6 cases equal"
+   }
+  }
+ }
+}

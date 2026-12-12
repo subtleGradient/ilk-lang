@@ -1,0 +1,121 @@
+# Eight plausible mutants of `encode`
+
+Line numbers are the lines of `BRIEF.md` where the instruction appears. Each edit changes one instruction. Each one still assembles, and each changes the result (return value or bytes) for at least one input that meets the contract. The contract defines a result for every input: -1, -2, or `encode a`.
+
+Kinds covered:
+- Boundary or threshold off-by-one: M1, M2, M3, M6
+- Byte, character-class or encoding case: M4, M5
+- Wrong constant in the bytes produced: M7
+- Stale state across passes: M8
+
+---
+
+## M1: capacity check rejects the exact fit
+
+**Edit** (line 89, end of pass A):
+```
+before:  b.hi L38
+after:   b.hs L38
+```
+
+**How someone gets here:** The doc comment says "-2 when the capacity is below bound + 64". When reading the check you have to keep in mind which side `cmp x10, x3` puts on the left. It's easy to read the condition as "need ≥ cap, so fail when ≥". `hs` and `hi` also look nearly the same in review.
+
+**What goes wrong:** When `cap == bound(a) + 64` exactly, the routine returns -2 even though there is enough room. Every other capacity behaves correctly. Callers that size the buffer with the documented formula, which is the natural way to call it, get -2 on every call. Tests that pass a generous buffer never see the problem.
+
+---
+
+## M2: the text-row threshold, changed in one of its two copies
+
+**Edit** (line 238, pass C, `L23`):
+```
+before:  b.cc L26
+after:   b.ls L26
+```
+
+**How someone gets here:** The 1024-byte prefilter appears twice: pass B (lines 101–102) and pass C (lines 237–238). Someone reads React's rule as "strings longer than 1 KB become text rows", writes `≤ 1024 → inline`, and changes only the copy they are looking at. Pass B keeps `b.cc`.
+
+**What goes wrong:** A string node with byte length exactly 1024 that qualifies as a text row (e.g. 1024 ASCII bytes, as in the worked example) is still emitted by pass B as row `1:T400,...`. Pass C never calls the textrow cell for it, so the full string is written inline as well, and `x24` is not incremented. Every later text row's `$<id>` reference then points one row too low. Strings of 1025+ bytes and strings under 1024 bytes are unaffected, so tests with "big" strings (2000 bytes, say) pass.
+
+---
+
+## M3: nesting limit off by one
+
+**Edit** (line 284, `L31`):
+```
+before:  b.cs L37
+after:   b.hi L37
+```
+
+**How someone gets here:** "Nesting over 64 is an error" reads as `depth > 64 → fail`. But `x26` is the number of containers already open, before this one is pushed. The Lean law refuses when `st.length ≥ maxDepth`, and that detail is easy to lose.
+
+**What goes wrong:** An arena with exactly 65 nested non-empty containers should return -1. With this edit it is accepted. Pushing the 65th container stores the old top at `[x25, #64*8]` = `sp + 608`, which is the first word above the routine's frame. That writes into the caller's stack, breaking the `\cap` promise ("608 bytes of frame below sp"), and the routine returns encoded bytes instead of -1. Depth 66 is still refused, so a "very deep nesting is rejected" test (depth 100) passes.
+
+---
+
+## M4: lone-surrogate detection misses the first block of high surrogates
+
+**Edit** (line 3346, quote cell, `L87`):
+```
+before:  b.cc L88
+after:   b.ls L88
+```
+
+**How someone gets here:** In WTF-8, a surrogate is `ED` followed by `A0..BF`. Thinking "surrogates are when the second byte is above `0xA0`" gives `≤ 0xA0 → plain`. The same boundary in the textrow cell is written as `and #0xe0; cmp #160; b.eq`, which doesn't help when comparing.
+
+**What goes wrong:** A lone high surrogate U+D800–U+D83F (bytes `ED A0 80`–`ED A0 BF`) is copied raw instead of being written as `\ud800`–`\ud83f`. The output contains invalid UTF-8 where JSON.stringify (ES2019) writes an escape. Other lone surrogates (`ED A1..BF xx`) and ordinary `ED 80..9F xx` (U+D000–U+D7FF, Hangul) are still correct, so a test using, say, a lone `\udc00` or `\udbff` passes.
+
+---
+
+## M5: UTF-16 unit counting treats 3-byte leads as surrogate-pair leads
+
+**Edit** (line 3955, textrow cell, `L98`):
+```
+before:  mov w6, #240
+after:   mov w6, #224
+```
+
+**How someone gets here:** The quote cell sets up `v19` from `#224` (`0xE0`, its control-character mask). This cell sets up `v19` the same way from `#240`. Copying the setup block across, or misremembering "long sequences start at `0xE0`", gives `0xE0`. It looks right next to the `#192`/`#128` continuation-byte constants. The scalar tail (line 3980) keeps its own literal `#0xf0`, so the scalar-only cases still come out right.
+
+**What goes wrong:** In the 16-byte SIMD chunks, every 3-byte lead (`E0..EF`) is counted as starting two UTF-16 units. A string of 1024–3071 bytes that is mostly BMP characters of 3 bytes each (CJK, for example 600 × "中" = 1800 bytes, 600 units) is counted as about 1200 units. It becomes a text row `1:T708,...` with a `"$1"` reference, but React writes it inline because `s.length < 1024`. Pure ASCII, 2-byte scripts and emoji-heavy strings are unaffected, and so is anything shorter than 16 bytes past the last full chunk.
+
+---
+
+## M6: the 8-digit integer path also takes 100 000 000
+
+**Edit** (line 501, number cell, `L56`):
+```
+before:  b.cs L57
+after:   b.hi L57
+```
+
+**How someone gets here:** The split constant `0x5F5E100` = 10^8 reads as "up to 10^8 fits the 8-digit path". But 10^8 itself has nine digits. The second use of the same constant at lines 515–516 is a divisor, which makes `hi` look consistent.
+
+**What goes wrong:** Only the digit value exactly 100000000 is affected. For the number 1e8 (an exact integer, so it takes the integer path) the 8-digit conversion computes a high half of 10000. Its two-digit lookup at index 100 reads two bytes past the end of the `L79` digit table, from the start of `L80`. The routine then writes garbage, non-ASCII bytes where `100000000` belongs. 99999999 and 100000001 are both correct.
+
+---
+
+## M7: empty-container closer computed as "next ASCII character"
+
+**Edit** (line 295, `L33`):
+```
+before:  add w11, w11, #2
+after:   add w11, w11, #1
+```
+
+**How someone gets here:** `(` and `)` are adjacent in ASCII (0x28/0x29), so "closer = opener + 1" feels right. `[`/`]` (0x5B/0x5D) and `{`/`}` (0x7B/0x7D) are two apart. The opener sits in `w11` as a number, not a character literal, so a reviewer doesn't see the bytes.
+
+**What goes wrong:** Every empty array is written as `[\` and every empty object as `{|`. Non-empty containers close correctly through `L34`/`L35`, which use literal `#93`/`#125`. A test corpus of "realistic" nested data with no empty containers passes.
+
+---
+
+## M8: text-row ids not reset between pass B and pass C
+
+**Edit** (line 144, start of pass C):
+```
+before:  mov x24, #0
+after:   (line deleted)
+```
+
+**How someone gets here:** `x24` is already zeroed in the prologue (line 57) and the comment on line 24 says "x24 text row id". A cleanup pass that removes "redundant" initialisations drops the second one without noticing that pass B advanced it.
+
+**What goes wrong:** For any arena with K ≥ 1 text rows, pass C numbers its references from K+1 instead of 1. The rows are written as `1:T…`, `2:T…`, but row 0 refers to `"$K+1"`, `"$K+2"`, …, which are ids that don't exist. Arenas with no strings of 1024+ units (most tests) are unaffected.

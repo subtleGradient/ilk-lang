@@ -1,0 +1,176 @@
+# Mutants of `quote`
+
+Eight small edits that a competent programmer could make while writing or editing the routine. Each one
+assembles and gives a different result for some input that meets the contract (well-formed WTF-8 `s`, `n` bytes,
+`dollar` ∈ {0, 1}). Line numbers refer to the listing in BRIEF.md.
+
+Kinds covered:
+- off-by-one at a boundary: M1, M2
+- byte, class or encoding case: M3, M5, M8
+- wrong constant or scale in the bytes produced: M4, M6, M7
+
+---
+
+## M1: ED lookahead counts the lead byte twice (off-by-one at the buffer end)
+
+Line 95, in `L6`:
+
+```
+before:  cmp x5, #3
+after:   cmp x5, #4
+```
+
+**How someone gets here.** "After the ED I need to read `[x0, #1]` and `[x0, #2]`, so I need the ED plus... three
+more? Make it 4 to be safe." Mixing up "bytes after ED" with "bytes from ED" is easy, and a reviewer sees what
+looks like a cautious bounds check.
+
+**What goes wrong.** When the string ends with a lone surrogate (exactly 3 bytes left when `x0` reaches the ED),
+`x5 = 3 < 4` sends it to `L8`. That writes `ED` on its own, and the next two bytes `A0..BF xx` are then copied raw by
+the scalar loop. The output holds the raw WTF-8 `ED A0 80` instead of `\ud800`. It is not well-formed, which breaks
+`QuoteWellFormed`. A surrogate anywhere else in the string is still escaped, so a test only catches this with a
+string that ends in one, such as `[237, 160, 128]` (n = 3) or a 15-, 16- or 17-byte string whose last three bytes are
+a surrogate.
+
+---
+
+## M2: Surrogate threshold uses ≤ instead of < (off-by-one at a threshold)
+
+Line 100, in `L6`:
+
+```
+before:  b.cc L7
+after:   b.ls L7
+```
+
+**How someone gets here.** The comment says "a lone surrogate if the next byte is A0 or more". When writing
+"the other case goes to L7", someone reaches for "lower or same" because they read the comparison as "≤ 0xA0 means
+not a surrogate". `cc` and `ls` are both unsigned conditions that differ by one, and they look alike in review.
+
+**What goes wrong.** `ED A0 xx`, which is U+D800 to U+D83F (the first 64 high surrogates), now goes to the raw path and is
+written as its 3 WTF-8 bytes rather than `\ud8xx`. `ED A1..BF xx` is still escaped. Inputs: `[237, 160, 128]` should give
+`"\ud800"` and gives `"` ED A0 80 `"`. This breaks the law example and `QuoteWellFormed`.
+
+---
+
+## M3: Control-byte mask checks the high nibble instead of the top three bits (character class)
+
+Line 38, where the "below 0x20" mask is set up:
+
+```
+before:  mov w5, #224
+after:   mov w5, #240
+```
+
+**How someone gets here.** "Control characters: high nibble zero, so `and` with 0xF0 and compare to 0." That is the
+test for `< 0x10`. The real test for `< 0x20` is `& 0xE0 == 0`. Both 224 and 240 look like reasonable masks, and
+everyone remembers that `\n`, `\r` and `\t` sit in the low nibble.
+
+**What goes wrong.** In the 16-byte NEON path, bytes 0x10 to 0x1F are no longer flagged. They were already stored by `st1`,
+so they go out raw instead of as `\u0010` to `\u001f`. The scalar tail still looks them up in the table and escapes
+them. So the bug only shows when such a byte sits inside a full 16-byte block (n ≥ 16, not in the last `n mod 16`
+bytes). For example, 16 × `a` with byte 5 set to 0x1B gives a raw ESC in the output. For n ≤ 15, or with the byte in
+the tail, the output is correct, which is why it survives short hand-written tests.
+
+---
+
+## M4: `\u` stored with its bytes swapped (wrong constant)
+
+Line 102, the start of the `\udXYZ` writer:
+
+```
+before:  mov w5, #30044
+after:   mov w5, #23669
+```
+
+**How someone gets here.** 30044 is 0x755C. Someone writing "backslash then u" as a 16-bit literal writes 0x5C75
+(23669) in reading order and forgets that `strh` is little-endian. The decimal immediates hide the byte order from
+a reviewer.
+
+**What goes wrong.** Every lone surrogate is written as `u\dXYZ` instead of `\udXYZ`. For example, `[237, 160, 128]`
+gives `"u\d800"`, which is not even valid JSON (`\d` is not an escape). The length is still right. Only strings with
+a lone surrogate are affected, and none of the other escapes are.
+
+---
+
+## M5: Third hex digit masks a whole nibble of the continuation byte (UTF-8 bit layout)
+
+Line 115, building Y:
+
+```
+before:  and w1, w1, #0x3
+after:   and w1, w1, #0xf
+```
+
+**How someone gets here.** "`w10 >> 4` is the high nibble of the last byte. Mask it to a nibble." This forgets that
+`w10` is a UTF-8 continuation byte, `10xxxxxx`. Only bits 5 and 4 belong to the code point. Bit 7 is the `10` marker
+and must be removed. `& 0x3` looks oddly narrow next to the `& 0xf` on lines 109 and 119, so "fixing" it to match is
+tempting.
+
+**What goes wrong.** Bit 7 of the continuation byte is always 1, so Y always has bit 3 set (Y |= 8). The digit is
+wrong whenever bit 1 of `w7` is clear. That is half of all surrogates: U+D800 to U+D87F, U+D900 to U+D97F and so on, including
+U+DC00 to U+DC7F. For example, `[237, 160, 128]` gives `"\ud880"`, not `"\ud800"`, and `[237, 176, 128]` gives `\udc80`. The
+output length is unchanged, and surrogates whose correct digit Y is already 8 to f (such as U+DFFF) look fine.
+
+---
+
+## M6: One table escape uses uppercase hex (wrong constant in the bytes produced)
+
+Line 201, the second word of the table entry for byte 0x1B (ESC):
+
+```
+before:  .word 0x06006231
+after:   .word 0x06004231
+```
+
+**How someone gets here.** The 256-entry table was regenerated, or this entry was hand-patched, with something like
+`printf("\\u%04X")`. Or someone looked up "ESC = \u001B" in a reference that uses uppercase. 0x42 and 0x62 differ
+by one bit, and the table is 530 opaque words that nobody reads in review.
+
+**What goes wrong.** Byte 0x1B is written as `\u001B` instead of `\u001b`. JSON.stringify writes lowercase, and the law
+compares bytes, so this is a mismatch even though a JSON parser would accept it. It shows for any string holding an ESC
+byte, which is common in strings that carry ANSI colour codes. No other control byte is affected, so tests that only
+check `\u0000` and `\u001f` miss it.
+
+---
+
+## M7: Wrong scale from the bit mask to the byte index (wrong shift)
+
+Line 68, after `rbit`/`clz`:
+
+```
+before:  lsr x6, x6, #2
+after:   lsr x6, x6, #3
+```
+
+**How someone gets here.** "Trailing zero bits divided by 8 gives the byte index." That is right for a plain 64-bit
+compare mask, but here `shrn #4` has already squeezed the 128-bit mask so each source byte gets a 4-bit nibble.
+Someone familiar with the x86 `pmovmskb` style (1 bit per byte) or the plain 8-bits-per-byte idiom writes `>> 3`.
+
+**What goes wrong.** A special byte at index i in a 16-byte block is taken to be at floor(i / 2). That byte needs no
+escape, so its table entry is 0 and its length is 0. `L5` stores 8 zero bytes at `x2`, leaves `x2` where it is and steps `x0`
+past the byte, so the byte is dropped from the output. The next scan finds the same special byte closer to the start
+and drops another byte, until the special byte is at index 0. As a result, some bytes before the first `"`, `\`,
+control byte or ED in any full block disappear. Specials at index 0, and everything in the scalar tail, are still right.
+`n ≤ 15` never shows the bug.
+
+---
+
+## M8: ED dropped from the NEON "needs care" set (encoding case missed in the fast path)
+
+Lines 49–50, in the 16-byte block test (both lines deleted):
+
+```
+before:  cmeq v2.16b, v0.16b, v18.16b
+         orr v1.16b, v1.16b, v2.16b
+after:   (deleted)
+```
+
+**How someone gets here.** A performance pass: "lone surrogates are vanishingly rare, and the table already marks ED
+with 255, so the slow path handles it. Two fewer instructions in the hot loop." The person forgets that the table is
+only consulted for the byte the NEON scan picked out, or in the scalar tail. Every byte the scan doesn't flag has
+already been stored raw by `st1`. `v18` is still set up, so nothing looks unused.
+
+**What goes wrong.** A lone surrogate whose ED is in a full 16-byte block with no earlier special byte goes out as raw
+`ED A0..BF xx` and is not escaped. A lone surrogate in the last `n mod 16` bytes (or in a string under 16 bytes) is
+still escaped correctly. So the bug depends on position: `[237, 160, 128]` passes, but 13 × `a` followed by
+`ED A0 80` (n = 16) writes the raw surrogate, which breaks the law and `QuoteWellFormed`.

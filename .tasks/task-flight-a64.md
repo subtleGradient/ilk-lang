@@ -91,3 +91,65 @@ alone, after the domains were frozen in `c89b184`. `number`'s brief left out the
 7f056a8f562e4c34340a43f21a87a22b6ff1752aeda25f2eeff3b36d050e3628  quote/mutants.md
 c9515fc2697e832ee5719b9c2ad5616f93499227f0837a297798ea832c07c891  textrow/mutants.md
 ```
+
+## Blind AArch64 mutant evidence (2026-12-12, lane/flight-mutants)
+
+**No joint survivor.** The two mutants missed by the frozen bounded domains are different from the two missed by
+React comparison. All four `blind/*/mutants.txt` files at `a454a8d` match the seals above (`.md` before import).
+The translations from `1cedda5` live in `blind/<cell>/edits.py` so replay does not change the hashed
+`laws/<cell>_bounded.py` files that earned the original base labels. The AArch64 listings, spec, C harnesses, headers and all four `DOMAIN` strings
+match `c89b184`. Rebuilding the base and all 32 programs on tosh reproduced the
+[33 renegade ELF hashes](../proto/flight.ilk/ref/results/a64/renegade/mutants.sha256).
+Applying the brief edits by line number independently on tosh gave the same 32 word streams as the translated
+edits, including `hs`/`cs`, `lo`/`cc`, deletions and textrow M8's label renumbering.
+
+| Cell | Ordinary check samples caught | Frozen bounded caught | React conform caught |
+|---|---:|---:|---:|
+| number | 1 (M5) | 8 | 8 |
+| quote | 7 (all except M2) | 8 | 8 |
+| textrow | 3 (M4, M6, M7) | 8 | 8 |
+| encode | 0 | 6 (except M5, M6) | 6 (except M1, M3) |
+| **Total** | **11/32** | **30/32** | **30/32** |
+
+**Ordinary check samples.** [Native replay on renegade](../proto/flight.ilk/ref/results/a64/renegade/replay-mutants.json)
+uses `bounded.rand` (check's `\ev rand` seeds, laws, judge and empty cases), not a full CLI or ledger run.
+The four controls matched on 31/56/14/6 cases respectively. Seven mutants produced explicit mismatches;
+quote M1/M3/M7/M8 caused shape errors comparing unequal output lengths, counted as caught by the nonzero-exit
+rule. The 21 survivors reflect sparse inputs: e.g. the number set has `1e9` rather than `1e8`, quiet NaNs but
+no signaling NaN; random bytes rarely hit specific surrogate or unit boundaries; all six encode samples test
+refusal. No law, trusted checker or evidence label changed. Benchmark work is separate.
+
+**Bounded evidence.** The completed
+[quote](../proto/flight.ilk/ref/results/a64/renegade/quote-bounded-mutants.json),
+[textrow](../proto/flight.ilk/ref/results/a64/renegade/textrow-bounded-mutants.json) and
+[encode](../proto/flight.ilk/ref/results/a64/renegade/encode-bounded-mutants.json)
+runs are preserved separately so the four `laws/` artifacts still match the ledger. The original number job
+caught M1 and M2, then the runner failed decoding M3's malformed output as UTF-8. The runner now escapes
+undecodable bytes. [Replay](../proto/flight.ilk/ref/replay_mutants.py) invokes the unchanged number harness's
+`one()` on eight members of A/B/D (−0, a signaling NaN and six powers of ten). These are counterexamples inside
+the frozen domain, not a repeat of the 7,870,192-case base sweep.
+
+**Conform evidence.** [Recovered run](../proto/flight.ilk/ref/results/a64/renegade/conform-mutants.json),
+renegade, `a64-mutants`, 163 hand cases + 100,000 generated per ELF. Base: zero byte differences.
+[Runner](../proto/flight.ilk/ref/conform_mutants.py) compares op 4 with React server.node production bytes;
+no client decode in this experiment. Separate `cells.py` comparisons against Python detected 29/32
+(missed encode M1/M3/M6; quote counts cap at ten). These are not the ordinary check.
+React `19.3.0-canary-b5cdbc46-20261210`; the remote generator, Python reference, Node encoder, arena code and
+lockfile matched this tree. Original runner SHA-256 `c233af0003cb2109b987fc83ab59814ad8bfc47c02825bc35595428c3b0b0d07`;
+corpus pickle `83d429649ef4d4193e4929b120d214d584b27802c5299fca682afcc1e03be9d4`. The committed runner regenerates
+the oracle and enumerates the translated names rather than reusing cached files or discovering binaries by suffix.
+Smoke replay of that revision on renegade: all 33 ELFs completed 164 comparisons each, base exact.
+
+### Why the two tests disagree
+
+- **encode M1, M3** both survived conform. Program op 4 supplies `0x2c000000 - 8` bytes, so it misses rejection
+  at exact capacity. The bounded run got −2 instead of 7 at capacity 99. Conform feeds valid trees; with 65 nested
+  arrays the bounded run saw a callee-saved register change. A byte comparison cannot establish ABI preservation.
+- **encode M5** survived bounded. The threshold shapes omit a run of three-byte BMP characters just below
+  1024 units. Conform case 40, 1023 euros, wrongly became `1:Tbfd,` plus a text payload rather than inline JSON
+  (198 differences). The standalone textrow M5 was caught on 3000 bytes; that cell's tests do not exercise a
+  mutation only in encode's embedded copy.
+- **encode M6** survived bounded. The eight-digit split sees a significand of exactly 100000000 for more than
+  the integer itself. Conform found four differences, first `1e-316` at index 27177. Direct op 4 replay on
+  renegade confirmed `303ad42e8d652d3331370a` instead of `303a31652d3331360a` and, for `1e8`,
+  `303ad48d3030303030300a` instead of `303a3130303030303030300a`. These are post-unseal diagnostics.

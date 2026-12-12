@@ -1,0 +1,126 @@
+# Plausible mutants of `number`
+
+Line numbers refer to the listing in BRIEF.md. Each mutant is one small edit that still assembles and changes the output for at least one input the contract covers. None of them was run; the "what goes wrong" parts are traced by hand from the listing.
+
+Kinds covered: boundary off-by-one (1, 2, 3, 7), mishandled special or character case (5, 6, 7), wrong constant or rounding in the produced bytes (4, 8).
+
+---
+
+## 1. `n <= 21` becomes `n < 21` (the fixed-notation threshold)
+
+Line 277:
+
+```
+before:  b.gt L17
+after:   b.ge L17
+```
+
+**Why it's plausible.** ECMA-262 writes the rule as "k ≤ n ≤ 21". People often remember it as "fewer than 21 integer digits", or as "1e21 is the first exponent form", and turn that into `>= 21 -> exponent`. The compare against `#21` still looks right, so a reviewer skims straight past the condition code.
+
+**What goes wrong.** Every number with exactly 21 integer digits (n = 21) is written in exponent form. 1e20 (`0x4415AF1D78B58C40`) gives `1e+20` instead of `100000000000000000000`. The double just below 1e21 (`0x444B1AE4D6E2EF4F`) gives `9.999999999999999e+20` instead of `999999999999999900000`. Both are worked examples in the law.
+
+---
+
+## 2. `-6 < n` becomes `-6 <= n` (the `0.000…` threshold)
+
+Line 319:
+
+```
+before:  b.le L17
+after:   b.lt L17
+```
+
+**Why it's plausible.** The test is written as `n + 6 <= 0 -> exponent`, which inverts the spec's `-6 < n`, and the double negation invites a slip. "1e-6 is the last 0.0… form" is easy to misremember as "1e-7 is".
+
+**What goes wrong.** When n = -6 the code takes the `0.` path. 1e-7 (`0x3E7AD7F29ABCAF48`) gives `0.0000001` instead of `1e-7`, and 1.5e-7 gives `0.00000015` instead of `1.5e-7`. The 16-byte zero store still covers the six zeros, so nothing visibly breaks. The bytes are just wrong.
+
+---
+
+## 3. `s < 10^8` becomes `s <= 10^8` (the digit-split threshold)
+
+Line 183:
+
+```
+before:  b.cs L11
+after:   b.hi L11
+```
+
+**Why it's plausible.** `cs` and `hi` are both "unsigned greater" to most eyes. The comment above the short path says "s < 10^8", and a reviewer checks the constant (57600 + 1525·2^16 = 100000000, correct) rather than the condition.
+
+**What goes wrong.** s = 100000000 exactly goes down the "≤ 8 digits" path. There the high half a = 10^8 / 10^4 = 10000, so a / 100 = 100 and the code indexes pair 100, one past `"99"`. It reads the first two bytes of the g table (`0xd4 0x8d`) as digits. The integer 100000000 (1e8) then comes out as the 8 bytes `d4 8d 30 30 30 30 30 30`, which is not ASCII and not valid UTF-8, where it should be `100000000`.
+
+---
+
+## 4. Reciprocal of 100 rounded down instead of up
+
+Line 216:
+
+```
+before:  mov x6, #5243
+after:   mov x6, #5242
+```
+
+**Why it's plausible.** The magic multiplier for `/100` with `>> 19` comes from 2^19 / 100 = 5242.88. Truncating it to 5242 is the classic floor-instead-of-ceiling mistake when deriving a multiply-high reciprocal. Both numbers look equally "magic".
+
+**What goes wrong.** For every 4-digit group that is a multiple of 100 (100·j with j ≥ 1), n·5242 >> 19 gives j − 1, so the remainder is 100. The pair lookup then reads past the `"00".."99"` table into the g table and emits `0xd4 0x8d`. The integer 100 (a law example) comes out as the 2 bytes `d4 8d` instead of `100`, and 1000 comes out as `9` followed by `d4 8d`. Any longer number with a group like `…0300…` aligned on a 4-digit boundary is corrupted in the same way.
+
+---
+
+## 5. Zero test folds +0 and −0 together, so −0 escapes the special case
+
+Lines 30–31:
+
+```
+before:  lsl x4, x0, #1
+         cbz x4, L25
+after:   cbz x0, L25
+```
+
+**Why it's plausible.** "Is the double zero?" becomes "are the bits zero?". The `+0 is 0` comment and `tbz x0, #63` at L25 look like they still handle the sign, so nobody notices that −0 can no longer get there.
+
+**What goes wrong.** For −0 (`0x8000000000000000`) the code writes `-` and falls into the general path with c = 0, which gives s = 0 and k = −324. Every digit is '0', so the first-nonzero search gives f = 17, l = 0 and kd = −16. The exponent branch then moves `x1` backwards by 17. It writes `e-325` and a zero word *before* `o[0]`, outside the capability, and returns a negative length. The result should have been the 5 bytes `"$-0"`. +0 still works.
+
+---
+
+## 6. NaN detected by the quiet bit instead of "any fraction bit"
+
+Line 392:
+
+```
+before:  cbnz x3, L26
+after:   tbnz x3, #51, L26
+```
+
+**Why it's plausible.** Many people think of "the NaN bit" as bit 51 (the quiet bit), because every NaN JavaScript produces (`0x7FF8…`) has it set. The edit even looks more precise than `cbnz`.
+
+**What goes wrong.** Signalling NaNs, which have bit 51 clear and some other fraction bit set, are treated as infinities. `0xFFF0000000000001` gives `"$-Infinity"` and `0x7FF0000000000001` gives `"$Infinity"`, where both should be `"$NaN"`. The first is a worked example in the law ("NaN with sign and another payload"). The common quiet NaN `0x7FF8000000000000` still passes.
+
+---
+
+## 7. One-digit exponent test includes 10, producing `:` as a digit
+
+Line 373:
+
+```
+before:  b.cc L22
+after:   b.ls L22
+```
+
+**Why it's plausible.** The writer reads `cmp x5, #10` as "is the exponent at most 10" or "one digit up to 10". The same `cmp #100 / b.cc` pair just above makes the pattern look consistent whichever condition code is used.
+
+**What goes wrong.** An exponent magnitude of exactly 10 takes the single-digit path, and `'0' + 10` is `:` (0x3A). 1e-10 gives `1e-:` instead of `1e-10`, and 1.5e-10 gives `1.5e-:`. Exponent form only occurs with |n−1| ≥ 7, so the first broken values are around 1e-10. Positive exponents (≥ 21) are never affected, and neither is any example in the law.
+
+---
+
+## 8. Upper end of the rounding interval treated as open twice (`<` instead of `<=`)
+
+Line 146:
+
+```
+before:  cset x14, ls
+after:   cset x14, lo
+```
+
+**Why it's plausible.** The rounding interval is "open unless the mantissa is even". A programmer who forgets that the `sub x6, x6, x4` at line 130 (vbr − out) already encodes openness writes the "safe" strict compare. It only differs at an exact endpoint, which almost no hand test hits.
+
+**What goes wrong.** For an even mantissa where the one-digit-shorter candidate tp10 lands exactly on the upper boundary, that candidate is now rejected. The textbook case is the law's 1e23 example (`0x44B52D02C7E14AF6`, even mantissa, with 1e23 exactly halfway to the next double). There tp10 = 10^16 · 10^7 is exactly vbr, so it is dropped, the s/t step picks s = 9999999999999999, and the output is `9.999999999999999e+22` instead of `1e+23`. This still rounds back to the same double, so a round-trip test wouldn't catch it. Only the "shortest" requirement does.

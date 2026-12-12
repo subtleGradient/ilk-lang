@@ -1,0 +1,3028 @@
+This is an AArch64 leaf routine (Linux, AAPCS64) from a React Flight encoder, and its contract. The contract is the routine's entry in spec.ilk
+(signature, law, capabilities), then its Lean law file and the shared definitions. The listing's notes say which register holds which argument.
+
+## spec.ilk entry
+```
+-- col number : int bits · out i32 o[16] -> long
+\in     one number as React writes it: JSON.stringify's Number::toString, or "$NaN", "$Infinity", "$-Infinity", "$-0"
+\law    o[:(ret + 3) // 4] = number_words(bits)
+        rand 400: bits ∈ {123456789, 9007199254740993, 4372995238176751616, 4372995238176751615, 4372995238176751617, 4689628120669306880, 4352806469047721984, 4400866006283698176, 4417451358429708288, 3936052186227064832, 4895412794951729152, 4372377513866715136, 3949242495217500160, 4611686018427387905} · tol abs 0, rel 0
+\cap    leaf · reads its own constant data (2464 words) · writes o[0 .. 64 bytes) and 64 bytes of stack below sp · no syscalls, no globals
+```
+
+## the routine
+```
+// number: one number as React's Flight encoder writes it (law: ../../laws/number.ilk.lean, numberText).
+// x0 = the binary64 bits, x1 = out (64 writable bytes: the text is at most 24, the rest is room for 16-byte stores).
+// Returns x0 = the bytes written; a zero word follows them. Uses x0-x17, v0-v2, v16, and 64 bytes of stack below sp.
+// Integers below 2^53 are their own shortest digits (every integer there is a double, so no shorter decimal rounds to
+// it): s = the integer, k = 0. Other numbers: Schubfach (Giulietti 2020; the JDK's DoubleToDecimal), shortened by one
+// digit from s >= 10 (JavaScript allows one digit, Java asks for two). Python model: ../../ref/schubfach.py.
+// Then ECMA-262 Number::toString's layout from 17 zero-padded digits at sp, written with 16-byte stores.
+// Divisions by 10, 10^8 and 10^16 are multiply-high by a constant (exact for the ranges used; ref/schubfach.py).
+// Data after the code: constants, the pairs "00".."99", the five fixed texts, the g table (k = -324..292, g1 then g0).
+mov x15, x1
+lsr x2, x0, #52
+and x2, x2, #0x7ff
+and x3, x0, #0xfffffffffffff
+cmp x2, #2047
+b.eq L24
+lsl x4, x0, #1
+cbz x4, L25
+tbz x0, #63, L1
+mov w4, #45
+strb w4, [x1], #1
+L1:
+adr x16, L27
+// integers below 2^53: 1023 <= E <= 1075 and no fraction bits below the point
+sub x5, x2, #1023
+cmp x5, #52
+b.hi L2
+orr x3, x3, #0x10000000000000
+mov x6, #52
+sub x6, x6, x5
+lsr x7, x3, x6
+lsl x8, x7, x6
+cmp x8, x3
+b.ne L2
+mov x2, x7
+mov x8, #0
+b L10
+L2:
+cbz x2, L3
+orr x3, x3, #0x10000000000000
+sub x2, x2, #1075
+b L4
+L3:
+mov x2, #-1074
+// x3 = c, x2 = q. out = c & 1, cb = 4c, cbr = cb + 2, cbl = cb - 2 (cb - 1 at the asymmetric interval)
+L4:
+and x4, x3, #0x1
+lsl x5, x3, #2
+add x6, x5, #2
+ldp x9, x10, [x16]
+mul x8, x2, x9
+mov x11, #0x10000000000000
+cmp x3, x11
+b.ne L5
+add x11, x2, #1074
+cbz x11, L5
+// asymmetric: k = (q * 661971961083 - 274743187321) >> 41
+sub x7, x5, #1
+sub x8, x8, x10
+b L6
+// k = q * 661971961083 >> 41
+L5:
+sub x7, x5, #2
+L6:
+asr x8, x8, #41
+// h = q + (-k * 913124641741 >> 38) + 2, in 1..4
+ldr x11, [x16, #16]
+neg x10, x8
+mul x10, x10, x11
+asr x10, x10, #38
+add x10, x10, x2
+add x10, x10, #2
+// g1, g0 of k
+adr x11, L34
+add x12, x8, #324
+add x11, x11, x12, lsl #4
+ldp x12, x13, [x11]
+lsl x5, x5, x10
+lsl x6, x6, x10
+lsl x7, x7, x10
+// vb = rop(g, cb << h): x9
+// umulh x14, x13, x5: not in the A64 table (.inst)
+.inst 0x9bc57dae
+mul x10, x12, x5
+// umulh x17, x12, x5: not in the A64 table (.inst)
+.inst 0x9bc57d91
+add x14, x14, x10, lsr #1
+add x9, x17, x14, lsr #63
+tst x14, #0x7fffffffffffffff
+cset x14, ne
+orr x9, x9, x14
+// vbl = rop(g, cbl << h): x7
+// umulh x14, x13, x7: not in the A64 table (.inst)
+.inst 0x9bc77dae
+mul x10, x12, x7
+// umulh x17, x12, x7: not in the A64 table (.inst)
+.inst 0x9bc77d91
+add x14, x14, x10, lsr #1
+add x7, x17, x14, lsr #63
+tst x14, #0x7fffffffffffffff
+cset x14, ne
+orr x7, x7, x14
+// vbr = rop(g, cbr << h): x6
+// umulh x14, x13, x6: not in the A64 table (.inst)
+.inst 0x9bc67dae
+mul x10, x12, x6
+// umulh x17, x12, x6: not in the A64 table (.inst)
+.inst 0x9bc67d91
+add x14, x14, x10, lsr #1
+add x6, x17, x14, lsr #63
+tst x14, #0x7fffffffffffffff
+cset x14, ne
+orr x6, x6, x14
+// s = vb >> 2; x7 = vbl + out, x6 = vbr - out
+lsr x2, x9, #2
+add x7, x7, x4
+sub x6, x6, x4
+cmp x2, #10
+b.cc L7
+// one digit fewer: sp10 = 10 floor(s/10), tp10 = sp10 + 10; exactly one of them in the interval wins
+ldr x10, [x16, #24]
+// umulh x11, x2, x10: not in the A64 table (.inst)
+.inst 0x9bca7c4b
+lsr x11, x11, #3
+add x11, x11, x11, lsl #2
+lsl x11, x11, #1
+add x12, x11, #10
+lsl x13, x11, #2
+cmp x7, x13
+cset x13, ls
+lsl x14, x12, #2
+cmp x14, x6
+cset x14, ls
+cmp x13, x14
+b.eq L7
+cmp x13, #0
+csel x2, x11, x12, ne
+b L10
+// s or t = s + 1: the one in the interval, or if both, the closer to vb/4, a tie to the even one
+L7:
+add x12, x2, #1
+lsl x13, x2, #2
+cmp x7, x13
+cset x13, ls
+lsl x14, x12, #2
+cmp x14, x6
+cset x14, ls
+cmp x13, x14
+b.eq L8
+cmp x13, #0
+csel x2, x2, x12, ne
+b L10
+L8:
+add x13, x2, x12
+sub x13, x9, x13, lsl #1
+cmp x13, #0
+b.lt L10
+b.gt L9
+tbz w2, #0, L10
+L9:
+mov x2, x12
+// x2 = s (1 <= s < 10^17), x8 = k: x = s 10^k. 17 digits, zero-padded, at sp: hi, then two runs of 8
+L10:
+sub sp, sp, #64
+movi v16.16b, #48
+adr x17, L33
+mov x9, #57600
+movk x9, #1525, lsl #16
+cmp x2, x9
+b.cs L11
+// s < 10^8: nine '0's, then s's 8 digits at sp + 9
+st1 {v16.16b}, [sp]
+add x3, sp, #9
+mov x11, x2
+mov x12, #1
+b L12
+L11:
+ldp x9, x10, [x16, #32]
+// umulh x11, x2, x9: not in the A64 table (.inst)
+.inst 0x9bc97c4b
+lsr x11, x11, #53
+ldr x9, [x16, #48]
+msub x12, x11, x9, x2
+// umulh x13, x12, x10: not in the A64 table (.inst)
+.inst 0x9bca7d8d
+lsr x13, x13, #26
+mov x9, #57600
+movk x9, #1525, lsl #16
+msub x14, x13, x9, x12
+add w11, w11, #48
+strb w11, [sp]
+add x3, sp, #1
+mov x11, x13
+mov x12, #2
+// x11 = n < 10^8 -> 8 digits at x3: a = n / 10^4 (n * 109951163 >> 40), b = n % 10^4, then two pairs each
+L12:
+mov x4, #47291
+movk x4, #1677, lsl #16
+mul x4, x11, x4
+lsr x4, x4, #40
+mov x5, #10000
+msub x5, x4, x5, x11
+mov x6, #5243
+mov x9, #100
+mul x7, x4, x6
+lsr x7, x7, #19
+msub x10, x7, x9, x4
+add x7, x17, x7, lsl #1
+ldrh w13, [x7]
+strh w13, [x3]
+add x10, x17, x10, lsl #1
+ldrh w13, [x10]
+strh w13, [x3, #2]
+mul x7, x5, x6
+lsr x7, x7, #19
+msub x10, x7, x9, x5
+add x7, x17, x7, lsl #1
+ldrh w13, [x7]
+strh w13, [x3, #4]
+add x10, x17, x10, lsl #1
+ldrh w13, [x10]
+strh w13, [x3, #6]
+add x3, x3, #8
+mov x11, x14
+sub x12, x12, #1
+cbnz x12, L12
+// which of digits 1..16 are not '0': a nibble each in x9 (shrn of the byte mask)
+add x3, sp, #1
+ld1 {v0.16b}, [x3]
+cmeq v1.16b, v0.16b, v16.16b
+cmeq v1.16b, v1.16b, #0
+// shrn v1.8b, v1.8h: not in the A64 table (.inst)
+.inst 0x0f0c8421
+// fmov x9, d1: not in the A64 table (.inst)
+.inst 0x9e660029
+// f = the first nonzero digit, l = the last
+ldrb w10, [sp]
+mov x3, #0
+cmp w10, #48
+b.ne L13
+// rbit x3, x9: not in the A64 table (.inst)
+.inst 0xdac00123
+// clz x3, x3: not in the A64 table (.inst)
+.inst 0xdac01063
+lsr x3, x3, #2
+add x3, x3, #1
+L13:
+mov x4, #0
+cbz x9, L14
+// clz x4, x9: not in the A64 table (.inst)
+.inst 0xdac01124
+mov x10, #63
+sub x4, x10, x4
+lsr x4, x4, #2
+add x4, x4, #1
+// x4 = kd = l - f + 1 digits, x5 = n = k + 17 - f, x3 = sp + f
+L14:
+sub x4, x4, x3
+add x4, x4, #1
+add x5, x8, #17
+sub x5, x5, x3
+add x3, sp, x3
+cmp x5, #21
+b.gt L17
+cmp x5, x4
+b.lt L15
+// kd <= n <= 21: the digits, then n - kd zeros
+ld1 {v0.16b}, [x3]
+add x6, x3, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x6, x1, x4
+st1 {v16.16b}, [x6]
+add x6, x6, #16
+st1 {v16.16b}, [x6]
+add x1, x1, x5
+b L23
+L15:
+cmp x5, #0
+b.le L16
+// 0 < n < kd: n digits, a point, the rest
+ld1 {v0.16b}, [x3]
+add x6, x3, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x6, x3, x5
+ld1 {v0.16b}, [x6]
+add x6, x6, #16
+ld1 {v1.16b}, [x6]
+add x6, x1, x5
+mov w9, #46
+strb w9, [x6], #1
+st1 {v0.16b}, [x6]
+add x6, x6, #16
+st1 {v1.16b}, [x6]
+add x1, x1, x4
+add x1, x1, #1
+b L23
+L16:
+add x6, x5, #6
+cmp x6, #0
+b.le L17
+// -6 < n <= 0: "0.", -n zeros, the digits
+st1 {v16.16b}, [x1]
+mov w9, #46
+strb w9, [x1, #1]
+sub x6, x1, x5
+add x6, x6, #2
+ld1 {v0.16b}, [x3]
+add x7, x3, #16
+ld1 {v1.16b}, [x7]
+st1 {v0.16b}, [x6]
+add x6, x6, #16
+st1 {v1.16b}, [x6]
+sub x1, x1, x5
+add x1, x1, #2
+add x1, x1, x4
+b L23
+// d, then "." and the rest if kd > 1, "e", the sign, |n - 1|
+L17:
+ldrb w9, [x3]
+strb w9, [x1], #1
+cmp x4, #1
+b.eq L18
+mov w9, #46
+strb w9, [x1], #1
+add x6, x3, #1
+ld1 {v0.16b}, [x6]
+add x6, x6, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x1, x1, x4
+sub x1, x1, #1
+L18:
+mov w9, #101
+strb w9, [x1], #1
+sub x5, x5, #1
+mov w9, #43
+tbz x5, #63, L19
+mov w9, #45
+neg x5, x5
+L19:
+strb w9, [x1], #1
+cmp x5, #100
+b.cc L20
+mov x9, #100
+udiv x10, x5, x9
+msub x5, x10, x9, x5
+add w10, w10, #48
+strb w10, [x1], #1
+b L21
+L20:
+cmp x5, #10
+b.cc L22
+L21:
+add x10, x17, x5, lsl #1
+ldrh w10, [x10]
+strh w10, [x1]
+add x1, x1, #2
+b L23
+L22:
+add w10, w5, #48
+strb w10, [x1], #1
+L23:
+str wzr, [x1]
+add sp, sp, #64
+sub x0, x1, x15
+ret
+// NaN (any payload) "$NaN"; Infinity "$Infinity"; -Infinity "$-Infinity" (16 bytes stored, the length returned)
+L24:
+adr x9, L28
+mov x10, #6
+cbnz x3, L26
+adr x9, L29
+mov x10, #11
+tbz x0, #63, L26
+adr x9, L30
+mov x10, #12
+b L26
+// +0 is 0, -0 is "$-0"
+L25:
+adr x9, L31
+mov x10, #1
+tbz x0, #63, L26
+adr x9, L32
+mov x10, #5
+L26:
+ldp x11, x12, [x9]
+stp x11, x12, [x1]
+mov x0, x10
+ret
+L27:
+.word 0x209a84fb
+.word 0x0000009a
+.word 0xf7f85779
+.word 0x0000003f
+.word 0x9a784bcd
+.word 0x000000d4
+.float -107374184
+.word 0xcccccccc
+.float -823.52124
+.word 0xe69594be
+.word 0x8461cefd
+.word 0xabcc7711
+.word 0x6fc10000
+.word 0x002386f2
+.word 0x00000000
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+L28:
+.word 0x614e2422
+.word 0x0000224e
+.word 0x00000000
+.word 0x00000000
+L29:
+.word 0x6e492422
+.word 0x696e6966
+.word 0x00227974
+.word 0x00000000
+L30:
+.float 709186.1
+.word 0x6e69666e
+.word 0x22797469
+.word 0x00000000
+L31:
+.word 0x00000030
+.word 0x00000000
+.word 0x00000000
+.word 0x00000000
+L32:
+.word 0x302d2422
+.word 0x00000022
+.word 0x00000000
+.word 0x00000000
+L33:
+.word 0x31303030
+.word 0x33303230
+.word 0x35303430
+.word 0x37303630
+.float 0.000168056
+.word 0x31313031
+.word 0x33313231
+.word 0x35313431
+.word 0x37313631
+.float 0.00016900968
+.word 0x31323032
+.word 0x33323232
+.word 0x35323432
+.word 0x37323632
+.float 0.00016996337
+.word 0x31333033
+.word 0x33333233
+.word 0x35333433
+.word 0x37333633
+.float 0.00017091706
+.word 0x31343034
+.word 0x33343234
+.word 0x35343434
+.word 0x37343634
+.float 0.00017187075
+.word 0x31353035
+.word 0x33353235
+.word 0x35353435
+.word 0x37353635
+.float 0.00017282444
+.word 0x31363036
+.word 0x33363236
+.word 0x35363436
+.word 0x37363636
+.float 0.00017377813
+.word 0x31373037
+.word 0x33373237
+.word 0x35373437
+.word 0x37373637
+.float 0.00017473182
+.word 0x31383038
+.word 0x33383238
+.word 0x35383438
+.word 0x37383638
+.float 0.0001756855
+.word 0x31393039
+.word 0x33393239
+.word 0x35393439
+.word 0x37393639
+.float 0.0001766392
+L34:
+.word 0x5a718dd4
+.word 0x4f0cedc9
+.word 0x9aa0d1b5
+.word 0x5b01e8b0
+.word 0xf71c1621
+.word 0x7e7b160e
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -5634.213
+.word 0x652f44d8
+.word 0x2c52f7f2
+.word 0x0e16ec67
+.word 0x37c00e29
+.word 0x50f29d7a
+.word 0xf0425ff5
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 6.065378
+.float -2.8296854
+.word 0x79a84560
+.word 0xf570b5f7
+.word 0x679cf287
+.word 0xcd21c281
+.word 0x75da089a
+.word 0x9126f7f9
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1395.415
+.float 7.374216
+.float 51.99158
+.word 0xe9af34cd
+.word 0x36f1f106
+.word 0xce465c20
+.word 0x6a198bce
+.word 0xa918547b
+.word 0x57e981a4
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 462.77902
+.float 194.77121
+.word 0x23c8a4e4
+.word 0xe39c043a
+.word 0x6ca56c58
+.word 0x6b9e08b0
+.word 0x060dd4a0
+.word 0xe9499cfb
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.015529
+.word 0x1e7176e6
+.word 0x2107b0c8
+.float 4370.9077
+.float -2086844.1
+.word 0x7ec12beb
+.word 0x01a5e7a7
+.word 0x6f40f205
+.word 0xa9979635
+.word 0x7e01dfdf
+.word 0x9aeb1fb9
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 11842329
+.word 0xaf227fc7
+.float 46030.09
+.word 0xa9fa9d93
+.word 0x55c3c27a
+.word 0xb1d0cc72
+.word 0x71ec7cf2
+.word 0x765dc8ea
+.word 0x560603f7
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 477741.8
+.word 0x55fe9511
+.word 0x13370cc7
+.word 0x123e41fe
+.word 0x74a86f90
+.float -0.024723103
+.word 0x51f1ae0b
+.float 25.425777
+.word 0x5d538c73
+.word 0x63d539af
+.word 0x74c15809
+.word 0x016f8665
+.float 5545620.5
+.word 0x8310faf3
+.float 411.7502
+.word 0x024c0a3c
+.word 0x77752ea8
+.word 0x381b2b1e
+.word 0x0616333f
+.word 0x01d66e96
+.word 0x5f90f220
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1754631.9
+.word 0x3349eed8
+.word 0x84f42783
+.word 0x61dc1ac0
+.float 0.0022239804
+.float 80.77319
+.word 0x6a5cec69
+.word 0x4e49af00
+.word 0x95a7ccf5
+.word 0x1bb46fe6
+.float 399.75513
+.word 0x7d42b19a
+.float -0.011699279
+.word 0x2c53e63d
+.word 0xcfd31a20
+.word 0x64355ae1
+.word 0xfcffbeaa
+.word 0x237651ca
+.word 0x0ca8e1b3
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.051734693
+.float 2.53355
+.word 0xf3d6e06d
+.word 0x5e603458
+.word 0x621fd937
+.word 0x669d0918
+.float -0.00020580545
+.float 2941373
+.word 0xe8197a92
+.word 0x52173a79
+.word 0x2ddfd796
+.word 0x6e8f9f2a
+.word 0xece12edb
+.float 21.52284
+.word 0xf17fdfab
+.word 0x720c7f54
+.word 0xae3517c6
+.word 0x69137e0c
+.word 0x1bffcc45
+.word 0x1ce0cbbb
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 191.67511
+.word 0xf3331218
+.word 0x127b63aa
+.word 0xdd657899
+.word 0x6b991487
+.word 0x51eb5026
+.word 0x6a5f05de
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1766.8105
+.word 0x1ff2c2a8
+.word 0x2a7a4132
+.word 0xe2b5bafb
+.word 0x6e2e2980
+.word 0x331e043f
+.word 0x5d906850
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 16888.8
+.word 0xd908f87b
+.word 0x36c2d21e
+.word 0xdde93228
+.word 0x70d31c29
+.word 0x280e5a5d
+.word 0x579e1cfe
+.float 10548461
+.word 0x5a427cee
+.word 0x200b7b7e
+.word 0x2c7e7d98
+.word 0xa280c3f1
+.float 185538.97
+.word 0x19a2c932
+.word 0x09fecae0
+.word 0xd0ce064e
+.word 0x73884dfd
+.float -79.02873
+.float 177.26796
+.word 0x73d8050b
+.word 0x5c6d0b31
+.word 0xcee4d891
+.word 0x4f5a9d47
+.word 0x29799da2
+.float 1972920.1
+.word 0x7250ad41
+.word 0x72aee439
+.word 0xa8c295d1
+.word 0x764e22ce
+.word 0x83b44868
+.word 0x377e39f5
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 139.89453
+.float 24002824
+.word 0xf8217605
+.word 0x756f8140
+.word 0x9e796e67
+.word 0x792500d3
+.word 0x59cf233c
+.word 0x6f18cece
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 111057.98
+.float 0.7775245
+.word 0xf4c89894
+.word 0x4d885272
+.word 0x064720ca
+.word 0x329f3cad
+.word 0xee0dc0ed
+.word 0x7c0d50b7
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.23574501
+.word 0x633dda2c
+.word 0x4fb73436
+.word 0x2c50f181
+.word 0x31f45283
+.word 0x4f64ae8a
+.word 0x0c92902b
+.float 0.034559254
+.word 0xe986ea6b
+.word 0x7f077da9
+.word 0xe0ea8045
+.word 0x7b48e334
+.word 0x2138bb89
+.word 0x659f97bb
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 553410.6
+.word 0x80fa2fa1
+.word 0x514c7962
+.word 0xa46d1ee4
+.word 0x20d27cee
+.word 0x33fb594d
+.float 8.623708
+.word 0x838a7f1d
+.word 0x670eca58
+.word 0x532bc216
+.word 0x680ff788
+.word 0x6c10cb62
+.word 0x0b4add5a
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.026640084
+.word 0x22a24aae
+.float 1487709.9
+.float 76.78941
+.word 0x63e1c9d8
+.word 0x354ea225
+.float 94.08417
+.word 0x6a8f537d
+.word 0x9fcfa95a
+.word 0x554a9d08
+.word 0xcefcef46
+.word 0x553f75fd
+.word 0xe63fbaae
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 715.0749
+.word 0x1e996225
+.word 0x5f8be99f
+.float 14494.488
+.word 0x6d1e07ab
+.word 0x64289d08
+.word 0x327975cb
+.word 0xd1e86190
+.word 0x574b3955
+.word 0x1ced4a6d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 6840.933
+.word 0xb0bdd524
+.word 0x06b4226d
+.word 0x5e9a167b
+.word 0x6fbc7259
+.word 0x1ac95506
+.word 0x24536a49
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 66993.086
+.word 0xfca9d004
+.float 3978456.2
+.float -860200.6
+.word 0x726af411
+.word 0xfaa94cd3
+.float 469.84225
+.word 0x6ddb353b
+.word 0x5b88c341
+.float -277381.28
+.word 0x4fef230c
+.word 0xf17c2a96
+.float 762716.8
+.word 0x6d3926ee
+.word 0x0cbf4f3d
+.word 0xe8c6aa89
+.word 0x7529efaf
+.float 224709.94
+.word 0x61321862
+.word 0x53d22207
+.word 0x5dbb2626
+.word 0x06af8dfd
+.word 0x675b46b5
+.word 0x0fdb4e6c
+.float 8261442.5
+.word 0x05593e64
+.word 0x52af6bc4
+.word 0x7fc54a47
+.word 0x77f9ca6e
+.float 0.0059201033
+.word 0x377f12d3
+.word 0x66376e9f
+.word 0x5ffb0858
+.word 0x9634cabd
+.float 8168.282
+.word 0xeb5f8bb2
+.float 105290696
+.word 0x782a3bcb
+.word 0x6b329b68
+.float 3674.7698
+.word 0x7adaebf6
+.word 0x59dd2c77
+.word 0x2b842bda
+.word 0x045156a7
+.word 0x6248bcc5
+.word 0xae4a89f9
+.float 0.014266176
+.word 0x03744552
+.word 0x4ea09704
+.word 0x583ba194
+.word 0x6387ca25
+.word 0xd253a21e
+.word 0x7dcdbe6c
+.float -3.4907792
+.word 0x05a6103b
+.word 0x0ea94e7e
+.word 0x64a49857
+.word 0x99e5ed8a
+.word 0x37b80cfc
+.word 0x72210b98
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 3.6459506
+.word 0x1ad09807
+.word 0x7075cadf
+.word 0x2171fa5c
+.word 0x670ef203
+.word 0x2ae759a4
+.word 0x4d894498
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.13224058
+.word 0x9048f226
+.float 30.635628
+.word 0xaad1810d
+.word 0x64d2bb42
+.word 0x1a0e503e
+.word 0x698822d4
+.float 1043.2526
+.word 0x07b79204
+.word 0xae71d9cb
+.word 0x546ce8a9
+.word 0xd0685344
+.word 0x1fc60e69
+.word 0xf1f4ae3c
+.float 276.6541
+.word 0x0d20429d
+.word 0x196b3ebb
+.word 0xe9877d2d
+.word 0x6c1085f7
+.word 0x15006a94
+.word 0x0f11fdf8
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 513.3322
+.word 0x58db3193
+.word 0xf19e6497
+.float 2708.7185
+.word 0x3666aa9c
+.word 0x60af5adc
+.word 0xb5ca3a8c
+.word 0x6ea878cc
+.word 0x8a3dddc7
+.word 0x344bc493
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 26908.414
+.word 0xb4a27975
+.word 0x173abb3f
+.float 18821178
+.word 0x71505aee
+.word 0x2103f588
+.word 0x0b912b99
+.word 0x093face4
+.word 0x5aa6af25
+.word 0xb4032ad3
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 273095.3
+.word 0x900288a9
+.word 0x07672624
+.word 0xe2e0dd4c
+.word 0x74088e43
+.word 0xb337410e
+.word 0x723ea36d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 3193498
+.word 0x916b0aeb
+.word 0x62b772d5
+.word 0x38320986
+.word 0x76d1770e
+.word 0x1bde77dd
+.word 0x0458b7bc
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.07063662
+.word 0x4c0b2d79
+.word 0xdea2dc13
+.word 0x30dc9e8c
+.word 0xfc1aa97f
+.word 0x79ab7bf5
+.word 0x31049351
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -1433023.9
+.word 0x6155fcc4
+.word 0xf403a90e
+.word 0x1ab3fe24
+.word 0xa158be65
+.word 0x4dde63d0
+.word 0x9002eda5
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.0008590949
+.float 384.1929
+.word 0x6419cb67
+.word 0x7f948121
+.word 0x5d68549d
+.word 0x1f99c11c
+.word 0xe9ae3c52
+.word 0x6610674d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 65799052
+.word 0x21583042
+.word 0x51a6b90b
+.word 0xfe574065
+.word 0x09fc00b5
+.word 0x811359ce
+.float 13.136141
+.word 0x9845cd1d
+.float 0.0026855806
+.word 0x34ebc2e3
+.word 0x68837c37
+.float -3.7450306
+.word 0x784ccdb5
+.word 0x5d8968b6
+.word 0x539c635f
+.word 0x00595877
+.word 0x2d0a3e2b
+.word 0xb13aba2b
+.float 113.755264
+.word 0x99e11393
+.float 0.07900111
+.word 0xb52ac378
+.word 0x6b059dea
+.word 0xf634ec1e
+.word 0x629c7888
+.word 0xf755692d
+.word 0x559e17ee
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1017.8991
+.word 0xef7e07c1
+.word 0x1107fb38
+.word 0xf4e834b5
+.word 0x6d9728df
+.word 0x7f300c68
+.word 0x01a65ec1
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 10451.34
+.word 0x1e333b24
+.word 0x24e55b5d
+.word 0x9c93aab5
+.word 0x70387bc6
+.word 0xfd1ec506
+.word 0x216ef894
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 107637.47
+.word 0x5a5121f0
+.float 0.21435688
+.word 0x15121740
+.word 0x72e9f794
+.word 0x2a1b697f
+.word 0x63c59a32
+.word 0xaa74df67
+.word 0x5bee5fa9
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1142775.2
+.word 0x10b5623d
+.word 0x0269fc49
+.word 0x7e063cac
+.word 0x75abff91
+.word 0xb45569fb
+.word 0x6a432d41
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -247.53119
+.word 0x21cf5767
+.float 0.0105561325
+.float 13589474
+.word 0x692c6cca
+.word 0x67d912b9
+.word 0xf9e185cf
+.word 0x787ef969
+.word 0xa8471476
+.word 0x595b5128
+.float -118588.49
+.word 0x60659454
+.word 0xed05a9f8
+.word 0x6115da86
+.word 0xd31fb1cc
+.word 0x4d1e1043
+.float -0.077212475
+.word 0x4dab1538
+.word 0x51cc4fad
+.word 0x7b634d39
+.word 0x95c9cf52
+.word 0x62ab5527
+.word 0x0e3d0c8b
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -102.93708
+.word 0x65145148
+.float 7.623932
+.word 0x5f5ee3dd
+.word 0xcf0b196e
+.word 0x50dd0dd3
+.word 0x9a5cc5cd
+.word 0x1918b64a
+.word 0xa5a27abe
+.float 5.52635
+.word 0xaeb09e3e
+.float 50936.23
+.word 0x0903f797
+.word 0x67815961
+.word 0x1780fd2f
+.word 0x253e59f9
+.word 0x6d9cc612
+.word 0x52cde11a
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.14747946
+.float 47.57586
+.word 0x7faeb685
+.word 0x5a65584d
+.word 0x968b3af9
+.word 0x69fd4917
+.word 0x65e4573b
+.word 0x10a226e2
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.015877372
+.float 426.60544
+.float -0.00923206
+.word 0x243ed134
+.word 0x94034ed2
+.word 0x6c887bff
+.word 0x60253682
+.word 0x06cae854
+.word 0x1002a574
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2.033079
+.float 3937.1199
+.word 0x52035616
+.word 0x09779eee
+.word 0xccd02ff1
+.word 0x6f234fde
+.word 0xb66bbcef
+.word 0x5bf297e3
+.float 0.059411578
+.word 0x58e90cb2
+.word 0x2b8963f3
+.word 0x165bacb6
+.word 0xfdf5e13e
+.float 41174.953
+.word 0xefa11cc2
+.float 2402.2354
+.word 0x2fefceca
+.word 0x71ce24bb
+.word 0x7f682e03
+.float 0.0032748955
+.float -1.8987986
+.word 0x5b0b5095
+.float -55402508
+.word 0x15dee61a
+.word 0x665c0977
+.float 437968.53
+.word 0x7042accf
+.word 0x2b18b815
+.word 0xa3c6758b
+.word 0x74895ce8
+.word 0x806aae18
+.word 0x5e8df355
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 4893975
+.word 0x1efc9861
+.word 0x3765169d
+.word 0x2edfb3c2
+.word 0x77555d17
+.word 0xfe60f3cf
+.word 0x256e8a94
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.00622151
+.word 0x77adc668
+.word 0x7a328c61
+.word 0x97f0975b
+.word 0x5fac9619
+.word 0x92f16b86
+.word 0x61c209e7
+.float 13956.671
+.word 0x7fbd44e1
+.float 54.684002
+.word 0x4e34d4b9
+.word 0x0514dbbf
+.word 0x7fca9d81
+.word 0x9d5dfa46
+.word 0x7d21545b
+.word 0x6e87c5ff
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2.2666361
+.word 0x368b25e3
+.word 0x30925255
+.word 0x89844850
+.word 0x6681b41b
+.word 0xf0dea304
+.word 0x4db6ea21
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 19.336283
+.word 0x527a01ef
+.word 0x5fd139af
+.word 0x5791b27f
+.word 0x68f78122
+.word 0x50c3364a
+.float 68136744
+.word 0x79415b99
+.word 0x53f9341b
+.word 0xda35c508
+.word 0x239b2b1d
+.word 0x2dcde2e1
+.float 173.76283
+.word 0xae916a6d
+.word 0x02e288e4
+.float 825008.06
+.word 0x6b7c6ba8
+.word 0x174f10ae
+.word 0x516a74a1
+.word 0x076def34
+.word 0x55fd22ed
+.float 6939.268
+.float 10.122779
+.float 0.00015711547
+.float 1620.0731
+.word 0x9e4714eb
+.word 0x1a819252
+.word 0x8ea1322e
+.word 0x6e10d08b
+.word 0xfd3e87dd
+.word 0x5d9c1d50
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 15434.327
+.word 0x97d61984
+.float 10654.29
+.word 0xec2a2f4a
+.word 0x70b50ee4
+.float -1.4762458
+.float 0.033778626
+.float -0.029119601
+.word 0x5a2a7250
+.word 0x6630c47f
+.float 3910628.2
+.word 0x63f209c9
+.float 165844.2
+.word 0xeb5a36cc
+.word 0x21f2260d
+.word 0x6cb6760e
+.word 0x73698815
+.float 3538.2798
+.word 0x69837016
+.word 0xf091f80b
+.word 0x5c546cdd
+.word 0xd1175062
+.word 0x6e02c011
+.float -3.8246114
+.float 1811580.5
+.word 0x0dac404e
+.word 0x719bccdb
+.word 0x67213d7f
+.word 0x762e9fd4
+.word 0xe2ad33b0
+.word 0x68f947c4
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 21359436
+.word 0xa58d91b9
+.float 0.14080021
+.word 0xda3eb5c2
+.word 0x7904bc3d
+.word 0x6f48e927
+.word 0x3019e317
+.word 0xe1cbc49b
+.word 0x60d09697
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2.3235884
+.word 0xb4a303af
+.word 0x4d73abac
+.word 0x7a6c1a57
+.word 0x4cdd5e23
+.word 0x2104d2b2
+.word 0x7bec45e1
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 102701.24
+.word 0x80d0a88e
+.word 0x63236b1a
+.word 0x5505406f
+.word 0x6ca0787f
+.word 0x00a6ed3f
+.word 0x4f4f88e2
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -412.46997
+.word 0x78ef978c
+.word 0x0ac62fb7
+.float 7.7704883
+.word 0xcfd83020
+.word 0x13f2dfa3
+.word 0x77a37f8b
+.word 0x67f43fbe
+.word 0x1959e699
+.float 0.00025291013
+.word 0x5fb5ffa2
+.word 0x5329cc98
+.word 0xade18548
+.word 0x6136e0d1
+.float 76335736
+.float 67.91968
+.word 0xf181376d
+.word 0x00f8b3da
+.word 0xe0e8f54b
+.word 0x6a72f166
+.word 0x1c01f247
+.word 0x1b27862b
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 199857.39
+.float 642.414
+.float 2559.4512
+.word 0x0c424163
+.word 0x0d3846f4
+.word 0x6d00f732
+.word 0x08332526
+.word 0x7a039bd2
+.word 0xd76038c3
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 6245.6953
+.word 0x8020bb9e
+.word 0x2f5e7834
+.word 0xe07b29f0
+.word 0x6f9eaf4d
+.word 0x99cdf8fc
+.float 26522586
+.word 0x806287f3
+.word 0x594bbf71
+.word 0x7b0b2d96
+.word 0x563b7b24
+.word 0xcd1b9ff6
+.float 61388.35
+.word 0x626f57ac
+.word 0x11c92f50
+.word 0xe1c5ccbd
+.word 0x724c7a2a
+.word 0x03e55912
+.word 0x02db7ee7
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 682825.4
+.word 0x9c17e716
+.word 0x164f0989
+.word 0x1e7cb913
+.word 0x750aba8a
+.float -18002.469
+.float 0.049623925
+.word 0xe530940f
+.word 0x5da22ed4
+.word 0x6ba3b726
+.float 5328328.5
+.word 0x1dc07672
+.float 7606971.5
+.word 0x561c9285
+.word 0x6ee87c74
+.word 0x62cd8a51
+.word 0x77d9d58b
+.float -0.030580536
+.word 0x3173fa53
+.word 0xb5713b74
+.word 0x5fe177a2
+.word 0x30c869a0
+.word 0x278ffb76
+.word 0x5df42f90
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 10.676308
+.word 0xeab8e426
+.word 0x6489c9b6
+.word 0x73478e3b
+.word 0x00ef0e86
+.float -0.0060764453
+.word 0x506e3af8
+.word 0x8f6c71c9
+.word 0x1a58d86b
+.word 0x6305b0bc
+.float 3.3778794
+.word 0x0c56c16e
+.word 0x1513e056
+.word 0x04d5e793
+.word 0x66f37eaf
+.word 0xad579be2
+.float 0.0032196364
+.word 0xd0ab1fa9
+.word 0x525c6558
+.word 0x2446164f
+.word 0x15dc006e
+.word 0x0d55b2ed
+.float 28.439589
+.word 0xb69e783f
+.word 0x5e4999f1
+.word 0x1555eb15
+.word 0x696c06d8
+.word 0x2430c065
+.word 0x7d428fe9
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 248.3371
+.word 0xcf7b5c69
+.word 0x5a680a2e
+.float -474.96866
+.word 0x6bf3bd47
+.word 0xb25efa42
+.word 0x770cdd17
+.word 0x9cbdfccb
+.word 0x565c976c
+.float -28.697758
+.word 0x1270b0df
+.word 0x16fe63d5
+.float 2413.9712
+.word 0x9b1e10ce
+.word 0x5b8d5a4c
+.word 0x57fd6c89
+.word 0x6e8aff43
+.float -2023.2402
+.word 0x127bc3ad
+.float 14613.707
+.word 0x586f329c
+.word 0xd0ca52f3
+.word 0x0ec96957
+.word 0x38504576
+.float 24493.844
+.word 0x73d50f29
+.float 0.5294109
+.word 0x26e6d58a
+.word 0x71322c4d
+.word 0x1fbb4b75
+.word 0x31a5a58f
+.word 0x5252446e
+.word 0x5a8e89d7
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 247839.48
+.word 0x51bf8c74
+.word 0x2f22557a
+.word 0x54e42ea2
+.word 0x73e9a632
+.word 0x1c65ad86
+.word 0x1836ef2a
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2869419.8
+.word 0x4f9d3bdb
+.word 0x23fa32aa
+.word 0xea627d93
+.word 0x76b1d118
+.word 0x18fb92f8
+.word 0x5329eaaa
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 44968.773
+.word 0x0f54bbbb
+.word 0xe7ed1d2b
+.float 32364656
+.float 0.000115836825
+.word 0x25dd62fc
+.float 1.7639242
+.word 0x798b138e
+.word 0x8e517bdf
+.word 0x22fbd193
+.word 0xffe7d36a
+.word 0x613c0fa4
+.word 0x71dac97f
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -60.104267
+.word 0x7c75d695
+.word 0xd969f7ad
+.word 0x74b82261
+.word 0xcec0556b
+.word 0x63917877
+.word 0xadee5fbe
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 3.841343
+.word 0x12e1b504
+.word 0x7f7285b8
+.word 0x11d4f56e
+.word 0x00bc8db4
+.word 0x75815d9c
+.word 0x65f537c6
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 7.707313
+.float 12.048715
+.word 0x9ea2486a
+.word 0x6ffe3c43
+.word 0x67f103b2
+.word 0x6867a5a8
+.word 0xfdd073dc
+.word 0x7ffd2d38
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 104.84707
+.word 0xdfe191d5
+.word 0x51e9b68a
+.word 0x55f4c034
+.word 0x6ae91c52
+.word 0x6635b621
+.word 0x1ca92411
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 944.92316
+.word 0x7edab201
+.word 0x6962029a
+.word 0x28ea3da6
+.word 0x6d79f823
+.word 0x97c45001
+.word 0x0f03375d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 9255.701
+.word 0xb30d0001
+.word 0x5149bd08
+.word 0x50cf1837
+.word 0x701a97b1
+.word 0xeb480001
+.word 0x3542c80d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.119717054
+.float 97842.805
+.word 0xe8800001
+.word 0x79208008
+.word 0x6321e38c
+.word 0x72cb5bd8
+.word 0x74000001
+.word 0x5b673341
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1015437.75
+.float 2.0000002
+.word 0x16a872b9
+.word 0x0d7292fe
+.word 0x758ca7c7
+.word 0x00000001
+.word 0x5773eac2
+.word 0x71287598
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 7882.676
+.word 0x5a86c47a
+.float 12274856
+.word 0x00000001
+.word 0x04c51120
+.word 0x5da46d90
+.word 0x785ee10d
+.word 0x00000001
+.word 0x07a1b500
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 4.9878826
+.word 0x00000001
+.word 0x10000000
+.word 0xfa10079d
+.word 0x6765c793
+.word 0x00000001
+.word 0x00000000
+.float -144203.56
+.word 0x52b7d2dc
+.word 0x00000001
+.word 0x00000000
+.word 0xa00a4250
+.float 43.164734
+.word 0x00000001
+.word 0x00000000
+.word 0x6676d080
+.word 0x69e10de7
+.word 0x00000001
+.word 0x00000000
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 390.4695
+.word 0x00000001
+.word 0x00000000
+.word 0x8bbd4000
+.word 0x6c6b935b
+.word 0x00000001
+.word 0x00000000
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1952
+.float 3641.0942
+.word 0x00000001
+.word 0x00000000
+.float 0.0024414062
+.word 0x6f05b59d
+.word 0x00000001
+.word 0x00000000
+.word 0x62800000
+.word 0x58d15e17
+.word 0x00000001
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 36324.87
+.word 0x00000001
+.word 0x00000000
+.word 0xd0000000
+.word 0x71afd498
+.word 0x00000001
+.word 0x00000000
+.float 2
+.word 0x5af3107a
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.float 398236.66
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x746a5288
+.word 0x00000001
+.word 0x00000000
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 4243008
+.word 0x00000001
+.word 0x00000000
+.word 0x00000000
+.word 0x77359400
+.word 0x00000001
+.word 0x00000000
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2
+.word 0x00000001
+.word 0x00000000
+.word 0x66666666
+.word 0x66666666
+.word 0x33333334
+.word 0x33333333
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -71.68
+.word 0x0f5c28f5
+.float -21495.807
+.float 17.151999
+.word 0x020c49bb
+.word 0x5916872b
+.word 0x710cb295
+.word 0x68db8bac
+.word 0xd013a92b
+.word 0x74f0d844
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 487.75168
+.word 0xd7b634da
+.float 155.86917
+.word 0x70b06c44
+.word 0x698fe692
+.word 0xf2bd215e
+.word 0x6b5fca6a
+.word 0x811a46d4
+.word 0x0f4ca41d
+.float -44.226067
+.word 0x55e63b88
+.word 0xcdae9f10
+.float 0.9395033
+.word 0x9b5a52cb
+.float 1473.4883
+.float 0.16142292
+.word 0x4c5a02a2
+.word 0x5ef6eadf
+.word 0x6df37f67
+.word 0x96a21347
+.word 0x2d5cd103
+.word 0xe592557f
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 3303.364
+.float 0.11125643
+.word 0xb7a84465
+.float 14233.504
+.word 0xd10b9175
+.word 0x7e4fe1ed
+.word 0x25da0709
+.word 0x709709a1
+.word 0x81ac1bef
+.float 2513503
+.word 0x84ae6c07
+.word 0x5a126e1a
+.word 0x67bce326
+.word 0x54e12130
+.word 0x9d58566c
+.float 146169.92
+.word 0x52fd8285
+.float 462.60742
+.word 0x6226f0ad
+.word 0x734aca5f
+.word 0x1e626a6d
+.word 0x530baf9a
+.word 0x1b525a24
+.word 0x5c3bd519
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 59.937187
+.float 584424.2
+.float 1650408.9
+.word 0x9890e7f4
+.word 0x4ebfcc8b
+.word 0xdb4ab0d2
+.word 0x760f253e
+.word 0xf41b0cba
+.float 6700348
+.float 559319.3
+.word 0x5e728432
+.word 0x29af3d62
+.word 0x223d2ec7
+.float 0.0009050066
+.word 0x4b8ed028
+.float -0.0018508286
+.word 0x34fdbf05
+.word 0x5d7b9658
+.word 0x78e48040
+.float -1466.7753
+.word 0x54c931a2
+.float 6595209.5
+.word 0x60b6cd00
+.word 0x03c5e0a5
+.word 0x5d6dc14f
+.word 0xa23a9da9
+.word 0x4d5f0a66
+.word 0x9c9e4d51
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.002629216
+.word 0x63090312
+.word 0x80caa068
+.word 0x254d92bf
+.float -492025.12
+.word 0x4f3a68db
+.word 0x33d54d20
+.word 0x1dd7a899
+.float 16.049328
+.word 0x7ec3daf9
+.word 0x86221500
+.word 0x62f2a75b
+.word 0x9acd1d9f
+.word 0x65697bfa
+.word 0x04e810cd
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 7.229686
+.word 0x21dc33b6
+.word 0x203ab3e5
+.word 0xa29cca5d
+.word 0x67d88f56
+.word 0x696052bd
+.word 0x19f7863b
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.0013691601
+.word 0x7b2c6b62
+.word 0xed31255a
+.float 61.529583
+.word 0xfbc2c450
+.word 0x2f56bc4e
+.word 0xe1e83bc3
+.word 0x6a5696df
+.word 0x92d13a1a
+.word 0x655793b1
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 569.82874
+.word 0x5df68b96
+.word 0x5f943590
+.word 0xa9e3912a
+.word 0x6ce3ee76
+.word 0x63241289
+.word 0x65b9ef4d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 5651.0767
+.word 0xcecf6806
+.word 0x08c8eb12
+.float -309470.53
+.word 0x6f80f42f
+.word 0xb14bd9a3
+.word 0x5adb11b7
+.word 0xa078e30e
+.word 0x5933f68c
+.word 0x8dd647b5
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 56517.24
+.word 0xa4ab6c91
+.word 0x5dfcd823
+.word 0x15159d82
+.word 0x722e0862
+.word 0x6ddf141b
+.word 0x632e269f
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 603017
+.float -11.163142
+.word 0x72ace584
+.word 0x4eef38d7
+.word 0x74eb8db4
+.word 0x9b842d2a
+.word 0x6aae3c07
+.word 0xd8bf60ac
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 6953181.5
+.word 0xde6912ab
+.word 0x7779c004
+.word 0x52e07bbe
+.word 0x77b9e92b
+.word 0x63db5111
+.word 0x258f99a1
+.float 51.296673
+.word 0x5fc7edbc
+.word 0x1caf740d
+.word 0x37a61481
+.word 0x683dbfd5
+.word 0x4c9ff163
+.word 0xe3bf900b
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.011068766
+.float 0.0055457037
+.word 0xb2690545
+.word 0x646f023a
+.word 0x9691149e
+.word 0x7c916096
+.word 0x5b87376b
+.word 0x5058ce95
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 3.110087
+.word 0xefb902f5
+.word 0x78aef622
+.word 0xb29898db
+.word 0x66d812aa
+.word 0xb2c19e54
+.word 0x0de4bd04
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 26.245832
+.word 0x0c01092c
+.float 13628.963
+.float -50226.027
+.word 0x694ff258
+.float 14851.668
+.word 0x23bb1fc3
+.word 0xd29cf4d2
+.word 0x543ff513
+.word 0xd1ecd88a
+.word 0x4fc8e635
+.word 0x754a5d75
+.float 230.36586
+.word 0xa7f0ad3b
+.word 0x263a51c4
+.word 0x5543c8bb
+.word 0x6bd6fc42
+.word 0x731aaec4
+.word 0x56c3b607
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2119.5303
+.word 0xd906d640
+.float 29139.848
+.float -36717704
+.word 0x6e6d8d93
+.word 0x5b3e239a
+.float 0.18071105
+.float 0.02617841
+.word 0x5857a476
+.word 0x7c31b615
+.float 14735015
+.float -3230315.8
+.float 22081.783
+.word 0x968e2b44
+.word 0x55e7121f
+.word 0x106ea919
+.word 0x711405b6
+.word 0xf0e3786d
+.word 0x0971b698
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 228079.89
+.word 0xd79bd231
+.word 0x6c71bc8a
+.float 0.0003841026
+.word 0x73cac65c
+.word 0x8c2c8382
+.word 0x2d82c744
+.float -108699.805
+.word 0x5ca23849
+.word 0xa356cf9b
+.float 0.1271706
+.word 0x06437185
+.float 2545678.8
+.word 0x82abd949
+.word 0x7e682d9c
+.word 0xa39f1c09
+.word 0x76923391
+.word 0x6aac8edb
+.float 3150398.5
+.word 0x82e5b007
+.word 0x5edb5c74
+.word 0xeef07249
+.word 0x55003a61
+.word 0x35848cd2
+.word 0x4be2b05d
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.36057013
+.word 0x114d810d
+.word 0x6122296d
+.word 0x73a6585b
+.word 0x7efa16eb
+.word 0xdaa4673e
+.word 0x4db4edf0
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -744.9811
+.word 0x7c54afe7
+.word 0xe5f3a44b
+.word 0x1d691318
+.word 0xd02e98a1
+.word 0x6376f31f
+.word 0x1e5c836f
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 16594419
+.word 0x0376729f
+.word 0xebc0c35e
+.word 0x7f50935b
+.word 0x1261efeb
+.word 0x38bd8432
+.float -0.018824527
+.word 0x65da0f7c
+.word 0x0eb4bfef
+.word 0x13cad028
+.word 0xfd482b1d
+.word 0x517b3f96
+.word 0x0bc3ccbf
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 10.9624195
+.word 0xa3030a33
+.word 0x63b50019
+.word 0xd38f9359
+.word 0x684bd683
+.word 0x04d1a9ea
+.word 0x1f880029
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 95.94814
+.word 0x03158b77
+.word 0x5bdc2910
+.float -0.12857558
+.word 0x6acca251
+.word 0xd1bc1258
+.word 0x12f9db4c
+.word 0xfe695440
+.word 0x557081da
+.word 0xa7c9a847
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 872.02313
+.word 0x863aed06
+.float 987.79297
+.float -6431089
+.word 0x6d5ccf2c
+.word 0xa3917b3c
+.float 0.0008236587
+.float 0.0063540344
+.word 0x577d728a
+.word 0x82dac8fd
+.word 0x7b7988a4
+.word 0x630cf79b
+.float 8126.654
+.word 0xcf156d97
+.word 0x15fad3b6
+.word 0x3814bf5e
+.word 0x6ffcbb92
+.word 0xe4ef15be
+.word 0x565e1f8a
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 88058.33
+.word 0x928488cc
+.word 0x27ea51a0
+.word 0xceee555e
+.word 0x72acc843
+.word 0x84074146
+.word 0x7310829a
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 60.90203
+.word 0xa327e4b7
+.float 935283.3
+.float 2.0725498
+.word 0x4ec2e2f2
+.word 0xd1d96df2
+.word 0x756d5855
+.word 0x333aa10c
+.float 6862222.5
+.word 0xdb1457f5
+.word 0x5df11377
+.float -74.651634
+.word 0x2241227d
+.float 452761.3
+.float 10961606
+.word 0x35443e1c
+.word 0x4e9a81fe
+.float 14.107487
+.word 0x783ed13d
+.word 0xeed39694
+.word 0x175d9cc9
+.word 0xcde7c69c
+.word 0x603240fd
+.word 0x8bdc7876
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 128452184
+.word 0x6fe39392
+.word 0x1412f3b4
+.word 0x7832e9be
+.word 0x7b219ade
+.word 0x7fd285b6
+.word 0x535185ed
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 83.80926
+.word 0x949b76e0
+.word 0x4ecdd3c1
+.word 0xe12a9304
+.word 0x3552e512
+.word 0x20f8be33
+.word 0x7e161f9c
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.63447404
+.word 0x151a1354
+.word 0x50b1ffc0
+.word 0x2c33c9be
+.word 0x3281f0b7
+.float 595.4416
+.float 4.4499755
+.word 0x568fd498
+.float 32.388058
+.word 0xd354939f
+.word 0x674a3d1e
+.word 0x8a7fba8d
+.word 0x1ccf4898
+.word 0x0f76dc7f
+.word 0x52a1ca7f
+.float 0.004680877
+.word 0x30a5d3ad
+.word 0xa5f8b065
+.float 38.758198
+.word 0x96144e6f
+.word 0x73b7dc8a
+.float 0.02357208
+.word 0x69c4da3c
+.word 0x2353b0b1
+.word 0x52bfc744
+.word 0x63cdae96
+.word 0x549d7b63
+.word 0x4f7626f4
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 354.37115
+.word 0xd92b525d
+.float 839.1126
+.float -0.04302562
+.word 0x6c4eb26a
+.float -27.864346
+.float 0.0005967905
+.word 0x9759c94e
+.word 0x56a55b88
+.word 0x34b254f2
+.word 0x61b05b26
+.word 0xdf7b0772
+.float 3345.3765
+.word 0x908eaa5b
+.word 0x1af37c1e
+.word 0x325e7250
+.word 0x6ee8233e
+.word 0xb41776f8
+.word 0x2b1f2cfd
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 32123.916
+.word 0x87bd18f1
+.word 0x72a34ffe
+.word 0x6adfb073
+.word 0x71918c89
+.word 0xa5fb5b1b
+.word 0x04387ffd
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 358546.1
+.word 0x3707448c
+.word 0x02b3851d
+.word 0xf28f0ab3
+.word 0x744b506b
+.float -0.23635587
+.word 0x1dec082e
+.word 0x28726ef5
+.word 0x5d090d23
+.word 0x985b3905
+.word 0x64bcd358
+.word 0x205b8bf7
+.float 3893511
+.word 0xad15c738
+.word 0x6a30a913
+.word 0x33c5acbf
+.word 0x7715d360
+.word 0x7b560b8c
+.word 0x5d1aa81f
+.float -132.53983
+.word 0x5f44a919
+.word 0xfc44d609
+.word 0x7daeece5
+.word 0x359d3b5b
+.word 0x4c36edae
+.word 0x969d7808
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 21.957159
+.word 0x0db431bd
+.word 0x7cdeb485
+.word 0xa8f19ced
+.word 0x4f7f739e
+.float 0.16577679
+.word 0x63e55d37
+.float -0.0008350006
+.float 1.1965727
+.word 0xfe87cde9
+.word 0x4feab0f8
+.word 0xfb7be98d
+.word 0x7fadbaa2
+.float -3979459.8
+.word 0x7fdde7f4
+.word 0x925fdc15
+.word 0x7f7c5dd1
+.word 0x085be8d9
+.word 0x664b1ff7
+.float 28.78597
+.float 59635972
+.word 0x06afed7a
+.word 0x51d5b32c
+.word 0x34b83aef
+.word 0x704f9834
+.word 0x9ef32462
+.float 15.484994
+.word 0xf6f9c8bf
+.word 0x26a6135c
+.word 0xfe51d3d0
+.word 0x68bf9da8
+.word 0x8b294132
+.float 0.10474659
+.float -16034163
+.word 0x53cc7e20
+.word 0x08edcdc2
+.float 9569358
+.word 0xa2c3bac2
+.float 137.99414
+.float 0.00082337565
+.word 0x6f419d0b
+.word 0xd1392ad1
+.word 0x6b4330cd
+.float -383.49756
+.word 0x320294de
+.float 7.829181
+.word 0x55cf5a3e
+.word 0xcfcc995a
+.float 19.45815
+.word 0x672ed3b9
+.float 1327.056
+.word 0x0ca3ade1
+.word 0x1ae2eea3
+.float 0.3463345
+.word 0x6dd63612
+.word 0xadd2afcf
+.word 0x77d17dd1
+.word 0x32277567
+.word 0x57de91a8
+.float -0.18959902
+.word 0x797464a7
+.float -23.14586
+.float 13033.931
+.word 0x31ce84ff
+.float 73889.05
+.word 0x6928445c
+.word 0x70790c5c
+.word 0x4fb0d4cc
+.word 0x0c1a1a70
+.word 0xedb9d049
+.word 0x59fa7049
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 128794.055
+.word 0x7aae9cab
+.word 0x11fc39e1
+.word 0x8235857d
+.word 0x732c14d9
+.float -810.3167
+.word 0x032d2968
+.word 0x34f79dfd
+.word 0x5c2343e1
+.word 0xd03ba9d1
+.word 0x4f575453
+.word 0x5d92e4ca
+.float 1489404.9
+.float 2.745792
+.word 0x72ac4376
+.float -481341.34
+.word 0x75efb30b
+.word 0xcd192b49
+.word 0x0446d256
+.word 0x6d88d2ef
+.word 0x5e595c09
+.float 0.08483167
+.word 0x1d057512
+.word 0x8ad3dbf2
+.float 16429063
+.word 0x97be302f
+.float 3846403.5
+.word 0xde1fc650
+.word 0x78c44cd8
+.word 0xf2c9e6b1
+.word 0x771139b0
+.word 0x18196b73
+.word 0x609d0a47
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 16047.09
+.word 0x4d4a6e9f
+.word 0x0c065634
+.word 0x60aedd3e
+.word 0x70c46094
+.word 0x7baa4a98
+.word 0x79a3bd20
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 890.37726
+.word 0x7ea21723
+.word 0x9b476999
+.word 0x2423d285
+.word 0x037ee01d
+.word 0x654e78e9
+.word 0x7c392148
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1923483.9
+.float 6.689446
+.word 0x1210154d
+.word 0x71bc5336
+.word 0xdcaae166
+.word 0x67bce64e
+.word 0x5019bbae
+.word 0x1c608523
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2.321664
+.word 0x7d1a041c
+.word 0xe9631f9d
+.float 57.10394
+.word 0x0010781d
+.float 4115871.2
+.float 46.049397
+.word 0x6a3a43e6
+.word 0x001a59c8
+.word 0x5d91f0c8
+.word 0x01c68ede
+.word 0x54fb6985
+.word 0x334847d4
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 504.6595
+.float -80.11223
+.word 0x79532975
+.word 0x0c83463b
+.word 0x6cc6ed77
+.word 0x3766c256
+.word 0x0eeb7589
+.word 0xa39c382f
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 5057.077
+.word 0x2374f742
+.word 0x37a0ef10
+.word 0xfa618f98
+.word 0x6f6340fc
+.word 0x38bb2536
+.word 0x59017e80
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 597.91595
+.float 51651.19
+.word 0xdca0bba8
+.word 0x151fad1e
+.float 0.00035851743
+.word 0x720f9eb5
+.float -59282.645
+.word 0x0832ae97
+.word 0x94965f84
+.word 0x5b3fb22a
+.word 0x05ec7551
+.word 0x068ef213
+.word 0xaa11e603
+.float 523789.84
+.word 0xd189f774
+.word 0x1ed8c1a8
+.float 207.83757
+.word 0x74cc692c
+.word 0x1c0ff253
+.float 8008839
+.word 0x690cab89
+.word 0x5d705423
+.word 0x16732843
+.word 0x225d20d8
+.word 0x873d5607
+.float 6300071.5
+.word 0xab8f5369
+.word 0x35174d79
+.word 0x0b955672
+.word 0x779a054c
+.float 5699.882
+.word 0x21bee25c
+.float 0.015104379
+.word 0x5fae6aa3
+.word 0x9e2818d8
+.word 0x3498b516
+.word 0x96c5f9e2
+.word 0x4c8b8882
+.float 13846291
+.word 0x5d46f745
+.word 0x8ad65c9d
+.word 0x7a78da6a
+.float 3360.7075
+.word 0x7ba4bed5
+.float 0.006795942
+.word 0x61fa4855
+.word 0x0441a2a8
+.word 0x2fb6ff11
+.word 0x63188d31
+.word 0x4e61d377
+.word 0x9d014eed
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -133215.52
+.word 0x1e5ae015
+.word 0x7ed7bef8
+.word 0x645441e0
+.word 0xa001acb4
+.word 0x1848b344
+.word 0xcbdfcbf9
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2.8425732
+.word 0x28f6d4ee
+.word 0x002e8736
+.word 0x3828b32b
+.word 0x66bcadf4
+.word 0xdb2487e3
+.word 0x19e40b89
+.float -17274.867
+.word 0x52308b29
+.word 0x7c1d3983
+.word 0x14b66fa1
+.word 0x9ed25e30
+.float 24.05436
+.word 0x967dc79c
+.word 0x1091f2e7
+.word 0x315096b3
+.word 0x6933e554
+.word 0xf0c93f5f
+.word 0x341cb7d8
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -5.031189
+.word 0x767d5fe0
+.word 0x7bb8b25e
+.float 212.41331
+.word 0x0080cc66
+.word 0x2b977fe7
+.word 0x92c11d63
+.word 0x6bba42e5
+.word 0xcd9ae0a3
+.word 0x5f58cca4
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 52177012
+.word 0x7ca48db0
+.float 1936.6979
+.word 0x276d5c92
+.float 0.032624904
+.word 0xfaa0e2b3
+.word 0x6e5023bb
+.float 0.58351
+.word 0x7b3c35e8
+.word 0x621a4ef6
+.word 0x58401c96
+.word 0x65aab3ed
+.word 0x2f635e53
+.word 0x4e7b725e
+.float 19672.234
+.word 0xeaeef658
+.word 0x591c4b75
+.word 0xe3f8b6fd
+.word 0x70f5e726
+.float 1420.3171
+.word 0x74fa1256
+.word 0x832d5f31
+.word 0x5a5e5285
+.word 0x9d5ad4eb
+.float 502.5146
+.word 0x9c244c27
+.float 208340.86
+.word 0x177bdd89
+.word 0x4ffc34b2
+.word 0x603a1372
+.word 0x73abeebf
+.word 0x8bf96274
+.word 0x4cc6bab6
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2222274.2
+.word 0x784dafa7
+.word 0x21c6dde5
+.word 0x2518a75e
+.word 0x76729e76
+.word 0x8d49190b
+.word 0x693e2fd5
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 27063242
+.float 0.0054901917
+.word 0x29c1664b
+.word 0xf0bd15e2
+.word 0x794a5ca1
+.float -7572.6133
+.word 0x0f9bd6de
+.word 0x26fdab1b
+.word 0x61084a1b
+.word 0x04bd50ba
+.word 0x2616457f
+.word 0xebfe227c
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 14554.594
+.word 0x7c33920e
+.word 0x80f252d9
+.word 0x30c058f4
+.word 0x384f884d
+.word 0x635c74d8
+.word 0x67284247
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -153.1977
+.word 0x551da312
+.word 0xaedb672b
+.float 9.8772545
+.word 0x35adc217
+.word 0x5db14f42
+.word 0x7e2bd845
+.word 0x68300ec7
+.float -0.0122810695
+.word 0x7c4ee536
+.word 0x64efe037
+.word 0x5359a56c
+.word 0x303a9208
+.word 0x7d0bea92
+.word 0x50bfe693
+.float 87.05847
+.word 0x269541a0
+.word 0x173cbba8
+.word 0xe79970eb
+.word 0x6ab02fe6
+.word 0xa422029a
+.float 0.3897907
+.word 0xec7ac0bc
+.word 0x5559bfeb
+.word 0xe9b4cee1
+.word 0x3239421e
+.float -0.04272517
+.float 799.199
+.word 0x5490a581
+.word 0x5b6101b2
+.float -208080.56
+.word 0x6d3fadfa
+.word 0x541aa268
+.word 0x2bce691d
+.word 0xa03c29b6
+.word 0x576624c8
+.word 0xdce21b87
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 7530.078
+.word 0x171b4939
+.word 0x78322ecb
+.word 0x33803564
+.word 0x6fdee767
+.word 0x24f87527
+.word 0x59e9e478
+.float -102.48342
+.word 0x597f1f85
+.word 0xb72d2a86
+.word 0x6187e9f9
+.word 0x9bd72c69
+.float 78284.03
+.word 0x2c242205
+.word 0x346cbb2e
+.word 0x2c8b7a42
+.word 0x728e3cd4
+.word 0xe039d007
+.word 0x20adf849
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 0.0028464606
+.float 855212.3
+.word 0x7b0647b3
+.float 127.35036
+.word 0x91f745e5
+.word 0x754e113b
+.word 0x5e7072b8
+.word 0x5197856a
+.float 18.327303
+.word 0x5dd80dc9
+.word 0x7ec05bc6
+.word 0x27ac6abb
+.word 0x9adbb1da
+.float 9649722
+.float -26881136
+.word 0x52f05562
+.word 0x5e2c4fc4
+.word 0x781ec9f7
+.word 0xdfae89f3
+.word 0x1e4d556a
+.word 0xb1bd0c9c
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 23935522
+.float 1.3304926
+.word 0x7b00ced0
+.word 0x51981a93
+.word 0x5f8a94e8
+.word 0xcc883e11
+.word 0x62670bd9
+.word 0x0e134875
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -2.385661
+.word 0x12fc7fe7
+.word 0xa25643a7
+.word 0x64c3a1a3
+.word 0x99ad5889
+.word 0x28c9ffec
+.word 0xb511cfb9
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -568.9965
+.float 3.9563138
+.word 0x2f2742e7
+.word 0x1f39998d
+.word 0xa016cc71
+.word 0x672eb9ff
+.word 0x4b7204a4
+.word 0x7ec28f48
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 34.356247
+.float -1.2900907
+.word 0x7a161e42
+.word 0x18aacd41
+.word 0x69a8ae14
+.word 0x32a1cf81
+.float 214.58913
+.word 0xad557101
+.word 0x5486f1a9
+.word 0x288172ce
+.word 0x1c454574
+.word 0xf1112734
+.float 318.31036
+.float -0.0004927016
+.word 0x169dd129
+.word 0x1b4ea520
+.word 0x6c31d92b
+.word 0x9001daa1
+.word 0x242fb50f
+.word 0xaf721db3
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 2.0231752
+.word 0x368c90d9
+.float -1.1132251
+.float 3049.9666
+.word 0x999ac95d
+.word 0x120a0d7a
+.word 0x98e3fd0e
+.word 0x6eca98bf
+.word 0xf5c47561
+.word 0x50101590
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -196600.45
+.float 29703.918
+.word 0x5fd9e4b9
+.word 0x6b8f69f6
+.word 0xd9fffcfc
+.word 0x71734c8a
+.word 0xcc8fd45c
+.float 5704.392
+.float 131067.17
+.word 0x5ac2a3a2
+.word 0x0a0ca9e3
+.word 0x6af50283
+.word 0x6ccccadf
+.float 318896.84
+.word 0x6e7087e9
+.word 0x08c40202
+.float 89122.78
+.word 0x742c5692
+.word 0xe3e73fdb
+.word 0x746cd003
+.word 0xd2f1a783
+.word 0x5cf04541
+.word 0x4fec3315
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 3568704.2
+.word 0x0cbcf5ab
+.word 0x5efdf5c5
+.word 0x88e365c7
+.word 0x76f61b35
+.word 0xadfb22ab
+.float 11530145
+.word 0xa0b5eb06
+.word 0x5f2b48f7
+.word 0xf195b555
+.word 0x08f3261a
+.word 0x1a2b226b
+.word 0x4c22a0c6
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 342147.9
+.float 22.673208
+.word 0x4df66731
+.word 0x50c2bb0d
+.word 0x53b8d9fe
+.word 0x69223792
+.word 0x7cbd71e8
+.word 0x1ad12b48
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float -0.0009900944
+.word 0x63cac186
+.word 0x7bda8906
+.word 0x75677d6e
+.word 0xfb9b04d8
+.word 0x4fd5679e
+.word 0x63153a6c
+// ... the rest of the power-of-ten table (617 entries in all) is omitted from this brief
+.float 1024930.44
+```
+
+## laws/number.ilk.lean
+```lean
+-- status: UNRATIFIED
+/-! # The laws of `flight:number` (draft, 2026-12-11)
+
+The number cell writes one number value as React's encoder does: `numberText bits` (`_flight.ilk.lean`).
+
+Sources, rank 1 (React's own encoder at bd1b10d8): `ReactFlightServer.js` `serializeNumber` turns -0, NaN, Infinity and
+-Infinity into the strings `$-0`, `$NaN`, `$Infinity`, `$-Infinity` and leaves every other number a number, which
+`JSON.stringify` writes with ECMA-262 Number::toString(x, 10) (SerializeJSONProperty: "If value is a Number ... if
+value is finite, return ! ToString(value)"). Number::toString's step 5 allows any shortest digit string; V8 follows the
+spec's NOTE 2 (closest to the value, then even), which is the rule here, and conform checks it against Node 26 (V8). -/
+
+open IlkLean.Linux Flight
+
+/-! ## Shape, for the cell -/
+
+/-- Functional law: the bytes the cell writes for the binary64 `bits` are `numberText bits`. HOOK (task-flight-a64):
+binds `bits` to the argument register and `out` to the buffer's bytes after the run. -/
+def Functional (bits : Nat) (out : Bytes) : Prop := out = numberText bits
+
+/-! ## ECMA-262's rule, stated as a rule (not yet proved equal to `shortest`)
+
+For `x = m · 2^e > 0`: `k` digits `s` (`10^(k-1) ≤ s < 10^k`) and `n` such that `s · 10^(n-k)` rounds to `x`, `k` as
+small as possible; among those, `s · 10^(n-k)` closest to `x`, and on a tie the even `s`. -/
+def IsShortest (m : Nat) (e : Int) (s : Nat) (n : Int) : Prop :=
+  let k := ndigits s
+  0 < s ∧ roundsTo m e s (n - k) = true ∧
+  (∀ s' : Nat, ∀ n' : Int, 0 < s' → ndigits s' < k → roundsTo m e s' (n' - ndigits s') = false) ∧
+  (∀ s' : Nat, ndigits s' = k → roundsTo m e s' (n - k) = true →
+    dist s (n - k) (m * pow2 e) (pow2 (-e)) < dist s' (n - k) (m * pow2 e) (pow2 (-e)) ∨
+    (dist s (n - k) (m * pow2 e) (pow2 (-e)) = dist s' (n - k) (m * pow2 e) (pow2 (-e)) ∧ s % 2 = 0) ∨ s' = s)
+
+/-- The search `shortest` meets the rule, for one finite nonzero double. Wanted for every `bits`; tested (conform, and
+xcheck against an independent shortest-digits algorithm), not proved (README). -/
+def ShortestRule (bits : Nat) : Prop :=
+  bits < 2 ^ 64 → expOf bits < 2047 → mantOf bits ≠ 0 →
+    IsShortest (mantOf bits) (exp2Of bits) (shortest (mantOf bits) (exp2Of bits)).1
+      (shortest (mantOf bits) (exp2Of bits)).2
+
+/-- The digits name `x`: they round back to it. Wanted for every `bits`; tested, not proved. -/
+def ShortestRounds (bits : Nat) : Prop :=
+  bits < 2 ^ 64 → expOf bits < 2047 → mantOf bits ≠ 0 →
+    roundsTo (mantOf bits) (exp2Of bits) (shortest (mantOf bits) (exp2Of bits)).1
+      ((shortest (mantOf bits) (exp2Of bits)).2 - ndigits (shortest (mantOf bits) (exp2Of bits)).1) = true
+
+/-! ## Worked examples (the bytes React writes; conform shows the reference equal to React on each) -/
+
+/-- Exponent rules, boundaries and the four specials. -/
+def ex_numbers : Prop :=
+  -- 0.1
+  numberText 0x3FB999999999999A = ascii "0.1" ∧
+  -- -0.1
+  numberText 0xBFB999999999999A = ascii "-0.1" ∧
+  -- 1/3
+  numberText 0x3FD5555555555555 = ascii "0.3333333333333333" ∧
+  -- 123.456
+  numberText 0x405EDD2F1A9FBE77 = ascii "123.456" ∧
+  -- 0.1 + 0.2
+  numberText 0x3FD3333333333334 = ascii "0.30000000000000004" ∧
+  -- 1e21: the first exponent form
+  numberText 0x444B1AE4D6E2EF50 = ascii "1e+21" ∧
+  -- the double below 1e21: still 21 digits
+  numberText 0x444B1AE4D6E2EF4F = ascii "999999999999999900000" ∧
+  -- 1e-7: exponent form
+  numberText 0x3E7AD7F29ABCAF48 = ascii "1e-7" ∧
+  -- 1e-6: the last 0.0... form
+  numberText 0x3EB0C6F7A0B5ED8D = ascii "0.000001" ∧
+  -- 1.5e-7
+  numberText 0x3E8421F5F40D8376 = ascii "1.5e-7" ∧
+  -- 123e-20
+  numberText 0x3C36B082C2148B8E = ascii "1.23e-18" ∧
+  -- the least subnormal
+  numberText 0x0000000000000001 = ascii "5e-324" ∧
+  -- the greatest double
+  numberText 0x7FEFFFFFFFFFFFFF = ascii "1.7976931348623157e+308" ∧
+  -- the least normal
+  numberText 0x0010000000000000 = ascii "2.2250738585072014e-308" ∧
+  -- the greatest subnormal
+  numberText 0x000FFFFFFFFFFFFF = ascii "2.225073858507201e-308" ∧
+  -- 2^53 (asymmetric interval)
+  numberText 0x4340000000000000 = ascii "9007199254740992" ∧
+  -- 2^53 + 2
+  numberText 0x4340000000000001 = ascii "9007199254740994" ∧
+  -- 1e23 (not exactly representable)
+  numberText 0x44B52D02C7E14AF6 = ascii "1e+23" ∧
+  -- 2^-1000 (asymmetric interval)
+  numberText 0x0170000000000000 = ascii "9.332636185032189e-302" ∧
+  -- 1e16
+  numberText 0x4341C37937E08000 = ascii "10000000000000000" ∧
+  -- 100
+  numberText 0x4059000000000000 = ascii "100" ∧
+  -- -1
+  numberText 0xBFF0000000000000 = ascii "-1" ∧
+  -- 1e20
+  numberText 0x4415AF1D78B58C40 = ascii "100000000000000000000" ∧
+  -- 2^1023 (asymmetric interval)
+  numberText 0x7FE0000000000000 = ascii "8.98846567431158e+307" ∧
+  -- 5e-310 (subnormal)
+  numberText 0x00005C0AB9347ED7 = ascii "5e-310" ∧
+  -- +0
+  numberText 0x0000000000000000 = ascii "0" ∧
+  -- -0
+  numberText 0x8000000000000000 = ascii "\"$-0\"" ∧
+  -- NaN
+  numberText 0x7FF8000000000000 = ascii "\"$NaN\"" ∧
+  -- NaN with sign and another payload
+  numberText 0xFFF0000000000001 = ascii "\"$NaN\"" ∧
+  -- Infinity
+  numberText 0x7FF0000000000000 = ascii "\"$Infinity\"" ∧
+  -- -Infinity
+  numberText 0xFFF0000000000000 = ascii "\"$-Infinity\""
+```
+
+## laws/_flight.ilk.lean (shared)
+```lean
+/-! # `flight`: the definitions every law of the package uses (draft, 2026-12-11)
+
+`flight` encodes a value as React Flight rows, byte for byte what React's own encoder writes
+(`repos/react` at bd1b10d8, `packages/react-server/src/ReactFlightServer.js`; the README says which function each
+definition follows). The value arrives as an **arena**: bytes a host wrote, never JavaScript objects.
+
+This file only defines. The laws are in `number`, `string` and `encode` (`*.ilk.lean` beside it). Numbers are `Nat`
+or `Int`, bytes `UInt8`; tags are numbers with names, because a package defines no new types (ilk/lean/SUBSET.md).
+Every recursion is structural on a `fuel` argument, so the kernel can evaluate the worked examples. -/
+
+namespace Flight
+open IlkLean.Linux
+
+/-! ## Small byte helpers -/
+
+def byteAt (a : Bytes) (i : Nat) : Nat := (a.getD i 0).toNat
+
+/-- `w` bytes at `i`, little-endian. -/
+def le (a : Bytes) (i : Nat) : Nat → Nat
+  | 0 => 0
+  | w + 1 => byteAt a i + 256 * le a (i + 1) w
+
+def u32 (a : Bytes) (i : Nat) : Nat := le a i 4
+def u64 (a : Bytes) (i : Nat) : Nat := le a i 8
+
+def concatMap (f : Nat → Bytes) : List Nat → Bytes
+  | [] => []
+  | x :: xs => f x ++ concatMap f xs
+
+def zeros : Nat → Bytes
+  | 0 => []
+  | n + 1 => 48 :: zeros n
+
+/-- The decimal digits of `n`, most significant first; `fuel` digits at most (400 cover every value here). -/
+def decAux : Nat → Nat → Bytes
+  | 0, _ => []
+  | fuel + 1, n => if n < 10 then [(48 + n).toUInt8] else decAux fuel (n / 10) ++ [(48 + n % 10).toUInt8]
+
+def dec (n : Nat) : Bytes := decAux 400 n
+
+def hexDigit (d : Nat) : UInt8 := (if d < 10 then 48 + d else 87 + d).toUInt8
+
+def hexAux : Nat → Nat → Bytes
+  | 0, _ => []
+  | fuel + 1, n => if n < 16 then [hexDigit n] else hexAux fuel (n / 16) ++ [hexDigit (n % 16)]
+
+/-- `n` in lowercase hex without leading zeros: JavaScript's `n.toString(16)`, which React uses for row ids and text
+lengths (`serializeByValueID`, `emitTextChunk`). -/
+def hex (n : Nat) : Bytes := hexAux 16 n
+
+/-! ## The arena (README "The input arena")
+
+Little-endian. A 16-byte header (`magic`, node count `N`, heap bytes `H`, 0), `N` node records of 16 bytes in
+pre-order (`u8 tag, u8 0, u16 0, u32 a, u64 b`), then `H` heap bytes holding strings in WTF-8. -/
+
+def magic : Nat := 0x31544c46
+def nodeCount (a : Bytes) : Nat := u32 a 4
+def heapBytes (a : Bytes) : Nat := u32 a 8
+def heapBase (a : Bytes) : Nat := 16 + 16 * nodeCount a
+def tagOf (a : Bytes) (i : Nat) : Nat := byteAt a (16 + 16 * i)
+def padOf (a : Bytes) (i : Nat) : Nat := le a (16 + 16 * i + 1) 3
+def fieldA (a : Bytes) (i : Nat) : Nat := u32 a (16 + 16 * i + 4)
+def fieldB (a : Bytes) (i : Nat) : Nat := u64 a (16 + 16 * i + 8)
+/-- A string or key node's bytes: `a` bytes at heap offset `b`. -/
+def strOf (a : Bytes) (i : Nat) : Bytes := (a.drop (heapBase a + fieldB a i)).take (fieldA a i)
+
+def tNull : Nat := 0
+def tFalse : Nat := 1
+def tTrue : Nat := 2
+def tNumber : Nat := 3   -- b: the IEEE-754 binary64 bits
+def tString : Nat := 4   -- a: byte length, b: heap offset
+def tArray : Nat := 5    -- a: item count; the items follow
+def tObject : Nat := 6   -- a: member count; each member is a key node, then a value
+def tUndefined : Nat := 7
+def tKey : Nat := 8      -- a: byte length, b: heap offset; only as a member's first node
+
+/-! ## Strings: WTF-8 in, JSON out
+
+A JavaScript string is UTF-16 and may hold a lone surrogate. The arena holds it as WTF-8: UTF-8, where a surrogate
+that is not part of a pair is written in the 3-byte form. -/
+
+/-- The code points of WTF-8 bytes (lone surrogates included). Assumes `wtf8Ok`. -/
+def points : Nat → Bytes → List Nat
+  | 0, _ => []
+  | _ + 1, [] => []
+  | fuel + 1, c :: rest =>
+    let c := c.toNat
+    if c < 0x80 then c :: points fuel rest
+    else if c < 0xE0 then
+      (((c % 32) * 64) + (byteAt rest 0 % 64)) :: points fuel (rest.drop 1)
+    else if c < 0xF0 then
+      (((c % 16) * 4096) + (byteAt rest 0 % 64) * 64 + (byteAt rest 1 % 64)) :: points fuel (rest.drop 2)
+    else
+      (((c % 8) * 262144) + (byteAt rest 0 % 64) * 4096 + (byteAt rest 1 % 64) * 64 + (byteAt rest 2 % 64))
+        :: points fuel (rest.drop 3)
+
+def cps (b : Bytes) : List Nat := points b.length b
+
+def isSurrogate (c : Nat) : Bool := 0xD800 ≤ c && c ≤ 0xDFFF
+def isHigh (c : Nat) : Bool := 0xD800 ≤ c && c ≤ 0xDBFF
+def isLow (c : Nat) : Bool := 0xDC00 ≤ c && c ≤ 0xDFFF
+
+/-- UTF-8 (WTF-8) of one code point. -/
+def utf8 (c : Nat) : Bytes :=
+  if c < 0x80 then [c.toUInt8]
+  else if c < 0x800 then [(0xC0 + c / 64).toUInt8, (0x80 + c % 64).toUInt8]
+  else if c < 0x10000 then [(0xE0 + c / 4096).toUInt8, (0x80 + (c / 64) % 64).toUInt8, (0x80 + c % 64).toUInt8]
+  else [(0xF0 + c / 262144).toUInt8, (0x80 + (c / 4096) % 64).toUInt8, (0x80 + (c / 64) % 64).toUInt8,
+        (0x80 + c % 64).toUInt8]
+
+/-- No high surrogate directly followed by a low one (WTF-8 writes that pair as one 4-byte code point). -/
+def noSplitPair : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | x :: y :: rest => !(isHigh x && isLow y) && noSplitPair (y :: rest)
+
+/-- Well-formed WTF-8: the bytes are exactly the shortest-form encoding of their code points, each at most 10FFFF, with
+no split pair. (Re-encoding the decoded points gives the bytes back exactly when the input is shortest-form.) -/
+def wtf8Ok (b : Bytes) : Bool :=
+  let ps := cps b
+  ps.all (fun c => c ≤ 0x10FFFF) && concatMap utf8 ps == b && noSplitPair ps
+
+/-- JavaScript's `s.length`: UTF-16 code units. -/
+def units (b : Bytes) : Nat := (cps b).foldl (fun n c => n + (if c ≥ 0x10000 then 2 else 1)) 0
+
+/-- JavaScript's `s.isWellFormed()`: no lone surrogate. -/
+def wellFormed (b : Bytes) : Bool := (cps b).all (fun c => !isSurrogate c)
+
+/-- `\u` and four lowercase hex digits (ECMA-262 UnicodeEscape). -/
+def uEscape (c : Nat) : Bytes := [92, 117, hexDigit (c / 4096 % 16), hexDigit (c / 256 % 16), hexDigit (c / 16 % 16),
+  hexDigit (c % 16)]
+
+/-- One code point as JSON.stringify's QuoteJSONString writes it (ECMA-262 §25.5.2.3, ES2019 well-formed stringify),
+then as UTF-8 (React's `stringToChunk` is TextEncoder or Buffer's UTF-8). -/
+def escapeCp (c : Nat) : Bytes :=
+  if c = 0x08 then [92, 98] else if c = 0x09 then [92, 116] else if c = 0x0A then [92, 110]
+  else if c = 0x0C then [92, 102] else if c = 0x0D then [92, 114]
+  else if c = 0x22 then [92, 34] else if c = 0x5C then [92, 92]
+  else if c < 0x20 then uEscape c
+  else if isSurrogate c then uEscape c
+  else utf8 c
+
+def quote (b : Bytes) : Bytes := [34] ++ concatMap escapeCp (cps b) ++ [34]
+
+/-- ReactFlightServer.js `renderModelDestructive`: `value.length >= 1024 && byteLengthOfChunk !== null` and
+`isWellFormedString(value)` send a string as a text row. `byteLengthOfChunk` is set in every server build this law
+is about (node, edge). -/
+def textMin : Nat := 1024
+def isTextRow (b : Bytes) : Bool := textMin ≤ units b && wellFormed b
+
+/-! ## Numbers: ECMA-262 Number::toString, and React's four specials
+
+`x = m · 2^e`, `m < 2^53`. Everything is exact integer arithmetic. -/
+
+def fracOf (bits : Nat) : Nat := bits % 2 ^ 52
+def expOf (bits : Nat) : Nat := bits / 2 ^ 52 % 2048
+def signOf (bits : Nat) : Nat := bits / 2 ^ 63 % 2
+def mantOf (bits : Nat) : Nat := if expOf bits = 0 then fracOf bits else fracOf bits + 2 ^ 52
+def exp2Of (bits : Nat) : Int := (if expOf bits = 0 then (1 : Int) else (expOf bits : Int)) - 1075
+
+def pow10 (p : Int) : Nat := 10 ^ p.toNat
+def pow2 (p : Int) : Nat := 2 ^ p.toNat
+
+/-- `s · 10^p` compared with `u · 2^sh`, both sides scaled to whole numbers. -/
+def cmpScaled (s : Nat) (p : Int) (u : Nat) (sh : Int) : Ordering :=
+  compare (s * pow10 p * pow2 (-sh)) (u * pow10 (-p) * pow2 sh)
+
+/-- Rounding `s · 10^p` to binary64 (nearest, ties to even) gives `m · 2^e`. In units of `2^(e-2)` the value is `4m`
+and the rounding interval is `(4m-2, 4m+2)`, or `(4m-1, 4m+2)` when `m = 2^52` above the subnormals (the next value
+down is twice as close); the ends belong to it when `m` is even. -/
+def roundsTo (m : Nat) (e : Int) (s : Nat) (p : Int) : Bool :=
+  let hi := 4 * m + 2
+  let lo := if m = 2 ^ 52 ∧ e > -1074 then 4 * m - 1 else 4 * m - 2
+  let closed := m % 2 == 0
+  let c1 := cmpScaled s p lo (e - 2)
+  let c2 := cmpScaled s p hi (e - 2)
+  (c1 == .gt || (closed && c1 == .eq)) && (c2 == .lt || (closed && c2 == .eq))
+
+/-- Number of decimal digits of `n > 0`. -/
+def ndigits (n : Nat) : Nat := (dec n).length
+
+/-- `n0` with `10^(n0-1) ≤ x < 10^n0`, for `x = num / den > 0`. -/
+def intDigitsAux : Nat → Nat → Nat → Int → Int
+  | 0, _, _, n => n
+  | fuel + 1, num, den, n => if num * 10 ^ (1 - n).toNat ≥ den then n else intDigitsAux fuel num den (n - 1)
+
+def intDigits (num den : Nat) : Int :=
+  if num ≥ den then (ndigits (num / den) : Int) else intDigitsAux 400 num den 0
+
+/-- `|s · 10^p - num/den|`, scaled the same way for every `s` at one `p`. -/
+def dist (s : Nat) (p : Int) (num den : Nat) : Nat :=
+  let l := s * pow10 p * den
+  let r := num * pow10 (-p)
+  if l ≥ r then l - r else r - l
+
+def stripZeros : Nat → Nat → Int → Nat × Int
+  | 0, s, p => (s, p)
+  | fuel + 1, s, p => if s % 10 = 0 ∧ s > 0 then stripZeros fuel (s / 10) (p + 1) else (s, p)
+
+/-- Try `k` digits, `k = from ... 17`: the candidates `⌊x / 10^p⌋` and one more, `p = n0 - k`; the first `k` with a
+candidate that rounds to `x` wins, and of two the closer, then the even. Returns `(s, n)`: the digits and the
+decimal exponent of ECMA-262 Number::toString step 5. -/
+def shortestAux (m : Nat) (e : Int) (num den : Nat) (n0 : Int) : Nat → Nat → Nat × Int
+  | 0, _ => (0, 0)
+  | fuel + 1, k =>
+    let p : Int := n0 - k
+    let fl := num * pow10 (-p) / (den * pow10 p)
+    let ok1 := fl > 0 && roundsTo m e fl p
+    let ok2 := roundsTo m e (fl + 1) p
+    let pick : Option Nat :=
+      if ok1 && ok2 then
+        (let d1 := dist fl p num den; let d2 := dist (fl + 1) p num den
+         if d2 < d1 || (d2 == d1 && (fl + 1) % 2 == 0) then some (fl + 1) else some fl)
+      else if ok1 then some fl else if ok2 then some (fl + 1) else none
+    match pick with
+    | some s => let sp := stripZeros 20 s p; (sp.1, sp.2 + (ndigits sp.1 : Int))
+    | none => shortestAux m e num den n0 fuel (k + 1)
+
+def shortest (m : Nat) (e : Int) : Nat × Int :=
+  let num := m * pow2 e
+  let den := pow2 (-e)
+  shortestAux m e num den (intDigits num den) 17 1
+
+/-- ECMA-262 Number::toString(x) steps 6-10 for `x > 0` with digits `s` and exponent `n`, radix 10. -/
+def toStringPos (s : Nat) (n : Int) : Bytes :=
+  let d := dec s
+  let k : Int := d.length
+  if k ≤ n ∧ n ≤ 21 then d ++ zeros (n - k).toNat
+  else if 0 < n ∧ n ≤ 21 then d.take n.toNat ++ [46] ++ d.drop n.toNat
+  else if -6 < n ∧ n ≤ 0 then [48, 46] ++ zeros (-n).toNat ++ d
+  else
+    let ex := n - 1
+    let es : Bytes := (if ex ≥ 0 then [43] else [45]) ++ dec ex.natAbs
+    (if k = 1 then d else d.take 1 ++ [46] ++ d.drop 1) ++ [101] ++ es
+
+/-- What React's encoder writes for a number with these bits. ReactFlightServer.js `serializeNumber`: a finite number
+other than -0 stays a number, which `JSON.stringify` writes with Number::toString; -0, NaN (every payload), Infinity
+and -Infinity become the strings `$-0`, `$NaN`, `$Infinity`, `$-Infinity`, written with their quotes. -/
+def numberText (bits : Nat) : Bytes :=
+  if expOf bits = 2047 then
+    (if fracOf bits ≠ 0 then ascii "\"$NaN\"" else if signOf bits = 1 then ascii "\"$-Infinity\""
+     else ascii "\"$Infinity\"")
+  else if mantOf bits = 0 then (if signOf bits = 1 then ascii "\"$-0\"" else ascii "0")
+  else
+    let sn := shortest (mantOf bits) (exp2Of bits)
+    (if signOf bits = 1 then [45] else []) ++ toStringPos sn.1 sn.2
+
+/-! ## Well-formed arenas: the encoder's precondition -/
+
+def maxDepth : Nat := 64
+
+/-- A canonical array index (ECMA-262 §6.1.7: a canonical numeric string below 2^32 - 1). JavaScript lists these keys
+first, ascending, whatever order they were added in. -/
+def indexValue (b : Bytes) : Option Nat :=
+  if b.isEmpty || !(b.all (fun c => 48 ≤ c && c ≤ 57)) then none
+  else if b.length > 1 && b.head? == some 48 then none
+  else if b.length > 10 then none
+  else
+    let v := b.foldl (fun n c => 10 * n + (c.toNat - 48)) 0
+    if v < 2 ^ 32 - 1 then some v else none
+
+/-- JavaScript's own-key order: the index keys, ascending, before every other key. -/
+def jsOrdered : List Bytes → Bool
+  | [] => true
+  | [_] => true
+  | x :: y :: rest =>
+    (match indexValue x, indexValue y with
+     | some i, some j => i < j
+     | some _, none => true
+     | none, some _ => false
+     | none, none => true) && jsOrdered (y :: rest)
+
+def distinct : List Bytes → Bool
+  | [] => true
+  | x :: xs => !(xs.contains x) && distinct xs
+
+/-- One node's own fields: zero padding, the fields its tag does not use zero, its string inside the heap and WTF-8. -/
+def nodeOk (a : Bytes) (i : Nat) : Bool :=
+  let t := tagOf a i
+  padOf a i == 0 &&
+  (if t == tNull || t == tFalse || t == tTrue || t == tUndefined then fieldA a i == 0 && fieldB a i == 0
+   else if t == tNumber then fieldA a i == 0
+   else if t == tString || t == tKey then
+     fieldB a i + fieldA a i ≤ heapBytes a && fieldB a i < 2 ^ 32 && wtf8Ok (strOf a i)
+   else if t == tArray || t == tObject then fieldB a i == 0
+   else false)
+
+/-- After a value completes: pop every container it was the last value of, checking an object's keys as it closes.
+Returns the stack and whether a key must come next. -/
+def closeShape : Nat → List (Nat × Nat × List Bytes) → Option (List (Nat × Nat × List Bytes) × Bool)
+  | 0, _ => none
+  | _ + 1, [] => some ([], false)
+  | f + 1, (k, r, ks) :: rest =>
+    if r ≤ 1 then
+      (if k == tObject && !(distinct ks && jsOrdered ks) then none else closeShape f rest)
+    else some ((k, r - 1, ks) :: rest, k == tObject)
+
+/-- The pre-order check, one node at a time, with a stack of open containers `(tag, values still to come, keys so far)`.
+`expectKey`: the next node must be a key (an object member starts). -/
+def shapeGo (a : Bytes) : Nat → Nat → List (Nat × Nat × List Bytes) → Bool → Bool
+  | 0, _, _, _ => false
+  | fuel + 1, i, st, expectKey =>
+    if i ≥ nodeCount a then st.isEmpty && i > 0
+    else if i > 0 && st.isEmpty then false
+    else
+      let t := tagOf a i
+      if !(nodeOk a i) then false
+      else if expectKey then
+        (if t != tKey then false else
+          match st with
+          | (k, r, ks) :: rest => shapeGo a fuel (i + 1) ((k, r, ks ++ [strOf a i]) :: rest) false
+          | [] => false)
+      else if t == tKey then false
+      else if (t == tArray || t == tObject) && fieldA a i > 0 then
+        (if st.length ≥ maxDepth then false
+         else shapeGo a fuel (i + 1) ((t, fieldA a i, []) :: st) (t == tObject))
+      else
+        -- a value is complete: close every container it was the last value of
+        match closeShape (maxDepth + 1) st with
+        | none => false
+        | some (st', ek) => shapeGo a fuel (i + 1) st' ek
+
+/-- The arena meets the encoder's preconditions: a header with the magic, sizes that add up to the arena's length,
+fewer than 2^31 nodes and heap bytes (React's client parses row ids and text-row lengths with 32-bit shifts:
+`rowID = (rowID << 4) | ...`), and the nodes are exactly one value
+in pre-order: every node well-formed, members key-first, keys distinct and in JavaScript's own order, nesting at most
+`maxDepth`. -/
+def wellFormedArena (a : Bytes) : Bool :=
+  a.length ≥ 16 && u32 a 0 == magic && u32 a 12 == 0 && nodeCount a > 0 && nodeCount a < 2 ^ 31 && heapBytes a < 2 ^ 31 &&
+  a.length == heapBase a + heapBytes a && shapeGo a (nodeCount a + 1) 0 [] false
+
+def WellFormed (a : Bytes) : Prop := wellFormedArena a = true
+
+/-! ## The output -/
+
+/-- The text rows, in node order: `id:T<byte length in hex>,<the bytes>`, no newline (ReactFlightServer.js
+`emitTextChunk`). Ids count up from 1 in the order React's walk meets the strings, which is pre-order. -/
+def textRowsGo (a : Bytes) : Nat → Nat → Nat → Bytes
+  | 0, _, _ => []
+  | fuel + 1, i, id =>
+    if i ≥ nodeCount a then []
+    else if tagOf a i == tString && isTextRow (strOf a i) then
+      hex (id + 1) ++ ascii ":T" ++ hex (fieldA a i) ++ ascii "," ++ strOf a i ++ textRowsGo a fuel (i + 1) (id + 1)
+    else textRowsGo a fuel (i + 1) id
+
+def textRows (a : Bytes) : Bytes := textRowsGo a (nodeCount a) 0 0
+
+/-- A scalar node's JSON (strings: `escapeStringValue`, then a text row's reference `$<id>` instead when it is one),
+and the next text row id. -/
+def scalar (a : Bytes) (i id : Nat) : Bytes × Nat :=
+  let t := tagOf a i
+  if t == tNull then (ascii "null", id)
+  else if t == tFalse then (ascii "false", id)
+  else if t == tTrue then (ascii "true", id)
+  else if t == tUndefined then (ascii "\"$undefined\"", id)
+  else if t == tNumber then (numberText (fieldB a i), id)
+  else if t == tString then
+    (let b := strOf a i
+     if isTextRow b then (ascii "\"$" ++ hex (id + 1) ++ ascii "\"", id + 1)
+     else if b.head? == some 36 then (quote (36 :: b), id)
+     else (quote b, id))
+  else if t == tArray then (ascii "[]", id)
+  else if t == tObject then (ascii "{}", id)
+  else ([], id)
+
+def closer (k : Nat) : UInt8 := if k == tArray then 93 else 125
+
+/-- Pop every container whose last value just completed, writing its closing bracket. -/
+def complete : List (Nat × Nat × Bool) → Bytes × List (Nat × Nat × Bool)
+  | [] => ([], [])
+  | (k, r, f) :: rest =>
+    if r ≤ 1 then (let c := complete rest; (closer k :: c.1, c.2)) else ([], (k, r - 1, f) :: rest)
+
+/-- The model row's JSON, one node at a time: the same walk as `shapeGo`, with a stack of
+`(tag, values still to come, nothing written yet)`. A comma goes before every array item and every member but the
+first. -/
+def modelGo (a : Bytes) : Nat → Nat → List (Nat × Nat × Bool) → Nat → Bytes
+  | 0, _, _, _ => []
+  | fuel + 1, i, st, id =>
+    if i ≥ nodeCount a then []
+    else
+      let t := tagOf a i
+      let sep : Bytes × List (Nat × Nat × Bool) :=
+        match st with
+        | (k, r, first) :: rest =>
+          if t == tKey || k == tArray then ((if first then [] else [44]), (k, r, false) :: rest) else ([], st)
+        | [] => ([], [])
+      if t == tKey then sep.1 ++ quote (strOf a i) ++ [58] ++ modelGo a fuel (i + 1) sep.2 id
+      else if (t == tArray || t == tObject) && fieldA a i > 0 then
+        sep.1 ++ [if t == tArray then 91 else 123] ++ modelGo a fuel (i + 1) ((t, fieldA a i, true) :: sep.2) id
+      else
+        let v := scalar a i id
+        let c := complete sep.2
+        sep.1 ++ v.1 ++ c.1 ++ modelGo a fuel (i + 1) c.2 v.2
+
+/-- **The output**: every byte React's encoder writes for the arena's value, in order. The text rows first (React
+queues each when its walk meets the string, before the model row is pushed), then row 0, the root model:
+`0:<json>\n` (ReactFlightServer.js `retryTask`, `emitModelRowForWire`, `pushModelChunk`). -/
+def encode (a : Bytes) : Bytes :=
+  textRows a ++ ascii "0:" ++ modelGo a (nodeCount a) 0 [] 0 ++ [10]
+
+/-- Fixed-size pieces of `bs`: each `P` bytes, the last one `1 ... P` bytes. -/
+def piecesAux (P : Nat) : Nat → Bytes → List Bytes
+  | 0, _ => []
+  | _ + 1, [] => []
+  | fuel + 1, bs => bs.take P :: piecesAux P fuel (bs.drop P)
+
+def pieces (P : Nat) (bs : Bytes) : List Bytes := piecesAux P bs.length bs
+
+/-- The stated output bound: 3 bytes for `0:` and the newline, a string or key `6L + 32` (the worst escape writes
+6 bytes for 1; a text row's header, reference and content fit in `2L + 32`), any other node 32 (the longest number
+is 24 bytes, plus a comma and brackets). -/
+def boundGo (a : Bytes) : Nat → Nat → Nat
+  | 0, _ => 0
+  | fuel + 1, i =>
+    if i ≥ nodeCount a then 0
+    else (if tagOf a i == tString || tagOf a i == tKey then 6 * fieldA a i + 32 else 32) + boundGo a fuel (i + 1)
+
+def bound (a : Bytes) : Nat := 3 + boundGo a (nodeCount a) 0
+
+end Flight
+```
