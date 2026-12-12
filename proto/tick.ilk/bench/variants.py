@@ -113,7 +113,10 @@ K3 = [("cmp w28, #4\nb.eq parent\n", "cmp w28, #3\nb.eq parent\n"), ("cmp w12, #
       ("mov x9, #16384\nadd x9, x9, #64\n", "mov x9, #21845\nadd x9, x9, #64\n"), ("mov x17, #16384\n", "mov x17, #21845\n"),
       ("cmp w14, #4, lsl #12\nb.ls sumadd\nmov x14, #16384\n", "mov x13, #21845\ncmp x14, x13\nb.ls sumadd\nmov x14, #21845\n")]
 
-VARIANTS = {"v0": [], "k4": K4, "k4pin": K4 + PIN, "k2": K4 + K2, "v0pin3": V0PIN3, "k2pin": K4 + K2 + pin_from(2),
+# one loop capped at 45 000 clients: what one A53 loop can reach in a period at ~18.75 us each (the law's N is 65 536)
+CAP45 = [("mov x17, #0x10000\n", "mov x17, #45000\n")]
+
+VARIANTS = {"v0cap45": CAP45, "v0": [], "k4": K4, "k4pin": K4 + PIN, "k2": K4 + K2, "v0pin3": V0PIN3, "k2pin": K4 + K2 + pin_from(2),
             "k3pin": K4 + K3 + pin_from(1)}
 
 
