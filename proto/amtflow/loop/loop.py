@@ -760,11 +760,15 @@ class Driver:
         while True:
             try:
                 fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if self.h.get("share_small_N"):
+                    self.big_flag().unlink(missing_ok=True)
                 return f
             except OSError:
                 if not waited:
                     self.log(f"{run}: waiting for the GPU lock {path}")
                     waited = True
+                if self.h.get("share_small_N"):
+                    self.big_flag().touch()
                 self.heartbeat("waiting_gpu", run)
                 time.sleep(15)
 
