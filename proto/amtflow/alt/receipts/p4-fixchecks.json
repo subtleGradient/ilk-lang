@@ -1,0 +1,98 @@
+{
+ "label": "planted",
+ "device": "cpu",
+ "static_energy": {
+  "ours": 636234.6532096805,
+  "spec": NaN,
+  "rel": NaN
+ },
+ "static_force_rel": NaN,
+ "waves": [
+  {
+   "component": 0,
+   "direction": "x",
+   "omega": 1.8855489438085817,
+   "k": 1.890588484322709,
+   "omega_over_klat": 0.9999999877494963,
+   "omega_over_k": 0.9973344064264029
+  },
+  {
+   "component": 0,
+   "direction": "y",
+   "omega": 1.8855489438085817,
+   "k": 1.890588484322709,
+   "omega_over_klat": 0.9999999877494963,
+   "omega_over_k": 0.9973344064264029
+  },
+  {
+   "component": 0,
+   "direction": "diag",
+   "omega": 2.5524683017678234,
+   "k": 2.5598689090000297,
+   "omega_over_klat": 1.000000280283347,
+   "omega_over_k": 0.9971089897587384
+  },
+  {
+   "component": 1,
+   "direction": "x",
+   "omega": 1.8855489438085817,
+   "k": 1.890588484322709,
+   "omega_over_klat": 0.9999999877494963,
+   "omega_over_k": 0.9973344064264029
+  },
+  {
+   "component": 1,
+   "direction": "y",
+   "omega": 1.8855489438085817,
+   "k": 1.890588484322709,
+   "omega_over_klat": 0.9999999877494963,
+   "omega_over_k": 0.9973344064264029
+  },
+  {
+   "component": 1,
+   "direction": "diag",
+   "omega": 2.5524683017678234,
+   "k": 2.5598689090000297,
+   "omega_over_klat": 1.000000280283347,
+   "omega_over_k": 0.9971089897587384
+  }
+ ],
+ "knot_rest": {
+  "E0": NaN,
+  "E_norm": NaN,
+  "Q0": NaN,
+  "Q1": NaN,
+  "E_drift": NaN,
+  "moved": NaN,
+  "widths": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "load_max": NaN
+ },
+ "boost": [
+  {
+   "v": 0.3,
+   "gamma": 1.0482848367219182,
+   "speed": NaN,
+   "E_over_gammaE0": NaN,
+   "E_drift": NaN,
+   "widthx_gamma_over_rest": NaN,
+   "widthy_over_rest": NaN,
+   "widthz_over_rest": NaN,
+   "Q": NaN
+  },
+  {
+   "v": 0.6,
+   "gamma": 1.25,
+   "speed": NaN,
+   "E_over_gammaE0": NaN,
+   "E_drift": NaN,
+   "widthx_gamma_over_rest": NaN,
+   "widthy_over_rest": NaN,
+   "widthz_over_rest": NaN,
+   "Q": NaN
+  }
+ ]
+}

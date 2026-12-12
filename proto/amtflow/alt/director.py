@@ -79,7 +79,7 @@ class Director:
 
     def f(self, eps):
         a = 1 - eps
-        return 0.25 * eps * (2 - eps) * (3 / (a * a) - 1)
+        return self.t.where(eps < 1, 0.25 * eps * (2 - eps) * (3 / (a * a) - 1), self.t.full_like(eps, float("inf")))
 
     def df(self, eps):
         a = 1 - eps
@@ -329,16 +329,25 @@ def check(device):
 
 
 def relax_knot(N, h, zeta, device, dtype, T=30.0, Q=1):
-    """planted: the package's Q = 1 ansatz (spec.init), cooled by the fix's dynamics with damping 1"""
+    """planted: the package's Q = 1 ansatz (spec.init), cooled by the fix's dynamics with damping 2. Like the package's arrested flow, a
+    step that crosses the wall (load >= 0.95 or a non-finite energy) is undone, the momentum zeroed and dt halved."""
     import torch
     import spec
     n0 = spec.init(N, h, Q, 0, R=1.0)
     D = Director(N, h, zeta, device, dtype)
     n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
     pi = torch.zeros_like(n); u = torch.zeros_like(n)
-    dt = 0.2 * h
-    for _ in range(int(T / dt)):
-        n, pi, u = D.step(n, pi, u, dt, damp=2.0)
+    dt, t, undone = 0.2 * h, 0.0, 0
+    while t < T:
+        n2, pi2, u2 = D.step(n, pi, u, dt, damp=2.0)
+        E, _, ld = D.energy(n2, pi2, u2)
+        if not (torch.isfinite(E).all() and float(ld.max()) < 0.95):
+            pi, u, dt, undone = torch.zeros_like(pi), torch.zeros_like(u), dt * 0.5, undone + 1
+            if dt < 1e-4 * h:
+                raise RuntimeError("relax: dt underflow")
+            continue
+        n, pi, u, t = n2, pi2, u2, t + dt
+        dt = min(dt * 1.01, 0.2 * h)
     return D, n, pi, u
 
 
@@ -348,11 +357,12 @@ def fixchecks(device):
     res = {}
     f64 = torch.float64
     # (1) static energy = spec.py's form-0 energy (u = 0), float64
-    N, h, zeta = 12, 0.3, 0.05
+    N, h = 12, 0.3
     n0 = spec.init(N, h, 1, 0)
     rng = np.random.default_rng(0)
     n0[:, 1:-1, 1:-1, 1:-1] += 0.05 * rng.normal(size=(3, N - 2, N - 2, N - 2))
     n0 /= np.linalg.norm(n0, axis=0)
+    zeta = 0.6 / float(spec.density(n0, h, 0.0, 0.0)[1].max())      # below the wall everywhere, as spec.py's own smoke
     D = Director(N, h, zeta, "cpu", f64)
     n = torch.tensor(n0[None], dtype=f64)
     E, _, _ = D.energy(n, torch.zeros_like(n), torch.zeros_like(n))
@@ -398,6 +408,7 @@ def fixchecks(device):
     # (3) relaxed Q = 1 knot at rest: Hamiltonian, position, charge over 20 units, undamped
     N, h, zeta = 64, 0.15, 0.05
     D, n, pi, u = relax_knot(N, h, zeta, device, dt_)
+    res["relax"] = dict(zeta=zeta, h=h, N=N)
     E0, dens, ld = D.energy(n, pi, u)
     Q0 = float(hopf(n, h)[0])
     c0 = centroid(dens, h)
@@ -524,13 +535,6 @@ def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
         t, nstep, t0w = 0.0, 0, 0.0
         dead = np.zeros(B, bool)
     w = None
-    if data and False:
-        sid = "alt-p4-" + rc["sha256"][:16]
-        import shutil
-        shutil.rmtree(Path(data) / "streams" / sid, ignore_errors=True)
-        w = ams.Writer(Path(data) / "streams", label=f"P4-N{N}-z{zeta}-A{A}{'-mirror' if mirror else ''}", run_id=sid, series="alt-P4", synthetic=False,
-                       solver="proto/amtflow/alt/director.py", device=f"{device} {dt_}", seed=list(seeds), t_units="lattice length / c",
-                       units=dict(length="package units (quartic coefficient 1)"), params=rc, extra=dict(label_kind="evidence (prep stage labelled prep)"))
     t0 = time.time() - t0w
     import gpuslot
     for stage, t_end, damp in stage_end:
@@ -560,11 +564,6 @@ def evidence_batch(N, zeta, A, seeds, mirror, device, data, sl=None):
                     if bad[b] and not dead[b]:
                         log[b]["events"].append(dict(t=t, what="crossed the wall" if ld_[b] >= 1 else "lost hyperbolicity" if hm[b] <= 0 else "non-finite"))
                         dead[b] = True
-                if w is not None and False:
-                    w.scalars({**{f"E{b}": float(E_[b]) for b in range(B)}, **{f"Q{b}": float(Q[b]) for b in range(B)}}, t=t, step=nstep)
-                    if (nstep // fr_every) % 10 == 0 and N <= 64:
-                        w.field("n_z", n[:, 2].float().cpu().numpy(), t=t, step=nstep, grid=ams.grid([N] * 3, spacing=h, axes=("x", "y", "z"), units="len"),
-                                units="1", enc="q16", comp_shape=[B], compress=True)
                 if dead.all():
                     break
         if dead.all():

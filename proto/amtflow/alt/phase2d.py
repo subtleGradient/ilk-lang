@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run 2 of ALT-PREREG.md section 4.2: the phase fluid (P3, M05) in 2D, labelled `evidence`; and its `planted` checks.
 
-    python alt/phase2d.py run [--device cuda|mps|cpu] [--N 512] [--cells a,b] [--data DIR]   the evidence batches (8 seeds per call)
+    python alt/phase2d.py run [--device cuda|mps|cpu] [--level 0|1] [--cells a,b] [--variants base,mirror,turn] [--data DIR]
     python alt/phase2d.py ref [--data DIR]          float64 CPU reference: seed 0 of every cell at 512^2 (one core)
     python alt/phase2d.py checks [--device ...]     planted: Bogoliubov dispersion (RR7), Galilean boost of sound and of a stored state (RR5, RR6)
     python alt/phase2d.py table                     receipts/p3-*.jsonl -> receipts/p3.json: razor verdicts
@@ -24,9 +24,24 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent.parent / "amtstream")]
 REC = HERE / "receipts"
 PREREG = "f97b45ae8eeec8e8a16583ff7150d65eb0cfc9cfcbcb6cbd93d56cff6087b1dd"
-LBOX, T_END, FDT = 16.0, 64.0, 0.5
+LBOX, T_END, FDT = 16.0, float(os.environ.get("ALT_T_END", 64.0)), 0.5   # ALT_T_END: smoke and profiling only
 FAMS, MACHS, XIS = ["G2", "G4", "G6"], [0.3, 0.6, 0.9, 1.2], [0.1, 1.0, 10.0]
 HOLE = 0.05
+NBASE = {0.1: 512, 1.0: 256, 10.0: 128}
+BOXES = {0.1: 8.0, 1.0: 16.0, 10.0: 16.0}    # amendment A2: box 8 at xi = 0.1 so dx = xi/6.4
+
+
+def use_box(xi):
+    global LBOX
+    LBOX = BOXES[xi]      # amendment A2: grid per xi (flow scale 1 by >= 8 points, xi by >= 3.2); level 1 doubles it
+
+
+def step_for(N, xi):
+    """amendment A2: dt = min(0.25 min(dx, xi)/c, dx^2/(2 pi kappa)); the second keeps the fastest mode's phase per step at pi/4. At pi/2
+    the high-k power grew exponentially in float64 (smoke, G6 xi 0.1: 4e-22 to 0.08 by t = 8): the split-step Fourier instability
+    (Weideman and Herbst 1986, from memory)"""
+    dx = BOXES.get(xi, LBOX) / N
+    return min(0.25 * min(dx, xi), dx * dx / (2 * math.pi * xi))
 
 
 def code_sha():
@@ -42,7 +57,7 @@ def cell_id(f, M, xi):
 
 
 def recipe(f, M, xi, seed, N, dt, variant, device, prec):
-    r = dict(path="P3", medium="GP", family=f, M=M, xi=xi, seed=seed, N=N, dt=dt, L=LBOX, T=T_END, frame_dt=FDT, variant=variant,
+    r = dict(path="P3", medium="GP", family=f, M=M, xi=xi, seed=seed, N=N, dt=dt, L=BOXES[xi], T=T_END, frame_dt=FDT, variant=variant,
              device=device, precision=prec, label="evidence" if variant in ("base", "mirror", "turn") else "planted",
              code_sha256=code_sha(), commit=os.environ.get("AMTFLOW_COMMIT"), prereg_sha256=PREREG)
     r["sha256"] = hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest()
@@ -68,7 +83,7 @@ def rfield(N, rng, k0):
     if N != n0:
         F = np.fft.fft2(f0)
         G = np.zeros((N, N), complex)
-        h = n0 // 2
+        h = min(N, n0) // 2
         G[:h, :h], G[:h, -h:], G[-h:, :h], G[-h:, -h:] = F[:h, :h], F[:h, -h:], F[-h:, :h], F[-h:, -h:]
         f0 = np.fft.ifft2(G).real * (N / n0) ** 2
     return f0 / f0.std()
@@ -246,8 +261,9 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
     import torch
     import amtstream as ams
     from scipy.spatial import cKDTree
+    use_box(xi)
     dx = LBOX / N
-    dt = 0.25 * min(dx, xi) * (0.5 if variant == "halfstep" else 1.0)
+    dt = step_for(N, xi) * (0.5 if variant == "halfstep" else 1.0)
     B = len(seeds)
     psi0 = np.stack([transform(start(f, M, xi, s, N), variant) for s in seeds])
     sim = GP(N, xi, dt, B, device, prec)
@@ -258,6 +274,7 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
     n0, E0, jx0, jy0 = (v.cpu().numpy() for v in sim.books(psi))
     nsteps = int(round(FDT / dt))
     nf = int(round(T_END / FDT))
+    normfix = np.zeros(B)
     rec = [dict(frames=[], tracks={}, nxt=0, prev=None, holes=[], circ=[], cores=[]) for _ in range(B)]
     writers = [None] * B
     t0 = time.time()
@@ -267,6 +284,13 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
             psi = sim.steps(psi, nsteps)
         t = fr * nsteps * dt
         nrm, E, jx, jy = (v.cpu().numpy() for v in sim.books(psi))
+        if prec == "f32" and fr:
+            # amendment A2: float32 FFTs (Metal) drift the norm; restore it each frame and log the factor. Books (E2) are judged on the
+            # float64 reference of the cell.
+            fac = np.sqrt(n0 / nrm)
+            normfix = np.maximum(normfix, np.abs(fac - 1))
+            psi = psi * torch.tensor(fac, dtype=sim.rdt, device=sim.dev)[:, None, None]
+            nrm, E, jx, jy = (v.cpu().numpy() for v in sim.books(psi))
         W = sim.windings(psi).cpu().numpy()
         rho_all = (psi.real ** 2 + psi.imag ** 2).cpu().numpy()
         heavy = fr % 8 == 0
@@ -347,7 +371,7 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
         sp_life = spinless_life(R["holes"])
         o = dict(id=f"P3-{cell_id(f, M, xi)}-s{seeds[b]}-{variant}-N{N}", recipe=rcs[b]["sha256"], family=f, M=M, xi=xi, seed=seeds[b], N=N, dt=dt,
                  variant=variant, label=rcs[b]["label"], device=device, precision=prec, gen=gen[b],
-                 norm_drift=float(max(abs(x["norm"] - n0[b]) for x in F_) / n0[b]),
+                 norm_drift=float(max(abs(x["norm"] - n0[b]) for x in F_) / n0[b]), normfix_max=float(normfix[b]),
                  E_drift=float(max(abs(x["E"] - E0[b]) for x in F_) / max(abs(E0[b]), 1e-30)),
                  P_drift=float(max(math.hypot(x["jx"] - jx0[b], x["jy"] - jy0[b]) for x in F_)),
                  P_scale=float(math.sqrt(n0[b] * max(E0[b], 1e-30) / max(xi, 1e-9)) + 1e-30),
@@ -368,26 +392,34 @@ def batch(f, M, xi, seeds, N, device, prec, variant, data, slot=None):
 
 
 def spinless_life(hl):
-    tracks = []
+    """the longest life of a spinless hole: centroid tracks, matched frame to frame within 1.0 (periodic, KD-tree)"""
+    from scipy.spatial import cKDTree
+    best, act_pos, act_t0, last_t = 0.0, np.zeros((0, 2)), np.zeros(0), None
     for t, cs in hl:
-        for c in cs:
-            for tr in tracks:
-                if tr[1] >= t - FDT - 1e-9 and math.dist(tr[2], c) < 1.0:
-                    tr[1], tr[2] = t, c
-                    break
-            else:
-                tracks.append([t, t, c])
-    return float(max((tr[1] - tr[0] for tr in tracks), default=0.0))
+        cs = np.mod(np.asarray(cs, float).reshape(-1, 2), LBOX)
+        if last_t is None or t - last_t > FDT + 1e-9 or not len(act_pos):
+            new_t0 = np.full(len(cs), t)
+        else:
+            tree = cKDTree(act_pos, boxsize=LBOX)
+            dd, ii = tree.query(cs, k=1, distance_upper_bound=1.0)
+            new_t0 = np.full(len(cs), t)
+            ok = np.isfinite(dd)
+            new_t0[ok] = act_t0[ii[ok]]
+        act_pos, act_t0, last_t = cs, new_t0, t
+        if len(new_t0):
+            best = max(best, float((t - new_t0).max()))
+    return best
 
 
 # ------------------------------------------------------------------------------------------------------------- drivers
 
-def run(device, N, cell_list, data, prec="f32", variants=("base",), seeds=tuple(range(8))):
+def run(device, level, cell_list, data, prec="f32", variants=("base",), seeds=tuple(range(8))):
     import gpuslot
     REC.mkdir(exist_ok=True)
-    path = REC / f"p3-{device}-{prec}-N{N}.jsonl"
+    path = REC / f"p3-{device}-{prec}-L{level}.jsonl"
     done = {json.loads(l)["id"] for l in path.open()} if path.exists() else set()
     for (f, M, xi) in cell_list:
+        N = NBASE[xi] * 2 ** level
         for variant in variants:
             ss = [s for s in seeds if f"P3-{cell_id(f, M, xi)}-s{s}-{variant}-N{N}" not in done]
             if not ss:
@@ -418,8 +450,9 @@ def checks(device):
     import torch
     rows = {}
     xi, N = 0.1, 512
+    use_box(xi)
     dx = LBOX / N
-    dt = 0.25 * dx
+    dt = step_for(N, xi)
     sim = GP(N, xi, dt, 1, device, "f32")
     x = np.arange(N) * dx
     X, Y = np.meshgrid(x, x, indexing="ij")
@@ -567,7 +600,7 @@ if __name__ == "__main__":
     data = opt("--data", None)
     dev = opt("--device", "cuda")
     if a[0] == "run":
-        N = int(opt("--N", "512"))
+        N = int(opt("--level", "0"))
         cl = cells()
         if "--cells" in a:
             want = opt("--cells", "").split(",")
@@ -576,7 +609,7 @@ if __name__ == "__main__":
         seeds = tuple(int(s) for s in opt("--seeds", "0,1,2,3,4,5,6,7").split(","))
         run(dev, N, cl, data, prec=opt("--prec", "f32"), variants=variants, seeds=seeds)
     elif a[0] == "ref":
-        run("cpu", 512, cells(), data, prec="f64", seeds=(0,))
+        run("cpu", 0, cells(), data, prec="f64", seeds=(0,))
     elif a[0] == "checks":
         with slot(dev):
             checks(dev)

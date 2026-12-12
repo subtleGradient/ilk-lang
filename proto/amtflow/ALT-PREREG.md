@@ -138,3 +138,16 @@ The frozen text above has sha256 `f97b45ae…` (commit `50812bd`). Each amendmen
 2. **Sponge:** damping η_s(x) = 0.5 · ((40 − d)/40)² within d < 40 of the box ends, so radiation, and anything else, that reaches them leaves. Kinks and breathers are measured only within 145 of the centre.
 3. **RR1 energy mark,** for every run: the books (H + medium dissipation + sponge absorption − H0)/H0 within 1e-3; the **medium's own dissipation** (the uniform η term, not the sponge) below 1e-6 of H0; species rest-energy trend as frozen. B1 is expected to fail the second.
 4. **RR5 at 0.6c and 0.9c in the bench:** the push of §4.1 may populate these bins, with t_p ∈ {40, 100} (∫F ≈ 1 and 2.5, momentum 2π∫F), A ∈ {0.5, 1}, seeds 0–3, every medium and grid. A bench razor is validated if the instrument returns the known answer on SG at two grids and two steps and catches its broken medium, whatever accelerated the kink. **This applies to the bench only:** on a candidate medium, RR5 bins are filled only by free speeds from evidence runs.
+
+### A2 (2026-12-11), run 2 numerics, before any counted run 2
+
+**Seen:** smoke runs of `alt/phase2d.py` (`alt/smoke_p3.py`), T ≤ 16, seed 0, not kept:
+- as frozen (box 16, 512², dt = 0.25 min(dx, ξ)), G4 M 0.9 and G6 M 1.2 at ξ = 0.1 filled the grid with 4e4–9e4 phase windings and the energy grew 30–8500-fold, in float64 as in float32. G2 and G4 at ξ = 1 and 10 were clean.
+- With a smaller step, G6 at ξ = 0.1 in float64 kept its energy to 2e-7 at dt·ω_max = π/4, and at π/2 its high-k power grew from 4e-22 to 0.08 by t = 8: the split-step Fourier instability.
+- Metal float32 loses 1–2 % of the norm over 16 time units (energy 3–8 %). With the norm restored every frame, energy drift is 0.4–2.3 %, and the vortex counts were the same as without it (G4 M 0.9 ξ 0.1: 222 at most, 42 at t = 16).
+- Vortex counts seen: G4 M 0.9 ξ 0.1 up to 222, G2 M 1.2 ξ 0.1 up to 334; none at ξ = 1 (G4 M 1.2) or 10 (G2 M 1.2) by t = 8–16.
+
+**Changes:**
+1. **Step:** dt = min(0.25 min(dx, ξ)/c, dx²/(2πκ)).
+2. **Grid per ξ** (box, level 0 N; level 1 doubles N): ξ = 0.1: box 8, 512² (dx = ξ/6.4); ξ = 1: box 16, 256²; ξ = 10: box 16, 128². The flow scale (k₀ = 2π) is resolved by at least 8 points everywhere. "Two grids" means levels 0 and 1.
+3. **Precision:** evidence batches run in float32 on a GPU, with the global norm restored every frame and the largest correction logged (`normfix_max`). E2 (books) is judged on the float64 CPU reference (seed 0 of every cell at level 0, unchanged from §4.2). A float32 cell counts only if its seed-0 run agrees with the reference on the outcome class: broke or not; vortices formed or not; a vortex track of ≥ 30 or not.
