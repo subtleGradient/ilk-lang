@@ -1,6 +1,7 @@
 """MEET: intact rest through first geometric separation. Diagnostic only."""
 import itertools
 import json
+import sys
 
 import numpy as np
 from material_faces import Material
@@ -59,7 +60,7 @@ def dev(a):
     return a-np.trace(a,axis1=-1,axis2=-2)[:,None,None]*I/3
 
 
-def run(seed,rms,dt,allow=True,save=False):
+def run(seed,rms,dt,allow=True,save=False,work=False,follow=False):
     mesh, candidates = cube(4)
     ref = mesh.x.copy()
     vol = mesh.volumes()
@@ -82,7 +83,7 @@ def run(seed,rms,dt,allow=True,save=False):
     corners = np.array([[mesh.corners(c,tri) for c in pair] for pair,tri in zip(owners,faces)])
     seen = np.zeros(len(vol),bool)
     heat,frames = 0.,[rest] if save else []
-    result = dict(seed=seed,rms=rms,dt=dt,allow=allow,peak=0.,error=0.,released=0,
+    result = dict(seed=seed,rms=rms,dt=dt,allow=allow,work=work,peak=0.,error=0.,released=0,
                   peak_rate=0.,min_pressure=.5,max_min_traction=None,rate_ready=0)
 
     def fields():
@@ -121,13 +122,16 @@ def run(seed,rms,dt,allow=True,save=False):
     def normals():
         xyz = mesh.x.reshape(-1,3)[corners[:,0]]
         normal = np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0])
-        normal /= np.linalg.norm(normal,axis=1)[:,None]
+        area = np.linalg.norm(normal,axis=1)/2
+        normal /= 2*area[:,None]
         direction = mesh.x[owners[:,1]].mean(axis=1)-xyz[:,0]
         normal[np.sum(normal*direction,axis=1)<0] *= -1
-        return normal
+        return normal,area
 
     P,stress,rate,energy,F,p = evaluate()
-    for step in range(round(.25/dt)+1):
+    end = round((.070 if follow else .25)/dt)
+    triggered = False
+    for step in range(end+1):
         time = step*dt
         speed = np.linalg.norm(mesh.v,axis=2).max()
         total = energy+mesh.book()[-1]+heat
@@ -139,20 +143,25 @@ def run(seed,rms,dt,allow=True,save=False):
         if speed>=1 or result["error"]>=.001:
             result["stop"] = "speed" if speed>=1 else "energy"
             break
-        if save and (step%round(.05/dt)==0 or mesh.seams):
+        if save and (step%round((.01 if follow else .05)/dt)==0 or
+                     (mesh.seams and (not follow or step%round(.001/dt)==0))):
             frames.append(frame(mesh,ref,time,F,rate,stress,p))
-        if mesh.seams:
+        if triggered:
             delta = mesh.x.reshape(-1,3)[corners[active,1]]-mesh.x.reshape(-1,3)[corners[active,0]]
-            widths = np.einsum("ij,ij->i",delta.mean(axis=1),normal[active])
+            widths = np.einsum("ij,ij->i",delta.mean(axis=1),normals()[0][active])
             gap = float(vol.sum()-mesh.volumes().sum())
+            positive = widths.min()>0 and gap>0
             result.update(min_jump=float(widths.min()),max_jump=float(widths.max()),gap=gap,
-                          stop="separated" if widths.min()>0 and gap>0 else "contact_unresolved")
-            break
-        if step==round(.25/dt):
+                          stop=("separated" if positive else "contact_unresolved") if allow else "tied")
+            if follow:
+                result["trace"].append([time,gap,float(widths.min()),float(widths.max())])
+            if not follow or step==end or (allow and not positive):
+                break
+        if step==end:
             result["stop"] = "end"
             break
         seen |= rate>=1
-        normal = normals()
+        normal,area = normals()
         traction = np.einsum("ij,ibjk,ik->ib",normal,stress[owners],normal)
         tensile = traction>0
         best = float(traction.reshape(-1,6).min(axis=1).max())
@@ -161,23 +170,39 @@ def run(seed,rms,dt,allow=True,save=False):
                       max_min_traction=best if step==0 else max(result["max_min_traction"],best),
                       rate_ready=int(np.all(seen[owners].reshape(-1,6),axis=1).sum()))
         ready = np.all((seen[owners]&tensile).reshape(-1,6),axis=1)
-        if ready.any():
+        if save and ready.any() and not triggered and float(frames[-1]["time"])!=time:
+            frames.append(frame(mesh,ref,time,F,rate,stress,p))
+        relax(fields()[2])
+        P = evaluate()[0]
+        if work:
+            # Within each face the first parent tetrahedron emits all of its
+            # children before the second parent. Owners are thus aligned.
+            weighted = (traction*area[:,None]).reshape(-1,3,2).sum(axis=1)
+            ready = (weighted>0).all(axis=1)&seen[owners].reshape(-1,6).all(axis=1)
+            for i in np.flatnonzero(ready):
+                cells = ids[i]
+                center = list(candidates)[i]
+                local = (mesh.cells[cells]==center).argmax(axis=-1)
+                axes = grad[cells,local]
+                nodal = -vol[cells,None]*(P[cells]@axes[...,None])[...,0]
+                acc = nodal.sum(axis=0)/(vol[cells].sum(axis=0)[:,None]/4)
+                ready[i] = np.all(normal[3*i:3*i+3]@(acc[1]-acc[0])>0)
+        if ready.any() and not triggered:
+            triggered = True
             result.update(trigger=time,released=int(ready.sum()) if allow else 0)
-            if save and float(frames[-1]["time"])!=time:
-                frames.append(frame(mesh,ref,time,F,rate,stress,p))
+            if follow:
+                result.update(trace=[],centers=np.array(list(candidates))[ready].tolist())
             active = np.repeat(ready,3)
             if allow:
                 mesh.release([tri for tri,on in zip(faces,active) if on])
                 group = mesh.groups()
-        relax(fields()[2])
-        P = evaluate()[0]
         mesh.v += .5*dt*accel(P)
         mesh.x += dt*mesh.v
         P,stress,rate,energy,F,p = evaluate()
         mesh.v += .5*dt*accel(P)
         relax(fields()[2])
         P,stress,rate,energy,F,p = evaluate()
-        if ready.any() and not allow:
+        if ready.any() and not allow and not follow:
             result.update(stop="tied",gap=float(vol.sum()-mesh.volumes().sum()),
                           time=time+dt,heat=float(heat),peak=max(result["peak"],float(np.linalg.norm(mesh.v,axis=2).max())),
                           error_after=float(abs((energy+mesh.book()[-1]+heat)/(.5*rms*rms)-1)))
@@ -188,11 +213,20 @@ def run(seed,rms,dt,allow=True,save=False):
 
 
 if __name__=="__main__":
+    if "--follow" in sys.argv:
+        for dt in (.0005,.00025,.000125):
+            for allow in (True,False):
+                print(json.dumps(run(12102,.2,dt,allow=allow,follow=True,
+                                     save=allow and dt==.00025)),flush=True)
+        sys.exit()
+    work = "--work" in sys.argv
     print(json.dumps(run(12101,0,.0005)),flush=True)
     for seed in range(12101,12105):
-        for rms in (.1,.2):
+        for rms in (.1,.15 if work else .2):
             for dt in ((.0005,.00025) if seed==12101 else (.0005,)):
-                result = run(seed,rms,dt,save=(seed,rms,dt)==(12101,.1,.0005))
+                result = run(seed,rms,dt,save=(seed,rms,dt)==(12101,.1,.0005),work=work)
                 print(json.dumps(result),flush=True)
                 if result["released"]:
-                    print(json.dumps(run(seed,rms,dt,allow=False)),flush=True)
+                    print(json.dumps(run(seed,rms,dt,allow=False,work=work)),flush=True)
+                    if work:
+                        print(json.dumps(run(seed,rms,dt)),flush=True)

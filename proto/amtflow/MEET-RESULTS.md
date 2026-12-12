@@ -1,0 +1,39 @@
+# A random impulse opened a measurable gap in the moving mesh
+
+**Engineering result, not AMT evidence.** [Protocol](MEET.md). The new 3D representation can separate initially coincident material points under computed forces. No crack location, shape of a particle, cavity pressure or turning point is specified. The mesh supplies the possible paths. The unvalidated rule gives separation permission at **zero fracture work** and keeps a permanent record of any past rate crossing. The signed tensile branch extends below zero pressure. These are significant changes from the source.
+
+## Forward experiment
+
+[Screen](shatter/receipts/meet.jsonl): 4,224 elements, 672 internal parent faces, fixed exterior. Undriven peak speed 4.89×10⁻¹⁵. None of four .1c rms starts opened by .25. Three of four .2c starts failed the speed gate immediately. The remaining seed 12102 reached the all-six tensile criterion at .0625; its first drift produced missing volume 6.49×10⁻⁸ of the box. The half-step repeat in the original protocol was for seed 12101, not this seed. No rate of occurrence follows from a single valid strong start.
+
+**Selected replay from zero strain**, [six histories](shatter/receipts/meet-follow.jsonl). Hold all but the first break intact for isolation. At t=.070:
+
+| dt | Release | Parent center | Missing volume | Max relative energy error, ppm |
+|---|---:|---:|---:|---:|
+| .0005 | .06250 | 774 | .0000167480 | 7.875 |
+| .00025 | .06225 | 774 | .0000177545 | 1.970 |
+| .000125 | .06225 | 774 | .0000177559 | .493 |
+
+All three tied controls retained volume within 2.3×10⁻¹⁶. Peak speed .98678c; this is a full-step parcel check, not a signal-speed bound. Time refinement at fixed mesh does not test lattice dependence. The negative pressure reached about −.394; it is **not** a valid nonnegative q input to the preprint.
+
+## Reverse checks on the same data
+
+On each of the eight moving samples I separately displaced each tip by ±10⁻⁷ along its outward rim normal, holding the others and the memory fixed. The energy derivative agreed with the stored Cauchy stress integrated against the virtual displacement gradient within 1.49×10⁻¹² absolute. The two outward forces at .070 were .00398 and .00335, both still opening the gap. These are **internal forces on the mesh nodes**, not prescribed surface pressures. No restoring equilibrium was observed in this interval.
+
+* [Geometric reconstruction](shatter/meet_witness.py) reads the moving coordinates without using the solver's trigger, forces or gap estimates. Identify the one duplicated material point and shared rim. The two tips and rim give a volume matching the missing volume to 10⁻¹² absolute. At the midpoint of the tips, for **each** tetrahedron find a separating plane and take the smallest clearance across elements. At t=.070 this admits an empty ball of radius .000569. [All eight sampled geometries](shatter/receipts/meet-witness.json) admit positive radii. These are floating-point checks, not interval proofs. This tests local emptiness, not global absence of overlap or persistence.
+* [Time samples](shatter/material_sample.py) preserve reference and current coordinates, element mass and connectivity, free seams, velocities, F, memory, Cauchy stress, pressure and rate. The pre-kick frame has q=1, zero slip and rotation. [Controlled channel histories](shatter/check_meet.py) passed PP signs, reciprocal diagonal, singular rejection and file round trip. They test the tensor reader, not a self-consistent field solution. Post-kick physical slip and Clebsch rotation are **unknown**, not zero. The pressure-ratio proxy is separate. No tensor stress feedback yet.
+* Next physical comparison: construct independent deformation histories with known Maxwell loading and unloading, compare principal stress and recoverable work to samples at naturally selected faces. Do not fit a threshold to 12102. A real bridge needs a finite fracture-energy law, spatial and orientation refinement, contact and remapping, and independent evidence for the material-to-AMT channel map. A pinned solid mesh with relaxing strain has no demonstrated long-time fluid limit. No literal glass transition, vortex birth or self-binding was tested.
+
+## Replay
+
+Run on a compute host from the shatter directory with NumPy and `OPENBLAS_NUM_THREADS=1`:
+
+```sh
+nice -n 15 python check_meet.py
+nice -n 15 python meet.py > screen.jsonl
+nice -n 15 python meet.py --work > work.jsonl
+nice -n 15 python meet.py --follow > follow.jsonl
+nice -n 15 python meet_witness.py > witness.json
+```
+
+[Driver](shatter/meet.py). `--follow` writes `meet-history.npz` (13 MB, local to cake in `~/ilk-lanes/amt-meet-follow/`), indexed by frame then quantity, overwriting the ordinary screen's sample. `--work` is the distinct virtual-force follow-up. The original screen predates expanded telemetry; the original reported normals are at release, while the replay measures current normals. Compare volume rather than these slightly different projections. `error` for an undriven sample is a placeholder because fractional error relative to zero is undefined.

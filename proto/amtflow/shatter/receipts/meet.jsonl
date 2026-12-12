@@ -1,0 +1,12 @@
+{"seed": 12101, "rms": 0, "dt": 0.0005, "allow": true, "peak": 4.886558075219334e-15, "error": 0.0, "released": 0, "time": 0.25, "heat": 0.0, "stop": "end"}
+{"seed": 12101, "rms": 0.1, "dt": 0.0005, "allow": true, "peak": 0.5824314592552687, "error": 8.812998163909569e-06, "released": 0, "time": 0.25, "heat": 4.941072681768636e-05, "stop": "end"}
+{"seed": 12101, "rms": 0.1, "dt": 0.00025, "allow": true, "peak": 0.5824302353891776, "error": 2.2031855622106633e-06, "released": 0, "time": 0.25, "heat": 4.941032772873729e-05, "stop": "end"}
+{"seed": 12101, "rms": 0.2, "dt": 0.0005, "allow": true, "peak": 1.1372521085360177, "error": 0.0, "released": 0, "time": 0.0, "heat": 0.0, "stop": "speed"}
+{"seed": 12101, "rms": 0.2, "dt": 0.00025, "allow": true, "peak": 1.1372521085360177, "error": 0.0, "released": 0, "time": 0.0, "heat": 0.0, "stop": "speed"}
+{"seed": 12102, "rms": 0.1, "dt": 0.0005, "allow": true, "peak": 0.4968562162126287, "error": 8.543280538120257e-06, "released": 0, "time": 0.25, "heat": 3.6685329624950956e-05, "stop": "end"}
+{"seed": 12102, "rms": 0.2, "dt": 0.0005, "allow": true, "peak": 0.986775785159273, "error": 7.048413458887737e-06, "released": 1, "time": 0.063, "heat": 7.508566871088478e-06, "trigger": 0.0625, "min_jump": 1.4288796124973902e-06, "max_jump": 1.431159326391329e-06, "gap": 6.494354387598378e-08, "stop": "separated"}
+{"seed": 12102, "rms": 0.2, "dt": 0.0005, "allow": false, "peak": 0.986775785159273, "error": 6.984336870408114e-06, "released": 0, "time": 0.063, "heat": 7.35348995899132e-06, "trigger": 0.0625, "stop": "tied", "gap": 2.220446049250313e-16, "error_after": 7.041129965079662e-06}
+{"seed": 12103, "rms": 0.1, "dt": 0.0005, "allow": true, "peak": 0.6832409519612588, "error": 1.0713411653373583e-05, "released": 0, "time": 0.25, "heat": 3.7580095285043964e-05, "stop": "end"}
+{"seed": 12103, "rms": 0.2, "dt": 0.0005, "allow": true, "peak": 1.1355644181182867, "error": 2.220446049250313e-16, "released": 0, "time": 0.0, "heat": 0.0, "stop": "speed"}
+{"seed": 12104, "rms": 0.1, "dt": 0.0005, "allow": true, "peak": 0.6018209032379598, "error": 9.089588320243536e-06, "released": 0, "time": 0.25, "heat": 4.054792703055607e-05, "stop": "end"}
+{"seed": 12104, "rms": 0.2, "dt": 0.0005, "allow": true, "peak": 1.2036418064759196, "error": 2.220446049250313e-16, "released": 0, "time": 0.0, "heat": 0.0, "stop": "speed"}
