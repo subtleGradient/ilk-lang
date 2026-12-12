@@ -246,8 +246,11 @@ def main():
             p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if data == module:
-            if p.returncode or subset_gate.audit_axioms(p.stdout, audited, subset):
-                raise RuntimeError(p.stdout[:3000])
+            if p.returncode:
+                raise RuntimeError(p.stdout[:5000])
+            findings = subset_gate.audit_axioms(p.stdout, audited, subset)
+            if findings:
+                raise RuntimeError(str(findings))
             audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume."))]
             print(p.stdout.strip())
         elif data == mutant:

@@ -149,7 +149,7 @@ def arena (k : Key) : IlkLean.Linux.Bytes :=
   [70,76,84,49,1,0,0,0,0,0,0,0,0,0,0,0,UInt8.ofNat (pick k).1.toNat] ++ List.replicate 15 0
 
 def input (mem : Mem) (k : Key) : Mem := fun x =>
-  if 65536 ≤ x ∧ x < 65568 then BitVec.ofNat 8 (Flight.byteAt (arena k) (x - 65536)) else mem x
+  if 65536 ≤ x ∧ x < 65568 then ((arena k).getD (x - 65536) 0).toBitVec else mem x
 
 theorem canonical (k : Key) :
     Flight.wellFormedArena (arena k) = true ∧ (arena k).length = 32 ∧
@@ -374,5 +374,84 @@ theorem positive (chunk : Word) : 0 < (normalized chunk).toNat := by
   | inr h =>
     simp only [normalized, ite_eq_right h]
     decide +kernel
+
+def bodyMem (mem : Mem) (k : Key) := row (input mem k)
+def scalarMem (mem : Mem) (k : Key) :=
+  moved (bodyMem mem k) (base + 2) (pick k).2.1 (pick k).2.2.1
+def scalarLog (k : Key) := rowLog ++ writes (base + 2) (pick k).2.2.1
+
+theorem arenaBytes (mem : Mem) (k : Key) : holds (bodyMem mem k) 65536 (arena k) := by
+  refine fun j hj => ?_
+  have len := (canonical k).2.1
+  have bound : j < 32 := len ▸ hj
+  have lt : 65536 + j < 65568 := Nat.add_lt_add_left bound 65536
+  have outside : ¬ (base.toNat ≤ 65536 + j ∧ 65536 + j < base.toNat + 2) := by
+    refine fun h => ?_
+    refine Nat.not_le_of_gt (Nat.lt_trans lt (by decide +kernel : 65568 < base.toNat)) h.1
+  have inside : 65536 ≤ 65536 + j ∧ 65536 + j < 65568 := ⟨Nat.le_add_right _ _, lt⟩
+  simp only [bodyMem, row, writeBytes, ite_eq_right outside, input, ite_eq_left inside,
+    Nat.add_sub_cancel_left]
+  refine rfl
+
+theorem tableBytes (mem : Mem) (k : Key) (tableOk : holds mem 288 litTable) :
+    holds (bodyMem mem k) 288 litTable := by
+  refine fun j hj => ?_
+  have len : litTable.length = 59 := rfl
+  have lo : base.toNat = 65632 := rfl
+  have outside : ¬ (base.toNat ≤ 288 + j ∧ 288 + j < base.toNat + 2) := by omega
+  have before : ¬ (65536 ≤ 288 + j ∧ 288 + j < 65568) := by omega
+  simp only [bodyMem, row, writeBytes, ite_eq_right outside, input, ite_eq_right before]
+  refine tableOk j hj
+
+def rootState (mem : Mem) (chunk : Word) (k : Key) :=
+  root (bodyMem mem k) 3 32 65568 0 0 base chunk
+
+theorem assembled (mem : Mem) (chunk : Word) (k : Key) :
+    { clean (state mem chunk 1 0) with
+      frames := [frame 389 (base + count k) (pick k).1 (.i32 1) (.i32 65552)
+        (.i32 0) (.i32 0) (.i32 0) (.i32 0) outer]
+      mem := moved mem (base + 2) (pick k).2.1 (pick k).2.2.1 } =
+    test (moved mem (base + 2) (pick k).2.1 (pick k).2.2.1) chunk k 389 [] := rfl
+
+theorem testState (mem : Mem) (chunk : Word) (k : Key) :
+    chunkTest (rootState mem chunk k) (base + 2) cap (.i32 0) (.i32 0) (.i32 0) k =
+    test (scalarMem mem k) chunk k 389 [] := by
+  have hit : (base + 2).toNat + 120 ≤ cap.toNat := by decide +kernel
+  have zero : loadedA (rootState mem chunk k).mem = 0 := rfl
+  have pos : base + 2 + (pick k).2.2.1 = base + count k := BitVec.add_assoc _ _ _
+  have r : ready (rootState mem chunk k) (base + 2) cap = state (bodyMem mem k) chunk 1 0 := by
+    refine Eq.trans (ite_eq_left hit) ?_
+    refine rfl
+  have bytes : (state (bodyMem mem k) chunk 1 0).mem = bodyMem mem k := rfl
+  simp only [chunkTest, joined, r, zero, pos, bytes, scalarMem]
+  refine assembled (bodyMem mem k) chunk k
+
+theorem traversal (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key)
+    (tableOk : holds mem 288 litTable) :
+    runGo (code m d) 109 (atLoop (state (bodyMem mem k) chunk 1 0) (base + 2) 0 scanLocals) rowLog =
+    runGo (code m d) 27 (test (scalarMem mem k) chunk k 389 []) (scalarLog k) := by
+  have ⟨_,len,tag,_⟩ := canonical k
+  have afterArena : 65536 + (arena k).length ≤ (base + 2).toNat := by
+    simp only [len]
+    decide +kernel
+  have h := (traverseRoot m prep beginFn address d (bodyMem mem k) 3 32 65568 0 0 base chunk
+    (base + 2) cap 0 (.i32 65552) (.i32 0) (.i32 0) (.i32 0) (.i32 0) 27 rowLog (arena k) k
+    (arenaBytes mem k) (Nat.le_of_eq len.symm) tag (tableBytes mem k tableOk)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) afterArena
+    (by decide +kernel) (by decide +kernel)).1
+  have hit : (base + 2).toNat + 120 ≤ cap.toNat := by decide +kernel
+  simp only [Next.binding, cost, ite_eq_left hit] at h
+  refine Eq.trans h ?_
+  refine congrArg (fun s => runGo (code m d) 27 s (scalarLog k)) (testState mem chunk k)
+
+theorem firstCall (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key)
+    (tableOk : holds mem 288 litTable) (pos : 0 < chunk.toNat) :
+    invoke (code m d) 5 [] (state (input mem k) chunk 0 0) 184 =
+    if (count k).toNat < chunk.toNat then
+      done (state (newline (scalarMem mem k) (base + count k)) chunk 2 1) (count k + 1)
+        (scalarLog k ++ [⟨(base + count k).toNat,1⟩])
+    else done (state (scalarMem mem k) chunk 1 1) (count k) (scalarLog k) := by
+  refine Eq.trans (scanRoot m d mem chunk k 145 pos) (Eq.trans (rowStart m d (input mem k) chunk 109)
+    (Eq.trans (traversal m d mem chunk k tableOk) (threshold m d (scalarMem mem k) chunk k (scalarLog k))))
 
 end Resume
