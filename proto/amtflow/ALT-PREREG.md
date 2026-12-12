@@ -151,3 +151,9 @@ The frozen text above has sha256 `f97b45ae…` (commit `50812bd`). Each amendmen
 1. **Step:** dt = min(0.25 min(dx, ξ)/c, dx²/(2πκ)).
 2. **Grid per ξ** (box, level 0 N; level 1 doubles N): ξ = 0.1: box 8, 512² (dx = ξ/6.4); ξ = 1: box 16, 256²; ξ = 10: box 16, 128². The flow scale (k₀ = 2π) is resolved by at least 8 points everywhere. "Two grids" means levels 0 and 1.
 3. **Precision:** evidence batches run in float32 on a GPU, with the global norm restored every frame and the largest correction logged (`normfix_max`). E2 (books) is judged on the float64 CPU reference (seed 0 of every cell at level 0, unchanged from §4.2). A float32 cell counts only if its seed-0 run agrees with the reference on the outcome class: broke or not; vortices formed or not; a vortex track of ≥ 30 or not.
+
+### A3 (2026-12-11), run 1, the B2 integrator
+
+**Seen:** B2 runs blew up to non-finite fields under velocity Verlet (ω_max·dt ≈ 20–40 with the ℓ²k⁴ term), and the crossing detector on the non-finite field exhausted memory on tosh (10 of our workers OOM-killed, nothing else) and probably hung cake. No B2 result was recorded. SG and B1 results already recorded are unaffected (their ω_max·dt ≈ 1.26 < 2).
+
+**Change:** B2 is integrated by Strang splitting with its linear operator k² + ℓ²k⁴ rotated exactly in Fourier space, kicks by −sin φ, and the sponge as exp(−η dt/2) half-steps. Smoke: stable at both grids for T = 400. Every run now stops at the first non-finite value, or when crossings exceed N/10, and is recorded as a blow-up. Remote runs are capped at 4 GB of address space per process.

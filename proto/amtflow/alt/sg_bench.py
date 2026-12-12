@@ -77,12 +77,32 @@ class Medium:
         return f
 
     def step(self, phi, v, t, a):
+        if self.ell:
+            return self.step_exp(phi, v, t, a)
         dt, eta = self.dt, self.eta
         vh = v + 0.5 * dt * (a - eta * v)
         phi = phi + dt * vh
         a = self.force(phi, t + dt)
         v = (vh + 0.5 * dt * a) / (1 + 0.5 * dt * eta)
         return phi, v, a
+
+    def step_exp(self, phi, v, t, a):
+        """amendment A3, B2 only: Strang splitting with the stiff linear part (k^2 + l^2 k^4) rotated exactly in Fourier space; kicks by
+        -sin phi (+ F) and the damping as exp(-eta dt/2) half-steps. Plain Verlet is unstable for B2 at these steps (omega_max dt >> 2)."""
+        dt = self.dt
+        if not hasattr(self, "_rot"):
+            Om = np.sqrt(-self.lin)
+            self._c, self._s = np.cos(Om * dt), np.where(Om > 0, np.sin(Om * dt) / np.where(Om > 0, Om, 1), dt)
+            self._ms = -Om * np.sin(Om * dt)
+            self._damp = np.exp(-0.5 * dt * self.eta)
+            self._rot = True
+        F = (lambda tt: self.F(tt) if self.F is not None else 0.0)
+        v = (v + 0.5 * dt * (-np.sin(phi) + F(t))) * self._damp
+        P, V = np.fft.rfft(phi), np.fft.rfft(v)
+        P, V = self._c * P + self._s * V, self._ms * P + self._c * V
+        phi, v = np.fft.irfft(P, n=self.N), np.fft.irfft(V, n=self.N)
+        v = v * self._damp + 0.5 * dt * (-np.sin(phi) + F(t + dt))
+        return phi, v, None
 
     def density(self, phi, v):
         fk = np.fft.rfft(phi)
@@ -272,7 +292,7 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
     nf = int(round(T_end / FDT))
     tracks, nxt = {}, 0
     prev = None
-    births = []
+    blew = None
     for f in range(nf + 1):
         if f:
             for _ in range(nsteps):
@@ -281,7 +301,13 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
                 absb += (med.sponge * vv).sum() * med.dx * med.dt
                 phi, v, a = med.step(phi, v, t, a)
                 t += med.dt; step += 1
+        if not np.isfinite(phi).all() or not np.isfinite(v).all():
+            blew = dict(t=t, why="non-finite field")
+            break
         pos, sg = crossings(phi, med.dx)
+        if pos.size > med.N // 10:
+            blew = dict(t=t, why=f"{pos.size} crossings")
+            break
         e = med.density(phi, v)
         ms = measure(phi, v, med, pos, sg, e)
         br = lumps(phi, v, med, pos, e)
@@ -342,8 +368,12 @@ def simulate(j, data=None, F=None, T_end=T, push_tag=None):
     # pair books: changes in (nk, nak) between frames
     dk = np.diff([fr_["nk"] for fr_ in frames]); dak = np.diff([fr_["nak"] for fr_ in frames])
     pair_ok = float(np.mean(dk == dak)) if dk.size else 1.0
+    if not frames:
+        frames = [dict(t=0.0, H=H0, nk=0, nak=0, net=0, nbr=0, br=[])]
     Hs = np.array([fr_["H"] for fr_ in frames])
-    out = dict(id=j["id"], recipe=rc["sha256"], medium=j["medium"], A=j["A"], seed=j["seed"], N=j["N"], dt=j["dt"], label=j["label"],
+    if blew is not None and w is not None:
+        w.event("blow-up", blew, t=t, step=step)
+    out = dict(blew=blew, id=j["id"], recipe=rc["sha256"], medium=j["medium"], A=j["A"], seed=j["seed"], N=j["N"], dt=j["dt"], label=j["label"],
                mirror=bool(j.get("mirror")), push=push_tag, gen=gen, H0=H0, dH_rel=float((Hs[-1] - H0) / H0), dH_max=float(np.abs(Hs - H0).max() / H0),
                lost_rel=float(diss / H0), absorbed_rel=float(absb / H0), books_rel=float(abs(Hs[-1] + diss + absb - H0) / H0),
                net_all_zero=bool(all(fr_["net"] == 0 for fr_ in frames)), pair_frac=pair_ok,
@@ -474,9 +504,13 @@ def waves(data):
 # ------------------------------------------------------------------------------------------------------------------- the table
 
 def table():
-    rows = []
+    rows, seen = [], set()
     for p in sorted(REC.glob("sg-*.jsonl")):
-        rows += [json.loads(l) for l in p.open() if l.strip()]
+        for l in p.open():
+            if l.strip():
+                r = json.loads(l)
+                if r["id"] not in seen:          # a recipe run on two hosts is the same run
+                    seen.add(r["id"]); rows.append(r)
     res = {}
     for med in MEDIA:
         for N, dt in GRIDS:
