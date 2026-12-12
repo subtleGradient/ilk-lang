@@ -104,3 +104,48 @@ One row per value the 1D code can take. Status as above. "Dead on paper": [SHATT
     - A: α_s from the pressure.
     - B: the whole speed against v_s. A plane has no distinguished swirl, so this is CA-5's reading (i).
 - **Mirror and determinism:** each run re-runs one sampling interval from a stored state and must match bit for bit, else it is void.
+
+**SA-2 (2026-12-12 12:36 EST, stage 2D, razors E1 and E3, after the independent review [REVIEW-ASTRA.md](REVIEW-ASTRA.md) and before any SA-2 evidence run).** It replaces SA-1's E3 rule and adds two declared factors; SA-1's engine, ensemble and other marks stand.
+
+**Seen when written:**
+- **SA-1's evidence runs** (seed 0) were started at 08:44 and stopped when the review arrived. The console showed a few progress lines, three with outcomes: A, G12 and G3 (offset ½) at l = 100, M 0.6 and 1.2, each "broke, calm, did not outlive". Their receipts are set aside unread in `shatter/receipts/superseded-e13-SA1/` on tosh and cake and count for nothing. **Seed 0 is retired.**
+- **The audit** [audit2d.py](shatter/audit2d.py) (`receipts/audit2d.json`): planted check runs only.
+- **The closure probe** [probe2d.py](shatter/probe2d.py) (`receipts/probe2d.json`): one generic opening, G4 at M = 1.2, l = 1, seed 0, under A and B and both cuts. Results:
+    - **Where the void opens:** at its peak, the P = 0 set covers 40 of the box's 64 (c t_r)² and holds 13 of its 64 units of mass, with no true vacuum.
+    - **Wall speed:** about 0.62c (0.45c for B with `cut = broken`).
+    - **What opens it:** the breaking test fired by itself on every birth cell, except B with `cut = any`, where clipping alone opened 8 % of them.
+    - **Books:** 93–98 % of the energy leaves unbooked by t = 30 l/c (shocks and numerics).
+
+**Faults found, and what changes:**
+
+1. **Replacement voids** (review): SA-1's E3 asked whether *a* void existed 10 τ_R after calm, so a void that closed and was replaced by another elsewhere passed.
+    - **Now a void outlives only as a lineage:** the voids present at calm (components of at least 4 cells) are followed every step through overlapping cells (`planar2d.Lineage`; a wall moves at most 0.4 cells a step).
+    - **The lineage outlives** if one of its components of at least 4 cells is left 10 τ_R after calm. It **dies** when no cell is left.
+    - **Splits, mergers with voids it did not descend from, and reopening in place after a death** are recorded. A reopening is never a pass.
+2. **Clipping** (review): the pressure cut-off acted in every cell, and a cell at P ≤ 0 was forced to count as broken, so a void could open with no breaking at all.
+    - **SHATTER-PLAN §5 puts the cut only "where the medium has shattered"**, so SA-1's closure was our deviation from the plan.
+    - **New declared factor `cut`:**
+        - `broken` (the plan's): unbroken medium carries tension on the same law, and a let-go cell stays let go until recompressed past the cut-off density, with the released tension energy booked;
+        - `any` (SA-1's), which reproduces the SA-1 code bit for bit.
+    - **Both are run and judged separately.** Neither is chosen by outcome. [SHATTER-CLOSURE.md](SHATTER-CLOSURE.md) §4 has the derivation.
+3. **What a void is** (the probe): SA-1's void, a connected set at P = 0, is mostly let-go medium, not an empty cavity (A3 relaxed). There are now **two readings**, each with its own E1 and E3, calm and lineage:
+    - `P0`, as SA-1;
+    - `vac`, let go and below 1 % of the cut-off density (the measure of the Rayleigh check).
+
+**Other rules, prospective:**
+- **Censored:** a reading whose window (calm + 10 τ_R) runs past the horizon is censored. That is neither a pass nor a kill.
+- **Void runs:** a run is void if its books **peak** above a 1 % gain at any sample, or its bit-for-bit replay is missing or fails. Blow-ups are exempt: they are recorded as blow-ups.
+- **Ineligible:** a variant with no eligible run is undecided, not killed.
+- **Calm,** per reading: under 1e-3 of the cells outside that reading's voids (and 2 cells around them) are under breaking load.
+- **Verdicts:** per (variant, cut, reading).
+- **Seeds:**
+    - **block 1 (seed 1)** is the first pass;
+    - an E3 kill stands only if seed 2 and 256 cells agree;
+    - seed 0 is not used again.
+- **Ensemble, horizon, marks and engine:** as SA-1. Per seed: 2 variants × 2 cuts × 230 cells = 920 runs.
+- **Unbooked loss:** reported beside each verdict with its parts:
+    - shock and numerical loss is `books`;
+    - relaxation and breaking is `lost`;
+    - floor work is `floor_mass`.
+- **The audit's open items** (matched refinements of one marginal and one negative case, cadence and limiter; the local energy at stake) are done after this pass on the cases it produces, and **can only make a verdict undecided, never flip it**.
+

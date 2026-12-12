@@ -1,0 +1,166 @@
+{
+ "lineage: a void replaced by another elsewhere is dead (the SA-1 rule, 'a void exists at the end', said outlived)": {
+  "ok": true,
+  "sa1_rule_said": true
+ },
+ "lineage: a void crossing the periodic edge three times is alive and one piece": {
+  "ok": true
+ },
+ "lineage: a void that splits is alive, with 2 pieces counted": {
+  "ok": true
+ },
+ "lineage: a void swallowing one it did not descend from is alive, with 1 merger counted": {
+  "ok": true
+ },
+ "lineage: a void that closes for one step and reopens in place is dead": {
+  "ok": true
+ },
+ "lineage: a void shrunk below 4 cells is not alive (unresolved debris)": {
+  "ok": true
+ },
+ "razors2d: a void replaced at t = 5 by another elsewhere does not outlive (both readings)": {
+  "ok": true,
+  "calm": 0.5,
+  "died": 5.099999999999996,
+  "reopened": false
+ },
+ "razors2d: the same void throughout outlives": {
+  "ok": true
+ },
+ "razors2d: a void first calm at t = 95 of 100, window 17.7: censored, neither outlived nor dead": {
+  "ok": true,
+  "calm": 95.49999999999821
+ },
+ "razors2d: a void closing at t = 5 and opening again in place: did not outlive, reopening flagged": {
+  "ok": true
+ },
+ "razors2d: a blow-up is recorded as one, with no replay": {
+  "ok": true
+ },
+ "verdicts: all rows ineligible -> undecided, not killed": {
+  "ok": true
+ },
+ "verdicts: a run without its bit-for-bit replay is void": {
+  "ok": true
+ },
+ "verdicts: a peak gain in the books above 1 % voids the run even if the end is clean": {
+  "ok": true
+ },
+ "verdicts: a censored run is neither a pass nor a kill": {
+  "ok": true
+ },
+ "solver: four ideal hollow vortices drifting half the box at 0.3 c (two cross the edge) are followed, none lost, none merged": {
+  "ok": true,
+  "N": 128,
+  "cells0": 720,
+  "cells_end": 416,
+  "pieces": 4
+ },
+ "solver: an empty cylinder that collapses (Rayleigh) is dead; reopening in place after it is recorded": {
+  "ok": true,
+  "died": 1.0298869064322582,
+  "voids_after": []
+ },
+ "cut = broken, breaking off: middle density of the rarefaction converges to the exact 0.5102 (below the cut 0.6065), in tension, no void, books do not gain": {
+  "ok": true,
+  "rows": [
+   {
+    "rho_mid": 0.5099365976482193,
+    "p_min": -0.1748345057465197,
+    "void": 0.0,
+    "tension": 0.34375,
+    "lost": 0.0,
+    "books_peak": 0.0,
+    "broken": 0.0
+   },
+   {
+    "rho_mid": 0.5100986979926193,
+    "p_min": -0.17349977958877227,
+    "void": 0.0,
+    "tension": 0.375,
+    "lost": 0.0,
+    "books_peak": 0.0,
+    "broken": 0.0
+   },
+   {
+    "rho_mid": 0.5101605593554616,
+    "p_min": -0.1732955666525109,
+    "void": 0.0,
+    "tension": 0.375,
+    "lost": 0.0,
+    "books_peak": 0.0,
+    "broken": 0.0
+   }
+  ]
+ },
+ "cut = any, breaking off: the same flow opens a void with no breaking test at all (the fault the review names)": {
+  "ok": true,
+  "rows": [
+   {
+    "rho_mid": 0.06225332039786912,
+    "p_min": 0.0,
+    "void": 0.25,
+    "tension": 0.0,
+    "lost": 0.0,
+    "books_peak": 0.0,
+    "broken": 0.25
+   },
+   {
+    "rho_mid": 0.00567349237937798,
+    "p_min": 0.0,
+    "void": 0.25,
+    "tension": 0.0,
+    "lost": 0.0,
+    "books_peak": 0.0,
+    "broken": 0.25
+   },
+   {
+    "rho_mid": 5.979689067944239e-05,
+    "p_min": 0.0,
+    "void": 0.1171875,
+    "tension": 0.0,
+    "lost": 0.0,
+    "books_peak": 0.0,
+    "broken": 0.1171875
+   }
+  ]
+ },
+ "base A, his state test: the medium breaks a hair above the cut-off (P = alpha^2 P_c/De^2) and opens a void under either cut; books do not gain": {
+  "ok": true,
+  "rows": {
+   "any": {
+    "rho_mid": 5.659345390460463e-05,
+    "p_min": 0.0,
+    "void": 0.109375,
+    "tension": 0.0,
+    "lost": 0.044869700459111206,
+    "books_peak": 0.0,
+    "broken": 0.1484375
+   },
+   "broken": {
+    "rho_mid": 4.1687304843001566e-05,
+    "p_min": 0.0,
+    "void": 0.0703125,
+    "tension": 0.0,
+    "lost": 0.04589846228265867,
+    "books_peak": 0.0,
+    "broken": 0.0703125
+   }
+  }
+ },
+ "base B: a uniform drift at 1.05 v_s, no strain, breaks every cell; at 0.95 v_s none (B has a preferred frame)": {
+  "ok": true,
+  "broken_fraction": {
+   "0.95 v_s": 0.0,
+   "1.05 v_s": 1.0
+  }
+ },
+ "readings: just after a rarefaction lets go, P = 0 holds medium (pressure-free, rho < cut-off) that is not yet vacuum": {
+  "ok": true,
+  "P0_cells": 256,
+  "vacuum_cells": 0
+ },
+ "readings: an empty cylinder is a void under both": {
+  "ok": true
+ }
+}
