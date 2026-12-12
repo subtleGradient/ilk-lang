@@ -8,10 +8,11 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "3d2259eec76927b1dcf949cf321f93de255e232da98030af4e1a0def7e490195",
+    "proto/flight.ilk/ref/wasm/prove.py": "da1280cb044fba14b486ff07490a98bffda1dddd55f038a96ef257be01184b11",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "466ccb4514bb1c55e041228a868613f9179aae33cd2dffda7dbd50ad3bb4b167",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
+    "proto/flight.ilk/ref/wasm/Flat.lean": "3fa6ab491d4e576b5c941e2395810c41df29c728743820c3dc6328ccb464e632",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -123,8 +124,36 @@
     "'Resume.tailPiece' depends on axioms: [propext]",
     "'Resume.fullPiece' depends on axioms: [propext, Quot.sound]",
     "'Resume.collect' depends on axioms: [propext, Quot.sound]",
-    "'Resume.stream' depends on axioms: [propext, Quot.sound]"
+    "'Resume.stream' depends on axioms: [propext, Quot.sound]",
+    "'Flat.quiet' depends on axioms: [propext, Quot.sound]",
+    "'Flat.chain' depends on axioms: [propext, Quot.sound]",
+    "'Flat.single' depends on axioms: [propext, Quot.sound]",
+    "'Flat.save' depends on axioms: [propext, Quot.sound]",
+    "'Flat.restart' depends on axioms: [propext, Quot.sound]",
+    "'Flat.cut' depends on axioms: [propext, Quot.sound]",
+    "'Flat.subtract' depends on axioms: [propext, Quot.sound]",
+    "'Flat.decrement' depends on axioms: [propext, Quot.sound]",
+    "'Flat.counterRead' depends on axioms: [propext, Quot.sound]"
   ],
+  "array_mutant": {
+    "sha256": "89aec67f009e83c245c7ab1ea6fd20be51064ca360f58828fe3b96f7413ba2eb",
+    "offset": 1206,
+    "edit": "remaining sub -> add",
+    "chunk": 7,
+    "node": [
+      [
+        "0:[null",
+        ",true]\n",
+        ""
+      ],
+      [
+        "0:[null",
+        ",true\n",
+        ""
+      ]
+    ],
+    "rejected": "Flat.subtract"
+  },
   "resume_mutant": {
     "sha256": "05eb5dd31ef53683e2112a0b62f7495bbdc3484301746e322aed738f927dda7f",
     "offset": 1269,
