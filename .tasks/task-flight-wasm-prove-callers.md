@@ -75,3 +75,20 @@ then composes these against the package laws and checks freshness and rejection 
   The symbolic limit was not allocated. No trusted-base change or general encoder verdict.
 - Remaining: nested traversal and object keys, text scanning, escaping, hex and number
   formatting, and integration with the [encoder proof](task-flight-wasm-prove.md).
+
+### Checked string segments and examples — 2026-12-12
+
+- From `ae32238`, `5cab47f` and `e4677b9` check decoded `$quote` against `Flight.quote`,
+  including all single ASCII bytes and all first backslash lanes. Lean rejects a changed
+  escape byte and a SIMD threshold change that preserves bytes but changes the footprint.
+- `3f504bf` composes `Flat.stringReserve` through short root dispatch; `1adffc3` brings
+  the exported `Flight.encode` examples to four, including a shared key/value slice.
+  `f7ddf13` proves the opening store, signed cutover and speculative vector store.
+  See [domains and limits](../proto/flight.ilk/impl/wasm/README.md#checked-string-segments-and-examples).
+- [Replay on tosh](../proto/flight.ilk/ref/results/wasm-lit.json): `wasm:ede65051cdc2c112`,
+  182 audited theorems, only `propext` and `Quot.sound`, six Lean controls, 48 Node
+  string streams and one additional Node-only text threshold control. No trusted-base
+  change or encoder label.
+- Next: prove first flagged lane and scalar consumption against the draft laws, then
+  induct over the remaining WTF-8 slice with speculative writes and cursor bounds.
+  General text rows, nested traversal, hex, numbers and resumption remain open.
