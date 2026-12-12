@@ -872,3 +872,10 @@ def traceReduction : Prop :=
     prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
     kernelOk (ls ++ [ep,tm]) tr = true ∧ (∀ f, Wire ls ep tm tr f) ∧
     follows 43000 exact ls ep tm [] tr = wakes ls ep tm [] tr
+
+-- Wake accounting
+def exactLoop : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ follows 43000 exact ls ep tm [] tr = true ∧
+      (∀ f, Wire ls ep tm tr f) ∧ AtMostN 43000 ls ep tm tr

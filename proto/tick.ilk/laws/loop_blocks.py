@@ -11,6 +11,7 @@ import loop_index
 import loop_route
 import loop_state
 import loop_trace
+import loop_wake
 
 PROOF = PKG / "impl/aarch64/loop.ilk.lean"
 MARK = "-- Generated below by laws/loop_blocks.py."
@@ -295,6 +296,10 @@ def proof(words):
     out.append((PKG / "laws/loop_close.lean").read_text().rstrip())
     out.extend(loop_trace.order_rows(words, a64_insts.decode))
     out.append((PKG / "laws/loop_follow.lean").read_text().rstrip())
+    out.append("\n-- Wake accounting")
+    out.append((PKG / "laws/loop_wake.lean").read_text().rstrip())
+    out.extend(loop_wake.generate(words, a64_insts.decode))
+    out.append((PKG / "laws/loop_exact.lean").read_text().rstrip())
     out.append("")
     return "\n".join(out)
 
