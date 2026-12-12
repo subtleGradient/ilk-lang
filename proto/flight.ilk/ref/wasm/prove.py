@@ -378,6 +378,9 @@ def quote_controls(original, quoting, subset):
         ("block16", "(i32.ge_s (i32.sub (local.get $end) (local.get $src)) (i32.const 16))",
          "16", "17", "check (List.replicate 16 65) false "
          "((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900"),
+        ("lastLane", "(i32.ctz (local.get $m))", "ctz", "clz",
+         "check (List.replicate 15 65 ++ [34]) false [(0,2),(1,16),(17,1)] 160 "
+         "([34] ++ List.replicate 15 65 ++ [34,34])"),
     ]
     results = []
     for name, old, a, b, observation in cases:
@@ -388,7 +391,8 @@ def quote_controls(original, quoting, subset):
         start, code = callers(data)["quote"]
         if not start <= off < start + len(code):
             raise ValueError("expected one changed byte in quote")
-        witness, = (line for line in quoting.splitlines() if line.startswith(f"theorem {name} "))
+        witness, = re.findall(rf"^theorem {name} .*? := by decide \+kernel$", quoting, re.M | re.S)
+        witness = " ".join(witness.split())
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
                + f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                + f"def quoteBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
@@ -562,7 +566,9 @@ def main():
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
-                          "short root dispatch through quote entry; finite quote and string/key stream witnesses; "
+                          "short root dispatch through quote entry; internal ASCII quote through return, "
+                          "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
+                          "and confined stores; finite WTF-8 and string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
@@ -581,7 +587,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape and SIMD threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold and ctz mutants.")
 
 
 if __name__ == "__main__":

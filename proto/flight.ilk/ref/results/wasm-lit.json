@@ -8,7 +8,7 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "e272851aaa8b0af16cba51274bd99db327039ff95ed8f9a8f75f1d4abc2ac989",
+    "proto/flight.ilk/ref/wasm/prove.py": "f81a241ebf6e62c6cd9b560a0714a66c960832f208a12a45fce0fc59068bab7e",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "13ea650f3bcf059557c57570b15c9e74d976559ea696c94cec71ddc836b614fc",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
@@ -17,8 +17,8 @@
     "proto/flight.ilk/ref/wasm/Quote.lean": "386ed96a90f602f5ee7ddcc726e63cea06a9f34534461fb6b0f13c011d962b6f",
     "proto/flight.ilk/ref/wasm/Scan.lean": "3fe3fe34e3bb9c89a9169227e8f0b60e8cafddaca919441f5618abfa90c4788f",
     "proto/flight.ilk/ref/wasm/Window.lean": "284793fe40309791aa4ff80a02cad488a70f908a94513028b16d46b3bdaf617b",
-    "proto/flight.ilk/ref/wasm/Scalar.lean": "53c42d3148709814cd2bd6ac819885852a5201259541bdbb00938397e6e9df4b",
-    "proto/flight.ilk/ref/wasm/Loop.lean": "16d3c01c33402b0c5f58e8cc54c9ee36ae289983c1238fd7ea23ac0c337e224f",
+    "proto/flight.ilk/ref/wasm/Scalar.lean": "4247252ed3ea0efd62474c11adc39f0926c7411936d6d8000555079a0dec9b7c",
+    "proto/flight.ilk/ref/wasm/Loop.lean": "346ca5583fb32fd341f93a3452c426805164bde416ac3ca515a9bf462dd38ee5",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -26,7 +26,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; short root dispatch through quote entry; finite quote and string/key stream witnesses; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; short root dispatch through quote entry; internal ASCII quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; finite WTF-8 and string/key stream witnesses; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -271,6 +271,9 @@
     "'Quote.fetchByte' depends on axioms: [propext, Quot.sound]",
     "'Quote.plainByte' depends on axioms: [propext, Quot.sound]",
     "'Quote.escapePair' depends on axioms: [propext, Quot.sound]",
+    "'Quote.digitRead' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexKeep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexPath' depends on axioms: [propext, Quot.sound]",
     "'Quote.agreement' depends on axioms: [propext, Quot.sound]",
     "'Quote.consBody' depends on axioms: [propext]",
     "'Quote.prefixBody' depends on axioms: [propext, Quot.sound]",
@@ -279,6 +282,10 @@
     "'Quote.scalarPath' depends on axioms: [propext, Quot.sound]",
     "'Quote.scalarSpan' depends on axioms: [propext, Quot.sound]",
     "'Quote.oneStore' depends on axioms: [propext]",
+    "'Quote.shortMore' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexAgreement' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexWritten' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexCovers' depends on axioms: [propext, Quot.sound]",
     "'Quote.scalarMore' depends on axioms: [propext, Quot.sound]",
     "'Quote.scalarDone' depends on axioms: [propext, Quot.sound]",
     "'Quote.route' depends on axioms: [propext, Quot.sound]",
@@ -286,7 +293,7 @@
     "'Quote.loopRun' depends on axioms: [propext, Quot.sound]",
     "'Quote.header' depends on axioms: [propext, Quot.sound]",
     "'Quote.endLoop' depends on axioms: [propext, Quot.sound]",
-    "'Quote.quoteSimple' depends on axioms: [propext, Quot.sound]"
+    "'Quote.quoteAscii' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {
@@ -302,6 +309,13 @@
       "edit": "16 -> 17",
       "observed": "check (List.replicate 16 65) false ((0,2) :: (List.range 17).map (fun j => (j+1,1))) 900",
       "rejected": "Quote.block16"
+    },
+    {
+      "sha256": "9c8b6e844396eb84665cfbf7d9c3dcb4a508506118b043180f5887429b732897",
+      "offset": 1901,
+      "edit": "ctz -> clz",
+      "observed": "check (List.replicate 15 65 ++ [34]) false [(0,2),(1,16),(17,1)] 160 ([34] ++ List.replicate 15 65 ++ [34,34])",
+      "rejected": "Quote.lastLane"
     }
   ],
   "string_node_cases": {

@@ -2,7 +2,7 @@ namespace Quote
 open IlkLean.Wasm Lit Next Flat
 
 def simple (c : Nat) := c < 128 ∧ codeAt c ≠ 117
-def Simple (a : Row) := ∀ j, j < a.length → simple (Flight.byteAt a j)
+def Ascii (a : Row) := ∀ j, j < a.length → Flight.byteAt a j < 128
 def body (a : Row) := Flight.concatMap Flight.escapeCp (Flight.cps a)
 def width (c : Nat) : Word := if codeAt c = 0 then 1 else 2
 def payload (c : Nat) := if codeAt c = 0 then byte c else pair (codeAt c)
@@ -22,23 +22,23 @@ theorem consBody (x : UInt8) (xs : Row) (h : x.toNat < 128) :
     body (x :: xs) = Flight.escapeCp x.toNat ++ body xs := by
   simp only [body,Flight.cps,List.length_cons,Flight.points,ite_eq_left h,Flight.concatMap]
 
-theorem prefixBody (a : Row) (k : Nat) (valid : Simple a) (bound : k ≤ a.length)
+theorem prefixBody (a : Row) (k : Nat) (valid : Ascii a) (bound : k ≤ a.length)
     (clear : ∀ j, j < k → special (Flight.byteAt a j) = false) :
     body a = a.take k ++ body (a.drop k) := by
-  refine Nat.rec (motive := fun i => ∀ b : Row, Simple b → i ≤ b.length →
+  refine Nat.rec (motive := fun i => ∀ b : Row, Ascii b → i ≤ b.length →
     (∀ j, j < i → special (Flight.byteAt b j) = false) →
     body b = b.take i ++ body (b.drop i)) (fun _ _ _ _ => rfl) ?_ k a valid bound clear
   refine fun i ih b ok enough good => ?_
   cases b with
   | nil => simp only [List.length_nil] at enough; omega
   | cons x xs =>
-    have h : x.toNat < 128 := (ok 0 (Nat.succ_pos _)).1
+    have h : x.toNat < 128 := ok 0 (Nat.succ_pos _)
     have cast : x.toNat.toUInt8 = x := by
       refine UInt8.toNat_inj.mp ?_
       refine Nat.mod_eq_of_lt x.toBitVec.isLt
     have e : Flight.escapeCp x.toNat = [x] :=
       Eq.trans ((agreement ⟨x.toNat,h⟩).1 (good 0 (Nat.succ_pos _))) (congrArg (fun y => [y]) cast)
-    have tail : Simple xs := by
+    have tail : Ascii xs := by
       refine fun j hj => ?_
       refine ok (j+1) (Nat.succ_lt_succ hj)
     have rest := ih xs tail (Nat.le_of_succ_le_succ enough)
@@ -48,7 +48,7 @@ theorem prefixBody (a : Row) (k : Nat) (valid : Simple a) (bound : k ≤ a.lengt
 
 def Ready (s : State) (dst src stop : Word) (a : Row) :=
   Window s.pages dst src stop a.length ∧ 512 ≤ dst.toNat ∧ tables s.mem ∧
-  holds s.mem src.toNat a ∧ Simple a
+  holds s.mem src.toNat a ∧ Ascii a
 
 theorem residual (s u : State) (dst src stop d p : Word) (a : Row) (k width : Nat)
     (ready : Ready s dst src stop a) (post : Window u.pages d p stop (a.length-k))
@@ -173,16 +173,15 @@ def IH (bound : Nat) := ∀ (s : State) (dst src stop : Word) (t : Tail) (v : Ve
     (a : Row) (loop : Bool), rank a loop < bound → Ready s dst src stop a →
     Run s dst stop a (loopState s dst src stop t v (if loop then 15 else 69))
 
-theorem scalarMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
+theorem shortMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
     (x : UInt8) (xs : Row) (ready : Ready s dst src stop (x::xs))
-    (ih : IH (rank (x::xs) false)) :
+    (ih : IH (rank (x::xs) false)) (ok : simple x.toNat) :
     Run s dst stop (x::xs) (loopState s dst src stop t v 69) :=
   let c := x.toNat
   let u := put s dst (width c).toNat (payload c).toNat
   by
-    have ⟨w,base,tab,read,valid⟩ := ready
+    have ⟨w,base,tab,read,_⟩ := ready
     have ⟨len,sep,_,room,_⟩ := w
-    have ok : simple c := valid 0 (Nat.succ_pos _)
     have val : (s.mem src.toNat).toNat = c := read 0 (Nat.succ_pos _)
     have one : (1 : Word).toNat = 1 := rfl
     have bound : 1 ≤ (width c).toNat ∧ (width c).toNat ≤ 2 := by
@@ -202,6 +201,93 @@ theorem scalarMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
     refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span (consBody x xs ok.1)
       (by simp only [List.length_cons]; omega) (by simp only [List.length_cons]; omega)
       (by omega) keep (oneStore _ _) tail
+
+def hexByte (c : Word) (i : Nat) :=
+  if i = 5 then (digit (loNibble c)).toNat % 256
+  else if i = 4 then (digit (hiNibble c)).toNat % 256
+  else 808482140 / 2^(8*i) % 256
+
+theorem hexAgreement : ∀ j : Fin 128, codeAt j.val = 117 →
+    let c := byte j.val
+    direct c 117 = 0 ∧ (hiNibble c).toNat < 16 ∧ (loNibble c).toNat < 16 ∧
+    (Flight.escapeCp j.val).length = 6 ∧
+    ∀ i : Fin 6, hexByte c i.val = Flight.byteAt (Flight.escapeCp j.val) i.val := by decide +kernel
+
+theorem hexWritten (mem : Mem) (a : Nat) (c : Word) (j : Nat) (lt : j < 6) :
+    (hexOut mem a c (a+j)).toNat = hexByte c j := by
+  cases Decidable.em (j = 5) with
+  | inl h =>
+    cases h
+    have inside : a+5 ≤ a+5 ∧ a+5 < a+5+1 := by and_intros <;> omega
+    simp only [hexOut,writeBytes,ite_eq_left inside,Nat.sub_self,hexByte,ite_true,
+      Nat.mul_zero,Nat.pow_zero,Nat.div_one]
+    refine rfl
+  | inr no =>
+    have keep := storeFrame (hexHigh mem a c) (a+5) 1 (digit (loNibble c)).toNat (a+j)
+      (Or.inl (by omega))
+    simp only [hexOut,keep,hexByte,ite_eq_right no]
+    cases Decidable.em (j = 4) with
+    | inl h =>
+      cases h
+      have inside : a+4 ≤ a+4 ∧ a+4 < a+4+1 := by and_intros <;> omega
+      simp only [hexHigh,writeBytes,ite_eq_left inside,Nat.sub_self,ite_true,
+        Nat.mul_zero,Nat.pow_zero,Nat.div_one]
+      refine rfl
+    | inr low =>
+      have freeze := storeFrame (hexHead mem a) (a+4) 1 (digit (hiNibble c)).toNat (a+j)
+        (Or.inl (by omega))
+      have inHead : a ≤ a+j ∧ a+j < a+4 := by and_intros <;> omega
+      simp only [hexHigh,freeze,ite_eq_right low]
+      simp only [hexHead,writeBytes,ite_eq_left inHead,Nat.add_sub_cancel_left]
+      refine rfl
+
+theorem hexCovers (a : Nat) : Covers a 6 (hexLog a) := by
+  refine fun w h => ?_
+  simp only [hexLog,List.mem_cons,List.not_mem_nil,or_false] at h
+  cases h with
+  | inl e => cases e; and_intros <;> simp <;> omega
+  | inr e =>
+    cases e with
+    | inl e => cases e; and_intros <;> simp <;> omega
+    | inr e => cases e; and_intros <;> simp <;> omega
+
+theorem scalarMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
+    (x : UInt8) (xs : Row) (ready : Ready s dst src stop (x::xs))
+    (ih : IH (rank (x::xs) false)) :
+    Run s dst stop (x::xs) (loopState s dst src stop t v 69) :=
+  let c := byte x.toNat
+  let u := { s with mem := hexOut s.mem dst.toNat c }
+  by
+    have ⟨w,base,tab,read,valid⟩ := ready
+    have small : x.toNat < 128 := valid 0 (Nat.succ_pos _)
+    cases Decidable.em (codeAt x.toNat = 117) with
+    | inr no => refine shortMore s dst src stop t v x xs ready ih ⟨small,no⟩
+    | inl yes =>
+      have facts : direct c 117 = 0 ∧ (hiNibble c).toNat < 16 ∧ (loNibble c).toNat < 16 ∧
+          (Flight.escapeCp x.toNat).length = 6 ∧
+          ∀ i : Fin 6, hexByte c i.val = Flight.byteAt (Flight.escapeCp x.toNat) i.val :=
+        hexAgreement ⟨x.toNat,small⟩ yes
+      have ⟨len,sep,_,room,_⟩ := w
+      simp only [List.length_cons] at len room
+      have val : (s.mem src.toNat).toNat = x.toNat := read 0 (Nat.succ_pos _)
+      have load := fetchByte s dst src stop t v x.toNat (by omega) (by omega) (by omega) tab val small
+      have test : direct (byte x.toNat) 117 = 0 := facts.1
+      simp only [yes,test] at load
+      have path := chain load (hexPath s dst src stop t v c facts.2.1 facts.2.2.1 base tab (by omega))
+      have six : (6 : Word).toNat = 6 := rfl
+      have ⟨post,d,p⟩ := slide _ _ _ _ (x::xs).length 1 6 w (Nat.succ_le_succ (Nat.zero_le _)) (by decide)
+      have keep := (hexKeep s.mem dst.toNat c base tab).2.2
+      have r : Ready u (dst+6) (src+1) stop xs :=
+        residual s u dst src stop _ _ (x::xs) 1 _ ready post (by omega) p keep
+      have tail := ih u (dst+6) (src+1) stop (current t c 117) v xs true
+        (by simp only [rank,List.length_cons,Bool.false_eq_true,ite_true,ite_false]; omega) r
+      have span : Span u.mem dst.toNat (dst+6).toNat (Flight.escapeCp x.toNat) := by
+        have length : (Flight.escapeCp x.toNat).length = 6 := facts.2.2.2.1
+        refine ⟨by omega,fun j h => ?_⟩
+        refine Eq.trans (hexWritten s.mem dst.toNat c j (by omega)) (facts.2.2.2.2 ⟨j,by omega⟩)
+      refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span (consBody x xs small)
+        (by simp only [List.length_cons]; omega) (by simp only [List.length_cons]; omega)
+        (by omega) keep (hexCovers _) tail
 
 theorem scalarDone (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
     (w : Window s.pages dst src stop 0) :
@@ -388,9 +474,9 @@ def Quoted (s : State) (dst : Word) (expected : Row) (start : State) :=
     Span mem dst.toNat q.toNat expected ∧
     FrameOK s.mem mem dst.toNat expected.length ∧ Covers dst.toNat expected.length log
 
-theorem quoteSimple (s : State) (dst src len : Word) (a : Row) (b : Bool)
+theorem quoteAscii (s : State) (dst src len : Word) (a : Row) (b : Bool)
     (caller : s.frames ≠ []) (table : tables s.mem) (base : 512 ≤ dst.toNat)
-    (input : holds s.mem src.toNat a) (size : len.toNat = a.length) (valid : Simple a)
+    (input : holds s.mem src.toNat a) (size : len.toNat = a.length) (valid : Ascii a)
     (before : src.toNat+len.toNat ≤ dst.toNat)
     (reserved : dst.toNat+len.toNat*6+120 ≤ s.pages*65536) (max : s.pages ≤ 65536) :
     Quoted s dst (Flight.quote (if b then 36::a else a))
