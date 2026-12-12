@@ -33,7 +33,9 @@ Document the label and its scope before using it on the server.
   refutations of changed laws.
 - [Regenerated proof controls](../proto/tick.ilk/laws/loop_mutant.py) run past
   the pin check. Cake rejected the reachable self-branch at 137 in `descent137`
-  and `waitArgs_proof`.
+  and `waitArgs_proof`. Tosh rejected word 318 (`aa1003e0` → `17ffff4b`,
+  wait again instead of closing the slow client) in exactly `chunkPath_proof`,
+  `closeTickArgs_proof`, `line318`, `sweep318` and `visit318`.
 - **Trust boundary:** [the checker profile](../ilk/labels.toml) fixes the pairing
   of the ELF, listing, generated contract and Lean model. The checker and local
   ledger are trusted for provenance. The proof hash now covers [labels.py](../ilk/labels.py)
