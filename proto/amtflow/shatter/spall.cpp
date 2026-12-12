@@ -4,6 +4,8 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <numeric>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -26,17 +28,25 @@ double envelope(double x, int n) {
 }
 
 // u_i at nodes, e_i and z_i in the link from i to i+1.
-void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *trace, int duration=100) {
+void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *trace,
+         int duration=100, int parallel=0) {
     const double dt = 1./sub, decay = std::exp(-dt*s);
     std::vector<double> e(n), z(n,E), u(n), force(n);
     double mean = 0;
     for (int i=0; i<n; ++i) {
         double x = i-offset;
         e[i] = A*(L*envelope(x+.5-n/4,n) + R*envelope(x+.5-3*n/4,n));
-        u[i] = A*(-L*envelope(x-n/4,n) + R*envelope(x-3*n/4,n));
+        u[i] = A*(-L*envelope(x-n/4,n) + (parallel ? -R : R)*envelope(x-3*n/4,n));
         mean += e[i]/n;
     }
     for (double &v:e) v += E-mean;
+    if (parallel==2) {
+        auto norm2 = [&]() {return std::inner_product(u.begin(),u.end(),u.begin(),0.);};
+        double before=norm2(), drift=std::accumulate(u.begin(),u.end(),0.)/n;
+        for (double &v:u) v-=drift;
+        double scale = std::sqrt(before/norm2());
+        for (double &v:u) v*=scale;
+    }
     std::printf("%d,%.3g,%.3g,%.3g,%d,%d,%d,",n,E,A,offset,sub,L,R);
     if (*std::max_element(e.begin(),e.end()) >= s) {
         std::puts("inadmissible,,,,,,,,,,,,");
@@ -148,8 +158,16 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
 }
 
 int main(int argc,char **argv) {
+    bool matched = argc==2 && std::string_view(argv[1])=="matched";
+    if (matched) std::printf("recipe,");
     std::printf("N,E,A,offset,sub,L,R,status,birth_N,link,max_count,max_gap,late_link,min,mean,max,kinetic_frac,book_error,dp,energy0%s\n",argc==10?",end_N,bound,energy_end":"");
-    if (argc==1) {
+    if (matched) {
+        const char *names[]={"collide","parallel","parallel_zero_momentum","no_preload"};
+        for (double pos:{.17,.39,.71}) for (int i=0;i<4;++i) {
+            std::printf("%s,",names[i]);
+            run(64, i==3 ? 0 : .02, .045, pos, 32, 1, 1, nullptr, 100, i==3 ? 0 : i);
+        }
+    } else if (argc==1) {
         for (int n:{64,128}) for(double e:{0.,.02,.04}) for(double a:{.03,.045,.06})
             run(n,e,a,.25,16,1,1,nullptr);
     } else if (argc>=8 && argc<=10) {
