@@ -38,3 +38,6 @@ Done when the subset and axiom gates check the induction and progress on the shi
   [ELF check](../proto/tick.ilk/laws/loop_words.py) now pins the image end via the 594-word count.
 - `fixedAccess` on cake: every reachable flags load (233), ADD data store (246) and count load (288)
   steps with the exact four-byte access at arena+1176, +1240 and +1024 respectively, each byte in bounds.
+- [Slow-client mutation](../proto/tick.ilk/laws/loop_mutant.py) on tosh after adding trap proofs: the
+  original checked; replacing word 318 with `b L5` and regenerating the decode failed in exactly
+  `chunkPath_proof` and `closeTickArgs_proof`.
