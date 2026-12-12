@@ -24,17 +24,17 @@ def arrays(jb):
 modes = (0, 0, 0, 1, 0)
 for tier in sys.argv[1:] or [None]:
     pcv, law, alp, clv, geo, ro, tm = arrays(J)
-    r_all, s_all = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), len(J), N, N // 15, R, modes, 10 ** 7, tier)
+    r_all, s_all = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), len(J), N, N // 15, R, modes, 10 ** 7, tier, regularized=True)
     # (1) reversed order, and alone
     rev = J[::-1]; a = arrays(rev)
-    r_rev, s_rev = lines.call_crun((a[0], a[1].ravel(), a[2], a[3], a[4].ravel(), a[5], a[6].ravel()), len(J), N, N // 15, R, modes, 10 ** 7, tier)
+    r_rev, s_rev = lines.call_crun((a[0], a[1].ravel(), a[2], a[3], a[4].ravel(), a[5], a[6].ravel()), len(J), N, N // 15, R, modes, 10 ** 7, tier, regularized=True)
     same_order = np.array_equal(r_all[::-1], r_rev) and np.array_equal(s_all[::-1], s_rev)
-    one = [lines.call_crun((pcv[i:i + 1], law[i:i + 1].ravel(), alp[i:i + 1], clv[i:i + 1], geo[i:i + 1].ravel(), ro[i:i + 1], tm[i:i + 1].ravel()), 1, N, N // 15, R, modes, 10 ** 7, tier) for i in range(len(J))]
+    one = [lines.call_crun((pcv[i:i + 1], law[i:i + 1].ravel(), alp[i:i + 1], clv[i:i + 1], geo[i:i + 1].ravel(), ro[i:i + 1], tm[i:i + 1].ravel()), 1, N, N // 15, R, modes, 10 ** 7, tier, regularized=True) for i in range(len(J))]
     same_alone = all(np.array_equal(r_all[i], one[i][0][0]) and np.array_equal(s_all[i], one[i][1][0]) for i in range(len(J)))
     # (2) continue from the stored state: marks 0..3 then 3..6
     k = 3
-    r1, s1 = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm[:, :k + 1].ravel()), len(J), N, N // 15, k + 1, modes, 10 ** 7, tier)
-    r2, s2 = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm[:, k:].ravel()), len(J), N, N // 15, R - k, modes, 10 ** 7, tier, state=s1)
+    r1, s1 = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm[:, :k + 1].ravel()), len(J), N, N // 15, k + 1, modes, 10 ** 7, tier, regularized=True)
+    r2, s2 = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm[:, k:].ravel()), len(J), N, N // 15, R - k, modes, 10 ** 7, tier, state=s1, regularized=True)
     mask = np.ones(s_all.shape[1], bool); mask[13:16] = False               # the record counts are the call's own
     same_resume = np.array_equal(s2[:, mask], s_all[:, mask]) and np.array_equal(r2[:, 1:R - k], r_all[:, k + 1:R]) and np.array_equal(r1[:, :k + 1], r_all[:, :k + 1])
     h = hashlib.sha256(r_all.tobytes() + s_all.tobytes()).hexdigest()[:24]

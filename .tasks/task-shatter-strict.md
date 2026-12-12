@@ -1,7 +1,7 @@
 ---
 id: task-shatter-strict
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -36,3 +36,12 @@ Done when:
     - a law for opening interfaces (his texts give none; SHATTER-STRICT §6).
 
 2026-12-12, later: the already open 1D free surface is verified strict against analytic controls, the 2D flux losses are measured under refinement, and the cavity/G1 code and lrun are audited and gated: [task-shatter-surface1d](task-shatter-surface1d.md).
+
+2026-12-12, gates register ([STRICT-GATES.md](../proto/amtflow/STRICT-GATES.md); check [strict_gate.py](../proto/amtflow/shatter/strict_gate.py), receipt `shatter/receipts/strict_gate.json`, tosh, 30/30 pass):
+- **Gated (CLI):** razors2d `run`; sweep1d and s1native `run`/`confirm`; check1d; check2d; floor2d; audit2d; probe2d; fast/sweepd `deal`/`run`. Each exits nonzero and names `--regularized`. SA-3 does not exist.
+- **The diagnostic flag still replays:** `check2d smoke --regularized` gives the same outcome as `7458a6d`. Its two smoke-grid FAILs predate the gate; this was reproduced on tosh, and the check pins the pair.
+- **Library:** `strict=` is required by planar2d.Run, core1d.Run and ensemble2d.make (74 call sites, all explicit). `regularized=True` is required by lines.run, run_parallel (now checked before any worker starts), s1_jobs and call_crun (23 sites, all explicit).
+- **Fixed:** `amtline.ilk/hooks.py` `k_crun` (crun's oracle) and `amtline/{bench_crun,dbg,evprobe_crun}.py` called `core.Run` through `hooks._core1d()` without `strict=`. Since `49e9519`, `ilk check proto/amtline.ilk --col crun` failed with 0 cases (reproduced on tosh). They now pass `strict=False`, the path crun mirrors. crun passes on tosh (x86_64_v3 and c99, 24 cases; ledger not merged).
+- **Native crun:** no strict path is declared; it stays gated. The audit's markers are still present in the tier sources.
+- **3D runner:** the MEET, meet_mesh, record3 and ensemble3 chain imports no regularized solver or native loader. It spawns nothing; its one exec is meet_mesh's reviewed re-exec of MEET's own source. Its floor/clamp markers are all reviewed tolerances that raise. MEET was not edited. Its speed/energy/volume stops are stops, not repairs, and its release rule and pinned boundary are declared model choices, flagged in STRICT-GATES §4.
+- **Missing physics:** the report to Tom is SHATTER-STRICT §6; delivery is the orchestrator's.

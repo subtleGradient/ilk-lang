@@ -11,7 +11,9 @@ planted check runs that decide nothing.
               cut; the same with his test (A), which breaks at P = alpha^2 P_c / De^2 and opens a void under either cut; a drift
               across v_s under B breaks everywhere (the preferred frame); books do not gain
 
-    python shatter/audit2d.py [smoke|full]      -> receipts/audit2d.json (full)"""
+    python shatter/audit2d.py [smoke|full] --regularized      -> receipts/audit2d.json (full)
+
+Gated: planted voids on planar2d's regularized path, a diagnostic (proto/amtflow/STRICT-GATES.md)."""
 import json
 import math
 import sys
@@ -26,7 +28,14 @@ import planar2d as P  # noqa: E402
 import razors2d as Z  # noqa: E402
 from core1d import Law, wall_speed  # noqa: E402
 
-FULL = len(sys.argv) > 1 and sys.argv[1] == "full"
+# GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): every run below is planar2d's regularized path (strict=False), and
+# the lineage tests plant voids, which cannot start in strict mode. Register: proto/amtflow/STRICT-GATES.md
+if "--regularized" not in sys.argv:
+    raise SystemExit("gated: the lineage and cut tests plant voids and run planar2d's regularized path (density floor 1e-6, pressure "
+                     "cut-off, tension past P = 0); they audit the historical instrument, not the strict one. Re-run with "
+                     "`[smoke|full] --regularized` for the historical diagnostic (receipts/audit2d.json)")
+
+FULL = "full" in sys.argv[1:]
 out = {}
 
 

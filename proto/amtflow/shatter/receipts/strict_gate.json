@@ -1,0 +1,284 @@
+{
+ "host": "tosh",
+ "platform": "linux-x86_64",
+ "python": "3.12.16",
+ "commit": "",
+ "sources": {
+  "amtflow/fast/sweepd.py": "3def3d4f7941f021",
+  "amtflow/shatter/audit2d.py": "639b07d078abd700",
+  "amtflow/shatter/check1d.py": "bd15ac755b1770a1",
+  "amtflow/shatter/check2d.py": "895f0b7695c48b57",
+  "amtflow/shatter/check_material_faces.py": "5d5a51c2497cafbf",
+  "amtflow/shatter/check_meet.py": "fe954942b18f9556",
+  "amtflow/shatter/core1d.py": "e3d7e37853fc54c4",
+  "amtflow/shatter/ensemble2d.py": "4f50f6103bb62cf6",
+  "amtflow/shatter/ensemble3.py": "51d58394069140ce",
+  "amtflow/shatter/ensemble3_check.py": "7e6e87ca253a938b",
+  "amtflow/shatter/floor2d.py": "97b0e7f5d9de7579",
+  "amtflow/shatter/material_faces.py": "9f74cb581b664f4c",
+  "amtflow/shatter/material_sample.py": "e99c0274c253534d",
+  "amtflow/shatter/meet.py": "af360023198babdb",
+  "amtflow/shatter/meet_mesh.py": "00dee5048a1cc8d6",
+  "amtflow/shatter/meet_mesh_report.py": "12965892dc7e8288",
+  "amtflow/shatter/meet_witness.py": "fdf607489e3eaf6f",
+  "amtflow/shatter/planar2d.py": "d42fabef09fa34a5",
+  "amtflow/shatter/probe2d.py": "82c70faf9814c951",
+  "amtflow/shatter/razors2d.py": "4672ee238a439ec9",
+  "amtflow/shatter/record3.py": "b43a833047c4b61b",
+  "amtflow/shatter/record3_check.py": "6115203639b7cc1c",
+  "amtflow/shatter/s1native.py": "fb7006cc33124054",
+  "amtflow/shatter/strict_gate.py": "406194ec91f6550e",
+  "amtflow/shatter/strictcheck.py": "84b0818d541ded8c",
+  "amtflow/shatter/sweep1d.py": "54fa4fc49a1ffd9d",
+  "amtline/lines.py": "54c9ca924be12007"
+ },
+ "rule": "proto/amtflow/AGENTS.md (Tom, 2026-12-12)",
+ "register": "proto/amtflow/STRICT-GATES.md",
+ "checks": {
+  "library: planar2d.Run without strict= raises TypeError": {
+   "ok": true,
+   "message": "choose strict=True (no regularization; evidence) or strict=False (the historical regularized path; diagnostic only)"
+  },
+  "library: core1d.Run without strict= raises TypeError": {
+   "ok": true,
+   "message": "choose strict=True (no regularization; evidence) or strict=False (the historical regularized path; diagnostic only)"
+  },
+  "library: ensemble2d.make without strict= raises TypeError": {
+   "ok": true,
+   "message": "choose strict=True (no regularization; evidence) or strict=False (the historical clamped start; diagnostic only)"
+  },
+  "library: a strict core1d.Run refuses artificial viscosity (his defaults cq=1, cl=0.1)": {
+   "ok": true,
+   "message": "strict: artificial viscosity is an invented dissipation; use Law(cq=0, cl=0)"
+  },
+  "library: a strict G6 start asking for P <= 0 is refused, not clamped": {
+   "ok": true,
+   "message": "start outside the law's domain: the pulse asks for P <= 0"
+  },
+  "library: lines.run (native lrun) without regularized=True raises PermissionError": {
+   "ok": true,
+   "message": "gated (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): lrun and crun replay paths with regularizations (lrun = cavity/radial.py's Line: alpha_s^2 clipped at 0, 1e-12 floors and offsets, a s"
+  },
+  "library: lines.run_parallel (native lrun) without regularized=True raises PermissionError before any worker starts": {
+   "ok": true,
+   "message": "gated (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): lrun and crun replay paths with regularizations (lrun = cavity/radial.py's Line: alpha_s^2 clipped at 0, 1e-12 floors and offsets, a s"
+  },
+  "library: lines.s1_jobs (native crun, S1 rows) without regularized=True raises PermissionError": {
+   "ok": true,
+   "message": "gated (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): lrun and crun replay paths with regularizations (lrun = cavity/radial.py's Line: alpha_s^2 clipped at 0, 1e-12 floors and offsets, a s"
+  },
+  "library: lines.call_crun (one native crun call) without regularized=True raises PermissionError, before any native load": {
+   "ok": true,
+   "message": "gated (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): lrun and crun replay paths with regularizations (lrun = cavity/radial.py's Line: alpha_s^2 clipped at 0, 1e-12 floors and offsets, a s"
+  },
+  "the 3D runner's import closure holds no regularized 1D/planar solver or native lrun/crun": {
+   "ok": true,
+   "files": [
+    "amtflow/shatter/check_material_faces.py",
+    "amtflow/shatter/check_meet.py",
+    "amtflow/shatter/ensemble3.py",
+    "amtflow/shatter/ensemble3_check.py",
+    "amtflow/shatter/material_faces.py",
+    "amtflow/shatter/material_sample.py",
+    "amtflow/shatter/meet.py",
+    "amtflow/shatter/meet_mesh.py",
+    "amtflow/shatter/meet_mesh_report.py",
+    "amtflow/shatter/meet_witness.py",
+    "amtflow/shatter/record3.py",
+    "amtflow/shatter/record3_check.py"
+   ],
+   "imports": [
+    "argparse",
+    "check_material_faces",
+    "collections",
+    "contextlib",
+    "dataclasses",
+    "decimal",
+    "ensemble3",
+    "functools",
+    "hashlib",
+    "inspect",
+    "io",
+    "itertools",
+    "json",
+    "material_faces",
+    "material_sample",
+    "math",
+    "meet",
+    "numpy",
+    "os",
+    "pathlib",
+    "platform",
+    "record3",
+    "resource",
+    "signal",
+    "sys",
+    "tempfile"
+   ],
+   "regularized_found": [],
+   "missing_entrypoints": []
+  },
+  "the 3D runner spawns nothing, loads no native code and imports nothing dynamically (no way around the import closure)": {
+   "ok": true,
+   "found": {},
+   "reviewed_exec": {
+    "meet_mesh.py": "exec(compile(source, \"<MEET-mesh>\", \"exec\"), env)"
+   }
+  },
+  "the 3D chain changes no state to pass a singularity: every floor/clamp/offset/tolerance marker in it is reviewed": {
+   "ok": true,
+   "markers": [
+    "ensemble3.py:173",
+    "ensemble3.py:230",
+    "meet_witness.py:27",
+    "meet_witness.py:28",
+    "meet_witness.py:65"
+   ],
+   "unreviewed": [],
+   "reviewed": [
+    "meet_witness.py: stored(1e-7)-stored(-1e-7))/2e-7 -- central finite difference of the stored energy in the work witness; a measurement of the force, compared against the predicted one below; changes no state",
+    "meet_witness.py: np.isclose(predicted,measured,rtol=1e-6,atol=1e-11) -- witness tolerance: a mismatch raises ArithmeticError",
+    "meet_witness.py: abs(missing-gap)<1e-12 -- assert of an identity between two volume books; a mismatch raises",
+    "ensemble3.py: 1e-12 * _norm(phi) -- check that the synthesized start is real; a larger imaginary part raises, nothing is cut",
+    "ensemble3.py: rel_tol=1e-12 -- check that the realized rms equals the recipe's; a mismatch raises"
+   ]
+  },
+  "every planar2d.Run / core1d.Run / ensemble2d.make call site passes strict= explicitly": {
+   "ok": true,
+   "sites": 74,
+   "offenders": [],
+   "indirect_reviewed": [
+    "strictcheck.py:51 planar2d.Run",
+    "strictcheck.py:53 planar2d.Run",
+    "strictcheck.py:57 core1d.Run",
+    "strictcheck.py:46 planar2d.Run"
+   ],
+   "indirect_unreviewed": []
+  },
+  "every native lrun/crun call site passes regularized= explicitly": {
+   "ok": true,
+   "sites": 23,
+   "offenders": []
+  },
+  "the native crun declares no strict path (so it may only run as a labelled diagnostic)": {
+   "ok": true,
+   "column_blocks": 1,
+   "impl_files": 10,
+   "strict_found": false
+  },
+  "crun still carries exactly the regularizations the audit lists for it, so the audit is not stale": {
+   "ok": true,
+   "audit": "proto/amtflow/SHATTER-STRICT.md section 2, last row",
+   "markers": {
+    "artificial viscosity (cq rho dv^2 + cl rho c |dv|)": true,
+    "the 1e-12 start density floor": true,
+    "1e-300 clamps under the log and in the vorticity denominator": true,
+    "1e-12 on alpha_s under laws T and H14": true,
+    "1e-12 in the CFL denominator": true,
+    "a stop at r_wall < 0.01 a0, reported as a death (code 2, 'the cavity closed')": true
+   }
+  },
+  "gate: shatter/razors2d.py run 1 0 1": {
+   "ok": true,
+   "what": "E1/E3 (SA-1, SA-2): planar2d regularized, pressure cut-off",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: E1/E3 evidence needs the strict solver and an amendment SA-3 (strict marks, fresh seeds); none exists. --regularized replays the historical path as a diagnostic only"
+  },
+  "gate: shatter/sweep1d.py run 1 0 1": {
+   "ok": true,
+   "what": "S1 (numba oracle): core1d regularized, artificial viscosity",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: strict S1 needs core1d strict=True with Law(cq=0, cl=0) and a dated amendment with fresh seeds; none exists. --regularized replays the historical path as a diagnostic only"
+  },
+  "gate: shatter/sweep1d.py confirm 1": {
+   "ok": true,
+   "what": "S1 confirmation",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: strict S1 needs core1d strict=True with Law(cq=0, cl=0) and a dated amendment with fresh seeds; none exists. --regularized replays the historical path as a diagnostic only"
+  },
+  "gate: shatter/s1native.py run 1 0 1": {
+   "ok": true,
+   "what": "S1 through the native crun",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: the native crun has no strict path (artificial viscosity, floors); strict S1 also needs a dated amendment. --regularized replays the historical path as a diagnostic only"
+  },
+  "gate: shatter/s1native.py confirm 1": {
+   "ok": true,
+   "what": "S1 confirmation, native",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: the native crun has no strict path (artificial viscosity, floors); strict S1 also needs a dated amendment. --regularized replays the historical path as a diagnostic only"
+  },
+  "gate: shatter/check1d.py ": {
+   "ok": true,
+   "what": "known-answer checks of core1d's regularized path",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: these known-answer checks run core1d's regularized path (artificial viscosity, floors); they verify the historical instrument, not the strict one. The strict boundary tests are shatter/strictcheck.py and shatter/surface1d.py. Re-run with --regularized for the historical diagnostic (receipts/check1d.json)"
+  },
+  "gate: shatter/check2d.py full": {
+   "ok": true,
+   "what": "known-answer checks of planar2d's regularized path",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: these known-answer checks run planar2d's regularized path (density floor 1e-6, pressure cut-off); they verify the historical instrument, not the strict one. The strict boundary tests are shatter/strictcheck.py and the refinement receipts shatter/flux2d.py and shatter/dt2d.py. Re-run with `smoke|full --regularized` for the historical diagnostic (receipts/check2d.json)"
+  },
+  "gate: shatter/floor2d.py ": {
+   "ok": true,
+   "what": "planted hollow-vortex quartet (needs the density floor to exist)",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: the planted hollow-vortex quartet needs the density floor to exist at all, and these runs are planar2d's regularized path. The strict measurement of the 2D numerical loss is shatter/flux2d.py. Re-run with --regularized for the historical diagnostic (receipts/floor2d.json)"
+  },
+  "gate: shatter/audit2d.py full": {
+   "ok": true,
+   "what": "lineage and cut audit: planted voids, regularized",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: the lineage and cut tests plant voids and run planar2d's regularized path (density floor 1e-6, pressure cut-off, tension past P = 0); they audit the historical instrument, not the strict one. Re-run with `[smoke|full] --regularized` for the historical diagnostic (receipts/audit2d.json)"
+  },
+  "gate: shatter/probe2d.py 128": {
+   "ok": true,
+   "what": "closure probe 3: reads the pressure cut-off itself",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: this probe reads the pressure cut-off and the density floor of the regularized path; in strict mode G4 at M = 1.2 stops at the opening interface instead (receipts/dt2d.json, receipts/flux2d.json). Re-run with `[N] --regularized` for the historical diagnostic (receipts/probe2d.json)"
+  },
+  "gate: fast/sweepd.py deal 1": {
+   "ok": true,
+   "what": "rung 0b / S1 through the native lrun (cavity/radial.py's Line)",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: lrun replays cavity/radial.py's regularized Line (proto/amtflow/SHATTER-STRICT.md section 7); --regularized for a diagnostic"
+  },
+  "gate: fast/sweepd.py run 1": {
+   "ok": true,
+   "what": "the same, running",
+   "rc": 1,
+   "flag_named": true,
+   "message": "gated: lrun replays cavity/radial.py's regularized Line (proto/amtflow/SHATTER-STRICT.md section 7); --regularized for a diagnostic"
+  },
+  "gate condition: razors2d's E1/E3 gate lifts only with a dated amendment SA-3, which does not exist": {
+   "ok": true,
+   "amendment_in_ledger": false
+  },
+  "the gated diagnostic still runs with its flag, to its end, with the same outcome as before the gate: check2d.py smoke --regularized": {
+   "ok": true,
+   "rc": 0,
+   "ran_to_end": true,
+   "fails": [
+    "Rayleigh, empty cylinder to half its radius, against the 1D code",
+    "four hollow vortices, ideal medium: edge where Bernoulli puts it; floor per grid"
+   ],
+   "expected_fails": [
+    "Rayleigh, empty cylinder to half its radius, against the 1D code",
+    "four hollow vortices, ideal medium: edge where Bernoulli puts it; floor per grid"
+   ],
+   "checks": 11
+  }
+ }
+}

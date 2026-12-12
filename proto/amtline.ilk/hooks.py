@@ -127,7 +127,9 @@ def k_crun(pcv, law, alpha, cl, geo, ro, tmarks, B, N, n0, R, press, load, test,
         pc, alpha, cl = PC[b], AL[b], CL[b]
         L = core.Law(press=PRESS[press], pc=pc, load=LOAD[load], test=TEST[test], de=de, tresca_k=tk, broken=BROKEN[broken], heal=heal, tr=tr, place=place, mu=mu, alpha=alpha, cq=cq, cl=cl)
         a0, gf = G[b]
-        s = core.Run(L, a0, gamma_factor=gf, N=N, n0=n0, rout=RO[b], mu_zero=bool(mzero))
+        # crun mirrors core1d's regularized path (artificial viscosity, floors), so its oracle is that path, chosen explicitly since
+        # core1d.Run lost its default (49e9519); strict=False replays the old default bit for bit (amtflow/SHATTER-STRICT.md section 1)
+        s = core.Run(L, a0, gamma_factor=gf, N=N, n0=n0, rout=RO[b], mu_zero=bool(mzero), strict=False)
         T = 2 * math.pi * a0 / s.uw
         E0n, J0n = _near(s, 5 * a0)
         dead, nrec = None, 0

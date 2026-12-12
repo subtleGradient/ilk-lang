@@ -179,7 +179,9 @@ def _work(a):
 def run_parallel(jobs, procs=None, chunk=4, hints=None, return_cpu=False, **kw):
     """the same over `procs` processes (default: every core, one numeric thread each). Jobs of one mode and grid are cut into groups of `chunk` (four: one SIMD
     group) with similar expected lengths (`hints`: expected steps per job, e.g. from an earlier sweep; default N x T), and the groups are dealt longest first, so
-    that a run that cannot be shortened (a run is sequential) starts first and the short ones fill in around it"""
+    that a run that cannot be shortened (a run is sequential) starts first and the short ones fill in around it.
+    regularized=True is required, as for run; checked here, before any worker starts"""
+    _gate(kw.get("regularized"))
     procs = procs or os.cpu_count()
     T = kw.get("T", 100.0)
     h = hints or [j["N"] * j.get("T", T) for j in jobs]
@@ -204,9 +206,12 @@ def _cell_c(tier=None):
     return fn
 
 
-def call_crun(arrs, B, N, n0, R, modes, maxsteps, tier=None, state=None):
+def call_crun(arrs, B, N, n0, R, modes, maxsteps, tier=None, state=None, regularized=None):
     """one call of crun on B runs; arrs = (pc, law, alpha, cl, geo, ro, tmarks), taken as float64 and sent exactly; modes = (press, load, test, broken, mzero); state None starts fresh. Returns (records
-    [B, R + 1, 24], states [B, S]); pass the states back as `state` to continue each run through the next marks"""
+    [B, R + 1, 24], states [B, S]); pass the states back as `state` to continue each run through the next marks.
+    regularized=True is required: crun has no strict path (it mirrors core1d's regularized one: artificial viscosity, the 1e-12 start
+    floor, the 1e-300 clamps, and a stop at r_wall < 0.01 a0 reported as a death). See REGULARIZED and proto/amtflow/STRICT-GATES.md"""
+    _gate(regularized)
     pcv, law, alp, cl, geo, ro, tm = (trip(a) for a in arrs)
     S = 16 + 7 * (N + 1) + 2 * N
     rec = np.zeros((B * (R + 1) * 24, 2), np.int32)
@@ -249,7 +254,7 @@ def s1_jobs(jobs, marks, N=None, maxsteps=10 ** 9, tier=None, batch=32, regulari
             ro = np.full(B, 1000.0, np.float64)
             uw = [core.wall_speed(j["law"]["press"], j["law"]["pc"]) for j in jb]
             tm = np.array([[0.0] + [m * 2 * math.pi * j["a0"] / u for m in marks] for j, u in zip(jb, uw)], np.float64)
-            rec, st = call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, n, 40 * n // 600, R, modes, maxsteps, tier)
+            rec, st = call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, n, 40 * n // 600, R, modes, maxsteps, tier, regularized=True)
             for b, i in enumerate(part):
                 k = int(rec[b, R, 2])
                 rows = [dict(zip(PRIM, rec[b, r, :20].tolist()), turn=([0.0] + list(marks))[r]) for r in range(k)]

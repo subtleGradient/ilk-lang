@@ -23,13 +23,13 @@ for broken in (1, 3):
     R = 1 + int(4 * turns)
     tm = (np.arange(R)[None, :] * 0.25 * T[:, None]).astype(np.float32)
     for tier in tiers:
-        lines.call_crun((pcv, law, alp, clv, geo, ro, tm), 4, N, 40 * N // 600, 2, (0, 0, 0, broken, 0), 20, tier)
+        lines.call_crun((pcv, law, alp, clv, geo, ro, tm), 4, N, 40 * N // 600, 2, (0, 0, 0, broken, 0), 20, tier, regularized=True)
         t0 = time.perf_counter()
-        r, st = lines.call_crun((pcv, law, alp, clv, geo, ro, tm), B, N, 40 * N // 600, R, (0, 0, 0, broken, 0), 10 ** 7, tier)
+        r, st = lines.call_crun((pcv, law, alp, clv, geo, ro, tm), B, N, 40 * N // 600, R, (0, 0, 0, broken, 0), 10 ** 7, tier, regularized=True)
         w = time.perf_counter() - t0
         steps = r[:, R, 0].sum()
         print(f"tier {tier or lines.bound_tier():10s} broken={'YTQNIHK'[broken]}  N{N}: {int(steps)} run-steps in {w:.2f} s = {w / steps * 1e6:6.1f} us/run-step  {steps / w:8.0f} run-steps/s  (dead {sorted(set(r[:, R, 1].tolist()))})", flush=True)
-s = core.Run(L, 3.0, N=N, n0=40 * N // 600)
+s = core.Run(L, 3.0, N=N, n0=40 * N // 600, strict=False)
 for _ in range(20):
     s.step()
 t0 = time.perf_counter()

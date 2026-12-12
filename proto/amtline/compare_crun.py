@@ -42,7 +42,7 @@ for modes, js in groups.items():
         want_r, want_s = hooks.k_crun(pcv.astype(np.float64), law.astype(np.float64), alp.astype(np.float64), clv.astype(np.float64), geo.astype(np.float64), ro.astype(np.float64), tm.astype(np.float64), B, N, 40 * N // 600, R, *modes[:4], modes[4], 10 ** 7)
         to = time.time() - t0
         t0 = time.time()
-        got_r, got_s = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, N, 40 * N // 600, R, modes, 10 ** 7, tier)
+        got_r, got_s = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, N, 40 * N // 600, R, modes, 10 ** 7, tier, regularized=True)
         tn = time.time() - t0
         want_r, want_s = want_r.reshape(B, R + 1, hooks.NC), want_s.reshape(B, -1)
         for b, j in enumerate(jb):

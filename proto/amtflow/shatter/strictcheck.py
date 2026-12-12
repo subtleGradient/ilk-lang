@@ -42,12 +42,12 @@ def legacy_hash():
     h = hashlib.sha256(); K2, K1 = kw(P.Run), kw(C.Run)
     for vn, law in (("A", Law()), ("B", Law(load="shear"))):
         for fam, M, x in (("G4", 1.2, {}), ("G6", 0.0, dict(dP=-3.0)), ("G1", 0.6, {})):
-            rho, u, v, L = E.make(fam, M, 1.0, 0, 32, law, **x)
+            rho, u, v, L = E.make(fam, M, 1.0, 0, 32, law, strict=False, **x)
             r = P.Run(law, 32, L, rho, u, v, **K2); r.run(20.0, 5.0)
             for k in ("U", "C", "last"):
                 h.update(getattr(r, k).tobytes())
             h.update(repr((r.t, r.steps, r.lost, r.floor_mass)).encode())
-    rho, u, v, L = E.make("G4", 1.2, 1.0, 0, 32, Law())
+    rho, u, v, L = E.make("G4", 1.2, 1.0, 0, 32, Law(), strict=False)
     r = P.Run(Law(), 32, L, rho, u, v, cut="broken", **K2); r.run(10.0, 5.0); h.update(r.U.tobytes() + r.C.tobytes() + repr((r.t, r.lost)).encode())
     x = (np.arange(32) + 0.5) / 2; X, Y = np.meshgrid(x, x, indexing="ij")
     r = P.Run(Law(press="K", test="never", broken="K", mu=0.0), 32, 16.0, np.where((X - 8) ** 2 + (Y - 8) ** 2 < 1, 1e-6, 1.0), 0 * X, 0 * X, **K2)

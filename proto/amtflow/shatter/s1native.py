@@ -74,7 +74,7 @@ def chunk_work(a):
     st, t_now = None, np.zeros(B)
     for k, seg in enumerate(segments()):
         tm = np.concatenate([t_now[:, None], np.array(seg)[None, :] * T[:, None]], 1)
-        rec, st = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, N, 40 * N // 600, len(seg) + 1, modes, 10 ** 9, state=st)
+        rec, st = lines.call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, N, 40 * N // 600, len(seg) + 1, modes, 10 ** 9, state=st, regularized=True)
         for b in range(B):
             if dead[b] is not None:
                 continue
@@ -102,7 +102,7 @@ def chunk_work(a):
         seg = [m for m in MARKS if ka < m <= kb + 1e-9]
         tm = np.concatenate([[states[b][ka][0]], np.array(seg) * T[b]])[None]
         sl = slice(b, b + 1)
-        _, s2 = lines.call_crun((pcv[sl], law[sl].ravel(), alp[sl], clv[sl], geo[sl].ravel(), ro[sl], tm.ravel()), 1, N, 40 * N // 600, len(seg) + 1, modes, 10 ** 9, state=states[b][ka][None])
+        _, s2 = lines.call_crun((pcv[sl], law[sl].ravel(), alp[sl], clv[sl], geo[sl].ravel(), ro[sl], tm.ravel()), 1, N, 40 * N // 600, len(seg) + 1, modes, 10 ** 9, state=states[b][ka][None], regularized=True)
         exact[b] = bool(np.array_equal(s2[0].view(np.int64), states[b][kb].view(np.int64)))
     out = []
     import amtstream as ams

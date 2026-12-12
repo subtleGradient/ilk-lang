@@ -34,9 +34,12 @@ def _spectral(N, L, k0, rng, kind):
     return ux, uy
 
 
-def make(family, M, s, seed, N, law, offset=0.0, dP=0.3, strict=False):
-    """-> rho, u, v, L. strict: no clamp on a G6 pulse; a start with P <= 0 anywhere is outside the law's domain and raises
-    planar2d.Unresolved (strict=False keeps the historical clamp, P >= 1e-12 P_c, for replay)"""
+def make(family, M, s, seed, N, law, offset=0.0, dP=0.3, strict=None):
+    """-> rho, u, v, L. strict has no default, like planar2d.Run and core1d.Run (Tom's rule, proto/amtflow/AGENTS.md): every call site
+    says which path it took. strict=True: no clamp on a G6 pulse; a start with P <= 0 anywhere is outside the law's domain and raises
+    planar2d.Unresolved. strict=False: the historical clamp, P >= 1e-12 P_c, for replay; diagnostic only"""
+    if strict not in (True, False):
+        raise TypeError("choose strict=True (no regularization; evidence) or strict=False (the historical clamped start; diagnostic only)")
     l = s; L = 8.0 * l
     rng = np.random.default_rng([2026, 1211, FAMILIES.index(family), int(round(M * 1000)), int(round(math.log10(s) * 1000)) + 10 ** 6, seed])
     x = (np.arange(N) + 0.5) * L / N; X, Y = np.meshgrid(x, x, indexing="ij")
@@ -70,7 +73,7 @@ def make(family, M, s, seed, N, law, offset=0.0, dP=0.3, strict=False):
     return rho, u, v, L
 
 
-def _rho_of_P(P, law, strict=False):
+def _rho_of_P(P, law, strict):
     if strict:
         if (P <= 0).any():
             import planar2d

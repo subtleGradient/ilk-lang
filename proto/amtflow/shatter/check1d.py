@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Known-answer checks of core1d.py (runs labelled `planted`). Prints differences; the tolerances of SHATTER-PREREG.md come from here.
 
-    python shatter/check1d.py      -> receipts/check1d.json"""
+    python shatter/check1d.py --regularized      -> receipts/check1d.json
+
+Gated: these runs are core1d's regularized path, a diagnostic (proto/amtflow/STRICT-GATES.md)."""
 import json
 import math
 import sys
@@ -14,6 +16,13 @@ from scipy.integrate import quad
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "cavity")]
 from core1d import ALPHA0, Law, Run, wall_speed  # noqa: E402
+
+# GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): every run below is core1d's regularized path (strict=False:
+# artificial viscosity, the density floor, the 1e-300 and 1e-12 offsets). Register: proto/amtflow/STRICT-GATES.md
+if "--regularized" not in sys.argv:
+    raise SystemExit("gated: these known-answer checks run core1d's regularized path (artificial viscosity, floors); they verify the "
+                     "historical instrument, not the strict one. The strict boundary tests are shatter/strictcheck.py and "
+                     "shatter/surface1d.py. Re-run with --regularized for the historical diagnostic (receipts/check1d.json)")
 
 out = {}
 RE = 2.8179403205                                                                  # fm: c t_r

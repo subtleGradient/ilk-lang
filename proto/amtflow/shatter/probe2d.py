@@ -4,7 +4,9 @@ A and B and both cuts. Planted? No, generic start, but a probe: it decides nothi
 area (rho < 1 % of the cut-off), the mass inside the P = 0 set, the flow speed on the cells just outside it (the wall), and at the void's
 birth the share of its cells where the breaking test fires by itself (not by the rule that a void is broken).
 
-    python shatter/probe2d.py [N]          -> receipts/probe2d.json"""
+    python shatter/probe2d.py [N] --regularized          -> receipts/probe2d.json
+
+Gated: planar2d's regularized path, a diagnostic (proto/amtflow/STRICT-GATES.md)."""
 import json
 import math
 import sys
@@ -19,11 +21,20 @@ import ensemble2d as E  # noqa: E402
 import planar2d as P  # noqa: E402
 from core1d import Law  # noqa: E402
 
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 128
+# GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): the probe runs planar2d's regularized path (strict=False), and its
+# "P = 0 void" is the pressure cut-off itself. Strict G4 at 1.2 c leaves the law's domain (SHATTER-STRICT section 4).
+# Register: proto/amtflow/STRICT-GATES.md
+if "--regularized" not in sys.argv:
+    raise SystemExit("gated: this probe reads the pressure cut-off and the density floor of the regularized path; in strict mode G4 at "
+                     "M = 1.2 stops at the opening interface instead (receipts/dt2d.json, receipts/flux2d.json). Re-run with "
+                     "`[N] --regularized` for the historical diagnostic (receipts/probe2d.json)")
+
+_pos = [a for a in sys.argv[1:] if not a.startswith("-")]
+N = int(_pos[0]) if _pos else 128
 res = {}
 for vn, law in (("A", Law()), ("B", Law(load="shear"))):
     for cut in ("any", "broken"):
-        rho, u, v, L = E.make("G4", 1.2, 1.0, 0, N, law); r = P.Run(law, N, L, rho, u, v, cut=cut, strict=False); rows = []; birth = {}
+        rho, u, v, L = E.make("G4", 1.2, 1.0, 0, N, law, strict=False); r = P.Run(law, N, L, rho, u, v, cut=cut, strict=False); rows = []; birth = {}
 
         def on(r):
             vm = r.void_mask(); rr, uu, vv = r.prim(); rc = r.rc

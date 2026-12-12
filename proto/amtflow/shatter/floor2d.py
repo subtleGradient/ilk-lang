@@ -2,7 +2,9 @@
 """The numerical floor of the 2D solver: four ideal hollow vortices (a planted check run). Per grid and limiter: void radius and the
 circulation around a fixed circle of radius 2 a0 about each vortex (conserved exactly by an ideal fluid), after 1, 2, 5 turns.
 
-    python shatter/floor2d.py            -> receipts/floor2d.json"""
+    python shatter/floor2d.py --regularized            -> receipts/floor2d.json
+
+Gated: a planted void on planar2d's regularized path, a diagnostic (proto/amtflow/STRICT-GATES.md)."""
 import json
 import math
 import sys
@@ -39,6 +41,12 @@ def loop(r, cx, cy, R, n=720):
 
 
 if __name__ == "__main__":
+    # GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): the quartet is a planted void and the runs are planar2d's
+    # regularized path (strict=False); a planted void cannot even start in strict mode. Register: proto/amtflow/STRICT-GATES.md
+    if "--regularized" not in sys.argv:
+        raise SystemExit("gated: the planted hollow-vortex quartet needs the density floor to exist at all, and these runs are "
+                         "planar2d's regularized path. The strict measurement of the 2D numerical loss is shatter/flux2d.py. "
+                         "Re-run with --regularized for the historical diagnostic (receipts/floor2d.json)")
     out = []
     law = Law(press="K", test="never", broken="K", mu=0.0)
     for lim in ("minmod", "mc"):

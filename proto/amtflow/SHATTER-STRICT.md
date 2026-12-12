@@ -11,6 +11,7 @@
 - **Gates:**
     - **[razors2d.py](shatter/razors2d.py) `run`** (E1/E3) refuses: strict E1/E3 have no frozen marks (they need an amendment SA-3 with fresh seeds). `--regularized` replays the historical path into `receipts/e13diag-*.jsonl`, labelled diagnostic.
     - **[sweep1d.py](shatter/sweep1d.py) and [s1native.py](shatter/s1native.py) `run`/`confirm`** (S1) refuse except with `--regularized`. `table` and `compare` still read the historical receipts.
+    - **The full register,** with the 2D/1D check scripts, the native `lrun`/`crun` library gates and the check that the current 3D runner reaches none of them: [STRICT-GATES.md](STRICT-GATES.md), checked by [strict_gate.py](shatter/strict_gate.py).
 - **Paused** (stopped by PID, not relaunched, receipts kept in place on the hosts):
 
 | Job | Host | Receipt (lines, sha256/16) |

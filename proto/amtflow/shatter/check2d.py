@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Known-answer checks of planar2d.py (runs labelled `planted`: they check the instrument and score nothing).
 
-    python shatter/check2d.py smoke     tiny grids, seconds (allowed on gold); prints, writes nothing
-    python shatter/check2d.py full      the grids the pass marks are set from (tosh or cake) -> receipts/check2d.json
+    python shatter/check2d.py smoke --regularized   tiny grids, seconds (allowed on gold); prints, writes nothing
+    python shatter/check2d.py full --regularized    the grids the pass marks are set from (tosh or cake) -> receipts/check2d.json
+
+Gated: these runs are planar2d's regularized path, a diagnostic (proto/amtflow/STRICT-GATES.md).
 
  1 isothermal Riemann problem (law S: P = P_c + c^2 (rho - 1)) against its exact solution; L1 error falls with the grid
  2 a sound wave crosses the box once: speed c, phase error falls with the grid
@@ -27,7 +29,15 @@ sys.path.insert(0, str(HERE))
 import planar2d as P  # noqa: E402
 from core1d import ALPHA0, Law, Run as Run1, equilibrium, wall_speed  # noqa: E402
 
-FULL = len(sys.argv) > 1 and sys.argv[1] == "full"
+# GATE (2026-12-12, Tom's no-fudge rule, proto/amtflow/AGENTS.md): every run below is planar2d's regularized path (strict=False:
+# density floor 1e-6, pressure cut-off, clamps). Register: proto/amtflow/STRICT-GATES.md
+if "--regularized" not in sys.argv:
+    raise SystemExit("gated: these known-answer checks run planar2d's regularized path (density floor 1e-6, pressure cut-off); they "
+                     "verify the historical instrument, not the strict one. The strict boundary tests are shatter/strictcheck.py and "
+                     "the refinement receipts shatter/flux2d.py and shatter/dt2d.py. Re-run with `smoke|full --regularized` for the "
+                     "historical diagnostic (receipts/check2d.json)")
+
+FULL = "full" in sys.argv[1:]
 G = (64, 128, 256) if FULL else (16, 32)
 out = {}
 
@@ -113,12 +123,12 @@ note("uniform shear stress relaxes as exp(-t/t_r)", d < 1e-12, max_error=d)
 import ensemble2d as E  # noqa: E402
 err = []
 for N in G:
-    lw = Law(press="K", test="never", broken="K"); rho, u, v, L = E.make("G1", 0.1, 1.0, 0, N, lw)
+    lw = Law(press="K", test="never", broken="K"); rho, u, v, L = E.make("G1", 0.1, 1.0, 0, N, lw, strict=False)
     r = P.Run(lw, N, L, rho, u, v, strict=False); r.run(2.0, 2.0); err.append(abs(r.look()["books"]))
 note("books of a smooth flow (M = 0.1): numerical loss falls with the grid", falls(err), unbooked=err)
 
 # 6 mirror image
-N = G[-1] if not FULL else 128; lw = Law(load="shear"); rho, u, v, L = E.make("G1", 0.6, 1.0, 1, N, lw)
+N = G[-1] if not FULL else 128; lw = Law(load="shear"); rho, u, v, L = E.make("G1", 0.6, 1.0, 1, N, lw, strict=False)
 a = P.Run(lw, N, L, rho, u, v, strict=False); b = P.Run(lw, N, L, rho[::-1], -u[::-1], v[::-1], strict=False)
 a.run(1.0, 1.0); b.run(1.0, 1.0)
 d = max(float(np.abs(a.U[0] - b.U[0][::-1]).max()), float(np.abs(a.U[1] + b.U[1][::-1]).max()), float(np.abs(a.U[2] - b.U[2][::-1]).max()))
