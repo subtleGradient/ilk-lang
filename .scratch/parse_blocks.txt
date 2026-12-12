@@ -1,0 +1,577 @@
+/-! ## One byte: the head of the loop (words 6–19) -/
+
+
+-- The request has ended (h = 4) and will not be served (k ≠ 16): the byte changes nothing. Words 6–13.
+theorem head_h4_ne {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qb : buf + len ≤ 2 ^ 64) (hi : i < len) (hbb : m₀ (BitVec.ofNat 64 (buf + i)) = bb)
+    (ha : AtLoop base ra stA vA buf len tbl sp m₀ i k h n s) (hh : h = 4) (hk : ¬ k = 16) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 8 s (AtLoop base ra stA vA buf len tbl sp m₀ (i + 1) k h n) := by
+  have ⟨hf, hst, hpc, h10, hil⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e2 : s.getX 2#5 + s.getX 10#5 = BitVec.ofNat 64 (buf + i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h2, h10]
+    omega)
+  have hlen : ¬ (len ≤ i) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, hh, hk, e2, hbb, hlen,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inl ⟨rfl, ?_, ?_⟩), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- The request has ended and will be served (h = 4, k = 16): a byte after it marks h = 5. Words 6–15.
+theorem head_h4_16 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qb : buf + len ≤ 2 ^ 64) (hi : i < len) (hbb : m₀ (BitVec.ofNat 64 (buf + i)) = bb)
+    (ha : AtLoop base ra stA vA buf len tbl sp m₀ i k h n s) (hh : h = 4) (hk : k = 16) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 10 s (AtLoop base ra stA vA buf len tbl sp m₀ (i + 1) k 5 n) := by
+  have ⟨hf, hst, hpc, h10, hil⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e2 : s.getX 2#5 + s.getX 10#5 = BitVec.ofNat 64 (buf + i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h2, h10]
+    omega)
+  have hlen : ¬ (len ≤ i) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, hh, hk, e2, hbb, hlen,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inl ⟨rfl, ?_, ?_⟩), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- Already marked (h = 5): nothing changes. Words 6–11, 16–17.
+theorem head_h5 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qb : buf + len ≤ 2 ^ 64) (hi : i < len) (hbb : m₀ (BitVec.ofNat 64 (buf + i)) = bb)
+    (ha : AtLoop base ra stA vA buf len tbl sp m₀ i k h n s) (hh4 : ¬ h = 4) (hh : h = 5) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 8 s (AtLoop base ra stA vA buf len tbl sp m₀ (i + 1) k h n) := by
+  have ⟨hf, hst, hpc, h10, hil⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e2 : s.getX 2#5 + s.getX 10#5 = BitVec.ofNat 64 (buf + i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h2, h10]
+    omega)
+  have hlen : ¬ (len ≤ i) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, hh4, hh, e2, hbb, hlen,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inl ⟨rfl, ?_, ?_⟩), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- The limit is reached (R ≤ n): nothing changes. Words 6–11, 16–19.
+theorem head_full {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qb : buf + len ≤ 2 ^ 64) (hi : i < len) (hbb : m₀ (BitVec.ofNat 64 (buf + i)) = bb)
+    (ha : AtLoop base ra stA vA buf len tbl sp m₀ i k h n s) (hh4 : ¬ h = 4) (hh5 : ¬ h = 5) (hn : 16384 ≤ n) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 10 s (AtLoop base ra stA vA buf len tbl sp m₀ (i + 1) k h n) := by
+  have ⟨hf, hst, hpc, h10, hil⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e2 : s.getX 2#5 + s.getX 10#5 = BitVec.ofNat 64 (buf + i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h2, h10]
+    omega)
+  have hlen : ¬ (len ≤ i) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, hh4, hh5, hn, e2, hbb, hlen,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inl ⟨rfl, ?_, ?_⟩), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- Otherwise the byte counts: on to the request-line match, with the byte in x11. Words 6–11, 16–19.
+theorem head_act {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qb : buf + len ≤ 2 ^ 64) (hi : i < len) (hbb : m₀ (BitVec.ofNat 64 (buf + i)) = bb)
+    (ha : AtLoop base ra stA vA buf len tbl sp m₀ i k h n s) (hh4 : ¬ h = 4) (hh5 : ¬ h = 5) (hn : ¬ (16384 ≤ n)) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 10 s (AtK base ra stA vA buf len tbl sp m₀ i k h n bb) := by
+  have ⟨hf, hst, hpc, h10, hil⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e2 : s.getX 2#5 + s.getX 10#5 = BitVec.ofNat 64 (buf + i) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h2, h10]
+    omega)
+  have hlen : ¬ (len ≤ i) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, hh4, hh5, hn, e2, hbb, hlen,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inl ⟨rfl, ?_, ?_⟩), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+/-! ## The request line: k (words 20–28) -/
+
+
+-- k < 16 and the byte is the request line's next one: k + 1. Words 20–26.
+theorem k_match {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qt : tbl + 16 ≤ 2 ^ 64) (ht : m₀ (BitVec.ofNat 64 (tbl + k)) = rl k)
+    (ha : AtK base ra stA vA buf len tbl sp m₀ i k h n bb s) (hk : k < 16) (hmt : rl k = bb) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 7 s (AtH base ra stA vA buf len tbl sp m₀ i (k + 1) h n bb) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e9 : s.getX 9#5 + s.getX 5#5 = BitVec.ofNat 64 (tbl + k) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h9, h5]
+    omega)
+  have hnl : ¬ (16 ≤ k) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hk, hmt, e9, ht, hnl,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inr (Or.inl ⟨rfl, ?_, ?_⟩)), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- k < 16 and the byte differs: 17. Words 20–24, 28.
+theorem k_miss {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} (qt : tbl + 16 ≤ 2 ^ 64) (ht : m₀ (BitVec.ofNat 64 (tbl + k)) = rl k)
+    (ha : AtK base ra stA vA buf len tbl sp m₀ i k h n bb s) (hk : k < 16) (hmt : ¬ rl k = bb) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 6 s (AtH base ra stA vA buf len tbl sp m₀ i 17 h n bb) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  have e9 : s.getX 9#5 + s.getX 5#5 = BitVec.ofNat 64 (tbl + k) := eq_ofNat_of_toNat (by
+    simp only [BitVec.toNat_add, h9, h5]
+    omega)
+  have hnl : ¬ (16 ≤ k) := by omega
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hk, hmt, e9, ht, hnl,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  refine ⟨Or.inr (Or.inr (Or.inl ⟨rfl, ?_, ?_⟩)), ?_⟩ <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- k = 16 stays 16. Words 20–21, 27.
+theorem k_16 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtK base ra stA vA buf len tbl sp m₀ i k h n bb s) (hk : k = 16) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 3 s (AtH base ra stA vA buf len tbl sp m₀ i k h n bb) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hk,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- k > 16 becomes 17. Words 20–21, 27–28.
+theorem k_gt {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtK base ra stA vA buf len tbl sp m₀ i k h n bb s) (hk : 16 ≤ k) (hk' : ¬ k = 16) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 4 s (AtH base ra stA vA buf len tbl sp m₀ i 17 h n bb) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hk, hk',
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+/-! ## The line endings: h (words 29–47) -/
+
+
+-- CR at the start of a line (h = 2): 3. Words 29–32, 35–36.
+theorem h_cr2 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtH base ra stA vA buf len tbl sp m₀ i k h n bb s) (hb : bb = 13#8) (hh : h = 2) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 6 s (AtN base ra stA vA buf len tbl sp m₀ i k 3 n) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hb, hh,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- CR elsewhere: 1. Words 29–34.
+theorem h_cr {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtH base ra stA vA buf len tbl sp m₀ i k h n bb s) (hb : bb = 13#8) (hh : ¬ h = 2) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 6 s (AtN base ra stA vA buf len tbl sp m₀ i k 1 n) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hb, hh,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- LF after CR (h = 1): 2. Words 29–30, 37–40, 45–46.
+theorem h_lf1 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtH base ra stA vA buf len tbl sp m₀ i k h n bb s) (hb : ¬ bb = 13#8) (hl : bb = 10#8) (hh : h = 1) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 8 s (AtN base ra stA vA buf len tbl sp m₀ i k 2 n) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hb, hl, hh,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- LF after CR at the start of a line (h = 3): 4, the empty line. Words 29–30, 37–42, 47.
+theorem h_lf3 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtH base ra stA vA buf len tbl sp m₀ i k h n bb s) (hb : ¬ bb = 13#8) (hl : bb = 10#8) (hh1 : ¬ h = 1) (hh : h = 3) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 9 s (AtN base ra stA vA buf len tbl sp m₀ i k 4 n) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hb, hl, hh1, hh,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- A bare LF: 0. Words 29–30, 37–44.
+theorem h_lf0 {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtH base ra stA vA buf len tbl sp m₀ i k h n bb s) (hb : ¬ bb = 13#8) (hl : bb = 10#8) (hh1 : ¬ h = 1) (hh3 : ¬ h = 3) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 10 s (AtN base ra stA vA buf len tbl sp m₀ i k 0 n) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hb, hl, hh1, hh3,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+
+-- Any other byte: 0. Words 29–30, 37–38, 43–44.
+theorem h_other {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {bb : BitVec 8} {s : State} 
+    (ha : AtH base ra stA vA buf len tbl sp m₀ i k h n bb s) (hb : ¬ bb = 13#8) (hl : ¬ bb = 10#8) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 6 s (AtN base ra stA vA buf len tbl sp m₀ i k 0 n) := by
+  have ⟨hf, hst, hpc, h10, hil, h11⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  have cb13 := b8_eq bb 13 (by omega)
+  have cb10 := b8_eq bb 10 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, cb13, cb10, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, h11, hb, hl,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
+
+/-! ## The count: n (words 48–49) -/
+
+
+-- n + 1, and back to the loop head.
+theorem n_step {base ra : BitVec 64} {m₀ : Mem} {stA vA buf len tbl sp i k h n : Nat} {s : State} 
+    (ha : AtN base ra stA vA buf len tbl sp m₀ i k h n s) (hn : n < 16384) :
+    Runs (codeAt base) (frameEvent sp (okAccess stA vA buf len tbl)) 2 s (AtLoop base ra stA vA buf len tbl sp m₀ (i + 1) k h (n + 1)) := by
+  have ⟨hf, hst, hpc, h10, hil⟩ := ha
+  have ⟨hm, h0, h1, h2, h3, h9, hsp, h30⟩ := hf
+  have ⟨h5, h6, h7, hk8, hh8, hn16⟩ := hst
+  have c5e := w32_eq 16 h5 (by omega) (by omega)
+  have c5l := w32_le 16 h5 (by omega)
+  have c61 := w32_eq 1 h6 (by omega) (by omega)
+  have c62 := w32_eq 2 h6 (by omega) (by omega)
+  have c63 := w32_eq 3 h6 (by omega) (by omega)
+  have c64 := w32_eq 4 h6 (by omega) (by omega)
+  have c65 := w32_eq 5 h6 (by omega) (by omega)
+  have c7 := w32_le 16384 h7 (by omega)
+  simp only [runs_rules, stepAt, stepInst, instAt_code, insts, hpc, getX_set, sp_set, pc_set, nzcv_set,
+    getXSP_eq, setXSP_eq, setW_eq, getX_31, spMisaligned_eq, allowAll_eq, sub_flags32, cond_eq_mk, cond_ne_mk, cond_cs_mk,
+    cmp_cs, cmp_ne, zext8_inj, addWithCarry_sub32, BitVec.add_assoc, BitVec.reduceAdd, BitVec.reduceEq, BitVec.reduceToNat,
+    BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero, BitVec.zero_or,
+    Nat.reducePow, Nat.reduceMod, Nat.reduceDiv, Nat.reduceMul, ↓reduceIte, List.getElem?_cons_succ,
+    List.getElem?_cons_zero, Bool.false_eq_true, Bool.true_eq_false, decide_false, decide_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Bool.false_and, eq_self, event_rules, true_and, and_true, and_self, mem_set,
+    not_true_eq_false, not_false_eq_true, getW_eq, getWSP_eq, setWidth_32_64_32, BitVec.reduceHShiftLeft,
+    BitVec.or_self, Nat.reduceAdd, Nat.reduceEqDiff, Nat.reduceLeDiff,
+    exec_ldrW, exec_andImm, exec_ubfm, exec_adr, exec_movz, exec_subsShift, exec_bCond, exec_ldrb, exec_addImm,
+    exec_subsImmW, exec_b, exec_orrShift, exec_strW, exec_ret,
+    c5e, c5l, c61, c62, c63, c64, c65, c7, hm, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, hn,
+    AtLoop, AtK, AtH, AtN, Args, St]
+  <;> and_intros <;>
+    (first | omega | (simp only [BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, h0, h1, h2, h3, h5, h6, h7, h9, h10, hsp, h30, and_true, true_and] <;> and_intros <;> omega))
