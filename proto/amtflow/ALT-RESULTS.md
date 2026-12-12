@@ -44,5 +44,7 @@ UNRATIFIED, 2026-12-12 (rewritten after [REVIEW-ASTRA.md](REVIEW-ASTRA.md), Tom'
 ## What is running, and what waits
 
 - **P4 planted fix checks** (CPU float64, tosh, nice 19): static energy and force against spec.py, vacuum waves, a relaxed knot at rest, boosts, and the texture calibrations (trivial, Q = 1, Q = 2, ±1 pair) gated by `p4gate.py`. Earlier receipts with the ansatz past the wall are void.
-- **P4 evidence runs: not launched.** Their verdicts would speak only to neutral Hopf textures; the charge and cone results above go to the orchestrator first, as [task-alt-director-cones](../../.tasks/task-alt-director-cones.md) asks.
+- **The sponge (A1) is for the bench only.** No physical inference is drawn from boundary-affected measurements (Tom, 2026-12-12).
+- **Charge birth on paper:** [ALT-CHARGE-BIRTH.md](ALT-CHARGE-BIRTH.md) (OURS).
+- **P4 evidence runs: not launched, and no large P3/P4 evidence runs are planned** (Tom, 2026-12-12). Their verdicts would speak only to neutral Hopf textures; the charge and cone results above go to the orchestrator first, as [task-alt-director-cones](../../.tasks/task-alt-director-cones.md) asks.
 - **P3 evidence: deferred** (cut by RR7; REVIEW-ASTRA advises against a broad GP sweep).

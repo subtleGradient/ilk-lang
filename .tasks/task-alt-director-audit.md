@@ -16,3 +16,7 @@ Done when a discrepancy table and receipts show invalid lanes never count, missi
 ## Progress (2026-12-12)
 
 The classifier is `alt/p4classify.py`: complete coverage is required, an empty or interrupted track is undecided, tracks move, and unresolved or inadmissible lanes never count. Planted tests in `alt/test_p4classify.py` all pass on tosh. In the batch: per-lane stops without repair, textures every frame including the end of prep, divergence-free local Hopf, the 2-cell dilation, a convergence-checked solve, and an exact tangent-Hessian stop (A6). The gate now requires the trivial, Q = 1, Q = 2 and ±1-pair texture calibrations; that fix-check run is in progress on tosh (CPU float64). Not yet done: the independent preimage-linking check of local Hopf, threshold sensitivity, and the count of admissible, texture-free starts per grid and seed.
+
+## Scope cut (Tom, 2026-12-12)
+
+No large P4 evidence runs. Deferred as lower value: the independent preimage-linking check of local Hopf, threshold sensitivity, and the admissible-start counts. Pending calibration: the float64 fix-check run on tosh (job `d20261212-131243-fd2d11`, with the trivial, Q = 1, Q = 2 and ±1-pair texture readings and `p4gate.py`) had not finished at this commit. Its result is to be recorded when fetched.
