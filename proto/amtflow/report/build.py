@@ -174,7 +174,7 @@ class Pool:
                     if isinstance(t, dict) and t.get("term") == "numerics: point formulas"] != ["eager"]):
                 s["problems"] = s["problems"] + ["M3e requires checked root stages and eager provenance (STRICT-CROSS)"]
             if ident == "strict-2" and params.get("solver_backend") != "cpu":
-                s["problems"] = s["problems"] + ["strict-2: CPU only until accelerated boundary parity is verified"]
+                s["problems"] = s["problems"] + ["strict-2: only CPU admitted; accelerator parity is diagnostic (STRICT-CROSS)"]
             if s["status"] == "done":
                 diag = s.get("diag", {})
                 t = np.asarray(diag.get("t", []), float)

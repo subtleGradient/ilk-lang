@@ -5,7 +5,7 @@ Strain-rate convention, fixed here and nowhere else: |S| = sqrt(2 S:S) (PREREG s
 test_measure() holds |S| = sqrt2 * that, and |S| = |du/dy| for a plain shear."""
 from __future__ import annotations
 
-from strict import STRICT
+from strict import STRICT, compliance_divisor
 import math
 
 import numpy as np
@@ -32,9 +32,10 @@ def grads(g, uh):
 
 
 def compliance(u2, w2, wc):
-    """alpha_s^2 in the two readings of GOVERNING section 2 (A-001), clipped at 0: (M2a, M2b)"""
+    """alpha_s^2 in the two readings of GOVERNING section 2 (A-001): (M2a, M2b)."""
     chi = w2 / (w2 + wc * wc)
-    a, b = 1 - u2 / ALPHA, 1 - (1 - chi) * u2 - chi * u2 / ALPHA
+    alpha = compliance_divisor(u2, ALPHA)
+    a, b = 1 - u2 / alpha, 1 - (1 - chi) * u2 - chi * u2 / alpha
     if not STRICT:                      # legacy replay only: negative alpha_s^2 flushed to 0
         a, b = a.clamp_min(0), b.clamp_min(0)
     return a, b                         # strict: alpha_s^2 < 0 stays negative (beyond his bound, his law undefined there)

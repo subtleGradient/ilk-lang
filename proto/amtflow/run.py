@@ -166,9 +166,13 @@ class Run:
 
     # ---- start or resume
     def identity(self):
-        return dict(solver_identity=IDENTITY, solver_backend=self.g.dev.type, amt_terms=self.model.prov,
-                    grid_N=self.g.N, box_fm=self.box, level=self.level, cfl=self.cfl, tier=self.a.tier,
-                    precision="float64" if self.v["f64"] else "float32", recipe_id=self.a.id)
+        identity = dict(solver_identity=IDENTITY, solver_backend=self.g.dev.type, amt_terms=self.model.prov,
+                        grid_N=self.g.N, box_fm=self.box, level=self.level, cfl=self.cfl, tier=self.a.tier,
+                        precision="float64" if self.v["f64"] else "float32", recipe_id=self.a.id)
+        if STRICT and self.g.dev.type == "cuda":
+            # Reject pre-fix strict-2 checkpoints, including mixed measurement histories.
+            identity["compliance_divisor"] = "device"
+        return identity
 
     def lock(self):
         """one process per run: a second one on the same stream would interleave its records"""

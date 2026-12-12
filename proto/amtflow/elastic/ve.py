@@ -33,7 +33,7 @@ from __future__ import annotations
 import sys as _sys
 from pathlib import Path as _P
 _sys.path.insert(0, str(_P(__file__).resolve().parent.parent))
-from strict import STRICT, Unresolved, require_valid
+from strict import STRICT, Unresolved, compliance_divisor, require_valid
 import math
 
 import torch
@@ -300,7 +300,7 @@ class Flow:
         u2 = sum(q ** 2 for q in u)
         w2 = sum((G[i][j] - G[j][i]) ** 2 for i, j in self.g.sy if i < j)
         chi = w2 / (w2 + wc * wc)
-        c = 1 - (1 - chi) * u2 - chi * u2 / al
+        c = 1 - (1 - chi) * u2 - chi * u2 / compliance_divisor(u2, al)
         if STRICT:
             require_valid("alpha_s^2", c, torch.isfinite(c) & (c >= 0))
             return c.sqrt() * nu0

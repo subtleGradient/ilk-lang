@@ -6,6 +6,7 @@ from pathlib import Path
 import runpy
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -98,6 +99,18 @@ class Campaign(unittest.TestCase):
                 run.resume_writer(root, "trial", 0, identity)
             self.assertEqual(run.ams.open_run(w.dir).end["data"]["status"], "unresolved")
 
+    def test_cuda_resume_rejects_scalar_division_history(self):
+        trial = SimpleNamespace(g=SimpleNamespace(dev=torch.device("cuda"), N=16), model=SimpleNamespace(prov=[]),
+                                box=1., level="M2a", cfl=0.4, a=SimpleNamespace(id="trial", tier="sweep"), v={"f64": False})
+        current = run.Run.identity(trial)
+        old = {k: v for k, v in current.items() if k != "compliance_divisor"}
+        with tempfile.TemporaryDirectory() as root:
+            w = run.ams.Writer(root, label="trial", run_id="trial", params=old, synthetic=False, solver="test")
+            w.event("checkpoint")
+            with self.assertRaisesRegex(ValueError, "incompatible solver"):
+                run.resume_writer(root, "trial", 0, current)
+            w.close()
+
     def test_unresolved_receipt(self):
         # A deliberately over-bound initial field: fails before spawning any core workers.
         rid = "p.M2b.R1.A1.N24.s0.f64"
@@ -123,6 +136,10 @@ class Campaign(unittest.TestCase):
             ("M3e", IDENTITY, "cpu", "eager", True),
             ("M3e", "strict-1", "cpu", "eager", False),
             ("M3e", IDENTITY, "mps", "compiled:mps", False),
+            ("M3e", IDENTITY, "mps", "eager", False),
+            ("M3e", IDENTITY, "cuda", "eager", False),
+            ("M3e", IDENTITY, "cuda", "compiled:cuda", False),
+            ("M3e", IDENTITY, None, "eager", False),
             ("M3e", IDENTITY, "cpu", None, False),
             ("M2a", IDENTITY, "cpu", "eager", False),
             ("M3", IDENTITY, "cpu", "eager", False),

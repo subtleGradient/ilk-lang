@@ -11,6 +11,13 @@ STRICT = os.environ.get("AMTFLOW_LEGACY_FLOORS") != "1"
 IDENTITY = "strict-2" if STRICT else "legacy-floors"
 
 
+def compliance_divisor(u2, alpha):
+    # Torch 2.7 CUDA scalar division multiplies by a rounded reciprocal: the
+    # first float above alpha then looks exactly on the wall (STRICT-CROSS).
+    # Keep the divisor in the field's precision on device. Preserve legacy replay.
+    return u2.new_tensor(alpha) if STRICT and u2.is_cuda else alpha
+
+
 class Unresolved(Exception):
     """The model is singular or undefined here. Carries the diagnostic state; run.py stops the run (exit 6), writes the
     receipt and closes the stream as `unresolved`."""
