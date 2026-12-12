@@ -33,6 +33,32 @@ def CountLaw (tbl : List Nat) (c : Nat) : Prop := c = (tbl.filter fun m => m == 
 /-- Fixed size: the table always has `N` slots. -/
 def Size (tbl : List Nat) : Prop := tbl.length = N
 
+/-! ## The count cell: shapes over one run (bound to a machine in `slots.<tier>.ilk.lean`)
+
+The cell gets the table's address `tblA`, how many slots `n` to look at, and the address `out` of a u32 for the count.
+Slot `i` is 16 bytes at `tblA + 16·i`; its mode is the little-endian u32 at its start. Addresses are natural numbers;
+`word a` is the u32 at `a`, `mem a` the byte at `a`. -/
+
+abbrev within (a base len : Nat) : Prop := base ≤ a ∧ a < base + len
+
+/-- The first `n` slots as the law's list of modes. -/
+def modes (word : Nat → BitVec 32) (tblA n : Nat) : List Nat :=
+  (List.range n).map fun i => (word (tblA + 16 * i)).toNat
+
+/-- The count fits its u32, and neither buffer runs past the end of the address space. `out` may lie anywhere, inside
+the table too: the table is read before the count is written. -/
+def pre (tblA out n : Nat) : Prop := n < 2 ^ 32 ∧ tblA + 16 * n ≤ 2 ^ 64 ∧ out + 4 ≤ 2 ^ 64
+
+/-- Functional law: the u32 at `out` after the run is `CountLaw`'s count of the table as it was before the run. -/
+def functional (tblA out n : Nat) (word₀ word₁ : Nat → BitVec 32) : Prop :=
+  CountLaw (modes word₀ tblA n) (word₁ out).toNat
+
+/-- Footprint law: the run reads only the first `n` slots, writes only the four bytes of the count, and leaves every
+other byte of memory as it was. -/
+def footprint (tblA out n : Nat) (reads writes : Nat → Prop) (mem₀ mem₁ : Nat → BitVec 8) : Prop :=
+  (∀ a, reads a → within a tblA (16 * n)) ∧ (∀ a, writes a → within a out 4) ∧
+  (∀ a, ¬ within a out 4 → mem₁ a = mem₀ a)
+
 /-! ## Closed laws (proved in `../impl/aarch64/slots.ilk.lean`) -/
 
 /-- A small table: slot 1 is the free one, one slot serves, and with every slot in use there is none to give. -/

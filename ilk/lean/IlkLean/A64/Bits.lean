@@ -176,6 +176,110 @@ theorem cmpw0_ne (w : BitVec 32) :
   simp only [cond_ne, addWithCarry, er, Bool.not_eq_true', decide_eq_false_iff_not]
   refine rfl
 
+/-! ## Unsigned and equality compares: `cmp`, then `b.eq`, `b.ne` or `b.cs` (`b.hs`)
+
+Z after `CMP x, y` says x = y; C says y ≤ x as unsigned numbers. For X registers and for W registers. -/
+
+theorem cond_eq (f : Flags) : conditionHolds 0#4 f = f.z := rfl
+theorem cond_cs (f : Flags) : conditionHolds 2#4 f = f.c := rfl
+
+theorem sub_z64 (x y : BitVec 64) : ((addWithCarry x (~~~y) true).2.z = true) = (x = y) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  have z : (0 : BitVec 64).toNat = 0 := rfl
+  simp only [addWithCarry, decide_eq_true_eq]
+  refine propext ⟨fun h ↦ BitVec.eq_of_toNat_eq ?_, fun h ↦ BitVec.eq_of_toNat_eq ?_⟩
+  · have h' := congrArg BitVec.toNat h
+    simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true] at h'
+    omega
+  · cases h
+    simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true]
+    omega
+
+theorem sub_c64 (x y : BitVec 64) : ((addWithCarry x (~~~y) true).2.c = true) = (y.toNat ≤ x.toNat) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  simp only [addWithCarry, BitVec.toNat_ofNat, toNat_not, Bool.toNat_true, decide_eq_true_eq]
+  refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · omega
+  · omega
+
+theorem sub_z32 (x y : BitVec 32) : ((addWithCarry x (~~~y) true).2.z = true) = (x = y) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  have z : (0 : BitVec 32).toNat = 0 := rfl
+  simp only [addWithCarry, decide_eq_true_eq]
+  refine propext ⟨fun h ↦ BitVec.eq_of_toNat_eq ?_, fun h ↦ BitVec.eq_of_toNat_eq ?_⟩
+  · have h' := congrArg BitVec.toNat h
+    simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true] at h'
+    omega
+  · cases h
+    simp only [BitVec.toNat_ofNat, toNat_not, Bool.toNat_true]
+    omega
+
+theorem sub_c32 (x y : BitVec 32) : ((addWithCarry x (~~~y) true).2.c = true) = (y.toNat ≤ x.toNat) := by
+  have hx := x.isLt
+  have hy := y.isLt
+  simp only [addWithCarry, BitVec.toNat_ofNat, toNat_not, Bool.toNat_true, decide_eq_true_eq]
+  refine propext ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · omega
+  · omega
+
+-- `CMP x, y` then `B.EQ`, `B.NE`, `B.CS`: taken exactly when x = y, x ≠ y, y ≤ x (unsigned).
+theorem cmp_eq (x y : BitVec 64) : (conditionHolds 0#4 (addWithCarry x (~~~y) true).2 = true) = (x = y) := by
+  simp only [cond_eq, sub_z64]
+
+theorem cmp_ne (x y : BitVec 64) : (conditionHolds 1#4 (addWithCarry x (~~~y) true).2 = true) = ¬ (x = y) := by
+  simp only [cond_ne, Bool.not_eq_true', ← sub_z64, Bool.not_eq_true]
+
+theorem cmp_cs (x y : BitVec 64) :
+    (conditionHolds 2#4 (addWithCarry x (~~~y) true).2 = true) = (y.toNat ≤ x.toNat) := by
+  simp only [cond_cs, sub_c64]
+
+-- The result of a W-register SUBS is the difference.
+theorem addWithCarry_sub32 (x y : BitVec 32) : (addWithCarry x (~~~y) true).1 = x - y := by
+  refine BitVec.eq_of_toNat_eq ?_
+  have hx := x.isLt
+  have hy := y.isLt
+  simp only [addWithCarry, BitVec.toNat_ofNat, BitVec.toNat_sub, toNat_not, Bool.toNat_true]
+  omega
+
+/-! ## A W-register compare with a constant: the flags as a record
+
+`cmp w, #imm` leaves `(addWithCarry x (~~~imm) true).2`. A proof must not keep the flags in that form across a
+conditional branch. The kernel, checking the rewriting of the branch, evaluates `conditionHolds` on them as far as it
+can, and with a symbolic `x` and a constant `imm` that is `x.toNat + 4294967293 + 1` reduced modulo 2^32 one
+successor at a time: `tick:slots` took 370 s on one such block and then failed with "deep recursion". `sub_flags32`
+rewrites the flags, when the compare is executed, to a record whose Z and C are `decide` of the comparison; evaluating
+those stops at once at the symbolic `x`. `cond_eq_mk`, `cond_ne_mk` and `cond_cs_mk` then read a branch condition
+off the record, and `decide_eq_true_eq`, `decide_eq_false_iff_not` turn it into the comparison itself. -/
+
+theorem bool_eq_decide {b : Bool} {p : Prop} [Decidable p] (h : (b = true) = p) : b = decide p := by
+  cases b
+  · refine (decide_eq_false (fun hp ↦ Bool.false_ne_true (h ▸ hp))).symm
+  · refine (decide_eq_true (h ▸ rfl)).symm
+
+theorem sub_flags32 (x y : BitVec 32) : (addWithCarry x (~~~y) true).2 =
+    { n := (x - y).msb, z := decide (x = y), c := decide (y.toNat ≤ x.toNat),
+      v := decide ((x - y).toInt ≠ x.toInt + (~~~y).toInt + Int.ofNat true.toNat) } := by
+  have e : BitVec.ofNat 32 (x.toNat + (~~~y).toNat + true.toNat) = x - y := addWithCarry_sub32 x y
+  have hz : (addWithCarry x (~~~y) true).2.z = decide (x = y) := bool_eq_decide (sub_z32 x y)
+  have hc : (addWithCarry x (~~~y) true).2.c = decide (y.toNat ≤ x.toNat) := bool_eq_decide (sub_c32 x y)
+  refine (congr (congr (congr (congrArg Flags.mk (congrArg BitVec.msb e)) hz) hc)
+    (congrArg (fun r ↦ decide (r.toInt ≠ x.toInt + (~~~y).toInt + Int.ofNat true.toNat)) e) :
+    Flags.mk _ _ _ _ = Flags.mk _ _ _ _)
+
+-- EQ, NE and CS (HS) of a flags record: Z set, Z clear, C set.
+theorem cond_eq_mk (n z c v : Bool) :
+    (conditionHolds 0#4 { n := n, z := z, c := c, v := v } = true) = (z = true) := rfl
+
+theorem cond_ne_mk (n z c v : Bool) :
+    (conditionHolds 1#4 { n := n, z := z, c := c, v := v } = true) = (z = false) := by
+  simp only [cond_ne, Bool.not_eq_true']
+
+theorem cond_cs_mk (n z c v : Bool) :
+    (conditionHolds 2#4 { n := n, z := z, c := c, v := v } = true) = (c = true) := rfl
+
 -- A value below 2^63 is the same number signed and unsigned.
 theorem toInt_of_lt (z : BitVec 64) (h : z.toNat < 2 ^ 63) : z.toInt = (z.toNat : Int) :=
   BitVec.toInt_eq_toNat_of_lt (by omega)

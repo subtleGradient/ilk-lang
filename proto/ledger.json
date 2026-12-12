@@ -7152,8 +7152,8 @@
   "tick:slots/aarch64@proof": {
    "status": "pass",
    "inputs": {
-    "text": "e34e42ae2762a63f2afb00daa0b191c88589d2e8d3554043bc7532916ff7e947",
-    "library": "19bab05afc2493ad101fe6c8f163b1d5e18393ac114af4687ae2c13ffcf0120b",
+    "text": "9ef2e6ed139d0ef97c7939ad95436ed63a77207afbeebd02d630741b5d6a749c",
+    "library": "b2eea1cec7e4d0b82de21f722a6d068919717d458df9bed024a7dffb459c7e9f",
     "subset": "342cc388e3a298d1ccd2c1429ba65645fc34a1a0f90567aeb0667337322363b3",
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "de9a959d584ce22a1f706fc4d7efb5064ead55055a7f0299d276c86b067868b8"
@@ -7161,11 +7161,17 @@
    "laws": {
     "ex_slots": {
      "about_cell": false
+    },
+    "law_aarch64": {
+     "about_cell": true
     }
    },
    "law_label": "draft",
-   "earns": [],
-   "checked": "2026-12-11 16:47"
+   "earns": [
+    "proof-footprint",
+    "proof-functional"
+   ],
+   "checked": "2026-12-11 22:55"
   },
   "hello:hello/aarch64@proof": {
    "status": "pass",
