@@ -926,3 +926,28 @@ def loopFootprint : Prop :=
   ∀ ls ep tm o n tr s, traceStart ls ep tm o →
     prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr s →
     localFootprint s ∧ arenaFrame o s
+
+def loopNonvacuous : Prop :=
+  let ls := [5,6,7,8,9,10,11,12]
+  let fs := ls ++ [3,4]
+  let ws := 4 :: ls
+  let first : Trace := [⟨.epollWait 3 64,.events [4]⟩]
+  ∃ o s, traceStart ls 3 4 o ∧ prefixRun 3 8 fs ws o first s ∧
+    ∀ k, ∃ more u, prefixRun 3 (8+k) fs ws o (first ++ more) u
+
+-- No obligation on the scheduler, no implication from a completed run to
+-- the existence of a syscall return. The extension uses the actual cut state.
+def postSetupLoop : Prop :=
+  loopNonvacuous ∧
+  ∀ ls ep tm o n tr s, traceStart ls ep tm o →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) o tr s →
+    let fs := openAfter (ls ++ [ep,tm]) tr
+    let ws := tr.foldl (watchAfter ep) (tm :: ls)
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ follows 43000 exact ls ep tm [] tr = true ∧
+    (∀ f, Wire ls ep tm tr f) ∧ AtMostN 43000 ls ep tm tr ∧
+    localFootprint s ∧ arenaFrame o s ∧ (fetch loopEnv s.pc).isSome = true ∧
+    (atTrap s → (syscallNumber (s.getX 8) = true ∧ (s.getX 8 = 206 → s.getX 3 = 16448)) ∧
+      (∀ nr, request s ≠ .other nr) ∧ canResume ep fs ws s) ∧
+    (¬ atTrap s → ∃ u, internalStep s u) ∧
+    ∀ k, ∃ more u, prefixRun ep (n+k) (ls ++ [ep,tm]) (tm :: ls) o (tr ++ more) u ∧
+      prefixRun ep k fs ws s more u
