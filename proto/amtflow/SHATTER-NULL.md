@@ -61,6 +61,14 @@ If the rule fails, the failure and the smallest change that would pass are repor
 
 **Seeds:** numpy `default_rng([2026, 1212, catalogue kind, λ or q index, catalogue number])`. Trial budget: 3000 N + 1500 F catalogues, each scored for both clusterings and both readings, under full design and under the adaptive and random replays.
 
-## 5. Results
+## 5. Amendment N-1 (2026-12-12 12:46 EST, after reading the §1–§4 replay, before running this)
 
-Not yet run.
+The frozen design clusters on four features, but a 2D run measures only two of them: size and mass. Spin S/(MΓ) and the moment need 3D, so a 2D catalogue has fewer features and more chance coincidences.
+
+- **The change:** the replay is repeated with clustering and scoring on (log a, log M) only. The targets become size and mass ratio, so the best score is out of 2.
+- **Fresh catalogue seeds:** a fifth seed element, 2.
+- **Unchanged:** everything else, including the acceptance marks.
+
+## 6. Results
+
+Not yet written.

@@ -24,6 +24,8 @@ SCALES = (0.01, 0.1, 1.0, 10.0, 100.0)
 CELLS = [(k, (M if FAMS[k] != "G6" else 0.0), s) for k in range(14) for M in (MACH if FAMS[k] != "G6" else (0.0,)) for s in SCALES]   # 230
 NV, GRIDS = 4, (128, 256)
 FAMILY = dict(a=3.0, s=0.08, g=1.0, M=2.0)
+COLS = [0, 3] if os.environ.get("NULL_FEATURES") == "2" else [0, 1, 2, 3]          # amendment N-1: a 2D run measures size and mass only
+SALT = [2] if os.environ.get("NULL_FEATURES") == "2" else []
 
 
 def catalogue(rng, lam, q=0.0):
@@ -104,11 +106,12 @@ def species(cat, how="greedy", strict=True):
     out = {}
     for v in range(NV):
         R = cat[(cat["v"] == v) & (cat["status"] == 0)]
-        F = np.stack([R["la"], R["ls"], R["lg"], R["lM"]], 1) if len(R) else np.zeros((0, 4))
+        F = np.stack([R["la"], R["ls"], R["lg"], R["lM"]], 1)[:, COLS] if len(R) else np.zeros((0, len(COLS)))
         sp = []
         for idx in clusters(F, how):
             if species_ok(R[idx], strict):
-                sp.append(dict(med=np.median(F[idx], 0), n=len(idx), family=float(R["fam"][idx].mean())))
+                med = np.full(4, np.nan); med[COLS] = np.median(F[idx], 0)
+                sp.append(dict(med=med, n=len(idx), family=float(R["fam"][idx].mean())))
         out[v] = sp
     return out
 
@@ -118,7 +121,7 @@ def score(sp, T):
     if not sp:
         return 0, 0
     M = np.array([s["med"] for s in sp])
-    h = [bool((np.abs(M[:, q] - T[q]) <= TOL).any()) for q in range(3)]
+    h = [bool((np.abs(M[:, q] - T[q]) <= TOL).any()) for q in range(3)]                  # nan (a feature not measured) never hits
     h.append(bool(any(abs(M[i, 3] - M[j, 3] - T[3]) <= TOL for i in range(len(M)) for j in range(len(M)) if i != j)))
     return sum(h), 1 + sum(h[1:])                                                      # a free length factor buys the size target
 
@@ -143,7 +146,7 @@ def subset(cat, rng, mode):
 
 def one(a):
     kind, idx, par, n = a
-    rng = np.random.default_rng([2026, 1212, kind, idx, n])
+    rng = np.random.default_rng([2026, 1212, kind, idx, n] + SALT)
     cat = catalogue(rng, par if kind == 0 else 1.0, 0.0 if kind == 0 else par)
     T = np.array([math.log(10) * rng.uniform(-2, math.log10(300)), math.log(10) * rng.uniform(-2, 0), math.log(rng.uniform(0.5, 2)), math.log(10) * rng.uniform(math.log10(2), 3)])
     res = {}
@@ -154,7 +157,7 @@ def one(a):
             null_sp = {v: [s for s in sp[v] if s["family"] < 0.5] for v in sp}                  # species not made of the planted family
             best = max(score(null_sp[v], T)[0] for v in sp); best_free = max(score(null_sp[v], T)[1] for v in sp)
             res[key] = dict(runs=nr, rows=len(sub), false_species=sum(len(x) for x in null_sp.values()), any_false=any(null_sp.values()),
-                            found_family=any(s["family"] >= 0.5 and np.all(np.abs(s["med"] - np.log(list(FAMILY.values()))) <= TOL) for s in sp[0]),
+                            found_family=any(s["family"] >= 0.5 and np.all(np.abs(s["med"] - np.log(list(FAMILY.values())))[COLS] <= TOL) for s in sp[0]),
                             best=best, best_free=best_free)
     return dict(kind=kind, idx=idx, par=par, n=n, rows=len(cat), res=res)
 
@@ -211,6 +214,7 @@ if __name__ == "__main__":
             for k in ("best", "best_free", "runs"):
                 d.pop(k)
         (HERE / "receipts").mkdir(exist_ok=True)
-        (HERE / "receipts" / "nullmock.json").write_text(json.dumps(dict(design="SHATTER-NULL.md sections 1-4", commit=os.environ.get("AMTFLOW_COMMIT"), scale=sc, catalogues=len(R), summary=S), indent=1) + "\n")
+        name = "nullmock-N1.json" if SALT else "nullmock.json"
+        (HERE / "receipts" / name).write_text(json.dumps(dict(design="SHATTER-NULL.md sections 1-4" + (" + N-1" if SALT else ""), features=COLS, commit=os.environ.get("AMTFLOW_COMMIT"), scale=sc, catalogues=len(R), summary=S), indent=1) + "\n")
         for k, d in sorted(S.items()):
             print(k, {x: d[x] for x in ("familywise_false", "mean_false_species", "family_recovery", "best_p95", "best_free_p95", "mean_runs")})
