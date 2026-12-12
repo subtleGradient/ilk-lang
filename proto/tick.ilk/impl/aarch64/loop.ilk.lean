@@ -1101,6 +1101,376 @@ theorem allocationBridge (alloc : allocSlot) : reachableAllocation := by
     simp only [index, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
       BitVec.reduceToNat] <;> omega
 
+theorem carryWord {s t : State} (h : unchanged s t) (p : Nat)
+    (ok : ∀ j, j < 4 → constantByte (p+j)) : t.wordAt p = s.wordAt p := by
+  simp only [State.wordAt, h _ (ok 3 (by omega)), h _ (ok 2 (by omega)),
+    h _ (ok 1 (by omega)), h p (ok 0 (by omega))]
+
+theorem carryLiterals {s t : State} (h : unchanged s t) (b : literals s) : literals t := by
+  have ⟨parse, render, flags, mask, high⟩ := b
+  refine ⟨fun j hj ↦ (h _ (.inl ⟨by omega, by omega⟩)).trans (parse j hj),
+    fun j hj ↦ (carryWord h _ (fun i hi ↦ .inl ⟨by omega, by omega⟩)).trans (render j hj),
+    (carryWord h _ (fun i hi ↦ .inr (.inl ⟨by omega, by omega⟩))).trans flags,
+    (carryWord h _ (fun i hi ↦ .inr (.inr (.inl ⟨by omega, by omega⟩)))).trans mask,
+    (carryWord h _ (fun i hi ↦ .inr (.inr (.inr ⟨by omega, by omega⟩)))).trans high⟩
+
+def osShape (p : Nat) : Call → Prop
+  | .other _ => False
+  | .epollWait _ n => p = 268435456 ∧ n = 64
+  | .read _ n => (p = 268439552 ∧ n = 4096) ∨ (p = 268436480 ∧ n = 8)
+  | .clockGettime => p = 268436496
+  | _ => True
+
+theorem sameMemory {s t : State} (e : t.mem = s.mem) : unchanged s t := by
+  refine fun a _ ↦ ?_
+  simp only [State.byteAt, e]
+
+theorem kernelOutside {s t : State} {n : Nat}
+    (outside : ∀ i : BitVec 64, i.toNat < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ i.toNat →
+      t.mem i = s.mem i)
+    (disjoint : ∀ a, constantByte a → a < (s.getX 1).toNat ∨ (s.getX 1).toNat + n ≤ a) :
+    unchanged s t := by
+  refine fun a ha ↦ ?_
+  have e := disjoint a ha
+  simp only [constantByte] at ha
+  have small : a < 2^64 := by omega
+  simp only [State.byteAt, small, ↓reduceIte]
+  refine outside _ ?_
+  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt small, e]
+
+theorem replySafe {s t : State} {fs ws ev} (shape : osShape (s.getX 1).toNat (request s))
+    (h : svc fs ws s ev t) : unchanged s t := by
+  have k := h.2.2.1
+  cases c : request s <;> cases r : ev.ret <;>
+    simp only [kernelReply, c, r, kernelStep, osShape, Bool.and_eq_true, decide_eq_true_eq] at k shape <;> first
+    | refine False.elim shape
+    | refine False.elim k.2
+    | refine False.elim (Bool.false_ne_true k.1)
+    | refine sameMemory k.2
+    | refine sameMemory k.2.2.2
+    | refine sameMemory k.2.2
+    | (refine kernelOutside k.2.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+    | (refine kernelOutside k.2.2.1 ?_; refine fun a ha ↦ ?_; simp only [constantByte] at ha; omega)
+
+theorem addData {t x : State} (w : Water t) (pc : t.pc = pcAt 252)
+    (fd : t.getX 14 = x.getX 0#5) (arg : t.getX 2 = x.getX 0#5)
+    (mem : t.mem = write32 x.mem 268436696#64 ((x.getX 0#5).setWidth 32)) :
+    (t.wordAt 268436696).toNat = (t.getX 2).toNat := by
+  have b := w.2
+  have ph : phase (pcAt 252) = 14 := by decide +kernel
+  have f : t.getX 14#5 = x.getX 0#5 := fd
+  simp only [pc, ph, live, f] at b
+  have word : t.wordAt 268436696 = (x.getX 0#5).setWidth 32 := by
+    simp only [wordAt_eq t 268436696 (by decide +kernel), mem]
+    refine read32_write32_same _ _ _
+  simp only [word, arg, BitVec.toNat_setWidth]
+  omega
+
+def shapeAt (t : State) : Prop :=
+  Trail t → Water t → t.getX 27 = 268435456 → literals t → atTrap t →
+    osShape (t.getX 1).toNat (request t)
+
+theorem frameBridge (classify : ∀ t, shapeAt t) : replyFrame := by
+  refine fun ep n fs ws s tr t start zero base run' lit trap ↦ ?_
+  have z : s.getX 25#5 = 0#64 := zero
+  have w : Water s := by simp only [Water, start, z]; refine ⟨by decide +kernel, True.intro⟩
+  have shape := classify t (trailInv _ _ (projectPrefix ep n fs ws s tr t 0 start run').2)
+    (waterRun ep n fs ws s tr t w run') ((keepBases ep n fs ws s tr t run').2.trans base) lit trap
+  refine ⟨fun nr e ↦ ?_, fun _ _ _ _ h ↦ replySafe shape h⟩
+  simp only [e, osShape] at shape
+
+-- A negative errno must fail the signed W test; successful lengths are
+-- bounded in the full X register, which is what the caller copies.
+def positiveBound (x : BitVec 64) (n : Nat) : Prop :=
+  0 ≤ (x.setWidth 32).toInt → x.toNat ≤ n
+
+def onPositive (s : State) (n : Nat) : Prop :=
+  ¬ conditionHolds 13#4 s.nzcv = true → 0 < (s.getX 0#5).toNat ∧ (s.getX 0#5).toNat ≤ n
+
+theorem pastZero {x : BitVec 64}
+    (h : ¬ conditionHolds 13#4 (addWithCarry (x.setWidth 32) 0xffffffff#32 true).2 = true) :
+    0 < x.toNat := by
+  refine Nat.pos_of_ne_zero (fun z ↦ h ?_)
+  have eq : x = 0#64 := BitVec.eq_of_toNat_eq z
+  cases eq
+  decide +kernel
+
+theorem notLE {w : BitVec 32}
+    (h : ¬ conditionHolds 13#4 (addWithCarry w 0xffffffff#32 true).2 = true) : 0 ≤ w.toInt := by
+  have le : ∀ f : Flags, conditionHolds 11#4 f = true → conditionHolds 13#4 f = true := by
+    refine fun ⟨n,z,c,v⟩ ↦ ?_
+    cases n <;> cases z <;> cases c <;> cases v <;> decide +kernel
+  have bad : ¬ w.toInt < 0 := by
+    refine fun lt ↦ h (le _ ?_)
+    simp only [cmpw0_lt, lt]
+  omega
+
+theorem errnoBound (e n : Nat) (lo : 0 < e) (hi : e ≤ 4095) :
+    positiveBound (resultX (.err e)) n := by
+  refine fun h ↦ ?_
+  have sign := toInt_cases32 ((resultX (.err e)).setWidth 32)
+  have top := ((resultX (.err e)).setWidth 32).isLt
+  have big : 2147483648 ≤ ((resultX (.err e)).setWidth 32).toNat := by
+    simp only [resultX, BitVec.toNat_setWidth, BitVec.toNat_neg, BitVec.toNat_ofNat]
+    omega
+  omega
+
+theorem waitBound {s t : State} {fs ws ev} (os : svc fs ws s ev t)
+    (trail : Trail s) (pc : s.pc = pcAt 144) (args : waitArgs) :
+    positiveBound (t.getX 0#5) 64 := by
+  have ⟨x, _, _, _, nr, _, _, size, timeout, mask, sig, _⟩ :=
+    blockAt (start := 137) (n := 7) trail pc (by decide +kernel) (by decide +kernel) args
+  have call : request s = .epollWait (s.getX 0).toNat 64 := by
+    have d : (s.getX 3).toNat = 4294967295 := (congrArg BitVec.toNat timeout).trans rfl
+    have tag : (s.getX 8).toNat = 22 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, d, mask, sig, size, and_true, ↓reduceIte]
+    refine rfl
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have k := os.2.2.1
+  simp only [x0]
+  cases r : ev.ret <;> simp only [kernelReply, call, r, kernelStep, Bool.and_eq_true, decide_eq_true_eq] at k
+  · cases k.1
+  · cases k.1
+  · refine fun _ ↦ ?_; simp only [resultX, BitVec.toNat_ofNat]; omega
+  · cases k.1
+  · refine errnoBound _ _ k.2.1 k.2.2.1
+
+theorem readBound {s t : State} {fs ws ev} (os : svc fs ws s ev t)
+    (trail : Trail s) (pc : s.pc = pcAt 171) (args : readArgs) :
+    positiveBound (t.getX 0#5) 4096 := by
+  have ⟨x, _, _, _, nr, _, _, size, _⟩ :=
+    blockAt (start := 167) (n := 4) trail pc (by decide +kernel) (by decide +kernel) args
+  have call : request s = .read (s.getX 0).toNat 4096 := by simp only [request, nr, size]; refine rfl
+  have x0 : t.getX 0#5 = resultX ev.ret := (congrArg (fun u : State => u.getX 0#5) os.2.2.2).trans rfl
+  have k := os.2.2.1
+  simp only [x0]
+  cases r : ev.ret <;> simp only [kernelReply, call, r, kernelStep, decide_eq_true_eq] at k
+  · cases k.1
+  · refine fun _ ↦ ?_; simp only [resultX, BitVec.toNat_ofNat]; omega
+  · cases k.1
+  · cases k.1
+  · refine errnoBound _ _ k.2.1 k.2.2.1
+
+def ifDifferent (s : State) (i j : Nat) : Prop :=
+  ¬ conditionHolds 0#4 s.nzcv = true → s.xn i ≠ s.xn j
+
+def ifBelow (s : State) : Prop :=
+  ¬ conditionHolds 2#4 s.nzcv = true → (s.getX 10#5).toNat < (s.getX 25#5).toNat
+
+def slotRange (s : State) : Prop :=
+  268443648 ≤ (s.getX 12#5).toNat ∧ (s.getX 12#5).toNat + 16 ≤ 269496320
+
+def permitted : Option Access → Prop
+  | none => True
+  | some a => 268435456 ≤ a.addr.toNat ∧ a.addr.toNat + a.bytes ≤ 269496320 ∧
+    (a.store = true → 268443648 ≤ a.addr.toNat ∨ (a.addr.toNat = 268436696 ∧ a.bytes = 4))
+
+theorem cpuFrame {s t : State} {a : Option Access}
+    (ok : IlkLean.A64.step loopEnv s = .ok (t,a)) (safe : permitted a) : unchanged s t := by
+  have ⟨_, _, he⟩ := step_ok ok
+  refine fun n hn ↦ ?_
+  simp only [constantByte] at hn
+  have small : n < 2^64 := by omega
+  simp only [State.byteAt, small, ↓reduceIte]
+  refine exec_mem he _ (fun ac eq st hit ↦ ?_)
+  cases eq
+  have ⟨_, _, atAddr⟩ := safe
+  have loc := atAddr st
+  simp only [Access.touches, BitVec.toNat_sub, BitVec.toNat_ofNat, Nat.mod_eq_of_lt small] at hit
+  omega
+
+def contextAt (s : State) : Prop :=
+  s.getX 26#5 = 268443648#64 ∧ s.getX 27#5 = 268435456#64 ∧
+  269496320 ≤ s.sp.toNat ∧ literals s ∧ Water s ∧ Trail s
+
+def Located (N : Nat → State → Prop) (s : State) : Prop :=
+  ∃ i, (137 ≤ i ∧ i < 324) ∧ s.pc = pcAt i ∧ N i s
+
+def Transfer (N : Nat → State → Prop) (s : State) : Prop :=
+  (∀ t a, IlkLean.A64.step loopEnv s = .ok (t,a) → permitted a ∧ Located N t) ∧
+  (∀ t w, fetch loopEnv s.pc = some w → boundary s t w → unchanged s t ∧ Located N t) ∧
+  (∀ fs ws ev t, svc fs ws s ev t → Located N t)
+
+def Row (N : Nat → State → Prop) (i : Nat) : Prop :=
+  ∀ s, s.pc = pcAt i → contextAt s → N i s → Transfer N s
+
+-- When both successors need the same bounds, the flags need not be reduced.
+theorem cmpOnly {s t : State} {a : Option Access} {sh imm r rd}
+    (h : exec (.subsImmW sh imm r rd) s = .ok (t,a)) :
+    ∃ v f, ((s.setW rd v).setFlags f).next = t ∧ a = none := by
+  simp only [exec_subsImmW] at h
+  cases h
+  refine ⟨_, _, rfl, rfl⟩
+
+theorem normalRow {N : Nat → State → Prop} {s : State} {w : BitVec 32} {i : Inst}
+    (f : fetch loopEnv s.pc = some w) (d : decode w = i)
+    (no : (w == 0xd4000001 || externalWord w) = false)
+    (step' : ∀ t a, exec i s = .ok (t,a) → permitted a ∧ Located N t) : Transfer N s := by
+  refine ⟨fun t a h ↦ ?_, fun t v hv b ↦ ?_, fun fs ws ev t os ↦ ?_⟩
+  · have ⟨v, hv, he⟩ := step_ok h
+    have e := Option.some.inj (hv.symm.trans f)
+    simp only [e, d] at he
+    refine step' t a he
+  · have e := Option.some.inj (f.symm.trans hv)
+    cases e
+    simp only [boundary] at b
+    split at b <;> first | cases no | cases b
+  · have e := Option.some.inj (f.symm.trans os.1)
+    cases e
+    cases no
+
+theorem svcRegs {s t : State} {fs ws ev} (os : svc fs ws s ev t)
+    (r : BitVec 5) (ne : r ≠ 0) : t.getX r = s.getX r := by
+  refine (congrArg (fun u : State => u.getX r) os.2.2.2).trans ?_
+  simp only [resume, getX_set, ne, ↓reduceIte]
+
+theorem trapRow {N : Nat → State → Prop} {s : State} (f : atTrap s)
+    (next : ∀ fs ws ev t, svc fs ws s ev t → Located N t) : Transfer N s := by
+  refine ⟨fun t a h ↦ ?_, fun t w hw b ↦ ?_, next⟩
+  · simp only [IlkLean.A64.step, show fetch loopEnv s.pc = some 0xd4000001 from f] at h
+    cases h
+  · have eq := Option.some.inj (hw.symm.trans f)
+    cases eq
+    cases b
+
+theorem externalRow {N : Nat → State → Prop} {s : State} {w : BitVec 32}
+    (f : fetch loopEnv s.pc = some w) (d : decode w = .unsupported w) (ne : w ≠ 0xd4000001)
+    (next : ∀ t, boundary s t w → unchanged s t ∧ Located N t) : Transfer N s := by
+  refine ⟨fun t a h ↦ ?_, fun t v hv b ↦ ?_, fun _ _ _ _ os ↦ ?_⟩
+  · simp only [IlkLean.A64.step, f, d, exec] at h
+    cases h
+  · have eq := Option.some.inj (hv.symm.trans f)
+    cases eq
+    refine next t b
+  · refine absurd (Option.some.inj (f.symm.trans os.1)) ne
+
+def afterBL (s t : State) (j : Nat) : Prop :=
+  unchanged s t ∧ t.pc = pcAt j ∧ t.getX 22#5 = s.getX 22#5 ∧
+    t.getX 23#5 = s.getX 23#5 ∧ t.getX 28#5 = s.getX 28#5
+
+theorem parseReturn {s t : State} (pc : s.pc = pcAt 183) (sp : 269496320 ≤ s.sp.toNat)
+    (lit : literals s) (client : (s.xn 28).toNat < 43064) (len : (s.xn 3).toNat ≤ 4096)
+    (st : (s.xn 0).toNat = 268443652 + 16 * (s.xn 28).toNat)
+    (val : (s.xn 1).toNat = 268443656 + 16 * (s.xn 28).toNat)
+    (buf : (s.xn 2).toNat = 268439552) (call : boundary s t 0x94000090) : afterBL s t 184 := by
+  have c := parseProgress_proof s _ sp lit.1 client st val buf len
+  simp only [boundary, bodyRun, pc] at call
+  have ⟨k, log, ret⟩ := call
+  have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
+  refine ⟨fun a ha ↦ ?_, e, regs 22 (by omega) (by omega), regs 23 (by omega) (by omega),
+    regs 28 (by omega) (by omega)⟩
+  simp only [constantByte] at ha
+  refine fp.2.2 a (fun h ↦ ?_) (fun h ↦ ?_) <;> simp only [tick.parse.within] at h <;> omega
+
+theorem countReturn {s t : State} (pc : s.pc = pcAt 284) (sp : 269496320 ≤ s.sp.toNat)
+    (tbl : (s.xn 0).toNat = 268443648) (out : (s.xn 1).toNat = 268436480)
+    (count : (s.xn 2).toNat ≤ 43064) (call : boundary s t 0x9400009d) : afterBL s t 285 := by
+  have c := countProgress_proof s sp tbl out count
+  simp only [boundary, bodyRun, pc] at call
+  have ⟨k, log, ret⟩ := call
+  have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
+  refine ⟨fun a ha ↦ fp.2.2 a (fun h ↦ ?_), e, regs 22 (by omega) (by omega),
+    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega)⟩
+  simp only [constantByte, tick.slots.within] at ha h
+  omega
+
+theorem renderReturn {s t : State} (pc : s.pc = pcAt 289) (sp : 269496320 ≤ s.sp.toNat)
+    (lit : literals s) (dest : (s.xn 0).toNat = 268436544) (call : boundary s t 0x9400006f) :
+    afterBL s t 290 := by
+  have c := renderProgress_proof s sp lit.2.1 dest
+  simp only [boundary, bodyRun, pc] at call
+  have ⟨k, log, ret⟩ := call
+  have ⟨_, e, _, regs, fp, _⟩ := c.2 k t log ret
+  refine ⟨fun a ha ↦ fp.2.2 a (fun h ↦ ?_), e, regs 22 (by omega) (by omega),
+    regs 23 (by omega) (by omega), regs 28 (by omega) (by omega)⟩
+  simp only [constantByte, tick.render.within] at ha h
+  omega
+
+def covers (N : Nat → State → Prop) (lo hi : Nat) : Prop :=
+  ∀ i, lo ≤ i → i < hi → Row N i
+
+theorem singleRow {N : Nat → State → Prop} {i : Nat} (row : Row N i) : covers N i (i+1) := by
+  refine fun j lo hi ↦ ?_
+  have eq : j = i := by omega
+  cases eq
+  refine row
+
+theorem joinRows {N : Nat → State → Prop} {i j k : Nat} (left : covers N i j)
+    (right : covers N j k) : covers N i k := by
+  refine fun m lo hi ↦ (Decidable.em (m < j)).elim (fun l ↦ left _ lo l) (fun h ↦ right _ (by omega) hi)
+
+theorem locate {N : Nat → State → Prop} {s : State} {i : Nat} (loc : Located N s)
+    (pc : s.pc = pcAt i) (small : i < 324) : N i s := by
+  have ⟨j, bounds, e, inv⟩ := loc
+  have a := congrArg BitVec.toNat (e.symm.trans pc)
+  simp only [pcAt, BitVec.toNat_ofNat] at a
+  have eq : j = i := by omega
+  cases eq
+  refine inv
+
+def Active (N : Nat → State → Prop) (s : State) : Prop := contextAt s ∧ Located N s
+
+theorem transferAt {N : Nat → State → Prop} (rows : covers N 137 324) {s : State}
+    (b : Active N s) : Transfer N s := by
+  have ⟨i, bounds, pc, inv⟩ := b.2
+  refine rows i bounds.1 bounds.2 s pc b.1 inv
+
+theorem nextActive {N : Nat → State → Prop} {s u : State} {ep n : Nat} {fs ws tr}
+    (b : Active N s) (reach : reachablePC n s) (run' : prefixRun ep 1 fs ws s tr u)
+    (ok : unchanged s u) (loc : Located N u) : Active N u := by
+  have ⟨table, arena, sp, lit, water, _⟩ := b.1
+  have ⟨bt, ba⟩ := keepBases ep 1 fs ws s tr u run'
+  have su := keepSP ep 1 fs ws s tr u run'
+  refine ⟨⟨bt.trans table, ba.trans arena, ?_, carryLiterals ok lit, waterRun ep 1 fs ws s tr u water run',
+    trailInv _ _ (projectPrefix ep 1 fs ws s tr u n reach run').2⟩, loc⟩
+  simp only [su, sp]
+
+theorem throughPrefix {N : Nat → State → Prop} (rows : covers N 137 324)
+    (shape : ∀ t, shapeAt t) (ep : Nat) : ∀ n fs ws s tr t i, reachablePC i s → Active N s →
+    prefixRun ep n fs ws s tr t → unchanged s t ∧ Active N t
+  | 0, _, _, _, _, _, _, _, b, h => by
+    have ⟨_, e⟩ := h
+    cases e
+    refine ⟨fun _ _ ↦ rfl, b⟩
+  | n+1, fs, ws, s, tr, t, i, reach, b, h => by
+    have ⟨cpu, ext, trap⟩ := transferAt rows b
+    have ⟨u, move⟩ := h
+    have compose : ∀ ds watches rest events, prefixRun ep 1 fs ws s events u →
+        prefixRun ep n ds watches u rest t → unchanged s u → Located N u → unchanged s t ∧ Active N t := by
+      refine fun ds watches rest events one tail ok loc ↦ ?_
+      have active := nextActive b reach one ok loc
+      have next := (projectPrefix ep 1 fs ws s events u i reach one).2
+      have ⟨frame, state⟩ := throughPrefix rows shape ep n ds watches u rest t _ next active tail
+      refine ⟨fun a ha ↦ (frame a ha).trans (ok a ha), state⟩
+    cases move with
+    | inl inner =>
+      have one : prefixRun ep 1 fs ws s [] u := ⟨u, .inl ⟨inner.1, rfl, rfl⟩⟩
+      cases inner.1 with
+      | inl step' =>
+        have ⟨a, hs⟩ := step'
+        have ⟨safe, loc⟩ := cpu u a hs
+        refine compose _ _ _ _ one inner.2 (cpuFrame hs safe) loc
+      | inr call =>
+        have ⟨w,f,he⟩ := call
+        have ⟨frame, loc⟩ := ext u w f he
+        refine compose _ _ _ _ one inner.2 frame loc
+    | inr os =>
+      have ⟨ev, rest, _, hs, tail⟩ := os
+      have one : prefixRun ep 1 fs ws s [ev] u := ⟨u, .inr ⟨ev, [], rfl, hs, rfl, rfl⟩⟩
+      have ⟨_, arena, _, lit, water, trail⟩ := b.1
+      have frame := replySafe (shape s trail water arena lit hs.1) hs
+      refine compose _ _ _ _ one tail frame (trap fs ws ev u hs)
+
+theorem startIndex {N : Nat → State → Prop} (rows : covers N 137 324)
+    (shape : ∀ t, shapeAt t) (init : ∀ s, N 137 s) {ep n fs ws s tr t}
+    (setup : ready s) (h : prefixRun ep n fs ws s tr t) : unchanged s t ∧ Active N t := by
+  have ⟨start, zero, table, arena, sp, lit⟩ := setup
+  have z : s.getX 25#5 = 0#64 := zero
+  have w : Water s := by simp only [Water, start, z]; refine ⟨by decide +kernel, True.intro⟩
+  refine throughPrefix rows shape ep n fs ws s tr t 0 start
+    ⟨⟨table, arena, sp, lit, w, trailInv 0 s start⟩, 137, by decide +kernel, start, init s⟩ h
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -1691,6 +2061,95 @@ theorem kernelBuffers_proof : kernelBuffers := by
     simp only [userBuffers, num]
     refine True.intro
 
+theorem classifyTrap : ∀ t, shapeAt t := by
+  refine fun t trail water arena lit trap ↦ ?_
+  have ⟨_, _, flags, mask, high⟩ := lit
+  have sites := (checkedFetch trap).1.1
+  simp only [trailCheck, Bool.and_eq_true] at sites
+  have atSite := sites.2
+  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,
+    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, timeout, z4, sig, _⟩ := blockAt (start := 137) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) waitArgs_proof
+    have tag : (t.getX 8).toNat = 22 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 4294967295 := (congrArg BitVec.toNat timeout).trans rfl
+    simp only [request, tag, d, z4, sig, and_true, ↓reduceIte, osShape, ptr, size, bx, arena]
+    refine ⟨rfl,rfl⟩
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 167) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) readArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, ptr, size, bx, arena, osShape]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, fl, z4, z5⟩, _⟩ := blockAt (start := 191) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) headPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, fl, z4, z5⟩, _⟩ := blockAt (start := 206) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) notFoundPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _⟩ := blockAt (start := 217) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeClientArgs_proof
+    have tag : (t.getX 8).toNat = 57 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, mode, mem⟩ := blockAt (start := 229) (n := 6) trail pc
+      (by decide +kernel) (by decide +kernel) acceptArgs_proof
+    have tag : (t.getX 8).toNat = 242 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [bx, arena, ← mem] at mode
+    have f : read32 t.mem (268435456 + 1176) = 526336 := (wordAt_eq t 268436632 (by decide +kernel)).symm.trans flags
+    have m : (t.getX 3).toNat = 526336 := (congrArg BitVec.toNat (mode.trans (congrArg (BitVec.setWidth 64) f))).trans rfl
+    have p : (t.getX 1).toNat = 0 := (congrArg BitVec.toNat ptr).trans rfl
+    have n : (t.getX 2).toNat = 0 := (congrArg BitVec.toNat size).trans rfl
+    simp only [request, tag, p, n, m, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, op, arg, ptr, fd, mem⟩ := blockAt (start := 244) (n := 8) trail pc
+      (by decide +kernel) (by decide +kernel) addArgs_proof
+    have tag : (t.getX 8).toNat = 21 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [bx, arena] at ptr mem
+    have d : (t.getX 3).toNat = 268436688 := (congrArg BitVec.toNat ptr).trans rfl
+    have data := addData water pc fd arg mem
+    have one : (t.getX 1).toNat = 1 := (congrArg BitVec.toNat op).trans rfl
+    simp only [request, tag, one, d, Nat.reduceAdd, mask, high, data, and_true, ↓reduceIte, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _⟩, _⟩ := blockAt (start := 267) (n := 1) trail pc
+      (by decide +kernel) (by decide +kernel) overflowClose_proof
+    have tag : (t.getX 8).toNat = 57 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, osShape]
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 270) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) timerArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, ptr, size, bx, arena, osShape]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, clock, ptr, _⟩ := blockAt (start := 277) (n := 3) trail pc
+      (by decide +kernel) (by decide +kernel) clockArgs_proof
+    have tag : (t.getX 8).toNat = 113 := (congrArg BitVec.toNat nr).trans rfl
+    have z : (t.getX 0).toNat = 0 := (congrArg BitVec.toNat clock).trans rfl
+    simp only [request, tag, z, ↓reduceIte, osShape, ptr, bx, arena]
+    refine rfl
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, fl, z4, z5⟩, _⟩ := blockAt (start := 308) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) chunkPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    have d : (t.getX 3).toNat = 16448 := (congrArg BitVec.toNat fl).trans rfl
+    simp only [request, tag, d, z4, z5, and_true, ↓reduceIte, osShape]
+  have pc := atSite
+  · have ⟨x, bx, _, _, nr, _⟩ := blockAt (start := 318) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeTickArgs_proof
+    have tag : (t.getX 8).toNat = 57 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [request, tag, osShape]
+theorem replyFrame_proof : replyFrame := frameBridge classifyTrap
+
 theorem fixedAccess_proof : fixedAccess := by
   refine fun ep n fs ws s tr t start base h ↦ ?_
   have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2
@@ -1720,3 +2179,3814 @@ theorem fixedAccess_proof : fixedAccess := by
       spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
       getXSP_eq, arena, idx, loopEnv_allow]
     refine ⟨_, rfl⟩
+def need137 (s : State) : Prop := True
+def need145 (s : State) : Prop := positiveBound (s.getX 0#5) 64
+def need146 (s : State) : Prop := onPositive s 64
+def need147 (s : State) : Prop := (s.getX 0#5).toNat ≤ 64
+def need148 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64
+def need149 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat
+def need150 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ ifDifferent s 23 22
+def need151 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat
+def need152 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat ∧ (s.getX 11#5).toNat = 4 * (s.getX 23#5).toNat
+def need153 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat ∧ (s.getX 11#5).toNat = 4 * (s.getX 23#5).toNat + 2
+def need161 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ ifBelow s
+def need162 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064
+def need163 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 10#5).toNat
+def need167 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat
+def need172 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096
+def need178 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ onPositive s 4096
+def need179 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 0#5).toNat ∧ (s.getX 0#5).toNat ≤ 4096
+def need180 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096
+def need181 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat
+def need182 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat
+def need183 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 268439552
+def need184 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064
+def need186 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 9#5).toNat = 2
+def need233 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 294
+def need246 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 310
+def need254 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ slotRange s
+def need255 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 1 ∧ slotRange s
+def need258 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 2 ∧ slotRange s
+def need260 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 3 ∧ slotRange s
+def need282 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268443648
+def need283 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268443648 ∧ (s.getX 1#5).toNat = 268436480
+def need284 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268443648 ∧ (s.getX 1#5).toNat = 268436480 ∧ (s.getX 2#5).toNat ≤ 43064
+def need286 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268436544
+def need288 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 256 ∧ (s.getX 0#5).toNat = 268436544
+def need291 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat
+def need292 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ ifDifferent s 15 25
+def need293 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat < (s.getX 25#5).toNat
+def need294 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat < (s.getX 25#5).toNat ∧ slotRange s
+def need296 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s
+def need302 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 3 ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s
+
+def grid (i : Nat) : State → Prop :=
+  let k := i - 137
+  let page := [[need137, need137, need137, need137, need137, need137, need137, need137, need145, need146, need147, need148, need149, need150, need151, need152],
+    [need153, need151, need149, need149, need149, need149, need149, need149, need161, need162, need163, need163, need163, need163, need167, need167],
+    [need167, need167, need167, need172, need172, need172, need172, need172, need172, need178, need179, need180, need181, need182, need183, need184],
+    [need167, need186, need167, need167, need167, need167, need167, need167, need167, need167, need167, need167, need167, need167, need167, need167],
+    [need167, need167, need184, need184, need184, need184, need184, need184, need184, need184, need184, need184, need184, need184, need184, need184],
+    [need184, need184, need184, need184, need167, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149],
+    [need233, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need246, need149, need149],
+    [need149, need149, need149, need149, need149, need254, need255, need255, need254, need258, need254, need260, need149, need149, need149, need149],
+    [need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149, need149],
+    [need149, need282, need283, need284, need149, need286, need286, need288, need286, need149, need291, need292, need293, need294, need294, need296],
+    [need296, need296, need296, need296, need296, need302, need302, need302, need296, need296, need296, need296, need296, need296, need296, need296],
+    [need296, need296, need296, need296, need296, need296, need296, need296, need296, need291, need291]].getD (k / 16) []
+  page.getD (k % 16) (fun _ => False)
+theorem card137 (s : State) : grid 137 s = (True) := rfl
+theorem card138 (s : State) : grid 138 s = (True) := rfl
+theorem card139 (s : State) : grid 139 s = (True) := rfl
+theorem card140 (s : State) : grid 140 s = (True) := rfl
+theorem card141 (s : State) : grid 141 s = (True) := rfl
+theorem card142 (s : State) : grid 142 s = (True) := rfl
+theorem card143 (s : State) : grid 143 s = (True) := rfl
+theorem card144 (s : State) : grid 144 s = (True) := rfl
+theorem card145 (s : State) : grid 145 s = (positiveBound (s.getX 0#5) 64) := rfl
+theorem card146 (s : State) : grid 146 s = (onPositive s 64) := rfl
+theorem card147 (s : State) : grid 147 s = ((s.getX 0#5).toNat ≤ 64) := rfl
+theorem card148 (s : State) : grid 148 s = ((s.getX 22#5).toNat ≤ 64) := rfl
+theorem card149 (s : State) : grid 149 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card150 (s : State) : grid 150 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ ifDifferent s 23 22) := rfl
+theorem card151 (s : State) : grid 151 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat) := rfl
+theorem card152 (s : State) : grid 152 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat ∧ (s.getX 11#5).toNat = 4 * (s.getX 23#5).toNat) := rfl
+theorem card153 (s : State) : grid 153 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat ∧ (s.getX 11#5).toNat = 4 * (s.getX 23#5).toNat + 2) := rfl
+theorem card154 (s : State) : grid 154 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat < (s.getX 22#5).toNat) := rfl
+theorem card155 (s : State) : grid 155 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card156 (s : State) : grid 156 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card157 (s : State) : grid 157 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card158 (s : State) : grid 158 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card159 (s : State) : grid 159 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card160 (s : State) : grid 160 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card161 (s : State) : grid 161 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ ifBelow s) := rfl
+theorem card162 (s : State) : grid 162 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064) := rfl
+theorem card163 (s : State) : grid 163 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 10#5).toNat) := rfl
+theorem card164 (s : State) : grid 164 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 10#5).toNat) := rfl
+theorem card165 (s : State) : grid 165 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 10#5).toNat) := rfl
+theorem card166 (s : State) : grid 166 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 10#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 10#5).toNat) := rfl
+theorem card167 (s : State) : grid 167 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card168 (s : State) : grid 168 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card169 (s : State) : grid 169 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card170 (s : State) : grid 170 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card171 (s : State) : grid 171 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card172 (s : State) : grid 172 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
+theorem card173 (s : State) : grid 173 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
+theorem card174 (s : State) : grid 174 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
+theorem card175 (s : State) : grid 175 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
+theorem card176 (s : State) : grid 176 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
+theorem card177 (s : State) : grid 177 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
+theorem card178 (s : State) : grid 178 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ onPositive s 4096) := rfl
+theorem card179 (s : State) : grid 179 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 0#5).toNat ∧ (s.getX 0#5).toNat ≤ 4096) := rfl
+theorem card180 (s : State) : grid 180 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096) := rfl
+theorem card181 (s : State) : grid 181 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card182 (s : State) : grid 182 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card183 (s : State) : grid 183 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 268439552) := rfl
+theorem card184 (s : State) : grid 184 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card185 (s : State) : grid 185 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card186 (s : State) : grid 186 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 9#5).toNat = 2) := rfl
+theorem card187 (s : State) : grid 187 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card188 (s : State) : grid 188 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card189 (s : State) : grid 189 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card190 (s : State) : grid 190 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card191 (s : State) : grid 191 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card192 (s : State) : grid 192 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card193 (s : State) : grid 193 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card194 (s : State) : grid 194 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card195 (s : State) : grid 195 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card196 (s : State) : grid 196 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card197 (s : State) : grid 197 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card198 (s : State) : grid 198 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card199 (s : State) : grid 199 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card200 (s : State) : grid 200 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card201 (s : State) : grid 201 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card202 (s : State) : grid 202 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card203 (s : State) : grid 203 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card204 (s : State) : grid 204 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card205 (s : State) : grid 205 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card206 (s : State) : grid 206 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card207 (s : State) : grid 207 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card208 (s : State) : grid 208 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card209 (s : State) : grid 209 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card210 (s : State) : grid 210 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card211 (s : State) : grid 211 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card212 (s : State) : grid 212 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card213 (s : State) : grid 213 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card214 (s : State) : grid 214 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card215 (s : State) : grid 215 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card216 (s : State) : grid 216 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card217 (s : State) : grid 217 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card218 (s : State) : grid 218 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card219 (s : State) : grid 219 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card220 (s : State) : grid 220 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
+theorem card221 (s : State) : grid 221 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card222 (s : State) : grid 222 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card223 (s : State) : grid 223 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card224 (s : State) : grid 224 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card225 (s : State) : grid 225 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card226 (s : State) : grid 226 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card227 (s : State) : grid 227 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card228 (s : State) : grid 228 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card229 (s : State) : grid 229 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card230 (s : State) : grid 230 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card231 (s : State) : grid 231 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card232 (s : State) : grid 232 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card233 (s : State) : grid 233 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 294) := rfl
+theorem card234 (s : State) : grid 234 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card235 (s : State) : grid 235 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card236 (s : State) : grid 236 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card237 (s : State) : grid 237 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card238 (s : State) : grid 238 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card239 (s : State) : grid 239 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card240 (s : State) : grid 240 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card241 (s : State) : grid 241 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card242 (s : State) : grid 242 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card243 (s : State) : grid 243 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card244 (s : State) : grid 244 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card245 (s : State) : grid 245 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card246 (s : State) : grid 246 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 310) := rfl
+theorem card247 (s : State) : grid 247 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card248 (s : State) : grid 248 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card249 (s : State) : grid 249 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card250 (s : State) : grid 250 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card251 (s : State) : grid 251 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card252 (s : State) : grid 252 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card253 (s : State) : grid 253 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card254 (s : State) : grid 254 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ slotRange s) := rfl
+theorem card255 (s : State) : grid 255 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 1 ∧ slotRange s) := rfl
+theorem card256 (s : State) : grid 256 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 1 ∧ slotRange s) := rfl
+theorem card257 (s : State) : grid 257 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ slotRange s) := rfl
+theorem card258 (s : State) : grid 258 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 2 ∧ slotRange s) := rfl
+theorem card259 (s : State) : grid 259 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ slotRange s) := rfl
+theorem card260 (s : State) : grid 260 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 3 ∧ slotRange s) := rfl
+theorem card261 (s : State) : grid 261 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card262 (s : State) : grid 262 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card263 (s : State) : grid 263 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card264 (s : State) : grid 264 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card265 (s : State) : grid 265 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card266 (s : State) : grid 266 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card267 (s : State) : grid 267 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card268 (s : State) : grid 268 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card269 (s : State) : grid 269 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card270 (s : State) : grid 270 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card271 (s : State) : grid 271 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card272 (s : State) : grid 272 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card273 (s : State) : grid 273 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card274 (s : State) : grid 274 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card275 (s : State) : grid 275 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card276 (s : State) : grid 276 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card277 (s : State) : grid 277 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card278 (s : State) : grid 278 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card279 (s : State) : grid 279 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card280 (s : State) : grid 280 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card281 (s : State) : grid 281 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card282 (s : State) : grid 282 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268443648) := rfl
+theorem card283 (s : State) : grid 283 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268443648 ∧ (s.getX 1#5).toNat = 268436480) := rfl
+theorem card284 (s : State) : grid 284 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268443648 ∧ (s.getX 1#5).toNat = 268436480 ∧ (s.getX 2#5).toNat ≤ 43064) := rfl
+theorem card285 (s : State) : grid 285 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card286 (s : State) : grid 286 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268436544) := rfl
+theorem card287 (s : State) : grid 287 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268436544) := rfl
+theorem card288 (s : State) : grid 288 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 256 ∧ (s.getX 0#5).toNat = 268436544) := rfl
+theorem card289 (s : State) : grid 289 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 0#5).toNat = 268436544) := rfl
+theorem card290 (s : State) : grid 290 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat) := rfl
+theorem card291 (s : State) : grid 291 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat) := rfl
+theorem card292 (s : State) : grid 292 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ ifDifferent s 15 25) := rfl
+theorem card293 (s : State) : grid 293 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat < (s.getX 25#5).toNat) := rfl
+theorem card294 (s : State) : grid 294 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat < (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card295 (s : State) : grid 295 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat < (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card296 (s : State) : grid 296 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card297 (s : State) : grid 297 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card298 (s : State) : grid 298 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card299 (s : State) : grid 299 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card300 (s : State) : grid 300 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card301 (s : State) : grid 301 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card302 (s : State) : grid 302 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 3 ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card303 (s : State) : grid 303 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 3 ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card304 (s : State) : grid 304 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 3 ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card305 (s : State) : grid 305 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card306 (s : State) : grid 306 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card307 (s : State) : grid 307 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card308 (s : State) : grid 308 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card309 (s : State) : grid 309 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card310 (s : State) : grid 310 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card311 (s : State) : grid 311 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card312 (s : State) : grid 312 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card313 (s : State) : grid 313 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card314 (s : State) : grid 314 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card315 (s : State) : grid 315 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card316 (s : State) : grid 316 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card317 (s : State) : grid 317 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card318 (s : State) : grid 318 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card319 (s : State) : grid 319 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card320 (s : State) : grid 320 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card321 (s : State) : grid 321 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat ∧ slotRange s) := rfl
+theorem card322 (s : State) : grid 322 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat) := rfl
+theorem card323 (s : State) : grid 323 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 15#5).toNat ≤ (s.getX 25#5).toNat) := rfl
+
+theorem row137 : Row grid 137 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨138, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card138, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row138 : Row grid 138 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0xaa1b03e1 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x1b#5 0x00#6 0x1f#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨139, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card139, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row139 : Row grid 139 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0xd2800802 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0040#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨140, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card140, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row140 : Row grid 140 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0x12800003 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movnW 0#2 0#16 3#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movnW] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨141, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card141, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row141 : Row grid 141 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨142, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card142, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row142 : Row grid 142 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0xd2800105 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0008#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨143, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card143, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row143 : Row grid 143 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  have f : fetch loopEnv s.pc = some 0xd28002c8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0016#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨144, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card144, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+
+theorem row144 : Row grid 144 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have size := waitBound os trail pc waitArgs_proof
+  refine ⟨145, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card145]
+  refine size
+
+theorem row145 : Row grid 145 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card145] at inv
+  have wait := inv
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨146, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card146, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ?_
+  · simp only [onPositive, nzcv_set, getX_set, setW_eq, BitVec.reduceEq, ↓reduceIte]
+    refine fun h ↦ ⟨pastZero h, wait (notLE h)⟩
+
+theorem row146 : Row grid 146 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card146] at inv
+  have wait := inv
+  have f : fetch loopEnv s.pc = some 0x54fffeed := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7fff7#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨137, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card137, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨147, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card147, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine (wait untaken).2
+
+theorem row147 : Row grid 147 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card147] at inv
+  have len := inv
+  have f : fetch loopEnv s.pc = some 0xaa0003f6 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x16#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨148, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card148, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine len
+
+theorem row148 : Row grid 148 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card148] at inv
+  have batch := inv
+  have f : fetch loopEnv s.pc = some 0xd2800017 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, Nat.zero_le _⟩
+
+theorem row149 : Row grid 149 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card149] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb1602ff := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x16#5 0x00#6 0x17#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨150, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card150, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · refine fun h eq ↦ h ?_
+    simp only [nzcv_set, BitVec.reduceToNat, BitVec.shiftLeft_zero, cmp_eq]
+    refine eq
+
+theorem row150 : Row grid 150 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card150] at inv
+  have ⟨batch, cursor, cmp⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe60 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7fff3#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨137, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card137, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨151, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card151, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, ?_⟩
+  · have ne := cmp untaken
+    refine Nat.lt_of_le_of_ne cursor (fun e ↦ ne (BitVec.eq_of_toNat_eq e))
+
+theorem row151 : Row grid 151 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card151] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd37ef6eb := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ubfm 0x3e#6 0x3d#6 0x17#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have masks : decodeBitMasks true 61#6 62#6 false = some (0xfffffffffffffffc#64, 0xffffffffffffffff#64) := rfl
+  simp only [exec_ubfm, masks, BitVec.reduceToNat, lsl2] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨152, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card152, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row152 : Row grid 152 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card152] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9100096b := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x002#12 0x0b#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨153, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card153, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row153 : Row grid 153 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card153] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb86b7b6a := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x0b#5 true 0x1b#5 0x0a#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨154, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card154, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row154 : Row grid 154 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card154] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910006f7 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x001#12 0x17#5 0x17#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨155, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card155, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row155 : Row grid 155 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card155] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb14015f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x14#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨156, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card156, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row156 : Row grid 156 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card156] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000e40 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x00072#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨270, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card270, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨157, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card157, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row157 : Row grid 157 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card157] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb15014b := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x15#5 0x00#6 0x0a#5 0x0b#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨158, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card158, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row158 : Row grid 158 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card158] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100217f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x008#12 0x0b#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨159, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card159, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row159 : Row grid 159 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card159] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000823 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x00041#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨224, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card224, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨160, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card160, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row160 : Row grid 160 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card160] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb19015f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x19#5 0x00#6 0x0a#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨161, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card161, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · refine fun h ↦ ?_
+    simp only [nzcv_set, BitVec.reduceToNat, BitVec.shiftLeft_zero, cmp_cs] at h
+    refine Nat.lt_of_not_ge h
+
+theorem row161 : Row grid 161 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card161] at inv
+  have ⟨batch, cursor, cmp⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe82 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7fff4#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  have untaken : ¬ conditionHolds 2#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨162, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card162, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, Nat.lt_of_lt_of_le (cmp untaken) water.1⟩
+
+theorem row162 : Row grid 162 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card162] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0a134c := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addShift 0x0a#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨163, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card163, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row163 : Row grid 163 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card163] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨164, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card164, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row164 : Row grid 164 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card164] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨165, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card165, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row165 : Row grid 165 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card165] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe00 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7fff0#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨166, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card166, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row166 : Row grid 166 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card166] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0a03fc := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x1c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨167, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card167, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row167 : Row grid 167 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card167] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨168, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card168, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row168 : Row grid 168 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card168] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91400761 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm true 0x001#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨169, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card169, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row169 : Row grid 169 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card169] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2820002 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x1000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨170, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card170, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row170 : Row grid 170 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card170] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨171, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card171, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row171 : Row grid 171 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card171] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  have size := readBound os trail pc readArgs_proof
+  refine ⟨172, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card172]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel)]
+  refine ⟨batch, cursor, client, slot, size⟩
+
+theorem row172 : Row grid 172 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card172] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91002c09 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x00b#12 0x00#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨173, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card173, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, read⟩
+
+theorem row173 : Row grid 173 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card173] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨174, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card174, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, read⟩
+
+theorem row174 : Row grid 174 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card174] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000520 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x00029#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨215, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card215, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, client⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨175, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card175, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, read⟩
+
+theorem row175 : Row grid 175 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card175] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨176, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card176, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, read⟩
+
+theorem row176 : Row grid 176 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card176] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffca0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffe5#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨177, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card177, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, read⟩
+
+theorem row177 : Row grid 177 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card177] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsImmW, getWSP_eq, getXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, BitVec.reduceSetWidth, BitVec.reduceNot] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨178, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card178, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, ?_⟩
+  · simp only [onPositive, nzcv_set, getX_set, setW_eq, BitVec.reduceEq, ↓reduceIte]
+    refine fun h ↦ ⟨pastZero h, read (notLE h)⟩
+
+theorem row178 : Row grid 178 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card178] at inv
+  have ⟨batch, cursor, client, slot, read⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x540004ed := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x00027#19 0xd#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card217, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, client⟩
+  have untaken : ¬ conditionHolds 13#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨179, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card179, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, (read untaken).1, (read untaken).2⟩
+
+theorem row179 : Row grid 179 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card179] at inv
+  have ⟨batch, cursor, client, slot, nonempty, len⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨180, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card180, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, nonempty, len⟩
+
+theorem row180 : Row grid 180 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card180] at inv
+  have ⟨batch, cursor, client, slot, nonempty, len⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨181, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card181, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, nonempty, len, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row181 : Row grid 181 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card181] at inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨182, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card182, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, nonempty, len, st, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row182 : Row grid 182 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card182] at inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st, val⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨183, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card183, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, nonempty, len, st, val, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row183 : Row grid 183 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card183] at inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st, val, buf⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
+  refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨frame, ret, regs⟩ := parseReturn pc sp lit client len st val buf call
+  refine ⟨frame, 184, by decide +kernel, ret, ?_⟩
+  simp only [card184, regs.1, regs.2.1, regs.2.2]
+  refine ⟨batch, cursor, client⟩
+
+theorem row184 : Row grid 184 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card184] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨185, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card185, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row185 : Row grid 185 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card185] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨186, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card186, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot, rfl⟩
+
+theorem row186 : Row grid 186 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card186] at inv
+  have ⟨batch, cursor, client, slot, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb869798d := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x09#5 true 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨187, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card187, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row187 : Row grid 187 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card187] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710001bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨188, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card188, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row188 : Row grid 188 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card188] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffb20 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffd9#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨189, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card189, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row189 : Row grid 189 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card189] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨190, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card190, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row190 : Row grid 190 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card190] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x540001c1 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x0000e#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨204, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card204, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, client⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨191, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card191, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row191 : Row grid 191 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card191] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨192, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card192, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row192 : Row grid 192 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card192] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x100020e1 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .adr 0x0#2 0x00107#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨193, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card193, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row193 : Row grid 193 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card193] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2803822 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x01c1#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨194, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card194, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row194 : Row grid 194 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card194] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨195, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card195, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row195 : Row grid 195 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card195] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨196, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card196, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row196 : Row grid 196 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card196] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨197, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card197, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row197 : Row grid 197 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card197] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨198, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card198, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row198 : Row grid 198 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card198] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨199, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card199]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel)]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row199 : Row grid 199 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card199] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨200, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card200, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row200 : Row grid 200 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card200] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000221 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x00011#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card217, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, client⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨201, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card201, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row201 : Row grid 201 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card201] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨202, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card202, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, slot⟩
+
+theorem row202 : Row grid 202 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card202] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨203, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card203, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row203 : Row grid 203 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card203] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffca := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x3ffffca#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row204 : Row grid 204 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card204] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨205, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card205, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row205 : Row grid 205 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card205] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000181 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x0000c#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨217, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card217, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, client⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨206, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card206, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row206 : Row grid 206 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card206] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨207, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card207, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row207 : Row grid 207 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card207] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x10002d21 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .adr 0x0#2 0x00169#19 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_adr] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨208, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card208, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row208 : Row grid 208 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card208] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800ca2 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0065#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨209, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card209, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row209 : Row grid 209 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card209] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨210, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card210, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row210 : Row grid 210 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card210] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨211, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card211, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row211 : Row grid 211 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card211] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨212, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card212, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row212 : Row grid 212 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card212] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨213, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card213, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row213 : Row grid 213 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card213] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨214, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card214]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel)]
+  refine ⟨batch, cursor, client⟩
+
+theorem row214 : Row grid 214 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card214] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x14000003 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x0000003#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨217, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card217, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row215 : Row grid 215 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card215] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100013f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨216, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card216, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row216 : Row grid 216 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card216] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff7a0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffbd#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨217, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card217, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row217 : Row grid 217 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card217] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1c03e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨218, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card218, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row218 : Row grid 218 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card218] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨219, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card219, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client⟩
+
+theorem row219 : Row grid 219 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card219] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨220, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card220]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel), svcRegs os 28#5 (by decide +kernel)]
+  refine ⟨batch, cursor, client⟩
+
+theorem row220 : Row grid 220 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card220] at inv
+  have ⟨batch, cursor, client⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b1c134c := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addShift 0x1c#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨221, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card221, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, client, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row221 : Row grid 221 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card221] at inv
+  have ⟨batch, cursor, client, slot⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨222, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card222, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row222 : Row grid 222 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card222] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨223, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card223, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row223 : Row grid 223 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card223] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffb6 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x3ffffb6#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨149, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row224 : Row grid 224 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card224] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0a03ef := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x0a#5 0x00#6 0x1f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨225, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card225, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row225 : Row grid 225 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card225] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800010 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card226, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row226 : Row grid 226 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card226] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7101021f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x040#12 0x10#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨227, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card227, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row227 : Row grid 227 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card227] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff640 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffb2#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨228, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card228, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row228 : Row grid 228 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card228] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91000610 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x001#12 0x10#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨229, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card229, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row229 : Row grid 229 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card229] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0f03e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨230, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card230, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row230 : Row grid 230 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card230] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800001 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨231, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card231, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row231 : Row grid 231 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card231] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800002 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨232, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card232, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row232 : Row grid 232 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card232] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28024c9 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0126#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨233, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card233, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl⟩
+
+theorem row233 : Row grid 233 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card233] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8697b63 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x09#5 true 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨234, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card234, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row234 : Row grid 234 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card234] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2801e48 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x00f2#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨235, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card235, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row235 : Row grid 235 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card235] at inv
+  have ⟨batch, cursor⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨236, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card236]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel)]
+  refine ⟨batch, cursor⟩
+
+theorem row236 : Row grid 236 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card236] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100001f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x000#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨237, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card237, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row237 : Row grid 237 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card237] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff50b := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffa8#19 0xb#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨238, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card238, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row238 : Row grid 238 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card238] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd294ff11 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0xa7f8#16 0x11#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨239, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card239, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row239 : Row grid 239 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card239] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb11031f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x11#5 0x00#6 0x18#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨240, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card240, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row240 : Row grid 240 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card240] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000362 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x0001b#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨267, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card267, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨241, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card241, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row241 : Row grid 241 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card241] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91010229 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x040#12 0x11#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨242, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card242, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row242 : Row grid 242 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card242] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb09001f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x09#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨243, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card243, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row243 : Row grid 243 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card243] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000302 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x00018#19 0x2#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨267, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card267, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨244, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card244, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row244 : Row grid 244 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card244] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0003ee := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨245, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card245, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row245 : Row grid 245 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card245] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28026c9 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0136#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨246, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card246, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl⟩
+
+theorem row246 : Row grid 246 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card246] at inv
+  have ⟨batch, cursor, idx⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8297b6e := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x09#5 true 0x1b#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inr ⟨by omega, True.intro⟩
+  refine ⟨247, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card247, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row247 : Row grid 247 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card247] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1303e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x13#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨248, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card248, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row248 : Row grid 248 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card248] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800021 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0001#16 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨249, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card249, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row249 : Row grid 249 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card249] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0e03e2 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x0e#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨250, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card250, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row250 : Row grid 250 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card250] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91134363 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x4d0#12 0x1b#5 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨251, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card251, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row251 : Row grid 251 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card251] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28002a8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0015#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨252, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card252, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row252 : Row grid 252 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card252] at inv
+  have ⟨batch, cursor⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨253, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card253]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel)]
+  refine ⟨batch, cursor⟩
+
+theorem row253 : Row grid 253 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card253] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0e134c := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addShift 0x0e#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have fd := water.2
+  have ph : phase (pcAt 253) = 14 := by decide +kernel
+  simp only [pc, ph, live] at fd
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨254, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card254, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> refine ⟨by omega, by omega⟩
+
+theorem row254 : Row grid 254 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card254] at inv
+  have ⟨batch, cursor, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800029 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0001#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨255, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card255, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl, alloc⟩
+
+theorem row255 : Row grid 255 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card255] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f6989 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x1f#5 false 0x0c#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := alloc
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨256, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card256, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, idx, alloc⟩
+
+theorem row256 : Row grid 256 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card256] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := alloc
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨257, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card257, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, alloc⟩
+
+theorem row257 : Row grid 257 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card257] at inv
+  have ⟨batch, cursor, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800049 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0002#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨258, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card258, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl, alloc⟩
+
+theorem row258 : Row grid 258 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card258] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := alloc
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨259, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card259, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, alloc⟩
+
+theorem row259 : Row grid 259 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card259] at inv
+  have ⟨batch, cursor, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨260, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card260, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl, alloc⟩
+
+theorem row260 : Row grid 260 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card260] at inv
+  have ⟨batch, cursor, idx, alloc⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829799f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x09#5 true 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := alloc
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨261, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card261, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row261 : Row grid 261 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card261] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91000718 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨262, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card262, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row262 : Row grid 262 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card262] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910005c9 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x001#12 0x0e#5 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨263, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card263, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row263 : Row grid 263 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card263] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb19013f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x19#5 0x00#6 0x09#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨264, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card264, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row264 : Row grid 264 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card264] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffb49 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffda#19 0x9#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨226, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card226, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨265, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card265, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row265 : Row grid 265 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card265] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0903f9 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x09#5 0x00#6 0x1f#5 0x19#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨266, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card266, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row266 : Row grid 266 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card266] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffd8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x3ffffd8#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card226, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row267 : Row grid 267 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card267] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨268, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card268, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row268 : Row grid 268 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card268] at inv
+  have ⟨batch, cursor⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨269, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card269]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel)]
+  refine ⟨batch, cursor⟩
+
+theorem row269 : Row grid 269 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card269] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffd5 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x3ffffd5#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨226, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card226, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row270 : Row grid 270 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card270] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1403e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x14#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨271, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card271, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row271 : Row grid 271 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card271] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨272, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card272, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row272 : Row grid 272 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card272] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800102 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0008#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨273, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card273, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row273 : Row grid 273 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card273] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28007e8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x003f#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨274, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card274, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row274 : Row grid 274 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card274] at inv
+  have ⟨batch, cursor⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨275, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card275]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel)]
+  refine ⟨batch, cursor⟩
+
+theorem row275 : Row grid 275 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card275] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x7100201f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x008#12 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨276, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card276, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row276 : Row grid 276 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card276] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fff021 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ff81#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨277, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card277, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row277 : Row grid 277 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card277] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800000 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨278, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card278, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row278 : Row grid 278 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card278] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91104361 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x410#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨279, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card279, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row279 : Row grid 279 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card279] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800e28 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0071#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨280, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card280, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor⟩
+
+theorem row280 : Row grid 280 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card280] at inv
+  have ⟨batch, cursor⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨281, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card281]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel)]
+  refine ⟨batch, cursor⟩
+
+theorem row281 : Row grid 281 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card281] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1a03e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x1a#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨282, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card282, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row282 : Row grid 282 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card282] at inv
+  have ⟨batch, cursor, tbl⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91100361 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x400#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨283, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card283, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, tbl, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row283 : Row grid 283 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card283] at inv
+  have ⟨batch, cursor, tbl, out⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1903e2 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x19#5 0x00#6 0x1f#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨284, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card284, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, tbl, out, water.1⟩
+
+theorem row284 : Row grid 284 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card284] at inv
+  have ⟨batch, cursor, tbl, out, count⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9400009d := by simp only [pc]; decide +kernel
+  refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨frame, ret, regs⟩ := countReturn pc sp tbl out count call
+  refine ⟨frame, 285, by decide +kernel, ret, ?_⟩
+  simp only [card285, regs.1, regs.2.1, regs.2.2]
+  refine ⟨batch, cursor⟩
+
+theorem row285 : Row grid 285 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card285] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91110360 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x440#12 0x1b#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨286, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card286, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row286 : Row grid 286 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card286] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xf9420b61 := by simp only [pc]; decide +kernel
+  refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
+  simp only [boundary] at call
+  cases call
+  refine ⟨sameMemory rfl, ?_⟩
+  refine ⟨287, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card287, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, dest⟩
+
+theorem row287 : Row grid 287 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card287] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2802009 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0100#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨288, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card288, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl, dest⟩
+
+theorem row288 : Row grid 288 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card288] at inv
+  have ⟨batch, cursor, idx, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb8697b62 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x09#5 true 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have hi := batch
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨289, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card289, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, dest⟩
+
+theorem row289 : Row grid 289 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card289] at inv
+  have ⟨batch, cursor, dest⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x9400006f := by simp only [pc]; decide +kernel
+  refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
+  have ⟨frame, ret, regs⟩ := renderReturn pc sp lit dest call
+  refine ⟨frame, 290, by decide +kernel, ret, ?_⟩
+  simp only [card290, regs.1, regs.2.1, regs.2.2]
+  refine ⟨batch, cursor⟩
+
+theorem row290 : Row grid 290 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card290] at inv
+  have ⟨batch, cursor⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd280000f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨291, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card291, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, Nat.zero_le _⟩
+
+theorem row291 : Row grid 291 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card291] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb1901ff := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x19#5 0x00#6 0x0f#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨292, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card292, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, ?_⟩
+  · refine fun h eq ↦ h ?_
+    simp only [nzcv_set, BitVec.reduceToNat, BitVec.shiftLeft_zero, cmp_eq]
+    refine eq
+
+theorem row292 : Row grid 292 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card292] at inv
+  have ⟨batch, cursor, scan, cmp⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54ffee20 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ff71#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨149, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card149, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor⟩
+  have untaken : ¬ conditionHolds 0#4 s.nzcv = true := ‹_›
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨293, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card293, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_⟩
+  · have ne := cmp untaken
+    refine Nat.lt_of_le_of_ne scan (fun e ↦ ne (BitVec.eq_of_toNat_eq e))
+
+theorem row293 : Row grid 293 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card293] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x8b0f134c := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addShift 0x0f#5 0x04#6 0x1a#5 0x0c#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have bound := water.1
+  simp only [exec_addShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨294, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card294, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, ?_⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> refine ⟨by omega, by omega⟩
+
+theorem row294 : Row grid 294 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card294] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa0f03f0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x0f#5 0x00#6 0x1f#5 0x10#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨295, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card295, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row295 : Row grid 295 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card295] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910005ef := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x001#12 0x0f#5 0x0f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨296, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card296, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, ?_, tick⟩
+  · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
+      ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
+      BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      table, arena, Bool.false_eq_true] <;> omega
+
+theorem row296 : Row grid 296 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card296] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb87f698d := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x1f#5 false 0x0c#5 0x0d#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := tick
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨297, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card297, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row297 : Row grid 297 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card297] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710009bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x002#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨298, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card298, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row298 : Row grid 298 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card298] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54000140 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x0000a#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨308, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card308, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, scan, tick⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨299, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card299, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row299 : Row grid 299 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card299] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710005bf := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x001#12 0x0d#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨300, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card300, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row300 : Row grid 300 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card300] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffee1 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7fff7#19 0x1#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card291, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, scan⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨301, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card301, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row301 : Row grid 301 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card301] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800069 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0003#16 0x09#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨302, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card302, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, rfl, scan, tick⟩
+
+theorem row302 : Row grid 302 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card302] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb869798e := by simp only [pc]; decide +kernel
+  refine normalRow (i := .ldrW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_ldrW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := tick
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    cases st
+  refine ⟨303, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card303, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, idx, scan, tick⟩
+
+theorem row303 : Row grid 303 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card303] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x910005ce := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x001#12 0x0e#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨304, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card304, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, idx, scan, tick⟩
+
+theorem row304 : Row grid 304 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card304] at inv
+  have ⟨batch, cursor, idx, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb829798e := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x09#5 true 0x0c#5 0x0e#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := tick
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨305, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card305, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row305 : Row grid 305 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card305] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x710015df := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x005#12 0x0e#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨306, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card306, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row306 : Row grid 306 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card306] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffe23 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7fff1#19 0x3#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card291, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, scan⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨307, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card307, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row307 : Row grid 307 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card307] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x1400000b := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x000000b#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨318, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card318, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row308 : Row grid 308 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card308] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨309, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card309, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row309 : Row grid 309 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card309] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x91110361 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .addImm false 0x440#12 0x1b#5 0x01#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_addImm, getXSP_eq, setXSP_eq, BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨310, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card310, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row310 : Row grid 310 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card310] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28005e2 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x002f#16 0x02#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨311, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card311, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row311 : Row grid 311 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card311] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2880803 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x4040#16 0x03#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨312, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card312, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row312 : Row grid 312 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card312] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800004 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x04#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨313, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card313, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row313 : Row grid 313 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card313] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800005 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0000#16 0x05#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨314, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card314, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row314 : Row grid 314 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card314] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd28019c8 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x00ce#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨315, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card315, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row315 : Row grid 315 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card315] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨316, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card316]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), svcRegs os 15#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel)]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row316 : Row grid 316 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card316] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xeb02001f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_subsShift] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨317, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card317, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row317 : Row grid 317 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card317] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x54fffcc0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .bCond 0x7ffe6#19 0x0#4) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_bCond] at h
+  split at h
+  · cases h
+    refine ⟨True.intro, ?_⟩
+    refine ⟨291, by decide +kernel, ?_, ?_⟩
+    · simp only [pc_set, setW_eq, pc]; refine rfl
+    simp only [card291, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+    refine ⟨batch, cursor, scan⟩
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨318, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card318, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row318 : Row grid 318 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card318] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xaa1003e0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_orrShift, BitVec.reduceToNat, BitVec.shiftLeft_zero, getX_31, BitVec.zero_or] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨319, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card319, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row319 : Row grid 319 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card319] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xd2800728 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .movz true 0x0#2 0x0039#16 0x08#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_movz, BitVec.reduceToNat, BitVec.shiftLeft_zero, Bool.false_eq_true, ↓reduceIte] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨320, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card320, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row320 : Row grid 320 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card320] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  refine trapRow (by simp only [atTrap, pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)
+  refine ⟨321, by decide +kernel, ?_, ?_⟩
+  · refine (congrArg State.pc os.2.2.2).trans ?_
+    simp only [resume, pc_set, pc]; refine rfl
+  simp only [card321]
+  simp only [slotRange, svcRegs os 22#5 (by decide +kernel), svcRegs os 23#5 (by decide +kernel), svcRegs os 12#5 (by decide +kernel), svcRegs os 15#5 (by decide +kernel), svcRegs os 25#5 (by decide +kernel)]
+  refine ⟨batch, cursor, scan, tick⟩
+
+theorem row321 : Row grid 321 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card321] at inv
+  have ⟨batch, cursor, scan, tick⟩ := inv
+  have f : fetch loopEnv s.pc = some 0xb83f699f := by simp only [pc]; decide +kernel
+  refine normalRow (i := .strW 0x1f#5 false 0x0c#5 0x1f#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_strW, spMisaligned_eq, BitVec.reduceEq, decide_false, Bool.false_and, Bool.false_eq_true, getXSP_eq, ↓reduceIte, getX_31, BitVec.shiftLeft_zero, BitVec.add_zero] at h
+  cases h
+  refine ⟨?_, ?_⟩
+  · have ⟨lo, hi⟩ := tick
+    simp only [permitted, arena, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq,
+      Nat.reducePow, BitVec.reduceToNat]
+    refine ⟨by omega, by omega, fun st ↦ ?_⟩
+    refine .inl (by omega)
+  refine ⟨322, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card322, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan⟩
+
+theorem row322 : Row grid 322 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card322] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x71000718 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .subsImmW false 0x001#12 0x18#5 0x18#5) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  have ⟨_, _, eq, ac⟩ := cmpOnly h
+  cases ac
+  cases eq
+  refine ⟨True.intro, ?_⟩
+  refine ⟨323, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card323, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan⟩
+
+theorem row323 : Row grid 323 := by
+  refine fun s pc ctx inv ↦ ?_
+  have ⟨table, arena, sp, lit, water, trail⟩ := ctx
+  simp only [card323] at inv
+  have ⟨batch, cursor, scan⟩ := inv
+  have f : fetch loopEnv s.pc = some 0x17ffffe0 := by simp only [pc]; decide +kernel
+  refine normalRow (i := .b 0x3ffffe0#26) f rfl (by decide +kernel) ?_
+  refine fun t a h ↦ ?_
+  simp only [exec_b] at h
+  cases h
+  refine ⟨True.intro, ?_⟩
+  refine ⟨291, by decide +kernel, ?_, ?_⟩
+  · simp only [pc_set, setW_eq, pc]; refine rfl
+  simp only [card291, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
+  refine ⟨batch, cursor, scan⟩
+
+theorem rows137to148 : covers grid 137 148 :=
+  joinRows (singleRow row137)
+    (joinRows (singleRow row138)
+    (joinRows (singleRow row139)
+    (joinRows (singleRow row140)
+    (joinRows (singleRow row141)
+    (joinRows (singleRow row142)
+    (joinRows (singleRow row143)
+    (joinRows (singleRow row144)
+    (joinRows (singleRow row145)
+    (joinRows (singleRow row146)
+    (singleRow row147))))))))))
+
+theorem rows148to160 : covers grid 148 160 :=
+  joinRows (singleRow row148)
+    (joinRows (singleRow row149)
+    (joinRows (singleRow row150)
+    (joinRows (singleRow row151)
+    (joinRows (singleRow row152)
+    (joinRows (singleRow row153)
+    (joinRows (singleRow row154)
+    (joinRows (singleRow row155)
+    (joinRows (singleRow row156)
+    (joinRows (singleRow row157)
+    (joinRows (singleRow row158)
+    (singleRow row159)))))))))))
+
+theorem rows137to160 : covers grid 137 160 :=
+  joinRows rows137to148 rows148to160
+
+theorem rows160to171 : covers grid 160 171 :=
+  joinRows (singleRow row160)
+    (joinRows (singleRow row161)
+    (joinRows (singleRow row162)
+    (joinRows (singleRow row163)
+    (joinRows (singleRow row164)
+    (joinRows (singleRow row165)
+    (joinRows (singleRow row166)
+    (joinRows (singleRow row167)
+    (joinRows (singleRow row168)
+    (joinRows (singleRow row169)
+    (singleRow row170))))))))))
+
+theorem rows171to183 : covers grid 171 183 :=
+  joinRows (singleRow row171)
+    (joinRows (singleRow row172)
+    (joinRows (singleRow row173)
+    (joinRows (singleRow row174)
+    (joinRows (singleRow row175)
+    (joinRows (singleRow row176)
+    (joinRows (singleRow row177)
+    (joinRows (singleRow row178)
+    (joinRows (singleRow row179)
+    (joinRows (singleRow row180)
+    (joinRows (singleRow row181)
+    (singleRow row182)))))))))))
+
+theorem rows160to183 : covers grid 160 183 :=
+  joinRows rows160to171 rows171to183
+
+theorem rows137to183 : covers grid 137 183 :=
+  joinRows rows137to160 rows160to183
+
+theorem rows183to194 : covers grid 183 194 :=
+  joinRows (singleRow row183)
+    (joinRows (singleRow row184)
+    (joinRows (singleRow row185)
+    (joinRows (singleRow row186)
+    (joinRows (singleRow row187)
+    (joinRows (singleRow row188)
+    (joinRows (singleRow row189)
+    (joinRows (singleRow row190)
+    (joinRows (singleRow row191)
+    (joinRows (singleRow row192)
+    (singleRow row193))))))))))
+
+theorem rows194to206 : covers grid 194 206 :=
+  joinRows (singleRow row194)
+    (joinRows (singleRow row195)
+    (joinRows (singleRow row196)
+    (joinRows (singleRow row197)
+    (joinRows (singleRow row198)
+    (joinRows (singleRow row199)
+    (joinRows (singleRow row200)
+    (joinRows (singleRow row201)
+    (joinRows (singleRow row202)
+    (joinRows (singleRow row203)
+    (joinRows (singleRow row204)
+    (singleRow row205)))))))))))
+
+theorem rows183to206 : covers grid 183 206 :=
+  joinRows rows183to194 rows194to206
+
+theorem rows206to218 : covers grid 206 218 :=
+  joinRows (singleRow row206)
+    (joinRows (singleRow row207)
+    (joinRows (singleRow row208)
+    (joinRows (singleRow row209)
+    (joinRows (singleRow row210)
+    (joinRows (singleRow row211)
+    (joinRows (singleRow row212)
+    (joinRows (singleRow row213)
+    (joinRows (singleRow row214)
+    (joinRows (singleRow row215)
+    (joinRows (singleRow row216)
+    (singleRow row217)))))))))))
+
+theorem rows218to230 : covers grid 218 230 :=
+  joinRows (singleRow row218)
+    (joinRows (singleRow row219)
+    (joinRows (singleRow row220)
+    (joinRows (singleRow row221)
+    (joinRows (singleRow row222)
+    (joinRows (singleRow row223)
+    (joinRows (singleRow row224)
+    (joinRows (singleRow row225)
+    (joinRows (singleRow row226)
+    (joinRows (singleRow row227)
+    (joinRows (singleRow row228)
+    (singleRow row229)))))))))))
+
+theorem rows206to230 : covers grid 206 230 :=
+  joinRows rows206to218 rows218to230
+
+theorem rows183to230 : covers grid 183 230 :=
+  joinRows rows183to206 rows206to230
+
+theorem rows137to230 : covers grid 137 230 :=
+  joinRows rows137to183 rows183to230
+
+theorem rows230to241 : covers grid 230 241 :=
+  joinRows (singleRow row230)
+    (joinRows (singleRow row231)
+    (joinRows (singleRow row232)
+    (joinRows (singleRow row233)
+    (joinRows (singleRow row234)
+    (joinRows (singleRow row235)
+    (joinRows (singleRow row236)
+    (joinRows (singleRow row237)
+    (joinRows (singleRow row238)
+    (joinRows (singleRow row239)
+    (singleRow row240))))))))))
+
+theorem rows241to253 : covers grid 241 253 :=
+  joinRows (singleRow row241)
+    (joinRows (singleRow row242)
+    (joinRows (singleRow row243)
+    (joinRows (singleRow row244)
+    (joinRows (singleRow row245)
+    (joinRows (singleRow row246)
+    (joinRows (singleRow row247)
+    (joinRows (singleRow row248)
+    (joinRows (singleRow row249)
+    (joinRows (singleRow row250)
+    (joinRows (singleRow row251)
+    (singleRow row252)))))))))))
+
+theorem rows230to253 : covers grid 230 253 :=
+  joinRows rows230to241 rows241to253
+
+theorem rows253to265 : covers grid 253 265 :=
+  joinRows (singleRow row253)
+    (joinRows (singleRow row254)
+    (joinRows (singleRow row255)
+    (joinRows (singleRow row256)
+    (joinRows (singleRow row257)
+    (joinRows (singleRow row258)
+    (joinRows (singleRow row259)
+    (joinRows (singleRow row260)
+    (joinRows (singleRow row261)
+    (joinRows (singleRow row262)
+    (joinRows (singleRow row263)
+    (singleRow row264)))))))))))
+
+theorem rows265to277 : covers grid 265 277 :=
+  joinRows (singleRow row265)
+    (joinRows (singleRow row266)
+    (joinRows (singleRow row267)
+    (joinRows (singleRow row268)
+    (joinRows (singleRow row269)
+    (joinRows (singleRow row270)
+    (joinRows (singleRow row271)
+    (joinRows (singleRow row272)
+    (joinRows (singleRow row273)
+    (joinRows (singleRow row274)
+    (joinRows (singleRow row275)
+    (singleRow row276)))))))))))
+
+theorem rows253to277 : covers grid 253 277 :=
+  joinRows rows253to265 rows265to277
+
+theorem rows230to277 : covers grid 230 277 :=
+  joinRows rows230to253 rows253to277
+
+theorem rows277to288 : covers grid 277 288 :=
+  joinRows (singleRow row277)
+    (joinRows (singleRow row278)
+    (joinRows (singleRow row279)
+    (joinRows (singleRow row280)
+    (joinRows (singleRow row281)
+    (joinRows (singleRow row282)
+    (joinRows (singleRow row283)
+    (joinRows (singleRow row284)
+    (joinRows (singleRow row285)
+    (joinRows (singleRow row286)
+    (singleRow row287))))))))))
+
+theorem rows288to300 : covers grid 288 300 :=
+  joinRows (singleRow row288)
+    (joinRows (singleRow row289)
+    (joinRows (singleRow row290)
+    (joinRows (singleRow row291)
+    (joinRows (singleRow row292)
+    (joinRows (singleRow row293)
+    (joinRows (singleRow row294)
+    (joinRows (singleRow row295)
+    (joinRows (singleRow row296)
+    (joinRows (singleRow row297)
+    (joinRows (singleRow row298)
+    (singleRow row299)))))))))))
+
+theorem rows277to300 : covers grid 277 300 :=
+  joinRows rows277to288 rows288to300
+
+theorem rows300to312 : covers grid 300 312 :=
+  joinRows (singleRow row300)
+    (joinRows (singleRow row301)
+    (joinRows (singleRow row302)
+    (joinRows (singleRow row303)
+    (joinRows (singleRow row304)
+    (joinRows (singleRow row305)
+    (joinRows (singleRow row306)
+    (joinRows (singleRow row307)
+    (joinRows (singleRow row308)
+    (joinRows (singleRow row309)
+    (joinRows (singleRow row310)
+    (singleRow row311)))))))))))
+
+theorem rows312to324 : covers grid 312 324 :=
+  joinRows (singleRow row312)
+    (joinRows (singleRow row313)
+    (joinRows (singleRow row314)
+    (joinRows (singleRow row315)
+    (joinRows (singleRow row316)
+    (joinRows (singleRow row317)
+    (joinRows (singleRow row318)
+    (joinRows (singleRow row319)
+    (joinRows (singleRow row320)
+    (joinRows (singleRow row321)
+    (joinRows (singleRow row322)
+    (singleRow row323)))))))))))
+
+theorem rows300to324 : covers grid 300 324 :=
+  joinRows rows300to312 rows312to324
+
+theorem rows277to324 : covers grid 277 324 :=
+  joinRows rows277to300 rows300to324
+
+theorem rows230to324 : covers grid 230 324 :=
+  joinRows rows230to277 rows277to324
+
+theorem rows137to324 : covers grid 137 324 :=
+  joinRows rows137to230 rows230to324
+
+
+theorem initGrid (s : State) : grid 137 s := by simp only [card137]
+
+theorem indexedAccess_proof : indexedAccess := by
+  refine fun ep n fs ws s tr t setup h ↦ ?_
+  have ⟨frame, active⟩ := startIndex rows137to324 classifyTrap initGrid setup h
+  refine ⟨frame, active.1.2.2.2.1, fun u a step' i hi ↦ ?_⟩
+  have ⟨lo, upper, _⟩ := ((transferAt rows137to324 active).1 u (some a) step').1
+  refine ⟨by omega, by omega⟩
+
+theorem reachableParse_proof : reachableParse := by
+  refine fun ep n fs ws s tr t setup h pc ↦ ?_
+  have ⟨_, ctx, loc⟩ := startIndex rows137to324 classifyTrap initGrid setup h
+  have ⟨_, _, sp, lit, _⟩ := ctx
+  have inv := locate loc pc (by omega)
+  simp only [card183] at inv
+  have ⟨_, _, fd, _, nonempty, len, st, val, buf⟩ := inv
+  refine ⟨fd, st, val, buf, nonempty, len, parseProgress_proof t (t.xn 28).toNat sp lit.1 fd st val buf len⟩
+
+theorem reachableRender_proof : reachableRender := by
+  refine fun ep n fs ws s tr t setup h pc ↦ ?_
+  have ⟨_, ctx, loc⟩ := startIndex rows137to324 classifyTrap initGrid setup h
+  have ⟨_, _, sp, lit, _⟩ := ctx
+  have inv := locate loc pc (by omega)
+  simp only [card289] at inv
+  refine ⟨inv.2.2, renderProgress_proof t sp lit.2.1 inv.2.2⟩

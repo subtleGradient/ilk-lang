@@ -1,7 +1,7 @@
-"""A real slow-client mutant: word 318 branches to epoll_pwait instead of closing.
+"""Regress the slow-client close, client guard and ADD event data address.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
-is in the path proof and its final close block, not stale instruction words.
+must be in the affected obligations, not stale instruction words.
 The program, proof inputs and ledger on disk are never replaced.
 """
 import subprocess
@@ -28,30 +28,39 @@ def check():
     prefix, generated = loop_blocks.PROOF.read_text().split(loop_blocks.MARK)
     if loop_blocks.MARK + generated != loop_blocks.proof(words):
         raise ValueError("stale block proofs")
-    for mutant in (False, True):
+    cases = [
+        (None, None, None, set()),
+        (318, 0xaa1003e0, 0x14000000 | ((137-318) & 0x3ffffff), {"chunkPath_proof", "closeTickArgs_proof"}),
+        # B.CS -> B.CC: an out-of-range event now gets through.
+        (161, 0x54fffe82, 0x54fffe83, {"row161"}),
+        # MOV X9,310 -> 311: overwrite the high data word, not the fd.
+        (245, 0xd28026c9, 0xd28026e9, {"addArgs_proof", "addIndex_proof", "row245"}),
+    ]
+    for site, old, new, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:
-            if mutant:
-                if words[318-137] != 0xaa1003e0:
-                    raise ValueError("close block moved")
-                words[318-137] = 0x14000000 | ((137-318) & 0x3ffffff)
+            code = words.copy()
+            if site is not None:
+                if code[site-137] != old:
+                    raise ValueError(f"mutant site {site} moved")
+                code[site-137] = new
             src = Path(tmp) / loop_blocks.PROOF.name
-            proof = prefix + loop_blocks.proof(words)
+            proof = prefix + loop_blocks.proof(code)
             src.write_text(proof)
             text, segs, _ = prove.generate(PKG, "loop", "aarch64", src)
             if text.count(cell) != 1:
                 raise ValueError("missing program input")
-            text = text.replace(cell, loop_words.term(words, sha))
+            text = text.replace(cell, loop_words.term(code, sha))
             rc, errors = bias_mutants.lean_errors(lake, text, segs, Path(tmp), "loop")
             where = {bias_mutants.theorem_at(proof, n) if f == src.name else f for f, n in errors}
-            if not mutant:
+            if site is None:
                 if rc or errors:
                     raise RuntimeError(f"unmutated proof failed: {where}")
                 print(f"original {sha}: lean-ok")
-            elif rc != 1 or where != {"chunkPath_proof", "closeTickArgs_proof"}:
-                raise RuntimeError(f"expected short-send path and close block failures, got rc={rc}: {where}")
+            elif rc != 1 or where != expected:
+                raise RuntimeError(f"word {site}: expected {expected}, got rc={rc}: {where}")
             else:
-                print(f"word 318: aa1003e0 -> {words[318-137]:08x} (b L5); regenerated decode checked;"
-                      " rejected in chunkPath_proof and closeTickArgs_proof")
+                print(f"word {site}: {old:08x} -> {new:08x}; regenerated decode checked;"
+                      f" rejected in {', '.join(sorted(where))}")
 
 
 if __name__ == "__main__":
