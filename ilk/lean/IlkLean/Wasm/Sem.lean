@@ -116,7 +116,7 @@ def leave (s : State) (f : Frame) (rest : List Frame) : Outcome :=
   else
     let st := s.stack.take f.arity ++ s.stack.drop (s.stack.length - f.height)
     match rest with
-    | [] => .done (st.take f.arity) { s with stack := st, frames := [] }
+    | [] => .done (st.take f.arity).reverse { s with stack := st, frames := [] }     -- first result first; the stack is top first
     | _ => .next { s with stack := st, frames := rest } []
 
 def push (s : State) (f : Frame) (rest : List Frame) (vs : List Val) (stack : List Val) : Outcome :=
