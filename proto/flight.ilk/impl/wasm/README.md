@@ -157,9 +157,10 @@ Sufficient unsigned bounds (`Flat.Domain`, `Room` and the two entry theorems):
   The literal table is present at `[288,347)`.
 - `2 ≤ pages ≤ 65536`, `65552 + 16*N ≤ base ≤ pos`, `cap ≤ 65536*pages`.
   All positions, `base`, `cap` and the positive normalized chunk are i32 words.
-  Require `pos + 1 + 14*n + 120 ≤ cap` for nonempty arrays, `pos + 2 + 120 ≤ cap` for `[]`.
-  This conservative budget covers a comma, the longest literal and a bracket per child,
-  plus reservation slack. It keeps every child on the cached-capacity branch.
+  For nonempty arrays require `pos + 2 ≤ cap` and `pos + 1 + 14*n + 120 ≤ 2^32`;
+  for `[]` require `pos + 2 + 120 ≤ cap`. The 14 bytes budget a comma, the longest
+  literal and a bracket per child. The budget bounds addresses, not current memory.
+  The loop needs `pos + 1` accessible at entry; each child checks its own reservation.
 - As for the fixed roots, allow a helper frame and exclusive access. A host collecting bytes
   must copy each piece before restarting; `Walk` models immediate reinvocation, not host reads.
 
@@ -167,8 +168,9 @@ Nonempty dispatch writes `[` and pushes the count, tag and first-item flag at `[
 in 46 steps, **without** testing the chunk yet. Empty dispatch stores `[]` and reaches the test
 in 32 steps. `Flat.traverse` inducts on the unread suffix. Each link checks the indexed loads,
 separator, literal bytes, preserved buffer prefix, counter update and final `]` if due. The exact
-store log accompanies the execution. `Flat.cost` is 94 plus 7 (first) or 11 (later), 19 for
-decrement and 2 (more) or 24 (last) for closing. A chunk below threshold loops in 7 steps;
+store log accompanies the execution. `Flat.cost` is 94 (cache hit), 109 (refresh) or 122
+(grow), plus 7 (first) or 11 (later), 19 for decrement and 2 (more) or 24 (last) for closing.
+A chunk below threshold loops in 7 steps;
 equality or above returns in 12 and restarts in 13 with the advanced index and reset buffer.
 Both branches consume one child. At exhaustion `Flat.finish` checks the newline and positive
 return in 20 steps and the following zero in 17, including after a last-child yield.
@@ -177,7 +179,7 @@ The [receipt](../../ref/results/wasm-lit.json) records a subtraction-to-addition
 module byte 1206. Node at chunk 7 still returns `0:[null` first, then `,true\n` instead of
 `,true]\n`. Lean must reject `Flat.subtract`. This is a traversal control, not the induction
 domain. The [exported stream proof](#checked-flat-array-streams) below derives this entry
-and collects the returned bytes under a narrower capacity bound.
+and collects the returned bytes.
 
 ## Checked flat array streams
 
@@ -189,15 +191,38 @@ The theorem uses `Resume.actual` and the [same checked module and replay](#check
 **Domain.** `Flat.Canonical a ks` requires `Flight.WellFormed a`, the FLT1 header, no heap,
 one array root with field A equal to `n = ks.length`, and exactly `n` following nodes tagged
 null, false, true or undefined in the order given by `ks`. This is a predicate on input bytes,
-not a proof of an arena builder. All orders and repetitions are allowed, **0 ≤ n ≤ 4089**.
+not a proof of an arena builder. All orders and repetitions are allowed. The checked `start`
+rejects a total node count at or above `2^27`, so **0 ≤ n ≤ 134,217,726** (`n+1 < 2^27`).
 Every i32 `start` argument is covered, including zero (normalized to one).
 
 **Capacity.** Start with two pages, zero globals and the checked table at `[288,347)`.
 `prepare(32 + 16*n)` returns 65536. The alignment mask gives `base = 65632 + 16*n`;
-`base + 65536 + 16` exceeds two pages and is at most 196608, exactly three pages at
-4089 children. Assume successful one-page growth and enough stack for `next` and a helper.
-`Flat.bounds` proves `base + 4 + 14*n + 120 ≤ 196592`, so the cached limit suffices
-throughout. This is a sufficient bound for this proof, not a maximum supported by the encoder.
+`prepare` requests `ceil((base + 65536 + 16)/65536)` total pages. At 4,089 children the
+request ends exactly at three pages; one more child requires four. `Flat.bounds` derives
+`base + 65536 ≤ cap` initially and `base + 4 + 14*n + 120 ≤ 2^32` from the node bound.
+The latter budgets even an unsplit row. It does **not** assume that output is preallocated.
+Assume enough engine stack for the caller and helper and successful required grows, as in
+the [Wasm model](../../../../ilk/lean/IlkLean/Wasm/README.md). The node maximum is symbolic,
+not a measured allocation or a guarantee that an engine will supply the memory.
+
+**Growth.** [Flat.ensurePlan](../../ref/wasm/Flat.lean) checks `$ensure` from its first
+branch (PC 11) through return, for i32 `pos`, i64 `need`, a valid cached limit and
+`E = pos + need + 16 ≤ 2^32` in natural arithmetic. With `B = pages * 65536`:
+
+| Condition | Result | Steps |
+|---|---|---:|
+| `E ≤ cap` | keep pages and cache | 2 |
+| `cap < E ≤ B` | refresh cache, no growth | 17 |
+| `B < E` | grow by `ceil((E-B)/65536)` pages, refresh cache | 30 |
+
+`Flat.extraNat` checks the subtraction, rounding, shift and i32 narrowing. `Flat.cachedNat`
+proves the refreshed cache is `newPages * 65536 - 16` even at 65,536 pages, where the i32
+shift wraps to zero before subtraction. The helper preserves memory and depth and logs no
+stores. Each child requests 104 bytes. `Flat.Walk` carries the new layout through either
+chunk branch; after a yield the cursor resumes with the same base and updated capacity.
+For tags 4 and 8, `Flat.stringReserve` separately checks PC 137 through PC 154, including
+the selection of `need = 6*len + 104`, under `pos + 6*len + 120 ≤ 2^32`. This proves
+reservation only, not string reads, escaping or emission.
 
 **Execution.** The host writes exactly the arena into prepared memory and preserves state
 between calls. `prepare` and `start` each have 58 fuel. The first `next` enters the scan in
@@ -208,11 +233,14 @@ each positive length, in-bounds read, `out` result (2 fuel), and the next invoca
 returned state. `Flat.lawTail` independently reduces the draft text and model walks; the
 array proof does not assume that chunk boundaries coincide with any particular law partition.
 
-The [receipt](../../ref/results/wasm-lit.json) also records 20 Node probes: lengths 0, 1, 4
-and 4089 at chunks 0, 4, 7, 8 and `0xffffffff`. The largest arena uses only the longest token.
-The existing four controls still require specific Lean rejections. The model and trusted
-byte-extraction boundary are unchanged. Larger or reused instances, growth during traversal,
-nesting, strings and numbers are outside this theorem. No general encoder verdict.
+The [receipt](../../ref/results/wasm-lit.json) records 58 Node array probes checking length,
+page count after each call, concatenation and exhaustion. They include 4,088/4,089/4,090
+and 8,185/8,186 at `prepare` transitions, and 20,000 children with large chunks. For a
+single piece of `undefined` literals, the last reservation at 6,772 children reaches
+15 bytes below the four-page end (cache refresh); at 6,773 it exceeds the end by 14 bytes
+(growth). Node observes page counts, not the cache itself. All four controls still require
+specific Lean rejections. No model or trusted byte-extraction change. Reused instances,
+nesting, strings and numbers remain outside the stream theorem. No general encoder verdict.
 
 ## Design
 

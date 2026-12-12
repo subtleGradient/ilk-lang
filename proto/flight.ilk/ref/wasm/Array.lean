@@ -141,17 +141,17 @@ theorem appendChild (l : Layout) (old new : Mem) (pos : Word) (fst : Bool) (k : 
 -- is a fresh exported next() on exactly the state returned by out().
 abbrev Runner := Nat → RunResult × List Store
 def call (M : Module) (s : State) : Runner := invoke M 5 [] s
-def Trace (M : Module) (l : Layout) : Nat → Runner → Row → Prop
+def Trace (M : Module) (addr : Word) : Nat → Runner → Row → Prop
   | 0, run, bs => bs = [] ∧ ∃ t, run 17 = Resume.done t 0 []
   | n+1, run, bs => ∃ fuel t len log part rest,
       run fuel = Resume.done t len log ∧ 0 < len.toNat ∧
-      (base l).toNat + len.toNat ≤ t.pages * 65536 ∧
-      invoke M 2 [] (Resume.returned t len) 2 = Resume.done t (base l) [] ∧
-      len.toNat = List.length part ∧ holds t.mem (base l).toNat part ∧
-      bs = part ++ rest ∧ Trace M l n (call M (Resume.returned t (base l))) rest
+      addr.toNat + len.toNat ≤ t.pages * 65536 ∧
+      invoke M 2 [] (Resume.returned t len) 2 = Resume.done t addr [] ∧
+      len.toNat = List.length part ∧ holds t.mem addr.toNat part ∧
+      bs = part ++ rest ∧ Trace M addr n (call M (Resume.returned t addr)) rest
 
 def Streams (M : Module) (l : Layout) (run : Runner) (bs : Row) :=
-  ∃ n, Trace M l (n+1) run bs
+  ∃ n, Trace M (base l) (n+1) run bs
 def Pending (M : Module) (l : Layout) (s : State) (bs : Row) :=
   ∀ log, Streams M l (fun fuel => runGo M fuel s log) bs
 
@@ -218,20 +218,20 @@ theorem collectCut (m : Module) (d : Func) (l : Layout) (mem : Mem)
 theorem collectWalk (m : Module) (d : Func) (l : Layout) (ks : List Key) (fst : Bool)
     (i : Word) (s : State) (small : ks.length < 2^27) (walk : Walk (Resume.code m d) l ks fst i s) :
     Collect (Resume.code m d) l s (suffix ks fst ++ [10]) := by
-  refine List.rec (motive := fun xs => ∀ b j st, xs.length < 2^27 →
-    Walk (Resume.code m d) l xs b j st → Collect (Resume.code m d) l st (suffix xs b ++ [10]))
-    ?_ ?_ ks fst i s small walk
-  · refine fun b j st _ w a pre => ?_
+  refine List.rec (motive := fun xs => ∀ v b j st, xs.length < 2^27 →
+    Walk (Resume.code m d) v xs b j st → Collect (Resume.code m d) v st (suffix xs b ++ [10]))
+    ?_ ?_ ks l fst i s small walk
+  · refine fun v b j st _ w a pre => ?_
     have ⟨_,mem,saved,pos,t,eq,fin⟩ := w
     cases eq
-    refine collectFinish m d l mem pos _ a pre fin
-  · refine fun k xs ih b j st bound w a pre => ?_
+    refine collectFinish m d v mem pos _ a pre fin
+  · refine fun k xs ih v b j st bound w a pre => ?_
     have ⟨mem,saved,pos,t,eq,steps,_,out,nextState,link,rest⟩ := w
     cases eq
-    have more := appendChild l mem _ pos b k xs a pre out bound
+    have more := appendChild v mem _ pos b k xs a pre out bound
     simp only [List.length_cons] at bound
-    have tail := ih false (j+1) nextState (by omega) rest
-    have result := precede steps (collectCut m d l _ saved _ _ (j+1) _ nextState _ _ more link tail)
+    have tail := ih (updated v pos) false (j+1) nextState (by omega) rest
+    have result := precede steps (collectCut m d (updated v pos) _ saved _ _ (j+1) _ nextState _ _ more link tail)
     simp only [suffix,List.append_assoc] at result ⊢
     refine result
 
@@ -255,7 +255,8 @@ theorem openBytes (l : Layout) (mem : Mem) (pos r : Word) (a : Row)
 theorem dispatch (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
     (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
     (size : r.toNat = ks.length) (count : 1 + ks.length = (total l).toNat)
-    (pre : Acc l mem pos [48,58]) (room : pos.toNat + 2 + 14 * ks.length + 120 ≤ (cap l).toNat)
+    (pre : Acc l mem pos [48,58]) (room : pos.toNat + 2 + 14 * ks.length + 120 ≤ 2^32)
+    (here : pos.toNat+122 ≤ (cap l).toNat)
     (src : Children mem 1 ks) (tableOk : holds mem 288 litTable) :
     Pending (Resume.actual m d) l (opening l mem pos r) (Flight.encode a) := by
   have bound := domain.2.2.1
@@ -288,7 +289,7 @@ theorem dispatch (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
     have rn : r ≠ 0 := by
       refine fun eq => ?_
       refine nz (Eq.trans size.symm (congrArg BitVec.toNat eq))
-    have h := nonempty m d l mem pos r ks domain size rn count lo (by omega) src tableOk
+    have h := nonempty m d l mem pos r ks domain size rn count lo (by omega) (by omega) src tableOk
     simp only [Resume.binding] at h
     have ⟨steps,b,w⟩ := h
     have acc := openBytes l mem pos r _ domain pre (by omega) b
@@ -500,7 +501,8 @@ theorem allTags (mem : Mem) (a : Row) (upload : holds mem 65536 a) (l : Layout)
 theorem passOne (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
     (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
     (count : 1 + ks.length = (total l).toNat)
-    (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ (cap l).toNat)
+    (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ 2^32)
+    (here : (base l).toNat+124 ≤ (cap l).toNat)
     (upload : holds mem 65536 a) (tableOk : holds mem 288 litTable) :
     Pending (Resume.code m d) l (scanned l mem p) (Flight.encode a) := by
   have ⟨_,len,_,_,_,root,size,tags⟩ := ok
@@ -544,7 +546,7 @@ theorem passOne (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
     simp only [BitVec.toNat_ofNat]
     refine Nat.mod_eq_of_lt (by omega)
   have src := allTags _ a uploaded l domain full ks 1 count tags
-  have h := dispatch m d l _ _ _ a ks ok domain r count pre (by omega) src table
+  have h := dispatch m d l _ _ _ a ks ok domain r count pre (by omega) (by omega) src table
   simp only [Resume.binding] at h
   refine precede (prefixStore m d l mem p domain (by omega))
     (precede (rootStep m d l _ _ p _ domain (by omega) (by omega) rootTag rootSize) h)
@@ -552,7 +554,8 @@ theorem passOne (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
 theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
     (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
     (count : 1 + ks.length = (total l).toNat)
-    (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ (cap l).toNat)
+    (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ 2^32)
+    (here : (base l).toNat+124 ≤ (cap l).toNat)
     (upload : holds mem 65536 a) (tableOk : holds mem 288 litTable) :
     Streams (Resume.actual m d) l (call (Resume.actual m d) (Resume.returned (passZero l mem) 0))
       (Flight.encode a) := by
@@ -567,7 +570,7 @@ theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
     simp only [readTag mem a upload l domain full 0 (by omega),z,root]
     decide +kernel
   have firstStep := scanItem m d l mem 0 0 domain space (by omega) skip
-  have tail := precede firstStep (precede steps (passOne m d l mem p a ks ok domain count room upload tableOk))
+  have tail := precede firstStep (precede steps (passOne m d l mem p a ks ok domain count room here upload tableOk))
   simp only [Resume.binding]
   refine earlier 9 ?_ (tail [])
   refine fun f => ?_
@@ -575,8 +578,11 @@ theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
 
 -- The checked prepare rounds (ARENA + size + 79) down to 16 bytes.
 def outputBase (size : Word) := (65536 + size + 79) &&& 0xfffffff0#32
+def initialPages (size : Word) := pageCount ((outputBase size).toNat + 65552)
+
 def layout (n : Nat) (arg : Word) : Layout :=
-  (3,BitVec.ofNat 32 (n+1),outputBase (BitVec.ofNat 32 (16+16*(n+1))),Resume.cap,Resume.normalized arg)
+  let size := BitVec.ofNat 32 (16+16*(n+1))
+  (initialPages size,BitVec.ofNat 32 (n+1),outputBase size,cached (initialPages size),Resume.normalized arg)
 
 theorem align16 (y : Word) : (y &&& 0xfffffff0#32).toNat = y.toNat / 16 * 16 := by
   have mask : ∀ i : Fin 32, (0xfffffff0#32).getLsbD i.val = decide (4 ≤ i.val) := by decide +kernel
@@ -595,23 +601,26 @@ theorem align16 (y : Word) : (y &&& 0xfffffff0#32).toNat = y.toNat / 16 * 16 := 
   simp only [eq,BitVec.toNat_shiftLeft,BitVec.toNat_ushiftRight,Nat.shiftLeft_eq,Nat.shiftRight_eq_div_pow]
   omega
 
-theorem baseNat (n : Nat) (arg : Word) (small : n ≤ 4089) :
+theorem baseNat (n : Nat) (arg : Word) (small : n+1 < 2^27) :
     (base (layout n arg)).toNat = 65632 + 16*n := by
   have x : (65536 : Word).toNat = 65536 := rfl
   have y : (79 : Word).toNat = 79 := rfl
   simp only [base,layout,outputBase,align16,BitVec.toNat_add,BitVec.toNat_ofNat,x,y]
   omega
 
-theorem bounds (n : Nat) (arg : Word) (small : n ≤ 4089) :
+theorem bounds (n : Nat) (arg : Word) (small : n+1 < 2^27) :
     Domain (layout n arg) ∧ 1+n = (total (layout n arg)).toNat ∧
-    (base (layout n arg)).toNat + 4 + 14*n + 120 ≤ (cap (layout n arg)).toNat := by
+    (base (layout n arg)).toNat + 65536 ≤ (cap (layout n arg)).toNat ∧
+    (base (layout n arg)).toNat + 4 + 14*n + 120 ≤ 2^32 := by
   have cnt : 1+n = (total (layout n arg)).toNat := by
     simp only [total,layout,BitVec.toNat_ofNat]
     omega
   have start := baseNat n arg small
-  have limit : (cap (layout n arg)).toNat = 196592 := rfl
-  have pages : (layout n arg).1 = 3 := rfl
-  refine ⟨⟨by omega,by omega,by omega,by omega,by omega,Resume.positive arg⟩,cnt,by omega⟩
+  have pages : (layout n arg).1 = pageCount ((base (layout n arg)).toNat + 65552) := rfl
+  have ⟨lo,_,hi⟩ := rounded ((base (layout n arg)).toNat + 65552) (by omega)
+  have limit : (cap (layout n arg)).toNat + 16 = (layout n arg).1 * 65536 :=
+    cachedNat (layout n arg).1 (by omega) (by omega)
+  refine ⟨⟨by omega,by omega,by omega,by omega,by omega,Resume.positive arg⟩,cnt,by omega,by omega⟩
 
 def readyState (mem : Mem) (size : Word) (pages : Nat) (limit : Word) : State :=
   ⟨[],[],[.i32 size,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0,
@@ -623,18 +632,13 @@ def masking (mem : Mem) (size : Word) : State :=
     frames := [⟨0,8,[.i32 size],[],0,1⟩]
     stack := [.i32 0xfffffff0#32,.i32 (65536 + size + 79)] }
 
-def goalSize (size : Word) : Wide := (outputBase size).setWidth 64 + 65536 + 16
-def preparing (mem : Mem) (size : Word) (pages pc : Nat) (st : List Val) (haveBytes : Wide)
-    (ls : List Label := []) : State :=
-  { readyState mem size pages 0 with
-    frames := [⟨4,pc,[.i32 (outputBase size),.i64 65536,.i64 (goalSize size),.i64 haveBytes],ls,0,0⟩,
-               ⟨0,15,[.i32 size],[],0,1⟩]
-    stack := st }
+def prepared (mem : Mem) (size : Word) :=
+  readyState mem size (initialPages size) (cached (initialPages size))
 
 theorem prepareArray (m : Module) (d : Func) (mem : Mem) (size : Word)
-    (lo : 65536 ≤ (outputBase size).toNat) (hi : (outputBase size).toNat ≤ 131056) :
+    (lo : 65536 ≤ (outputBase size).toNat) (hi : (outputBase size).toNat + 65552 ≤ 2^32) :
     invoke (Resume.actual m d) 0 [.i32 size] (Resume.fresh mem) 58 =
-      Resume.done (readyState mem size 3 Resume.cap) 65536 [] := by
+      Resume.done (prepared mem size) 65536 [] := by
   have init : ∀ f, invoke (Resume.code m d) 0 [.i32 size] (Resume.fresh mem) (f+8) =
       runGo (Resume.code m d) f (masking mem size) [] := fun _ => rfl
   have enter : ∀ f, runGo (Resume.code m d) (f+7) (masking mem size) [] =
@@ -644,49 +648,32 @@ theorem prepareArray (m : Module) (d : Func) (mem : Mem) (size : Word)
   have a : ∀ f, runGo (Resume.code m d) (f+11) { readyState mem size 2 0 with
         frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
                    ⟨0,15,[.i32 size],[],0,1⟩] } [] =
-      runGo (Resume.code m d) f (preparing mem size 2 11
-        [.i32 (boolI32 (irel .leU (goalSize size) (0 : Wide)))] 0) [] := fun _ => rfl
-  have goal : (goalSize size).toNat = (outputBase size).toNat + 65552 := by
-    have x : (65536 : Wide).toNat = 65536 := rfl
-    have y : (16 : Wide).toNat = 16 := rfl
-    simp only [goalSize,BitVec.toNat_add,BitVec.toNat_setWidth,x,y]
+      runGo (Resume.code m d) f (ensuring (readyState mem size 2 0) ⟨0,15,[.i32 size],[],0,1⟩ (outputBase size) 65536 11 0
+        [.i32 (boolI32 (irel .leU (wanted (outputBase size) 65536) (0 : Wide)))]) [] := fun _ => rfl
+  have need : (65536 : Wide).toNat = 65536 := rfl
+  have miss : ¬ (outputBase size).toNat + 65552 ≤ (0 : Word).toNat := by
+    have z : (0 : Word).toNat = 0 := rfl
     omega
-  have zero : (0 : Wide).toNat = 0 := rfl
-  have miss : ¬ (goalSize size).toNat ≤ 0 := by omega
-  simp only [irel,zero,decide_eq_false miss] at a
-  have b : ∀ f, runGo (Resume.code m d) (f+9) (preparing mem size 2 11 [.i32 0] 0) [] =
-      runGo (Resume.code m d) f (preparing mem size 2 22
-        [.i32 (boolI32 (irel .gtU (goalSize size) (capacity 2)))] (capacity 2)) [] := fun _ => rfl
-  have grow : (goalSize size).toNat > 2*65536 := by omega
-  simp only [irel,capacityNat 2 (by decide),decide_eq_true grow] at b
-  have c : ∀ f, runGo (Resume.code m d) (f+9) (preparing mem size 2 22 [.i32 1] (capacity 2)) [] =
-      runGo (Resume.code m d) f (preparing mem size 2 31
-        [.i32 (((goalSize size - capacity 2 + 65535) >>> 16).setWidth 32)] (capacity 2) [⟨38,0,0⟩]) [] := fun _ => rfl
-  have deltaOne : ((goalSize size - capacity 2 + 65535) >>> 16).setWidth 32 = 1 := by
-    refine BitVec.eq_of_toNat_eq ?_
-    have x : (65535 : Wide).toNat = 65535 := rfl
-    have y : (1 : Word).toNat = 1 := rfl
-    simp only [BitVec.toNat_setWidth,BitVec.toNat_add,BitVec.toNat_sub,BitVec.toNat_ushiftRight,
-      Nat.shiftRight_eq_div_pow,x,y,goal,capacityNat 2 (by decide)]
-    omega
-  simp only [deltaOne] at c
-  have e : runGo (Resume.code m d) 14 (preparing mem size 2 31 [.i32 1] (capacity 2) [⟨38,0,0⟩]) [] =
-      Resume.done (readyState mem size 3 (cached 3)) 65536 [] := rfl
-  have limit : cached 3 = Resume.cap := by decide +kernel
-  simp only [limit] at e
+  have grow : ¬ (outputBase size).toNat + 65552 ≤ 2*65536 := by omega
+  have plan := (ensurePlan m d (readyState mem size 2 0) ⟨0,15,[.i32 size],[],0,1⟩
+    (outputBase size) 0 0 65536 (by decide : 2 ≤ 65536) (by decide : (0 : Word).toNat ≤ 2*65536) (by omega)).1
+  have pages : (readyState mem size 2 0).pages = 2 := rfl
+  have add : (outputBase size).toNat + 65536 + 16 = (outputBase size).toNat + 65552 := by omega
+  simp only [ensureCost,ensured,need,add,pages,ite_eq_right miss,ite_eq_right grow] at plan
   simp only [Resume.binding]
-  refine Eq.trans (init 50) (Eq.trans (enter 43) (Eq.trans (a 32) (Eq.trans (b 23) (Eq.trans (c 14) e))))
+  refine Eq.trans (init 50) (Eq.trans (enter 43) (Eq.trans (a 32) (Eq.trans (plan 2 []) ?_)))
+  refine rfl
 
 def starting (mem : Mem) (size arg : Word) (pc : Nat) (n : Word) (st : List Val := []) : State :=
-  { readyState mem size 3 Resume.cap with frames := [⟨1,pc,[.i32 arg,.i32 n],[],0,1⟩], stack := st }
+  { prepared mem size with frames := [⟨1,pc,[.i32 arg,.i32 n],[],0,1⟩], stack := st }
 
 theorem headerLoad (m : Module) (d : Func) (mem : Mem) (size arg : Word)
     (pc : Nat) (n x v : Word) (st : List Val) (which : pc = 8 ∨ pc = 16 ∨ pc = 38)
-    (ok : x.toNat+4 ≤ 196608) (value : BitVec.ofNat 32 (readBytes mem x.toNat 4) = v) :
+    (ok : x.toNat+4 ≤ 65548) (value : BitVec.ofNat 32 (readBytes mem x.toNat 4) = v) :
     Steps (Resume.code m d) 1 (starting mem size arg pc n (.i32 x :: st))
       (starting mem size arg (pc+1) n (.i32 v :: st)) := by
   have h : step (Resume.code m d) (starting mem size arg pc n (.i32 x :: st)) =
-      if inBounds (readyState mem size 3 Resume.cap) x.toNat 4 then
+      if inBounds (prepared mem size) x.toNat 4 then
         Outcome.next (starting mem size arg (pc+1) n (.i32 (BitVec.ofNat 32 (readBytes mem x.toNat 4)) :: st)) []
       else .trap "out of bounds load" := by
     cases which with
@@ -694,9 +681,11 @@ theorem headerLoad (m : Module) (d : Func) (mem : Mem) (size arg : Word)
     | inr b => cases b with
       | inl a => cases a <;> refine rfl
       | inr a => cases a <;> refine rfl
-  have fits : inBounds (readyState mem size 3 Resume.cap) x.toNat 4 = true := by
-    have limit : 3 * 65536 = 196608 := by decide +kernel
-    simp only [inBounds,readyState,limit,decide_eq_true ok]
+  have fits : inBounds (prepared mem size) x.toNat 4 = true := by
+    have fit : x.toNat + 4 ≤ (prepared mem size).pages * 65536 := by
+      simp only [prepared,readyState,initialPages,pageCount]
+      omega
+    refine decide_eq_true fit
   simp only [value] at h
   refine single (Eq.trans h (ite_eq_left fits))
 
@@ -772,7 +761,7 @@ theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n : Word)
 
 def initialized (mem : Mem) (size n arg : Word) : State :=
   ⟨[],[],[.i32 size,.i32 65552,.i32 n,.i32 (ptr n),.i32 0,.i32 0,.i32 0,.i32 0,
-    .i32 (outputBase size),.i32 Resume.cap,.i32 (Resume.normalized arg)],mem,3⟩
+    .i32 (outputBase size),.i32 (cached (initialPages size)),.i32 (Resume.normalized arg)],mem,initialPages size⟩
 
 theorem startReturn (m : Module) (d : Func) (mem : Mem) (size n arg : Word) :
     runGo (Resume.code m d) 25 (starting mem size arg 48 n) [] =
@@ -784,14 +773,14 @@ theorem startReturn (m : Module) (d : Func) (mem : Mem) (size n arg : Word) :
   have last : runGo (Resume.code m d) 25 (starting mem size arg 48 n) [] =
       Resume.done { initialized mem size n arg with
         globals := [.i32 size,.i32 65552,.i32 n,.i32 (ptr n),.i32 0,.i32 0,.i32 0,.i32 0,
-          .i32 (outputBase size),.i32 Resume.cap,if arg ≠ 0 then Val.i32 arg else Val.i32 1] } 0 [] := rfl
+          .i32 (outputBase size),.i32 (cached (initialPages size)),if arg ≠ 0 then Val.i32 arg else Val.i32 1] } 0 [] := rfl
   simp only [last,selected]
   refine rfl
 
 theorem startArray (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (ks : List Key)
-    (ok : Canonical a ks) (small : ks.length ≤ 4089) (upload : holds mem 65536 a) :
+    (ok : Canonical a ks) (small : ks.length+1 < 2^27) (upload : holds mem 65536 a) :
     invoke (Resume.actual m d) 1 [.i32 arg]
-      (Resume.returned (readyState mem (BitVec.ofNat 32 a.length) 3 Resume.cap) 65536) 58 =
+      (Resume.returned (prepared mem (BitVec.ofNat 32 a.length)) 65536) 58 =
     Resume.done (passZero (layout ks.length arg) mem) 0 [] := by
   have ⟨_,len,magic,count,heap,_⟩ := ok
   have n : (BitVec.ofNat 32 (ks.length+1)).toNat = ks.length+1 := by
@@ -837,22 +826,22 @@ theorem uploaded (mem : Mem) (a : Row) (tableOk : holds mem 288 litTable) :
     refine tableOk j hj
 
 theorem arrayStream (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (ks : List Key)
-    (ok : Canonical a ks) (small : ks.length ≤ 4089) (tableOk : holds mem 288 litTable) :
+    (ok : Canonical a ks) (small : ks.length+1 < 2^27) (tableOk : holds mem 288 litTable) :
     let M := Resume.actual m d
     let size := BitVec.ofNat 32 a.length
-    let prepared := readyState mem size 3 Resume.cap
+    let prepared := prepared mem size
     let l := layout ks.length arg
     let started := passZero l (writeArena mem a)
     invoke M 0 [.i32 size] (Resume.fresh mem) 58 = Resume.done prepared 65536 [] ∧
     invoke M 1 [.i32 arg] { Resume.returned prepared 65536 with mem := writeArena prepared.mem a } 58 =
       Resume.done started 0 [] ∧
     Streams M l (call M (Resume.returned started 0)) (Flight.encode a) := by
-  have ⟨domain,count,room⟩ := bounds ks.length arg small
+  have ⟨domain,count,available,room⟩ := bounds ks.length arg small
   have ⟨arena,table⟩ := uploaded mem a tableOk
   have addr : (outputBase (BitVec.ofNat 32 a.length)).toNat = 65632 + 16*ks.length := by
     simp only [ok.2.1]
     refine baseNat ks.length arg small
   refine ⟨prepareArray m d mem _ (by omega) (by omega),startArray m d _ arg a ks ok small arena,
-    nextTrace m d _ _ a ks ok domain count room arena table⟩
+    nextTrace m d _ _ a ks ok domain count room (by omega) arena table⟩
 
 end Flat

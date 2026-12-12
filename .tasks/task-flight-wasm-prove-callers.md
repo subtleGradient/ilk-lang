@@ -58,3 +58,20 @@ then composes these against the package laws and checks freshness and rejection 
   matched; leaf, address, saved-cursor and traversal mutants rejected. No trusted-base change.
 - Caller task remains in progress: larger layouts and growth during traversal, nested arrays
   and objects, text rows, escaping, hex and numeric formatting. No general encoder label.
+
+### Dynamic flat-array growth — 2026-12-12
+
+- From `b2fea6a`: `b215d8d` checks variable i64 requests, page rounding and cache refresh;
+  `422c47e` derives `prepare` and `start` layout across the 4,089 boundary; `231a144` carries
+  actual page/cache changes through each child and restart. [Flat.arrayStream](../proto/flight.ilk/ref/wasm/Array.lean)
+  now covers all canonical fixed-literal arrays with `n+1 < 2^27` nodes, all i32 chunk
+  arguments, assuming the engine supplies required memory and stack. See [bounds and growth paths](../proto/flight.ilk/impl/wasm/README.md#checked-flat-array-streams).
+- `7720083`: [Flat.stringReserve](../proto/flight.ilk/ref/wasm/Flat.lean) checks string/key
+  reservation from PC 137 to 154 for `pos + 6*len + 120 ≤ 2^32`. No string output claim.
+- [Receipt](../proto/flight.ilk/ref/results/wasm-lit.json) for `wasm:ede65051cdc2c112`:
+  dynamic traversal replayed on cake, final replay on tosh, 157 audited theorems, only
+  `propext` and `Quot.sound`; 58 array and 28 scalar Node cases, four rejected mutants.
+  Node checked page transitions around 4,089 and 6,772 children and reached 20,000 children.
+  The symbolic limit was not allocated. No trusted-base change or general encoder verdict.
+- Remaining: nested traversal and object keys, text scanning, escaping, hex and number
+  formatting, and integration with the [encoder proof](task-flight-wasm-prove.md).
