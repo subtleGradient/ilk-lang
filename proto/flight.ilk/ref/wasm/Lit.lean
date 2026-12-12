@@ -60,4 +60,35 @@ theorem run (m : Module) (a b c d e f : Func) (s : State) (dst src n : Word) :
       Bool.false_eq_true, ite_false, ite_true] <;>
     refine rfl
 
+-- The specification speaks UInt8 lists, the machine speaks addresses and bits.
+def holds (mem : Mem) (p : Nat) (bs : IlkLean.Linux.Bytes) : Prop :=
+  ∀ i : Nat, i < bs.length → (mem (p + i)).toNat = Flight.byteAt bs i
+
+def emitted (dst : Word) (bs : IlkLean.Linux.Bytes) : RunResult × List Store → Prop
+  | (.done [.i32 v] s, _) => v = dst + BitVec.ofNat 32 bs.length ∧ holds s.mem dst.toNat bs
+  | _ => False
+
+theorem emit (m : Module) (a b c d e f : Func) (s : State) (dst src n : Word)
+    (bs : IlkLean.Linux.Bytes) (size : n.toNat = bs.length)
+    (bounds : fits s dst src n = true) (input : holds s.mem src.toNat bs) :
+    emitted dst bs (invoke (install m a b c d e f) 6 (args dst src n) s 8) := by
+  simp only [run, bounds, ite_true, finish, emitted]
+  refine ⟨?_, fun i hi => ?_⟩
+  · simp only [← size, BitVec.ofNat_toNat, BitVec.setWidth_eq]
+  · have lt : i < n.toNat := size.symm ▸ hi
+    have inside : dst.toNat ≤ dst.toNat + i ∧ dst.toNat + i < dst.toNat + n.toNat :=
+      ⟨Nat.le_add_right _ _, Nat.add_lt_add_left lt _⟩
+    simp only [moved, ite_eq_left inside, Nat.add_sub_cancel_left]
+    refine input i hi
+
+-- Only the tag is inspected on these four paths; the lists are tag probes,
+-- not asserted to be well-formed arenas.
+def token (tag : UInt8) : IlkLean.Linux.Bytes :=
+  (Flight.scalar (List.replicate 16 0 ++ [tag]) 0 0).1
+
+theorem table :
+    litTable = token 0 ++ token 2 ++ token 1 ++ token 7 ++
+      Flight.numberText 0x7ff8000000000000 ++ Flight.numberText 0x7ff0000000000000 ++
+      Flight.numberText 0xfff0000000000000 ++ Flight.numberText 0x8000000000000000 := rfl
+
 end Lit

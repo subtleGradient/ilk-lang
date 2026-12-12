@@ -33,6 +33,27 @@ def wat(text):
     return bytes(wasmgate.mclist.fmt_text("<ilk-mc>\n" + text, LISTING, "wasm")[1].words)
 
 
+def literals(module):
+    # Active segments are applied in order. Refuse a different instantiation
+    # contract rather than trusting a particular segment index or disjointness.
+    m = wasm.decode(module)
+    if len(m.of("memory")) != 1 or m.of("start"):
+        raise ValueError("expected one memory and no start function")
+    table = bytearray(59)
+    for segment in m.of("data"):
+        mode, _, expr, data = segment.v
+        if mode != 0 or len(expr) != 1 or expr[0].op.name != "i32.const":
+            raise ValueError("expected active data with a constant offset")
+        start = expr[0].imm[0] & 0xffffffff
+        stop = start + len(data)
+        if stop > m.of("memory")[0].v[0] * 65536:
+            raise ValueError("segment out of bounds")
+        lo, hi = max(288, start), min(347, stop)
+        if lo < hi:
+            table[lo-288:hi-288] = data[lo-start:hi-start]
+    return table
+
+
 def controls(original):
     source = LISTING.with_name("encode.wat").read_text()
     old = "(i32.add (local.get $pos) (local.get $len)))"
@@ -63,10 +84,12 @@ def main():
     subset = subset_gate.load_subset()
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
     proof = (HERE / "Lit.lean").read_text()
-    names = ["Lit.witness", "Lit.copyStep", "Lit.run"]
+    laws = (PKG / "laws/_flight.ilk.lean").read_text()
+    names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table"]
     for data in (module, mutant):
         body = leaf(data)
-        src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n"
+        src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
+               f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
                f"def litBytes : IlkLean.Wasm.Bytes := {list(body)}\n" + proof)
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
