@@ -167,3 +167,9 @@ The frozen text above has sha256 `f97b45ae…` (commit `50812bd`). Each amendmen
 2. RR1's species trend is the signed mean over tracks of the fitted d ln E_rest/dt × tracked time (a loss does not average out; noise does), with its standard error reported.
 3. Energy booked to the sponge and to drag by the trapezoid rule in time.
 4. **Validation on seed block 1 (seeds 8–15),** every medium and grid, with mirrored starts for seeds 8–9 and pushes for seeds 8–11. Block 0's results stay as they are. A razor is validated only on block 1's outcome.
+
+### A5 (2026-12-12), run 3: how the planted knot of the fix checks is relaxed
+
+**Seen:** relaxing the package's Q = 1 ansatz with the covariant dynamics (damped) stalls by dt underflow at ζ = 0.05, directly or by continuation in ζ. The ansatz releases energy fast enough that ζ s₄ < −0.316, where f′(ζ s₄) < 0 and the kinetic matrix stops being positive: the covariant reading has a wall in the time direction as well as in space (|n_t|² ≤ |∇n|² + 0.316/ζ).
+
+**Change:** the planted knot is relaxed as the package relaxes it, by arrested Newton flow on the static energy. The rest and boost checks then run under the covariant dynamics as frozen. Evidence runs are unchanged: their prep stage is the damped covariant dynamics, and a loss of hyperbolicity there is recorded as an event (§4.3.1).

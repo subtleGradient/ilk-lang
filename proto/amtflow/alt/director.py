@@ -331,36 +331,32 @@ def check(device):
     print(json.dumps(out, indent=1))
 
 
-def relax_knot(N, h, zeta, device, dtype, T=30.0, Q=1):
-    """planted: the package's Q = 1 ansatz (spec.init), cooled by the fix's dynamics with damping 2. Like the package's arrested flow, a
-    step that crosses the wall (load >= 0.95 or a non-finite energy) is undone, the momentum zeroed and dt halved."""
+def relax_knot(N, h, zeta, device, dtype, steps=3000, Q=1):
+    """planted: the package's Q = 1 ansatz (spec.init), relaxed as the package relaxes it: arrested Newton flow on the static energy
+    (velocity zeroed and dt halved when the energy would rise or cross the wall). The covariant dynamics cannot do it: the ansatz
+    releases energy fast enough that zeta s4 < -0.316, where f' < 0 and the equation stops being hyperbolic (seen 2026-12-12)."""
     import torch
     import spec
     n0 = spec.init(N, h, Q, 0, R=1.0)
-    n = None
-    for z in [z_ for z_ in (0.0, 0.01, 0.02, 0.05) if z_ < zeta] + [zeta]:   # continuation in zeta: the ansatz starts past the wall
-        D = Director(N, h, z, device, dtype)
-        if n is None:
-            n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
-        n, pi, u = _relax(D, n, h, T if z == zeta else T / 3)
-    return D, n, pi, u
-
-
-def _relax(D, n, h, T):
-    import torch
-    pi = torch.zeros_like(n); u = torch.zeros_like(n)
-    dt, t, undone = 0.2 * h, 0.0, 0
-    while t < T:
-        n2, pi2, u2 = D.step(n, pi, u, dt, damp=2.0)
-        E, _, ld = D.energy(n2, pi2, u2)
-        if not (torch.isfinite(E).all() and float(ld.max()) < 0.95):
-            pi, u, dt, undone = torch.zeros_like(pi), torch.zeros_like(u), dt * 0.5, undone + 1
-            if dt < 1e-4 * h:
-                raise RuntimeError("relax: dt underflow")
+    D = Director(N, h, zeta, device, dtype)
+    n = torch.tensor(n0[None], dtype=dtype, device=D.dev)
+    z = torch.zeros_like(n)
+    v = torch.zeros_like(n)
+    E = float(D.energy(n, z, z)[0][0])
+    dt = 0.25 * h
+    for _ in range(steps):
+        g = D.force(n, D.links(n), z)                   # dL/dn at u = 0: minus the gradient of the static energy, tangent
+        v2 = v + dt * g
+        m = n + dt * v2
+        m = m / m.norm(dim=1, keepdim=True)
+        m = torch.where(D.inner[None, None], m, n)
+        E2 = float(D.energy(m, z, z)[0][0])
+        if not E2 <= E:
+            v, dt = torch.zeros_like(v), dt * 0.5
             continue
-        n, pi, u, t = n2, pi2, u2, t + dt
-        dt = min(dt * 1.01, 0.2 * h)
-    return n, pi, u
+        n, E, dt = m, E2, min(dt * 1.01, h)
+        v = (v2 - D.dot(v2, n)[:, None] * n) * D.inner
+    return D, n, torch.zeros_like(n), torch.zeros_like(n)
 
 
 def fixchecks(device):
