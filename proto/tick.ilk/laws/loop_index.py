@@ -160,7 +160,7 @@ def advance(i, j, jump=False):
             yield "  refine Nat.lt_of_not_ge h"
 
 
-def execute(i, w, d, *, book_edge=None, route=False, history=False):
+def execute(i, w, d, *, book_edge=None, route=False, history=False, wake=False):
     """Share the decoded step across inductions; the caller proves the fall-through edge."""
     book = book_edge is not None
     op = d.split()[0][1:]
@@ -171,7 +171,9 @@ def execute(i, w, d, *, book_edge=None, route=False, history=False):
     rules = [f"exec_{op}"]
     flags = (164, 222, 236, 297, 299, 322) if book else (145, 177)
     if history:
-        flags += (173, 175, 187, 189, 215, 305)
+        flags += (173, 175, 177, 187, 189, 204, 215, 275, 305)
+    if wake:
+        flags += (145, 158, 226)
     if i in flags:
         rules.extend(["getWSP_eq", "getXSP_eq", "BitVec.reduceEq", "Bool.false_eq_true",
                       "↓reduceIte", "BitVec.reduceSetWidth", "BitVec.reduceNot"])

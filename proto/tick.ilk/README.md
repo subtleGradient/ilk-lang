@@ -15,7 +15,7 @@ holds Lean laws, machine-code listings and binaries, plus a Python reference and
 |---|---|---|
 | [laws/_tick.ilk.lean](laws/_tick.ilk.lean) | sizes, the pure cells (parse, render) and the loop monitor (`allowed`, `follows`) | `draft` |
 | [laws/parse.ilk.lean](laws/parse.ilk.lean), [render](laws/render.ilk.lean), [slots](laws/slots.ilk.lean), [loop](laws/loop.ilk.lean) | the laws: shapes for the cells and the loop, and closed laws | `draft` (UNRATIFIED) |
-| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws and three `law_aarch64` proofs | lean-ok; loop block proofs earn no whole-server label |
+| [impl/aarch64/*.ilk.lean](impl/aarch64/) | closed laws, three `law_aarch64` proofs and the post-setup `exactLoop` proof | lean-ok; no whole-server label |
 | [impl/aarch64/{parse,render,slots}.ilk.a64.htm](impl/aarch64/) | the pure cells, machine-code listings | `proved (draft law)` |
 | [demo/tick.linux.ilk.a64.htm](demo/tick.linux.ilk.a64.htm) | the whole server: setup, the event loop, the cells embedded, the bytes it sends | conform 11/11 under qemu; 10/11 on renegade |
 | `bin/linux-aarch64/tick` | the static ELF, built by `ilk elf` from that listing (no assembler, linker or libc) | built |
@@ -58,8 +58,9 @@ reads only its template and writes `render t c` plus a zero byte for any two uns
 Parse and render assume the loader puts their literal tables in data memory at the corresponding code addresses.
 Render requires disjoint output; parse reads its table before the final stores and only requires the two output
 words to be disjoint from one another.
-These clauses rule out copying request data into a response in the cells. The loop still has to supply the right
-arguments and send the right buffer. All [24 blind mutants](laws/proof_mutants.result.json) were rejected.
+These clauses rule out copying request data into a response in the cells. The
+[post-setup proof](#from-the-count-to-the-wire) checks the arguments and the bytes sent by the loop.
+All [24 blind mutants](laws/proof_mutants.result.json) were rejected.
 
 **Closed laws** (Lean, `ilk prove proto/tick.ilk` 4/4 lean-ok on tosh; axioms `propext`, `Quot.sound` or none). These are
 facts about the law's own definitions, not about any machine code:
@@ -105,8 +106,9 @@ facts about the law's own definitions, not about any machine code:
 **Assumed**: the kernel contract below (K-*), and for the loop proof, the AArch64 model and the machine binding
 (HOOKs in the law files). Time is in no model, so the period and `Timely` can only be tested, never proved.
 
-**Not proved yet**: `LoopLaw` for the server; `Wire` and `AtMostN` as consequences of
-  `LoopLaw`; `DecidedBy classify` in general.
+**Post-setup safety**: [exactLoop](laws/loop.aarch64.ilk.lean) derives `kernelOk`, the conclusion
+of `LoopLaw 43000 exact`, `Wire` and `AtMostN 43000` together from the executed prefix. This
+leaves setup, a whole-server proof label and `DecidedBy classify` in general open.
 
 ### Post-setup proof boundary (2026-12-12)
 
@@ -164,7 +166,8 @@ errors and zero; the parser receives 1–4096 bytes in the full X register copie
 regenerates the Lean proof. Each row checks the fetched instruction and proves that every successor establishes
 its own assertion. The induction covers all 187 words, including both edges of conditional branches.
 The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.py) regenerates the decode
-for changes to read dispatch, the close path, unsigned fd guard, ADD data address and x24 increment.
+for changes to read dispatch, the close path, unsigned fd guard, ADD data address, x24 increment,
+count load and serving-client branch.
 
 ### Open clients and occupied slots
 
@@ -237,8 +240,54 @@ Only the fd being processed can have a transient parser or send mismatch.
   filtered by `Tick.served` **immediately before the clock**. Every first return from
   the embedded count writes `Tick.tickCount` for that trace at `268436480`.
 
-These draft laws concern reachable prefixes. The [trace task](../../.tasks/task-tick-loop-trace.md)
-still has to show which chunks are owed, what each send carries and why clients close.
+### From the count to the wire
+
+`traceStart` adds the epoll register, eight consecutive listeners starting at x21, setup fds
+below 43064, and the 101 literal 404 bytes at `0x4009c8`. These results start with the timer
+and listeners watched. The [prefix induction](laws/loop_trace.lean) recovers the earlier
+invariants from the actual run, without a `follows` premise.
+
+- `exactScan` follows the clock and count through both loads and the render call. At 315
+  the requested bytes satisfy `tickChunkOk exact` and the fd owes this chunk. The
+  [scan rows](laws/loop_trace.py) keep a frontier: every previously served fd below it
+  has had a send attempt; ahead of it, service is unchanged and no send has occurred.
+  A short write counts as an attempt, not a full delivery. At 144 and 274 no chunk is owed.
+- [clientDuties](laws/loop_duties.lean) checks eligibility at the client read and identifies
+  the first bytes due at both response sites. At wait, no client owes a close, first
+  response or chunk.
+- [generationWire](laws/loop_wire.lean) derives `kernelOk` and `Wire` for every fd at every
+  prefix. A stream that can still be extended covers a suffix of ticks, possibly with the
+  last tick still pending. The next clock requires the previous scan to have discharged it.
+  Close preserves the byte prefix; reuse starts an empty history. `delivered` counts only
+  bytes accepted by the kernel. Actual receipt uses K-wire; scheduling and latency are separate.
+- [immediateDuties](laws/loop_order.lean) shows that word 144 requests the setup epoll fd and
+  `busy` is false. Exactly an eight-byte timer read requires the clock next. A newly accepted
+  fd requires ADD or overflow close; these three immediate calls satisfy `allowed`.
+- [closeDuties](laws/loop_close.lean) checks the reason at both ordinary close sites. In
+  particular, on the serving path EAGAIN differs from a positive read: another byte changes
+  the verdict to `drop`, while EAGAIN leaves the generation alone.
+
+[traceReduction](laws/loop_follow.lean) proves `follows 43000 exact` **equals** `wakes` on every
+prefix. [exactLoop_proof](laws/loop_exact.lean) discharges that last check. Its induction
+starts with only the setup watches. At a trap it proves the wake check from the current
+state, uses `reduceCall` to obtain `allowed`, then updates the watches. In particular the
+proof that an ADD watches a live generation uses the call just checked.
+
+The [wake invariant](laws/loop_wake.lean) relates the unread suffix of the returned batch
+to the event words at arena + 16·i + 8. Every untouched fd is in that suffix or in hand.
+Closing a client counts as attending to it even if the fd is reused before the cursor gets
+there. An error from wait resets the call counters but preserves attendance for the last
+successful report.
+
+The [instruction rows](laws/loop_wake.py) reserve 128 calls per remaining event (64 accepts
+plus ADD or close), and 87,000 extra for the one possible timer event (read, clock and at
+most two calls per fd below 43,064). Even a full batch fits in 100,000 calls, below
+`wakeMax 8` = 132,290. Distinct reported listeners and x16's limit of 64 give the separate
+512-accept bound. These bounds count completed calls, not time to the next wait.
+
+The [trace task](../../.tasks/task-tick-loop-trace.md) records the negative controls:
+`changedCountOrSkipped` checks two kernel-valid traces and the machine mutants change
+words 288 and 298, regenerating the instruction proofs in each case.
 
 ### Trace and syscall assumptions
 

@@ -1,4 +1,4 @@
-"""Regress the slow-client close, read dispatch, client guard, ADD address and live count.
+"""Regress client handling, live count, the renderer input and the tick scan.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
 must be in the affected obligations, not stale instruction words.
@@ -31,15 +31,19 @@ def check():
     cases = [
         (None, None, None, set()),
         (318, 0xaa1003e0, 0x14000000 | ((137-318) & 0x3ffffff),
-         {"chunkPath_proof", "closeTickArgs_proof", "line318"}),
+         {"chunkPath_proof", "closeTickArgs_proof", "line318", "sweep318", "visit318"}),
         # B.EQ -> B.NE: send a serving client's new bytes back to the parser.
-        (174, 0x54000520, 0x54000521, {"line174"}),
+        (174, 0x54000520, 0x54000521, {"line174", "sequence174"}),
         # B.CS -> B.CC: an out-of-range event now gets through.
-        (161, 0x54fffe82, 0x54fffe83, {"row161"}),
+        (161, 0x54fffe82, 0x54fffe83, {"row161", "visit161"}),
         # MOV X9,310 -> 311: overwrite the high data word, not the fd.
         (245, 0xd28026c9, 0xd28026e9, {"addArgs_proof", "addIndex_proof", "row245"}),
         # ADD X24,X24,1 -> 2: double-count each enrolled fd.
         (261, 0x91000718, 0x91000b18, {"allocSlot_proof", "census261"}),
+        # Load the first event word instead of the count at arena + 1024.
+        (288, 0xb8697b62, 0xb87f7b62, {"renderArgs_proof", "fixedAccess_proof", "sweep288"}),
+        # Skip a serving fd: branch to the next scan iteration, not sendto.
+        (298, 0x54000140, 0x54ffff20, {"line298", "sweep298"}),
     ]
     for site, old, new, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:

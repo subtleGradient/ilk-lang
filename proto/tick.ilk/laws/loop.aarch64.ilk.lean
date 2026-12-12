@@ -792,3 +792,90 @@ def waitingFrontier : Prop :=
       ((t.pc = pcAt 137 ∨ t.pc = pcAt 149 ∨ t.pc = pcAt 171 ∨ t.pc = pcAt 280) →
         waitingAt t.mem tr f 0) ∧
       (t.pc = pcAt 291 → waitingAt t.mem tr f (if f < (t.getX 15#5).toNat then 0 else 1))
+
+-- Trace refinement
+-- The loop compares the low 32 bits of the listener offset. Linux fds fit
+-- in a signed int; the setup limit here is smaller still.
+def traceStart (ls : List Nat) (ep tm : Nat) (s : State) : Prop :=
+  serviceStart s tm ∧ (ls ++ [ep,tm]).Nodup ∧
+  (s.getX 19#5).toNat = ep ∧
+  ls = (List.range 8).map (fun i => (s.getX 21#5).toNat + i) ∧
+  (∀ f, f ∈ ls ++ [ep,tm] → f < 43064) ∧
+  payload s 0x4009c8 101 = notFoundResponse
+
+def exactScan : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    (t.pc = pcAt 315 →
+      let f := (t.getX 16#5).toNat
+      ∃ b, request t = .sendto f b ∧ owesChunk tr f = true ∧
+        tickChunkOk exact ls ep tm tr b = true) ∧
+    ((t.pc = pcAt 144 ∨ t.pc = pcAt 274) → ∀ f, owesChunk tr f = false)
+
+def changedCountOrSkipped : Prop :=
+  let h := exTrace.take 10
+  let changed := h ++ [⟨.sendto 6 (render 1765480000 2),.ok 47⟩]
+  let skipped := h ++ [⟨.epollWait 4 64,.events [5]⟩]
+  kernelOk [3,4,5] changed = true ∧ kernelOk [3,4,5] skipped = true ∧
+  follows 43000 exact [3] 4 5 [] h = true ∧
+  follows 43000 exact [3] 4 5 [] changed = false ∧
+  follows 43000 exact [3] 4 5 [] skipped = false
+
+def clientDuties : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    (t.pc = pcAt 144 → ∀ f, f ∈ clients ls ep tm tr →
+      mustClose 43000 ls ep tm tr f = false ∧ owesFirst 43000 ls ep tm tr f = false ∧
+      owesChunk tr f = false) ∧
+    (t.pc = pcAt 171 → let f := (t.getX 28#5).toNat
+      request t = .read f RB ∧ f ≠ tm ∧ isConn tr f = true ∧ mustClose 43000 ls ep tm tr f = false) ∧
+    (t.pc = pcAt 198 ∨ t.pc = pcAt 213 → let f := (t.getX 0).toNat
+      owesFirst 43000 ls ep tm tr f = true ∧ request t = .sendto f (firstBytes (verdictOf tr f)))
+
+def generationWire : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ ∀ f, Wire ls ep tm tr f
+
+def immediateDuties : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t → atTrap t →
+    (t.pc = pcAt 144 → request t = .epollWait ep E ∧ busy 43000 ls ep tm tr = false) ∧
+    (t.pc = pcAt 274 → request t = .read tm 8 ∧ ∀ f, owesChunk tr f = false) ∧
+    (ticking tm tr = true ↔ t.pc = pcAt 280) ∧
+    ((justAccepted tr).isSome = true ↔ t.pc = pcAt 252 ∨ t.pc = pcAt 268) ∧
+    (t.pc = pcAt 280 ∨ t.pc = pcAt 252 ∨ t.pc = pcAt 268 →
+      ∀ r, allowed 43000 exact ls ep tm tr ⟨request t,r⟩ = true)
+
+def closeDuties : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    t.pc = pcAt 219 ∨ t.pc = pcAt 320 →
+    request t = .close (t.getX 0).toNat ∧ mustClose 43000 ls ep tm tr (t.getX 0).toNat = true
+
+-- The residual check only counts calls and examines wake attendance and
+-- listener selection. It has no access to client verdicts or response bytes.
+def wakeCheck (ls : List Nat) (_ep tm : Nat) (h : Trace) (ev : IlkLean.Linux.Step) : Bool :=
+  if ticking tm h || (justAccepted h).isSome then true else
+    sinceWait h < wakeMax ls.length &&
+      match ev.call with
+      | .epollWait _ _ => attended ls h
+      | .accept4 l => ls.contains l && acceptsSinceWait h < B * ls.length
+      | _ => true
+
+def wakes (ls : List Nat) (ep tm : Nat) (h : Trace) : Trace → Bool
+  | [] => true
+  | ev :: rest => wakeCheck ls ep tm h ev && wakes ls ep tm (h ++ [ev]) rest
+
+def traceReduction : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ (∀ f, Wire ls ep tm tr f) ∧
+    follows 43000 exact ls ep tm [] tr = wakes ls ep tm [] tr
+
+-- Wake accounting
+def exactLoop : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    kernelOk (ls ++ [ep,tm]) tr = true ∧ follows 43000 exact ls ep tm [] tr = true ∧
+      (∀ f, Wire ls ep tm tr f) ∧ AtMostN 43000 ls ep tm tr

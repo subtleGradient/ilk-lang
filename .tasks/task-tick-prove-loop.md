@@ -48,8 +48,9 @@ Done when the whole server is `proved (draft law)` under named assumptions, and 
   The axiom gate rejected generic Nat BEq reflexivity via `Nat.instLawfulEqOrd`; the proof uses decidable
   equality directly. The full `ilk prove` reused the three current cell records and refreshed the loop record.
 
-**Still open:** [state and buffer induction](task-tick-loop-state.md), then [trace refinement](task-tick-loop-trace.md).
-After those, check the actual nonreturning theorem at the label gate (the returning-cell `Returns` shape does
+The [state and buffer induction](task-tick-loop-state.md) and [trace refinement](task-tick-loop-trace.md)
+are checked through `exactLoop` (`e9bf706`). **Still open:** check the actual nonreturning theorem at the
+label gate (the returning-cell `Returns` shape does
 not fit); require an end-to-end statement and negative controls before awarding any rung. Re-run the mutant
 and refresh all affected records. The current loop proof earns no cell rung.
 
