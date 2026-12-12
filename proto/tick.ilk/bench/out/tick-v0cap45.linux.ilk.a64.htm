@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>tick</title>
 <style>ilk-mc{display:block;white-space:pre;font-family:monospace}ilk-note,ilk-inv,ilk-region{color:#666}ilk-inv:before{content:'inv ' attr(name) ': '}ilk-region:before{content:'region ' attr(name) ' ' attr(access) ': '}</style>
-<script defer src="../../../home/tom/Work/tries/2026-12-05-assembly-code-wt/tick-renegade/ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
+<script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="tick">
 <ilk-note>tick: the whole server, a static Linux program (no libc). Laws: ../laws/; the design: ../README.md ("The AArch64 server").</ilk-note>
 <ilk-note>One event loop, level-triggered epoll, 8 listeners (8080-8087), a 1 s timerfd on whole realtime seconds.</ilk-note>
