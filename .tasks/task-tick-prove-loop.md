@@ -12,6 +12,27 @@ no blocking on one client, never exiting. List the contract in the trusted base.
 
 Done when the whole server is `proved (draft law)` under named assumptions, and a mutant that waits on a slow client is rejected.
 
+## Evidence (2026-12-12, lane/tick-prove-loop)
+
+- `ed60a16`: [word extraction](../proto/tick.ilk/laws/loop_words.py) checked all 594 words against the shipped
+  ELF (SHA-256 `4f4eceb5b313edd67e34a5309abf8f4266e3ff876139be674bb6ffa24844d764`), including all three embedded
+  cells against the Lean terms. At `e9dfe97` the actual L5–L17 span is **[137,324)**, not the older offsets below.
+  The 187 words are the proof input. `ilk checks` on tosh matched `e9dfe97` for all six checks. `ilk align` aligned.
+- `5a1d252`: [draft binding](../proto/tick.ilk/laws/loop.aarch64.ilk.lean), [proofs](../proto/tick.ilk/impl/aarch64/loop.ilk.lean)
+  and [named assumptions](../proto/tick.ilk/README.md#post-setup-proof-boundary-2026-12-12). On cake the subset,
+  Lean and axiom gates accepted the trap argument blocks, cap decisions, slot initialization, both free paths,
+  count arguments and all send continuations. `slowDrop` constructs an EAGAIN transition and proves that every
+  non-47 chunk result reaches close of the same fd in four pure instructions. These are local statements from
+  arbitrary block entries; e.g. `countArgs` does not show that x25 covers all live slots.
+- [Mutant](../proto/tick.ilk/laws/loop_mutant.py) on tosh: unmodified path accepted, word 318 `aa1003e0` →
+  `17ffff4b` (branch back to L5 instead of dropping the slow client) rejected in `chunkPath_proof` with regenerated
+  decode. This is a word mutation, separate from the closed trace example `ex_slow_dropped`.
+- `noExit`, `controlProgress`, `trapReturn` on cake: for every finite reachable control prefix, fetch remains
+  inside the loop, every trap has x8 in `{21,22,57,63,113,206,242}` **before** any reply, and each PC has a
+  pure step or is an identified boundary. Both sides of conditional branches were checked. The control projection
+  allows arbitrary register and memory changes on return from traps, BLs and the one LDR X, with only PC+4 fixed.
+  It proves neither call termination nor absence of Linux data aborts (the model's memory is total).
+
 ## Inputs from task-tick-a64 (2026-12-11): contract gaps the loop proof will meet
 
 The loop is [demo/tick.linux.ilk.a64.htm](../proto/tick.ilk/demo/tick.linux.ilk.a64.htm) (words 136 to 326: the loop, from

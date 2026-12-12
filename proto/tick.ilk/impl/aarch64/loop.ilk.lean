@@ -71,6 +71,193 @@ theorem bridgeSlow (path : chunkPath) : slowDrop := by
     simp only [request, n8, f0]
     refine rfl
 
+-- Forward control certificate. Zero means "no known syscall number": in
+-- particular an edge carrying zero cannot enter a trap. Only MOVZ X8 carries
+-- a nonzero number. We test *both* successors at conditional branches.
+def goodPC (pc nr : BitVec 64) : Bool :=
+  match fetch loopEnv pc with
+  | none => false
+  | some w => if w == 0xd4000001 then syscallNumber nr else true
+
+def edges (p : BitVec 64) : Inst → Bool
+  | .b imm => goodPC (p + (imm ++ 0#2).signExtend 64) 0
+  | .bCond imm _ => goodPC (p + (imm ++ 0#2).signExtend 64) 0 && goodPC (p + 4) 0
+  | .ret _ => false
+  | .movz sf hw imm rd =>
+    if sf && rd == 8 then goodPC (p + 4) (imm.setWidth 64 <<< (16 * hw.toNat))
+    else goodPC (p + 4) 0
+  | .addImm .. | .subsImmW .. | .ubfm .. | .addShift .. | .subsShift ..
+  | .orrShift .. | .movnW .. | .ldrW .. | .strW .. | .adr .. | .unsupported .. => goodPC (p + 4) 0
+  | _ => false
+
+def checkAt (i : Nat) : Bool :=
+  let p := loopEnv.base + BitVec.ofNat 64 (4 * i)
+  match fetch loopEnv p with
+  | none => false
+  | some w => edges p (decode w) &&
+    (!(w == 0xd4000001 || externalWord w) || goodPC (p + 4) 0)
+
+theorem checkedPC : (List.range loopEnv.code.length).all checkAt = true := by
+  decide +kernel
+
+theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    edges p (decode w) = true ∧ (w = 0xd4000001 ∨ externalWord w = true → goodPC (p + 4) 0 = true) := by
+  have h := hf
+  simp only [fetch] at h
+  split at h
+  · have hi := List.getElem?_eq_some_iff.mp h
+    have c := List.all_eq_true.mp checkedPC _ (List.mem_range.mpr hi.1)
+    have off : loopEnv.base + BitVec.ofNat 64 (4 * ((p - loopEnv.base).toNat / 4)) = p := by
+      have hb := loopEnv.base.isLt
+      have hp := p.isLt
+      refine BitVec.eq_of_toNat_eq ?_
+      simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_sub] at *
+      omega
+    simp only [checkAt, off, hf, Bool.and_eq_true] at c
+    refine ⟨c.1, fun e ↦ ?_⟩
+    have test : (w == 0xd4000001 || externalWord w) = true := by
+      simp only [Bool.or_eq_true, beq_iff_eq, e]
+    have d := c.2
+    simp only [test, Bool.not_true, Bool.false_or] at d
+    refine d
+  · cases h
+
+theorem unknownNr {p : BitVec 64} (h : goodPC p 0 = true) (nr : BitVec 64) : goodPC p nr = true := by
+  cases e : fetch loopEnv p with
+  | none => simp only [goodPC, e] at h; cases h
+  | some w =>
+    simp only [goodPC, e] at h ⊢
+    cases test : w == 0xd4000001 with
+    | true => simp only [test, ↓reduceIte] at h; cases h
+    | false => simp only [test, Bool.false_eq_true, ↓reduceIte]
+
+theorem pc_setXSP (s : State) (r : BitVec 5) (v : BitVec 64) :
+    (s.setXSP r v).pc = s.pc := by
+  simp only [setXSP_eq]
+  split <;> simp only [pc_set]
+
+theorem execEdges {s t : State} {a : Option Access} {i : Inst}
+    (hc : edges s.pc i = true) (he : exec i s = .ok (t, a)) :
+    goodPC t.pc (t.getX 8) = true := by
+  cases i with
+  | b imm => simp only [exec_b] at he; cases he; refine unknownNr hc _
+  | bCond imm cond =>
+    simp only [edges, Bool.and_eq_true] at hc
+    simp only [exec_bCond] at he
+    split at he
+    · cases he; refine unknownNr hc.1 _
+    · cases he; refine unknownNr hc.2 _
+  | ret rn => cases hc
+  | movz sf hw imm rd =>
+    simp only [edges, Bool.and_eq_true, beq_iff_eq] at hc
+    simp only [exec_movz] at he
+    split at hc
+    · have ⟨hs, hd⟩ := ‹sf = true ∧ rd = 8›
+      cases hd
+      simp only [hs, ↓reduceIte] at he
+      cases he
+      refine hc
+    · split at he <;> cases he <;> simp only [pc_next, pc_setX, setW_eq] <;> refine unknownNr hc _
+  | addImm | subsImmW | ubfm | addShift | subsShift | orrShift | movnW | ldrW | strW | adr =>
+    simp only [exec, pureStep, loadStep] at he
+    (repeat (split at he)) <;> first
+      | (cases he; simp only [pc_next, pc_setX, pc_setXSP, setW_eq, pc_setMem]; refine unknownNr hc _)
+      | cases he
+  | unsupported => cases he
+  | _ => cases hc
+
+-- Stronger than induction: every allowed step from *any* source PC lands
+-- on a checked successor. The one exception to inspect separately is entry.
+theorem controlInv : ∀ n s, reachablePC n s → goodPC s.pc (s.getX 8) = true
+  | 0, s, h => by
+    have hp : s.pc = pcAt 137 := h
+    simp only [hp]
+    refine unknownNr (by decide +kernel) _
+  | n + 1, t, h => by
+    have ⟨s, _, move⟩ := h
+    cases move with
+    | inl cpu =>
+      have ⟨_, stepOk⟩ := cpu
+      have ⟨w, f, e⟩ := step_ok stepOk
+      refine execEdges (atPC f).1 e
+    | inr ext =>
+      have ⟨kind, pc⟩ := ext
+      simp only [pc]
+      cases kind with
+      | inl trap => refine unknownNr ((atPC trap).2 (.inl rfl)) _
+      | inr other =>
+        have ⟨_, f, e⟩ := other
+        refine unknownNr ((atPC f).2 (.inr e)) _
+
+theorem noExit_proof : noExit := by
+  refine fun n s hs ↦ ?_
+  have h := controlInv n s hs
+  simp only [goodPC] at h
+  refine ⟨?_, fun ht ↦ ?_⟩
+  · cases he : fetch loopEnv s.pc with
+    | none => simp only [he] at h; cases h
+    | some w => refine rfl
+  · simp only [atTrap] at ht
+    simp only [ht] at h
+    refine h
+
+theorem trapReturn_proof : trapReturn := by
+  refine fun fds watched s ev t hs ↦ ?_
+  have ⟨trap, call, hk, ret⟩ := hs
+  refine ⟨.inr ⟨.inl trap, ?_⟩, ?_, ?_, ?_⟩
+  · refine (congrArg State.pc ret).trans rfl
+  · cases ev with
+    | mk c r =>
+      have e : c = request s := call
+      cases e
+      refine hk.1
+  · refine (congrArg (fun u : State => u.getX 26) ret).trans rfl
+  · refine (congrArg (fun u : State => u.getX 27) ret).trans rfl
+
+def executable : Inst → Bool
+  | .ldrW _ _ rn _ | .strW _ _ rn _ => rn != 31
+  | .ubfm r m _ _ => (decodeBitMasks true m r false).isSome
+  | .addImm .. | .subsImmW .. | .addShift .. | .subsShift .. | .orrShift ..
+  | .movnW .. | .movz .. | .adr .. | .b .. | .bCond .. => true
+  | _ => false
+
+theorem executable_ok (s : State) (i : Inst) (ok : executable i = true) :
+    ∃ t a, exec i s = .ok (t, a) := by
+  cases i with
+  | ldrW rm sc rn rt | strW rm sc rn rt =>
+    have h : rn ≠ 31#5 := by simp only [executable, bne_iff_ne] at ok; refine ok
+    simp only [exec_ldrW, exec_strW, spMisaligned_eq, h, decide_false, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+    refine ⟨_, _, rfl⟩
+  | ubfm r m rn rd =>
+    cases e : decodeBitMasks true m r false with
+    | none => simp only [executable, e] at ok; cases ok
+    | some p => cases p; simp only [exec_ubfm, e]; refine ⟨_, _, rfl⟩
+  | bCond imm cond => simp only [exec_bCond]; refine ⟨_, _, rfl⟩
+  | movz sf hw imm rd => cases sf <;> refine ⟨_, _, rfl⟩
+  | addImm | subsImmW | addShift | subsShift | orrShift | movnW | adr | b => refine ⟨_, _, rfl⟩
+  | _ => cases ok
+
+theorem controlProgress_proof : controlProgress := by
+  refine fun n s hs ↦ ?_
+  have h := (noExit_proof n s hs).1
+  cases he : fetch loopEnv s.pc with
+  | none => simp only [he] at h; cases h
+  | some w =>
+    have all : loopEnv.code.all (fun v ↦ executable (decode v) || (v == 0xd4000001 || externalWord v)) = true := by
+      decide +kernel
+    have ok := List.all_eq_true.mp all w (fetch_mem he)
+    simp only [Bool.or_eq_true, beq_iff_eq] at ok
+    cases ok with
+    | inl cpu =>
+      have ⟨t, a, stepOk⟩ := executable_ok s (decode w) cpu
+      refine .inl ⟨t, a, ?_⟩
+      simp only [IlkLean.A64.step, he, stepOk]
+      cases a <;> refine rfl
+    | inr ext =>
+      cases ext with
+      | inl trap => cases trap; refine .inr (.inl he)
+      | inr other => refine .inr (.inr ⟨w, rfl, other⟩)
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl

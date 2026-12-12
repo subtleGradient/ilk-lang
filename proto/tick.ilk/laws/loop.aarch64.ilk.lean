@@ -220,3 +220,38 @@ def slowDrop : Prop :=
       (∃ u, svc fds watched t ⟨.sendto fd bytes, .err 11⟩ u) ∧
       ∀ ev u, svc fds watched t ev u → resultX ev.ret ≠ 47#64 →
         quietTo 4 u fun v => atTrap v ∧ request v = .close fd ∧ v.mem = s.mem
+
+/-! Control projection. The three calls and one LDR X are not admitted by the
+pure ISA model. For this projection only, havoc *every* register and memory at
+each of the four sites on return. Returning to the next word is a boundary
+obligation, not a proof of the call. No assumption about x8 even at those sites.
+Likewise allow arbitrary kernel memory and result on return from a trap. -/
+def externalWord (w : BitVec 32) : Bool :=
+  [0x94000090, 0x9400009d, 0x9400006f, 0xf9420b61].contains w
+
+def controlStep (s t : State) : Prop :=
+  (∃ a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
+  ((atTrap s ∨ ∃ w, fetch loopEnv s.pc = some w ∧ externalWord w = true) ∧ t.pc = s.pc + 4)
+
+def reachablePC : Nat → State → Prop
+  | 0, s => s.pc = pcAt 137
+  | n + 1, t => ∃ s, reachablePC n s ∧ controlStep s t
+
+def syscallNumber (x : BitVec 64) : Bool :=
+  [22, 21, 242, 63, 206, 57, 113].contains x
+
+-- Check at the trap, not after a hypothetical return from exit.
+def noExit : Prop :=
+  ∀ n s, reachablePC n s →
+    (fetch loopEnv s.pc).isSome = true ∧ (atTrap s → syscallNumber (s.getX 8) = true)
+
+def trapReturn : Prop :=
+  ∀ fds watched s ev t, svc fds watched s ev t →
+    controlStep s t ∧ kernelStep fds ev = true ∧ t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27
+
+-- No stuck pure instruction in the total-memory model. At an external
+-- boundary we prove that it is identified, not that it returns.
+def controlProgress : Prop :=
+  ∀ n s, reachablePC n s →
+    (∃ t a, IlkLean.A64.step loopEnv s = .ok (t, a)) ∨
+    atTrap s ∨ ∃ w, fetch loopEnv s.pc = some w ∧ externalWord w = true
