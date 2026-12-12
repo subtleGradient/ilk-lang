@@ -26,7 +26,7 @@ double envelope(double x, int n) {
 }
 
 // u_i at nodes, e_i and z_i in the link from i to i+1.
-void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *trace) {
+void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *trace, int duration=100) {
     const double dt = 1./sub, decay = std::exp(-dt*s);
     std::vector<double> e(n), z(n,E), u(n), force(n);
     double mean = 0;
@@ -43,12 +43,11 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
         return;
     }
     double initial = 0, p0 = 0, loss = 0, err = 0, perr = 0, maxkin = 0;
-    double first = -1, lo = INFINITY, hi = 0, sum = 0, peak = 0, maxgap = 0;
+    double first = -1, lo = INFINITY, hi = 0, sum = 0, maxgap = 0;
     int born = -1, tracked = -1, count = 0, most = 0;
     bool intact = true, survived = true;
-    for (int step=0; step<=100*n*sub; ++step) {
-        // Relax at fixed spacing in the center of a drift-kick-drift split.
-        // Each half kick below uses the corresponding endpoint traction.
+    for (int step=0; step<=duration*n*sub; ++step) {
+        // Kick / drift / exact relaxation / drift / kick, symmetric in time.
         double ke=0, pe=0, p=0, gap=0;
         int open=0, which=-1;
         for (int i=0; i<n; ++i) {
@@ -73,9 +72,14 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
         perr = std::max(perr,std::abs(p-p0));
         if (open && born<0) {first=step*dt/n; born=which;}
         if (born>=0 && e[born]<=r) survived=false;
+        if (!survived && duration>100) {
+            std::printf("reclosed,%.9g,%d,%d,%.9g,,,,,,%.9g,%.9g,%.9g,%.9g,,\n",
+                first,born,most,maxgap,err,perr,initial,step*dt/n);
+            return;
+        }
         most=std::max(most,open);
         maxgap=std::max(maxgap,gap);
-        if (step>=50*n*sub) {
+        if (step>=(duration-50)*n*sub) {
             if (!count) tracked=which;
             intact = intact && open==1 && which==tracked;
             ++count;
@@ -84,13 +88,37 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
             hi=std::max(hi,gap);
             maxkin=std::max(maxkin,ke);
         }
-        if (trace && step%(sub/2)==0) {
+        if (trace && step%(step<=4*n*sub ? sub/2 : sub*n/4)==0) {
             std::fprintf(trace,"%.9g %.12g %.12g %.12g", step*dt,ke,pe,loss);
             for (int i=0;i<n;++i)
                 std::fprintf(trace," %.10g %.10g %.10g",e[i],u[i],z[i]);
             std::fputc('\n',trace);
         }
-        if (step==100*n*sub) break;
+        if (step==duration*n*sub) {
+            double peak = initial==0 ? 0 : maxkin/initial;
+            bool hit = survived && intact && born==tracked && first>=.125 && first<=.375
+                && std::abs(born+.5-offset-n/2)<=n/8 && lo>=.25 && hi-lo<=.1*sum/count
+                && peak<=.01 && err<=.01 && perr<1e-8;
+            std::printf("%s,%.9g,%d,%d,%.9g,%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g",
+                hit?"candidate":"control_or_miss",first,born,most,maxgap,intact?tracked:-1,
+                lo,sum/count,hi,peak,err,perr,initial);
+            if (duration>100) {
+                // Sum without the gap work: the residual can be many orders
+                // smaller than one ulp of the open-link potential.
+                double residual=ke;
+                for (int i=0; i<n; ++i) {
+                    Link b = law(e[i]);
+                    double dz=b.w-z[i];
+                    residual += m*dz*dz/2;
+                    if (i!=which) residual += k*b.potential;
+                }
+                double bound = open==1 && residual<k*s*s/2
+                    ? std::sqrt(2*(n-1)*residual/k) : -1;
+                std::printf(",%d,%.9g,%.9g",duration,bound,ke+pe);
+            }
+            std::putchar('\n');
+            break;
+        }
         auto kick = [&]() {
             for (int i=0;i<n;++i)
                 u[i] += dt*.5*(force[i]-force[i ? i-1 : n-1]);
@@ -116,26 +144,23 @@ void run(int n, double E, double A, double offset, int sub, int L, int R, FILE *
         }
         kick();
     }
-    peak = initial==0 ? 0 : maxkin/initial;
-    bool hit = survived && intact && born==tracked && first>=.125 && first<=.375
-        && std::abs(born+.5-offset-n/2)<=n/8 && lo>=.25 && hi-lo<=.1*sum/count
-        && peak<=.01 && err<=.01 && perr<1e-8;
-    std::printf("%s,%.9g,%d,%d,%.9g,%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g\n",
-        hit?"candidate":"control_or_miss",first,born,most,maxgap,intact?tracked:-1,
-        lo,sum/count,hi,peak,err,perr,initial);
 }
 }
 
 int main(int argc,char **argv) {
-    std::puts("N,E,A,offset,sub,L,R,status,birth_N,link,max_count,max_gap,late_link,min,mean,max,kinetic_frac,book_error,dp,energy0");
+    std::printf("N,E,A,offset,sub,L,R,status,birth_N,link,max_count,max_gap,late_link,min,mean,max,kinetic_frac,book_error,dp,energy0%s\n",argc==10?",end_N,bound,energy_end":"");
     if (argc==1) {
         for (int n:{64,128}) for(double e:{0.,.02,.04}) for(double a:{.03,.045,.06})
             run(n,e,a,.25,16,1,1,nullptr);
-    } else if (argc==8 || argc==9) {
-        FILE *trace = argc==9 ? std::fopen(argv[8],"w") : nullptr;
-        if (argc==9 && !trace) return 1;
-        run(std::atoi(argv[1]),std::atof(argv[2]),std::atof(argv[3]),std::atof(argv[4]),
-            std::atoi(argv[5]),std::atoi(argv[6]),std::atoi(argv[7]),trace);
+    } else if (argc>=8 && argc<=10) {
+        int n=std::atoi(argv[1]), sub=std::atoi(argv[5]), duration=argc==10?std::atoi(argv[9]):100;
+        if (n<8 || n%8 || sub<2 || sub%2 || duration<100 ||
+            static_cast<double>(duration)*n*sub>2e9 || (argc==10 && duration==100)) return 2;
+        bool save = argc>=9 && argv[8][0]!='-';
+        FILE *trace = save ? std::fopen(argv[8],"w") : nullptr;
+        if (save && !trace) return 1;
+        run(n,std::atof(argv[2]),std::atof(argv[3]),std::atof(argv[4]),
+            sub,std::atoi(argv[6]),std::atoi(argv[7]),trace,duration);
         if (trace && std::fclose(trace)) return 1;
     } else return 2;
 }
