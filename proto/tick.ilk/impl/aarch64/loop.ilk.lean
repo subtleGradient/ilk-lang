@@ -103,39 +103,70 @@ def edges (p : BitVec 64) : Inst → Bool
   | .orrShift .. | .movnW .. | .ldrW .. | .strW .. | .adr .. | .unsupported .. => goodPC (p + 4) 0
   | _ => false
 
+-- Depth inside a straight-line argument block. The checker below proves
+-- these are mandatory predecessors, including when flags are unconstrained.
+def trapBlocks : List (Nat × Nat) :=
+  [(137,144),(167,171),(191,198),(206,213),(217,219),(229,235),
+   (244,252),(267,268),(270,274),(277,280),(308,315),(318,320)]
+
+def depth (p : BitVec 64) : Nat :=
+  let i := (p.toNat - 0x4000e8) / 4
+  ((281,284) :: (287,288) :: trapBlocks).foldl (fun n b => if b.1 < i ∧ i ≤ b.2 then i - b.1 else n) 0
+
+def straight (p : BitVec 64) : Inst → Bool
+  | .b imm => depth (p + (imm ++ 0#2).signExtend 64) == 0
+  | .bCond imm _ => depth (p + (imm ++ 0#2).signExtend 64) == 0 && depth (p + 4) == 0
+  | _ => depth (p + 4) == 0 || depth (p + 4) == depth p + 1
+
+def trailCheck (p : BitVec 64) (w : BitVec 32) : Bool :=
+  straight p (decode w) &&
+  (!(w == 0xd4000001 || externalWord w) || depth (p + 4) == 0) &&
+  (!(w == 0xd4000001) || trapBlocks.any (fun b => p == pcAt b.2))
+
 def checkAt (i : Nat) : Bool :=
   let p := loopEnv.base + BitVec.ofNat 64 (4 * i)
   match fetch loopEnv p with
   | none => false
-  | some w => (edges p (decode w) && flagEdges p (decode w)) &&
+  | some w => trailCheck p w && (edges p (decode w) && flagEdges p (decode w)) &&
     (!(w == 0xd4000001 || externalWord w) || (goodPC (p + 4) 0 && !needsFlags (p + 4)))
 
 theorem checkedPC : (List.range loopEnv.code.length).all checkAt = true := by
   decide +kernel
 
-theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
-    (edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
-    (w = 0xd4000001 ∨ externalWord w = true →
-      goodPC (p + 4) 0 = true ∧ (!needsFlags (p + 4)) = true) := by
+theorem fetchIndex {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    ∃ i, i ∈ List.range loopEnv.code.length ∧ loopEnv.base + BitVec.ofNat 64 (4 * i) = p := by
   have h := hf
   simp only [fetch] at h
   split at h
   · have hi := List.getElem?_eq_some_iff.mp h
-    have c := List.all_eq_true.mp checkedPC _ (List.mem_range.mpr hi.1)
     have off : loopEnv.base + BitVec.ofNat 64 (4 * ((p - loopEnv.base).toNat / 4)) = p := by
       have hb := loopEnv.base.isLt
       have hp := p.isLt
       refine BitVec.eq_of_toNat_eq ?_
       simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_sub] at *
       omega
-    simp only [checkAt, off, hf, Bool.and_eq_true] at c
-    refine ⟨c.1, fun e ↦ ?_⟩
-    have test : (w == 0xd4000001 || externalWord w) = true := by
-      simp only [Bool.or_eq_true, beq_iff_eq, e]
-    have d := c.2
-    simp only [test, Bool.not_true, Bool.false_or, Bool.and_eq_true] at d
-    refine d
+    refine ⟨_, List.mem_range.mpr hi.1, off⟩
   · cases h
+
+theorem checkedFetch {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    (trailCheck p w = true ∧ edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
+    (w = 0xd4000001 ∨ externalWord w = true →
+      goodPC (p + 4) 0 = true ∧ (!needsFlags (p + 4)) = true) := by
+  have ⟨j, hj, off⟩ := fetchIndex hf
+  have c := List.all_eq_true.mp checkedPC j hj
+  simp only [checkAt, off, hf, Bool.and_eq_true] at c
+  refine ⟨c.1, fun e ↦ ?_⟩
+  have test : (w == 0xd4000001 || externalWord w) = true := by
+    simp only [Bool.or_eq_true, beq_iff_eq, e]
+  have d := c.2
+  simp only [test, Bool.not_true, Bool.false_or, Bool.and_eq_true] at d
+  refine d
+
+theorem atPC {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    (edges p (decode w) = true ∧ flagEdges p (decode w) = true) ∧
+    (w = 0xd4000001 ∨ externalWord w = true →
+      goodPC (p + 4) 0 = true ∧ (!needsFlags (p + 4)) = true) :=
+  ⟨(checkedFetch hf).1.2, (checkedFetch hf).2⟩
 
 theorem unknownNr {p : BitVec 64} (h : goodPC p 0 = true) (nr : BitVec 64) : goodPC p nr = true := by
   cases e : fetch loopEnv p with
@@ -471,6 +502,605 @@ theorem entryWait (path : waitArgs) : firstWait := by
         simp only [room, idle, same]
         refine rfl
 
+theorem completeCall {s : State} {site target : Nat} {body : List (BitVec 32)}
+    {Q : State → List Access → Prop} {k : Nat} {t : State} {log : List Access}
+    (ret : Returns ⟨pcAt target, body, allowAll⟩ (callEntry s site target) k t log)
+    (move : internalStep (s.setPC (pcAt site)) t)
+    (abi : returnsAapcs64 (callEntry s site target).xn t.xn (callEntry s site target).dn t.dn
+      s.sp.toNat t.sp.toNat t.pc.toNat)
+    (post : Q t log) (ok : mapped log) : completes s site target body Q := by
+  refine ⟨⟨k, t, log, ret, move⟩, fun j u l h ↦ ?_⟩
+  have ⟨_, et, el⟩ := returns_unique ret h
+  cases et
+  cases el
+  refine ⟨ok, ret.2.2.1, BitVec.eq_of_toNat_eq abi.2.1, fun r lo hi ↦ ?_, post⟩
+  have eq := abi.2.2.1 r (by omega) (by omega)
+  have ne : BitVec.ofNat 5 r ≠ 30#5 := by
+    refine fun bad ↦ ?_
+    have e := congrArg BitVec.toNat bad
+    simp only [BitVec.toNat_ofNat, BitVec.reduceToNat] at e
+    omega
+  simp only [callEntry, State.xn, getX_set, ne, ↓reduceIte] at eq ⊢
+  refine eq
+
+theorem countProgress_proof : countProgress := by
+  refine fun s sp table out n ↦ ?_
+  have law : tick.slots.law_aarch64 := tick.slots.Proof.law_aarch64_proof
+  have pre : tick.slots.pre (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat := by
+    refine ⟨by omega, by omega, by omega⟩
+  have ht : (s.xn 0).toNat + 16 * (s.xn 2).toNat ≤ 269496320 := by omega
+  have ho : (s.xn 1).toNat + 4 ≤ 269496320 := by omega
+  have ⟨k, t, log, ret, frame, result, abi, _⟩ :=
+    law (pcAt 441) (callEntry s 284 441) 269496320 pre rfl
+      (by refine (by decide +kernel : 4 * 14 ≤ (pcAt 285 - pcAt 441).toNat))
+      ⟨Nat.zero_le _, sp⟩ (.inl ht) (.inl ho)
+      (Nat.le_trans ht (by decide +kernel)) (Nat.le_trans ho (by decide +kernel))
+  have fp : tick.slots.footprint (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat
+      (loaded log) (stored log) s.byteAt t.byteAt := frame
+  have fx : tick.slots.functional (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat s.wordAt t.wordAt := result
+  simp only [table, out] at fp fx
+  have fetchBL : fetch loopEnv (pcAt 284) = some 0x9400009d := by decide +kernel
+  refine completeCall ret (.inr ⟨0x9400009d, fetchBL, ⟨k, log, ret⟩⟩) abi ⟨fp, fx⟩
+    ⟨fun a h ↦ .inl ?_, fun a h ↦ ?_⟩
+  · have ⟨_, _⟩ := fp.1 a h
+    refine ⟨by omega, by omega⟩
+  · have ⟨_, _⟩ := fp.2.1 a h
+    refine ⟨by omega, by omega⟩
+
+theorem renderProgress_proof : renderProgress := by
+  refine fun s sp image out ↦ ?_
+  have law : tick.render.law_aarch64 := tick.render.Proof.law_aarch64_proof
+  have pre : tick.render.pre (s.xn 0).toNat 0x40079c := by
+    refine ⟨by omega, by omega, .inr (by omega)⟩
+  have ho : (s.xn 0).toNat + 48 ≤ 269496320 := by omega
+  have ⟨k, t, log, ret, frame, result, abi, _⟩ :=
+    law (pcAt 400) (callEntry s 289 400) 269496320 pre image rfl
+      (by refine (by decide +kernel : 4 * 41 ≤ (pcAt 290 - pcAt 400).toNat))
+      ⟨Nat.zero_le _, sp⟩ (.inl ho) (.inl (by decide +kernel))
+      (Nat.le_trans ho (by decide +kernel)) (by simp only [untagged]; decide +kernel)
+  have fp : tick.render.footprint (s.xn 0).toNat 0x40079c
+      (loaded log) (stored log) s.byteAt t.byteAt := frame
+  have fx : tick.render.functional (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat t.byteAt := result
+  simp only [out] at fp fx
+  have fetchBL : fetch loopEnv (pcAt 289) = some 0x9400006f := by decide +kernel
+  refine completeCall ret (.inr ⟨0x9400006f, fetchBL, ⟨k, log, ret⟩⟩) abi ⟨fp, fx⟩
+    ⟨fun a h ↦ .inr ?_, fun a h ↦ ?_⟩
+  · have ⟨_, _⟩ := fp.1 a h
+    refine ⟨by omega, by omega⟩
+  · have ⟨_, _⟩ := fp.2.1 a h
+    refine ⟨by omega, by omega⟩
+
+theorem parseProgress_proof : parseProgress := by
+  refine fun s fd sp image hf st v buf len ↦ ?_
+  have law : tick.parse.law_aarch64 := tick.parse.Proof.law_aarch64_proof
+  have pre : tick.parse.pre (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat (s.xn 3).toNat 0x400718 := by
+    refine ⟨by omega, by omega, by omega, by omega, .inl (by omega)⟩
+  have hs : (s.xn 0).toNat + 4 ≤ 269496320 := by omega
+  have hv : (s.xn 1).toNat + 4 ≤ 269496320 := by omega
+  have hb : (s.xn 2).toNat + (s.xn 3).toNat ≤ 269496320 := by omega
+  have ⟨k, t, log, ret, frame, result, abi, _⟩ :=
+    law (pcAt 327) (callEntry s 183 327) 269496320 pre image rfl
+      (by refine (by decide +kernel : 4 * 73 ≤ (pcAt 184 - pcAt 327).toNat))
+      ⟨Nat.zero_le _, sp⟩ (.inl hs) (.inl hv) (.inl hb) (.inl (by decide +kernel))
+      (Nat.le_trans hs (by decide +kernel)) (Nat.le_trans hv (by decide +kernel))
+      (Nat.le_trans hb (by decide +kernel)) (by simp only [untagged]; decide +kernel)
+  have fp : tick.parse.footprint (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat (s.xn 3).toNat
+      0x400718 (loaded log) (stored log) s.byteAt t.byteAt := frame
+  have fetchBL : fetch loopEnv (pcAt 183) = some 0x94000090 := by decide +kernel
+  refine completeCall ret (.inr ⟨0x94000090, fetchBL, ⟨k, log, ret⟩⟩) abi ⟨fp, result⟩
+    ⟨fun a h ↦ ?_, fun a h ↦ ?_⟩
+  · refine (fp.1 a h).elim (fun ha ↦ .inl ?_) (fun rest ↦ ?_)
+    · refine ⟨by omega, by omega⟩
+    · refine rest.elim (fun ha ↦ .inl ?_) (fun ha ↦ .inr ?_) <;> refine ⟨by omega, by omega⟩
+  · refine (fp.2.1 a h).elim (fun ha ↦ ?_) (fun ha ↦ ?_) <;> refine ⟨by omega, by omega⟩
+
+theorem bodyBases {s t : State} {d : BitVec 64} {body : List (BitVec 32)}
+    (h : bodyRun s t d body)
+    (keep : keepsX (body.map decode) 26 = true ∧ keepsX (body.map decode) 27 = true) :
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27 := by
+  have ⟨_, _, _, hr, _⟩ := h
+  have h26 := run_keepsX (env := ⟨s.pc + d, body, allowAll⟩) (r := 26) (by omega) keep.1 hr
+  have h27 := run_keepsX (env := ⟨s.pc + d, body, allowAll⟩) (r := 27) (by omega) keep.2 hr
+  refine ⟨h26, h27⟩
+
+theorem internalBases {s t : State} (h : internalStep s t) :
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27 := by
+  cases h with
+  | inl cpu =>
+    have ⟨a, ok⟩ := cpu
+    refine arenaBases_proof 1 s t (logOf a []) (run_succ_ok.mpr ⟨t, a, [], ok, rfl, rfl⟩)
+  | inr other =>
+    have ⟨w, _, b⟩ := other
+    simp only [boundary] at b
+    split at b
+    · refine bodyBases b (by decide +kernel)
+    · refine bodyBases b (by decide +kernel)
+    · refine bodyBases b (by decide +kernel)
+    · cases b; refine ⟨rfl, rfl⟩
+    · cases b
+
+theorem keepBases (ep : Nat) : ∀ n fs ws s tr t, prefixRun ep n fs ws s tr t →
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27
+  | 0, _, _, _, _, _, h => by
+    have ⟨_, e⟩ := h
+    cases e
+    refine ⟨rfl, rfl⟩
+  | n + 1, fs, ws, s, tr, t, h => by
+    have ⟨u, move⟩ := h
+    cases move with
+    | inl cpu =>
+      have ⟨a, b⟩ := internalBases cpu.1
+      have ⟨c, d⟩ := keepBases ep n fs ws u tr t cpu.2
+      refine ⟨c.trans a, d.trans b⟩
+    | inr os =>
+      have ⟨ev, rest, _, hs, tail⟩ := os
+      have ⟨_, _, a, b⟩ := trapReturn_proof fs ws s ev u hs
+      have ⟨c, d⟩ := keepBases ep n _ _ u rest t tail
+      refine ⟨c.trans a, d.trans b⟩
+
+theorem prefixBases_proof : prefixBases := keepBases
+
+theorem secondsAccess_proof : secondsAccess := by
+  refine fun ep n fs ws s tr t base h pc ↦ ?_
+  have b := (keepBases ep n fs ws s tr t h).2.trans base
+  refine ⟨fun i hi ↦ ?_, (t.setX 1 (seconds t.mem (t.getX 27 + 1040))).next,
+    .inr ⟨0xf9420b61, ?_, rfl⟩, ?_, rfl, ?_⟩
+  · simp only [b, writable]
+    refine ⟨Nat.le_trans (by decide +kernel) (Nat.le_add_right _ _), ?_⟩
+    refine Nat.lt_of_lt_of_le (Nat.add_lt_add_left hi _) (by decide +kernel)
+  · simp only [pc]; decide +kernel
+  · simp only [pc_next, pc_setX, pc]; refine rfl
+  · simp only [b]; refine rfl
+
+def Trail (s : State) : Prop :=
+  ∃ x l, run loopEnv (depth s.pc) x = .ok (s, l) ∧
+    x.pc + BitVec.ofNat 64 (depth s.pc * 4) = s.pc
+
+theorem resetTrail {s : State} (h : depth s.pc = 0) : Trail s := by
+  simp only [Trail, h]
+  refine ⟨s, [], rfl, BitVec.add_zero _⟩
+
+theorem advanceTrail {s t : State} {a : Option Access} (before : Trail s)
+    (cpu : IlkLean.A64.step loopEnv s = .ok (t, a)) (pc : t.pc = s.pc + 4)
+    (d : depth (s.pc + 4) = 0 ∨ depth (s.pc + 4) = depth s.pc + 1) : Trail t := by
+  cases d with
+  | inl zero => refine resetTrail ((congrArg depth pc).trans zero)
+  | inr inc =>
+    have ⟨x, l, hr, hx⟩ := before
+    have one : run loopEnv 1 s = .ok (t, logOf a []) := run_succ_ok.mpr ⟨t, a, [], cpu, rfl, rfl⟩
+    simp only [Trail, pc, inc]
+    refine ⟨x, _, run_add_of _ _ _ _ _ _ _ hr one, ?_⟩
+    simp only [Nat.add_mul, Nat.one_mul, BitVec.ofNat_add, ← BitVec.add_assoc, hx]
+    refine rfl
+
+theorem cpuTrail {s t : State} {a : Option Access} {i : Inst} (before : Trail s)
+    (cpu : IlkLean.A64.step loopEnv s = .ok (t, a))
+    (valid : edges s.pc i = true) (hc : straight s.pc i = true) (he : exec i s = .ok (t, a)) : Trail t := by
+  simp only [straight, Bool.and_eq_true, Bool.or_eq_true, Nat.beq_eq_true_eq] at hc
+  cases i with
+  | b imm => simp only [exec_b] at he; cases he; refine resetTrail (of_decide_eq_true hc)
+  | bCond imm cond =>
+    simp only [Bool.and_eq_true, Nat.beq_eq_true_eq] at hc
+    simp only [exec_bCond] at he
+    split at he
+    · cases he; refine resetTrail hc.1
+    · cases he; refine resetTrail hc.2
+  | addImm | subsImmW | ubfm | addShift | subsShift | orrShift | movnW | ldrW | strW | adr | movz =>
+    refine advanceTrail before cpu ?_ ?_
+    · simp only [exec, pureStep, loadStep, storeStep] at he
+      (repeat (split at he)) <;> cases he <;>
+        simp only [pc_next, pc_setX, pc_setXSP, setW_eq] <;> refine rfl
+    · simp only [Bool.or_eq_true, Nat.beq_eq_true_eq] at hc
+      refine hc
+  | unsupported => cases he
+  | _ => cases valid
+
+theorem externalTrail {s t : State} {w : BitVec 32} (f : fetch loopEnv s.pc = some w)
+    (ext : w = 0xd4000001 ∨ externalWord w = true) (pc : t.pc = s.pc + 4) : Trail t := by
+  have h := (checkedFetch f).1.1
+  have e : (w == 0xd4000001 || externalWord w) = true := by simp only [Bool.or_eq_true, beq_iff_eq, ext]
+  simp only [trailCheck, e, Bool.not_true, Bool.false_or, Bool.and_eq_true] at h
+  refine resetTrail ((congrArg depth pc).trans (of_decide_eq_true h.1.2))
+
+theorem trailInv : ∀ n s, reachablePC n s → Trail s
+  | 0, s, h => by
+    have pc : s.pc = pcAt 137 := h
+    refine resetTrail ((congrArg depth pc).trans (by decide +kernel))
+  | n + 1, t, h => by
+    have ⟨s, hs, move⟩ := h
+    cases move with
+    | inl cpu =>
+      have ⟨_, ok⟩ := cpu
+      have ⟨_, f, e⟩ := step_ok ok
+      have ck := (checkedFetch f).1.1
+      simp only [trailCheck, Bool.and_eq_true] at ck
+      refine cpuTrail (trailInv n s hs) ok (atPC f).1.1 ck.1.1 e
+    | inr ext =>
+      have ⟨kind, pc⟩ := ext
+      cases kind with
+      | inl trap => refine externalTrail trap (.inl rfl) pc
+      | inr other =>
+        have ⟨_, f, e⟩ := other
+        refine externalTrail f (.inr e) pc
+
+theorem blockAt {t : State} (trail : Trail t) {start stop n : Nat}
+    (pc : t.pc = pcAt stop) (hd : depth (pcAt stop) = n)
+    (addr : pcAt start + BitVec.ofNat 64 (n * 4) = pcAt stop)
+    {G : State → Event → Prop} {Q : State → State → Prop}
+    (block : ∀ x, Runs loopEnv (G x) n (x.setPC (pcAt start)) (Q x)) :
+    ∃ x, x.getX 27#5 = t.getX 27 ∧ x.getX 26#5 = t.getX 26 ∧ Q x t := by
+  have ⟨x, l, hr, hx⟩ := trail
+  simp only [pc, hd] at hx hr
+  have eq : x.pc = pcAt start := by
+    have he := hx.trans addr.symm
+    refine BitVec.eq_of_toNat_eq ?_
+    have a := x.pc.isLt
+    have b := (pcAt start).isLt
+    have c := (BitVec.ofNat 64 (n * 4)).isLt
+    have d := congrArg BitVec.toNat he
+    simp only [BitVec.toNat_add] at d
+    omega
+  have same : x.setPC (pcAt start) = x := by simp only [← eq]; refine rfl
+  have ⟨y, _, hy, _, post⟩ := block x
+  simp only [same, hr] at hy
+  cases hy
+  have bases := arenaBases_proof _ _ _ _ hr
+  refine ⟨x, bases.2.symm, bases.1.symm, post⟩
+
+-- Only the accept path changes x25. Check every other edge for preservation
+-- of x25 and of the temporary fact live at its destination.
+def phase (p : BitVec 64) : Nat :=
+  if (pcAt 239).toNat ≤ p.toNat ∧ p.toNat ≤ (pcAt 241).toNat then 17 else
+  if p = pcAt 242 then 1 else if p = pcAt 243 then 2 else if p = pcAt 244 then 3 else
+  if (pcAt 245).toNat ≤ p.toNat ∧ p.toNat ≤ (pcAt 262).toNat then 14 else
+  if (pcAt 263).toNat ≤ p.toNat ∧ p.toNat ≤ (pcAt 265).toNat then 9 else 0
+
+def live (s : State) : Nat → Prop
+  | 17 => s.getX 17#5 = 43000#64
+  | 1 => s.getX 9#5 = 43064#64
+  | 2 => (conditionHolds 2#4 s.nzcv = true) = (43064 ≤ (s.getX 0#5).toNat)
+  | 3 => (s.getX 0#5).toNat < 43064
+  | 14 => (s.getX 14#5).toNat < 43064
+  | 9 => (s.getX 9#5).toNat ≤ 43064
+  | _ => True
+
+def Water (s : State) : Prop := (s.getX 25#5).toNat ≤ 43064 ∧ live s (phase s.pc)
+
+def carry (p q : BitVec 64) (i : Inst) : Bool :=
+  phase q == 0 || (phase q == phase p &&
+    (phase q == 17 || phase q == 14 || phase q == 9) && keepsX [i] (phase q))
+
+def carryJump (p : BitVec 64) (i : Inst) : Bool :=
+  match i with
+  | .b imm => carry p (p + (imm ++ 0#2).signExtend 64) i
+  | .bCond imm _ => carry p (p + (imm ++ 0#2).signExtend 64) i
+  | _ => true
+
+def waterCheck (p : BitVec 64) (w : BitVec 32) : Bool :=
+  let i := decode w
+  let q := p + 4
+  ([238,241,242,243,244,262,265].any (fun j => p == pcAt j) ||
+    (keepsX [i] 25 && carry p q i && carryJump p i)) &&
+  (!(w == 0xd4000001) || phase q == 0 || (phase p == 14 && phase q == 14)) &&
+  (!externalWord w || phase q == 0)
+
+theorem waterFetch {p : BitVec 64} {w : BitVec 32} (hf : fetch loopEnv p = some w) :
+    waterCheck p w = true := by
+  have all : (List.range loopEnv.code.length).all (fun i =>
+      let a := loopEnv.base + BitVec.ofNat 64 (4 * i)
+      waterCheck a ((fetch loopEnv a).getD 0)) = true := by decide +kernel
+  have ⟨j, hj, off⟩ := fetchIndex hf
+  have c := List.all_eq_true.mp all j hj
+  simp only [off, hf, Option.getD_some] at c
+  refine c
+
+theorem holdX {s t : State} {i : Inst} {a : Option Access} (he : exec i s = .ok (t,a))
+    {r : Nat} (lt : r < 31) (k : keepsX [i] r = true) : t.x ⟨r,lt⟩ = s.x ⟨r,lt⟩ := by
+  simp only [keepsX, List.all_eq_true, bne_iff_ne, ne_eq] at k
+  refine exec_x he _ (k i (List.mem_cons_self ..))
+
+theorem waterCarry {s t : State} {i : Inst} {a : Option Access} (before : Water s)
+    (he : exec i s = .ok (t,a)) (k : keepsX [i] 25 = true)
+    (c : carry s.pc t.pc i = true) : Water t := by
+  have same : t.getX 25#5 = s.getX 25#5 := holdX he (by decide +kernel : 25 < 31) k
+  refine ⟨(congrArg BitVec.toNat same).symm ▸ before.1, ?_⟩
+  simp only [carry, Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq_true_eq] at c
+  cases c with
+  | inl z => simp only [z]; refine True.intro
+  | inr h =>
+    have ⟨⟨eq, kind⟩, keep⟩ := h
+    have b := before.2
+    simp only [← eq] at b
+    refine kind.elim (fun alt ↦ alt.elim (fun e ↦ ?_) (fun e ↦ ?_)) (fun e ↦ ?_)
+    · simp only [e] at b keep ⊢
+      have x : t.getX 17#5 = s.getX 17#5 := holdX he (by decide +kernel : 17 < 31) keep
+      refine x.trans b
+    · simp only [e] at b keep ⊢
+      have x : t.getX 14#5 = s.getX 14#5 := holdX he (by decide +kernel : 14 < 31) keep
+      simp only [live, x]; refine b
+    · simp only [e] at b keep ⊢
+      have x : t.getX 9#5 = s.getX 9#5 := holdX he (by decide +kernel : 9 < 31) keep
+      simp only [live, x]; refine b
+
+theorem waterOrdinary {s t : State} {i : Inst} {a : Option Access} (before : Water s)
+    (he : exec i s = .ok (t,a)) (valid : edges s.pc i = true)
+    (k : keepsX [i] 25 = true) (fall : carry s.pc (s.pc + 4) i = true)
+    (jump : carryJump s.pc i = true) : Water t := by
+  refine waterCarry before he k ?_
+  cases i with
+  | b imm => simp only [exec_b] at he; cases he; refine jump
+  | bCond imm cond =>
+    simp only [exec_bCond] at he
+    split at he
+    · cases he; refine jump
+    · cases he; refine fall
+  | addImm | subsImmW | ubfm | addShift | subsShift | orrShift | movnW | ldrW | strW | adr | movz =>
+    simp only [exec, pureStep, loadStep, storeStep] at he
+    (repeat (split at he)) <;> cases he <;>
+      simp only [pc_next, pc_setX, pc_setXSP, setW_eq, pc_setMem] <;> refine fall
+  | unsupported => cases he
+  | _ => cases valid
+
+theorem bodyWater {s t : State} {d : BitVec 64} {body : List (BitVec 32)}
+    (h : bodyRun s t d body) (k : keepsX (body.map decode) 25 = true) :
+    t.getX 25#5 = s.getX 25#5 := by
+  have ⟨_, _, _, hr, _⟩ := h
+  have x := run_keepsX (env := ⟨s.pc + d, body, allowAll⟩) (r := 25) (by omega) k hr
+  refine x
+
+theorem waterBoundary {s t : State} {w : BitVec 32} (before : Water s)
+    (f : fetch loopEnv s.pc = some w) (b : boundary s t w) : Water t := by
+  have h : externalWord w = true ∧ t.pc = s.pc + 4 ∧ t.getX 25#5 = s.getX 25#5 := by
+    simp only [boundary] at b
+    split at b
+    · refine ⟨rfl, bodyPC b, bodyWater b (by decide +kernel)⟩
+    · refine ⟨rfl, bodyPC b, bodyWater b (by decide +kernel)⟩
+    · refine ⟨rfl, bodyPC b, bodyWater b (by decide +kernel)⟩
+    · cases b; refine ⟨rfl, rfl, rfl⟩
+    · cases b
+  have ck := waterFetch f
+  simp only [waterCheck, Bool.and_eq_true, h.1, Bool.not_true, Bool.false_or] at ck
+  have z : phase (s.pc + 4) = 0 := of_decide_eq_true ck.2
+  simp only [Water, h.2.1, h.2.2, z]
+  refine ⟨before.1, True.intro⟩
+
+theorem waterTrap {s t : State} {fs ws ev} (before : Water s) (os : svc fs ws s ev t) : Water t := by
+  have ck := waterFetch os.1
+  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+  simp only [waterCheck, test, Bool.not_true, Bool.false_or, Bool.and_eq_true] at ck
+  have cases' := ck.1.2
+  simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq_true_eq] at cases'
+  have pc : t.pc = s.pc + 4 := (congrArg State.pc os.2.2.2).trans rfl
+  have x : t.getX 25#5 = s.getX 25#5 := (congrArg (fun u : State => u.getX 25#5) os.2.2.2).trans rfl
+  have y : t.getX 14#5 = s.getX 14#5 := (congrArg (fun u : State => u.getX 14#5) os.2.2.2).trans rfl
+  simp only [Water, pc, x]
+  refine ⟨before.1, ?_⟩
+  cases cases' with
+  | inl z => simp only [z]; refine True.intro
+  | inr h =>
+    have b := before.2
+    simp only [h.1] at b
+    simp only [h.2, live, y]
+    refine b
+
+-- Keep the second operand symbolic while checking SUBS. Specialising the
+-- subtraction to 43064 here makes kernel reduction expand a symbolic carry.
+theorem guardFlags {s t : State} {a : Option Access}
+    (h : exec (.subsShift 9#5 0#6 0#5 31#5) s = .ok (t,a)) :
+    t.pc = s.pc + 4#64 ∧ t.getX 25#5 = s.getX 25#5 ∧
+    ((conditionHolds 2#4 t.nzcv = true) = ((s.getX 9#5).toNat ≤ (t.getX 0#5).toNat)) := by
+  simp only [exec_subsShift, BitVec.reduceToNat, BitVec.shiftLeft_zero] at h
+  cases h
+  refine ⟨rfl, rfl, cmp_cs (s.getX 0#5) (s.getX 9#5)⟩
+
+theorem waterCPU {s t : State} {a : Option Access} (before : Water s)
+    (cpu : IlkLean.A64.step loopEnv s = .ok (t,a)) : Water t := by
+  have ⟨w,f,he⟩ := step_ok cpu
+  have ck := waterFetch f
+  simp only [waterCheck, Bool.and_eq_true] at ck
+  have path := ck.1.1
+  simp only [Bool.or_eq_true, Bool.and_eq_true, List.any_cons, List.any_nil,
+    Bool.false_eq_true, or_false, beq_iff_eq] at path
+  refine path.elim (fun special ↦ ?_) (fun h ↦ waterOrdinary before he (atPC f).1.1 h.1.1 h.1.2 h.2)
+  have b := before.2
+  refine special.elim (fun pc ↦ ?_) (fun special ↦ ?_)
+  · have ins : instAt loopEnv (pcAt 238) = some (.movz true 0 43000 17) := rfl
+    simp only [step_eq, pc, ins, stepAt, stepInst, exec_movz, ↓reduceIte] at cpu
+    cases cpu
+    refine ⟨before.1, ?_⟩
+    have dst : phase (pcAt 238 + 4#64) = 17 := by decide +kernel
+    simp only [pc_next, pc_setX, pc, dst, live]
+    refine rfl
+  refine special.elim (fun pc ↦ ?_) (fun special ↦ ?_)
+  · have ins : instAt loopEnv (pcAt 241) = some (.addImm false 64 17#5 9#5) := rfl
+    have src : phase (pcAt 241) = 17 := by decide +kernel
+    simp only [pc, src, live] at b
+    have x : s.getX 17#5 = 43000#64 := b
+    simp only [step_eq, pc, ins, stepAt, stepInst, exec_addImm, setXSP_eq, getXSP_eq,
+      BitVec.reduceEq, Bool.false_eq_true, ↓reduceIte, x] at cpu
+    cases cpu
+    refine ⟨before.1, ?_⟩
+    have dst : phase (pcAt 241 + 4#64) = 1 := by decide +kernel
+    simp only [pc_next, pc_setX, pc, dst, live]
+    refine rfl
+  refine special.elim (fun pc ↦ ?_) (fun special ↦ ?_)
+  · have ins : instAt loopEnv (pcAt 242) = some (.subsShift 9#5 0#6 0#5 31#5) := rfl
+    have src : phase (pcAt 242) = 1 := by decide +kernel
+    simp only [pc, src, live] at b
+    have x : s.getX 9#5 = 43064#64 := b
+    have fi : instAt loopEnv s.pc = some (decode w) := by simp only [instAt, f]
+    simp only [pc, ins, Option.some.injEq] at fi
+    simp only [← fi] at he
+    have ⟨p, y, flags⟩ := guardFlags he
+    have dst : phase (pcAt 242 + 4#64) = 2 := by decide +kernel
+    simp only [Water, p, pc, dst, y, live]
+    simp only [x, BitVec.reduceToNat] at flags
+    refine ⟨before.1, flags⟩
+  refine special.elim (fun pc ↦ ?_) (fun special ↦ ?_)
+  · have ins : instAt loopEnv (pcAt 243) = some (.bCond 24 2) := rfl
+    have src : phase (pcAt 243) = 2 := by decide +kernel
+    simp only [pc, src, live] at b
+    have cond : (conditionHolds 2 s.nzcv = true) = (43064 ≤ (s.getX 0#5).toNat) := b
+    simp only [step_eq, pc, ins, stepAt, stepInst, exec_bCond, cond] at cpu
+    split at cpu
+    · cases cpu; refine ⟨before.1, True.intro⟩
+    · have lt : (s.getX 0#5).toNat < 43064 := by omega
+      cases cpu
+      refine ⟨before.1, ?_⟩
+      have dst : phase (pcAt 243 + 4#64) = 3 := by decide +kernel
+      simp only [pc_next, pc, dst, live]; refine lt
+  refine special.elim (fun pc ↦ ?_) (fun special ↦ ?_)
+  · have ins : instAt loopEnv (pcAt 244) = some (.orrShift 0#5 0#6 31#5 14#5) := rfl
+    have src : phase (pcAt 244) = 3 := by decide +kernel
+    simp only [pc, src, live] at b
+    simp only [step_eq, pc, ins, stepAt, stepInst, exec_orrShift, getX_31, BitVec.shiftLeft_zero,
+      BitVec.zero_or, BitVec.reduceToNat] at cpu
+    cases cpu
+    refine ⟨before.1, ?_⟩
+    have dst : phase (pcAt 244 + 4#64) = 14 := by decide +kernel
+    simp only [pc_next, pc_setX, pc, dst, live]; refine b
+  refine special.elim (fun pc ↦ ?_) (fun pc ↦ ?_)
+  · have ins : instAt loopEnv (pcAt 262) = some (.addImm false 1 14 9) := rfl
+    have src : phase (pcAt 262) = 14 := by decide +kernel
+    simp only [pc, src, live] at b
+    have x : (s.getX 14#5).toNat < 43064 := b
+    have inc : (s.getX 14#5 + 1#64).toNat ≤ 43064 := by
+      simp only [BitVec.toNat_add, BitVec.reduceToNat]; omega
+    simp only [step_eq, pc, ins, stepAt, stepInst, exec_addImm] at cpu
+    cases cpu
+    refine ⟨before.1, ?_⟩
+    have dst : phase (pcAt 262 + 4#64) = 9 := by decide +kernel
+    simp only [pc_next, pc_setXSP, pc, dst, live]; refine inc
+  · have ins : instAt loopEnv (pcAt 265) = some (.orrShift 9#5 0#6 31#5 25#5) := rfl
+    have src : phase (pcAt 265) = 9 := by decide +kernel
+    simp only [pc, src, live] at b
+    simp only [step_eq, pc, ins, stepAt, stepInst, exec_orrShift, getX_31, BitVec.shiftLeft_zero,
+      BitVec.zero_or, BitVec.reduceToNat] at cpu
+    cases cpu
+    refine ⟨b, ?_⟩
+    have dst : phase (pcAt 265 + 4#64) = 0 := by decide +kernel
+    simp only [pc_next, pc_setX, pc, dst, live]
+
+theorem waterRun (ep : Nat) : ∀ n fs ws s tr t, Water s → prefixRun ep n fs ws s tr t → Water t
+  | 0, _, _, _, _, _, b, h => by
+    have ⟨_, eq⟩ := h
+    cases eq
+    refine b
+  | n + 1, fs, ws, s, tr, t, b, h => by
+    have ⟨u, move⟩ := h
+    cases move with
+    | inl inner =>
+      refine waterRun ep n fs ws u tr t ?_ inner.2
+      cases inner.1 with
+      | inl cpu => have ⟨_, ok⟩ := cpu; refine waterCPU b ok
+      | inr ext => have ⟨_, f, e⟩ := ext; refine waterBoundary b f e
+    | inr os =>
+      have ⟨_, rest, _, hs, tail⟩ := os
+      refine waterRun ep n _ _ u rest t (waterTrap b hs) tail
+
+theorem prefixWater_proof : prefixWater := by
+  refine fun ep n fs ws s tr t start zero h ↦ ?_
+  have init : Water s := by
+    have z : s.getX 25#5 = 0#64 := zero
+    simp only [Water, start, z]
+    refine ⟨by decide +kernel, True.intro⟩
+  have ⟨bound, temp⟩ := waterRun ep n fs ws s tr t init h
+  refine ⟨bound, fun pc ↦ ?_, fun pc ↦ ?_⟩ <;> simp only [pc] at temp <;> refine temp
+
+def flat : Inst → Bool
+  | .addImm _ _ _ r | .andImm _ _ _ _ r | .addExt _ _ _ r | .subExt _ _ _ r
+  | .ld1Post4s r _ | .st1Post4s r _ | .ld1FourPost4s r _ | .st1FourPost4s r _ => r != 31#5
+  | _ => true
+
+theorem flatExec {s t : State} {a : Option Access} {i : Inst}
+    (h : exec i s = .ok (t,a)) (k : flat i = true) : t.sp = s.sp := by
+  cases i <;> simp only [exec, pureStep, loadStep, storeStep] at h <;> (repeat (split at h)) <;> first
+    | (cases h; refine rfl)
+    | (cases h; simp only [flat, bne_iff_ne] at k
+       simp only [sp_set, setW_eq, setXSP_eq, k, ↓reduceIte] <;> refine rfl)
+    | cases h
+
+theorem flatRun {env : Env} (k : (env.code.map decode).all flat = true) :
+    ∀ n s t log, run env n s = .ok (t,log) → t.sp = s.sp
+  | 0, _, _, _, h => by cases h; refine rfl
+  | n + 1, s, t, _, h => by
+    have ⟨u, _, l, hs, hr, _⟩ := run_succ_ok.mp h
+    have ⟨_, f, he⟩ := step_ok hs
+    refine (flatRun k n u t l hr).trans (flatExec he (List.all_eq_true.mp k _ (List.mem_map_of_mem (fetch_mem f))))
+
+theorem flatBody {s t : State} {d : BitVec 64} {body : List (BitVec 32)}
+    (h : bodyRun s t d body) (k : (body.map decode).all flat = true) : t.sp = s.sp := by
+  have ⟨_, _, _, hr, _⟩ := h
+  have eq := flatRun (env := ⟨s.pc + d, body, allowAll⟩) k _ _ _ _ hr
+  refine eq
+
+theorem flatInternal {s t : State} (h : internalStep s t) : t.sp = s.sp := by
+  cases h with
+  | inl cpu =>
+    have ⟨_, ok⟩ := cpu
+    have ⟨_, f, he⟩ := step_ok ok
+    have k : (loopEnv.code.map decode).all flat = true := by decide +kernel
+    refine flatExec he (List.all_eq_true.mp k _ (List.mem_map_of_mem (fetch_mem f)))
+  | inr ext =>
+    have ⟨_, _, b⟩ := ext
+    simp only [boundary] at b
+    split at b
+    · refine flatBody b (by decide +kernel)
+    · refine flatBody b (by decide +kernel)
+    · refine flatBody b (by decide +kernel)
+    · cases b; refine rfl
+    · cases b
+
+theorem keepSP (ep : Nat) : ∀ n fs ws s tr t, prefixRun ep n fs ws s tr t → t.sp = s.sp
+  | 0, _, _, _, _, _, h => by
+    have ⟨_, e⟩ := h
+    cases e
+    refine rfl
+  | n + 1, fs, ws, s, tr, t, h => by
+    have ⟨u, move⟩ := h
+    cases move with
+    | inl cpu => refine (keepSP ep n fs ws u tr t cpu.2).trans (flatInternal cpu.1)
+    | inr os =>
+      have ⟨_, rest, _, hs, tail⟩ := os
+      refine (keepSP ep n _ _ u rest t tail).trans ((congrArg State.sp hs.2.2.2).trans rfl)
+
+theorem prefixSP_proof : prefixSP := keepSP
+
+theorem countBridge (args : countArgs) : reachableCount := by
+  refine fun ep n fs ws s tr t start zero table arena sp h pc ↦ ?_
+  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2
+  have ⟨x, bx, tx, _, a0, a1, a2, _, a25⟩ := blockAt (start := 281) (n := 3) trail pc
+    (by decide +kernel) (by decide +kernel) args
+  have ⟨bt, ba⟩ := prefixBases_proof ep n fs ws s tr t h
+  have arg0 : t.xn 0 = 268443648 := a0.trans (tx.trans (bt.trans table))
+  have base : x.getX 27#5 = 268435456#64 := bx.trans (ba.trans arena)
+  simp only [base] at a1
+  have eq : (t.xn 2).toNat = (t.xn 25).toNat := congrArg BitVec.toNat (a2.trans a25.symm)
+  have bound : (t.xn 25).toNat ≤ 43064 := (prefixWater_proof ep n fs ws s tr t start zero h).1
+  have sp' : 269496320 ≤ t.sp.toNat := by simp only [keepSP ep n fs ws s tr t h]; refine sp
+  have h0 : (t.xn 0).toNat = 268443648 := (congrArg BitVec.toNat arg0).trans rfl
+  have h1 : (t.xn 1).toNat = 268436480 := (congrArg BitVec.toNat a1).trans rfl
+  have ok := countProgress_proof t sp' h0 h1 (Nat.le_trans (Nat.le_of_eq eq) bound)
+  simp only [eq] at ok
+  refine ⟨eq, Nat.le_trans (Nat.le_of_eq eq) bound, ok⟩
+
+theorem allocationBridge (alloc : allocSlot) : reachableAllocation := by
+  refine fun ep n fs ws s tr t start zero table h pc ↦ ?_
+  have fd : (t.getX 14#5).toNat < 43064 := (prefixWater_proof ep n fs ws s tr t start zero h).2.2 pc
+  have base : t.getX 26#5 = 268443648#64 := (prefixBases_proof ep n fs ws s tr t h).1.trans table
+  have same : t.setPC (pcAt 253) = t := by simp only [← pc]; refine rfl
+  have ⟨u, l, hr, eventsOk, endPC, inc, _⟩ := alloc t
+  simp only [same] at hr eventsOk
+  refine ⟨u, l, hr, fun e he a ha ↦ ?_, endPC, inc⟩
+  have hit := eventsOk e he
+  simp only [slotWrites, ha, base, reduceCtorEq, false_or, Option.some.injEq] at hit
+  have index : (t.getX 14).toNat = (t.getX 14#5).toNat := rfl
+  refine hit.elim (fun eq ↦ ?_) (fun rest ↦ rest.elim (fun eq ↦ ?_)
+    (fun last ↦ last.elim (fun eq ↦ ?_) (fun eq ↦ ?_))) <;>
+    cases eq <;> refine ⟨rfl, ?_, ?_, fun i (hi : i < 4) ↦ ⟨?_, ?_⟩⟩ <;>
+    simp only [index, BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
+      BitVec.reduceToNat] <;> omega
+
 -- Generated below by laws/loop_blocks.py.
 
 theorem entry137 : pcAt 137 = 0x40030c#64 := rfl
@@ -804,6 +1434,64 @@ theorem capSpace_proof : capSpace := by
     exec_bCond, word240, exec_addImm, word241, word242, word243]
   refine rfl
 
+theorem entry217 : pcAt 217 = 0x40044c#64 := rfl
+theorem word217 : instAt loopEnv 0x40044c#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word218 : instAt loopEnv 0x400450#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word219 : fetch loopEnv 0x400454#64 = some 0xd4000001 := rfl
+
+theorem closeClientArgs_proof : closeClientArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, closeArgs, entry217, exec_orrShift,
+    word217, exec_movz, word218, word219]
+
+theorem entry318 : pcAt 318 = 0x4005e0#64 := rfl
+theorem word318 : instAt loopEnv 0x4005e0#64 = some (.orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) := rfl
+theorem word319 : instAt loopEnv 0x4005e4#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
+theorem word320 : fetch loopEnv 0x4005e8#64 = some 0xd4000001 := rfl
+
+theorem closeTickArgs_proof : closeTickArgs := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, closeArgs, entry318, exec_orrShift,
+    word318, exec_movz, word319, word320]
+
+
+theorem acceptIndex_proof : acceptIndex := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry229, exec_orrShift, word229,
+    exec_movz, word230, word231, word232]
+
+
+theorem addIndex_proof : addIndex := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry244, exec_orrShift, word244,
+    exec_movz, word245]
+
+theorem entry287 : pcAt 287 = 0x400564#64 := rfl
+
+theorem renderIndex_proof : renderIndex := by
+  refine fun s ↦ ?_
+  simp only [quietTo, runs_rules, stepAt, stepInst, getX_set, pc_set,
+    nzcv_set, mem_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceAdd,
+    BitVec.reduceEq, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceAppend, BitVec.reduceSignExtend, BitVec.shiftLeft_zero,
+    BitVec.zero_or, Nat.reduceMul, ↓reduceIte, eq_self, true_and, and_true,
+    Bool.false_eq_true, atTrap, loopFlags, entry287, exec_movz, word287]
+
 theorem entry191 : pcAt 191 = 0x4003e4#64 := rfl
 theorem word191 : instAt loopEnv 0x4003e4#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
 theorem word192 : instAt loopEnv 0x4003e8#64 = some (.adr 0x0#2 0x00107#19 0x01#5) := rfl
@@ -815,9 +1503,6 @@ theorem word197 : instAt loopEnv 0x4003fc#64 = some (.movz true 0x0#2 0x00ce#16 
 theorem word198 : fetch loopEnv 0x400400#64 = some 0xd4000001 := rfl
 theorem word199 : instAt loopEnv 0x400404#64 = some (.subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) := rfl
 theorem word200 : instAt loopEnv 0x400408#64 = some (.bCond 0x00011#19 0x1#4) := rfl
-theorem word217 : instAt loopEnv 0x40044c#64 = some (.orrShift 0x1c#5 0x00#6 0x1f#5 0x00#5) := rfl
-theorem word218 : instAt loopEnv 0x400450#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
-theorem word219 : fetch loopEnv 0x400454#64 = some 0xd4000001 := rfl
 
 theorem headPath_proof : headPath := by
   refine fun s ↦ ?_
@@ -885,9 +1570,6 @@ theorem word314 : instAt loopEnv 0x4005d0#64 = some (.movz true 0x0#2 0x00ce#16 
 theorem word315 : fetch loopEnv 0x4005d4#64 = some 0xd4000001 := rfl
 theorem word316 : instAt loopEnv 0x4005d8#64 = some (.subsShift 0x02#5 0x00#6 0x00#5 0x1f#5) := rfl
 theorem word317 : instAt loopEnv 0x4005dc#64 = some (.bCond 0x7ffe6#19 0x0#4) := rfl
-theorem word318 : instAt loopEnv 0x4005e0#64 = some (.orrShift 0x10#5 0x00#6 0x1f#5 0x00#5) := rfl
-theorem word319 : instAt loopEnv 0x4005e4#64 = some (.movz true 0x0#2 0x0039#16 0x08#5) := rfl
-theorem word320 : fetch loopEnv 0x4005e8#64 = some 0xd4000001 := rfl
 
 theorem chunkPath_proof : chunkPath := by
   refine fun s ↦ ?_
@@ -922,4 +1604,119 @@ theorem chunkPath_proof : chunkPath := by
     refine rfl
 
 theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof
+theorem reachableCount_proof : reachableCount := countBridge countArgs_proof
+theorem reachableAllocation_proof : reachableAllocation := allocationBridge allocSlot_proof
 theorem firstWait_proof : firstWait := entryWait waitArgs_proof
+
+theorem kernelBuffers_proof : kernelBuffers := by
+  refine fun ep n fs ws s tr t start base h trap ↦ ?_
+  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2
+  have arena := (prefixBases_proof ep n fs ws s tr t h).2.trans base
+  have sites := (checkedFetch trap).1.1
+  simp only [trailCheck, Bool.and_eq_true] at sites
+  have atSite := sites.2
+  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl
+  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,
+    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _, mask, _, _⟩ := blockAt (start := 137) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) waitArgs_proof
+    have tag : (t.getX 8).toNat = 22 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, mask, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 167) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) readArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, _, z4, z5⟩, _⟩ := blockAt (start := 191) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) headPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, z4, z5, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, _, z4, z5⟩, _⟩ := blockAt (start := 206) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) notFoundPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, z4, z5, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _⟩ := blockAt (start := 217) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeClientArgs_proof
+    have num : t.getX 8 = 57 := nr
+    simp only [userBuffers, num]
+    refine True.intro
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 229) (n := 6) trail pc
+      (by decide +kernel) (by decide +kernel) acceptArgs_proof
+    have tag : (t.getX 8).toNat = 242 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, _, _, ptr, _⟩ := blockAt (start := 244) (n := 8) trail pc
+      (by decide +kernel) (by decide +kernel) addArgs_proof
+    have tag : (t.getX 8).toNat = 21 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _⟩, _⟩ := blockAt (start := 267) (n := 1) trail pc
+      (by decide +kernel) (by decide +kernel) overflowClose_proof
+    have num : t.getX 8 = 57 := nr
+    simp only [userBuffers, num]
+    refine True.intro
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, size, _⟩ := blockAt (start := 270) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) timerArgs_proof
+    have tag : (t.getX 8).toNat = 63 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, _, nr, _, ptr, _⟩ := blockAt (start := 277) (n := 3) trail pc
+      (by decide +kernel) (by decide +kernel) clockArgs_proof
+    have tag : (t.getX 8).toNat = 113 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, bx, arena]
+    decide +kernel
+  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)
+  · have ⟨x, bx, _, ⟨_, nr, _, ptr, size, _, z4, z5⟩, _⟩ := blockAt (start := 308) (n := 7) trail pc
+      (by decide +kernel) (by decide +kernel) chunkPath_proof
+    have tag : (t.getX 8).toNat = 206 := (congrArg BitVec.toNat nr).trans rfl
+    simp only [userBuffers, tag, ptr, size, z4, z5, bx, arena]
+    decide +kernel
+  have pc := atSite
+  · have ⟨x, bx, _, _, nr, _⟩ := blockAt (start := 318) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) closeTickArgs_proof
+    have num : t.getX 8 = 57 := nr
+    simp only [userBuffers, num]
+    refine True.intro
+
+theorem fixedAccess_proof : fixedAccess := by
+  refine fun ep n fs ws s tr t start base h ↦ ?_
+  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2
+  have arena : t.getX 27#5 = 0x10000000#64 := (prefixBases_proof ep n fs ws s tr t h).2.trans base
+  refine ⟨fun pc ↦ ?_, fun pc ↦ ?_, fun pc ↦ ?_⟩
+  · have ⟨_, _, _, idx⟩ := blockAt (start := 229) (n := 4) trail pc
+      (by decide +kernel) (by decide +kernel) acceptIndex_proof
+    have here : t.pc = 0x40048c#64 := pc
+    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩
+    simp only [step_eq, here, word233, stepAt, stepInst, exec_ldrW, exec_strW,
+      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
+      getXSP_eq, arena, idx, loopEnv_allow]
+    refine ⟨_, rfl⟩
+  · have ⟨_, _, _, idx⟩ := blockAt (start := 244) (n := 2) trail pc
+      (by decide +kernel) (by decide +kernel) addIndex_proof
+    have here : t.pc = 0x4004c0#64 := pc
+    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩
+    simp only [step_eq, here, word246, stepAt, stepInst, exec_ldrW, exec_strW,
+      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
+      getXSP_eq, arena, idx, loopEnv_allow]
+    refine ⟨_, rfl⟩
+  · have ⟨_, _, _, idx⟩ := blockAt (start := 287) (n := 1) trail pc
+      (by decide +kernel) (by decide +kernel) renderIndex_proof
+    have here : t.pc = 0x400568#64 := pc
+    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩
+    simp only [step_eq, here, word288, stepAt, stepInst, exec_ldrW, exec_strW,
+      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,
+      getXSP_eq, arena, idx, loopEnv_allow]
+    refine ⟨_, rfl⟩

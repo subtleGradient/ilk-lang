@@ -1,3 +1,4 @@
+-- @calls parse render slots
 /-! Draft Linux/AArch64 binding. Word numbers are zero-based ELF instruction indices (entry 0x4000e8).
 Only the loop, [137,324), is executable in this environment. A fetch outside it fails, not a successful stop.
 `svc #0` is an OS boundary, not a pure instruction. The pure cell model still faults on it. -/
@@ -203,7 +204,7 @@ def allocSlot : Prop :=
 def countArgs : Prop :=
   ∀ s : State, quietTo 3 (s.setPC (pcAt 281)) fun t =>
     t.pc = pcAt 284 ∧ t.getX 0#5 = s.getX 26#5 ∧ t.getX 1#5 = s.getX 27#5 + 1024#64 ∧
-    t.getX 2#5 = s.getX 25#5 ∧ t.mem = s.mem
+    t.getX 2#5 = s.getX 25#5 ∧ t.mem = s.mem ∧ t.getX 25#5 = s.getX 25#5
 
 def tableFits : Prop :=
   ∀ f : Nat, f < 43064 → 8192 + 16 * f + 16 ≤ 1060864
@@ -344,3 +345,141 @@ def firstWait : Prop :=
       ∀ ev u, svc fs ws t ev u →
         prefixRun ep 8 fs ws (s.setPC (pcAt 137)) [ev] u ∧
         follows 43000 exact lsts ep tmr [] [ev] = true
+
+-- Byte permissions, not a filter on successful execution. Only actual ELF
+-- contents may be read as literals; page rounding gives no extra permission.
+def writable (a : Nat) : Prop := 0x10000000 ≤ a ∧ a < 269496320
+def readable (a : Nat) : Prop := writable a ∨ (0x4000e8 ≤ a ∧ a < 0x400a30)
+def mapped (log : List Access) : Prop :=
+  (∀ a, loaded log a → readable a) ∧ (∀ a, stored log a → writable a)
+
+def callEntry (s : State) (site target : Nat) : State :=
+  (s.setX 30#5 (pcAt (site + 1))).setPC (pcAt target)
+
+-- Require existence and the result of *every* first return. Q includes the
+-- exact frame, which is stronger than just staying within the two mappings.
+def completes (s : State) (site target : Nat) (body : List (BitVec 32))
+    (Q : State → List Access → Prop) : Prop :=
+  let entry := callEntry s site target
+  let env : Env := ⟨pcAt target, body, allowAll⟩
+  (∃ k t log, Returns env entry k t log ∧ internalStep (s.setPC (pcAt site)) t) ∧
+  ∀ k t log, Returns env entry k t log →
+    mapped log ∧ t.pc = pcAt (site + 1) ∧ t.sp = s.sp ∧
+    (∀ r, 19 ≤ r → r ≤ 28 → t.xn r = s.xn r) ∧ Q t log
+
+def parseImage (s : State) : Prop :=
+  ∀ i, i < 16 → s.byteAt (0x400718 + i) =
+    (Cell.TickLoopAarch64.parseBody.getD (69 + i / 4) 0).extractLsb' (8 * (i % 4)) 8
+
+def renderImage (s : State) : Prop :=
+  ∀ j, j < 12 → s.wordAt (0x40079c + 4 * j) = Cell.TickLoopAarch64.renderBody.getD (29 + j) 0
+
+def parseProgress : Prop :=
+  ∀ (s : State) (fd : Nat), 269496320 ≤ s.sp.toNat → parseImage s → fd < 43064 →
+    (s.xn 0).toNat = 268443652 + 16 * fd → (s.xn 1).toNat = 268443656 + 16 * fd →
+    (s.xn 2).toNat = 268439552 → (s.xn 3).toNat ≤ 4096 →
+    completes s 183 327 Cell.TickLoopAarch64.parseBody fun t log =>
+      tick.parse.footprint (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat (s.xn 3).toNat
+        0x400718 (loaded log) (stored log) s.byteAt t.byteAt ∧
+      tick.parse.functional (s.xn 0).toNat (s.xn 1).toNat (s.xn 2).toNat (s.xn 3).toNat
+        s.wordAt t.wordAt s.byteAt
+
+def countProgress : Prop :=
+  ∀ s : State, 269496320 ≤ s.sp.toNat → (s.xn 0).toNat = 268443648 →
+    (s.xn 1).toNat = 268436480 → (s.xn 2).toNat ≤ 43064 →
+    completes s 284 441 Cell.TickLoopAarch64.slotsBody fun t log =>
+      tick.slots.footprint 268443648 268436480 (s.xn 2).toNat (loaded log) (stored log) s.byteAt t.byteAt ∧
+      tick.slots.functional 268443648 268436480 (s.xn 2).toNat s.wordAt t.wordAt
+
+def renderProgress : Prop :=
+  ∀ s : State, 269496320 ≤ s.sp.toNat → renderImage s → (s.xn 0).toNat = 268436544 →
+    completes s 289 400 Cell.TickLoopAarch64.renderBody fun t log =>
+      tick.render.footprint 268436544 0x40079c (loaded log) (stored log) s.byteAt t.byteAt ∧
+      tick.render.functional 268436544 (s.xn 1).toNat (s.xn 2).toNat t.byteAt
+
+-- The bases survive even a completed call on arguments outside its contract.
+def prefixBases : Prop :=
+  ∀ ep n fs ws s tr t, prefixRun ep n fs ws s tr t →
+    t.getX 26 = s.getX 26 ∧ t.getX 27 = s.getX 27
+
+-- Check raw registers, before request can classify malformed calls as other.
+-- Require the null optional arguments too, so no second buffer is implicit.
+def userBuffers (s : State) : Prop :=
+  let p := (s.getX 1).toNat
+  let n := (s.getX 2).toNat
+  let d := (s.getX 3).toNat
+  match (s.getX 8).toNat with
+  | 22 => 0x10000000 ≤ p ∧ p + 16 * n ≤ 269496320 ∧ s.getX 4 = 0
+  | 21 => 0x10000000 ≤ d ∧ d + 16 ≤ 269496320
+  | 242 => p = 0 ∧ n = 0
+  | 63 => 0x10000000 ≤ p ∧ p + n ≤ 269496320
+  | 206 => s.getX 4 = 0 ∧ s.getX 5 = 0 ∧
+      ((0x10000000 ≤ p ∧ p + n ≤ 269496320) ∨ (0x4000e8 ≤ p ∧ p + n ≤ 0x400a30))
+  | 57 => True
+  | 113 => 0x10000000 ≤ p ∧ p + 16 ≤ 269496320
+  | _ => False
+
+def secondsAccess : Prop :=
+  ∀ ep n fs ws s tr t, s.getX 27 = 0x10000000 → prefixRun ep n fs ws s tr t →
+    t.pc = pcAt 286 →
+    (∀ i : Nat, i < 8 → writable ((t.getX 27).toNat + 1040 + i)) ∧
+    ∃ u, internalStep t u ∧ u.pc = pcAt 287 ∧ u.mem = t.mem ∧ u.getX 1 = seconds t.mem 0x10000410
+
+def kernelBuffers : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 27 = 0x10000000 →
+    prefixRun ep n fs ws s tr t → atTrap t → userBuffers t
+
+def closeClientArgs : Prop :=
+  ∀ s : State, quietTo 2 (s.setPC (pcAt 217)) fun t => closeArgs t (s.getX 28#5)
+
+def closeTickArgs : Prop :=
+  ∀ s : State, quietTo 2 (s.setPC (pcAt 318)) fun t => closeArgs t (s.getX 16#5)
+
+def acceptIndex : Prop :=
+  ∀ s : State, quietTo 4 (s.setPC (pcAt 229)) fun t => t.getX 9#5 = 294#64
+
+def addIndex : Prop :=
+  ∀ s : State, quietTo 2 (s.setPC (pcAt 244)) fun t => t.getX 9#5 = 310#64
+
+def renderIndex : Prop :=
+  ∀ s : State, quietTo 1 (s.setPC (pcAt 287)) fun t => t.getX 9#5 = 256#64
+
+def arenaWord (s : State) (store : Bool) (addr : Nat) : Prop :=
+  (∀ i, i < 4 → writable (addr + i)) ∧
+  ∃ u, IlkLean.A64.step loopEnv s = .ok (u, some ⟨store, BitVec.ofNat 64 addr, 4⟩)
+
+def fixedAccess : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 27 = 0x10000000 →
+    prefixRun ep n fs ws s tr t →
+    (t.pc = pcAt 233 → arenaWord t false 268436632) ∧
+    (t.pc = pcAt 246 → arenaWord t true 268436696) ∧
+    (t.pc = pcAt 288 → arenaWord t false 268436480)
+
+-- Even a malformed accept reply cannot get past the unsigned fd guard.
+def prefixWater : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 →
+    prefixRun ep n fs ws s tr t →
+    (t.getX 25).toNat ≤ 43064 ∧
+    (t.pc = pcAt 244 → (t.getX 0).toNat < 43064) ∧
+    (t.pc = pcAt 253 → (t.getX 14).toNat < 43064)
+
+def prefixSP : Prop :=
+  ∀ ep n fs ws s tr t, prefixRun ep n fs ws s tr t → t.sp = s.sp
+
+def reachableCount : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 →
+    s.getX 26 = 268443648 → s.getX 27 = 268435456 → 269496320 ≤ s.sp.toNat →
+    prefixRun ep n fs ws s tr t → t.pc = pcAt 284 →
+    (t.xn 2).toNat = (t.xn 25).toNat ∧ (t.xn 2).toNat ≤ 43064 ∧
+    completes t 284 441 Cell.TickLoopAarch64.slotsBody fun u log =>
+      tick.slots.footprint 268443648 268436480 (t.xn 25).toNat (loaded log) (stored log) t.byteAt u.byteAt ∧
+      tick.slots.functional 268443648 268436480 (t.xn 25).toNat t.wordAt u.wordAt
+
+def reachableAllocation : Prop :=
+  ∀ ep n fs ws s tr t, s.pc = pcAt 137 → s.getX 25 = 0 → s.getX 26 = 268443648 →
+    prefixRun ep n fs ws s tr t → t.pc = pcAt 253 →
+    let p := 268443648 + 16 * (t.getX 14).toNat
+    Runs loopEnv (fun e => ∀ a, e.acc = some a →
+      a.store = true ∧ p ≤ a.addr.toNat ∧ a.addr.toNat + a.bytes ≤ p + 16 ∧
+      ∀ i, i < a.bytes → writable (a.addr.toNat + i)) 9 t fun u =>
+        u.pc = pcAt 262 ∧ u.getX 24 = t.getX 24 + 1

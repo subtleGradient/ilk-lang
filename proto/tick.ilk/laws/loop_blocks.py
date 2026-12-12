@@ -29,15 +29,71 @@ BLOCKS = {
     "highWater": (262, 267, ["loopLS"]),
     "capFull": (238, 241, ["cond_cs_mk", "decide_eq_true_eq", "closeArgs", "full"]),
     "capSpace": (238, 244, ["cond_cs_mk", "decide_eq_true_eq", "space", "fits"]),
+    "closeClientArgs": (217, 220, ["closeArgs"]),
+    "closeTickArgs": (318, 321, ["closeArgs"]),
+    "acceptIndex": (229, 233, []),
+    "addIndex": (244, 246, []),
+    "renderIndex": (287, 288, []),
     "headPath": (191, 201, ["sendArgs", "closeArgs", "resume", "cond_ne_mk", "decide_eq_false_iff_not", "not_true_eq_false", "not_false_eq_true"]),
     "notFoundPath": (206, 215, ["sendArgs", "closeArgs", "resume"]),
     "chunkPath": (308, 321, ["sendArgs", "closeArgs", "resume", "cond_eq_mk", "decide_eq_true_eq"]),
 }
 
+TRAPS = {
+    "waitArgs": "_, nr, _, ptr, size, _, mask, _, _",
+    "readArgs": "_, nr, _, ptr, size, _",
+    "headPath": "⟨_, nr, _, ptr, size, _, z4, z5⟩, _",
+    "notFoundPath": "⟨_, nr, _, ptr, size, _, z4, z5⟩, _",
+    "closeClientArgs": "_, nr, _",
+    "acceptArgs": "_, nr, _, ptr, size, _",
+    "addArgs": "_, nr, _, _, _, ptr, _",
+    "overflowClose": "⟨_, nr, _⟩, _",
+    "timerArgs": "_, nr, _, ptr, size, _",
+    "clockArgs": "_, nr, _, ptr, _",
+    "chunkPath": "⟨_, nr, _, ptr, size, _, z4, z5⟩, _",
+    "closeTickArgs": "_, nr, _",
+}
+
+
+def buffers():
+    # List order is checked against trapBlocks. Lean verifies the actual block
+    # depth, PC arithmetic, and that no edge can bypass argument setup.
+    yield "theorem kernelBuffers_proof : kernelBuffers := by"
+    yield "  refine fun ep n fs ws s tr t start base h trap ↦ ?_"
+    yield "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2"
+    yield "  have arena := (prefixBases_proof ep n fs ws s tr t h).2.trans base"
+    yield "  have sites := (checkedFetch trap).1.1"
+    yield "  simp only [trailCheck, Bool.and_eq_true] at sites"
+    yield "  have atSite := sites.2"
+    yield "  have test : ((0xd4000001 : BitVec 32) == 0xd4000001) = true := rfl"
+    yield "  simp only [test, Bool.not_true, Bool.false_or, trapBlocks, List.any_cons,"
+    yield "    List.any_nil, Bool.or_false, Bool.or_eq_true, beq_iff_eq] at atSite"
+    for i, (name, fields) in enumerate(TRAPS.items()):
+        start, end, _ = BLOCKS[name]
+        stop = {"headPath": 198, "chunkPath": 315, "notFoundPath": 213, "overflowClose": 268}.get(name, end-1)
+        if i < len(TRAPS)-1:
+            yield "  refine atSite.elim (fun pc ↦ ?_) (fun atSite ↦ ?_)"
+        else:
+            yield "  have pc := atSite"
+        yield f"  · have ⟨x, bx, _, {fields}⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc"
+        yield f"      (by decide +kernel) (by decide +kernel) {name}_proof"
+        if "ptr" not in fields:
+            yield "    have num : t.getX 8 = 57 := nr"
+            yield "    simp only [userBuffers, num]"
+            yield "    refine True.intro"
+        else:
+            num = {"waitArgs": 22, "readArgs": 63, "timerArgs": 63, "clockArgs": 113,
+                   "acceptArgs": 242, "addArgs": 21}.get(name, 206)
+            names = [v for v in ("ptr", "size", "mask", "z4", "z5") if v in fields]
+            yield f"    have tag : (t.getX 8).toNat = {num} := (congrArg BitVec.toNat nr).trans rfl"
+            yield f"    simp only [userBuffers, tag, {', '.join(names)}, bx, arena]"
+            yield "    decide +kernel"
+
 
 def proof(words):
     out = [MARK, ""]
     emitted = set()
+    entries = set()
     for name, (start, end, extras) in BLOCKS.items():
         rules = ["quietTo", "runs_rules", "stepAt", "stepInst", "getX_set", "pc_set", "nzcv_set",
                  "mem_set", "getXSP_eq", "setXSP_eq", "getX_31", "BitVec.reduceAdd", "BitVec.reduceEq",
@@ -53,8 +109,9 @@ def proof(words):
             w = words[i-137]
             addr = f"0x{elf.ENTRY + 4*i:x}#64"
             if i == start:
-                if i not in emitted:
+                if i not in entries:
                     out.append(f"theorem entry{i} : pcAt {i} = {addr} := rfl")
+                    entries.add(i)
                 rules.append(f"entry{i}")
             if w in (0xd4000001, 0xf9420b61):
                 lemma = f"theorem word{i} : fetch loopEnv {addr} = some {w:#x} := rfl"
@@ -101,7 +158,27 @@ def proof(words):
                         f"  · simp only [h, {text}]", f"  · simp only [h, {text}]", "    refine rfl"])
         out.append("")
     out.append("theorem slowDrop_proof : slowDrop := bridgeSlow chunkPath_proof")
+    out.append("theorem reachableCount_proof : reachableCount := countBridge countArgs_proof")
+    out.append("theorem reachableAllocation_proof : reachableAllocation := allocationBridge allocSlot_proof")
     out.append("theorem firstWait_proof : firstWait := entryWait waitArgs_proof\n")
+    out.extend(buffers())
+    out.extend(["", "theorem fixedAccess_proof : fixedAccess := by",
+                "  refine fun ep n fs ws s tr t start base h ↦ ?_",
+                "  have trail := trailInv _ t (projectPrefix ep n fs ws s tr t 0 start h).2",
+                "  have arena : t.getX 27#5 = 0x10000000#64 := (prefixBases_proof ep n fs ws s tr t h).2.trans base",
+                "  refine ⟨fun pc ↦ ?_, fun pc ↦ ?_, fun pc ↦ ?_⟩"])
+    for name in ("acceptIndex", "addIndex", "renderIndex"):
+        start, stop, _ = BLOCKS[name]
+        addr = elf.ENTRY + 4 * stop
+        out.extend([f"  · have ⟨_, _, _, idx⟩ := blockAt (start := {start}) (n := {stop-start}) trail pc",
+                    f"      (by decide +kernel) (by decide +kernel) {name}_proof",
+                    f"    have here : t.pc = {addr:#x}#64 := pc",
+                    "    refine ⟨fun i hi ↦ ⟨by omega, by omega⟩, ?_⟩",
+                    f"    simp only [step_eq, here, word{stop}, stepAt, stepInst, exec_ldrW, exec_strW,",
+                    "      spMisaligned_eq, BitVec.reduceEq, Bool.false_and, Bool.false_eq_true, ↓reduceIte,",
+                    "      getXSP_eq, arena, idx, loopEnv_allow]",
+                    "    refine ⟨_, rfl⟩"])
+    out.append("")
     return "\n".join(out)
 
 

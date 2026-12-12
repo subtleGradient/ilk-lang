@@ -1,7 +1,7 @@
 """A real slow-client mutant: word 318 branches to epoll_pwait instead of closing.
 
 Run on a proof host. Regenerate the instruction lemmas too; the expected failure
-is in the path proof, not the equality between old and new instruction words.
+is in the path proof and its final close block, not stale instruction words.
 The program, proof inputs and ledger on disk are never replaced.
 """
 import subprocess
@@ -47,11 +47,11 @@ def check():
                 if rc or errors:
                     raise RuntimeError(f"unmutated proof failed: {where}")
                 print(f"original {sha}: lean-ok")
-            elif rc != 1 or where != {"chunkPath_proof"}:
-                raise RuntimeError(f"expected only chunkPath_proof to fail, got rc={rc}: {where}")
+            elif rc != 1 or where != {"chunkPath_proof", "closeTickArgs_proof"}:
+                raise RuntimeError(f"expected short-send path and close block failures, got rc={rc}: {where}")
             else:
                 print(f"word 318: aa1003e0 -> {words[318-137]:08x} (b L5); regenerated decode checked;"
-                      " rejected in chunkPath_proof")
+                      " rejected in chunkPath_proof and closeTickArgs_proof")
 
 
 if __name__ == "__main__":
