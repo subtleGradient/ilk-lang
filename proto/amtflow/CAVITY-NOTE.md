@@ -25,7 +25,7 @@ That made 668 runs to 100 τ₀ and some to 2000 τ₀, with the pass marks writ
 
 Take h/M (NG l.469) as a circulation of the medium itself. The flow at the wall is then c, which is 11.7 v_s at r_c. By your own α_s formula (CM l.198), the medium yields out to r_c/√α = 2.46 fm around a straight tube. If yielded medium carries no stress, as your η_eff = α_s η implies, the spinning core sits in a layer that cannot grab it. **The spin then stays, unchanged, for as long as we ran: 2000 τ₀.**
 
-**We now take this as our leading reading.** It is the picture the user has arrived at as well: a fluid that shatters past De = 1, a void that nothing can stick to, and a flow at its surface at c. It also agrees with your Γ = 2πr_c c (CS l.2878) and P_c = ½ρ_τc² (PP l.131).
+**We now take this as our leading reading.** It is the picture Tom has arrived at as well: a fluid that shatters past De = 1, a void that nothing can stick to, and a flow at its surface at c. It also agrees with your Γ = 2πr_c c (CS l.2878) and P_c = ½ρ_τc² (PP l.131).
 
 **But it contradicts something else you wrote.** You bound the material speed by v_s: "material circulation is bounded by the shear cavitation limit", and M_s > 1 does not occur (CS l.2526–2535). You call c the phase speed and v_s the material speed (CS l.2759), and you put the wall at |u_wall| ≤ v_s (NG l.472). The reading that keeps the spin needs the material itself to move at c.
 
