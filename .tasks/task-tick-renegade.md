@@ -41,7 +41,7 @@ Done when the table for `tick` and Node on renegade is in Evidence with every co
   law already allows `k` loops (`LoopLaw (N / k) (among k)`), and render-once holds in every design. The baseline to
   beat, untuned: highest intact 40 000 at 644 kB, 71% of a core, max lateness 736 ms; Node 7 000 at 213 MB.
 
-## Evidence (2026-12-11, lane/tick-renegade, Claude Opus 5.5; started 18:34, this entry 19:40)
+## Evidence (2026-12-11, lane/tick-renegade, Claude Opus 5.5; started 18:34, this entry 19:34)
 
 **Honest status: the untuned half is done; the task is not.** "Report results with and without [root tuning]": the
 tuned half waits on root (`task-needs-attention-2026-12-11`, updated with the script). Everything below is untuned:
@@ -88,8 +88,11 @@ is in [the README section "Speed on renegade"](../proto/tick.ilk/README.md) and 
   below 2.5% by measurement.
 - **conform on the final binary**: on renegade, natively, driven from tosh over the link (`ref/conform_remote.sh`):
   **14/14 + cap 2/2** ([results](../proto/tick.ilk/ref/results/tick-renegade-remote/)); `many`'s spread at 2000 was
-  61.5 ms this time (93.7 ms in task-tick-a64's run): the governor makes light-load timing vary. Under qemu on tosh:
-  see below.
+  61.5 ms this time (93.7 ms in task-tick-a64's run): the governor makes light-load timing vary. Under qemu on tosh
+  (`conform_tick.sh`): **14/14 + cap 2/2**. The 24 blind mutants against only the four new probes: **17 caught**; the 7
+  that slip (M8, R4, R8, S1, S4, S6, S7) are exactly those task-tick-a64 showed cannot reach this server's wire, so
+  conform now catches every blind mutant that can show on the wire (13 with the old checks, plus M2 by `cut`, M5 by
+  `undecided`, R3 by `wide`, S5 by `halfopen`).
 - **`Timely` for the A53, proposed, not applied** (README, "Speed on renegade"): `late <= 50 ms + n x 21 us` under a
   full-clock condition; 21 us is the largest of seven measured per-client costs (17.2 to 20.3) rounded up. With it a
   loop meets its period only up to about 45 200 clients, hence the cap of 43 000. Untuned the condition fails at
@@ -102,3 +105,5 @@ is in [the README section "Speed on renegade"](../proto/tick.ilk/README.md) and 
   interrupt on cpu0, tcp_mem, somaxconn, netdev_max_backlog) and `baseline/retick-tuned.sh` (v0, final, k2pin, k4 and
   Node, the same steps). Multi-loop is the design to retry there; it needs conform to accept a count that lags one
   tick (a tested law to add with it).
+- **Tool code:** nothing under `ilk/` changed in this lane; `ilk checks` equals master's (compared 19:13 and at the end).
+- **Cost:** 18:34 to 19:35, about an hour of wall clock. Generated tokens not measured; estimate about 60k.
