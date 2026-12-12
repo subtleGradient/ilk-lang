@@ -4,7 +4,10 @@
 Units c = rho_0 = t_r = 1 (lengths in c t_r = r_e). A periodic square of side L on N x N cells.
 
   mass, momentum   d(rho)/dt + div(rho u) = 0;  d(rho u)/dt + div(rho u u + P I) = div s.   P = law(rho), cut at 0: where the medium
-                   has let go it carries no pressure and its density can fall towards zero (the void; ledger T3). HLL fluxes with
+                   has let go it carries no pressure and its density can fall towards zero (the void; ledger T3). Where the cut applies is
+                   the closure axis `cut` (SHATTER-CLOSURE.md section 4): "any" = every cell (the first closure), "broken" = only medium
+                   that has broken; unbroken medium carries tension (P < 0 on the same law), and once let go a cell stays let go until it
+                   is compressed back past the cut-off density. Tension energy released when such a cell breaks is booked. HLL fluxes with
                    minmod-limited reconstruction of rho, u, v, which keep the density positive next to a void; a density floor (axis N2)
   strain           C (xx, xy, yy, zz) at cells: dC/dt = -u.grad C - C G - G^T C - (C - 1)/t_r (lower convected, G_ij = d_j u_i);
                    stress s = -mu dev(C det(C)^(-1/3)), whose work is the change of the elastic energy mu/2 (tr C det^(-1/3) - 3)
@@ -24,6 +27,39 @@ from numba import njit
 from core1d import ALPHA0, LOAD, PRESS, TEST, Law, energy, pressure, sound2  # noqa: F401
 
 LAWS2 = {"Y": 0, "T": 1, "Q": 2, "K": 3}
+CUTS = {"any": 0, "broken": 1}
+
+
+def rho_cut(kind, pc):
+    """density at which the law reaches P = 0 (0: never)"""
+    return math.exp(-pc) if kind == 0 else (1 - pc if kind == 1 else 0.0)
+
+
+@njit(cache=True)
+def pt(rho, kind, pc, clip):
+    """pressure; without the cut where the medium has not let go (clip False)"""
+    if clip or kind == 2:
+        return pressure(rho, kind, pc)
+    if kind == 0:
+        return pc + math.log(max(rho, 1e-300))
+    return pc + rho - 1.0
+
+
+@njit(cache=True)
+def st(rho, kind, pc, clip):
+    if clip or kind == 2:
+        return sound2(rho, kind, pc)
+    return 1.0 / rho if kind == 0 else 1.0
+
+
+@njit(cache=True)
+def et(rho, kind, pc, clip):
+    """internal energy per mass; under tension the same integral without the cut"""
+    if clip or kind == 2:
+        return energy(rho, kind, pc)
+    if kind == 0:
+        return pc * (1 - 1 / rho) + 1 - (math.log(rho) + 1) / rho
+    return (pc - 1) * (1 - 1 / rho) + math.log(rho)
 
 
 # ---------------------------------------------------------------------------------------------------------- kernels
@@ -49,10 +85,10 @@ def slope(a, b, lim):
 
 
 @njit(cache=True)
-def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis):
-    """HLL flux of (rho, rho u, rho v) across a face normal to x (axis 0) or y (axis 1)"""
-    pl, pr = pressure(rl, kind, pc), pressure(rr, kind, pc)
-    cl, cr = math.sqrt(sound2(rl, kind, pc)), math.sqrt(sound2(rr, kind, pc))
+def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis, kl=True, kr=True):
+    """HLL flux of (rho, rho u, rho v) across a face normal to x (axis 0) or y (axis 1); kl, kr: is the pressure cut on that side"""
+    pl, pr = pt(rl, kind, pc, kl), pt(rr, kind, pc, kr)
+    cl, cr = math.sqrt(st(rl, kind, pc, kl)), math.sqrt(st(rr, kind, pc, kr))
     nl, nr = (ul, ur) if axis == 0 else (vl, vr)
     sl = min(nl - cl, nr - cr); sr = max(nl + cl, nr + cr)
     fl0 = rl * nl; fr0 = rr * nr
@@ -68,7 +104,7 @@ def hll(rl, ul, vl, rr, ur, vr, kind, pc, axis):
 
 
 @njit(cache=True)
-def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim=0):
+def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim, clip):
     """dU (rho, rho u, rho v) and dC; returns the fastest signal speed"""
     N = U.shape[1]
     rho = np.empty((N, N)); u = np.empty((N, N)); v = np.empty((N, N))
@@ -92,7 +128,8 @@ def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim=0):
                     L[q] = B[q] + 0.5 * slope(B[q] - A[q], Cc[q] - B[q], lim)
                     R[q] = Cc[q] - 0.5 * slope(Cc[q] - B[q], D[q] - Cc[q], lim)
                 L[0] = max(L[0], floor); R[0] = max(R[0], floor)
-                f0, f1, f2, sl, sr = hll(L[0], L[1], L[2], R[0], R[1], R[2], kind, pc, axis)
+                kr = clip[(i + 1) % N, j] if axis == 0 else clip[i, (j + 1) % N]
+                f0, f1, f2, sl, sr = hll(L[0], L[1], L[2], R[0], R[1], R[2], kind, pc, axis, clip[i, j], kr)
                 smax = max(smax, abs(sl), abs(sr))
                 if axis == 0:
                     dU[0, i, j] -= f0 / dx; dU[1, i, j] -= f1 / dx; dU[2, i, j] -= f2 / dx
@@ -137,7 +174,7 @@ def rhs(U, C, mu, inert, dx, kind, pc, floor, dU, dC, lim=0):
 
 
 @njit(cache=True)
-def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor):
+def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor, clip):
     """alpha_s^2 and the breaking test, per cell"""
     N = U.shape[1]
     a2 = np.empty((N, N)); brk = np.zeros((N, N), np.bool_)
@@ -148,7 +185,7 @@ def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor):
             r = max(U[0, i, j], floor); u = U[1, i, j] / r; v = U[2, i, j] / r
             s2 = u * u + v * v
             if load == 0:
-                x = pressure(r, kind, pc) / pc
+                x = pt(r, kind, pc, clip[i, j]) / pc
             elif load == 1:
                 x = 1.0 - s2 / alpha
             else:
@@ -169,7 +206,7 @@ def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor):
                 f = ((cxx * cyy - cxy * cxy) * czz) ** (-1.0 / 3.0)
                 tau = 0.5 * math.sqrt((f * (cxx - cyy)) ** 2 + 4 * (f * cxy) ** 2)    # largest shear stress / mu
                 brk[i, j] = alpha * tau >= tk * alpha * pc
-            if pressure(r, kind, pc) <= 0.0:
+            if clip[i, j] and pressure(r, kind, pc) <= 0.0:
                 brk[i, j] = True                                                         # the void is broken medium
     return a2, brk
 
@@ -177,12 +214,14 @@ def state_fields(U, C, kind, pc, load, test, de, tk, alpha, tr, dx, floor):
 class Run:
     """state: U (3, N, N) = rho, rho u, rho v; C (4, N, N); last_broken (N, N)"""
 
-    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25, limiter="mc"):
+    def __init__(self, law: Law, N, L, rho, u, v, floor=1e-6, cfl=0.4, dtmax=0.25, limiter="mc", cut="any"):
         if law.load not in ("P", "shear", "dh") or law.broken not in LAWS2 or law.place:
             raise ValueError("not defined in 2D: load vort, relaxation by place, broken laws N, I, H14 (ledger)")
         self.law, self.N, self.L, self.dx, self.floor, self.cfl, self.dtmax = law, N, float(L), L / N, floor, cfl, dtmax
         self.lim = {"minmod": 0, "mc": 1}[limiter]
         self.kind = PRESS[law.press]
+        self.cut, self.rc = CUTS[cut], rho_cut(PRESS[law.press], law.pc)
+        self.clip = np.ones((N, N), np.bool_) if self.cut == 0 else (np.asarray(rho) <= self.rc)  # a void put in at t = 0 has let go
         self.U = np.stack([rho, rho * u, rho * v]).astype(np.float64)
         self.C = np.zeros((4, N, N)); self.C[0] = self.C[2] = self.C[3] = 1.0
         self.last = np.full((N, N), -1e300)
@@ -193,11 +232,16 @@ class Run:
     # ---- broken medium
     def coefficients(self, update=False):
         L = self.law
-        a2, now = state_fields(self.U, self.C, self.kind, L.pc, LOAD[L.load], TEST[L.test], L.de, L.tresca_k, L.alpha, L.tr, self.dx, self.floor)
+        a2, now = state_fields(self.U, self.C, self.kind, L.pc, LOAD[L.load], TEST[L.test], L.de, L.tresca_k, L.alpha, L.tr, self.dx, self.floor, self.clip)
         last = self.last.copy(); last[now] = self.t
         brk = now | ((self.t - last <= L.heal) if L.heal >= 0 else (last > -1e299))
         if update:
             self.last, self.a2, self.brk = last, a2, brk
+            if self.cut == 1:
+                r = np.maximum(self.U[0], self.floor); clip = brk | (self.clip & (r < self.rc)); new = clip & ~self.clip
+                if new.any():                                                            # tension let go: its energy is lost
+                    self.lost += float((r[new] * (_energy_grid(r, self.kind, L.pc, self.clip)[new] - _energy_grid(r, self.kind, L.pc, clip)[new])).sum()) * self.dx ** 2
+                self.clip = clip
         s = np.sqrt(np.clip(a2, 0, 1))
         mu = np.full(a2.shape, L.alpha * L.mu)
         tr = np.full(a2.shape, L.tr)
@@ -223,7 +267,7 @@ class Run:
     def step(self, t_end=None):
         mu, tr, inert, brk = self.coefficients(update=True)
         dU, dC = np.empty_like(self.U), np.empty_like(self.C)
-        smax = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim)
+        smax = rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip)
         h = self.cfl * self.dx / max(smax, 1e-300)
         if math.isfinite(self.law.tr):
             h = min(h, self.dtmax * self.law.tr)
@@ -231,9 +275,9 @@ class Run:
             h = min(h, t_end - self.t)
         self.relax(tr, h / 2, mu, brk)
         U0, C0 = self.U.copy(), self.C.copy()
-        rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim)
+        rhs(self.U, self.C, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip)
         U1 = U0 + h * dU; C1 = C0 + h * dC; self._floor(U1)
-        rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim)
+        rhs(U1, C1, mu, inert, self.dx, self.kind, self.law.pc, self.floor, dU, dC, self.lim, self.clip)
         self.U = 0.5 * U0 + 0.5 * (U1 + h * dU); self.C = 0.5 * C0 + 0.5 * (C1 + h * dC); self._floor(self.U)
         self.t += h; self.steps += 1
         mu2, tr2, _, brk2 = self.coefficients(update=True)
@@ -248,12 +292,14 @@ class Run:
             self.floor_mass += float((self.floor - U[0][low]).sum()) * self.dx ** 2
             U[0][low] = self.floor
 
-    def run(self, t_end, every, on=None, max_steps=10 ** 9):
+    def run(self, t_end, every, on=None, max_steps=10 ** 9, each=None):
         n = int(round(self.t / every))
         while self.t < t_end - 1e-12 * t_end and self.steps < max_steps:
             s = min(t_end, (n + 1) * every)
             while self.t < s - 1e-12 * max(s, 1):
                 self.step(t_end=s)
+                if each:
+                    each(self)
             n += 1
             if on and on(self) is False:
                 break
@@ -273,7 +319,7 @@ class Run:
 
     def books(self):
         r, u, v = self.prim()
-        e = _energy_grid(r, self.kind, self.law.pc)
+        e = _energy_grid(r, self.kind, self.law.pc, self.clip)
         o = dict(kinetic=float((0.5 * r * (u * u + v * v)).sum() * self.dx ** 2), internal=float((r * e).sum() * self.dx ** 2), elastic=self.elastic())
         o["total"] = o["kinetic"] + o["internal"] + o["elastic"]
         return o
@@ -284,18 +330,18 @@ class Run:
 
     def look(self):
         b = self.books(); r, u, v = self.prim()
-        cs = np.sqrt(_sound_grid(r, self.kind, self.law.pc))
+        cs = np.sqrt(_sound_grid(r, self.kind, self.law.pc, self.clip))
         return dict(t=self.t, steps=self.steps, mass=float(self.U[0].sum() * self.dx ** 2), px=float(self.U[1].sum() * self.dx ** 2), py=float(self.U[2].sum() * self.dx ** 2),
                     broken=float(self.brk.mean()), void=float(self.void_mask().mean()), mach_max=float((np.sqrt(u * u + v * v)).max()),
                     books=(b["total"] + self.lost - self.E0) / max(abs(self.E0), 1e-300), lost=self.lost, floor_mass=self.floor_mass, **{f"E_{k}": x for k, x in b.items()},
-                    cs_min=float(cs.min()))
+                    cs_min=float(cs.min()), tension=float((~self.clip & (r < self.rc)).mean()))
 
     def void_mask(self):
         r, _, _ = self.prim()
-        return _pressure_grid(r, self.kind, self.law.pc) <= 0.0
+        return self.clip & (_pressure_grid(r, self.kind, self.law.pc, self.clip) <= 0.0)
 
     def state(self):
-        return dict(U=self.U.copy(), C=self.C.copy(), last=self.last.copy(), t=self.t, steps=self.steps, lost=self.lost, floor_mass=self.floor_mass)
+        return dict(U=self.U.copy(), C=self.C.copy(), last=self.last.copy(), clip=self.clip.copy(), t=self.t, steps=self.steps, lost=self.lost, floor_mass=self.floor_mass)
 
     def load(self, s):
         for k, x in s.items():
@@ -304,33 +350,103 @@ class Run:
 
 
 @njit(cache=True)
-def _energy_grid(r, kind, pc):
+def _energy_grid(r, kind, pc, clip):
     out = np.empty_like(r)
     for i in range(r.shape[0]):
         for j in range(r.shape[1]):
-            out[i, j] = energy(r[i, j], kind, pc)
+            out[i, j] = et(r[i, j], kind, pc, clip[i, j])
     return out
 
 
 @njit(cache=True)
-def _sound_grid(r, kind, pc):
+def _sound_grid(r, kind, pc, clip):
     out = np.empty_like(r)
     for i in range(r.shape[0]):
         for j in range(r.shape[1]):
-            out[i, j] = sound2(r[i, j], kind, pc)
+            out[i, j] = st(r[i, j], kind, pc, clip[i, j])
     return out
 
 
 @njit(cache=True)
-def _pressure_grid(r, kind, pc):
+def _pressure_grid(r, kind, pc, clip):
     out = np.empty_like(r)
     for i in range(r.shape[0]):
         for j in range(r.shape[1]):
-            out[i, j] = pressure(r[i, j], kind, pc)
+            out[i, j] = pt(r[i, j], kind, pc, clip[i, j])
     return out
 
 
 # ---------------------------------------------------------------------------------------------------------- structures
+@njit(cache=True)
+def components(m):
+    """labels of the connected sets of m (4-neighbour, periodic): 0 outside, 1.. inside; and their sizes (index = label)"""
+    N = m.shape[0]; lab = np.zeros((N, N), np.int64); size = [0]; stack = np.empty((N * N, 2), np.int64); k = 0
+    for i0 in range(N):
+        for j0 in range(N):
+            if m[i0, j0] and lab[i0, j0] == 0:
+                k += 1; lab[i0, j0] = k; n = 0; top = 0; stack[0, 0] = i0; stack[0, 1] = j0; top = 1
+                while top > 0:
+                    top -= 1; i = stack[top, 0]; j = stack[top, 1]; n += 1
+                    for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        a = (i + di) % N; b = (j + dj) % N
+                        if m[a, b] and lab[a, b] == 0:
+                            lab[a, b] = k; stack[top, 0] = a; stack[top, 1] = b; top += 1
+                size.append(n)
+    return lab, np.array(size, np.int64)
+
+
+@njit(cache=True)
+def follow(m, prev, reach):
+    """the cells of m connected (periodic) to a cell of m within `reach` cells (Chebyshev) of prev: the same cavities one step later.
+    A wall moves at most the CFL number (0.4) of a cell per step, so reach 1 cannot lose a cavity that is still there"""
+    N = m.shape[0]; out = np.zeros((N, N), np.bool_); stack = np.empty((N * N, 2), np.int64); top = 0
+    for i in range(N):
+        for j in range(N):
+            if prev[i, j]:
+                for di in range(-reach, reach + 1):
+                    for dj in range(-reach, reach + 1):
+                        a = (i + di) % N; b = (j + dj) % N
+                        if m[a, b] and not out[a, b]:
+                            out[a, b] = True; stack[top, 0] = a; stack[top, 1] = b; top += 1
+    while top > 0:
+        top -= 1; i = stack[top, 0]; j = stack[top, 1]
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            a = (i + di) % N; b = (j + dj) % N
+            if m[a, b] and not out[a, b]:
+                out[a, b] = True; stack[top, 0] = a; stack[top, 1] = b; top += 1
+    return out
+
+
+class Lineage:
+    """the voids present at one moment (components of at least min_cells), followed through every step after it. Dies when no cell of
+    it is left. Counts splits (most pieces at once), mergers (it swallows a void it did not descend from, of at least min_cells) and
+    where it was last, so a void reopening there later can be flagged"""
+
+    def __init__(self, run, min_cells):
+        vm = run.void_mask(); lab, size = components(vm); keep = np.nonzero(size >= min_cells)[0]; keep = keep[keep > 0]
+        self.m = np.isin(lab, keep); self.min_cells = min_cells; self.t0 = run.t; self.dead = None if self.m.any() else run.t
+        self.pieces_max = len(keep); self.mergers = 0; self.last = self.m.copy(); self.other = vm & ~self.m
+
+    def step(self, run):
+        if self.dead is not None:
+            return
+        vm = run.void_mask(); new = follow(vm, self.m, 1)
+        if not new.any():
+            self.dead = run.t; return
+        lab, size = components(self.other)                                              # untracked voids a step ago
+        hit = np.unique(lab[new & (lab > 0)])
+        self.mergers += int(sum(size[h] >= self.min_cells for h in hit))
+        self.m = new; self.last = new; self.other = vm & ~new
+
+    def alive(self):
+        """at least one component of min_cells"""
+        if self.dead is not None:
+            return False
+        lab, size = components(self.m)
+        self.pieces_max = max(self.pieces_max, int((size[1:] >= 1).sum()))
+        return bool((size[1:] >= self.min_cells).any())
+
+
 def structures(run, min_cells=4):
     """connected voids (periodic): area, equivalent radius, centroid, circulation around (vorticity summed over the void dilated by two
     cells), handedness"""
