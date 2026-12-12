@@ -1,7 +1,7 @@
 ---
 id: task-tick-prove-loop
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-tick-prove-cells", "task-tick-loop-trace"]
 ---
 
@@ -53,6 +53,33 @@ are checked through `exactLoop` (`e9bf706`). **Still open:** check the actual no
 label gate (the returning-cell `Returns` shape does
 not fit); require an end-to-end statement and negative controls before awarding any rung. Re-run the mutant
 and refresh all affected records. The current loop proof earns no cell rung.
+
+## Nonreturning gate review (2026-12-12, `0a20677`)
+
+[labels.py](../ilk/labels.py) uses lexical checks (`about_cell`, `tier_law_kinds`) for
+the returning-cell shapes in [labels.toml](../ilk/labels.toml). A BL returning inside a
+server, or text mentioning `Returns`, `footprint` and `functional`, cannot establish
+that a server refines its contract. Keep this gate intact. A separate nonreturning
+claim would need all of the following:
+
+1. Bind a canonical checked statement to the actual program, entry, mappings, operation
+   semantics and contract. Check its type against that fixed statement, not a name or
+   tokens in the proof. Version these inputs, the subset and axiom checks, and the gate
+   in the evidence identity. Reject stale or mismatched program, proof and ledger data.
+2. Supply a reachable entry witness. For a whole ELF, start at process entry, account
+   for setup errors and prove establishment of the loop invariant on successful setup.
+   A satisfiable post-setup state alone cannot do that.
+3. Cover every reachable prefix and every permitted reply. Require mapped accesses,
+   a frame outside the writable ranges, no exit/fault, and a next internal step or a
+   valid pending call with an inhabited return relation. Exclude vacuity from impossible
+   premises, successful-run filters, and unproved atomic calls.
+4. Require the trace refinement and the observable promises at that scope. A silent
+   self-loop can satisfy finite safety and step availability. For a continuing service,
+   require a well-founded bound to the next observable action under stated returns;
+   any fairness or wall-clock promise needs its own environment model.
+5. Negative controls must include empty entry/reply sets, a stuck or exiting branch,
+   silent spin, out-of-range accesses and bad responses, alongside positive programs.
+   Keep [ratification](../ilk/lean/RATIFY.md) separate from checking the proof.
 
 ## Inputs from task-tick-a64 (2026-12-11): contract gaps the loop proof will meet
 

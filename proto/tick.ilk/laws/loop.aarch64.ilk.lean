@@ -879,3 +879,20 @@ def exactLoop : Prop :=
     prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
     kernelOk (ls ++ [ep,tm]) tr = true ∧ follows 43000 exact ls ep tm [] tr = true ∧
       (∀ f, Wire ls ep tm tr f) ∧ AtMostN 43000 ls ep tm tr
+
+-- Total loop
+-- Availability in the relation is distinct from Linux scheduling a return.
+-- In particular a wait may stay pending. Require a real successor for every
+-- permitted reply, not just for a chosen schedule of error replies.
+def canResume (ep : Nat) (fs ws : List Nat) (s : State) : Prop :=
+  (∃ r m, kernelReply fs ws s r m) ∧
+  ∀ r m, kernelReply fs ws s r m →
+    prefixRun ep 1 fs ws s [⟨request s,r⟩] (resume s (resultX r) m)
+
+def loopProgress : Prop :=
+  ∀ ep n fs ws o tr s, ready o → prefixRun ep n fs ws o tr s →
+    let f := openAfter fs tr
+    let w := tr.foldl (watchAfter ep) ws
+    (atTrap s → userBuffers s ∧ (∀ nr, request s ≠ .other nr) ∧ canResume ep f w s) ∧
+    (¬ atTrap s → ∃ u, internalStep s u) ∧
+    ∃ more u, prefixRun ep 1 f w s more u ∧ prefixRun ep (n+1) fs ws o (tr ++ more) u

@@ -169,6 +169,22 @@ The generators are outside the trusted base. [loop_mutant.py](laws/loop_mutant.p
 for changes to read dispatch, the close path, unsigned fd guard, ADD data address, x24 increment,
 count load and serving-client branch.
 
+### Progress at the next instruction
+
+[loopProgress](laws/loop_progress.lean) starts from `ready`, with arbitrary initial open and
+watched lists. At **every** reachable prefix it constructs another step of `prefixRun` and
+extends the original run. This strengthens `controlProgress`: at an embedded BL it uses a
+first return of the actual target, and at the seconds load it uses the eight-byte access.
+It checks the external word's site against the fetched code before using those results.
+
+At a trap the proof establishes the user buffer bounds and excludes `other` **before**
+selecting a reply. The result relation is inhabited: a zero timespec witnesses the clock
+case and `-EINTR` witnesses the other cases in the model. Every `kernelReply` can resume
+via `svc`. The witnesses establish consistency of this abstraction; they do not predict
+which errors Linux can actually return. To apply the step to a running process, the
+kernel must return normally under the [syscall assumptions](#trace-and-syscall-assumptions).
+In particular a wait for readiness may stay pending indefinitely.
+
 ### Open clients and occupied slots
 
 `clients` counts open generations, including an fd returned by accept **before** the loop tests the
