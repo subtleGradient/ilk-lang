@@ -1,7 +1,7 @@
 ---
 id: task-shatter-detect
 level: low
-status: in-progress
+status: pending
 blocked_by: ["task-shatter-collider-plan", "task-shatter-zoo"]
 ---
 
@@ -12,3 +12,5 @@ Find and measure what the medium made: voids, shattered regions, vortex lines an
 Require a 3D empty-volume witness and enclosure independent of section, threshold and periodic winding. Track the same component through time; reject replacements and label ambiguous splits, mergers and censoring. Separate background rotation, generated circulation, mechanical spin and charge current. Compute diagnostics on demand.
 
 Done when known answers, random fields, adversarial replacements and two independent trackers give quantified false positives, misses and uncertainty under spatial, cadence and detector refinement. Never infer charge from helicity.
+
+2026-12-12: [D1a freeze](../proto/amtflow/DETECT3-FREEZE.md) and [failed planted panel](../proto/amtflow/DETECT3.md) on tosh. All grids bracketed a seam ball and rejected winding and ambiguous enclosures. Ten of 60 shape readings unresolved; both trackers falsely continued partial and invisible replacements on every grid. Censoring gaps lost all true links at lower cadence. Keep open for independently witnessed lineage, translation-stable topology and material/field integration under a fresh freeze. No physical promotion.
