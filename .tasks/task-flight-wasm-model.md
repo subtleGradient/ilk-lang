@@ -41,4 +41,4 @@ Done when every instruction the encoder uses is admitted through the SOP with it
   the first engine run took 38m48s of wall time and finished during that gap.
 - The model assumes engine consensus, validated bodies, sufficient stack and successful in-limit growth.
   Truncation chooses one permitted NaN payload. No new Lean axiom. Neither a ratified semantics nor an encoder
-  proof; the latter belongs to [task-flight-prove](task-flight-prove.md).
+  proof; the latter belongs to [task-flight-wasm-prove](task-flight-wasm-prove.md).
