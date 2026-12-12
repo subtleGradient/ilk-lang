@@ -165,51 +165,51 @@ def reading (s : State) (pos i : Word) (t : Tail) (pc : Nat) (st : List Val) :=
   atPC s pos (i+1) (ptr i,t.2) pc outer st
 
 theorem fetch (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
-    (t : Tail) (k : Key) (more : i.toNat < (total l).toNat)
-    (space : (ptr i).toNat + 8 ≤ l.1 * 65536) (value : tag mem i = (pick k).1) :
-    Steps (Resume.code m d) 20 (again l mem saved 1 pos i t)
-      (atPC (world l mem saved 1) pos (i+1) (fetched mem i t k) 137) := by
+    (t : Tail) (sp kind : Word) (more : i.toNat < (total l).toNat)
+    (space : (ptr i).toNat + 8 ≤ l.1 * 65536) (value : tag mem i = kind) :
+    Steps (Resume.code m d) 20 (again l mem saved sp pos i t)
+      (atPC (world l mem saved sp) pos (i+1) (ptr i,kind,field mem i,t.2.2.2) 137) := by
   have cmp : ∀ s : State, Steps (Resume.code m d) 1
       (atPC s pos i t 120 outer [.i32 0]) (atPC s pos i t 121) := by
     refine fun s => ?_
     refine single rfl
-  have enter : Steps (Resume.code m d) 3 (again l mem saved 1 pos i t)
-      (atPC (world l mem saved 1) pos i t 120 outer [.i32 0]) := by
-    have h : Steps (Resume.code m d) 3 (again l mem saved 1 pos i t)
-        (atPC (world l mem saved 1) pos i t 120 outer
+  have enter : Steps (Resume.code m d) 3 (again l mem saved sp pos i t)
+      (atPC (world l mem saved sp) pos i t 120 outer [.i32 0]) := by
+    have h : Steps (Resume.code m d) 3 (again l mem saved sp pos i t)
+        (atPC (world l mem saved sp) pos i t 120 outer
           [.i32 (boolI32 (decide (i.toNat ≥ (total l).toNat)))]) := by
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
     simp only [decide_eq_false (Nat.not_le_of_gt more)] at h
     refine h
-  have addr : ∀ s : State, s = world l mem saved 1 →
+  have addr : ∀ s : State, s = world l mem saved sp →
       Steps (Resume.code m d) 11 (atPC s pos i t 121) (reading s pos i t 132 [.i32 (ptr i)]) := by
     refine fun s h => ?_
     cases h
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  have load : step (Resume.code m d) (reading (world l mem saved 1) pos i t 132 [.i32 (ptr i)]) =
-      if inBounds (world l mem saved 1) (ptr i).toNat 1 then
-        Outcome.next (reading (world l mem saved 1) pos i t 133 [.i32 (tag mem i)]) []
+  have load : step (Resume.code m d) (reading (world l mem saved sp) pos i t 132 [.i32 (ptr i)]) =
+      if inBounds (world l mem saved sp) (ptr i).toNat 1 then
+        Outcome.next (reading (world l mem saved sp) pos i t 133 [.i32 (tag mem i)]) []
       else .trap "out of bounds load" := rfl
-  have ok : inBounds (world l mem saved 1) (ptr i).toNat 1 = true :=
+  have ok : inBounds (world l mem saved sp) (ptr i).toNat 1 = true :=
     decide_eq_true (by omega : (ptr i).toNat + 1 ≤ l.1 * 65536)
   have firstLoad := Eq.trans load (ite_eq_left ok)
   simp only [value] at firstLoad
-  have mid : ∀ s : State, Steps (Resume.code m d) 2 (reading s pos i t 133 [.i32 (pick k).1])
-      (reading s pos i (t.1,(pick k).1,t.2.2) 135 [.i32 (ptr i)]) := by
+  have mid : ∀ s : State, Steps (Resume.code m d) 2 (reading s pos i t 133 [.i32 kind])
+      (reading s pos i (t.1,kind,t.2.2) 135 [.i32 (ptr i)]) := by
     refine fun s => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
   have loadA : step (Resume.code m d)
-      (reading (world l mem saved 1) pos i (t.1,(pick k).1,t.2.2) 135 [.i32 (ptr i)]) =
-      if inBounds (world l mem saved 1) ((ptr i).toNat + 4) 4 then
-        Outcome.next (reading (world l mem saved 1) pos i (t.1,(pick k).1,t.2.2) 136 [.i32 (field mem i)]) []
+      (reading (world l mem saved sp) pos i (t.1,kind,t.2.2) 135 [.i32 (ptr i)]) =
+      if inBounds (world l mem saved sp) ((ptr i).toNat + 4) 4 then
+        Outcome.next (reading (world l mem saved sp) pos i (t.1,kind,t.2.2) 136 [.i32 (field mem i)]) []
       else .trap "out of bounds load" := rfl
-  have fitsA : inBounds (world l mem saved 1) ((ptr i).toNat + 4) 4 = true := decide_eq_true space
+  have fitsA : inBounds (world l mem saved sp) ((ptr i).toNat + 4) 4 = true := decide_eq_true space
   refine chain (chain (chain enter (cmp _)) (addr _ rfl))
     (chain (chain (single firstLoad) (mid _)) (chain (single (Eq.trans loadA (ite_eq_left fitsA))) (single rfl)))
 
@@ -420,7 +420,7 @@ theorem emit (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Wor
     Steps (Resume.code m d) (25 + (sepCost fst + 69)) (again l mem saved 1 pos i t)
       (atPC (world l (emitMem mem pos fst k) saved 1) (nextPos pos fst k) (i+1)
         (top (fetched mem i t k)) 348) (emitLog pos fst k) := by
-  have a := fetch m d l mem saved pos i t k more space value
+  have a := fetch m d l mem saved pos i t 1 (pick k).1 more space value
   have b := reserve m d l mem saved pos (i+1) (ptr i) (field mem i) t k room
   have c := chooseSep m d l mem saved pos (i+1) (ptr i) (field mem i) t k fst pages kind firstByte
   have e := separator m d l mem saved pos (i+1) (fetched mem i t k) fst pages (by omega)

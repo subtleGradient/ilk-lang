@@ -61,7 +61,6 @@ theorem law (a : Row) (ks : List Key) (ok : Canonical a ks) :
     Flight.encode a = [48,58] ++ json ks ++ [10] := by
   have ⟨_,_,_,count,_,root,size,tags⟩ := ok
   have ⟨text,body⟩ := lawTail a ks 1 true (by omega) tags
-  have more : ¬ 0 ≥ Flight.nodeCount a := by omega
   have key : (5 == Flight.tKey) = false := rfl
   have str : (5 == Flight.tString) = false := rfl
   have arr : (5 == Flight.tArray) = true := rfl
@@ -69,7 +68,7 @@ theorem law (a : Row) (ks : List Key) (ok : Canonical a ks) :
     simp only [Flight.scalar,root]
     refine rfl
   simp only [Flight.encode,Flight.textRows,count,Flight.textRowsGo,Flight.modelGo,
-    ite_eq_right more,root,str,key,arr,size,Bool.false_and,Bool.true_or,Bool.true_and,
+    root,str,key,arr,size,Bool.false_and,Bool.true_or,Bool.true_and,
     Bool.false_eq_true,ite_false,ite_true,text,emptyVal,json]
   cases ks with
   | nil => refine rfl
@@ -295,5 +294,282 @@ theorem dispatch (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
     have result := precede steps (collectWalk m d l ks true 1 _ small w _ acc)
     simp only [json,ite_eq_right nz,List.append_assoc] at result ⊢
     refine result
+
+def passZero (l : Layout) (mem : Mem) : State :=
+  ⟨[],[],[.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
+    .i32 0,.i32 0,.i32 0,.i32 0,.i32 (base l),.i32 (cap l),.i32 (chunk l)],mem,l.1⟩
+
+def scanAt (l : Layout) (mem : Mem) (i p : Word) (pc : Nat) (st : List Val := [])
+    (ls : List Label := Resume.scanLabels) :=
+  atPC (passZero l mem) (base l) i (p,0,0,0,0,0) pc ls st
+
+theorem scanItem (m : Module) (d : Func) (l : Layout) (mem : Mem) (i p : Word)
+    (domain : Domain l) (space : (base l).toNat ≤ l.1 * 65536)
+    (more : i.toNat < (total l).toNat) (skip : (tag mem i).toNat ≠ 4) :
+    Steps (Resume.code m d) 26 (scanAt l mem i p 9) (scanAt l mem (i+1) (ptr i) 9) := by
+  have a : Steps (Resume.code m d) 3 (scanAt l mem i p 9)
+      (scanAt l mem i p 12 [.i32 (boolI32 (decide (i.toNat ≥ (total l).toNat)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  simp only [decide_eq_false (Nat.not_le_of_gt more)] at a
+  have b : Steps (Resume.code m d) 12 (scanAt l mem i p 12 [.i32 0])
+      (scanAt l mem (i+1) (ptr i) 24 [.i32 (ptr i)]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have c : step (Resume.code m d) (scanAt l mem (i+1) (ptr i) 24 [.i32 (ptr i)]) =
+      if inBounds (passZero l mem) (ptr i).toNat 1 then
+        Outcome.next (scanAt l mem (i+1) (ptr i) 25 [.i32 (tag mem i)]) []
+      else .trap "out of bounds load" := rfl
+  have bound := (index l i domain more).2.1
+  have ok : inBounds (passZero l mem) (ptr i).toNat 1 = true :=
+    decide_eq_true (by omega : (ptr i).toNat+1 ≤ l.1*65536)
+  have e : Steps (Resume.code m d) 2 (scanAt l mem (i+1) (ptr i) 25 [.i32 (tag mem i)])
+      (scanAt l mem (i+1) (ptr i) 27 [.i32 (boolI32 (irel .eq (tag mem i) 4))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have ne : tag mem i ≠ 4 := by
+    refine fun h => ?_
+    refine skip (congrArg BitVec.toNat h)
+  simp only [irel,decide_eq_false ne] at e
+  have g : Steps (Resume.code m d) 6 (scanAt l mem (i+1) (ptr i) 27 [.i32 0])
+      (scanAt l mem (i+1) (ptr i) 85
+        [.i32 (boolI32 (decide ((base l - base l).toNat < (chunk l).toNat)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have z : (base l - base l).toNat = 0 := by simp only [BitVec.sub_self]; refine rfl
+  simp only [z,decide_eq_true domain.2.2.2.2.2] at g
+  have j : Steps (Resume.code m d) 2 (scanAt l mem (i+1) (ptr i) 85 [.i32 1])
+      (scanAt l mem (i+1) (ptr i) 9) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  refine chain (chain (chain a b) (single (Eq.trans c (ite_eq_left ok)))) (chain (chain e g) j)
+
+def scanned (l : Layout) (mem : Mem) (p : Word) :=
+  scanAt l mem (total l) p 94 [] [⟨111,0,0⟩]
+
+theorem scanAll (m : Module) (d : Func) (l : Layout) (mem : Mem) (ks : List Key) (i p : Word)
+    (domain : Domain l) (space : (base l).toNat ≤ l.1 * 65536)
+    (count : i.toNat + ks.length = (total l).toNat) (src : Children mem i ks) :
+    ∃ q, Steps (Resume.code m d) (4 + 26 * ks.length) (scanAt l mem i p 9) (scanned l mem q) := by
+  refine List.rec (motive := fun xs => ∀ j last : Word, j.toNat + xs.length = (total l).toNat →
+    Children mem j xs → ∃ q, Steps (Resume.code m d) (4 + 26 * xs.length)
+      (scanAt l mem j last 9) (scanned l mem q)) ?_ ?_ ks i p count src
+  · refine fun j last len _ => ?_
+    have eq : j = total l := BitVec.eq_of_toNat_eq len
+    cases eq
+    have a : Steps (Resume.code m d) 3 (scanAt l mem (total l) last 9)
+        (scanAt l mem (total l) last 12
+          [.i32 (boolI32 (decide ((total l).toNat ≥ (total l).toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [decide_eq_true (Nat.le_refl (total l).toNat)] at a
+    refine ⟨last,chain a (single rfl)⟩
+  · refine fun k xs ih j last len h => ?_
+    have ⟨value,rest⟩ := h
+    simp only [List.length_cons] at len
+    have more : j.toNat < (total l).toNat := by omega
+    have inc := (index l j domain more).2.2
+    have skip : (tag mem j).toNat ≠ 4 := by
+      simp only [value]
+      cases k with
+      | mk x y => cases x <;> cases y <;> decide +kernel
+    have ⟨q,tail⟩ := ih (j+1) (ptr j) (by omega) rest
+    simp only [List.length_cons,Nat.mul_succ,← Nat.add_assoc]
+    refine ⟨q,chain (scanItem m d l mem j last domain space more skip) tail⟩
+
+def rowMem (l : Layout) (mem : Mem) := writeBytes mem (base l).toNat 2 14896
+def afterPrefix (l : Layout) (mem : Mem) (p : Word) :=
+  again l (rowMem l mem) 0 0 (base l+2) 0 (p,0,0,0,0,0)
+
+theorem prefixStore (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
+    (domain : Domain l) (room : (base l).toNat+18 ≤ (cap l).toNat) :
+    Steps (Resume.code m d) 36 (scanned l mem p) (afterPrefix l mem p) [⟨(base l).toNat,2⟩] := by
+  have a : Steps (Resume.code m d) 14 (scanned l mem p)
+      { passZero l mem with
+        frames :=
+        [⟨4,11,[.i32 (base l),.i64 2,.i64 ((base l).setWidth 64 + 2 + 16),.i64 0],[],0,0⟩,
+         ⟨5,97,[.i32 (base l),.i32 (total l),.i32 p,.i32 0,.i32 0,.i32 0,.i32 0,.i32 0],[⟨111,0,0⟩],0,1⟩],
+        stack := [.i32 (boolI32 (irel .leU ((base l).setWidth 64 + 2 + 16) ((cap l).setWidth 64)))] } := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have hit : irel .leU ((base l).setWidth 64 + 2 + 16) ((cap l).setWidth 64) = true := by
+    have two : (2 : Wide).toNat = 2 := rfl
+    have pad16 : (16 : Wide).toNat = 16 := rfl
+    simp only [irel,BitVec.toNat_add,BitVec.toNat_setWidth,two,pad16]
+    refine decide_eq_true (by omega)
+  simp only [hit] at a
+  have b : Steps (Resume.code m d) 18 (scanned l mem p)
+      (scanAt l mem (total l) p 99 [.i32 14896,.i32 (base l)] [⟨111,0,0⟩]) := by
+    refine chain a ?_
+    refine quiet _ 4 _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have c : step (Resume.code m d) (scanAt l mem (total l) p 99 [.i32 14896,.i32 (base l)] [⟨111,0,0⟩]) =
+      if inBounds (passZero l mem) (base l).toNat 2 then Outcome.next
+        (scanAt l (rowMem l mem) (total l) p 100 [] [⟨111,0,0⟩]) [⟨(base l).toNat,2⟩]
+      else .trap "out of bounds store" := rfl
+  have valid := domain.2.2.2.2.1
+  have ok : inBounds (passZero l mem) (base l).toNat 2 = true :=
+    decide_eq_true (by omega : (base l).toNat+2 ≤ l.1*65536)
+  have e : Steps (Resume.code m d) 17 (scanAt l (rowMem l mem) (total l) p 100 [] [⟨111,0,0⟩])
+      (afterPrefix l mem p) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  refine chain (chain b (single (Eq.trans c (ite_eq_left ok)))) e
+
+theorem rootStep (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos p r : Word)
+    (domain : Domain l) (more : 0 < (total l).toNat) (room : pos.toNat+120 ≤ (cap l).toNat)
+    (root : tag mem 0 = 5) (size : field mem 0 = r) :
+    Steps (Resume.code m d) 52 (again l mem 0 0 pos 0 (p,0,0,0,0,0)) (opening l mem pos r) := by
+  have pages := domain.1
+  have space : (ptr 0).toNat + 8 ≤ l.1 * 65536 := by
+    have ptr0 : (ptr 0).toNat = 65552 := rfl
+    omega
+  have a := fetch m d l mem 0 pos 0 (p,0,0,0,0,0) 0 5 more space root
+  simp only [size] at a
+  have b : Steps (Resume.code m d) 28 (atPC (world l mem 0 0) pos 1 (arrayLocals r) 137)
+      (checking (world l mem 0 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayLocals r),outer,0,1⟩
+        pos 11 0 [.i32 (testCap pos (cap l))] []) := by
+    have selectAt : Steps (Resume.code m d) 13 (atPC (world l mem 0 0) pos 1 (arrayLocals r) 137)
+        (atPC (world l mem 0 0) pos 1 (arrayLocals r) 150 outer
+          [.i32 (0 ||| 0),.i64 0,.i64 (r.setWidth 64 * 6),.i32 pos]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have bit : (0 ||| 0 : Word) = 0 := by decide +kernel
+    simp only [bit] at selectAt
+    refine chain selectAt ?_
+    refine quiet _ 15 _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have wide : ((cap l).setWidth 64).toNat = (cap l).toNat := by
+    simp only [BitVec.toNat_setWidth]
+    omega
+  have hit : testCap pos (cap l) = 1 := by
+    simp only [testCap,irel,targetNat,wide,decide_eq_true room]
+    refine rfl
+  simp only [hit] at b
+  have c : Steps (Resume.code m d) 4
+      (checking (world l mem 0 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayLocals r),outer,0,1⟩
+        pos 11 0 [.i32 1] []) (opening l mem pos r) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  refine chain a (chain b c)
+
+theorem readLe (mem : Mem) (a : Row) (upload : holds mem 65536 a) (j n : Nat)
+    (room : j+n ≤ a.length) : readBytes mem (65536+j) n = Flight.le a j n := by
+  refine Nat.rec (motive := fun width => ∀ i, i+width ≤ a.length →
+    readBytes mem (65536+i) width = Flight.le a i width) (fun _ _ => rfl) ?_ n j room
+  refine fun w ih i h => ?_
+  simp only [readBytes,Flight.le,upload i (by omega),Nat.add_assoc,ih (i+1) (by omega)]
+
+theorem readTag (mem : Mem) (a : Row) (upload : holds mem 65536 a) (l : Layout)
+    (domain : Domain l) (size : a.length = 16 + 16 * (total l).toNat) (i : Word)
+    (more : i.toNat < (total l).toNat) :
+    tag mem i = BitVec.ofNat 32 (Flight.tagOf a i.toNat) := by
+  have addr := (index l i domain more).1
+  have eq : (ptr i).toNat = 65536+(16+16*i.toNat) := by omega
+  simp only [tag,eq,readBytes,upload (16+16*i.toNat) (by omega),Nat.mul_zero,Nat.add_zero,Flight.tagOf]
+
+theorem allTags (mem : Mem) (a : Row) (upload : holds mem 65536 a) (l : Layout)
+    (domain : Domain l) (size : a.length = 16 + 16 * (total l).toNat)
+    (ks : List Key) (i : Word) (count : i.toNat + ks.length = (total l).toNat)
+    (tags : Tags a i.toNat ks) : Children mem i ks := by
+  refine List.rec (motive := fun xs => ∀ j : Word, j.toNat + xs.length = (total l).toNat →
+    Tags a j.toNat xs → Children mem j xs) (fun _ _ _ => True.intro) ?_ ks i count tags
+  refine fun k xs ih j len src => ?_
+  have ⟨value,rest⟩ := src
+  simp only [List.length_cons] at len
+  have more : j.toNat < (total l).toNat := by omega
+  have inc := (index l j domain more).2.2
+  refine ⟨?_,ih (j+1) (by omega) ?_⟩
+  · simp only [readTag mem a upload l domain size j more,value,BitVec.ofNat_toNat,BitVec.setWidth_eq]
+  · simp only [inc]
+    refine rest
+
+theorem passOne (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
+    (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
+    (count : 1 + ks.length = (total l).toNat)
+    (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ (cap l).toNat)
+    (upload : holds mem 65536 a) (tableOk : holds mem 288 litTable) :
+    Pending (Resume.code m d) l (scanned l mem p) (Flight.encode a) := by
+  have ⟨_,len,_,_,_,root,size,tags⟩ := ok
+  have gap := domain.2.2.2.1
+  have small := domain.2.2.1
+  have two : (2 : Word).toNat = 2 := rfl
+  have inc : (base l+2).toNat = (base l).toNat+2 := by
+    simp only [BitVec.toNat_add,two]
+    refine Nat.mod_eq_of_lt (by omega)
+  have full : a.length = 16 + 16 * (total l).toNat := by omega
+  have uploaded : holds (rowMem l mem) 65536 a := by
+    refine fun j hj => ?_
+    have no : ¬ ((base l).toNat ≤ 65536+j ∧ 65536+j < (base l).toNat+2) := by omega
+    simp only [rowMem,writeBytes,ite_eq_right no]
+    refine upload j hj
+  have table : holds (rowMem l mem) 288 litTable := by
+    refine fun j hj => ?_
+    have bytes : litTable.length = 59 := rfl
+    have no : ¬ ((base l).toNat ≤ 288+j ∧ 288+j < (base l).toNat+2) := by omega
+    simp only [rowMem,writeBytes,ite_eq_right no]
+    refine tableOk j hj
+  have rootTag : tag (rowMem l mem) 0 = 5 := by
+    have z : (0 : Word).toNat = 0 := rfl
+    simp only [readTag _ a uploaded l domain full 0 (by omega),z,root]
+    refine rfl
+  have rootSize : field (rowMem l mem) 0 = BitVec.ofNat 32 ks.length := by
+    have read := readLe _ a uploaded 20 4 (by omega)
+    refine congrArg (BitVec.ofNat 32) (Eq.trans read size)
+  have pre : Acc l (rowMem l mem) (base l+2) [48,58] := by
+    have x : (base l).toNat ≤ (base l).toNat ∧ (base l).toNat < (base l).toNat+2 := by and_intros <;> omega
+    have y : (base l).toNat ≤ (base l).toNat+1 ∧ (base l).toNat+1 < (base l).toNat+2 := by and_intros <;> omega
+    have fst : (rowMem l mem (base l).toNat).toNat = 48 := by
+      simp only [rowMem,writeBytes,ite_eq_left x,Nat.sub_self]
+      refine rfl
+    have snd : (rowMem l mem ((base l).toNat+1)).toNat = 58 := by
+      simp only [rowMem,writeBytes,ite_eq_left y,Nat.add_sub_cancel_left]
+      refine rfl
+    simp only [Acc,inc]
+    refine joinSpan (singleton 48 fst) (singleton 58 snd)
+  have r : (BitVec.ofNat 32 ks.length).toNat = ks.length := by
+    simp only [BitVec.toNat_ofNat]
+    refine Nat.mod_eq_of_lt (by omega)
+  have src := allTags _ a uploaded l domain full ks 1 count tags
+  have h := dispatch m d l _ _ _ a ks ok domain r count pre (by omega) src table
+  simp only [Resume.binding] at h
+  refine precede (prefixStore m d l mem p domain (by omega))
+    (precede (rootStep m d l _ _ p _ domain (by omega) (by omega) rootTag rootSize) h)
+
+theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
+    (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
+    (count : 1 + ks.length = (total l).toNat)
+    (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ (cap l).toNat)
+    (upload : holds mem 65536 a) (tableOk : holds mem 288 litTable) :
+    Streams (Resume.actual m d) l (call (Resume.actual m d) (Resume.returned (passZero l mem) 0))
+      (Flight.encode a) := by
+  have ⟨_,len,_,_,_,root,_,tags⟩ := ok
+  have valid := domain.2.2.2.2.1
+  have space : (base l).toNat ≤ l.1 * 65536 := by omega
+  have full : a.length = 16 + 16 * (total l).toNat := by omega
+  have src := allTags mem a upload l domain full ks 1 count tags
+  have ⟨p,steps⟩ := scanAll m d l mem ks 1 65552 domain space count src
+  have z : (0 : Word).toNat = 0 := rfl
+  have skip : (tag mem 0).toNat ≠ 4 := by
+    simp only [readTag mem a upload l domain full 0 (by omega),z,root]
+    decide +kernel
+  have firstStep := scanItem m d l mem 0 0 domain space (by omega) skip
+  have tail := precede firstStep (precede steps (passOne m d l mem p a ks ok domain count room upload tableOk))
+  simp only [Resume.binding]
+  refine earlier 9 ?_ (tail [])
+  refine fun f => ?_
+  refine rfl
 
 end Flat
