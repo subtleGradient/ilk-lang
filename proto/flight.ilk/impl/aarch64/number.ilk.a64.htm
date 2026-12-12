@@ -5,68 +5,78 @@
 <script defer src="../../../../ilk/mc/ilk-mc.js" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js'}))"></script>
 <ilk-mc isa="a64" cell="ilk_number__aarch64">
 <ilk-note>number: one number as React's Flight encoder writes it (law: ../../laws/number.ilk.lean, numberText).</ilk-note>
-<ilk-note>x0 = the binary64 bits, x1 = out (at least 32 writable bytes). Returns x0 = the bytes written (1..24).</ilk-note>
-<ilk-note>Digits: Schubfach (Giulietti 2020, the JDK's DoubleToDecimal), shortened to one digit fewer from s &gt;= 10 (JavaScript</ilk-note>
-<ilk-note>allows one digit; Java asks for two), then ECMA-262 Number::toString's layout. Python model: ../../ref/schubfach.py.</ilk-note>
-<ilk-note>Uses x0-x17 and 32 bytes of stack below sp. Data after the code: the g table (k = -324..292, 16 bytes each:</ilk-note>
-<ilk-note>g1 then g0, 63 bits each), the pairs "00".."99", the five fixed texts.</ilk-note>
+<ilk-note>x0 = the binary64 bits, x1 = out (64 writable bytes: the text is at most 24, the rest is room for 16-byte stores).</ilk-note>
+<ilk-note>Returns x0 = the bytes written. Uses x0-x17, v0-v2, v16, and 64 bytes of stack below sp.</ilk-note>
+<ilk-note>Integers below 2^53 are their own shortest digits (every integer there is a double, so no shorter decimal rounds to</ilk-note>
+<ilk-note>it): s = the integer, k = 0. Other numbers: Schubfach (Giulietti 2020; the JDK's DoubleToDecimal), shortened by one</ilk-note>
+<ilk-note>digit from s &gt;= 10 (JavaScript allows one digit, Java asks for two). Python model: ../../ref/schubfach.py.</ilk-note>
+<ilk-note>Then ECMA-262 Number::toString's layout from 17 zero-padded digits at sp, written with 16-byte stores.</ilk-note>
+<ilk-note>Divisions by 10, 10^8 and 10^16 are multiply-high by a constant (exact for the ranges used; ref/schubfach.py).</ilk-note>
+<ilk-note>Data after the code: constants, the pairs "00".."99", the five fixed texts, the g table (k = -324..292, g1 then g0).</ilk-note>
 mov x15, x1
 lsr x2, x0, #52
 and x2, x2, #0x7ff
 and x3, x0, #0xfffffffffffff
 cmp x2, #2047
-b.eq L38
+b.eq L23
 lsl x4, x0, #1
-cbz x4, L39
+cbz x4, L24
 tbz x0, #63, L1
 mov w4, #45
 strb w4, [x1], #1
 L1:
-cbz x2, L2
-<ilk-note>normal: c = 2^52 | F, q = E - 1075</ilk-note>
+adr x16, L26
+<ilk-note>integers below 2^53: 1023 &lt;= E &lt;= 1075 and no fraction bits below the point</ilk-note>
+sub x5, x2, #1023
+cmp x5, #52
+b.hi L2
+orr x3, x3, #0x10000000000000
+mov x6, #52
+sub x6, x6, x5
+lsr x7, x3, x6
+lsl x8, x7, x6
+cmp x8, x3
+b.ne L2
+mov x2, x7
+mov x8, #0
+b L10
+L2:
+cbz x2, L3
 orr x3, x3, #0x10000000000000
 sub x2, x2, #1075
-b L3
-L2:
+b L4
+L3:
 mov x2, #-1074
 <ilk-note>x3 = c, x2 = q. out = c &amp; 1, cb = 4c, cbr = cb + 2, cbl = cb - 2 (cb - 1 at the asymmetric interval)</ilk-note>
-L3:
+L4:
 and x4, x3, #0x1
 lsl x5, x3, #2
 add x6, x5, #2
-<ilk-note>x8 = q * 661971961083</ilk-note>
-mov x9, #34043
-movk x9, #8346, lsl #16
-movk x9, #154, lsl #32
+ldp x9, x10, [x16]
 mul x8, x2, x9
-mov x10, #0x10000000000000
-cmp x3, x10
-b.ne L4
-add x10, x2, #1074
-cbz x10, L4
+mov x11, #0x10000000000000
+cmp x3, x11
+b.ne L5
+add x11, x2, #1074
+cbz x11, L5
 <ilk-note>asymmetric: k = (q * 661971961083 - 274743187321) &gt;&gt; 41</ilk-note>
 sub x7, x5, #1
-mov x10, #22393
-movk x10, #63480, lsl #16
-movk x10, #63, lsl #32
 sub x8, x8, x10
-b L5
+b L6
 <ilk-note>k = q * 661971961083 &gt;&gt; 41</ilk-note>
-L4:
-sub x7, x5, #2
 L5:
+sub x7, x5, #2
+L6:
 asr x8, x8, #41
 <ilk-note>h = q + (-k * 913124641741 &gt;&gt; 38) + 2, in 1..4</ilk-note>
+ldr x11, [x16, #16]
 neg x10, x8
-mov x11, #19405
-movk x11, #39544, lsl #16
-movk x11, #212, lsl #32
 mul x10, x10, x11
 asr x10, x10, #38
 add x10, x10, x2
 add x10, x10, #2
 <ilk-note>g1, g0 of k</ilk-note>
-adr x11, L47
+adr x11, L33
 add x12, x8, #324
 add x11, x11, x12, lsl #4
 ldp x12, x13, [x11]
@@ -76,10 +86,10 @@ lsl x7, x7, x10
 <ilk-note>vb = rop(g, cb &lt;&lt; h): x9</ilk-note>
 <ilk-note>umulh x14, x13, x5: not in the A64 table (.inst)</ilk-note>
 .inst 0x9bc57dae
-mul x16, x12, x5
+mul x10, x12, x5
 <ilk-note>umulh x17, x12, x5: not in the A64 table (.inst)</ilk-note>
 .inst 0x9bc57d91
-add x14, x14, x16, lsr #1
+add x14, x14, x10, lsr #1
 add x9, x17, x14, lsr #63
 tst x14, #0x7fffffffffffffff
 cset x14, ne
@@ -87,10 +97,10 @@ orr x9, x9, x14
 <ilk-note>vbl = rop(g, cbl &lt;&lt; h): x7</ilk-note>
 <ilk-note>umulh x14, x13, x7: not in the A64 table (.inst)</ilk-note>
 .inst 0x9bc77dae
-mul x16, x12, x7
+mul x10, x12, x7
 <ilk-note>umulh x17, x12, x7: not in the A64 table (.inst)</ilk-note>
 .inst 0x9bc77d91
-add x14, x14, x16, lsr #1
+add x14, x14, x10, lsr #1
 add x7, x17, x14, lsr #63
 tst x14, #0x7fffffffffffffff
 cset x14, ne
@@ -98,10 +108,10 @@ orr x7, x7, x14
 <ilk-note>vbr = rop(g, cbr &lt;&lt; h): x6</ilk-note>
 <ilk-note>umulh x14, x13, x6: not in the A64 table (.inst)</ilk-note>
 .inst 0x9bc67dae
-mul x16, x12, x6
+mul x10, x12, x6
 <ilk-note>umulh x17, x12, x6: not in the A64 table (.inst)</ilk-note>
 .inst 0x9bc67d91
-add x14, x14, x16, lsr #1
+add x14, x14, x10, lsr #1
 add x6, x17, x14, lsr #63
 tst x14, #0x7fffffffffffffff
 cset x14, ne
@@ -111,11 +121,14 @@ lsr x2, x9, #2
 add x7, x7, x4
 sub x6, x6, x4
 cmp x2, #10
-b.cc L6
+b.cc L7
 <ilk-note>one digit fewer: sp10 = 10 floor(s/10), tp10 = sp10 + 10; exactly one of them in the interval wins</ilk-note>
-mov x10, #10
-udiv x11, x2, x10
-mul x11, x11, x10
+ldr x10, [x16, #24]
+<ilk-note>umulh x11, x2, x10: not in the A64 table (.inst)</ilk-note>
+.inst 0x9bca7c4b
+lsr x11, x11, #3
+add x11, x11, x11, lsl #2
+lsl x11, x11, #1
 add x12, x11, #10
 lsl x13, x11, #2
 cmp x7, x13
@@ -124,12 +137,12 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L6
+b.eq L7
 cmp x13, #0
 csel x2, x11, x12, ne
-b L9
+b L10
 <ilk-note>s or t = s + 1: the one in the interval, or if both, the closer to vb/4, a tie to the even one</ilk-note>
-L6:
+L7:
 add x12, x2, #1
 lsl x13, x2, #2
 cmp x7, x13
@@ -138,39 +151,42 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L7
+b.eq L8
 cmp x13, #0
 csel x2, x2, x12, ne
-b L9
-L7:
+b L10
+L8:
 add x13, x2, x12
 sub x13, x9, x13, lsl #1
 cmp x13, #0
-b.lt L9
-b.gt L8
-tbz w2, #0, L9
-L8:
-mov x2, x12
-<ilk-note>x2 = s (1 &lt;= s &lt; 10^17), x8 = k: x = s 10^k. 17 digits, zero-padded, at sp</ilk-note>
+b.lt L10
+b.gt L9
+tbz w2, #0, L10
 L9:
-sub sp, sp, #32
-mov x9, #0x6fc10000
-movk x9, #34546, lsl #32
-movk x9, #35, lsl #48
-udiv x10, x2, x9
-msub x11, x10, x9, x2
+mov x2, x12
+<ilk-note>x2 = s (1 &lt;= s &lt; 10^17), x8 = k: x = s 10^k. 17 digits, zero-padded, at sp: hi, then two runs of 8</ilk-note>
+L10:
+sub sp, sp, #64
+ldp x9, x10, [x16, #32]
+<ilk-note>umulh x11, x2, x9: not in the A64 table (.inst)</ilk-note>
+.inst 0x9bc97c4b
+lsr x11, x11, #53
+ldr x9, [x16, #48]
+msub x12, x11, x9, x2
+<ilk-note>umulh x13, x12, x10: not in the A64 table (.inst)</ilk-note>
+.inst 0x9bca7d8d
+lsr x13, x13, #26
 mov x9, #57600
 movk x9, #1525, lsl #16
-udiv x12, x11, x9
-msub x13, x12, x9, x11
-add w10, w10, #48
-strb w10, [sp]
-adr x14, L46
+msub x14, x13, x9, x12
+add w11, w11, #48
+strb w11, [sp]
+adr x17, L32
 add x3, sp, #1
-mov x11, x12
-mov x16, #2
-<ilk-note>x11 = n &lt; 10^8 -&gt; 8 digits at x3: a = n / 10^4 (n * 109951163 &gt;&gt; 40), b = n % 10^4, then pairs</ilk-note>
-L10:
+mov x11, x13
+mov x12, #2
+<ilk-note>x11 = n &lt; 10^8 -&gt; 8 digits at x3: a = n / 10^4 (n * 109951163 &gt;&gt; 40), b = n % 10^4, then two pairs each</ilk-note>
+L11:
 mov x4, #47291
 movk x4, #1677, lsl #16
 mul x4, x11, x4
@@ -182,222 +198,239 @@ mov x9, #100
 mul x7, x4, x6
 lsr x7, x7, #19
 msub x10, x7, x9, x4
-add x7, x14, x7, lsl #1
-ldrh w7, [x7]
-strh w7, [x3]
-add x10, x14, x10, lsl #1
-ldrh w10, [x10]
-strh w10, [x3, #2]
+add x7, x17, x7, lsl #1
+ldrh w13, [x7]
+strh w13, [x3]
+add x10, x17, x10, lsl #1
+ldrh w13, [x10]
+strh w13, [x3, #2]
 mul x7, x5, x6
 lsr x7, x7, #19
 msub x10, x7, x9, x5
-add x7, x14, x7, lsl #1
-ldrh w7, [x7]
-strh w7, [x3, #4]
-add x10, x14, x10, lsl #1
-ldrh w10, [x10]
-strh w10, [x3, #6]
+add x7, x17, x7, lsl #1
+ldrh w13, [x7]
+strh w13, [x3, #4]
+add x10, x17, x10, lsl #1
+ldrh w13, [x10]
+strh w13, [x3, #6]
 add x3, x3, #8
-mov x11, x13
-sub x16, x16, #1
-cbnz x16, L10
-<ilk-note>first nonzero digit f (x3 points at it), last nonzero l (x4)</ilk-note>
-mov x3, sp
-L11:
-ldrb w9, [x3]
-cmp w9, #48
+mov x11, x14
+sub x12, x12, #1
+cbnz x12, L11
+<ilk-note>which of digits 1..16 are not '0': a nibble each in x9 (shrn of the byte mask)</ilk-note>
+movi v16.16b, #48
+add x3, sp, #1
+ld1 {v0.16b}, [x3]
+cmeq v1.16b, v0.16b, v16.16b
+cmeq v1.16b, v1.16b, #0
+<ilk-note>shrn v1.8b, v1.8h: not in the A64 table (.inst)</ilk-note>
+.inst 0x0f0c8421
+<ilk-note>fmov x9, d1: not in the A64 table (.inst)</ilk-note>
+.inst 0x9e660029
+<ilk-note>f = the first nonzero digit, l = the last</ilk-note>
+ldrb w10, [sp]
+mov x3, #0
+cmp w10, #48
 b.ne L12
+<ilk-note>rbit x3, x9: not in the A64 table (.inst)</ilk-note>
+.inst 0xdac00123
+<ilk-note>clz x3, x3: not in the A64 table (.inst)</ilk-note>
+.inst 0xdac01063
+lsr x3, x3, #2
 add x3, x3, #1
-b L11
 L12:
-add x4, sp, #16
+mov x4, #0
+cbz x9, L13
+<ilk-note>clz x4, x9: not in the A64 table (.inst)</ilk-note>
+.inst 0xdac01124
+mov x10, #63
+sub x4, x10, x4
+lsr x4, x4, #2
+add x4, x4, #1
+<ilk-note>x4 = kd = l - f + 1 digits, x5 = n = k + 17 - f, x3 = sp + f</ilk-note>
 L13:
-ldrb w9, [x4]
-cmp w9, #48
-b.ne L14
-sub x4, x4, #1
-b L13
-<ilk-note>kd = l - f + 1 digits; n = k + 17 - f</ilk-note>
-L14:
 sub x4, x4, x3
 add x4, x4, #1
-mov x9, sp
-sub x9, x3, x9
 add x5, x8, #17
-sub x5, x5, x9
+sub x5, x5, x3
+add x3, sp, x3
 cmp x5, #21
-b.gt L28
+b.gt L16
 cmp x5, x4
-b.lt L18
+b.lt L14
 <ilk-note>kd &lt;= n &lt;= 21: the digits, then n - kd zeros</ilk-note>
-mov x6, x4
-L15:
-cbz x6, L16
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L15
-L16:
-sub x6, x5, x4
-mov w9, #48
-L17:
-cbz x6, L37
-strb w9, [x1], #1
-sub x6, x6, #1
-b L17
-L18:
+ld1 {v0.16b}, [x3]
+add x6, x3, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x6, x1, x4
+st1 {v16.16b}, [x6]
+add x6, x6, #16
+st1 {v16.16b}, [x6]
+add x1, x1, x5
+b L22
+L14:
 cmp x5, #0
-b.le L23
+b.le L15
 <ilk-note>0 &lt; n &lt; kd: n digits, a point, the rest</ilk-note>
-mov x6, x5
-L19:
-cbz x6, L20
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L19
-L20:
+ld1 {v0.16b}, [x3]
+add x6, x3, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x6, x3, x5
+ld1 {v0.16b}, [x6]
+add x6, x6, #16
+ld1 {v1.16b}, [x6]
+add x6, x1, x5
 mov w9, #46
-strb w9, [x1], #1
-sub x6, x4, x5
-L21:
-cbz x6, L22
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L21
-L22:
-b L37
-L23:
+strb w9, [x6], #1
+st1 {v0.16b}, [x6]
+add x6, x6, #16
+st1 {v1.16b}, [x6]
+add x1, x1, x4
+add x1, x1, #1
+b L22
+L15:
 add x6, x5, #6
 cmp x6, #0
-b.le L28
+b.le L16
 <ilk-note>-6 &lt; n &lt;= 0: "0.", -n zeros, the digits</ilk-note>
-mov w9, #48
-strb w9, [x1], #1
+st1 {v16.16b}, [x1]
 mov w9, #46
-strb w9, [x1], #1
-neg x6, x5
-mov w9, #48
-L24:
-cbz x6, L25
-strb w9, [x1], #1
-sub x6, x6, #1
-b L24
-L25:
-mov x6, x4
-L26:
-cbz x6, L27
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L26
-L27:
-b L37
+strb w9, [x1, #1]
+sub x6, x1, x5
+add x6, x6, #2
+ld1 {v0.16b}, [x3]
+add x7, x3, #16
+ld1 {v1.16b}, [x7]
+st1 {v0.16b}, [x6]
+add x6, x6, #16
+st1 {v1.16b}, [x6]
+sub x1, x1, x5
+add x1, x1, #2
+add x1, x1, x4
+b L22
 <ilk-note>d, then "." and the rest if kd &gt; 1, "e", the sign, |n - 1|</ilk-note>
-L28:
-mov x6, #1
-L29:
-cbz x6, L30
-ldrb w9, [x3], #1
+L16:
+ldrb w9, [x3]
 strb w9, [x1], #1
-sub x6, x6, #1
-b L29
-L30:
 cmp x4, #1
-b.eq L32
+b.eq L17
 mov w9, #46
 strb w9, [x1], #1
-sub x6, x4, #1
-L31:
-cbz x6, L32
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L31
-L32:
+add x6, x3, #1
+ld1 {v0.16b}, [x6]
+add x6, x6, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x1, x1, x4
+sub x1, x1, #1
+L17:
 mov w9, #101
 strb w9, [x1], #1
 sub x5, x5, #1
 mov w9, #43
-tbz x5, #63, L33
+tbz x5, #63, L18
 mov w9, #45
 neg x5, x5
-L33:
+L18:
 strb w9, [x1], #1
 cmp x5, #100
-b.cc L34
+b.cc L19
 mov x9, #100
 udiv x10, x5, x9
 msub x5, x10, x9, x5
 add w10, w10, #48
 strb w10, [x1], #1
-b L35
-L34:
+b L20
+L19:
 cmp x5, #10
-b.cc L36
-L35:
-add x10, x14, x5, lsl #1
+b.cc L21
+L20:
+add x10, x17, x5, lsl #1
 ldrh w10, [x10]
 strh w10, [x1]
 add x1, x1, #2
-b L37
-L36:
+b L22
+L21:
 add w10, w5, #48
 strb w10, [x1], #1
-L37:
-add sp, sp, #32
+L22:
+add sp, sp, #64
 sub x0, x1, x15
 ret
 <ilk-note>NaN (any payload) "$NaN"; Infinity "$Infinity"; -Infinity "$-Infinity" (16 bytes stored, the length returned)</ilk-note>
-L38:
-adr x9, L41
+L23:
+adr x9, L27
 mov x10, #6
-cbnz x3, L40
-adr x9, L42
+cbnz x3, L25
+adr x9, L28
 mov x10, #11
-tbz x0, #63, L40
-adr x9, L43
+tbz x0, #63, L25
+adr x9, L29
 mov x10, #12
-b L40
+b L25
 <ilk-note>+0 is 0, -0 is "$-0"</ilk-note>
-L39:
-adr x9, L44
+L24:
+adr x9, L30
 mov x10, #1
-tbz x0, #63, L40
-adr x9, L45
+tbz x0, #63, L25
+adr x9, L31
 mov x10, #5
-L40:
+L25:
 ldp x11, x12, [x9]
 stp x11, x12, [x1]
 mov x0, x10
 ret
-L41:
+L26:
+.word 0x209a84fb
+.word 0x0000009a
+.word 0xf7f85779
+.word 0x0000003f
+.word 0x9a784bcd
+.word 0x000000d4
+.float -107374184
+.word 0xcccccccc
+.float -823.52124
+.word 0xe69594be
+.word 0x8461cefd
+.word 0xabcc7711
+.word 0x6fc10000
+.word 0x002386f2
+.word 0x00000000
+.word 0x00000000
+L27:
 .word 0x614e2422
 .word 0x0000224e
 .word 0x00000000
 .word 0x00000000
-L42:
+L28:
 .word 0x6e492422
 .word 0x696e6966
 .word 0x00227974
 .word 0x00000000
-L43:
+L29:
 .float 709186.1
 .word 0x6e69666e
 .word 0x22797469
 .word 0x00000000
-L44:
+L30:
 .word 0x00000030
 .word 0x00000000
 .word 0x00000000
 .word 0x00000000
-L45:
+L31:
 .word 0x302d2422
 .word 0x00000022
 .word 0x00000000
 .word 0x00000000
-L46:
+L32:
 .word 0x31303030
 .word 0x33303230
 .word 0x35303430
@@ -448,7 +481,7 @@ L46:
 .word 0x35393439
 .word 0x37393639
 .float 0.0001766392
-L47:
+L33:
 .word 0x5a718dd4
 .word 0x4f0cedc9
 .word 0x9aa0d1b5

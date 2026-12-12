@@ -7,7 +7,7 @@
 <ilk-note>encode: an arena in, React Flight's rows out (law: ../../laws/encode.ilk.lean, encode; the arena: ../../README.md).</ilk-note>
 <ilk-note>x0 = the arena, x1 = its length, x2 = out, x3 = out's capacity. Returns x0 = the bytes written, or -1 when the arena</ilk-note>
 <ilk-note>is not one a well-formed arena could be (bad header or sizes, a tag above 8, a string outside the heap, nesting</ilk-note>
-<ilk-note>over 64, nodes left over or missing), or -2 when the capacity is below bound(arena). For a well-formed arena with</ilk-note>
+<ilk-note>over 64, nodes left over or missing), or -2 when the capacity is below bound(arena) + 64 (room for the cells' 16-byte stores). For a well-formed arena with</ilk-note>
 <ilk-note>enough capacity the bytes are encode(arena). For any input: reads stay in the arena, writes in out[0 .. bound).</ilk-note>
 <ilk-note>Three passes over the 16-byte nodes: A the bound and every string's slice; B the text rows; C row 0, with a stack</ilk-note>
 <ilk-note>of open containers (the top in x27: values left in bits 0-31, nothing written yet in bit 32, array in bit 33; the</ilk-note>
@@ -76,6 +76,7 @@ add x10, x10, x15, lsl #1
 add x10, x10, #32
 b L1
 L3:
+add x10, x10, #64
 cmp x10, x3
 b.hi L38
 <ilk-note>pass B: the text rows, id:T&lt;len hex&gt;,&lt;bytes&gt;</ilk-note>
@@ -94,7 +95,7 @@ b.cc L4
 add x0, x19, x28
 mov x1, x27
 adr x30, L5
-b L108
+b L94
 L5:
 cbz x0, L4
 add x24, x24, #1
@@ -218,7 +219,7 @@ mov x1, x28
 mov x2, x22
 mov x3, #0
 adr x30, L22
-b L94
+b L80
 L22:
 add x22, x22, x0
 mov w11, #58
@@ -231,7 +232,7 @@ add x0, x19, x10
 mov x1, x28
 str x10, [sp, #88]
 adr x30, L24
-b L108
+b L94
 L24:
 ldr x10, [sp, #88]
 cbz x0, L26
@@ -258,7 +259,7 @@ cmp w11, #36
 cset x3, eq
 L27:
 adr x30, L28
-b L94
+b L80
 L28:
 add x22, x22, x0
 b L34
@@ -354,51 +355,59 @@ lsr x2, x0, #52
 and x2, x2, #0x7ff
 and x3, x0, #0xfffffffffffff
 cmp x2, #2047
-b.eq L84
+b.eq L69
 lsl x4, x0, #1
-cbz x4, L85
+cbz x4, L70
 tbz x0, #63, L47
 mov w4, #45
 strb w4, [x1], #1
 L47:
-cbz x2, L48
+adr x16, L72
+sub x5, x2, #1023
+cmp x5, #52
+b.hi L48
+orr x3, x3, #0x10000000000000
+mov x6, #52
+sub x6, x6, x5
+lsr x7, x3, x6
+lsl x8, x7, x6
+cmp x8, x3
+b.ne L48
+mov x2, x7
+mov x8, #0
+b L56
+L48:
+cbz x2, L49
 orr x3, x3, #0x10000000000000
 sub x2, x2, #1075
-b L49
-L48:
-mov x2, #-1074
+b L50
 L49:
+mov x2, #-1074
+L50:
 and x4, x3, #0x1
 lsl x5, x3, #2
 add x6, x5, #2
-mov x9, #34043
-movk x9, #8346, lsl #16
-movk x9, #154, lsl #32
+ldp x9, x10, [x16]
 mul x8, x2, x9
-mov x10, #0x10000000000000
-cmp x3, x10
-b.ne L50
-add x10, x2, #1074
-cbz x10, L50
+mov x11, #0x10000000000000
+cmp x3, x11
+b.ne L51
+add x11, x2, #1074
+cbz x11, L51
 sub x7, x5, #1
-mov x10, #22393
-movk x10, #63480, lsl #16
-movk x10, #63, lsl #32
 sub x8, x8, x10
-b L51
-L50:
-sub x7, x5, #2
+b L52
 L51:
+sub x7, x5, #2
+L52:
 asr x8, x8, #41
+ldr x11, [x16, #16]
 neg x10, x8
-mov x11, #19405
-movk x11, #39544, lsl #16
-movk x11, #212, lsl #32
 mul x10, x10, x11
 asr x10, x10, #38
 add x10, x10, x2
 add x10, x10, #2
-adr x11, L93
+adr x11, L79
 add x12, x8, #324
 add x11, x11, x12, lsl #4
 ldp x12, x13, [x11]
@@ -406,25 +415,25 @@ lsl x5, x5, x10
 lsl x6, x6, x10
 lsl x7, x7, x10
 .inst 0x9bc57dae
-mul x16, x12, x5
+mul x10, x12, x5
 .inst 0x9bc57d91
-add x14, x14, x16, lsr #1
+add x14, x14, x10, lsr #1
 add x9, x17, x14, lsr #63
 tst x14, #0x7fffffffffffffff
 cset x14, ne
 orr x9, x9, x14
 .inst 0x9bc77dae
-mul x16, x12, x7
+mul x10, x12, x7
 .inst 0x9bc77d91
-add x14, x14, x16, lsr #1
+add x14, x14, x10, lsr #1
 add x7, x17, x14, lsr #63
 tst x14, #0x7fffffffffffffff
 cset x14, ne
 orr x7, x7, x14
 .inst 0x9bc67dae
-mul x16, x12, x6
+mul x10, x12, x6
 .inst 0x9bc67d91
-add x14, x14, x16, lsr #1
+add x14, x14, x10, lsr #1
 add x6, x17, x14, lsr #63
 tst x14, #0x7fffffffffffffff
 cset x14, ne
@@ -433,10 +442,12 @@ lsr x2, x9, #2
 add x7, x7, x4
 sub x6, x6, x4
 cmp x2, #10
-b.cc L52
-mov x10, #10
-udiv x11, x2, x10
-mul x11, x11, x10
+b.cc L53
+ldr x10, [x16, #24]
+.inst 0x9bca7c4b
+lsr x11, x11, #3
+add x11, x11, x11, lsl #2
+lsl x11, x11, #1
 add x12, x11, #10
 lsl x13, x11, #2
 cmp x7, x13
@@ -445,11 +456,11 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L52
+b.eq L53
 cmp x13, #0
 csel x2, x11, x12, ne
-b L55
-L52:
+b L56
+L53:
 add x12, x2, #1
 lsl x13, x2, #2
 cmp x7, x13
@@ -458,37 +469,38 @@ lsl x14, x12, #2
 cmp x14, x6
 cset x14, ls
 cmp x13, x14
-b.eq L53
+b.eq L54
 cmp x13, #0
 csel x2, x2, x12, ne
-b L55
-L53:
+b L56
+L54:
 add x13, x2, x12
 sub x13, x9, x13, lsl #1
 cmp x13, #0
-b.lt L55
-b.gt L54
-tbz w2, #0, L55
-L54:
-mov x2, x12
+b.lt L56
+b.gt L55
+tbz w2, #0, L56
 L55:
-sub sp, sp, #32
-mov x9, #0x6fc10000
-movk x9, #34546, lsl #32
-movk x9, #35, lsl #48
-udiv x10, x2, x9
-msub x11, x10, x9, x2
+mov x2, x12
+L56:
+sub sp, sp, #64
+ldp x9, x10, [x16, #32]
+.inst 0x9bc97c4b
+lsr x11, x11, #53
+ldr x9, [x16, #48]
+msub x12, x11, x9, x2
+.inst 0x9bca7d8d
+lsr x13, x13, #26
 mov x9, #57600
 movk x9, #1525, lsl #16
-udiv x12, x11, x9
-msub x13, x12, x9, x11
-add w10, w10, #48
-strb w10, [sp]
-adr x14, L92
+msub x14, x13, x9, x12
+add w11, w11, #48
+strb w11, [sp]
+adr x17, L78
 add x3, sp, #1
-mov x11, x12
-mov x16, #2
-L56:
+mov x11, x13
+mov x12, #2
+L57:
 mov x4, #47291
 movk x4, #1677, lsl #16
 mul x4, x11, x4
@@ -500,214 +512,225 @@ mov x9, #100
 mul x7, x4, x6
 lsr x7, x7, #19
 msub x10, x7, x9, x4
-add x7, x14, x7, lsl #1
-ldrh w7, [x7]
-strh w7, [x3]
-add x10, x14, x10, lsl #1
-ldrh w10, [x10]
-strh w10, [x3, #2]
+add x7, x17, x7, lsl #1
+ldrh w13, [x7]
+strh w13, [x3]
+add x10, x17, x10, lsl #1
+ldrh w13, [x10]
+strh w13, [x3, #2]
 mul x7, x5, x6
 lsr x7, x7, #19
 msub x10, x7, x9, x5
-add x7, x14, x7, lsl #1
-ldrh w7, [x7]
-strh w7, [x3, #4]
-add x10, x14, x10, lsl #1
-ldrh w10, [x10]
-strh w10, [x3, #6]
+add x7, x17, x7, lsl #1
+ldrh w13, [x7]
+strh w13, [x3, #4]
+add x10, x17, x10, lsl #1
+ldrh w13, [x10]
+strh w13, [x3, #6]
 add x3, x3, #8
-mov x11, x13
-sub x16, x16, #1
-cbnz x16, L56
-mov x3, sp
-L57:
-ldrb w9, [x3]
-cmp w9, #48
+mov x11, x14
+sub x12, x12, #1
+cbnz x12, L57
+movi v16.16b, #48
+add x3, sp, #1
+ld1 {v0.16b}, [x3]
+cmeq v1.16b, v0.16b, v16.16b
+cmeq v1.16b, v1.16b, #0
+.inst 0x0f0c8421
+.inst 0x9e660029
+ldrb w10, [sp]
+mov x3, #0
+cmp w10, #48
 b.ne L58
+.inst 0xdac00123
+.inst 0xdac01063
+lsr x3, x3, #2
 add x3, x3, #1
-b L57
 L58:
-add x4, sp, #16
+mov x4, #0
+cbz x9, L59
+.inst 0xdac01124
+mov x10, #63
+sub x4, x10, x4
+lsr x4, x4, #2
+add x4, x4, #1
 L59:
-ldrb w9, [x4]
-cmp w9, #48
-b.ne L60
-sub x4, x4, #1
-b L59
-L60:
 sub x4, x4, x3
 add x4, x4, #1
-mov x9, sp
-sub x9, x3, x9
 add x5, x8, #17
-sub x5, x5, x9
+sub x5, x5, x3
+add x3, sp, x3
 cmp x5, #21
-b.gt L74
+b.gt L62
 cmp x5, x4
-b.lt L64
-mov x6, x4
-L61:
-cbz x6, L62
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L61
-L62:
-sub x6, x5, x4
-mov w9, #48
-L63:
-cbz x6, L83
-strb w9, [x1], #1
-sub x6, x6, #1
-b L63
-L64:
+b.lt L60
+ld1 {v0.16b}, [x3]
+add x6, x3, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x6, x1, x4
+st1 {v16.16b}, [x6]
+add x6, x6, #16
+st1 {v16.16b}, [x6]
+add x1, x1, x5
+b L68
+L60:
 cmp x5, #0
-b.le L69
-mov x6, x5
-L65:
-cbz x6, L66
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L65
-L66:
+b.le L61
+ld1 {v0.16b}, [x3]
+add x6, x3, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x6, x3, x5
+ld1 {v0.16b}, [x6]
+add x6, x6, #16
+ld1 {v1.16b}, [x6]
+add x6, x1, x5
 mov w9, #46
-strb w9, [x1], #1
-sub x6, x4, x5
-L67:
-cbz x6, L68
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L67
-L68:
-b L83
-L69:
+strb w9, [x6], #1
+st1 {v0.16b}, [x6]
+add x6, x6, #16
+st1 {v1.16b}, [x6]
+add x1, x1, x4
+add x1, x1, #1
+b L68
+L61:
 add x6, x5, #6
 cmp x6, #0
-b.le L74
-mov w9, #48
-strb w9, [x1], #1
+b.le L62
+st1 {v16.16b}, [x1]
 mov w9, #46
+strb w9, [x1, #1]
+sub x6, x1, x5
+add x6, x6, #2
+ld1 {v0.16b}, [x3]
+add x7, x3, #16
+ld1 {v1.16b}, [x7]
+st1 {v0.16b}, [x6]
+add x6, x6, #16
+st1 {v1.16b}, [x6]
+sub x1, x1, x5
+add x1, x1, #2
+add x1, x1, x4
+b L68
+L62:
+ldrb w9, [x3]
 strb w9, [x1], #1
-neg x6, x5
-mov w9, #48
-L70:
-cbz x6, L71
-strb w9, [x1], #1
-sub x6, x6, #1
-b L70
-L71:
-mov x6, x4
-L72:
-cbz x6, L73
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L72
-L73:
-b L83
-L74:
-mov x6, #1
-L75:
-cbz x6, L76
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L75
-L76:
 cmp x4, #1
-b.eq L78
+b.eq L63
 mov w9, #46
 strb w9, [x1], #1
-sub x6, x4, #1
-L77:
-cbz x6, L78
-ldrb w9, [x3], #1
-strb w9, [x1], #1
-sub x6, x6, #1
-b L77
-L78:
+add x6, x3, #1
+ld1 {v0.16b}, [x6]
+add x6, x6, #16
+ld1 {v1.16b}, [x6]
+st1 {v0.16b}, [x1]
+add x6, x1, #16
+st1 {v1.16b}, [x6]
+add x1, x1, x4
+sub x1, x1, #1
+L63:
 mov w9, #101
 strb w9, [x1], #1
 sub x5, x5, #1
 mov w9, #43
-tbz x5, #63, L79
+tbz x5, #63, L64
 mov w9, #45
 neg x5, x5
-L79:
+L64:
 strb w9, [x1], #1
 cmp x5, #100
-b.cc L80
+b.cc L65
 mov x9, #100
 udiv x10, x5, x9
 msub x5, x10, x9, x5
 add w10, w10, #48
 strb w10, [x1], #1
-b L81
-L80:
+b L66
+L65:
 cmp x5, #10
-b.cc L82
-L81:
-add x10, x14, x5, lsl #1
+b.cc L67
+L66:
+add x10, x17, x5, lsl #1
 ldrh w10, [x10]
 strh w10, [x1]
 add x1, x1, #2
-b L83
-L82:
+b L68
+L67:
 add w10, w5, #48
 strb w10, [x1], #1
-L83:
-add sp, sp, #32
+L68:
+add sp, sp, #64
 sub x0, x1, x15
 ret
-L84:
-adr x9, L87
+L69:
+adr x9, L73
 mov x10, #6
-cbnz x3, L86
-adr x9, L88
+cbnz x3, L71
+adr x9, L74
 mov x10, #11
-tbz x0, #63, L86
-adr x9, L89
+tbz x0, #63, L71
+adr x9, L75
 mov x10, #12
-b L86
-L85:
-adr x9, L90
+b L71
+L70:
+adr x9, L76
 mov x10, #1
-tbz x0, #63, L86
-adr x9, L91
+tbz x0, #63, L71
+adr x9, L77
 mov x10, #5
-L86:
+L71:
 ldp x11, x12, [x9]
 stp x11, x12, [x1]
 mov x0, x10
 ret
-L87:
+L72:
+.word 0x209a84fb
+.word 0x0000009a
+.word 0xf7f85779
+.word 0x0000003f
+.word 0x9a784bcd
+.word 0x000000d4
+.float -107374184
+.word 0xcccccccc
+.float -823.52124
+.word 0xe69594be
+.word 0x8461cefd
+.word 0xabcc7711
+.word 0x6fc10000
+.word 0x002386f2
+.word 0x00000000
+.word 0x00000000
+L73:
 .word 0x614e2422
 .word 0x0000224e
 .word 0x00000000
 .word 0x00000000
-L88:
+L74:
 .word 0x6e492422
 .word 0x696e6966
 .word 0x00227974
 .word 0x00000000
-L89:
+L75:
 .float 709186.1
 .word 0x6e69666e
 .word 0x22797469
 .word 0x00000000
-L90:
+L76:
 .word 0x00000030
 .word 0x00000000
 .word 0x00000000
 .word 0x00000000
-L91:
+L77:
 .word 0x302d2422
 .word 0x00000022
 .word 0x00000000
 .word 0x00000000
-L92:
+L78:
 .word 0x31303030
 .word 0x33303230
 .word 0x35303430
@@ -758,7 +781,7 @@ L92:
 .word 0x35393439
 .word 0x37393639
 .float 0.0001766392
-L93:
+L79:
 .word 0x5a718dd4
 .word 0x4f0cedc9
 .word 0x9aa0d1b5
@@ -3228,15 +3251,15 @@ L93:
 .word 0x04eec3df
 .float 1024930.44
 </ilk-gen>
-L94:
+L80:
 <ilk-gen use="cell" src="quote.ilk.a64.htm">
 mov x9, x2
 mov w5, #34
 strb w5, [x2], #1
-cbz x3, L95
+cbz x3, L81
 mov w5, #36
 strb w5, [x2], #1
-L95:
+L81:
 add x4, x0, x1
 mov w5, #34
 dup v16.16b, w5
@@ -3246,10 +3269,10 @@ mov w5, #237
 dup v18.16b, w5
 mov w5, #224
 dup v19.16b, w5
-L96:
+L82:
 sub x5, x4, x0
 cmp x5, #16
-b.cc L98
+b.cc L84
 ld1 {v0.16b}, [x0]
 st1 {v0.16b}, [x2]
 cmeq v1.16b, v0.16b, v16.16b
@@ -3262,79 +3285,79 @@ cmeq v3.16b, v3.16b, #0
 orr v1.16b, v1.16b, v3.16b
 .inst 0x0f0c8421
 .inst 0x9e660026
-cbnz x6, L97
+cbnz x6, L83
 add x0, x0, #16
 add x2, x2, #16
-b L96
-L97:
+b L82
+L83:
 .inst 0xdac000c6
 .inst 0xdac010c6
 lsr x6, x6, #2
 add x0, x0, x6
 add x2, x2, x6
-b L99
-L98:
-cbz x5, L105
+b L85
+L84:
+cbz x5, L91
 ldrb w6, [x0]
 cmp w6, #32
-b.cc L99
+b.cc L85
 cmp w6, #34
-b.eq L99
+b.eq L85
 cmp w6, #92
-b.eq L99
+b.eq L85
 cmp w6, #237
-b.eq L99
+b.eq L85
 strb w6, [x2], #1
 add x0, x0, #1
-b L96
-L99:
+b L82
+L85:
 ldrb w6, [x0]
 cmp w6, #237
-b.eq L102
+b.eq L88
 mov w7, #92
 strb w7, [x2], #1
 add x0, x0, #1
 cmp w6, #34
-b.eq L100
+b.eq L86
 cmp w6, #92
-b.eq L100
-adr x7, L106
+b.eq L86
+adr x7, L92
 ldrb w8, [x7, x6]
-cbz w8, L101
+cbz w8, L87
 strb w8, [x2], #1
-b L96
-L100:
+b L82
+L86:
 strb w6, [x2], #1
-b L96
-L101:
+b L82
+L87:
 mov w7, #117
 strb w7, [x2], #1
 mov w7, #48
 strb w7, [x2], #1
 strb w7, [x2], #1
-adr x7, L107
+adr x7, L93
 lsr w8, w6, #4
 ldrb w8, [x7, x8]
 strb w8, [x2], #1
 and w8, w6, #0xf
 ldrb w8, [x7, x8]
 strb w8, [x2], #1
-b L96
-L102:
+b L82
+L88:
 sub x5, x4, x0
 cmp x5, #3
-b.cc L104
+b.cc L90
 ldrb w7, [x0, #1]
 ldrb w8, [x0, #2]
 cmp w7, #160
-b.cc L103
+b.cc L89
 mov w5, #92
 strb w5, [x2], #1
 mov w5, #117
 strb w5, [x2], #1
 mov w5, #100
 strb w5, [x2], #1
-adr x5, L107
+adr x5, L93
 lsr w6, w7, #2
 and w6, w6, #0xf
 ldrb w6, [x5, x6]
@@ -3350,23 +3373,23 @@ and w6, w8, #0xf
 ldrb w6, [x5, x6]
 strb w6, [x2], #1
 add x0, x0, #3
-b L96
-L103:
+b L82
+L89:
 strb w6, [x2], #1
 strb w7, [x2], #1
 strb w8, [x2], #1
 add x0, x0, #3
-b L96
-L104:
+b L82
+L90:
 strb w6, [x2], #1
 add x0, x0, #1
-b L96
-L105:
+b L82
+L91:
 mov w5, #34
 strb w5, [x2], #1
 sub x0, x2, x9
 ret
-L106:
+L92:
 .word 0x00000000
 .word 0x00000000
 .word 0x006e7462
@@ -3375,57 +3398,57 @@ L106:
 .word 0x00000000
 .word 0x00000000
 .word 0x00000000
-L107:
+L93:
 .word 0x33323130
 .word 0x37363534
 .word 0x62613938
 .word 0x66656463
 </ilk-gen>
-L108:
+L94:
 <ilk-gen use="cell" src="textrow.ilk.a64.htm">
 cmp x1, #1024
-b.cc L121
+b.cc L107
 add x4, x0, x1
 mov x5, x0
 mov w6, #237
 dup v16.16b, w6
-L109:
+L95:
 sub x7, x4, x5
 cmp x7, #16
-b.cc L111
+b.cc L97
 ld1 {v0.16b}, [x5]
 cmeq v1.16b, v0.16b, v16.16b
 .inst 0x0f0c8421
 .inst 0x9e660028
-cbnz x8, L110
+cbnz x8, L96
 add x5, x5, #16
-b L109
-L110:
+b L95
+L96:
 .inst 0xdac00108
 .inst 0xdac01108
 lsr x8, x8, #2
 add x5, x5, x8
-b L112
-L111:
-cbz x7, L113
+b L98
+L97:
+cbz x7, L99
 ldrb w8, [x5]
 cmp w8, #237
-b.eq L112
+b.eq L98
 add x5, x5, #1
-b L109
-L112:
+b L95
+L98:
 add x5, x5, #1
 cmp x5, x4
-b.cs L113
+b.cs L99
 ldrb w8, [x5]
 and w8, w8, #0xe0
 cmp w8, #160
-b.eq L121
-b L109
-L113:
+b.eq L107
+b L95
+L99:
 mov x6, #3072
 cmp x1, x6
-b.cs L120
+b.cs L106
 movi v6.16b, #0
 movi v7.16b, #0
 mov w6, #192
@@ -3436,10 +3459,10 @@ mov w6, #240
 dup v19.16b, w6
 mov x5, x0
 mov x9, #0
-L114:
+L100:
 sub x7, x4, x5
 cmp x7, #16
-b.cc L115
+b.cc L101
 ld1 {v0.16b}, [x5]
 and v1.16b, v0.16b, v17.16b
 cmeq v1.16b, v1.16b, v18.16b
@@ -3448,30 +3471,30 @@ and v2.16b, v0.16b, v19.16b
 cmeq v2.16b, v2.16b, v19.16b
 sub v7.16b, v7.16b, v2.16b
 add x5, x5, #16
-b L114
-L115:
-cbz x7, L118
+b L100
+L101:
+cbz x7, L104
 ldrb w8, [x5]
 and w6, w8, #0xc0
 cmp w6, #128
-b.ne L116
+b.ne L102
 sub x9, x9, #1
-L116:
+L102:
 and w6, w8, #0xf0
 cmp w6, #240
-b.ne L117
+b.ne L103
 add x9, x9, #1
-L117:
+L103:
 add x5, x5, #1
 sub x7, x7, #1
-b L115
-L118:
+b L101
+L104:
 sub sp, sp, #32
 st1 {v6.16b}, [sp]
 mov x5, #0
 add x7, sp, #16
 st1 {v7.16b}, [x7]
-L119:
+L105:
 ldrb w6, [sp, x5]
 sub x9, x9, x6
 add x7, sp, #16
@@ -3479,15 +3502,15 @@ ldrb w6, [x7, x5]
 add x9, x9, x6
 add x5, x5, #1
 cmp x5, #16
-b.cc L119
+b.cc L105
 add sp, sp, #32
 add x9, x9, x1
 cmp x9, #1024
-b.cc L121
-L120:
+b.cc L107
+L106:
 mov x0, #1
 ret
-L121:
+L107:
 mov x0, #0
 ret
 </ilk-gen>
