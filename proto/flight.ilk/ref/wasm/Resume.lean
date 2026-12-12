@@ -522,4 +522,65 @@ theorem fullPiece (mem : Mem) (k : Key) (tableOk : holds mem 288 litTable) :
       simp only [newline, writeBytes, ite_eq_right outside]
       refine Eq.trans (head j lt) (content.1 ⟨j,lt⟩).symm
 
+-- Each entry predicts a nonempty next result, including its entire post-state
+-- and write log. Read the bytes before handing the buffer back. The remaining
+-- list length decreases on every positive return; [] requires an actual zero.
+abbrev Entry := Nat × Word × State × List Store × IlkLean.Linux.Bytes
+
+def trace (machine : Module) : State → List Entry → IlkLean.Linux.Bytes → Prop
+  | s, [], bs =>
+    bs = [] ∧ invoke machine 5 [] s 17 = done (clean s) 0 []
+  | s, (fuel,n,t,log,part) :: rest, bs =>
+    0 < n.toNat ∧ invoke machine 5 [] s fuel = done t n log ∧
+    invoke machine 2 [] (returned t n) 2 = done t base [] ∧
+    piece t.mem n part ∧
+    ∃ tail, bs = part ++ tail ∧ trace machine (returned t base) rest tail
+
+def schedule (mem : Mem) (chunk : Word) (k : Key) : List Entry :=
+  if (count k).toNat < chunk.toNat then
+    [(184, count k + 1, state (newline (scalarMem mem k) (base + count k)) chunk 2 1,
+      scalarLog k ++ [⟨(base + count k).toNat,1⟩], headBytes k ++ [10])]
+  else
+    [(184, count k, state (scalarMem mem k) chunk 1 1, scalarLog k, headBytes k),
+     (33, 1, state (newline (scalarMem mem k) base) chunk 2 1, [⟨base.toNat,1⟩], [10])]
+
+theorem collect (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key)
+    (tableOk : holds mem 288 litTable) (pos : 0 < chunk.toNat) :
+    trace (code m d) (returned (state (input mem k) chunk 0 0) 0)
+      (schedule mem chunk k) (Flight.encode (arena k)) := by
+  have bytes : Flight.encode (arena k) = headBytes k ++ [10] := (canonical k).2.2.2
+  have firstRun := firstCall m d mem chunk k tableOk pos
+  have nonempty : 0 < (count k).toNat ∧ 0 < (count k + 1).toNat := by
+    cases k with
+    | mk x y => cases x <;> cases y <;> decide +kernel
+  cases Decidable.em ((count k).toNat < chunk.toNat) with
+  | inl more =>
+    simp only [ite_eq_left more] at firstRun
+    simp only [schedule, ite_eq_left more, trace]
+    refine ⟨nonempty.2, firstRun, out m d _ chunk 2 1, fullPiece mem k tableOk,
+      [], ?_, rfl, exhausted m d _ chunk⟩
+    simp only [List.append_nil, bytes]
+  | inr yieldNow =>
+    simp only [ite_eq_right yieldNow] at firstRun
+    simp only [schedule, ite_eq_right yieldNow, trace]
+    refine ⟨nonempty.1, firstRun, out m d _ chunk 1 1, headPiece mem k tableOk,
+      [10], bytes, by decide +kernel, resumed m d _ chunk, out m d _ chunk 2 1,
+      tailPiece _, [], rfl, rfl, exhausted m d _ chunk⟩
+
+-- The host writes just the arena into prepare's returned memory. Invocations
+-- reset the operand stack and frames, retaining globals, memory and page count.
+def upload (s : State) (k : Key) := { s with mem := input s.mem k }
+
+theorem stream (m : Module) (d : Func) (mem : Mem) (chunk : Word) (k : Key)
+    (tableOk : holds mem 288 litTable) :
+    Flight.WellFormed (arena k) ∧
+    invoke (actual m d) 0 [.i32 32] (fresh mem) 58 = done (setup mem 3 cap) 65536 [] ∧
+    invoke (actual m d) 1 [.i32 chunk] (upload (returned (setup mem 3 cap) 65536) k) 58 =
+      done (state (input mem k) (normalized chunk) 0 0) 0 [] ∧
+    trace (actual m d) (returned (state (input mem k) (normalized chunk) 0 0) 0)
+      (schedule mem (normalized chunk) k) (Flight.encode (arena k)) := by
+  simp only [binding]
+  refine ⟨(canonical k).1, prepare m d mem, start m d mem k chunk,
+    collect m d mem (normalized chunk) k tableOk (positive chunk)⟩
+
 end Resume
