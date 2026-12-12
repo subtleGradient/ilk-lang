@@ -123,4 +123,18 @@ T0 (recipe, scalars, events, structure tables) for every run, kept on tosh under
 
 ## 7. Amendments
 
-None yet.
+The frozen text above has sha256 `f97b45ae…` (commit `50812bd`). Each amendment says what had been seen.
+
+### A1 (2026-12-11), run 1 only, before any counted bench run
+
+**Seen:** three smoke runs of `alt/sg_bench.py` on tosh, labelled `smoke`, not kept:
+- SG, A = 2, seed 0, N = 8192, dt = 0.02, T = 100 in the periodic box as frozen: a dense gas of 145 kinks and 145 antikinks at the end, no kink isolated by 15, none quiet; energy drift −5.5e-5.
+- Then with the design below, T = 400: SG and B2 at A = 2, seed 0 (113 kink measurements, rest energy 7.98, width × γ 0.997, free speeds ≤ 0.28; breather period ratio 1.003); B1 (medium dissipation 0.84 of H0); SG at A = 8 (no quiet kink measured).
+
+**Why:** SG kinks pass through one another, so a periodic gas never thins; radiation never leaves a periodic box, so no kink is ever quiet. Verlet's energy error at these steps is O(dt²) and of order 1e-5, so a 1e-6 book mark measures the scheme, not the medium.
+
+**Changes:**
+1. **Start:** the G1 field (as frozen) multiplied by a window of half-width 50 with tanh edges of width 5, at the centre of the box; vacuum elsewhere. Net winding still 0.
+2. **Sponge:** damping η_s(x) = 0.5 · ((40 − d)/40)² within d < 40 of the box ends, so radiation, and anything else, that reaches them leaves. Kinks and breathers are measured only within 145 of the centre.
+3. **RR1 energy mark,** for every run: the books (H + medium dissipation + sponge absorption − H0)/H0 within 1e-3; the **medium's own dissipation** (the uniform η term, not the sponge) below 1e-6 of H0; species rest-energy trend as frozen. B1 is expected to fail the second.
+4. **RR5 at 0.6c and 0.9c in the bench:** the push of §4.1 may populate these bins, with t_p ∈ {40, 100} (∫F ≈ 1 and 2.5, momentum 2π∫F), A ∈ {0.5, 1}, seeds 0–3, every medium and grid. A bench razor is validated if the instrument returns the known answer on SG at two grids and two steps and catches its broken medium, whatever accelerated the kink. **This applies to the bench only:** on a candidate medium, RR5 bins are filled only by free speeds from evidence runs.
