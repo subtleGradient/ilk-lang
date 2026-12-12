@@ -25,4 +25,8 @@ Source at `02617fb`: [preprint](../repos/asymmetric-tensor/AsymmetricTensor/Asym
 
 [STRICT-CROSS.md](../proto/amtflow/STRICT-CROSS.md) records `strict-2` campaign and elastic boundary checks, checkpoint and report gates, P1/P3/P4 evidence holds, historical scope and fresh-seed requirements. Cake CPU: 186 Torch cases passed, including all seven draft columns. The draft has no C99 implementation. The N24 M2b probe stopped unresolved at initialization with its input preserved. No interface-opening law follows from the source comparisons above.
 
-**Still in progress:** `strict-2` accelerated parity and provenance are unverified; those runs cannot score. The CUDA/Metal receipts cover `strict-1` only. See [shatter strict](task-shatter-strict.md) for the separate shatter/native verification and [surface controls](task-shatter-surface1d.md) for G1, `lrun` and flux-loss evidence.
+## Evidence: strict-2 accelerator parity (2026-12-12)
+
+[Bounded M3e probe and receipts](../proto/amtflow/STRICT-CROSS.md#strict-2-accelerator-parity) at `0edefcf`: CUDA eager and its explicit eager fallback, MPS eager and MPS compiled each passed 33/33 frames against matched CPU32/64 and 14/14 boundary checks against CPU32. Fixed CUDA scalar division admitting the first float beyond the wall; pre-fix CUDA resumes are rejected. Compiled CUDA is unsupported on the GTX 1080 (6.1 < 7.0). Cake CPU passed 20/20 cross-path tests. Accelerated campaign scoring remains gated; no campaign was run.
+
+**Cross-lane scope:** [shatter strict](task-shatter-strict.md) and [surface controls](task-shatter-surface1d.md) record their own verification. The [gate register §4](../proto/amtflow/STRICT-GATES.md#4-the-current-3d-runner-reaches-no-regularized-fallback) identifies later MEET diagnostics outside its 30-check receipt. Leave those to the shatter owner before closing the cross-lane audit.

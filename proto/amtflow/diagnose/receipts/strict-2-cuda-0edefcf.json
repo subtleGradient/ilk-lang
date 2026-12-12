@@ -1,0 +1,275 @@
+{
+  "scope": "diagnostic only",
+  "identity": "strict-2",
+  "requested": "cuda",
+  "host": "tosh",
+  "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+  "torch": "2.7.1+cu126",
+  "python": "3.12.16",
+  "timestamp": "2026-12-12T16:33:22-0500",
+  "commit": "0edefcfb8b94827a1a3ce54531c527990506e9c5",
+  "sources": {
+    "solver.py": "044aab54214593da78e23f3a97023326924761fd764097d01e2d6960e02e6e9b",
+    "strict.py": "13ceaf31d61748f39fd76fbeba0478d7cdecdc8780e8616d9dcfc14188bfce14",
+    "terms.py": "f4bde8026cff4f17703a707a3ab4c9f21e44920f5b32e4616818ec8658e25c3e",
+    "measure.py": "0bfde83eddc6535ab0270ac7b6fb2603fe39a888c7af98762810a7b0dec906e5",
+    "nucleon.py": "20bc692e2b720ccbedac80502b2aca0cc56acfe5550347b455e27bdc36846471",
+    "elastic/m3e.py": "9a991b3d557f9a49199ce2b1ab63ce1628c0f4686c9ed2c6826aea88e9f6e43b",
+    "elastic/ve.py": "430d867d95cebde9590b78b46b516bc2b54350b1fa217e0124574de20c499374",
+    "fast/fused.py": "13305ce2fa36a32b24617c4bfecacbf6e96e9489a38513f7806e577f8db09110",
+    "run.py": "7bdff113bb7b818b75f2226fd2d97c9c689eb2528fc7f7ebdf32efe5e2917ebf",
+    "alt/gpuslot.py": "f48d7ba1fd12efbeff2f01d1fb43f795e0a6b2f2ce5c45ad0e5c783b39f6903f",
+    "diagnose/strict_parity.py": "9d7c1d62ac5f2e91b998a76141e9db93d95d4b711e7eee97c1926512c035c85d"
+  },
+  "recipe": {
+    "ic": "Taylor-Green exact complex64",
+    "N": 16,
+    "steps": 32,
+    "dt": 0.015625,
+    "limits_abs": {
+      "velocity": 2e-06,
+      "root_delta": 2e-06,
+      "kinetic": 2e-06,
+      "elastic": 2e-08,
+      "dissipated": 2e-08,
+      "filter_loss": 2e-08,
+      "stress_max": 2e-07,
+      "detC_min": 2e-05
+    },
+    "mu": 0.0072973525692838015,
+    "tr": 2.8179403253391313,
+    "accelerator_precision": "float32",
+    "numpy": "2.5.5",
+    "torch_threads": 1,
+    "mps_cpu_fallback": false
+  },
+  "lock": "amtflow-env/gpu.lock exclusive",
+  "device": "NVIDIA GeForce GTX 1080",
+  "capability": [
+    6,
+    1
+  ],
+  "cuda": "12.6",
+  "initial_sha256": "a8607e831bef4ac365c096854c792598e618fb98a1ed6807137540c59a7fb4d3",
+  "reference": {
+    "cpu32_vs_cpu64": {
+      "velocity": 2.2326817599892397e-08,
+      "root_delta": 6.395819446974871e-09,
+      "kinetic": 4.8629301183100715e-08,
+      "elastic": 7.746393468083951e-11,
+      "dissipated": 4.838397381584734e-11,
+      "filter_loss": 4.325379313792202e-11,
+      "stress_max": 1.95825424452456e-09,
+      "detC_min": 2.872546958077038e-07
+    },
+    "cpu32_boundaries": {
+      "rest_dt": 0.015625,
+      "stalled": {
+        "quantity": "dt",
+        "lane": [
+          0
+        ],
+        "value": "9.094947017729282e-13",
+        "t": 0.015625,
+        "step": 1
+      },
+      "filtered_sum": {
+        "quantity": "det(b)",
+        "cell_index": [
+          0,
+          0,
+          0
+        ],
+        "value": "0.0",
+        "t": 0.015625,
+        "step": 1
+      },
+      "invalid_midpoint": {
+        "quantity": "det(b)",
+        "cell_index": [
+          0,
+          0,
+          0
+        ],
+        "value": "-1.0",
+        "t": 0.0,
+        "step": 0
+      },
+      "singular": {
+        "quantity": "det(b)",
+        "cell_index": [
+          1,
+          2,
+          3
+        ],
+        "value": "0.0"
+      },
+      "negative_minor": {
+        "quantity": "minor2(b)",
+        "cell_index": [
+          1,
+          2,
+          3
+        ],
+        "value": "-1.0"
+      },
+      "nonfinite": {
+        "quantity": "b00",
+        "cell_index": [
+          1,
+          2,
+          3
+        ],
+        "value": "nan"
+      },
+      "lost_rotation_rank": {
+        "quantity": "det(tr(b)I-b)",
+        "cell_index": [
+          1,
+          2,
+          3
+        ],
+        "value": "0.0"
+      },
+      "M2a": [
+        0.5,
+        0.0001220703125,
+        0.0
+      ],
+      "M2a_first_beyond": {
+        "quantity": "alpha_s^2",
+        "cell_index": [
+          3
+        ],
+        "value": -1.1920928955078125e-07
+      },
+      "M2b": [
+        0.5,
+        0.0001220703125,
+        0.0
+      ],
+      "M2b_first_beyond": {
+        "quantity": "alpha_s^2",
+        "cell_index": [
+          3
+        ],
+        "value": -1.1920928955078125e-07
+      },
+      "undefined_chi": {
+        "quantity": "alpha_s^2",
+        "cell_index": [
+          0
+        ],
+        "value": "nan"
+      },
+      "bench_first_beyond": {
+        "quantity": "alpha_s^2",
+        "cell_index": [
+          1
+        ],
+        "value": "-1.1920928955078125e-07"
+      }
+    }
+  },
+  "tiers": {
+    "eager": {
+      "selected": "eager",
+      "samples": 33,
+      "vs_cpu32": {
+        "velocity": 2.7255970813655495e-09,
+        "root_delta": 1.490239753820788e-08,
+        "kinetic": 1.4901161193847656e-08,
+        "elastic": 1.250923571541676e-10,
+        "dissipated": 5.093170329928398e-11,
+        "filter_loss": 6.180523064161698e-11,
+        "stress_max": 3.725290298461914e-09,
+        "detC_min": 1.7881393432617188e-07
+      },
+      "vs_cpu64": {
+        "velocity": 2.2326826269528262e-08,
+        "root_delta": 1.3064066520906664e-08,
+        "kinetic": 4.543376340426786e-08,
+        "elastic": 1.711519781151874e-10,
+        "dissipated": 1.7538467721308834e-11,
+        "filter_loss": 3.295472953931598e-11,
+        "stress_max": 2.178909358496739e-09,
+        "detC_min": 2.872546958077038e-07
+      },
+      "matched_cpu32_boundaries": [
+        "rest_dt",
+        "stalled",
+        "filtered_sum",
+        "invalid_midpoint",
+        "singular",
+        "negative_minor",
+        "nonfinite",
+        "lost_rotation_rank",
+        "M2a",
+        "M2a_first_beyond",
+        "M2b",
+        "M2b_first_beyond",
+        "undefined_chi",
+        "bench_first_beyond"
+      ],
+      "status": "pass"
+    },
+    "compiled": {
+      "selected": "eager: NVIDIA GeForce GTX 1080 is compute capability 6.x, below Triton's 7.0",
+      "status": "unsupported",
+      "reason": "eager: NVIDIA GeForce GTX 1080 is compute capability 6.x, below Triton's 7.0",
+      "fallback": "eager"
+    },
+    "fallback": {
+      "selected": "eager",
+      "samples": 33,
+      "vs_cpu32": {
+        "velocity": 2.7255970813655495e-09,
+        "root_delta": 1.490239753820788e-08,
+        "kinetic": 1.4901161193847656e-08,
+        "elastic": 1.250923571541676e-10,
+        "dissipated": 5.093170329928398e-11,
+        "filter_loss": 6.180523064161698e-11,
+        "stress_max": 3.725290298461914e-09,
+        "detC_min": 1.7881393432617188e-07
+      },
+      "vs_cpu64": {
+        "velocity": 2.2326826269528262e-08,
+        "root_delta": 1.3064066520906664e-08,
+        "kinetic": 4.543376340426786e-08,
+        "elastic": 1.711519781151874e-10,
+        "dissipated": 1.7538467721308834e-11,
+        "filter_loss": 3.295472953931598e-11,
+        "stress_max": 2.178909358496739e-09,
+        "detC_min": 2.872546958077038e-07
+      },
+      "vs_device_eager": {
+        "velocity": 0.0,
+        "root_delta": 0.0,
+        "kinetic": 0.0,
+        "elastic": 0.0,
+        "dissipated": 0.0,
+        "filter_loss": 0.0,
+        "stress_max": 0.0,
+        "detC_min": 0.0
+      },
+      "matched_cpu32_boundaries": [
+        "rest_dt",
+        "stalled",
+        "filtered_sum",
+        "invalid_midpoint",
+        "singular",
+        "negative_minor",
+        "nonfinite",
+        "lost_rotation_rank",
+        "M2a",
+        "M2a_first_beyond",
+        "M2b",
+        "M2b_first_beyond",
+        "undefined_chi",
+        "bench_first_beyond"
+      ],
+      "status": "pass"
+    }
+  },
+  "status": "pass"
+}
