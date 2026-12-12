@@ -873,7 +873,7 @@ class Driver:
             self.log("cycle: " + (r.stdout.strip().splitlines() or ["(no output)"])[-1] + (f" ERR {r.stderr[-300:]}" if r.returncode else ""))
 
     def loop(self):
-        self.log(f"driver up (pid {os.getpid()}), caps {self.caps}, deadline {stamp(self.deadline) if self.deadline < 1e12 else "none"}")
+        self.log(f"driver up (pid {os.getpid()}), caps {self.caps}, deadline {stamp(self.deadline) if self.deadline < 1e12 else 'none'}")
         self.claim_external()
         self.adopt()
         idle_since = None
