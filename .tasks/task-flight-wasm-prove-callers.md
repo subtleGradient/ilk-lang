@@ -43,5 +43,18 @@ then composes these against the package laws and checks freshness and rejection 
   (40 `Flat`), only `propext` and `Quot.sound`. All four mutants rejected. Byte 1206 changes
   subtraction to addition; Node loses `]` after a yield at chunk 7; Lean rejects `Flat.subtract`.
   No new trusted semantics, axioms or ledger verdict.
-- Still in progress: derive PC 188 from exported entry for arrays, compose buffer reads into
-  `Flight.encode`, handle growth, deeper stacks and the remaining helpers above.
+
+### Exported flat array streams — 2026-12-12
+
+- From `80b688e`: `b77e5a7` reduces the draft law, `ba76a80` collects the checked walk across
+  chunk cuts, `ece3375` derives dispatch from `next` through pass 0, `fa8831d` proves alignment
+  and one-page growth, `c6a348f` connects upload and `start`, and `a3db1f9` bounds every host read
+  and checks the capacity boundary in Node.
+- [Flat.arrayStream](../proto/flight.ilk/ref/wasm/Array.lean): fresh canonical no-heap arrays,
+  0–4089 fixed literals in arbitrary order, every i32 chunk. The exported trace concatenates to
+  draft `Flight.encode` and ends in zero. See [domain, assumptions and fuel](../proto/flight.ilk/impl/wasm/README.md#checked-flat-array-streams).
+- [Full replay on tosh](../proto/flight.ilk/ref/results/wasm-lit.json): `wasm:ede65051cdc2c112`,
+  147 audited theorems, only `propext` and `Quot.sound`. All 20 array and 28 scalar Node cases
+  matched; leaf, address, saved-cursor and traversal mutants rejected. No trusted-base change.
+- Caller task remains in progress: larger layouts and growth during traversal, nested arrays
+  and objects, text rows, escaping, hex and numeric formatting. No general encoder label.

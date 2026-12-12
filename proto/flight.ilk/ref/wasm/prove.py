@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, the four canonical fixed-root streams and negative controls. See impl/wasm/README.md."""
+"""Replay $lit, fixed roots, flat-array streams and negative controls. See impl/wasm/README.md."""
 import argparse
 import json
 from pathlib import Path
@@ -237,6 +237,45 @@ def wrong_cursor(original):
                     "rejected": "Resume.yieldPath", "original_node_cases": len(cases)}
 
 
+def array_cases(original):
+    # Probe the real exports at both ends of the proved range. Include the
+    # largest possible row and a cut after every child at the same arena size.
+    cases = [[n, chunk] for n in (0, 1, 4, 4089) for chunk in (0, 4, 7, 8, 2**32 - 1)]
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      for (const [n, chunk] of JSON.parse(process.argv[1])) {
+        const {prepare, start, next, out, memory} = new WebAssembly.Instance(m).exports;
+        const size = 32 + 16*n;
+        const arena = prepare(size);
+        if (arena !== 65536 || memory.buffer.byteLength !== 3*65536) throw Error('prepare');
+        const v = new DataView(memory.buffer, arena, size);
+        v.setUint32(0, 0x31544c46, true);
+        v.setUint32(4, n+1, true);
+        v.setUint8(16, 5);
+        v.setUint32(20, n, true);
+        const items = [];
+        for (let j = 0; j < n; ++j) {
+          const tag = n === 4089 ? 7 : [0, 1, 2, 7][j%4];
+          v.setUint8(32 + 16*j, tag);
+          items.push(tag === 7 ? '$undefined' : [null, false, true][tag]);
+        }
+        if (start(chunk)) throw Error('start');
+        const pieces = [];
+        for (let i = 0; i < n+3; ++i) {
+          const len = next();
+          if (!len) break;
+          const addr = out();
+          if (addr !== 65632 + 16*n || memory.buffer.byteLength !== 3*65536) throw Error('out');
+          pieces.push(Buffer.from(memory.buffer, addr, len).toString());
+        }
+        if (pieces.length >= n+3 || pieces.join('') !== '0:' + JSON.stringify(items) + '\n')
+          throw Error(`array stream ${n}/${chunk}`);
+      }
+    """
+    subprocess.run(["node", "-e", probe, json.dumps(cases)], input=original, check=True)
+    return cases
+
+
 def wrong_count(original):
     source = LISTING.with_name("encode.wat").read_text()
     old = "(i32.sub (i32.load (local.get $top)) (i32.const 1))"
@@ -277,7 +316,7 @@ def wrong_count(original):
 
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-             HERE / "Flat.lean", PKG / "laws/_flight.ilk.lean",
+              HERE / "Flat.lean", HERE / "Array.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -300,6 +339,7 @@ def main():
     wrong, changed_byte = wrong_address(module)
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
+    arrays = array_cases(module)
     subset = subset_gate.load_subset()
     findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
     if findings:
@@ -313,7 +353,7 @@ def main():
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
     resume = (HERE / "Resume.lean").read_text()
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
-    flat = (HERE / "Flat.lean").read_text()
+    flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     for data in (module, mutant, wrong, cursor, count):
         _, body = leaf(data)
@@ -372,13 +412,14 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": ("fresh canonical 32-byte fixed-root streams, all i32 chunks; flat fixed-literal arrays "
-                         "from pass-1 PC 188 through exhaustion under Flat.Domain and cached space bounds; "
+               "scope": ("fresh canonical fixed roots and canonical flat arrays of 0..4089 fixed literals; "
+                         "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
                "offset": offset, "body": body.hex(),
                "audit": audit,
+               "array_node_cases": arrays,
                "array_mutant": count_control,
                "resume_mutant": cursor_control,
                "caller_mutant": {"sha256": labels.sha(wrong), "offset": changed_byte,

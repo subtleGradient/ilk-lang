@@ -8,11 +8,12 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "19278361d2593bf631ff9fa2997775c78e5881759506c475a20d2494468e13c0",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "65e497ef964bc00b176c88a8e065376bbc755539c1445fa9c425857944d36377",
+    "proto/flight.ilk/ref/wasm/prove.py": "156deb3520b56860adbfaaa2345c4e99cb8b500a0cbec5d90bbf25617217769f",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "163fcde904873ecd67bbe3ce91c35b14b94ce451de7f7e21b267996e4a13eefa",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
-    "proto/flight.ilk/ref/wasm/Flat.lean": "80b5741faf1ae72fee316ea3371de778b5242cb5ae748c954eaa8482978477f2",
+    "proto/flight.ilk/ref/wasm/Flat.lean": "d5d45e70ef046e5113428dca787fb10d0bec99c27183ce2b8e45d3dc42f4aad2",
+    "proto/flight.ilk/ref/wasm/Array.lean": "99771f3a6c0a188db879ba7e5307977b77e64ea3b49a1aab1c77807ba65a817b",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -20,7 +21,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical 32-byte fixed-root streams, all i32 chunks; flat fixed-literal arrays from pass-1 PC 188 through exhaustion under Flat.Domain and cached space bounds; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays of 0..4089 fixed literals; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -164,7 +165,122 @@
     "'Flat.pushStable' depends on axioms: [propext, Quot.sound]",
     "'Flat.nonempty' depends on axioms: [propext, Quot.sound]",
     "'Flat.pair' depends on axioms: [propext, Quot.sound]",
-    "'Flat.empty' depends on axioms: [propext, Quot.sound]"
+    "'Flat.empty' depends on axioms: [propext, Quot.sound]",
+    "'Flat.literalTests' does not depend on any axioms",
+    "'Flat.lawTail' depends on axioms: [propext, Quot.sound]",
+    "'Flat.law' depends on axioms: [propext, Quot.sound]",
+    "'Flat.joinSpan' depends on axioms: [propext, Quot.sound]",
+    "'Flat.singleton' depends on axioms: [propext]",
+    "'Flat.transfer' depends on axioms: [propext, Quot.sound]",
+    "'Flat.appendChild' depends on axioms: [propext, Quot.sound]",
+    "'Flat.earlier' depends on axioms: [propext, Quot.sound]",
+    "'Flat.precede' depends on axioms: [propext, Quot.sound]",
+    "'Flat.collectFinish' depends on axioms: [propext, Quot.sound]",
+    "'Flat.collectCut' depends on axioms: [propext, Quot.sound]",
+    "'Flat.collectWalk' depends on axioms: [propext, Quot.sound]",
+    "'Flat.openBytes' depends on axioms: [propext, Quot.sound]",
+    "'Flat.dispatch' depends on axioms: [propext, Quot.sound]",
+    "'Flat.scanItem' depends on axioms: [propext, Quot.sound]",
+    "'Flat.scanAll' depends on axioms: [propext, Quot.sound]",
+    "'Flat.prefixStore' depends on axioms: [propext, Quot.sound]",
+    "'Flat.rootStep' depends on axioms: [propext, Quot.sound]",
+    "'Flat.readLe' depends on axioms: [propext, Quot.sound]",
+    "'Flat.readTag' depends on axioms: [propext, Quot.sound]",
+    "'Flat.allTags' depends on axioms: [propext, Quot.sound]",
+    "'Flat.passOne' depends on axioms: [propext, Quot.sound]",
+    "'Flat.nextTrace' depends on axioms: [propext, Quot.sound]",
+    "'Flat.align16' depends on axioms: [propext, Quot.sound]",
+    "'Flat.baseNat' depends on axioms: [propext, Quot.sound]",
+    "'Flat.bounds' depends on axioms: [propext, Quot.sound]",
+    "'Flat.prepareArray' depends on axioms: [propext, Quot.sound]",
+    "'Flat.headerLoad' depends on axioms: [propext, Quot.sound]",
+    "'Flat.startChecks' depends on axioms: [propext, Quot.sound]",
+    "'Flat.startReturn' depends on axioms: [propext, Quot.sound]",
+    "'Flat.startArray' depends on axioms: [propext, Quot.sound]",
+    "'Flat.uploaded' depends on axioms: [propext, Quot.sound]",
+    "'Flat.arrayStream' depends on axioms: [propext, Quot.sound]"
+  ],
+  "array_node_cases": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      4294967295
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      4294967295
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      4294967295
+    ],
+    [
+      4089,
+      0
+    ],
+    [
+      4089,
+      4
+    ],
+    [
+      4089,
+      7
+    ],
+    [
+      4089,
+      8
+    ],
+    [
+      4089,
+      4294967295
+    ]
   ],
   "array_mutant": {
     "sha256": "89aec67f009e83c245c7ab1ea6fd20be51064ca360f58828fe3b96f7413ba2eb",
