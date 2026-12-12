@@ -7,7 +7,7 @@
 
 **Result.**
 - **Newtonian inertia ρ_τ.** Exactly one source combination is admissible at rest, and it is exactly luminal. That forces unsourced third-order constraints locally, and it fails globally as soon as matter moves.
-- **Pressure-inclusive (relativistic) inertia, with ρ_τ read as rest mass.** All the source moduli and loads are kept, and the rest state is strictly subluminal. The cost is that the source wave-speed identities no longer hold. This is the smallest source-grounded candidate found, **PROPOSED SC-1**. It is established only at rest and on isotropic states, below.
+- **Pressure-inclusive (relativistic) inertia, with reference energy density ρ_τc².** All the source moduli and loads are kept, and the rest state is strictly subluminal. The cost is that the source wave-speed identities no longer hold. This is the smallest source-grounded candidate found, **PROPOSED SC-1**. The calculations below use **SC-1a**: the [thermodynamic audit](SC1-ENERGY.md) distinguishes reference energy from dilute rest mass. Unit dilute mass instead gives SC-1b.
 
 Instrument: [shatter/causal_material.py](shatter/causal_material.py), with controls in [shatter/causal_material_check.py](shatter/causal_material_check.py). Receipt: [shatter/causal_material.json](shatter/causal_material.json), from tosh (x86_64, NumPy 2.5.5, one BLAS thread), with both scripts run under `python -O`.
 
@@ -100,7 +100,7 @@ Grounding: PP 435 treats dynamic pressure as mass; applying this to the static P
 - **L (NG ratio):** tying the moduli to p with the NG ratio is luminal at rest and superluminal on expansion (1.0098 at n/n₀ = 0.5).
 - **No-go:** along any causal barotropic expansion from e₀ = p₀ = P_c, dp/de ≤ 1 gives p ≥ e. Reaching p = 0 therefore forces w ≤ 0, so **no positive-inertia state cavitates by dilation**. In 200 random causal paths, none reached p = 0 with positive inertia.
 
-**Rest-mass reading, e₀ = ρ_τc² (so w₀ = 3P_c).** This is **PROPOSED SC-1**. It keeps P_c, K = 2P_c, μ = 2αP_c, volume-work prestress and CM 1145's K = 2p, μ = 2αp all verbatim. For p = P_c s² (s = n/n₀) and e = s(1 + P_c(s − 1)) (checked by RK4):
+**Reference-energy reading, e₀ = ρ_τc² (so w₀ = 3P_c).** This is **PROPOSED SC-1a**. It keeps P_c, K = 2P_c, μ = 2αP_c, volume-work prestress and CM 1145's K = 2p, μ = 2αp all verbatim. For p = P_c s² (s = n/n₀) and e = s(1 + P_c(s − 1)) (checked by RK4):
 
 c_L² = (1 + 4α/3)·2s/(1 + 2s),  c_T² = 2αs/(1 + 2s).
 
