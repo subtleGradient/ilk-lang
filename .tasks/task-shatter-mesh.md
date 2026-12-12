@@ -1,7 +1,7 @@
 ---
 id: task-shatter-mesh
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-random-load"]
 ---
 
