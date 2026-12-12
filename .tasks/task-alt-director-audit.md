@@ -1,7 +1,7 @@
 ---
 id: task-alt-director-audit
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-alt-director-cones", "task-alt-charge-map"]
 ---
 
@@ -12,3 +12,7 @@ Reconcile [run 3](../proto/amtflow/ALT-PREREG.md) with [director.py](../proto/am
 Check global and local Hopf estimates independently by linking two regular preimages with a vacuum collar, or document why a region cannot be isolated. Verify the frozen dilation, threshold sensitivity, mutual terms and the planted 1, 2 and separated +1/−1 cases; include a trivial field. Use tosh/cake for all numerical work.
 
 Done when a discrepancy table and receipts show invalid lanes never count, missing frames give undecided, and local labels are calibrated on both grids, **or** a documented stop identifies the first failed prerequisite and quarantines affected receipts. No change to historical marks; a new protocol needs a prospective amendment.
+
+## Progress (2026-12-12)
+
+The classifier is `alt/p4classify.py`: complete coverage is required, an empty or interrupted track is undecided, tracks move, and unresolved or inadmissible lanes never count. Planted tests in `alt/test_p4classify.py` all pass on tosh. In the batch: per-lane stops without repair, textures every frame including the end of prep, divergence-free local Hopf, the 2-cell dilation, a convergence-checked solve, and an exact tangent-Hessian stop (A6). The gate now requires the trivial, Q = 1, Q = 2 and ±1-pair texture calibrations; that fix-check run is in progress on tosh (CPU float64). Not yet done: the independent preimage-linking check of local Hopf, threshold sensitivity, and the count of admissible, texture-free starts per grid and seed.
