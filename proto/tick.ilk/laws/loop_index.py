@@ -38,10 +38,10 @@ def facts(i):
         d["read"] = "positiveBound (s.getX 0#5) 4096"
     if i == 178:
         d["read"] = "onPositive s 4096"
-    if i == 179:
-        d["len"] = "(s.getX 0#5).toNat ≤ 4096"
-    if 180 <= i <= 183:
-        d["len"] = "(s.getX 3#5).toNat ≤ 4096"
+    if 179 <= i <= 183:
+        r = 0 if i == 179 else 3
+        d["nonempty"] = f"0 < (s.getX {r}#5).toNat"
+        d["len"] = f"(s.getX {r}#5).toNat ≤ 4096"
     if 181 <= i <= 183:
         d["st"] = "(s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat"
     if 182 <= i <= 183:
@@ -82,7 +82,7 @@ def dest(i, jump=False):
         return {}
     return {
         145: {"wait": "positive"},
-        146: {"len": "wait untaken"},
+        146: {"len": "(wait untaken).2"},
         147: {"batch": "len"},
         148: {"cursor": "Nat.zero_le _"},
         149: {"cmp": "different"},
@@ -94,7 +94,7 @@ def dest(i, jump=False):
         161: {"client": "Nat.lt_of_lt_of_le (cmp untaken) water.1"},
         162: {"slot": "arith"},
         177: {"read": "positive"},
-        178: {"len": "read untaken"},
+        178: {"nonempty": "(read untaken).1", "len": "(read untaken).2"},
         180: {"st": "arith"},
         181: {"val": "arith"},
         182: {"buf": "arith"},
@@ -146,7 +146,7 @@ def advance(i, j, jump=False):
             yield f"    table, arena, Bool.false_eq_true] <;> {proof}"
         if kind == "positive":
             yield "· simp only [onPositive, nzcv_set, getX_set, setW_eq, BitVec.reduceEq, ↓reduceIte]"
-            yield "  refine fun h ↦ " + ("wait" if i == 145 else "read") + " (notLE h)"
+            yield "  refine fun h ↦ ⟨pastZero h, " + ("wait" if i == 145 else "read") + " (notLE h)⟩"
         if kind == "different":
             yield "· refine fun h eq ↦ h ?_"
             yield "  simp only [nzcv_set, BitVec.reduceToNat, BitVec.shiftLeft_zero, cmp_eq]"
@@ -301,8 +301,8 @@ theorem reachableParse_proof : reachableParse := by
   have ⟨_, _, sp, lit, _⟩ := ctx
   have inv := locate loc pc (by omega)
   simp only [card183] at inv
-  have ⟨_, _, fd, _, len, st, val, buf⟩ := inv
-  refine ⟨fd, st, val, buf, len, parseProgress_proof t (t.xn 28).toNat sp lit.1 fd st val buf len⟩
+  have ⟨_, _, fd, _, nonempty, len, st, val, buf⟩ := inv
+  refine ⟨fd, st, val, buf, nonempty, len, parseProgress_proof t (t.xn 28).toNat sp lit.1 fd st val buf len⟩
 
 theorem reachableRender_proof : reachableRender := by
   refine fun ep n fs ws s tr t setup h pc ↦ ?_

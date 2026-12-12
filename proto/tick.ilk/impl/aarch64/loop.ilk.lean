@@ -1186,7 +1186,15 @@ def positiveBound (x : BitVec 64) (n : Nat) : Prop :=
   0 ≤ (x.setWidth 32).toInt → x.toNat ≤ n
 
 def onPositive (s : State) (n : Nat) : Prop :=
-  ¬ conditionHolds 13#4 s.nzcv = true → (s.getX 0#5).toNat ≤ n
+  ¬ conditionHolds 13#4 s.nzcv = true → 0 < (s.getX 0#5).toNat ∧ (s.getX 0#5).toNat ≤ n
+
+theorem pastZero {x : BitVec 64}
+    (h : ¬ conditionHolds 13#4 (addWithCarry (x.setWidth 32) 0xffffffff#32 true).2 = true) :
+    0 < x.toNat := by
+  refine Nat.pos_of_ne_zero (fun z ↦ h ?_)
+  have eq : x = 0#64 := BitVec.eq_of_toNat_eq z
+  cases eq
+  decide +kernel
 
 theorem notLE {w : BitVec 32}
     (h : ¬ conditionHolds 13#4 (addWithCarry w 0xffffffff#32 true).2 = true) : 0 ≤ w.toInt := by
@@ -2187,11 +2195,11 @@ def need163 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).t
 def need167 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat
 def need172 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096
 def need178 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ onPositive s 4096
-def need179 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 0#5).toNat ≤ 4096
-def need180 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096
-def need181 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat
-def need182 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat
-def need183 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 268439552
+def need179 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 0#5).toNat ∧ (s.getX 0#5).toNat ≤ 4096
+def need180 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096
+def need181 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat
+def need182 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat
+def need183 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 268439552
 def need184 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064
 def need186 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 9#5).toNat = 2
 def need233 (s : State) : Prop := (s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 9#5).toNat = 294
@@ -2269,11 +2277,11 @@ theorem card175 (s : State) : grid 175 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.ge
 theorem card176 (s : State) : grid 176 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
 theorem card177 (s : State) : grid 177 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ positiveBound (s.getX 0#5) 4096) := rfl
 theorem card178 (s : State) : grid 178 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ onPositive s 4096) := rfl
-theorem card179 (s : State) : grid 179 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 0#5).toNat ≤ 4096) := rfl
-theorem card180 (s : State) : grid 180 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096) := rfl
-theorem card181 (s : State) : grid 181 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat) := rfl
-theorem card182 (s : State) : grid 182 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat) := rfl
-theorem card183 (s : State) : grid 183 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 268439552) := rfl
+theorem card179 (s : State) : grid 179 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 0#5).toNat ∧ (s.getX 0#5).toNat ≤ 4096) := rfl
+theorem card180 (s : State) : grid 180 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096) := rfl
+theorem card181 (s : State) : grid 181 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card182 (s : State) : grid 182 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat) := rfl
+theorem card183 (s : State) : grid 183 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ 0 < (s.getX 3#5).toNat ∧ (s.getX 3#5).toNat ≤ 4096 ∧ (s.getX 0#5).toNat = 268443652 + 16 * (s.getX 28#5).toNat ∧ (s.getX 1#5).toNat = 268443656 + 16 * (s.getX 28#5).toNat ∧ (s.getX 2#5).toNat = 268439552) := rfl
 theorem card184 (s : State) : grid 184 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064) := rfl
 theorem card185 (s : State) : grid 185 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat) := rfl
 theorem card186 (s : State) : grid 186 s = ((s.getX 22#5).toNat ≤ 64 ∧ (s.getX 23#5).toNat ≤ (s.getX 22#5).toNat ∧ (s.getX 28#5).toNat < 43064 ∧ (s.getX 12#5).toNat = 268443648 + 16 * (s.getX 28#5).toNat ∧ (s.getX 9#5).toNat = 2) := rfl
@@ -2533,7 +2541,7 @@ theorem row145 : Row grid 145 := by
   simp only [card146, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
   refine ?_
   · simp only [onPositive, nzcv_set, getX_set, setW_eq, BitVec.reduceEq, ↓reduceIte]
-    refine fun h ↦ wait (notLE h)
+    refine fun h ↦ ⟨pastZero h, wait (notLE h)⟩
 
 theorem row146 : Row grid 146 := by
   refine fun s pc ctx inv ↦ ?_
@@ -2556,7 +2564,7 @@ theorem row146 : Row grid 146 := by
   refine ⟨147, by decide +kernel, ?_, ?_⟩
   · simp only [pc_set, setW_eq, pc]; refine rfl
   simp only [card147, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
-  refine wait untaken
+  refine (wait untaken).2
 
 theorem row147 : Row grid 147 := by
   refine fun s pc ctx inv ↦ ?_
@@ -3141,7 +3149,7 @@ theorem row177 : Row grid 177 := by
   simp only [card178, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
   refine ⟨batch, cursor, client, slot, ?_⟩
   · simp only [onPositive, nzcv_set, getX_set, setW_eq, BitVec.reduceEq, ↓reduceIte]
-    refine fun h ↦ read (notLE h)
+    refine fun h ↦ ⟨pastZero h, read (notLE h)⟩
 
 theorem row178 : Row grid 178 := by
   refine fun s pc ctx inv ↦ ?_
@@ -3165,13 +3173,13 @@ theorem row178 : Row grid 178 := by
   refine ⟨179, by decide +kernel, ?_, ?_⟩
   · simp only [pc_set, setW_eq, pc]; refine rfl
   simp only [card179, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
-  refine ⟨batch, cursor, client, slot, read untaken⟩
+  refine ⟨batch, cursor, client, slot, (read untaken).1, (read untaken).2⟩
 
 theorem row179 : Row grid 179 := by
   refine fun s pc ctx inv ↦ ?_
   have ⟨table, arena, sp, lit, water, trail⟩ := ctx
   simp only [card179] at inv
-  have ⟨batch, cursor, client, slot, len⟩ := inv
+  have ⟨batch, cursor, client, slot, nonempty, len⟩ := inv
   have f : fetch loopEnv s.pc = some 0xaa0003e3 := by simp only [pc]; decide +kernel
   refine normalRow (i := .orrShift 0x00#5 0x00#6 0x1f#5 0x03#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
@@ -3181,13 +3189,13 @@ theorem row179 : Row grid 179 := by
   refine ⟨180, by decide +kernel, ?_, ?_⟩
   · simp only [pc_set, setW_eq, pc]; refine rfl
   simp only [card180, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
-  refine ⟨batch, cursor, client, slot, len⟩
+  refine ⟨batch, cursor, client, slot, nonempty, len⟩
 
 theorem row180 : Row grid 180 := by
   refine fun s pc ctx inv ↦ ?_
   have ⟨table, arena, sp, lit, water, trail⟩ := ctx
   simp only [card180] at inv
-  have ⟨batch, cursor, client, slot, len⟩ := inv
+  have ⟨batch, cursor, client, slot, nonempty, len⟩ := inv
   have f : fetch loopEnv s.pc = some 0x91001180 := by simp only [pc]; decide +kernel
   refine normalRow (i := .addImm false 0x004#12 0x0c#5 0x00#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
@@ -3197,7 +3205,7 @@ theorem row180 : Row grid 180 := by
   refine ⟨181, by decide +kernel, ?_, ?_⟩
   · simp only [pc_set, setW_eq, pc]; refine rfl
   simp only [card181, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
-  refine ⟨batch, cursor, client, slot, len, ?_⟩
+  refine ⟨batch, cursor, client, slot, nonempty, len, ?_⟩
   · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
       ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
       BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
@@ -3207,7 +3215,7 @@ theorem row181 : Row grid 181 := by
   refine fun s pc ctx inv ↦ ?_
   have ⟨table, arena, sp, lit, water, trail⟩ := ctx
   simp only [card181] at inv
-  have ⟨batch, cursor, client, slot, len, st⟩ := inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st⟩ := inv
   have f : fetch loopEnv s.pc = some 0x91002181 := by simp only [pc]; decide +kernel
   refine normalRow (i := .addImm false 0x008#12 0x0c#5 0x01#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
@@ -3217,7 +3225,7 @@ theorem row181 : Row grid 181 := by
   refine ⟨182, by decide +kernel, ?_, ?_⟩
   · simp only [pc_set, setW_eq, pc]; refine rfl
   simp only [card182, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
-  refine ⟨batch, cursor, client, slot, len, st, ?_⟩
+  refine ⟨batch, cursor, client, slot, nonempty, len, st, ?_⟩
   · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
       ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
       BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
@@ -3227,7 +3235,7 @@ theorem row182 : Row grid 182 := by
   refine fun s pc ctx inv ↦ ?_
   have ⟨table, arena, sp, lit, water, trail⟩ := ctx
   simp only [card182] at inv
-  have ⟨batch, cursor, client, slot, len, st, val⟩ := inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st, val⟩ := inv
   have f : fetch loopEnv s.pc = some 0x91400762 := by simp only [pc]; decide +kernel
   refine normalRow (i := .addImm true 0x001#12 0x1b#5 0x02#5) f rfl (by decide +kernel) ?_
   refine fun t a h ↦ ?_
@@ -3237,7 +3245,7 @@ theorem row182 : Row grid 182 := by
   refine ⟨183, by decide +kernel, ?_, ?_⟩
   · simp only [pc_set, setW_eq, pc]; refine rfl
   simp only [card183, slotRange, setW_eq, getX_set, BitVec.reduceEq, ↓reduceIte]
-  refine ⟨batch, cursor, client, slot, len, st, val, ?_⟩
+  refine ⟨batch, cursor, client, slot, nonempty, len, st, val, ?_⟩
   · simp only [slotRange, getX_set, getXSP_eq, setXSP_eq, getX_31, BitVec.reduceEq,
       ↓reduceIte, BitVec.reduceToNat, BitVec.reduceSetWidth, BitVec.reduceHShiftLeft,
       BitVec.toNat_add, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reducePow,
@@ -3247,7 +3255,7 @@ theorem row183 : Row grid 183 := by
   refine fun s pc ctx inv ↦ ?_
   have ⟨table, arena, sp, lit, water, trail⟩ := ctx
   simp only [card183] at inv
-  have ⟨batch, cursor, client, slot, len, st, val, buf⟩ := inv
+  have ⟨batch, cursor, client, slot, nonempty, len, st, val, buf⟩ := inv
   have f : fetch loopEnv s.pc = some 0x94000090 := by simp only [pc]; decide +kernel
   refine externalRow f rfl (by decide +kernel) (fun t call ↦ ?_)
   have ⟨frame, ret, regs⟩ := parseReturn pc sp lit client len st val buf call
@@ -5972,8 +5980,8 @@ theorem reachableParse_proof : reachableParse := by
   have ⟨_, _, sp, lit, _⟩ := ctx
   have inv := locate loc pc (by omega)
   simp only [card183] at inv
-  have ⟨_, _, fd, _, len, st, val, buf⟩ := inv
-  refine ⟨fd, st, val, buf, len, parseProgress_proof t (t.xn 28).toNat sp lit.1 fd st val buf len⟩
+  have ⟨_, _, fd, _, nonempty, len, st, val, buf⟩ := inv
+  refine ⟨fd, st, val, buf, nonempty, len, parseProgress_proof t (t.xn 28).toNat sp lit.1 fd st val buf len⟩
 
 theorem reachableRender_proof : reachableRender := by
   refine fun ep n fs ws s tr t setup h pc ↦ ?_

@@ -516,7 +516,7 @@ def reachableParse : Prop :=
   ∀ ep n fs ws s tr t, ready s → prefixRun ep n fs ws s tr t → t.pc = pcAt 183 →
     let fd := (t.xn 28).toNat
     fd < 43064 ∧ (t.xn 0).toNat = 268443652 + 16 * fd ∧ (t.xn 1).toNat = 268443656 + 16 * fd ∧
-    (t.xn 2).toNat = 268439552 ∧ (t.xn 3).toNat ≤ 4096 ∧
+    (t.xn 2).toNat = 268439552 ∧ 0 < (t.xn 3).toNat ∧ (t.xn 3).toNat ≤ 4096 ∧
     completes t 183 327 Cell.TickLoopAarch64.parseBody fun u log =>
       tick.parse.footprint (t.xn 0).toNat (t.xn 1).toNat (t.xn 2).toNat (t.xn 3).toNat
         0x400718 (loaded log) (stored log) t.byteAt u.byteAt ∧

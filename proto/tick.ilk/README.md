@@ -157,8 +157,8 @@ parser table, renderer template and three setup words. `indexedAccess` tracks th
 client fd, allocation and tick scan through `prefixRun`. It preserves every image byte and the accept
 flags, ADD mask and high data word. The low data word is mutable: `replyFrame` checks that the store
 matches the actual fd before using the ADD reply frame. `reachableParse` and `reachableRender` give
-first-return witnesses and the cell guarantees at words 183 and 289. A negative wait/read result fails
-the signed W guard; a successful length is bounded in the X register copied by the caller.
+first-return witnesses and the cell guarantees at words 183 and 289. The signed W guard excludes
+errors and zero; the parser receives 1–4096 bytes in the full X register copied by the caller.
 
 [loop_index.py](laws/loop_index.py) supplies a register assertion at each PC. [loop_blocks.py](laws/loop_blocks.py)
 regenerates the Lean proof. Each row checks the fetched instruction and proves that every successor establishes
