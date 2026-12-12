@@ -12,7 +12,7 @@
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "163fcde904873ecd67bbe3ce91c35b14b94ce451de7f7e21b267996e4a13eefa",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
-    "proto/flight.ilk/ref/wasm/Flat.lean": "0fe677aaf5fedbab6ebff134952570524bf0197e86aadd7a2cdc57424fccf107",
+    "proto/flight.ilk/ref/wasm/Flat.lean": "87535680fab4624b5eb035ebcedba7228556ad8f609f9185d6fb436d3058d7e8",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "c07ecdc3e6390e1c646a75880eac7b4d0c9ef33c794059d7fea28e0cc588a1c4",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -135,7 +135,12 @@
     "'Flat.decrement' depends on axioms: [propext, Quot.sound]",
     "'Flat.counterRead' depends on axioms: [propext, Quot.sound]",
     "'Flat.fetch' depends on axioms: [propext, Quot.sound]",
-    "'Flat.reserve' depends on axioms: [propext, Quot.sound]"
+    "'Flat.reserve' depends on axioms: [propext, Quot.sound]",
+    "'Flat.chooseSep' depends on axioms: [propext, Quot.sound]",
+    "'Flat.separator' depends on axioms: [propext, Quot.sound]",
+    "'Flat.bracket' depends on axioms: [propext, Quot.sound]",
+    "'Flat.close' depends on axioms: [propext, Quot.sound]",
+    "'Flat.emit' depends on axioms: [propext, Quot.sound]"
   ],
   "array_mutant": {
     "sha256": "89aec67f009e83c245c7ab1ea6fd20be51064ca360f58828fe3b96f7413ba2eb",
