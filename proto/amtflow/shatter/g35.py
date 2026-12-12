@@ -47,7 +47,7 @@ def analyse(n, case):
     scale = 1 if case < 4 else .5
     return dict(N=n, case=case, U=[.9,.9,.9,0][case%4]*scale,
                 S=[0,.4,-.4,.4][case%4]*scale, sha256=sha.hexdigest(),
-                launch=launch, post_launch_peak=float(prefix.with_suffix(".speed").read_text()),
+                launch=launch, post_launch_peak=float(prefix.with_suffix(".speed").read_text().splitlines()[-1]),
                 E0=energy[0], E1=energy[-1], max_rel_error=max(abs(np.array(energy)-energy[0]))/energy[0],
                 min_bulk=min(bulk), final_bulk=bulk[-1], max_d=max(ds), peak_txy=peak,
                 witness_frames=witness, excluded_envelope_frames=rejected, final_d_upper=ds[-1]+c.PAD,

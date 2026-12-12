@@ -22,6 +22,8 @@ src = src[:start] + """    double h=(double)L/n, dt=1./rate, peak2=0;
 """ + src[end:]
 src = src.replace("step<=32*rate", "step<=16*rate").replace("rate/4", "rate/8")
 src = src.replace("if (!isfinite(p->u))", """double v2=p->u*p->u+p->v*p->v;
+                if (v2>=1 && peak2<1)
+                    fprintf(stderr,"hit %.17g %d %.17g\\n",(double)step/rate,i,sqrt(v2));
                 if (v2>peak2) peak2=v2;
                 if (!isfinite(p->u))""")
 print(src.replace("return fflush(stdout)!=0;",
