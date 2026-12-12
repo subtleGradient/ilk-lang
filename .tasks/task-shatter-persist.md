@@ -7,6 +7,6 @@ blocked_by: ["task-shatter-collide-3d"]
 
 # Does the same object outlive its cause?
 
-Follow each qualified enclosure through the frozen unforced interval after local flow subsides. Compare to collapse and relaxation times; check for returning waves, periodic images, unresolved necks and replacement cavities. Report censored trajectories separately. Track spinless outcomes as carefully as rotating ones.
+Follow each qualified localized structure through the frozen unforced interval. State what carries identity: material, transported pattern, integral or enclosure. Test exchange of constituents, dispersal, returning waves, periodic images and replacements; for cavities also test unresolved necks and compare with collapse times. Report censored trajectories separately. Track spinless outcomes as carefully as rotating ones.
 
-Done with independent lineage checks, durations and uncertainties at refined observation cadence, or a documented no-survivor limit. A surviving final frame is insufficient.
+Update [panel B](../proto/amtflow/SOLUTION.md) with independent lineage checks, durations and uncertainties at refined observation cadence, or a documented no-survivor limit. A surviving final frame is insufficient. Reblock stability on a null or unresolved result.

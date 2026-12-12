@@ -2,7 +2,7 @@
 id: task-shatter-reverse
 level: medium
 status: pending
-blocked_by: ["task-shatter-support", "task-shatter-probes", "task-shatter-meet"]
+blocked_by: ["task-shatter-support", "task-shatter-localize", "task-shatter-probes", "task-shatter-meet"]
 ---
 
 # Reverse investigation and independent comparison

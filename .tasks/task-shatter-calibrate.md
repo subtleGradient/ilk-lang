@@ -2,7 +2,7 @@
 id: task-shatter-calibrate
 level: low
 status: pending
-blocked_by: ["task-shatter-null", "task-shatter-detect", "task-shatter-freeze"]
+blocked_by: ["task-shatter-null", "task-shatter-fields", "task-shatter-freeze"]
 ---
 
 # Repair the failed species-selection test

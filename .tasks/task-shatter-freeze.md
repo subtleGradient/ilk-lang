@@ -2,11 +2,13 @@
 id: task-shatter-freeze
 level: low
 status: pending
-blocked_by: ["task-shatter-prereg", "task-shatter-ensemble", "task-shatter-detect", "task-shatter-record", "task-shatter-3d"]
+blocked_by: ["task-shatter-prereg", "task-shatter-ensemble", "task-shatter-fields", "task-shatter-noise", "task-shatter-probes", "task-shatter-record", "task-shatter-3d"]
 ---
 
 # Freeze a new 3D protocol before evidence
 
-Do not amend an exposed score in place. Hash the law, genericity checks, seed custody, external work, negative controls, independent unit, refinement axes, stop rules, attempt accounting, lineage, minimum resolved empty volume, calm interval, lifetime, perturbation recovery and error bands. Freeze loss/flux accounting (at most 1% residual), false-discovery and power limits, and matches against withheld reverse predictions. Keep held-out physical targets sealed.
+Do not amend an exposed score in place. Hash the law, genericity checks, seed custody, external work, negative controls, independent unit, refinement axes, stop rules, attempt accounting, lineage, localization, calm interval, lifetime, perturbation recovery and error bands. Freeze loss/flux accounting (at most 1% residual), false-discovery and power limits, and matches against withheld reverse predictions. Keep held-out physical targets sealed.
+
+First version: intact domain only. Predeclare boundary-of-validity diagnostics and censoring. Continuing through a surface event requires a new freeze explicitly blocked by [surface verification](task-shatter-surfaces.md), including minimum resolved empty volume and recontact. Verify [trusted launch custody](../proto/amtflow/ZOO3.md) end to end with the actual evidence consumer before any admission.
 
 Done when the protocol has a dry run with synthetic data, all pass marks are numeric or explicit decisions, and a failed baseline, unknown channel or planted start cannot be promoted. Any change after seeing results earns a new version and unused seed block.

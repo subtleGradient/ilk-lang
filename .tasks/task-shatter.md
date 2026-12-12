@@ -11,9 +11,22 @@ Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [Ho
 
 **Controlling work order, 2026-12-12.** Reality is a hard filter. Among survivors prefer the smallest departure from Binyamin's Lean and TeX, then fewer assumptions and independent constants. Optimize computation for learning. De crossing → solid-like response → fracture → empty volume → attempted collapse → spin → stability → distinct species are **separate questions**, not implications. Even the existence of vortices as survivors is open.
 
-The [first dynamic gap](../proto/amtflow/MEET-RESULTS.md) is an engineering check: zero fracture cost, signed pressure, pinned mesh, no contact continuation or validated AMT feedback. [A bounded parcel speed did not bound signals](../proto/amtflow/SRVOID-MODES.md). [Selection calibration failed](task-shatter-null.md). No qualified stable particle, species or holdout pass.
+## Resume here · 2026-12-12
 
-1. [Engine](task-shatter-engine.md) and [minimal replay](task-shatter-replay.md). Start with [channel closure](task-shatter-channels.md), [mesh challenge](task-shatter-mesh.md) and [recipe checks](task-shatter-record.md).
+**No admitted evolution law, natural survivor, species or holdout pass.** The [channel audit](task-shatter-channels.md) is complete as an obstruction. [MEET failed causality](task-shatter-admission.md) and [mesh refinement](task-shatter-mesh.md). Strict audits, launch, replay and storage are instruments. [Selection calibration failed](task-shatter-null.md). Do not start a discovery campaign.
+
+Ready work, in parallel:
+
+1. [State sufficiency](task-shatter-state.md) and [reciprocal response](task-shatter-response.md): constrain the type of the missing physics before choosing another formula. Then [admit one closed law](task-shatter-law.md) or keep the gate shut.
+2. [Localization without a hole](task-shatter-localize.md): identify what could select a finite size and protect identity, including the possibility that nothing does.
+3. [Blind field detection](task-shatter-fields.md) and [material enclosure detection](task-shatter-detect.md): challenge both with manufactured examples. Neither supplies physical evidence.
+4. [Noise benchmark](task-shatter-noise.md) and [replay viewer](task-shatter-replay-tool.md): make the living answer measurable and inspectable without waiting for new physics.
+
+Keep [the story](../proto/amtflow/STORY.md) current at pivots. Update the relevant U1–U8 constraint or panel A–C in [the living answer](../proto/amtflow/SOLUTION.md) with linked details when evidence changes. The synthetic N0 panels are not physical noise injected into the resting medium.
+
+## Routes to evidence
+
+1. [Engine](task-shatter-engine.md) and [minimal replay](task-shatter-replay.md). A bounded intact-domain test must stop at the first unsupported transition. [Surface continuation](task-shatter-surfaces.md) is a separate gate for claims across separation or contact. Neither route assumes a particle geometry.
 2. [Forward discovery](task-shatter-collider.md) starts at unstrained rest; [reverse investigation](task-shatter-reverse.md) independently predicts necessary loads and failure modes. Compare [predictions with natural survivors](task-shatter-meet.md) under one measurement contract.
 3. [Persistence, stability and species](task-shatter-particles.md) precede [interactions and held-out reality](task-shatter-reality.md). Success is an independently replayable medium and generic disturbance recipe producing recurrent physical predictions without supplying structures.
 

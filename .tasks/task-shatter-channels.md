@@ -1,11 +1,11 @@
 ---
 id: task-shatter-channels
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-opening-traction", "task-opening-kinematic"]
 ---
 
-# Close the AMT state and force equations
+# Audit the AMT state and force equations
 
 From pinned TeX and Lean, map independent fields to q, transverse slip, Clebsch wedge, force, energy and momentum flux including moving faces. Specify rest frame, projection, units, gauge and domain. [Channel audit](../proto/amtflow/OPENING-KINEMATIC.md) and [traction conflict](../proto/amtflow/OPENING-TRACTION.md) identify missing links. Do not infer slip from lab velocity, the wedge from ordinary curl, or replace unknown channels by zero.
 
@@ -29,11 +29,10 @@ the following counterexamples:
 * **C3:** Neither boundary extension matches a free-face trace as q falls
   to zero. No transition, contact or material feedback is established.
 
-**Dependency hold:** this node stays `in-progress` because it is the sole
-blocker of [baseline](task-shatter-baseline.md). Keep baseline and
-[physical probes](task-shatter-probes.md) blocked until a separate repair
-node takes over or a versioned material coupling passes the
-[channel requirements](../proto/amtflow/AMT-CHANNELS.md#reproduction-and-gate).
+**Closed as an obstruction, not a working law.** The [law gate](task-shatter-law.md)
+now blocks the baseline and physical probes. It requires the
+[channel checks](../proto/amtflow/AMT-CHANNELS.md#reproduction-and-gate)
+or an explicit account of which assumptions a replacement drops.
 Require a [fresh freeze](task-shatter-freeze.md) before discovery.
 
 ### 2026-12-12 · C2 with the full connection
@@ -90,3 +89,8 @@ support or infer that physical spin-up is impossible.
 [C1+X](../proto/amtflow/SC1-EXCHANGE.md) fails as a local action for both
 signs on AC-W2's transverse sector. Off-reference coefficient matches do
 not close momentum. Do not integrate either as a coupled candidate.
+
+The [spin reconciliation](../proto/amtflow/AMT-SPIN-FLUX.md#same-a-same-u-same-stored-state)
+(`e5eb204`) replaces q-changing examples with same-U witnesses. Some
+candidate face observables remain ambiguous; the oblique-wave obstruction
+survives within its assumptions. See [state sufficiency](task-shatter-state.md).
