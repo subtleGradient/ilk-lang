@@ -51,6 +51,10 @@ Document the label and its scope before using it on the server.
   Tosh aligned tick; final [label tests](../ilk/test_labels.py) ran 36 tests
   without failures and [checker suite](../ilk/test_ilk.py) ran 156 with five
   skips and no failures.
+- Tosh replayed [Flight Wasm](../proto/flight.ilk/ref/wasm/prove.py), rejecting
+  all six mutant groups. Only the gate and labels hashes changed in the
+  [receipt](../proto/flight.ilk/ref/results/wasm-lit.json); `--status` matched.
+  No general encoder proof.
 - **Label:** `lean pass (draft law)`, `earns: []`. The separate
   [verdict admission](task-tick-nonreturning-admission.md) needs another model
   family and a retro check. No whole-server label or law ratification. The
