@@ -79,3 +79,15 @@ and the cake column of the speed table (cake still offline; noted in needs-atten
 - New test code: `laws/_flight_law.h` (the laws in C; digits from printf, independent of the cells and of the Python
   reference), `_flight_bounded.h` (a thunk that keeps x0, which a64_call.h's trampoline does not), four
   `<cell>_bounded.{c,py}`. Nothing under `ilk/` changed.
+
+## Sealed mutants (orchestrator, 2026-12-12)
+
+Eight per cell, by Claude Opus 5.5, each written in an empty folder outside the repository from the cell listing, its `spec.ilk` entry and Lean laws
+alone, after the domains were frozen in `c89b184`. `number`'s brief left out the power-of-ten table after its first rows. sha256:
+
+```
+07b778effd9b00aab2f0ba1a00200cc9137208910e001c54ad40e10d8141d110  encode/mutants.md
+75a00477711bca3f3d9993015cdedbfdef570a7deab29f63a5826b1661245115  number/mutants.md
+7f056a8f562e4c34340a43f21a87a22b6ff1752aeda25f2eeff3b36d050e3628  quote/mutants.md
+c9515fc2697e832ee5719b9c2ad5616f93499227f0837a297798ea832c07c891  textrow/mutants.md
+```
