@@ -1,5 +1,7 @@
 # Meeting at measured material states
 
+**Follow-up, frozen after seed 12101:** .2 exceeded c at launch, .1 reached local tension but no triangle patch with all six sides tensile (best weakest traction −.12619). Compare a virtual-work criterion at the *actual released degree of freedom*. A shared center has just two velocities after release, not six. With intact force assembly after the half relaxation, split that node virtually and require positive outward relative acceleration from the two independently assembled accelerations. This uses all incident elements, including internal force gradients; it is not equivalent to a tensile traction test. Require area-weighted mean tensile normal traction on **each** side as well, and keep rate history on all six elements. Use .1 and .15 (new development amplitude, no rescaling), same seeds and stop rules. Compare to the all-six criterion on any hit. Opposite orientations of neighboring triangles must be aligned. No further amplitude adjustment. Reject any inward motion or speed violation.
+
 Development freeze, 2026-12-12. [Random loading](RANDOM-LOAD.md) and [movable faces](MATERIAL-FACES.md) were separate. Join them in a small 3D prototype. Constructed states are instrument tests only. Never use them as initial conditions for emergence, select a crack location from them or optimize launch seeds against them.
 
 ## First test: can the dynamics open a face at all?
