@@ -337,8 +337,8 @@ const TABLES = {"a64":{"ops":[{"name":"add.e","pat":"10001011001 mmmmm ooo iii n
     else if (k === 'f32') imm = fbits(tok[0], 32);
     else if (k === 'f64') imm = fbits(tok[0], 64);
     else if (k === 'ht') imm = [tok[0] === 'func' ? 0x70 : 0x6f];
-    else if (k === 'et') imm = [...uleb(tok[1]), ...uleb(tok[0])];
-    else if (k === 'tt') imm = [...uleb(tok[0]), ...uleb(tok[1])];
+    else if (k === 'et') imm = tok.length > 1 ? [...uleb(tok[1]), ...uleb(tok[0])] : [...uleb(tok[0]), 0];   // table 0 is not printed
+    else if (k === 'tt') imm = tok.length ? [...uleb(tok[0]), ...uleb(tok[1])] : [0, 0];
     return { op, bytes: [...code, ...imm] };
   }
 

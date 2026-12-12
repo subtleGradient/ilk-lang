@@ -21,8 +21,11 @@ The convention, written once:
                - in a string, bytes outside printable ASCII, and `"`, `\\`, `<`, `>`, `&`, are `\\hh`: a body line then never
                  holds HTML markup. A long string is split, one string per line: a piece ends after a byte 0a, or
                  before the byte that would take its text past 80 characters;
-               - a custom section is `(@custom "NAME" (after SECTION) "…")` (`before first` when it comes first) at the
-                 place it has in the binary, and the `name` section is one of them: names are not turned into `$ids`.
+               - a custom section is `(@custom "NAME" (after SECTION) "…")` at the place it has in the binary: `before
+                 first` when it comes first, `before code` right after a data count section (no tool has a name for
+                 that place), else after the last section before it. The `name` section is one of them: names are not
+                 turned into `$ids`;
+               - `call_indirect (type 2)` without the type's params and results (wasm-tools prints none there).
   words      a unit is a line that owns bytes: a field (its entry in its section), a function's `(func` line (its type index
              in the function section), its `(local …)` line (the local declarations) and each instruction (its opcode and
              immediates). `ilk words` prints the module's bytes in order, one span per line, with its kind:
@@ -30,8 +33,9 @@ The convention, written once:
   canonical  a line means the bytes `wasm-tools parse` makes from it. Locals are one `(local …)` line, in maximal runs of
              one type. Bytes that read as the same line but are not those, such as a padded LEB128 (`10 84 80 80 80 00`
              for `call 4`) or locals split into runs of one, are kept exactly: the line ends with `(@bytes "…")`, the
-             unit's own bytes. The reader checks that they read as the line. Tools that do not know the annotation ignore it,
-             so for them the line is the canonical bytes.
+             unit's own bytes (after the closing paren of `(local …)`, so that WABT reads the line too). The reader
+             checks that they read as the line. Tools that do not know the annotation ignore it, so for them the line
+             is the canonical bytes.
   framing    the bytes no line owns (the header, section ids and sizes, vector counts, body sizes) must be canonical, and a
              module whose framing is not, such as a relocatable object with padded section sizes, is refused with the
              offset. A data count section that no `memory.init` or `data.drop` needs (wasm-tools leaves it out) is the line
@@ -806,7 +810,7 @@ def ins_text(ins: Ins, types, lab=lambda d: str(d)) -> str:
     if k in ("f", "loc", "glo", "tab", "d", "e", "dm"):
         return f"{n} {imm[0]}"
     if k == "ci":
-        return n + (f" {imm[1]}" if imm[1] else "") + f" (type {imm[0]})" + (_ft(types[imm[0]]) if imm[0] < len(types) else "")
+        return n + (f" {imm[1]}" if imm[1] else "") + f" (type {imm[0]})"       # wasm-tools prints no params here
     if k == "sel":
         return n + (f" (result {' '.join(imm[0])})" if imm[0] else " (result)")
     if k in NATURAL:
@@ -866,14 +870,15 @@ def render_lines(m: Module, plain=False):
                 continue
             out.append((1, head, ("func", f)))
             if f.locals or f.locals_raw is not None:
-                out.append((2, f"(local{''.join(' ' + t for t in f.locals)}{_raw(f.locals_raw)})", ("locals", f)))
+                out.append((2, f"(local{''.join(' ' + t for t in f.locals)}){_raw(f.locals_raw)}", ("locals", f)))
             out += _body_lines(f, types, plain)
             out.append((1, ")", None))
             continue
         k, v, raw = f.kind, f.v, f.raw
         if k == "custom":
             nm, data, after = v
-            long(f"(@custom {wstr(nm)} ({'after ' + SEC[after] if after else 'before first'})", data, f, None)
+            place = "before first" if not after else "before code" if after == 12 else "after " + SEC[after]
+            long(f"(@custom {wstr(nm)} ({place})", data, f, None)       # no tool names `after datacount`: `before code` is that place
         elif k == "datacount":
             if not needs_datacount(m) and not plain:
                 out.append((1, "(@datacount)", f))
@@ -1584,8 +1589,13 @@ class Reader:
         for nm, i, l in pn:
             loc.define(nm, i, l)
         lraw, rest = None, [x for x in items if not _is_note(x)]
-        while rest and isinstance(rest[0], Node) and rest[0].head == "local":
+        while rest and isinstance(rest[0], Node) and rest[0].head in ("local", "@bytes") and (rest[0].head == "local" or f.lline):
             ln = rest.pop(0)
+            if ln.head == "@bytes":                     # after the last `(local …)`: the declarations' bytes
+                if lraw is not None:
+                    raise Bad("one `(@bytes …)` holds all of a function's local declarations", ln.line)
+                lraw = self.ann_bytes(ln)
+                continue
             at = _atoms(ln.items)
             if at and at[0][1].startswith("$"):
                 if len(at) != 2:

@@ -119,6 +119,10 @@ def normalize_print(text):
 
 
 def agree_print(part, b, td, name="p"):
+    if any(f.v[2] == 12 for f in wasm.decode(b).of("custom")):
+        KNOWN.add("wasm-tools print names a custom section after the data count section `(after <the section before>)`, "
+                  "which wasm-tools parse puts elsewhere; the listing writes `(before code)`: such modules are not compared in print")
+        return True
     p = Path(td) / f"{name}.wasm"
     p.write_bytes(b)
     r = run(["wasm-tools", "print", str(p)])
