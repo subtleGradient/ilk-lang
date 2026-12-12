@@ -137,6 +137,11 @@ ISA bindings. Counting a completed call as one step does **not** prove a return 
 `controlStep` is a coarser projection: it forgets all data on these returns and after traps, retaining only PC+4.
 The data-independent control checks cover both conditional successors.
 
+`kernelBuffers` checks the raw register ranges at all twelve reachable traps, before `request` interprets
+them. It reconstructs the argument instructions leading to each trap, including the two image sends.
+`fixedAccess` and `secondsAccess` check the flags, ADD data word, count and clock accesses. Mapping a
+buffer says nothing about the validity of its contents, in particular the accept flags and ADD event mask.
+
 The tier law's `-- @calls parse render slots` links the three cell proofs into the same Lean check.
 `completes` uses their first-return semantics at the embedded offsets. The local call preconditions are
 the argument layout, bounds on fd/read length or high water, and the loader's parser and renderer literals.
