@@ -57,7 +57,7 @@ AI void look(grp *S, int l, int32_t *rec, long base, double E0out[1], int first)
   if (first) E0out[0] = ((E[0] + E[1]) + E[2]) + E[3];
 }
 
-AI void lrun_body(int32_t *rec, const float *phys, const float *drv, const float *cflv, const float *tm, const float *ro, long B, long N, long n0, long R,
+AI void lrun_body(int32_t *rec, const double *phys, const double *drv, const double *cflv, const double *tm, const double *ro, long B, long N, long n0, long R,
                   long law, long hold, long kind, long wall, long face, long prof, long maxsteps)
 {
   const long M = 4 * N + 5, W1 = N + 1;
@@ -88,7 +88,7 @@ AI void lrun_body(int32_t *rec, const float *phys, const float *drv, const float
     const long b = next++;                                                                                                                                \
     rb[l] = b; pend[l] = 1;                                                                                                                               \
     memset(rec + 2 * b * (R + 1) * NFLD, 0, sizeof(int32_t) * 2 * (R + 1) * NFLD);                                                                       \
-    const float *P = phys + 8 * b;                                                                                                                        \
+    const double *P = phys + 8 * b;                                                                                                                        \
     const double a0 = P[0], G = P[1], Rs = P[2];                                                                                                          \
     S.a0[l] = a0; S.mu[l] = law == LAW_N ? 0.0 : (double)P[3]; S.tr[l] = P[4]; S.vs[l] = P[5]; S.nu[l] = P[6]; S.c[l] = P[7];                            \
     S.pout[l] = drv[3 * b]; S.pin[l] = drv[3 * b + 1]; S.uw[l] = drv[3 * b + 2]; S.cfl[l] = cflv[b];                                                      \

@@ -31,9 +31,9 @@ def _radial():
 def k_lrun(phys, drv, cfl, tm, ro, B, N, n0, R, law, hold, kind, wall, face, prof, maxsteps):
     """B runs of Line, recorded every `every`: [B, R + 1, NF] (records, then a trailer: steps, dead code, E0, records written)"""
     Ln = _radial().Line
-    P, D, T = (np.asarray(x, np.float64) for x in (phys, drv, tm))
+    P, D, T = (w3(x) for x in (phys, drv, tm))
     P, D, T = P.reshape(B, 8), D.reshape(B, 3), T.reshape(B, 2)
-    cfl, ro = np.asarray(cfl, np.float64).reshape(B), np.asarray(ro, np.float64).reshape(B)
+    cfl, ro = w3(cfl).reshape(B), w3(ro).reshape(B)
     out = np.zeros((B, R + 1, NF))
     for b in range(B):
         a0, G, Rs, mu, tr, vs, nu, c = P[b]
@@ -106,13 +106,19 @@ def _near(s, R):
 _CC = {}
 
 
+def w3(a):
+    """float32 triples (hi, mid, lo) -> the binary64 values they carry exactly, summed as the tiers do"""
+    a = np.asarray(a, np.float64).reshape(-1, 3)
+    return (a[:, 0] + a[:, 1]) + a[:, 2]
+
+
 def k_crun(pcv, law, alpha, cl, geo, ro, tmarks, B, N, n0, R, press, load, test, broken, mzero, maxsteps):
     """B fresh runs of core1d.Run through the marks of sweep1d.work: ([B, R + 1, NC] records, [B, S] states), both flattened"""
     key = (np.asarray(pcv).tobytes(), np.asarray(law).tobytes(), np.asarray(alpha).tobytes(), np.asarray(cl).tobytes(), np.asarray(geo).tobytes(), np.asarray(ro).tobytes(), np.asarray(tmarks).tobytes(), B, N, n0, R, press, load, test, broken, mzero, maxsteps)
     if key in _CC:
         return _CC[key]
     core = _core1d()
-    PC, Lw, AL, CL, G, RO, TM = (np.asarray(x, np.float64) for x in (pcv, law, alpha, cl, geo, ro, tmarks))
+    PC, Lw, AL, CL, G, RO, TM = (w3(x) for x in (pcv, law, alpha, cl, geo, ro, tmarks))
     PC, Lw, AL, CL, G, RO, TM = PC.reshape(B), Lw.reshape(B, 7), AL.reshape(B), CL.reshape(B), G.reshape(B, 2), RO.reshape(B), TM.reshape(B, R)
     rec = np.zeros((B, R + 1, NC))
     st = np.zeros((B, c_size(N)))

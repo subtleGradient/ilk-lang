@@ -6,8 +6,8 @@
 
 A result is the series Line.look() gave at each record, plus `dead`, `steps`, and provenance: which tier ran (`tier`), the library's
 sha256 and whether that cell's evidence passed in the ledger at the current hash (`evidence`). It loads the libraries `ilk check` built
-in this checkout (proto/build/amtline/scratch/), as clebsch_ctypes does. Parameters travel as float32 (the column's contract); this
-module rounds them once, so a run's recipe is the float32 values, and `recipe()` returns them.
+in this checkout (proto/build/amtline/scratch/), as clebsch_ctypes does. Parameters travel as float32 triples (hi, mid, lo)
+whose sum is the binary64 value exactly (`trip`); the tiers widen them once. A run's recipe is therefore its float64 values, with no rounding.
 
 Every tier returns the same bits (the column's contract, checked by tiers_agree()), and a run's bits do not depend on its batch mates.
 """
@@ -81,15 +81,26 @@ def _f32(a):
     return a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
 
 
+def trip(a):
+    """float64 values -> float32 triples (hi, mid, lo), flat, whose sum (hi + mid) + lo is each value exactly. Checked, not assumed"""
+    x = np.asarray(a, np.float64).ravel()
+    hi = x.astype(np.float32); r = np.where(np.isfinite(x), x - hi.astype(np.float64), 0.0)        # an infinity travels as (inf, 0, 0)
+    mid = r.astype(np.float32); lo = (r - mid.astype(np.float64)).astype(np.float32)
+    back = (hi.astype(np.float64) + mid.astype(np.float64)) + lo.astype(np.float64)
+    if not np.array_equal(back, x, equal_nan=False) or np.isnan(x).any():
+        raise ValueError("a parameter is not carried exactly by three float32 (subnormal or non-finite?)")
+    return np.ascontiguousarray(np.stack([hi, mid, lo], 1).ravel())
+
+
 def recipe(job, T, every):
-    """a job as the column's arrays (float32): the numbers a run is defined by"""
+    """a job as the column's arrays (float64, exact): the numbers a run is defined by"""
     g = _radial()
     a, G, R = job["a"], job["G"], job.get("R")
     mu = job.get("mu", g.MU)
     tr = job.get("tr", g.R_E)
     ph = [a, G if np.isscalar(G) else float(G), R if R else 1.0, mu, tr, g.VS, g.NU_VISC, 1.0]
     dr = [job["p_out"], job["p_in"], job.get("u_wall", 0.0)]
-    return np.array(ph, np.float32), np.array(dr, np.float32), np.float32(job.get("cfl", 0.4)), np.array([T, every], np.float32), np.float32(job.get("rout", 20.0))
+    return np.array(ph, np.float64), np.array(dr, np.float64), np.float64(job.get("cfl", 0.4)), np.array([T, every], np.float64), np.float64(job.get("rout", 20.0))
 
 
 def _radial():
@@ -104,8 +115,8 @@ def _modes(job):
 
 
 def call(arrs, B, N, n0, R, modes, maxsteps, tier=None):
-    """one call of the column on B runs; arrs = (phys, drv, cfl, tm, ro) float32 flat arrays; returns [B, R + 1, NF] float64"""
-    phys, drv, cfl, tm, ro = (np.ascontiguousarray(a, np.float32) for a in arrs)
+    """one call of the column on B runs; arrs = (phys, drv, cfl, tm, ro) flat arrays, taken as float64 and sent exactly; returns [B, R + 1, NF] float64"""
+    phys, drv, cfl, tm, ro = (trip(a) for a in arrs)
     rec = np.zeros((B * (R + 1) * NF, 2), np.int32)
     fn = _cell(tier)
     L = ctypes.c_long
@@ -181,9 +192,9 @@ def _cell_c(tier=None):
 
 
 def call_crun(arrs, B, N, n0, R, modes, maxsteps, tier=None, state=None):
-    """one call of crun on B runs; arrs = (pc, law, alpha, cl, geo, ro, tmarks) float32; modes = (press, load, test, broken, mzero); state None starts fresh. Returns (records
+    """one call of crun on B runs; arrs = (pc, law, alpha, cl, geo, ro, tmarks), taken as float64 and sent exactly; modes = (press, load, test, broken, mzero); state None starts fresh. Returns (records
     [B, R + 1, 24], states [B, S]); pass the states back as `state` to continue each run through the next marks"""
-    pcv, law, alp, cl, geo, ro, tm = (np.ascontiguousarray(a, np.float32) for a in arrs)
+    pcv, law, alp, cl, geo, ro, tm = (trip(a) for a in arrs)
     S = 16 + 7 * (N + 1) + 2 * N
     rec = np.zeros((B * (R + 1) * 24, 2), np.int32)
     st = np.zeros((B * S, 2), np.int32) if state is None else np.ascontiguousarray(state, np.float64).reshape(B * S).view(np.int32).reshape(B * S, 2).copy()
@@ -216,14 +227,14 @@ def s1_jobs(jobs, marks, N=None, maxsteps=10 ** 9, tier=None, batch=32):
             part = idx[s0:s0 + batch]
             jb = [jobs[i] for i in part]
             B = len(jb)
-            pcv = np.array([j["law"]["pc"] for j in jb], np.float32)
-            law = np.array([[j["law"][a] for a in AXN] + [j["cq"]] for j in jb], np.float32)
-            alp = np.array([j["law"]["alpha"] for j in jb], np.float32)
-            clv = np.array([j["law"]["cl"] for j in jb], np.float32)
-            geo = np.array([[j["a0"], j["gf"]] for j in jb], np.float32)
-            ro = np.full(B, 1000.0, np.float32)
+            pcv = np.array([j["law"]["pc"] for j in jb], np.float64)
+            law = np.array([[j["law"][a] for a in AXN] + [j["cq"]] for j in jb], np.float64)
+            alp = np.array([j["law"]["alpha"] for j in jb], np.float64)
+            clv = np.array([j["law"]["cl"] for j in jb], np.float64)
+            geo = np.array([[j["a0"], j["gf"]] for j in jb], np.float64)
+            ro = np.full(B, 1000.0, np.float64)
             uw = [core.wall_speed(j["law"]["press"], j["law"]["pc"]) for j in jb]
-            tm = np.array([[0.0] + [m * 2 * math.pi * j["a0"] / u for m in marks] for j, u in zip(jb, uw)], np.float32)
+            tm = np.array([[0.0] + [m * 2 * math.pi * j["a0"] / u for m in marks] for j, u in zip(jb, uw)], np.float64)
             rec, st = call_crun((pcv, law.ravel(), alp, clv, geo.ravel(), ro, tm.ravel()), B, n, 40 * n // 600, R, modes, maxsteps, tier)
             for b, i in enumerate(part):
                 k = int(rec[b, R, 2])

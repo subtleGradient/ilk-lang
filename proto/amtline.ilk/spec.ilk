@@ -4,7 +4,9 @@
 # to it makes every cell here stale). Why this exists: the cavity sweeps spent 12.7 core-hours on 668 runs in numpy, 1.9 ms a
 # step, 472 Python calls a step (proto/amtflow/fast/PROFILE.md); the compressible code and the thousands of runs of COLLIDER-PLAN
 # need the same loop faster by a factor that only native code and batching give.
-# Parameters are float32 (the ILK array type) and widened to binary64 on entry; everything inside is binary64. Records come
+# Parameters cross as float32 triples (hi, mid, lo), the ILK array type, whose sum (hi + mid) + lo is a binary64 value exactly (amtline/lines.py
+# `trip`; impl/c99/_wide.h widens them once on entry). Everything inside is binary64, so a run's recipe is its binary64 parameters, unrounded.
+# (Until 2026-12-11 evening they were single float32 values, which flipped marginal runs between the oracle on full parameters and a native run.) Records come
 # back as binary64 pairs in int32 arrays, as common.ilk's vsincos does.
 # Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
 # EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-11, lane/continuum).
@@ -24,19 +26,19 @@
 == runs
 \in     Whole runs of a hollow line vortex with a free or driven wall in a Maxwell medium, and the series each one leaves.
 
--- col lrun : out i32 rec[B * (R + 1) * 16, 2] · in phys[B * 8] · in drv[B * 3] · in cfl[B] · in tm[B * 2] · in ro[B] · int B · int N · int n0 · int R · int law · int hold · int kind · int wall · int face · int prof · int maxsteps
+-- col lrun : out i32 rec[B * (R + 1) * 16, 2] · in phys[B * 8 * 3] · in drv[B * 3 * 3] · in cfl[B * 3] · in tm[B * 2 * 3] · in ro[B * 3] · int B · int N · int n0 · int R · int law · int hold · int kind · int wall · int face · int prof · int maxsteps
 \in     for each of B runs: build the shells (N of them, the first cell a0/n0 thick, reaching ro), then advance by fourth-order
         Runge-Kutta steps of Line.dt(cfl), recording Line.look() at the start and every `every` until t_end (at most R - 1
         intervals), and stopping early where Line.run does (cavity closed, blow-up, makes energy, step limit)
 \law    rec.astype(np.int32).view(np.float64)[:, 0] = spec.k_lrun(phys, drv, cfl, tm, ro, B, N, n0, R, law, hold, kind, wall, face, prof, maxsteps)
-\ev     rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9
+\ev     rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U3(0.1, 0.4); drv ~ U3(0.02, 0.4); cfl ~ U3(0.2, 0.5); tm ~ U3(0.05, 0.25); ro ~ U3(5, 15) · tol abs 1e-12, rel 1e-9
 \cap    (the \ev runs are short by design: past a few hundred steps any rounding, numpy's own included, is amplified beyond any tolerance in
         the ill-conditioned corners of the parameter space; the evidence for the long runs of the sweeps is proto/amtline/compare.py on the
         real jobs, against the same law)
         leaf · reads phys drv cfl tm ro · writes rec · 1 <= B, 2 <= N <= 4096, n0 >= 1, R >= 1, a0 > 0, every > 0, ro > a0, 0 <= modes in range ·
-        allocates one scratch block of about 1.4 KB per shell and per lane, freed before it returns · no other syscalls, no globals
+        allocates one scratch block of about 1.4 KB per shell and per lane and the widened parameters (8 bytes each), freed before it returns · no other syscalls, no globals
 
--- col crun : out i32 rec[B * (R + 1) * 24, 2] · io i32 st[B * (16 + 7 * (N + 1) + 2 * N), 2] · in pc[B] · in law[B * 7] · in alpha[B] · in cl[B] · in geo[B * 2] · in ro[B] · in tmarks[B * R] · int B · int N · int n0 · int R · int press · int load · int test · int broken · int mzero · int fresh · int maxsteps
+-- col crun : out i32 rec[B * (R + 1) * 24, 2] · io i32 st[B * (16 + 7 * (N + 1) + 2 * N), 2] · in pc[B * 3] · in law[B * 7 * 3] · in alpha[B * 3] · in cl[B * 3] · in geo[B * 2 * 3] · in ro[B * 3] · in tmarks[B * R * 3] · int B · int N · int n0 · int R · int press · int load · int test · int broken · int mzero · int fresh · int maxsteps
 \in     for each of B runs of the compressible 1D medium (shatter/core1d.py's Run; pc, alpha and cl are arrays of their own; law = de, tresca_k, heal, tr, place, mu, cq; geo = a0, gamma
         factor; ro = outer radius over a0; modes press 0..2 = K S Q, load 0..3 = P shear dh vort, test 0..4 = state cav rate tresca never, broken 0..6 = Y T Q N I
         H14 K), started from its recipe (fresh = 1: the first record is the starting state) or from the state st holds (fresh = 0), advance to each time of
@@ -44,6 +46,6 @@
         spun down 3 unless mzero, books past 1 % 4, step limit 5); st is left holding the state at the end, for the next call
 \law    rec.astype(np.int32).view(np.float64)[:, 0] = spec.k_crun_rec(pc, law, alpha, cl, geo, ro, tmarks, B, N, n0, R, press, load, test, broken, mzero, maxsteps)
         st.astype(np.int32).view(np.float64)[:, 0] = spec.k_crun_st(pc, law, alpha, cl, geo, ro, tmarks, B, N, n0, R, press, load, test, broken, mzero, maxsteps)
-\ev     rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U(0.4, 0.6); law ~ U(0.4, 0.9); alpha ~ U(0.005, 0.01); cl ~ U(0.05, 0.15); geo ~ U(0.5, 2.0); ro ~ U(5, 1000); tmarks ~ U(0.0, 6.0) · tol abs 1e-10, rel 1e-9
+\ev     rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9
 \cap    leaf · reads pc law alpha cl geo ro tmarks (and st when fresh = 0) · writes rec st · 1 <= B, 4 <= N <= 4096, n0 >= 1, R >= 1, a0 > 0, 0 < pc < 1, ro > 1 ·
-        allocates one scratch block of about 2 KB per cell and lane, freed before it returns · no other syscalls, no globals
+        allocates one scratch block of about 2 KB per cell and lane and the widened parameters (8 bytes each), freed before it returns · no other syscalls, no globals

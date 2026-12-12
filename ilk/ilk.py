@@ -1905,7 +1905,18 @@ DIST = {
     "ints": lambda lo, hi: (lambda rng, shp: rng.integers(lo, hi + 1, shp)),
     # normal, with a fraction p of entries set to -inf; row 0 stays finite so every column has a maximum
     "Nmask": lambda mu, sd, p: (lambda rng, shp: _nmask(rng, shp, mu, sd, p)),
+    # uniform binary64 values carried as exact float32 triples (hi, mid, lo): the array holds 3 entries per value, (hi + mid) + lo
+    # is the value, and the stream of draws is that of U over a third as many entries
+    "U3": lambda lo, hi: (lambda rng, shp: _u3(rng, shp, lo, hi)),
 }
+
+
+def _u3(rng, shp, lo, hi):
+    import numpy as np
+    n = int(np.prod(shp)) // 3
+    x = rng.uniform(lo, hi, n)
+    h = x.astype(np.float32); r = x - h.astype(np.float64); m = r.astype(np.float32); l = (r - m.astype(np.float64)).astype(np.float32)
+    return np.stack([h, m, l], 1).astype(np.float64).reshape(shp)
 
 
 def _nmask(rng, shp, mu, sd, p):

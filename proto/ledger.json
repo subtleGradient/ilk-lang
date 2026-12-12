@@ -5775,77 +5775,83 @@
    "checked": "2026-12-10 18:33",
    "toolchain": "9e0dda8329d4"
   },
-  "amtline:lrun/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "65f24dbf75c864c7",
-   "cases": 40,
-   "worst_excess": -1e-12,
-   "evidence": [
-    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-11 18:34",
-   "toolchain": "9e0dda8329d4"
-  },
-  "amtline:lrun/x86_64_v3@linux-x86_64": {
-   "status": "pass",
-   "hash": "075c61deb16dde26",
-   "cases": 40,
-   "worst_excess": -1e-12,
-   "evidence": [
-    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-11 18:34",
-   "toolchain": "9e0dda8329d4"
-  },
-  "amtline:crun/x86_64_v3@linux-x86_64": {
-   "status": "pass",
-   "hash": "9e5c2b6c27fdf7d5",
-   "cases": 24,
-   "worst_excess": -8.179892103294195e-11,
-   "evidence": [
-    "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U(0.4, 0.6); law ~ U(0.4, 0.9); alpha ~ U(0.005, 0.01); cl ~ U(0.05, 0.15); geo ~ U(0.5, 2.0); ro ~ U(5, 1000); tmarks ~ U(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-11 18:34",
-   "toolchain": "9e0dda8329d4"
-  },
-  "amtline:crun/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "821a2ac3ce9b8376",
-   "cases": 24,
-   "worst_excess": -8.179892103294195e-11,
-   "evidence": [
-    "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U(0.4, 0.6); law ~ U(0.4, 0.9); alpha ~ U(0.005, 0.01); cl ~ U(0.05, 0.15); geo ~ U(0.5, 2.0); ro ~ U(5, 1000); tmarks ~ U(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-11 18:34",
-   "toolchain": "9e0dda8329d4"
-  },
   "amtline:lrun/c99@darwin-arm64": {
-   "status": "pass",
-   "hash": "bdb02a35d634e20d",
+   "status": "fail",
+   "hash": "1a382cbe0a9b2c20",
    "cases": 40,
-   "worst_excess": -1e-12,
+   "worst_excess": 3.868545725276954e-11,
    "evidence": [
-    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U(0.1, 0.4); drv ~ U(0.02, 0.4); cfl ~ U(0.2, 0.5); tm ~ U(0.05, 0.25); ro ~ U(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
+    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U3(0.1, 0.4); drv ~ U3(0.02, 0.4); cfl ~ U3(0.2, 0.5); tm ~ U3(0.05, 0.25); ro ~ U3(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
    ],
-   "fails": [],
-   "checked": "2026-12-11 18:34",
-   "toolchain": "9d6fbe5cb257"
+   "fails": [
+    "case 29 {'B': 8, 'N': 40, 'R': 6, 'law': 6, 'hold': 0, 'kind': 0, 'wall': 1, 'face': 2, 'prof': 1, 'maxsteps': 400, 'n0': 10}: rec.astype(np.int32).view(np.float64)[:, 0]: 1/896 out of tolerance; first at (827,) got np.float64(0.04013866930250192) want np.float64(0.040138669222677795)"
+   ],
+   "checked": "2026-12-11 19:13",
+   "toolchain": "34bf4c149c1f"
   },
   "amtline:crun/c99@darwin-arm64": {
    "status": "pass",
-   "hash": "8a3a2e14239b680c",
+   "hash": "5fb083cbfa2676ee",
    "cases": 24,
-   "worst_excess": -8.179892059926108e-11,
+   "worst_excess": -8.340511105452855e-11,
    "evidence": [
-    "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U(0.4, 0.6); law ~ U(0.4, 0.9); alpha ~ U(0.005, 0.01); cl ~ U(0.05, 0.15); geo ~ U(0.5, 2.0); ro ~ U(5, 1000); tmarks ~ U(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
+    "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-11 18:34",
-   "toolchain": "9d6fbe5cb257"
+   "checked": "2026-12-11 19:14",
+   "toolchain": "34bf4c149c1f"
+  },
+  "amtline:lrun/c99@linux-x86_64": {
+   "status": "fail",
+   "hash": "cb4b40edefbbf85b",
+   "cases": 40,
+   "worst_excess": 1.8688453180131607e-11,
+   "evidence": [
+    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U3(0.1, 0.4); drv ~ U3(0.02, 0.4); cfl ~ U3(0.2, 0.5); tm ~ U3(0.05, 0.25); ro ~ U3(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
+   ],
+   "fails": [
+    "case 29 {'B': 8, 'N': 40, 'R': 6, 'law': 6, 'hold': 0, 'kind': 0, 'wall': 1, 'face': 2, 'prof': 1, 'maxsteps': 400, 'n0': 10}: rec.astype(np.int32).view(np.float64)[:, 0]: 1/896 out of tolerance; first at (827,) got np.float64(0.04013866930250192) want np.float64(0.0401386692426748)"
+   ],
+   "checked": "2026-12-11 19:14",
+   "toolchain": "716681393114"
+  },
+  "amtline:lrun/x86_64_v3@linux-x86_64": {
+   "status": "fail",
+   "hash": "70a7239ac4c3fa99",
+   "cases": 40,
+   "worst_excess": 1.8688453180131607e-11,
+   "evidence": [
+    "rand 40: B ∈ {1, 3, 4, 5, 8}; N ∈ {40, 64}; n0 = N // 4; R ∈ {6}; law ∈ {0, 1, 2, 3, 4, 5, 6}; hold ∈ {0, 1, 2}; kind ∈ {0, 1}; wall ∈ {0, 1}; face ∈ {0, 1, 2}; prof ∈ {0, 1}; maxsteps ∈ {400}; phys ~ U3(0.1, 0.4); drv ~ U3(0.02, 0.4); cfl ~ U3(0.2, 0.5); tm ~ U3(0.05, 0.25); ro ~ U3(5, 15) · tol abs 1e-12, rel 1e-9  [40 cases]"
+   ],
+   "fails": [
+    "case 29 {'B': 8, 'N': 40, 'R': 6, 'law': 6, 'hold': 0, 'kind': 0, 'wall': 1, 'face': 2, 'prof': 1, 'maxsteps': 400, 'n0': 10}: rec.astype(np.int32).view(np.float64)[:, 0]: 1/896 out of tolerance; first at (827,) got np.float64(0.04013866930250192) want np.float64(0.0401386692426748)"
+   ],
+   "checked": "2026-12-11 19:14",
+   "toolchain": "716681393114"
+  },
+  "amtline:crun/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "55fb3f3bfb22e23f",
+   "cases": 24,
+   "worst_excess": -8.407130073939235e-11,
+   "evidence": [
+    "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 19:15",
+   "toolchain": "716681393114"
+  },
+  "amtline:crun/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "b513939b3a4877ca",
+   "cases": 24,
+   "worst_excess": -8.407130073939235e-11,
+   "evidence": [
+    "rand 24: B ∈ {1, 3, 4, 5}; N ∈ {24, 40}; n0 = N // 4; R ∈ {5}; press ∈ {0, 1, 2}; load ∈ {0, 1, 2, 3}; test ∈ {0, 1, 2, 3, 4}; broken ∈ {0, 1, 2, 3, 4, 5, 6}; mzero ∈ {0, 1}; fresh ∈ {1}; maxsteps ∈ {300}; pc ~ U3(0.4, 0.6); law ~ U3(0.4, 0.9); alpha ~ U3(0.005, 0.01); cl ~ U3(0.05, 0.15); geo ~ U3(0.5, 2.0); ro ~ U3(5, 1000); tmarks ~ U3(0.0, 6.0) · tol abs 1e-10, rel 1e-9  [24 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-11 19:15",
+   "toolchain": "716681393114"
   }
  },
  "history": [
@@ -8398,6 +8404,50 @@
    "unit": "b3ef9102ae83b5ba",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 19:11:32",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 2,
+   "unit": "c84db6d67cd2c16a",
+   "platform": "darwin-arm64",
+   "toolchain": "9d6fbe5cb257"
+  },
+  {
+   "at": "2026-12-11 19:12:55",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 4,
+   "unit": "000ff3497ac2185c",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-11 19:14:01",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 1,
+   "unit": "5622cb618ba2915f",
+   "platform": "darwin-arm64",
+   "toolchain": "34bf4c149c1f"
+  },
+  {
+   "at": "2026-12-11 19:15:50",
+   "cmd": "check",
+   "package": "amtline",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
+   "failed": 2,
+   "unit": "e61bd13bd7421152",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "716681393114"
   }
  ],
  "bud": {
@@ -9067,6 +9117,31 @@
    "scipy": "1.18.1",
    "onnxruntime": "1.32.0",
    "ilk.py": "70767bbb5e9e208f"
+  },
+  "34bf4c149c1f": {
+   "gcc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "as": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+   "glslc": null,
+   "kernel": "27.0.0",
+   "host": "t8132 aarch64 arm64",
+   "python": "3.14.10",
+   "metal": "macOS 27.0.1 runtime compiler, MSL 3.1, safe math",
+   "coremltools": "9.0 (graph builder); Core ML of macOS 27.0.1",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "ilk.py": "192650ff7c05523b"
+  },
+  "716681393114": {
+   "gcc": "gcc (GCC) 16.2.1 20260810",
+   "as": "GNU assembler (GNU Binutils) 2.47",
+   "glslc": "2026.4",
+   "kernel": "7.3.6-11-omarchy",
+   "host": "x86_64_v3 x86_64_v2 x86_64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "192650ff7c05523b"
   }
  },
  "packages": {

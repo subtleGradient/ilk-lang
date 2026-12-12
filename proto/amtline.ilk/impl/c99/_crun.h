@@ -60,7 +60,7 @@ AI void record(cst *S, int l, int32_t *rec, long base, double o[18])
   for (int f = 0; f < NC; f++) memcpy(rec + 2 * (base + f), &q[f], 8);
 }
 
-AI void crun_body(int32_t *rec, int32_t *st, const float *pcv, const float *law, const float *alp, const float *cl, const float *geo, const float *ro, const float *tmarks, long B, long N, long n0, long R,
+AI void crun_body(int32_t *rec, int32_t *st, const double *pcv, const double *law, const double *alp, const double *cl, const double *geo, const double *ro, const double *tmarks, long B, long N, long n0, long R,
                   long press, long load, long test, long broken, long mzero, long fresh, long maxsteps)
 {
   const long W1 = N + 1, SZ = st_size(N);
@@ -91,7 +91,7 @@ AI void crun_body(int32_t *rec, int32_t *st, const float *pcv, const float *law,
 
 #define LAW(l, b)                                                                                                                                         \
   do {                                                                                                                                                    \
-    const float *Lw = law + 7 * (b), *Gg = geo + 2 * (b);                                                                                                 \
+    const double *Lw = law + 7 * (b), *Gg = geo + 2 * (b);                                                                                                \
     S.pc[l] = pcv[b]; S.de[l] = Lw[0]; S.tk[l] = Lw[1]; S.heal[l] = Lw[2]; S.tr[l] = Lw[3]; S.place[l] = Lw[4]; S.mu[l] = Lw[5]; S.alpha[l] = alp[b]; \
     S.cq[l] = Lw[6]; S.cl[l] = cl[b]; S.a0[l] = Gg[0]; S.mz[l] = (double)mzero;                                                                                  \
   } while (0)
