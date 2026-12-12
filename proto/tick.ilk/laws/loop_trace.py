@@ -1,0 +1,188 @@
+"""Trace monitors over the same decoded words, with the original setup fixed."""
+
+from loop_index import conjunction, execute, facts, pages
+from loop_state import TRAPS, extra, intervals, reg
+
+
+def scan(i):
+    if i <= 280:
+        return "paid tr"
+    if i <= 284:
+        return "stamped tr s.mem"
+    if i <= 289:
+        time = "(timeOf s.mem)" if i < 287 else reg(1)
+        count = "(countOf s.mem)" if i < 289 else reg(2)
+        return f"counted ls ep tm tr {reg(25)} {time} {count}"
+    cur = "0" if i == 290 else reg(16) if 296 <= i <= 298 or 308 <= i <= 315 else reg(15)
+    form = f"scanAt ls ep tm tr s.mem {cur} {reg(25)}"
+    if i == 292:
+        form += f" ∧ (conditionHolds 0#4 s.nzcv = true → {reg(15)} = {reg(25)})"
+    if i == 295:
+        form += f" ∧ {reg(16)} = {reg(15)}"
+    if 296 <= i <= 298 or 308 <= i <= 315:
+        form += f" ∧ {reg(15)} = {reg(16)} + 1"
+    if 299 <= i <= 307 or 316 <= i <= 320:
+        form += f" ∧ {reg(16)} < {reg(15)}"
+    return form
+
+
+def edge(i, j, jump=False):
+    yield f"refine ⟨{j},by decide +kernel,?_,?_⟩"
+    yield "· simp only [pc_set,setW_eq,pc]; refine rfl"
+    if i < 280:
+        yield f"refine Eq.mpr (scan{j} ls ep tm tr _) prev"
+        return
+    yield f"simp only [scan{j},setW_eq,getX_set,mem_set,nzcv_set,BitVec.reduceEq,BitVec.reduceSetWidth,BitVec.reduceToNat,BitVec.shiftLeft_zero,↓reduceIte]"
+    if i == 286:
+        yield "simp only [arena]; refine prev"
+    elif i == 288:
+        yield "have addr : s.getX 27#5 + (s.getX 9#5 <<< 2) = 268436480#64 := by"
+        yield "  refine BitVec.eq_of_toNat_eq ?_"
+        yield "  simp only [arena,BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow,BitVec.reduceToNat]; omega"
+        yield "simp only [addr,BitVec.toNat_setWidth,Nat.mod_eq_of_lt (show (read32 s.mem 268436480#64).toNat < 2^64 by omega)]"
+        yield "refine prev"
+    elif i == 291:
+        yield "refine ⟨prev,fun h ↦ ?_⟩"
+        yield "simp only [loopFlags,cond_eq_mk,decide_eq_true_eq] at h"
+        yield "refine congrArg BitVec.toNat h"
+    elif i == 292:
+        if jump:
+            yield "have v := prev.1"
+            yield "simp only [prev.2 ‹_›] at v"
+            yield "refine scanEnd v"
+        else:
+            yield "refine prev.1"
+    elif i == 294:
+        yield "refine ⟨prev,True.intro⟩"
+    elif i == 295:
+        yield "have bound := water.1"
+        yield "simp only [prev.2]"
+        yield "refine ⟨prev.1,?_⟩"
+        yield "simp only [BitVec.toNat_add,BitVec.reduceToNat]; omega"
+    elif i == 298 and not jump:
+        yield "have next := prev.2"
+        yield "refine ⟨?_,by omega⟩"
+        yield "simp only [next]"
+        yield "refine scanSkip prev.1 fun yes ↦ ?_"
+        yield "have live := servedLive yes"
+        yield "have obs := hist _ (b.2.2.1 _ ((members _).mpr live))"
+        yield "simp only [claim298] at obs"
+        yield "have ⟨_,v,_,test⟩ := (obs live).2 True.intro"
+        yield "refine ‹¬ conditionHolds 0#4 s.nzcv = true› (Eq.mpr test ((validPage v live).mpr yes))"
+    elif i in (304, 321):
+        if i == 304:
+            yield "refine ⟨scanStore prev.1 ?_ ?_ _,prev.2⟩"
+            yield "· simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; have bd := b.2.2.1 _ member; omega"
+            yield "· simp only [BitVec.toNat_add,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,Nat.reducePow]; have bd := b.2.2.1 _ member; omega"
+        else:
+            yield "have ⟨xs,_,inXs,_,settle⟩ := b"
+            yield "have bound := settle.2.2.1 _ inXs"
+            yield "refine scanStore prev (by omega) (by omega) _"
+    elif i in (300,306,317) and jump:
+        yield "refine prev.1"
+    else:
+        yield "refine prev"
+
+
+def svc(i):
+    yield "  refine hopSvc (by simp only [atTrap,pc]; decide +kernel) (fun fs ws ev t os ↦ ?_)"
+    yield f"  refine ⟨{i+1},by decide +kernel,?_,?_⟩"
+    yield "  · refine (congrArg State.pc os.2.2.2).trans ?_; simp only [resume,pc_set,pc]; refine rfl"
+    yield f"  simp only [scan{i+1}]"
+    if i < 280:
+        yield f"  have nr : (s.getX 8).toNat = {TRAPS[i]} := tag"
+        yield "  refine paidStep prev ?_"
+        yield "  simp only [os.2.1,request,nr]"
+        if i not in (171, 219, 268, 274):
+            yield "  split <;> refine fun e ↦ by cases e"
+        else:
+            yield "  refine fun e ↦ by cases e"
+    elif i == 280:
+        yield "  refine clockStamp os trail pc arena tr"
+    elif i == 315:
+        yield "  have ⟨bytes,call,_,_,advance⟩ := chunkDue cp pc prev.1"
+        yield "  have c := os.2.1.trans call"
+        yield "  have same := noSendWrite os call"
+        yield "  simp only [same,svcRegs os 15#5 (by decide +kernel),svcRegs os 16#5 (by decide +kernel),svcRegs os 25#5 (by decide +kernel),prev.2]"
+        yield "  refine ⟨advance ev c,by omega⟩"
+    else:
+        yield "  have nr : (s.getX 8).toNat = 57 := tag"
+        yield "  have a : s.getX 0 = s.getX 16#5 := arg"
+        yield "  have call : request s = .close (s.getX 16#5).toNat := by simp only [request,nr,a]"
+        yield "  have same := noCloseWrite os call"
+        yield "  simp only [same,svcRegs os 15#5 (by decide +kernel),svcRegs os 25#5 (by decide +kernel)]"
+        yield "  refine scanClose prev.1 (os.2.1.trans call) prev.2"
+
+
+def embedded(i, w):
+    yield f"  have f : fetch loopEnv s.pc = some {w:#x} := by simp only [pc]; decide +kernel"
+    yield "  refine hopBL f rfl (by decide +kernel) (fun t call ↦ ?_)"
+    if i == 286:
+        yield "  simp only [boundary] at call"
+        yield "  cases call"
+        yield from ("  " + line for line in edge(i, i+1))
+        return
+    yield f"  refine ⟨{i+1},by decide +kernel,?_,?_⟩"
+    yield "  · simp only [boundary] at call"
+    yield "    refine Eq.trans (bodyPC call) ?_; simp only [pc]; refine rfl"
+    yield f"  simp only [scan{i+1}]"
+    yield {183: "  refine prev", 284: "  refine tickInputs past pc sp tbl out count call prev",
+           289: "  refine tickOutput pc sp lit dest call prev"}[i]
+
+
+def assertions(forms, name):
+    unique = {}
+    names = [unique.setdefault(form, f"{name}At{i}") for i, form in forms.items()]
+    for form, label in unique.items():
+        yield f"def {label} (ls : List Nat) (ep tm : Nat) (tr : Trace) (s : State) : Prop := {form}"
+    yield f"def {name}Inv (ls : List Nat) (ep tm : Nat) (tr : Trace) (i : Nat) (s : State) : Prop :="
+    yield from pages(names)
+    yield "  page.getD (k % 16) (fun _ _ _ _ _ => False) ls ep tm tr s"
+    for i, form in forms.items():
+        yield f"theorem {name}{i} (ls ep tm tr s) : {name}Inv ls ep tm tr {i} s = ({form}) := rfl"
+
+
+def generate(words, decode):
+    yield from assertions({i: scan(i) for i in range(137,324)}, "scan")
+    for i, w in enumerate(words,137):
+        yield f"theorem sweep{i} : Audit scanInv {i} := by"
+        yield "  refine fun ls ep tm tr s pc cp prev ↦ ?_"
+        yield f"  simp only [scan{i}] at prev"
+        if i in TRAPS or i >= 280:
+            yield "  have ⟨past,ctx,inv,old,hist,members⟩ := cp"
+            yield "  have ⟨table,arena,sp,lit,water,trail⟩ := ctx"
+        if i in TRAPS or i in (298,304,321):
+            yield f"  simp only [book{i}] at old"
+            yield "  have " + conjunction(["b", *extra(i)]) + " := old"
+        if i in (284,288,289,295,304):
+            yield f"  simp only [card{i}] at inv"
+            yield "  have " + conjunction(facts(i)) + " := inv"
+        if i in TRAPS:
+            yield from svc(i)
+        elif i in (183,284,286,289):
+            yield from embedded(i,w)
+        else:
+            d = ".movnW 0#2 0#16 3#5" if w == 0x12800003 else decode(w)
+            yield from execute(i,w,d,book_edge=edge,route=True)
+            if not d.startswith(".b "):
+                yield from ("  " + line for line in edge(i,i+1))
+    yield from intervals(137,324,"sweeps","sweep","Audit scanInv")
+    yield """
+theorem scanFound {ls ep tm tr s} (seen : Past ls ep tm tr s) : Located (scanInv ls ep tm tr) s := by
+  refine audited sweeps137to324 ?_ seen
+  refine fun _ _ _ _ _ ↦ ?_
+  simp only [scan137]
+  refine fun _ _ _ e ↦ by cases e
+
+theorem exactScan_proof : exactScan := by
+  refine fun ls ep tm s n tr t start run' ↦ ?_
+  have seen : Past ls ep tm tr t := ⟨s,n,start,run'⟩
+  have loc := scanFound seen
+  refine ⟨fun pc ↦ ?_,fun sites f ↦ ?_⟩
+  · have v := locate loc pc (by omega)
+    simp only [scan315] at v
+    have ⟨b,call,due,bytes,_⟩ := chunkDue (recover seen pc (by omega)) pc v.1
+    refine ⟨b,call,due,bytes⟩
+  · cases sites with
+    | inl pc => refine noDebt (locate loc pc (by omega)) f
+    | inr pc => refine noDebt (locate loc pc (by omega)) f"""

@@ -10,6 +10,7 @@ import loop_history
 import loop_index
 import loop_route
 import loop_state
+import loop_trace
 
 PROOF = PKG / "impl/aarch64/loop.ilk.lean"
 MARK = "-- Generated below by laws/loop_blocks.py."
@@ -285,6 +286,9 @@ def proof(words):
     out.append("\n-- History rows")
     out.append((PKG / "laws/loop_history.lean").read_text().rstrip())
     out.extend(loop_history.generate(words, a64_insts.decode))
+    out.append("\n-- Trace refinement")
+    out.append((PKG / "laws/loop_trace.lean").read_text().rstrip())
+    out.extend(loop_trace.generate(words, a64_insts.decode))
     out.append("")
     return "\n".join(out)
 

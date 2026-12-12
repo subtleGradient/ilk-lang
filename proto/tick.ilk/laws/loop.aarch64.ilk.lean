@@ -792,3 +792,31 @@ def waitingFrontier : Prop :=
       ((t.pc = pcAt 137 ∨ t.pc = pcAt 149 ∨ t.pc = pcAt 171 ∨ t.pc = pcAt 280) →
         waitingAt t.mem tr f 0) ∧
       (t.pc = pcAt 291 → waitingAt t.mem tr f (if f < (t.getX 15#5).toNat then 0 else 1))
+
+-- Trace refinement
+-- The loop compares the low 32 bits of the listener offset. Linux fds fit
+-- in a signed int; the setup limit here is smaller still.
+def traceStart (ls : List Nat) (ep tm : Nat) (s : State) : Prop :=
+  serviceStart s tm ∧ (ls ++ [ep,tm]).Nodup ∧
+  (s.getX 19#5).toNat = ep ∧
+  ls = (List.range 8).map (fun i => (s.getX 21#5).toNat + i) ∧
+  (∀ f, f ∈ ls ++ [ep,tm] → f < 43064) ∧
+  payload s 0x4009c8 101 = notFoundResponse
+
+def exactScan : Prop :=
+  ∀ ls ep tm s n tr t, traceStart ls ep tm s →
+    prefixRun ep n (ls ++ [ep,tm]) (tm :: ls) s tr t →
+    (t.pc = pcAt 315 →
+      let f := (t.getX 16#5).toNat
+      ∃ b, request t = .sendto f b ∧ owesChunk tr f = true ∧
+        tickChunkOk exact ls ep tm tr b = true) ∧
+    ((t.pc = pcAt 144 ∨ t.pc = pcAt 274) → ∀ f, owesChunk tr f = false)
+
+def changedCountOrSkipped : Prop :=
+  let h := exTrace.take 10
+  let changed := h ++ [⟨.sendto 6 (render 1765480000 2),.ok 47⟩]
+  let skipped := h ++ [⟨.epollWait 4 64,.events [5]⟩]
+  kernelOk [3,4,5] changed = true ∧ kernelOk [3,4,5] skipped = true ∧
+  follows 43000 exact [3] 4 5 [] h = true ∧
+  follows 43000 exact [3] 4 5 [] changed = false ∧
+  follows 43000 exact [3] 4 5 [] skipped = false
