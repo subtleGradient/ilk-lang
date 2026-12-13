@@ -1011,6 +1011,10 @@ the growth slope independently by matching tails.
 [Returning pulse](AMT-NULL-PHASE-PULSE.md) predicts
 slower `k^(3/2)` growth with no phase jump. Transverse
 extent and nonlinear persistence remain unresolved.
+[Pulse review](AMT-NULL-PHASE-PULSE-REVIEW.md) confirms
+the growth coefficient by independent shooting.
+[Mechanical pulse seed](AMT-NULL-PHASE-PULSE-SEED.md)
+tests magnetic gain in the layer itself on compact data.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
