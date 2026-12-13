@@ -114,7 +114,11 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [Exact nonlinear focusing](AST-CHARGE-FOCUS.md) breaks the original coupling's material cone even at zero charge. Compact incoming scalar data can have arbitrarily small energy, values and first derivatives and still push the local longitudinal speed above light. Positive bulk modulus survives. The pulse may be remote from a stable scalar core; this is not a core instability or a mechanical launch.
 
+[A separate mechanical construction](AST-CHARGE-MECH-EXIT.md) reaches the same failure from neutral rest for an open range of original couplings, for both masses and either drive sign. A broad timed pulse pushes the field negative; its rebound crosses the acoustic limit. This does not prove access for every potential or with a small work budget.
+
 [Higher-order coupling](AST-CUBIC.md) separates generation from linear amplification. Mechanical loading still creates signed charge from zero, now at order `t¹⁷` instead of `t¹³`. The cycle modulates the **quadratic** pressure response but no longer pumps infinitesimal sound. With an additional bounded constitutive response the frozen acoustic cone stays causal for every scalar value in the stated material neighbourhood. Neither the interaction nor the added field scale is derived from AMT. Nonlinear charge exchange remains.
+
+[Charging is not binding](AST-CHARGE-COST.md). In this model a strictly positive minimum charge and energy are necessary to beat free radiation at equal charge. For the bounded higher-order interaction, even a sufficient work budget cannot transfer energy instantly: a separate bound uses the time integral of squared proper density change. These are necessary conditions, not a selected mass or a formation result.
 
 [The clock comparison](AST-FREQUENCY.md) leaves one conditional interpretation of the proposed frequency increase. A carrier with spatially uniform rest phase oscillates γ times faster at a fixed lab detector after a boost. The moving center completes only `1/γ` as many cycles per lab second. The first rate can track energy without spinning anything up. The rest energy–frequency relation is an input.
 
