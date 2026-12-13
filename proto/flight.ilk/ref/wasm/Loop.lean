@@ -2,7 +2,6 @@ namespace Quote
 open IlkLean.Wasm Lit Next Flat
 
 def simple (c : Nat) := c < 128 ∧ codeAt c ≠ 117
-def Ascii (a : Row) := ∀ j, j < a.length → Flight.byteAt a j < 128
 def body (a : Row) := Flight.concatMap Flight.escapeCp (Flight.cps a)
 def width (c : Nat) : Word := if codeAt c = 0 then 1 else 2
 def payload (c : Nat) := if codeAt c = 0 then byte c else pair (codeAt c)
@@ -22,33 +21,43 @@ theorem consBody (x : UInt8) (xs : Row) (h : x.toNat < 128) :
     body (x :: xs) = Flight.escapeCp x.toNat ++ body xs := by
   simp only [body,Flight.cps,List.length_cons,Flight.points,ite_eq_left h,Flight.concatMap]
 
-theorem prefixBody (a : Row) (k : Nat) (valid : Ascii a) (bound : k ≤ a.length)
+theorem renderAscii (x : UInt8) (xs : Row) (h : x.toNat < 128) :
+    render (x::xs) = Flight.escapeCp x.toNat ++ render xs := by
+  simp only [renderOne x xs (by omega),ite_eq_left h]
+
+theorem clearByte (x : UInt8) (xs : Row) (clear : special x.toNat = false) :
+    render (x::xs) = x :: render xs := by
+  cases Nat.lt_or_ge x.toNat 128 with
+  | inl h =>
+    have cast : x.toNat.toUInt8 = x := UInt8.toNat_inj.mp (Nat.mod_eq_of_lt x.toBitVec.isLt)
+    have e : Flight.escapeCp x.toNat = [x] :=
+      Eq.trans ((agreement ⟨x.toNat,h⟩).1 clear) (congrArg (fun y => [y]) cast)
+    simp only [renderAscii x xs h,e,List.cons_append,List.nil_append]
+  | inr hi =>
+    have ne : x.toNat ≠ 237 := by
+      refine fun eq => ?_
+      simp only [eq] at clear
+      cases clear
+    simp only [renderOne x xs ne,ite_eq_right (Nat.not_lt_of_ge hi)]
+
+theorem prefixBody (a : Row) (k : Nat) (bound : k ≤ a.length)
     (clear : ∀ j, j < k → special (Flight.byteAt a j) = false) :
-    body a = a.take k ++ body (a.drop k) := by
-  refine Nat.rec (motive := fun i => ∀ b : Row, Ascii b → i ≤ b.length →
+    render a = a.take k ++ render (a.drop k) := by
+  refine Nat.rec (motive := fun i => ∀ b : Row, i ≤ b.length →
     (∀ j, j < i → special (Flight.byteAt b j) = false) →
-    body b = b.take i ++ body (b.drop i)) (fun _ _ _ _ => rfl) ?_ k a valid bound clear
-  refine fun i ih b ok enough good => ?_
+    render b = b.take i ++ render (b.drop i)) (fun _ _ _ => rfl) ?_ k a bound clear
+  refine fun i ih b enough good => ?_
   cases b with
   | nil => simp only [List.length_nil] at enough; omega
   | cons x xs =>
-    have h : x.toNat < 128 := ok 0 (Nat.succ_pos _)
-    have cast : x.toNat.toUInt8 = x := by
-      refine UInt8.toNat_inj.mp ?_
-      refine Nat.mod_eq_of_lt x.toBitVec.isLt
-    have e : Flight.escapeCp x.toNat = [x] :=
-      Eq.trans ((agreement ⟨x.toNat,h⟩).1 (good 0 (Nat.succ_pos _))) (congrArg (fun y => [y]) cast)
-    have tail : Ascii xs := by
-      refine fun j hj => ?_
-      refine ok (j+1) (Nat.succ_lt_succ hj)
-    have rest := ih xs tail (Nat.le_of_succ_le_succ enough)
+    have rest := ih xs (Nat.le_of_succ_le_succ enough)
       (by refine fun j hj => ?_; refine good (j+1) (Nat.succ_lt_succ hj))
-    simp only [consBody x xs h,e,List.take_succ_cons,List.drop_succ_cons]
+    simp only [clearByte x xs (good 0 (Nat.succ_pos _)),List.take_succ_cons,List.drop_succ_cons]
     refine congrArg (List.cons x) rest
 
 def Ready (s : State) (dst src stop : Word) (a : Row) :=
   Window s.pages dst src stop a.length ∧ 512 ≤ dst.toNat ∧ tables s.mem ∧
-  holds s.mem src.toNat a ∧ Ascii a
+  holds s.mem src.toNat a ∧ Safe a
 
 theorem residual (s u : State) (dst src stop d p : Word) (a : Row) (k width : Nat)
     (ready : Ready s dst src stop a) (post : Window u.pages d p stop (a.length-k))
@@ -66,17 +75,14 @@ theorem residual (s u : State) (dst src stop d p : Word) (a : Row) (k width : Na
     simp only [addr,keep (src.toNat+(k+j)) (Or.inl (by omega)),Flight.byteAt,List.getD,
       List.getElem?_drop]
     refine read (k+j) (by omega)
-  · refine fun j hj => ?_
-    simp only [List.length_drop] at hj
-    simp only [Flight.byteAt,List.getD,List.getElem?_drop]
-    refine valid (k+j) (by omega)
+  · refine dropSafe a k valid
 
 -- The loop ends immediately before the closing quote. The stronger lower bound
 -- on the emitted length absorbs even the last speculative block into the row.
 def Run (s : State) (dst stop : Word) (a : Row) (start : State) :=
   ∃ (fuel : Nat) (log : List Store) (mem : Mem) (endPos : Word) (t : Tail) (v : Vec),
     Steps encoder fuel start (loopState { s with mem := mem } endPos stop stop t v 212 []) log ∧
-    Span mem dst.toNat endPos.toNat (body a) ∧
+    Span mem dst.toNat endPos.toNat (render a) ∧
     dst.toNat+a.length ≤ endPos.toNat ∧ endPos.toNat ≤ dst.toNat+6*a.length ∧
     FrameOK s.mem mem dst.toNat (endPos.toNat-dst.toNat) ∧
     Covers dst.toNat (endPos.toNat-dst.toNat) log
@@ -84,7 +90,7 @@ def Run (s : State) (dst stop : Word) (a : Row) (start : State) :=
 theorem prepend (s : State) (dst stop d : Word) (a b out : Row)
     (start mid : State) (mem : Mem) (fuel width : Nat) (log : List Store)
     (step : Steps encoder fuel start mid log)
-    (span : Span mem dst.toNat d.toNat out) (law : body a = out ++ body b)
+    (span : Span mem dst.toNat d.toNat out) (law : render a = out ++ render b)
     (lo : dst.toNat+a.length ≤ d.toNat+b.length)
     (hi : d.toNat+6*b.length ≤ dst.toNat+6*a.length)
     (fit : dst.toNat+width ≤ d.toNat+b.length)
@@ -195,7 +201,7 @@ theorem shortMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
     have tail := ih u (dst+width c) (src+1) stop (current t (byte c) (codeAt c)) v xs true
       (by simp only [rank,List.length_cons,Bool.false_eq_true,ite_true,ite_false]; omega) r
     have span := scalarSpan s dst c ok d
-    refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span (consBody x xs ok.1)
+    refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span (renderAscii x xs ok.1)
       (by simp only [List.length_cons]; omega) (by simp only [List.length_cons]; omega)
       (by omega) keep (oneStore _ _) tail
 
@@ -248,15 +254,14 @@ theorem hexCovers (a : Nat) : Covers a 6 (hexLog a) := by
     | inl e => cases e; and_intros <;> simp <;> omega
     | inr e => cases e; and_intros <;> simp <;> omega
 
-theorem scalarMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
-    (x : UInt8) (xs : Row) (ready : Ready s dst src stop (x::xs))
+theorem asciiMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
+    (x : UInt8) (xs : Row) (small : x.toNat < 128) (ready : Ready s dst src stop (x::xs))
     (ih : IH (rank (x::xs) false)) :
     Run s dst stop (x::xs) (loopState s dst src stop t v 69) :=
   let c := byte x.toNat
   let u := { s with mem := hexOut s.mem dst.toNat c }
   by
-    have ⟨w,base,tab,read,valid⟩ := ready
-    have small : x.toNat < 128 := valid 0 (Nat.succ_pos _)
+    have ⟨w,base,tab,read,_⟩ := ready
     cases Decidable.em (codeAt x.toNat = 117) with
     | inr no => refine shortMore s dst src stop t v x xs ready ih ⟨small,no⟩
     | inl yes =>
@@ -282,9 +287,88 @@ theorem scalarMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
         have length : (Flight.escapeCp x.toNat).length = 6 := facts.2.2.2.1
         refine ⟨by omega,fun j h => ?_⟩
         refine Eq.trans (hexWritten s.mem dst.toNat c j (by omega)) (facts.2.2.2.2 ⟨j,by omega⟩)
-      refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span (consBody x xs small)
+      refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span (renderAscii x xs small)
         (by simp only [List.length_cons]; omega) (by simp only [List.length_cons]; omega)
         (by omega) keep (hexCovers _) tail
+
+theorem highMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
+    (x : UInt8) (xs : Row) (high : 128 ≤ x.toNat) (ne : x.toNat ≠ 237)
+    (ready : Ready s dst src stop (x::xs)) (ih : IH (rank (x::xs) false)) :
+    Run s dst stop (x::xs) (loopState s dst src stop t v 69) :=
+  let c := byte x.toNat
+  let u := put s dst 1 c.toNat
+  by
+    have ⟨w,base,tab,read,_⟩ := ready
+    have ⟨len,sep,_,room,_⟩ := w
+    simp only [List.length_cons] at len room
+    have lim : x.toNat < 256 := x.toBitVec.isLt
+    have eq : (byte x.toNat).toNat = x.toNat := Nat.mod_eq_of_lt (by omega : x.toNat < 2^32)
+    have test : byte x.toNat ≠ 237 := by
+      refine fun h => ?_
+      simp only [h] at eq
+      refine ne eq.symm
+    have load := fetchAny s dst src stop t v x.toNat (by omega) (by omega) (by omega)
+      tab (read 0 (Nat.succ_pos _)) lim
+    simp only [selected,ite_eq_right (Nat.not_lt_of_ge high),direct,irel,decide_eq_true test] at load
+    have path := chain load (plainByte s dst src stop t v c (by omega))
+    have one : (1 : Word).toNat = 1 := rfl
+    have ⟨post,d,p⟩ := slide _ _ _ _ (x::xs).length 1 1 w (Nat.succ_le_succ (Nat.zero_le _)) (by decide)
+    have keep : FrameOK s.mem u.mem dst.toNat 1 := storeFrame _ _ _ _
+    have r : Ready u (dst+1) (src+1) stop xs :=
+      residual s u dst src stop _ _ (x::xs) 1 _ ready post (by omega) p keep
+    have tail := ih u (dst+1) (src+1) stop (current t c 0) v xs true
+      (by simp only [rank,List.length_cons,Bool.false_eq_true,ite_true,ite_false]; omega) r
+    have span : Span u.mem dst.toNat (dst+1).toNat [x] := by
+      simp only [d,one]
+      refine singleton x (Eq.trans (writtenAt s.mem dst.toNat 1 (byte x.toNat).toNat 0 (by decide)) ?_)
+      simp only [eq,Nat.mul_zero,Nat.pow_zero,Nat.div_one,Nat.mod_eq_of_lt lim]
+    have law := (literalByte x high ne xs ready.2.2.2.2.2).2
+    refine prepend s dst stop _ (x::xs) xs _ _ _ _ _ _ _ path span law
+      (by simp only [List.length_cons]; omega) (by simp only [List.length_cons]; omega)
+      (by omega) keep (oneStore _ _) tail
+
+theorem edMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
+    (x y z : UInt8) (xs : Row) (ed : x.toNat = 237)
+    (ready : Ready s dst src stop (x::y::z::xs)) (ih : IH (rank (x::y::z::xs) false)) :
+    Run s dst stop (x::y::z::xs) (loopState s dst src stop t v 69) := by
+  have ⟨w,base,tab,read,safe⟩ := ready
+  have ⟨len,sep,_,room,_⟩ := w
+  have ⟨hy,hz⟩ := safe.1 ed
+  simp only [List.length_cons] at len room
+  have lead : (s.mem src.toNat).toNat = x.toNat := read 0 (by simp)
+  have ⟨f,m,k,l,log,path,lo,hi,bytes,keep,stores⟩ :=
+    emitED s dst src stop t v y z (by omega) sep base tab (by omega) (Eq.trans lead ed)
+      (read 1 (by simp)) (read 2 (by simp)) hy hz
+  have three : (3 : Word).toNat = 3 := rfl
+  have ⟨post,d,p⟩ := slide _ _ _ _ (x::y::z::xs).length 3 k w
+    (by simp only [three,List.length_cons]; omega) (by omega)
+  have r : Ready { s with mem := m } (dst+k) (src+3) stop xs :=
+    residual s { s with mem := m } dst src stop _ _ (x::y::z::xs) 3 _ ready post (by omega) p keep
+  have tail := ih _ (dst+k) (src+3) stop l v xs true
+    (by simp only [rank,List.length_cons,Bool.false_eq_true,ite_true,ite_false]; omega) r
+  have span : Span m dst.toNat (dst+k).toNat (triple y z) := by simp only [d]; refine bytes
+  have law : render (x::y::z::xs) = triple y z ++ render xs := by simp only [render,ite_eq_left ed]
+  refine prepend s dst stop _ (x::y::z::xs) xs _ _ _ _ _ _ _ path span law
+    (by simp only [List.length_cons]; omega) (by simp only [List.length_cons]; omega)
+    (by omega) keep stores tail
+
+theorem scalarMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
+    (x : UInt8) (xs : Row) (ready : Ready s dst src stop (x::xs))
+    (ih : IH (rank (x::xs) false)) :
+    Run s dst stop (x::xs) (loopState s dst src stop t v 69) := by
+  cases Nat.lt_or_ge x.toNat 128 with
+  | inl small => refine asciiMore s dst src stop t v x xs small ready ih
+  | inr high =>
+    cases Decidable.em (x.toNat = 237) with
+    | inr ne => refine highMore s dst src stop t v x xs high ne ready ih
+    | inl ed =>
+      have more := ready.2.2.2.2.1 ed
+      cases xs with
+      | nil => cases more
+      | cons y ys =>
+        cases ys with
+        | nil => cases more
+        | cons z zs => refine edMore s dst src stop t v x y z zs ed ready ih
 
 theorem scalarDone (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
     (w : Window s.pages dst src stop 0) :
@@ -333,7 +417,7 @@ theorem blockMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
   let vec := blockWord s src
   let k := advanceBy vec
   by
-    have ⟨w,_,_,read,valid⟩ := ready
+    have ⟨w,_,_,read,_⟩ := ready
     have ⟨len,sep,small,room,_⟩ := w
     have enter := cutover s dst src stop t v (by omega) (by omega)
     simp only [ite_eq_left (by omega : 16 ≤ stop.toNat-src.toNat)] at enter
@@ -360,7 +444,7 @@ theorem blockMore (s : State) (dst src stop : Word) (t : Tail) (v : Vec)
         have keep : u.mem (dst.toNat+j) = s.mem (src.toNat+j) := (bytes j h).1
         simp only [keep,Flight.byteAt,List.getD,List.getElem?_take,h,ite_true]
         refine read j (by omega)
-    have law := prefixBody a k.toNat valid limit (by
+    have law := prefixBody a k.toNat limit (by
       refine fun j h => ?_
       have e := (bytes j h).2
       simp only [read j (by omega)] at e
@@ -471,9 +555,9 @@ def Quoted (s : State) (dst : Word) (expected : Row) (start : State) :=
     Span mem dst.toNat q.toNat expected ∧
     FrameOK s.mem mem dst.toNat expected.length ∧ Covers dst.toNat expected.length log
 
-theorem quoteAscii (s : State) (dst src len : Word) (a : Row) (b : Bool)
+theorem quoteWtf (s : State) (dst src len : Word) (a : Row) (b : Bool)
     (caller : s.frames ≠ []) (table : tables s.mem) (base : 512 ≤ dst.toNat)
-    (input : holds s.mem src.toNat a) (size : len.toNat = a.length) (valid : Ascii a)
+    (input : holds s.mem src.toNat a) (size : len.toNat = a.length) (valid : Flight.wtf8Ok a = true)
     (before : src.toNat+len.toNat ≤ dst.toNat)
     (reserved : dst.toNat+len.toNat*6+120 ≤ s.pages*65536) (max : s.pages ≤ 65536) :
     Quoted s dst (Flight.quote (if b then 36::a else a))
@@ -482,6 +566,7 @@ theorem quoteAscii (s : State) (dst src len : Word) (a : Row) (b : Bool)
   let u := opened s dst
   let stop := src+len
   by
+    have ⟨safe,agree⟩ := lawBytes a valid
     have flag : (dollarWord b).toNat ≤ 1 := by cases b <;> decide +kernel
     have leadSpan : Span u.mem dst.toNat d.toNat (lead b) := header s dst b (by omega)
     have off : dst.toNat+1 ≤ d.toNat ∧ d.toNat ≤ dst.toNat+2 := by
@@ -491,7 +576,7 @@ theorem quoteAscii (s : State) (dst src len : Word) (a : Row) (b : Bool)
     have keep : FrameOK s.mem u.mem dst.toNat 2 := storeFrame _ _ _ _
     have w : Window s.pages d src stop len.toNat := (initialWindow _ _ _ _ _ before flag reserved max).1
     have ready : Ready u d src stop a := by
-      refine ⟨?_,by omega,?_,?_,valid⟩
+      refine ⟨?_,by omega,?_,?_,safe⟩
       · simp only [← size]
         refine w
       · refine fun j h => ?_
@@ -503,6 +588,8 @@ theorem quoteAscii (s : State) (dst src len : Word) (a : Row) (b : Bool)
         refine input j h
     have ⟨f,l,m,q,t,v,path,bytes,lo,hi,frame,writes⟩ :=
       loopRun u d src stop (len,dollarWord b,0,0,0,0) 0 a ready
+    have law : render a = body a := agree
+    simp only [law] at bytes
     have openStep := beginLoop s dst src len (dollarWord b) (by omega)
     have closeStep := endLoop { u with mem := m } q stop t v caller
       (by refine (by omega : q.toNat+1 ≤ s.pages*65536))
@@ -578,30 +665,39 @@ theorem dollarTest (mem : Mem) (src len : Word) (a : Row)
     simp only [cast] at h
     refine h
 
-theorem asciiUnits (a : Row) (valid : Ascii a) : Flight.units a = a.length := by
-  have count : ∀ b : Row, Ascii b → ∀ n : Nat,
-      (Flight.cps b).foldl (fun k c => k + (if c ≥ 65536 then 2 else 1)) n = n+b.length := by
-    refine List.rec (motive := fun b : Row => Ascii b → ∀ n : Nat,
-      (Flight.cps b).foldl (fun k c => k + (if c ≥ 65536 then 2 else 1)) n = n+b.length)
-      (fun _ _ => rfl) ?_
-    refine fun x xs ih ok n => ?_
-    have h : x.toNat < 128 := ok 0 (Nat.succ_pos _)
-    have tail : Ascii xs := by
-      refine fun j hj => ?_
-      refine ok (j+1) (Nat.succ_lt_succ hj)
-    have eq : Flight.cps (x::xs) = x.toNat :: Flight.cps xs := by
-      simp only [Flight.cps,List.length_cons,Flight.points,ite_eq_left h]
-    simp only [eq,List.foldl_cons,ite_eq_right (by omega : ¬ x.toNat ≥ 65536),ih tail,List.length_cons]
-    omega
-  refine Eq.trans (count a valid 0) (Nat.zero_add _)
+theorem unitsBound (a : Row) (valid : Flight.wtf8Ok a = true) : Flight.units a ≤ a.length := by
+  have count : ∀ ps : List Nat, ∀ n : Nat,
+      ps.foldl (fun k c => k + (if c ≥ 65536 then 2 else 1)) n ≤ n+(Flight.concatMap Flight.utf8 ps).length := by
+    refine List.rec (motive := fun ps : List Nat => ∀ n : Nat,
+      ps.foldl (fun k c => k + (if c ≥ 65536 then 2 else 1)) n ≤ n+(Flight.concatMap Flight.utf8 ps).length)
+      (fun _ => Nat.le_refl _) ?_
+    refine fun x xs ih n => ?_
+    have width : (if x ≥ 65536 then 2 else 1) ≤ (Flight.utf8 x).length := by
+      simp only [Flight.utf8]
+      split
+      · simp only [ite_eq_right (by omega : ¬ x < 128),ite_eq_right (by omega : ¬ x < 2048),
+          ite_eq_right (by omega : ¬ x < 65536),List.length_cons,List.length_nil]
+        decide
+      · simp only [ite_eq_left (by omega : x < 65536)]
+        split
+        · simp
+        · split <;> simp
+    simp only [List.foldl_cons,Flight.concatMap,List.length_append]
+    refine Nat.le_trans (ih _) (by omega)
+  simp only [Flight.wtf8Ok,Bool.and_eq_true,beq_iff_eq] at valid
+  have h := count (Flight.cps a) 0
+  simp only [valid.1.2,Nat.zero_add] at h
+  refine h
 
 theorem inlineLaw (a : Row) (id : Nat) (tag : Flight.tagOf a 0 = 4)
-    (valid : Ascii (Flight.strOf a 0)) (short : (Flight.strOf a 0).length < 1024) :
+    (valid : Flight.wtf8Ok (Flight.strOf a 0) = true) (short : (Flight.strOf a 0).length < 1024) :
     let bs := Flight.strOf a 0
     Flight.scalar a 0 id = (Flight.quote (if bs.head? == some 36 then 36::bs else bs),id) := by
   have skip : Flight.isTextRow (Flight.strOf a 0) = false := by
-    simp only [Flight.isTextRow,Flight.textMin,asciiUnits _ valid,decide_eq_false (Nat.not_le_of_gt short)]
-    refine rfl
+    have few : Flight.units (Flight.strOf a 0) < 1024 := Nat.lt_of_le_of_lt (unitsBound _ valid) short
+    have test : decide (1024 ≤ Flight.units (Flight.strOf a 0)) = false :=
+      decide_eq_false (Nat.not_le_of_gt few)
+    refine congrArg (fun b => b && Flight.wellFormed (Flight.strOf a 0)) test
   simp only [Flight.scalar,tag,skip]
   cases (Flight.strOf a 0).head? == some 36 <;> refine rfl
 
@@ -610,8 +706,8 @@ def suspended (s : State) (pos i p len src : Word) (t : Tail) : State :=
     (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2) (⟨297,0,0⟩ :: arms.drop 6)] }
 
 -- From the fetched root through the actual return to next at PC 295.
-theorem inlineAscii (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail) (a : Row)
-    (tag : Flight.tagOf a 0 = 4) (valid : Ascii (Flight.strOf a 0))
+theorem inlineWtf (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail) (a : Row)
+    (tag : Flight.tagOf a 0 = 4) (valid : Flight.wtf8Ok (Flight.strOf a 0) = true)
     (input : holds mem (source l mem p).toNat (Flight.strOf a 0))
     (size : len.toNat = (Flight.strOf a 0).length) (short : len.toNat < 1024)
     (node : p.toNat+8+4 ≤ l.1*65536) (before : (source l mem p).toNat+len.toNat ≤ pos.toNat)
@@ -634,7 +730,7 @@ theorem inlineAscii (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tai
         dollarTest mem src len bs input size
       simp only [activeQuote,test]
       refine rfl
-    have call := quoteAscii u pos src len bs (bs.head? == some 36) (List.cons_ne_nil _ _)
+    have call := quoteWtf u pos src len bs (bs.head? == some 36) (List.cons_ne_nil _ _)
       table base input size valid before space bound
     have ⟨fuel,log,out,q,path,span,keep,covers⟩ := call
     have law := inlineLaw a 0 tag valid (by omega)

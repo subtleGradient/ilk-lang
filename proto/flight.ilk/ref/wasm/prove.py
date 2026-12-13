@@ -309,18 +309,22 @@ def string_cases(original):
     # Values, not keys. Count JS units independently of the encoded byte length.
     cases = [("A", n) for n in (0, 15, 16, 17, 1023, 1024, 1025)]
     cases += [(c, n) for c in ("€", "😀") for n in (511, 512, 1023, 1024)]
-    cases += [("ed", n) for n in (15, 1023, 3068, 3069, 11000)]
+    cases += [("ed", n) for n in (1023, 3068, 3069, 11000)]
     cases += [('$"\\\n\x1f', 3), ("3072-edge", 2), ("3072-edge", 3), ("3072-edge", 4)]
     cases += [("\x00", 1023), ("ascii-cycle", 1023), ("ascii-cycle", 1024)]
+    cases += [(c, n) for c in ("¢", "€", "😀", "\ud7ff", "ed", "low")
+              for n in range(16 - (3 if c in ("ed", "low") else len(c.encode())) + 1, 16)]
     probe = r"""
       const m = new WebAssembly.Module(require('fs').readFileSync(0));
       const results = [];
       for (const [c, n] of JSON.parse(process.argv[1])) {
-        const lone = c === 'ed';
-        const str = lone ? 'A'.repeat(n) + '\ud800' :
+        const lone = c === 'ed' || c === 'low';
+        const split = ['¢', '€', '😀', '\ud7ff'].includes(c) && n < 16;
+        const str = lone ? 'A'.repeat(n) + (c === 'low' ? '\udfff' : '\ud800') :
+                    split ? 'A'.repeat(n) + c + '"' :
                     c === 'ascii-cycle' ? Array.from({length:n},(_,i)=>String.fromCharCode(i%128)).join('') :
                     c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
-        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from([237,160,128])])
+        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from(c === 'low' ? [237,191,191] : [237,160,128])])
                            : Buffer.from(str);
         const text = !lone && str.length >= 1024;
         const expected = text ? `1:T${bytes.length.toString(16)},${str}0:"$1"\n`
@@ -571,10 +575,10 @@ def main():
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
-                          "depth-zero ASCII from fetched string through return to next for len < 1024; "
-                          "internal ASCII quote through return, "
+                           "depth-zero valid WTF-8 from fetched string through return to next for len < 1024; "
+                           "internal valid WTF-8 quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
-                          "and confined stores; finite WTF-8 and string/key stream witnesses; "
+                           "and confined stores; finite exported string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},

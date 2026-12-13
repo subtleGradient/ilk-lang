@@ -8,7 +8,7 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "e3c81e5b1d9f2cf6e8b5dcd974c40b18e6f36cf454c5d036b182772334a74e15",
+    "proto/flight.ilk/ref/wasm/prove.py": "8634df7f4a4f04de708fbd780548fcb577a1a6a68cd2e840ce86f2fb6df7aa79",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "13ea650f3bcf059557c57570b15c9e74d976559ea696c94cec71ddc836b614fc",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
@@ -20,7 +20,7 @@
     "proto/flight.ilk/ref/wasm/Scalar.lean": "a6f8f13385c4eb4834b5bb783a85976bbe57119bda20e30472dd7b754fad8166",
     "proto/flight.ilk/ref/wasm/Wtf.lean": "f7914557017ce7d9da8dfaa967fff190390b0d56ce4a433c97b94c7c6c8d387c",
     "proto/flight.ilk/ref/wasm/ED.lean": "e89e3189fd5816f31c265e0cd1e75481526cc36d06dc710a656bdb540d136d21",
-    "proto/flight.ilk/ref/wasm/Loop.lean": "a737172a45dbc5e0ae41d7ae19960d6eeb3398bda24a51c6510bfc1c45f38c4d",
+    "proto/flight.ilk/ref/wasm/Loop.lean": "b30a2bf6683b88c004bdc51cd265b3f087675ffd11797356a53b6c58226b9a98",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -28,7 +28,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; depth-zero ASCII from fetched string through return to next for len < 1024; internal ASCII quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; finite WTF-8 and string/key stream witnesses; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; depth-zero valid WTF-8 from fetched string through return to next for len < 1024; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; finite exported string/key stream witnesses; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -307,6 +307,8 @@
     "'Quote.emitED' depends on axioms: [propext, Quot.sound]",
     "'Quote.agreement' depends on axioms: [propext, Quot.sound]",
     "'Quote.consBody' depends on axioms: [propext]",
+    "'Quote.renderAscii' depends on axioms: [propext, Quot.sound]",
+    "'Quote.clearByte' depends on axioms: [propext, Quot.sound]",
     "'Quote.prefixBody' depends on axioms: [propext, Quot.sound]",
     "'Quote.residual' depends on axioms: [propext, Quot.sound]",
     "'Quote.prepend' depends on axioms: [propext, Quot.sound]",
@@ -317,6 +319,9 @@
     "'Quote.hexAgreement' depends on axioms: [propext, Quot.sound]",
     "'Quote.hexWritten' depends on axioms: [propext, Quot.sound]",
     "'Quote.hexCovers' depends on axioms: [propext, Quot.sound]",
+    "'Quote.asciiMore' depends on axioms: [propext, Quot.sound]",
+    "'Quote.highMore' depends on axioms: [propext, Quot.sound]",
+    "'Quote.edMore' depends on axioms: [propext, Quot.sound]",
     "'Quote.scalarMore' depends on axioms: [propext, Quot.sound]",
     "'Quote.scalarDone' depends on axioms: [propext, Quot.sound]",
     "'Quote.route' depends on axioms: [propext, Quot.sound]",
@@ -324,11 +329,11 @@
     "'Quote.loopRun' depends on axioms: [propext, Quot.sound]",
     "'Quote.header' depends on axioms: [propext, Quot.sound]",
     "'Quote.endLoop' depends on axioms: [propext, Quot.sound]",
-    "'Quote.quoteAscii' depends on axioms: [propext, Quot.sound]",
+    "'Quote.quoteWtf' depends on axioms: [propext, Quot.sound]",
     "'Quote.dollarTest' depends on axioms: [propext, Quot.sound]",
-    "'Quote.asciiUnits' depends on axioms: [propext, Quot.sound]",
+    "'Quote.unitsBound' depends on axioms: [propext, Quot.sound]",
     "'Quote.inlineLaw' depends on axioms: [propext, Quot.sound]",
-    "'Quote.inlineAscii' depends on axioms: [propext, Quot.sound]"
+    "'Quote.inlineWtf' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {
@@ -424,10 +429,6 @@
       ],
       [
         "ed",
-        15
-      ],
-      [
-        "ed",
         1023
       ],
       [
@@ -469,6 +470,54 @@
       [
         "ascii-cycle",
         1024
+      ],
+      [
+        "\u00a2",
+        15
+      ],
+      [
+        "\u20ac",
+        14
+      ],
+      [
+        "\u20ac",
+        15
+      ],
+      [
+        "\ud83d\ude00",
+        13
+      ],
+      [
+        "\ud83d\ude00",
+        14
+      ],
+      [
+        "\ud83d\ude00",
+        15
+      ],
+      [
+        "\ud7ff",
+        14
+      ],
+      [
+        "\ud7ff",
+        15
+      ],
+      [
+        "ed",
+        14
+      ],
+      [
+        "ed",
+        15
+      ],
+      [
+        "low",
+        14
+      ],
+      [
+        "low",
+        15
       ]
     ],
     "columns": [
@@ -771,25 +820,6 @@
         true
       ],
       [
-        18,
-        16,
-        1,
-        [
-          25,
-          1
-        ],
-        true
-      ],
-      [
-        18,
-        16,
-        4294967295,
-        [
-          26
-        ],
-        true
-      ],
-      [
         1026,
         1024,
         1,
@@ -999,6 +1029,234 @@
         4294967295,
         [
           1038
+        ],
+        true
+      ],
+      [
+        18,
+        17,
+        1,
+        [
+          23,
+          1
+        ],
+        true
+      ],
+      [
+        18,
+        17,
+        4294967295,
+        [
+          24
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        1,
+        [
+          23,
+          1
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        4294967295,
+        [
+          24
+        ],
+        true
+      ],
+      [
+        19,
+        17,
+        1,
+        [
+          24,
+          1
+        ],
+        true
+      ],
+      [
+        19,
+        17,
+        4294967295,
+        [
+          25
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        1,
+        [
+          23,
+          1
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        4294967295,
+        [
+          24
+        ],
+        true
+      ],
+      [
+        19,
+        17,
+        1,
+        [
+          24,
+          1
+        ],
+        true
+      ],
+      [
+        19,
+        17,
+        4294967295,
+        [
+          25
+        ],
+        true
+      ],
+      [
+        20,
+        18,
+        1,
+        [
+          25,
+          1
+        ],
+        true
+      ],
+      [
+        20,
+        18,
+        4294967295,
+        [
+          26
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        1,
+        [
+          23,
+          1
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        4294967295,
+        [
+          24
+        ],
+        true
+      ],
+      [
+        19,
+        17,
+        1,
+        [
+          24,
+          1
+        ],
+        true
+      ],
+      [
+        19,
+        17,
+        4294967295,
+        [
+          25
+        ],
+        true
+      ],
+      [
+        17,
+        15,
+        1,
+        [
+          24,
+          1
+        ],
+        true
+      ],
+      [
+        17,
+        15,
+        4294967295,
+        [
+          25
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        1,
+        [
+          25,
+          1
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        4294967295,
+        [
+          26
+        ],
+        true
+      ],
+      [
+        17,
+        15,
+        1,
+        [
+          24,
+          1
+        ],
+        true
+      ],
+      [
+        17,
+        15,
+        4294967295,
+        [
+          25
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        1,
+        [
+          25,
+          1
+        ],
+        true
+      ],
+      [
+        18,
+        16,
+        4294967295,
+        [
+          26
         ],
         true
       ]
