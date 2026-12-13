@@ -348,7 +348,9 @@ changed model bytes and lengths at chunks 0, 6, 1031, 2062, 3094 and
 arena upload, `start` and the exported stream through zero, for every i32
 chunk. The concatenated pieces equal [draft `Flight.encode`](../../laws/_flight.ilk.lean).
 `Nodes` admits arrays and objects (including `[]` and `{}`), keys,
-strings and the four fixed literals. `Flight.WellFormed` requires a
+strings, the four fixed literals and [covered numbers](../../ref/wasm/NumberNode.lean):
+both zeros, both infinities, every NaN and exact integers of magnitude
+below `2^53`. `Flight.WellFormed` requires a
 single root, keys in member positions, distinct keys within each object
 and JavaScript index-key ordering. The encoder does not sort or validate
 the input. Key and string slices must be in the heap and valid WTF-8;
@@ -424,17 +426,28 @@ agree. The [receipt](../../ref/results/wasm-lit.json) records piece lengths
 at chunks 0, 9, 1031 and `0xffffffff` and abbreviates the long key after
 full byte comparison. Lean must reject the constant at `Quote.keyFlag`.
 
-Number nodes are outside this stream theorem. The internal formatter
-has [separate checked paths](#checked-number-paths).
+**Number nodes.** `numberCall` follows tag 3 from PC 188 through the
+eight-byte field B load at PC 230 and call 13. `numericValue` uses
+[the formatter proof](#checked-number-paths) to return to PC 348 with
+the draft scalar bytes and unchanged text ID. `Pairs` requires the packed
+digit table at bytes 0–199 when the arena contains a number. `scratchBuffer`
+preserves that table, the live frames below 11776, the arena and the
+buffered prefix across writes to `[11776,11808)` and the new output.
+
+The [receipt](../../ref/results/wasm-lit.json) includes a Node comparison
+with `-9007199254740991` under 64 live frames, a second array of boundary
+and special values, and two references to a shared 98,000-byte slice.
+All 196,289 bytes matched at chunks 0, 1, 17, 98009 and `0xffffffff`.
 
 ## Checked number paths
 
-[Number.lean](../../ref/wasm/Number.lean) checks internal `$num` (13).
-`Decimal.binding` identifies its instruction list with the Lean decoder's
-result. The [driver](../../ref/wasm/prove.py) extracts `$lit`, `$utoa`,
+[Number.lean](../../ref/wasm/Number.lean) and
+[Digits.lean](../../ref/wasm/Digits.lean) check internal `$num` (13)
+and `$utoa` (10). `Decimal.binding` identifies both instruction lists with
+the Lean decoder's results. The [driver](../../ref/wasm/prove.py) extracts `$lit`, `$utoa`,
 `$umulh`, `$rop` and `$num` and the active literal, pair and power tables
-from the checked module. Other functions are stubs. These results concern
-the helper, not the exported test wrapper or tag 3 in `next`.
+from the checked module. The formatter and traversal share a module
+binding. The exported `number` test wrapper is exercised separately in Node.
 
 - **Special values.** `nanRun` covers both signs and every nonzero
   payload, without executing a floating-point operation. `nanText` uses
@@ -459,8 +472,24 @@ the helper, not the exported test wrapper or tag 3 in `next`.
   zero. `stripped` preserves the value when removing zeros; `rendered`
   restores them in ordinary notation. Thus `integerLaw` gives signed
   `Flight.dec x` directly from `Flight.numberText`. `div100` checks the
-  reciprocal arithmetic for every unsigned i32. The general `$utoa`
-  scratch writes, return and copy still need composition with this law.
+  reciprocal arithmetic for every unsigned i32.
+- **Backward digit writes.** `Decimal.digits` covers `0 ≤ v < 10^17`.
+  At `v ≥ 100000000` the first loop stores exactly four low pairs;
+  with `j` left the value still to write is `hi * 100^j + x`, including
+  when `x` is zero. The second loop divides the remaining unsigned i32
+  by 100 until one or two digits remain. Both loops use the checked
+  multiply-shift, doubled remainder, pair-table load and 16-bit store.
+  `Ready` requires the 100 packed pairs at bytes 0–199, at least one
+  page, a caller and enough scratch before the supplied end. `Patch`
+  tracks every store, unchanged memory outside the digit span and the
+  bytes themselves. At end 11808, at most 17 digits occupy `[11791,11808)`.
+- **Copy and return.** `Decimal.exactPrint` follows the returned pointer
+  through local 19, `11808 - start`, `$lit` and the return at PC 90.
+  For a caller with no saved operands, destination at least 11808 and
+  18 writable bytes with a nonwrapping end, the result is the end pointer
+  of the exact draft `numberText` span. The only writes are within that
+  span and scratch `[11776,11808)`. `Steps` carries the execution cost
+  through arbitrary remaining fuel and prior store history.
 - **Schubfach.** `fallback` follows a failed gate to PC 92. `unpack`
   reaches PC 115 with `Flight.mantOf` and `Flight.exp2Of`, including
   subnormals. Products, rounding intervals, candidate selection and final
@@ -474,6 +503,12 @@ the helper, not the exported test wrapper or tag 3 in `next`.
 to the integer path. Node's `number` export turns `1.5`, `-1.5` and `0.1`
 into `1`, `-1` and `0`. The [receipt](../../ref/results/wasm-lit.json)
 requires a type mismatch at `Decimal.testGate` on the mutated bytes.
+
+**Split control.** At byte 2243 the driver increases the `$utoa` divisor
+from 100000000 to 100000001 while leaving the split threshold alone.
+The changed module prints `000000000` and `-000000000` at the two
+signed boundaries. `99999999` and `100000001` still print correctly.
+Lean rejects the constant feeding PC 6 at `Decimal.divisor`.
 
 ## Checked exported string roots
 

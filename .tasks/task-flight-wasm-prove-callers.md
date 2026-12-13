@@ -319,3 +319,25 @@ then composes these against the package laws and checks freshness and rejection 
   the draft rounding and shortest rules. The four complete Schubfach
   executions are witnesses only. Tag 3 stream composition, early-yield-only
   fits and the general encoder verdict remain open.
+
+## Evidence — integer returns and number streams from `27d0466`
+
+- `f662bfe`: [digit proof](../proto/flight.ilk/ref/wasm/Digits.lean)
+  covers both checked `$utoa` loops below `10^17`, including zero-padded
+  low groups. `exactPrint` composes sign, confined scratch, `$lit` and
+  return against the independent `integerLaw`. Increasing the divisor
+  at byte 2243 made `±100000000` print nine zeros with the original sign;
+  both positive neighbors still matched. Lean rejected `Decimal.divisor`.
+- `703f046`: [covered numbers](../proto/flight.ilk/ref/wasm/NumberNode.lean)
+  now compose through [nestedStream](../proto/flight.ilk/ref/wasm/Nested.lean)
+  for every i32 chunk under the [stream bounds](../proto/flight.ilk/impl/wasm/README.md#mixed-arrays-and-objects).
+  This includes both zeros, infinities, all NaNs and signed exact integers
+  of magnitude below `2^53`. The Node probe matched 196,289 bytes at
+  five chunk sizes with 64 live frames.
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) on
+  `wasm:ede65051cdc2c112`: 513 distinct audited theorems, only `propext`
+  and `Quot.sound`, 17 targeted rejections. Receipt inputs matched
+  locally. No trusted-base change.
+- Still open: general Schubfach arithmetic, selection and layout against
+  the draft law, remaining finite doubles in streams, early-yield-only
+  fits and the general encoder verdict.
