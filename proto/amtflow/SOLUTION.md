@@ -416,6 +416,10 @@ speeds; it does not ensure the rotational wedge stays liftable.
 recoil conflict. [Two disjoint slip packets](AMT-ROTATION-HELICITY.md)
 can generate nonzero integrated wedge helicity for either free
 dispersion. No smooth single-pair velocity can then supply that curl.
+[The recoil threshold audit](AMT-ROTATION-THRESHOLD-REVIEW.md)
+confirms the strict coefficient. [Cold mechanical emission](AMT-DIRECTION-HELICITY.md)
+also gives nonzero integrated helicity. A supported return to
+simultaneous rest removes the ambiguity about which slice to use.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
