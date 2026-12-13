@@ -265,8 +265,18 @@ theorem growMany (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp 
       { resized s sp (pageCount (wanted pos need).toNat) with frames := [fr] } := by
   have deltaEq := extraNat (wanted pos need) s.pages fits grow
   have max := (rounded _ fits).2.2
-  have a : Steps (Resume.code m d) 9
+  have before : Steps (Resume.code m d) 4
       (ensuring (env s limit sp) fr pos need 22 (capacity s.pages) [.i32 1])
+      (ensuring (env s limit sp) fr pos need 26 (capacity s.pages)
+        [.i64 (wanted pos need - capacity s.pages)] [⟨38,0,0⟩]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have bias := single (rounding m Resume.prep Resume.beginFn Resume.address d (env s limit sp) fr
+    [.i32 pos,.i64 need,.i64 (wanted pos need),.i64 (capacity s.pages)] (wanted pos need - capacity s.pages))
+  have after : Steps (Resume.code m d) 4
+      (ensuring (env s limit sp) fr pos need 27 (capacity s.pages)
+        [.i64 65535,.i64 (wanted pos need - capacity s.pages)] [⟨38,0,0⟩])
       (ensuring (env s limit sp) fr pos need 31 (capacity s.pages)
         [.i32 (extra (wanted pos need) s.pages)] [⟨38,0,0⟩]) := by
     refine quiet _ _ _ _ ?_
@@ -298,7 +308,7 @@ theorem growMany (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp 
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  refine chain (chain a (single b)) (chain (c _) (e _))
+  refine chain (chain (chain (chain before bias) after) (single b)) (chain (c _) (e _))
 
 def ensureCost (pages : Nat) (limit : Word) (goal : Nat) :=
   if goal ≤ limit.toNat then 2 else if goal ≤ pages*65536 then 17 else 30

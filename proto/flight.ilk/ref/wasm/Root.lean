@@ -260,8 +260,8 @@ theorem preserveUpload (a : Row) (mem out : Mem) (p n : Nat) (upload : holds mem
   simp only [keep (65536+j) (Or.inl (by omega))]
   refine upload j h
 
--- PC 94 reserves the model prefix. The text-row reservation leaves
--- enough cached room even if the first piece was not returned.
+-- PC 94 reserves the model prefix. Only the single-root caller below
+-- relies on enough cached room after its one possible text row.
 theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
     (dom : Domain l) (reset : modelId l = 0) (fit : pos.toNat+18 ≤ 2^32) :
     ∃ fuel, Steps encoder fuel (scanCursor l mem saved id pos (total l) t 9)

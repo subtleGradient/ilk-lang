@@ -252,7 +252,8 @@ theorem scanStep (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Wo
           refine fun x lt _ => ?_
           refine piece.2.1 x (Or.inl (by omega))
         refine ⟨resizeTo l (rowGoal pos len),_,_,out,q,u,chain path emit,
-          ⟨resized,count,size,gap,big⟩,rfl,rfl,Nat.le_trans (Nat.le_add_right _ _) space,retain l a mx mem out ok data keep,?_⟩
+          ⟨resized,count,size,gap,big⟩,rfl,rfl,Nat.le_trans (Nat.le_add_right _ _) space,
+          retain l a mx mem out ok data keep,?_⟩
         simp only [pair.2.1]
         refine joinSpan (transfer acc ?_) piece.1
         refine fun x _ lt => ?_
@@ -304,7 +305,8 @@ theorem scanAllIds (l : Layout) (a : Row) (mx extra n : Nat) (bs : Row)
     have moved : Flat.Acc v out q (pre ++ fragment a i.toNat) := by
       simp only [Flat.Acc,same]; refine post
     have stay := ih v good (Eq.trans idEq reset) out saved q (i+1) u _ nextCount kept moved space nextFit
-    have resume := ih v good (Eq.trans idEq reset) out (i+1) (base v) (i+1) zeroes [] nextCount kept blank (by simp only [same]; omega) (by simp only [same]; omega)
+    have resume := ih v good (Eq.trans idEq reset) out (i+1) (base v) (i+1) zeroes [] nextCount kept blank
+      (by simp only [same]; omega) (by simp only [same]; omega)
     have link := scanResume v out saved (byte (prior a (i+1).toNat)) q (i+1) u _
       (rowsFrom a (i+1).toNat k ++ bs) moved good.1.2.2.2.2.2 space stay resume
     simp only [inc,List.append_assoc,Pending,Streams,same] at link
@@ -746,7 +748,8 @@ theorem modelStep (l : Layout) (a : Row) (mx k : Nat) (ok : Arena l a mx) (ih : 
     have remainTags : Members a (i+1).toNat k := by simp only [inc]; refine restTags
     have moved : Flat.Acc v out q (pre ++ (sep fst ++ tokenAt a i.toNat ++ bracketBytes k)) := by
       simp only [Flat.Acc,same]; refine post
-    have tail := modelResume v a mx k out saved q (i+1) u _ good (ih v good) nextCount remainTags kept moved nextStack space
+    have tail := modelResume v a mx k out saved q (i+1) u _ good (ih v good) nextCount remainTags
+      kept moved nextStack space
       (by simp only [inc]; refine nextRoom _ _ _ acc.1 post.1)
     simp only [inc,List.append_assoc,Pending,Streams,same] at tail
     simp only [valuesFrom,List.append_assoc]
@@ -891,7 +894,8 @@ theorem beginModel (l : Layout) (a : Row) (mx n : Nat) (ok : Mixed a (n+1))
 
 theorem mixedNext (l : Layout) (a : Row) (mx n : Nat) (mem : Mem) (ok : Mixed a (n+1))
     (arena : Arena l a mx) (reset : modelId l = 0) (data : DataAt mem a)
-    (budget : (base l).toNat+(rowsFrom a 0 (n+1+1)).length+modelSpace a (n+1) mx ≤ 2^32) (here : (base l).toNat ≤ l.1*65536) :
+    (budget : (base l).toNat+(rowsFrom a 0 (n+1+1)).length+modelSpace a (n+1) mx ≤ 2^32)
+    (here : (base l).toNat ≤ l.1*65536) :
     Streams encoder l (call encoder (Resume.returned (passZero l mem) 0)) (Flight.encode a) := by
   have ⟨_,_,count,_,root,_,tags⟩ := ok
   have valid : ValidSlices a := by

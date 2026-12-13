@@ -437,6 +437,80 @@ def wrong_reset(original):
                     "node": [good, bad], "rejected": "Quote.switchModel"}
 
 
+def growth_boundary(original):
+    # Change only $ensure's ceil-division bias. A one-byte deficit then
+    # requests zero pages. The reserved slack can hide this in output bytes.
+    start, body = callers(original)["ensure"]
+    bias = bytes.fromhex("42 ff ff 03")  # i64.const 65535
+    if body.count(bias) != 1:
+        raise ValueError("expected a single page rounding constant in ensure")
+    offset = start + body.index(bias) + 1
+    mutant = original[:offset] + b"\xfe" + original[offset+1:]
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const results = [];
+      for (const scan of [true, false]) for (const over of [0, 1, 2]) {
+        const {prepare,start,next,out,memory} = new WebAssembly.Instance(m).exports;
+        const pages = () => memory.buffer.byteLength / 65536;
+        // Both layouts prepare three pages. In the scan, accumulate two
+        // rows before reserving the third. In the model, yield after "$2"
+        // and vary the inline token before "$3" by a byte on either side.
+        const B = scan ? 99328 : 98288, chunk = scan ? 97000 : 10;
+        const first = scan ? 32400 : 1024, last = scan ? 32416+over : 16366;
+        const inline = 'x'.repeat(1+over);
+        const nodes = [[4,first],[4,first],scan ? [0,0] : [4,inline.length],[4,last]];
+        const heap = 32 + 16*nodes.length, size = B - 65536 - 64;
+        const arena = prepare(size);
+        if (out() !== B || pages() !== 3 || heap+last > size) throw Error('layout');
+        const v = new DataView(memory.buffer, arena);
+        v.setUint32(0,0x31544c46,true);
+        v.setUint32(4,nodes.length+1,true);
+        v.setUint32(8,size-heap,true);
+        v.setUint8(16,5);
+        v.setUint32(20,nodes.length,true);
+        nodes.forEach(([tag,len],j) => {
+          v.setUint8(32+16*j,tag);
+          v.setUint32(36+16*j,len,true);
+        });
+        new Uint8Array(memory.buffer,arena+heap,size-heap).fill(120);
+        if (start(chunk)) throw Error('start');
+        const row = (id,n) => `${id}:T${n.toString(16)},${'x'.repeat(n)}`;
+        const rows = row(1,first)+row(2,first)+row(3,last);
+        const model = `0:["$1","$2",${scan ? 'null' : JSON.stringify(inline)},"$3"]\n`;
+        const goal = B + (scan ? 2*row(1,first).length+last+48 : inline.length+3+6*last+120);
+        if (goal !== 3*65536+over) throw Error('boundary');
+        const trace = [];
+        let bytes = '';
+        for (;;) {
+          const n = next();
+          trace.push([n,pages()]);
+          if (!n) break;
+          if (trace.length > 8 || out() !== B) throw Error('restart');
+          bytes += Buffer.from(memory.buffer,out(),n).toString('latin1');
+        }
+        if (bytes !== rows+model) throw Error('mixed stream');
+        results.push([scan ? 'scan' : 'model',over,trace]);
+      }
+      console.log(JSON.stringify(results));
+    """
+    def run(data):
+        return json.loads(subprocess.check_output(["node", "-e", probe], input=data))
+
+    good, bad = run(original), run(mutant)
+    for runs, bias_error in ((good, 0), (bad, 1)):
+        if [(p, d) for p, d, _ in runs] != [(p, d) for p in ("scan", "model") for d in range(3)]:
+            raise ValueError(f"missing growth probes: {runs}")
+        for phase, over, trace in runs:
+            pages = 3 + int(over > bias_error)
+            expected = [pages, 5, 5] if phase == "scan" else [3, 3, 3, 3, pages, pages, pages]
+            if [p for _, p in trace] != expected:
+                raise ValueError(f"unexpected growth: {runs}")
+    if [[n for n, _ in t] for _, _, t in good] != [[n for n, _ in t] for _, _, t in bad]:
+        raise ValueError("growth control changed piece lengths")
+    return mutant, {"sha256": labels.sha(mutant), "offset": offset, "edit": "page bias 65535 -> 65534",
+                    "node": [good, bad], "rejected": "Next.rounding"}
+
+
 def mixed_ids(original):
     # Only change the model's third hex argument. Rows 1, 2 and 3, the
     # counter, and both earlier references still agree with the original.
@@ -672,6 +746,7 @@ def main():
     count, count_control = wrong_count(module)
     reset, reset_control = wrong_reset(module)
     third, third_control = mixed_ids(module)
+    growth, growth_control = growth_boundary(module)
     arrays = array_cases(module)
     strings = string_cases(module)
     text_arrays = text_array_cases(module)
@@ -695,7 +770,7 @@ def main():
                           "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
-    for data in (module, mutant, wrong, cursor, count, reset, third):
+    for data in (module, mutant, wrong, cursor, count, growth, reset, third):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
@@ -707,6 +782,11 @@ def main():
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
             src += candidate(data, 5, "fastBody") + extra
             audited = names + caller_names
+            if data == growth:
+                # Stop before the symbolic shift, which can exhaust reduction
+                # depth on a wrong bias. Check the exact PC 26 step instead.
+                src = src[:src.index("theorem request ")] + "end Next\n"
+                audited = names + caller_names[:caller_names.index("Next.rounding")+1]
             if data in (module, cursor, count, reset, third):
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
@@ -752,6 +832,11 @@ def main():
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected Quote.switchModel rejection: " + p.stdout[:1200])
+        elif data == growth:
+            line = src[:src.index("  refine rfl", src.index("theorem rounding "))].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Next.rounding rejection: " + p.stdout[:1200])
         elif data == count:
             line = src[:src.index("  refine rfl", src.index("theorem subtract "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
@@ -797,6 +882,7 @@ def main():
                "resume_mutant": cursor_control,
                "reset_mutant": reset_control,
                "third_reference_mutant": third_control,
+               "growth_mutant": growth_control,
                "caller_mutant": {"sha256": labels.sha(wrong), "offset": changed_byte,
                                  "edit": "null source 288 -> 292", "node": ["0:null\n", "0:true\n"],
                                  "rejected": "Next.enter"},
@@ -805,7 +891,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":
