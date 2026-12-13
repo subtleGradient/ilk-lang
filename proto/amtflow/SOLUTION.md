@@ -1099,6 +1099,11 @@ confirms loss of physical signal support.
 [Affine vector test](AMT-NULL-DERIVATIVE-VECTOR.md)
 extends the obstruction to arbitrary local effort
 vectors multiplying `dY∧dφ` in the dual action.
+[Vector review](AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
+confirms the affine classification.
+[Two-flux test](AMT-NULL-DERIVATIVE-FLUX.md) examines
+quadratic counterterms in the electric Legendre chart,
+using compact support and positive linear energy.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -1239,6 +1239,13 @@ tests general affine coupling. Change to canonical
 electric and magnetic fluxes to test quadratic K
 completion in both polarizations without choosing a
 preferred duality angle.
+
+[AT220](../proto/amtflow/AMT-NULL-DERIVATIVE-FLUX.md)
+tests the quadratic jet. Ask whether a nonlinear
+remainder necessarily adds an independent clock pair
+when the Cauchy slice is tilted.
+[AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
+confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
 checks the complex-frequency support test.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
