@@ -323,6 +323,13 @@ can generate a magnetic curl in a controlled potential motion.
 that field with the PP wedge if the PP velocity sum is material
 motion. The free mechanical and skew spectra also disagree under
 this identification.
+[The curl audit](AMT-ENTROPY-COMMUTATOR-REVIEW.md) and [velocity
+audit](AMT-ENTROPY-VELOCITY-REVIEW.md) confirm both results.
+[The two-shape cone](AMT-ENTROPY-COMMUTATOR-MARGIN.md) passes a
+weak frozen test for bounded reference distortion but fails uniformly
+over arbitrary distortion. [A separate inertia test](AMT-ROTATION-INERTIA.md)
+finds unbounded rotational energy demand across dilated massless
+packets. A restoring square controls it at the cost of a frequency gap.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
