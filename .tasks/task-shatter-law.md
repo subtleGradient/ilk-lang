@@ -45,6 +45,8 @@ For a [periodic field return](../proto/amtflow/AST-WEDGE-RETURN.md) distinguish 
 
 The original failure is [mechanically reachable for some potentials](../proto/amtflow/AST-CHARGE-MECH-EXIT.md), even without incoming fields. Compare proposed charged capture against [work, charge and compression bounds](../proto/amtflow/AST-CHARGE-COST.md) in their stated domains. Account for radiated and compensating components; a small signed onset cannot establish binding.
 
+[Compensated shear loss](../proto/amtflow/AST-CUBIC-LOSS.md) bounds resting charge drift conditionally. The [moving-set estimate](../proto/amtflow/AST-CUBIC-TRAVEL.md) controls exchange for the bounded interaction under stronger density regularity. Challenge continuation of that material neighbourhood; orbital closeness is not a proof of smooth evolution or formation.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
