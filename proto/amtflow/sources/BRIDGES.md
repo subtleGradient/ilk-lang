@@ -2,6 +2,14 @@
 
 These are source readings, not assertions of physical validity. The passages below change the starting object or the observable. Keep those changes visible when reviewing [old decisions](WORK.md).
 
+## Accelerator decisions
+
+| Question | What the editions establish | Still open |
+|---|---|---|
+| [Which Reynolds number?](TRANSLATE-REYNOLDS.md) | The May 21 pinch-off proof changes the viscosity premise; the cited result in the fracture paragraph retains 137. | How the author connects the revised proof to the older identification. |
+| [Which volume per product?](TRANSLATE-PAIR-VOLUME.md) | The conversion text changes the volume returned on annihilation from trapped fluid to the entrained share. | Whether §199 uses the product labels as shorthand for that share. |
+| [Which clock?](TRANSLATE-CLOCKS.md) | The midpoint tick and material frequency occur in the same edition. The modular Lean correspondence assumes free fall and equal admittances. | What maps driven encounter timing to the applied probe interval. |
+
 ## Strain volume: start one section earlier
 
 1. [Master §12, pp. 56–57](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=56) assigns inertia to the surrounding medium. For the spherical example the added volume is half the full displaced volume.

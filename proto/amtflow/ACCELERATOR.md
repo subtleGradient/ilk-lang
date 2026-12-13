@@ -16,7 +16,11 @@ In [CM 169–201](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitatio
 
 ### Checks before writing the first update
 
-**Keep two rest references.** The [critical pinch-off ratio and the internally loaded defect](sources/wiki/accelerator.md#before-choosing-a-resting-reference) need separate labels. Do not require all recovered projectiles to have `Re_q = 2` to qualify for flight. For a pair threshold, first reconcile the [volume convention](sources/wiki/volume.md) with the incident energy.
+**Keep two rest references.** The [critical pinch-off ratio and the internally loaded defect](sources/wiki/accelerator.md#before-choosing-a-resting-reference) need separate labels. Do not require all recovered projectiles to have `Re_q = 2` to qualify for flight.
+
+For the Lecture 7 comparison use its own viscosity premise. The [May revision history](sources/TRANSLATE-REYNOLDS.md) traces `Re_c ≈ 137` to an earlier viscosity prescription. Preserve the electron collision argument separately; it does not supply a second cascade switch.
+
+**Pair-production reference.** [May §199](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=244) supplies a hard wave and a heavy nucleus’s gradient. [Page 245](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=245) gives `Eγ ≥ 2mₑc²` and a separate pressure condition. The [volume history](sources/TRANSLATE-PAIR-VOLUME.md) supports the entrained-share reading without explicitly identifying both product labels. Do not infer two full strain integrals or add another factor of two.
 
 | Decision | Source record |
 |---|---|
