@@ -1188,7 +1188,7 @@ def inputs(module):
              HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
              HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean", HERE / "Trim.lean",
              HERE / "Tables.lean", HERE / "Pieces.lean", HERE / "Fixed.lean", HERE / "Scientific.lean", HERE / "Layout.lean",
-             HERE / "Access.lean", HERE / "Whole.lean", HERE / "Regions.lean",
+             HERE / "Access.lean", HERE / "Whole.lean", HERE / "Regions.lean", HERE / "Passage.lean", HERE / "Exports.lean",
              HERE / "RegionFrame.lean", HERE / "RegionControl.lean", HERE / "RegionGrowth.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1236,6 +1236,7 @@ def main():
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", steps.split("end Next")[0] + (HERE / "Next.lean").read_text(), re.M)]
     resume = (HERE / "Resume.lean").read_text()
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
+    passage = (HERE / "Passage.lean").read_text()
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", steps.split("namespace Flat")[1] + flat, re.M)]
     quote_base = (HERE / "QuoteBase.lean").read_text()
@@ -1262,7 +1263,8 @@ def main():
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
                 if data in (module, count, nested, reset, third, object_bytes):
-                    src += "\n" + flat
+                    src += "\n" + passage + flat
+                    audited += ["Quote." + name for name in re.findall(r"^theorem (\w+)", passage, re.M)]
                     audited += flat_names
                 if data in (module, reset, third, object_bytes):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
@@ -1283,7 +1285,7 @@ def main():
                         tail += (HERE / "Nested.lean").read_text()
                     if data == module:
                         tail += checked_module(data) + (HERE / "Access.lean").read_text() + (HERE / "Whole.lean").read_text()
-                        tail += (HERE / "Regions.lean").read_text()
+                        tail += (HERE / "Regions.lean").read_text() + (HERE / "Exports.lean").read_text()
                         tail += (HERE / "RegionFrame.lean").read_text()
                         tail += body_defs({"shiftedNum": number_bodies(shifted)["num"]}) + checked_module(shifted, shifted=True)
                         tail += (HERE / "RegionControl.lean").read_text()

@@ -268,26 +268,26 @@ def resized (s : State) (sp : Word) (pages : Nat) :=
 theorem growMany (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp : Word)
     (need : Wide) (fits : (wanted pos need).toNat ≤ 2^32)
     (grow : s.pages * 65536 < (wanted pos need).toNat) :
-    Steps (Resume.code m d) 21
+    Quote.Clean (Resume.code m d) 21
       (ensuring (env s limit sp) fr pos need 22 (capacity s.pages) [.i32 1])
       { resized s sp (pageCount (wanted pos need).toNat) with frames := [fr] } := by
   have deltaEq := extraNat (wanted pos need) s.pages fits grow
   have max := (rounded _ fits).2.2
-  have before : Steps (Resume.code m d) 4
+  have before : Quote.Clean (Resume.code m d) 4
       (ensuring (env s limit sp) fr pos need 22 (capacity s.pages) [.i32 1])
       (ensuring (env s limit sp) fr pos need 26 (capacity s.pages)
         [.i64 (wanted pos need - capacity s.pages)] [⟨38,0,0⟩]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
     refine fun f log => ?_
     refine rfl
-  have bias := single (rounding m Resume.prep Resume.beginFn Resume.address d (env s limit sp) fr
-    [.i32 pos,.i64 need,.i64 (wanted pos need),.i64 (capacity s.pages)] (wanted pos need - capacity s.pages))
-  have after : Steps (Resume.code m d) 4
+  have bias := Quote.cleanOne (rounding m Resume.prep Resume.beginFn Resume.address d (env s limit sp) fr
+    [.i32 pos,.i64 need,.i64 (wanted pos need),.i64 (capacity s.pages)] (wanted pos need - capacity s.pages)) (by refine fun _ _ => ?_; refine rfl)
+  have after : Quote.Clean (Resume.code m d) 4
       (ensuring (env s limit sp) fr pos need 27 (capacity s.pages)
         [.i64 65535,.i64 (wanted pos need - capacity s.pages)] [⟨38,0,0⟩])
       (ensuring (env s limit sp) fr pos need 31 (capacity s.pages)
         [.i32 (extra (wanted pos need) s.pages)] [⟨38,0,0⟩]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
     refine fun f log => ?_
     refine rfl
   have b : step (Resume.code m d) (ensuring (env s limit sp) fr pos need 31 (capacity s.pages)
@@ -298,25 +298,25 @@ theorem growMany (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp 
       else Outcome.next (ensuring (env s limit sp) fr pos need 32 (capacity s.pages)
         [.i32 (BitVec.ofInt 32 (-1))] [⟨38,0,0⟩]) [] := rfl
   simp only [deltaEq,ite_eq_left max] at b
-  have c : ∀ p, Steps (Resume.code m d) 2
+  have c : ∀ p, Quote.Clean (Resume.code m d) 2
       (ensuring { env s limit sp with pages := p } fr pos need 32 (capacity s.pages)
         [.i32 (BitVec.ofNat 32 s.pages)] [⟨38,0,0⟩])
       (ensuring { env s limit sp with pages := p } fr pos need 34 (capacity s.pages)
         [.i32 (boolI32 (irel .ltS (BitVec.ofNat 32 s.pages) 0))] [⟨38,0,0⟩]) := by
     refine fun p => ?_
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
     refine fun f log => ?_
     refine rfl
   simp only [sign s.pages (by omega)] at c
-  have e : ∀ p, Steps (Resume.code m d) 9
+  have e : ∀ p, Quote.Clean (Resume.code m d) 9
       (ensuring { env s limit sp with pages := p } fr pos need 34 (capacity s.pages)
         [.i32 0] [⟨38,0,0⟩])
       { resized s sp p with frames := [fr] } := by
     refine fun p => ?_
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
     refine fun f log => ?_
     refine rfl
-  refine chain (chain (chain (chain before bias) after) (single b)) (chain (c _) (e _))
+  refine Quote.cleanChain (Quote.cleanChain (Quote.cleanChain (Quote.cleanChain before bias) after) (Quote.cleanOne b (by refine fun _ _ => ?_; refine rfl))) (Quote.cleanChain (c _) (e _))
 
 def ensureCost (pages : Nat) (limit : Word) (goal : Nat) :=
   if goal ≤ limit.toNat then 2 else if goal ≤ pages*65536 then 17 else 30
@@ -324,12 +324,12 @@ def ensured (s : State) (sp limit : Word) (goal : Nat) :=
   if goal ≤ limit.toNat then env s limit sp
   else resized s sp (if goal ≤ s.pages*65536 then s.pages else pageCount goal)
 
-theorem ensurePlan (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp : Word)
+theorem ensureRoute (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp : Word)
     (need : Wide) (max : s.pages ≤ 65536) (valid : limit.toNat ≤ s.pages*65536)
     (fits : pos.toNat + need.toNat + 16 ≤ 2^32) :
     let goal := pos.toNat + need.toNat + 16
     let post := ensured s sp limit goal
-    Steps (Resume.code m d) (ensureCost s.pages limit goal)
+    Quote.Clean (Resume.code m d) (ensureCost s.pages limit goal)
       (ensuring (env s limit sp) fr pos need 11 0
         [.i32 (boolI32 (irel .leU (wanted pos need) (limit.setWidth 64)))])
       { post with frames := [fr] } ∧
@@ -343,17 +343,17 @@ theorem ensurePlan (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit s
   cases (by omega : pos.toNat + need.toNat + 16 ≤ limit.toNat ∨ limit.toNat < pos.toNat + need.toNat + 16) with
   | inl hit =>
     simp only [ensureCost,ensured,ite_eq_left hit,test,decide_eq_true hit]
-    refine ⟨quiet _ _ _ _ ?_,Nat.le_trans hit valid,Nat.le_refl _,max,rfl⟩
+    refine ⟨Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_,Nat.le_trans hit valid,Nat.le_refl _,max,rfl⟩
     refine fun f log => ?_
     refine rfl
   | inr miss =>
     have no := Nat.not_le_of_gt miss
     simp only [ensureCost,ensured,ite_eq_right no,test,decide_eq_false no]
-    have measureSize : Steps (Resume.code m d) 9
+    have measureSize : Quote.Clean (Resume.code m d) 9
         (ensuring (env s limit sp) fr pos need 11 0 [.i32 0])
         (ensuring (env s limit sp) fr pos need 22 (capacity s.pages)
           [.i32 (boolI32 (irel .gtU (wanted pos need) (capacity s.pages)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     simp only [irel,value,capacityNat s.pages max] at measureSize
@@ -361,7 +361,7 @@ theorem ensurePlan (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit s
     | inl enough =>
       simp only [decide_eq_false (Nat.not_lt_of_ge enough)] at measureSize
       simp only [ite_eq_left enough]
-      refine ⟨chain measureSize (quiet _ 8 _ _ ?_),enough,Nat.le_refl _,max,rfl⟩
+      refine ⟨Quote.cleanChain measureSize (Quote.cleanQuiet _ 8 _ _ (by refine fun _ _ => ?_; refine rfl) ?_),enough,Nat.le_refl _,max,rfl⟩
       refine fun f log => ?_
       refine rfl
     | inr grow =>
@@ -371,7 +371,20 @@ theorem ensurePlan (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit s
       simp only [value] at h
       have ⟨bound,_,limitOk⟩ := rounded _ fits
       have monotone : s.pages ≤ pageCount (pos.toNat + need.toNat + 16) := by omega
-      refine ⟨chain measureSize h,bound,monotone,limitOk,rfl⟩
+      refine ⟨Quote.cleanChain measureSize h,bound,monotone,limitOk,rfl⟩
+
+theorem ensurePlan (m : Module) (d : Func) (s : State) (fr : Frame) (pos limit sp : Word)
+    (need : Wide) (max : s.pages ≤ 65536) (valid : limit.toNat ≤ s.pages*65536)
+    (fits : pos.toNat + need.toNat + 16 ≤ 2^32) :
+    let goal := pos.toNat + need.toNat + 16
+    let post := ensured s sp limit goal
+    Steps (Resume.code m d) (ensureCost s.pages limit goal)
+      (ensuring (env s limit sp) fr pos need 11 0
+        [.i32 (boolI32 (irel .leU (wanted pos need) (limit.setWidth 64)))])
+      { post with frames := [fr] } ∧
+    goal ≤ post.pages*65536 ∧ s.pages ≤ post.pages ∧ post.pages ≤ 65536 ∧ post.mem = s.mem := by
+  have ⟨path,facts⟩ := ensureRoute m d s fr pos limit sp need max valid fits
+  refine ⟨path.1,facts⟩
 
 def stringNeed (len : Word) : Wide := len.setWidth 64 * 6 + 104
 

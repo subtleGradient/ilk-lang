@@ -592,12 +592,12 @@ theorem rootReady (a : Row) (arg : Word) (ok : Root a) :
   refine ⟨⟨⟨by omega,by omega,by omega,by omega,by omega,Resume.positive arg⟩,rfl,rfl,by omega,limit⟩,
     by omega,start⟩
 
-theorem startHeap (mem : Mem) (arg : Word) (a : Row) (n : Nat)
+theorem startHeapRoute (mem : Mem) (arg : Word) (a : Row) (n : Nat)
     (magic : Flight.u32 a 0 = Flight.magic) (count : Flight.nodeCount a = n)
     (size : a.length = 16+16*n+Flight.heapBytes a) (fit : a.length < 2^32)
     (positive : 0 < n) (small : n < 2^27) (upload : holds mem 65536 a) :
-    invoke encoder 1 [.i32 arg] (Resume.returned (prepared mem (byte a.length)) 65536) 58 =
-      Resume.done (passZero (heapLayout a arg n) mem) 0 [] := by
+    Clean (Resume.code rest unused) 33 (starting mem (byte a.length) arg 0 0)
+      (starting mem (byte a.length) arg 48 (byte n)) := by
   have x : byte (readBytes mem 65536 4) = 827608134 :=
     congrArg byte (Eq.trans (readLe mem a upload 0 4 (by omega)) magic)
   have y : byte (readBytes mem 65540 4) = byte n :=
@@ -608,14 +608,22 @@ theorem startHeap (mem : Mem) (arg : Word) (a : Row) (n : Nat)
     simp only [byte,BitVec.toNat_ofNat]
     omega
   have nodes : (byte n).toNat = n := Nat.mod_eq_of_lt (by omega : n < 2^32)
-  have path := startChecks rest unused mem _ arg _ _ len (by omega) (by omega) x y z
+  refine startChecks rest unused mem _ arg _ _ len (by omega) (by omega) x y z
+
+theorem startHeap (mem : Mem) (arg : Word) (a : Row) (n : Nat)
+    (magic : Flight.u32 a 0 = Flight.magic) (count : Flight.nodeCount a = n)
+    (size : a.length = 16+16*n+Flight.heapBytes a) (fit : a.length < 2^32)
+    (positive : 0 < n) (small : n < 2^27) (upload : holds mem 65536 a) :
+    invoke encoder 1 [.i32 arg] (Resume.returned (prepared mem (byte a.length)) 65536) 58 =
+      Resume.done (passZero (heapLayout a arg n) mem) 0 [] := by
+  have path := startHeapRoute mem arg a n magic count size fit positive small upload
   have addr : 65552+16*byte n = ptr (byte n) := by
     refine BitVec.eq_of_toNat_eq ?_
     have x16 : (16 : Word).toNat = 16 := rfl
     simp only [ptr,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,x16]
     omega
   simp only [encoder,Resume.binding]
-  refine Eq.trans (path 25 []) (Eq.trans (startReturn rest unused mem _ _ arg) ?_)
+  refine Eq.trans (path.1 25 []) (Eq.trans (startReturn rest unused mem _ _ arg) ?_)
   simp only [passZero,heapLayout,total,addr]
   refine rfl
 

@@ -618,42 +618,53 @@ def masking (mem : Mem) (size : Word) : State :=
 def prepared (mem : Mem) (size : Word) :=
   readyState mem size (initialPages size) (cached (initialPages size))
 
-theorem prepareArray (m : Module) (d : Func) (mem : Mem) (size : Word)
+theorem prepareRoute (m : Module) (d : Func) (mem : Mem) (size : Word)
     (lo : 65536 ≤ (outputBase size).toNat) (hi : (outputBase size).toNat + 65552 ≤ 2^32) :
-    invoke (Resume.actual m d) 0 [.i32 size] (Resume.fresh mem) 58 =
-      Resume.done (prepared mem size) 65536 [] := by
-  have init : ∀ f, invoke (Resume.code m d) 0 [.i32 size] (Resume.fresh mem) (f+8) =
-      runGo (Resume.code m d) f (masking mem size) [] := fun _ => rfl
-  have enter : ∀ f, runGo (Resume.code m d) (f+7) (masking mem size) [] =
-      runGo (Resume.code m d) f { readyState mem size 2 0 with
-        frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
-                   ⟨0,15,[.i32 size],[],0,1⟩] } [] := fun _ => rfl
-  have a : ∀ f, runGo (Resume.code m d) (f+11) { readyState mem size 2 0 with
-        frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
-                   ⟨0,15,[.i32 size],[],0,1⟩] } [] =
-      runGo (Resume.code m d) f (ensuring (readyState mem size 2 0) ⟨0,15,[.i32 size],[],0,1⟩ (outputBase size) 65536 11 0
-        [.i32 (boolI32 (irel .leU (wanted (outputBase size) 65536) (0 : Wide)))]) [] := fun _ => rfl
+    Quote.Clean (Resume.code m d) 56
+      (Quote.entryState (Resume.code m d) 0 [.i32 size] (Resume.fresh mem))
+      {prepared mem size with frames := [⟨0,15,[.i32 size],[],0,1⟩]} := by
+  have init : Quote.Clean (Resume.code m d) 8
+      (Quote.entryState (Resume.code m d) 0 [.i32 size] (Resume.fresh mem)) (masking mem size) := by
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_; refine fun _ _ => ?_; refine rfl
+  have enter : Quote.Clean (Resume.code m d) 7 (masking mem size)
+      {readyState mem size 2 0 with frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
+        ⟨0,15,[.i32 size],[],0,1⟩]} := by
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_; refine fun _ _ => ?_; refine rfl
+  have a : Quote.Clean (Resume.code m d) 11
+      {readyState mem size 2 0 with frames := [⟨4,0,[.i32 (outputBase size),.i64 65536,.i64 0,.i64 0],[],0,0⟩,
+        ⟨0,15,[.i32 size],[],0,1⟩]}
+      (ensuring (readyState mem size 2 0) ⟨0,15,[.i32 size],[],0,1⟩ (outputBase size) 65536 11 0
+        [.i32 (boolI32 (irel .leU (wanted (outputBase size) 65536) (0 : Wide)))]) := by
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_; refine fun _ _ => ?_; refine rfl
   have need : (65536 : Wide).toNat = 65536 := rfl
   have miss : ¬ (outputBase size).toNat + 65552 ≤ (0 : Word).toNat := by
     have z : (0 : Word).toNat = 0 := rfl
     omega
   have grow : ¬ (outputBase size).toNat + 65552 ≤ 2*65536 := by omega
-  have plan := (ensurePlan m d (readyState mem size 2 0) ⟨0,15,[.i32 size],[],0,1⟩
+  have plan := (ensureRoute m d (readyState mem size 2 0) ⟨0,15,[.i32 size],[],0,1⟩
     (outputBase size) 0 0 65536 (by decide : 2 ≤ 65536) (by decide : (0 : Word).toNat ≤ 2*65536) (by omega)).1
   have pages : (readyState mem size 2 0).pages = 2 := rfl
   have add : (outputBase size).toNat + 65536 + 16 = (outputBase size).toNat + 65552 := by omega
   simp only [ensureCost,ensured,need,add,pages,ite_eq_right miss,ite_eq_right grow] at plan
+  have path := Quote.cleanChain (Quote.cleanChain init enter) (Quote.cleanChain a plan)
+  simp only [resized,Next.env,Next.clean,readyState,prepared,initialPages] at path ⊢
+  refine path
+
+theorem prepareArray (m : Module) (d : Func) (mem : Mem) (size : Word)
+    (lo : 65536 ≤ (outputBase size).toNat) (hi : (outputBase size).toNat + 65552 ≤ 2^32) :
+    invoke (Resume.actual m d) 0 [.i32 size] (Resume.fresh mem) 58 =
+      Resume.done (prepared mem size) 65536 [] := by
   simp only [Resume.binding]
-  refine Eq.trans (init 50) (Eq.trans (enter 43) (Eq.trans (a 32) (Eq.trans (plan 2 []) ?_)))
-  refine rfl
+  have path := prepareRoute m d mem size lo hi
+  refine Eq.trans (path.1 2 []) ?_; refine rfl
 
 def starting (mem : Mem) (size arg : Word) (pc : Nat) (n : Word) (st : List Val := []) : State :=
   { prepared mem size with frames := [⟨1,pc,[.i32 arg,.i32 n],[],0,1⟩], stack := st }
 
 theorem headerLoad (m : Module) (d : Func) (mem : Mem) (size arg : Word)
     (pc : Nat) (n x v : Word) (st : List Val) (which : pc = 8 ∨ pc = 16 ∨ pc = 38)
-    (ok : x.toNat+4 ≤ 65548) (value : BitVec.ofNat 32 (readBytes mem x.toNat 4) = v) :
-    Steps (Resume.code m d) 1 (starting mem size arg pc n (.i32 x :: st))
+    (lo : 65536 ≤ x.toNat) (ok : x.toNat+4 ≤ 65548) (value : BitVec.ofNat 32 (readBytes mem x.toNat 4) = v) :
+    Quote.Clean (Resume.code m d) 1 (starting mem size arg pc n (.i32 x :: st))
       (starting mem size arg (pc+1) n (.i32 v :: st)) := by
   have h : step (Resume.code m d) (starting mem size arg pc n (.i32 x :: st)) =
       if inBounds (prepared mem size) x.toNat 4 then
@@ -670,7 +681,14 @@ theorem headerLoad (m : Module) (d : Func) (mem : Mem) (size arg : Word)
       omega
     refine decide_eq_true fit
   simp only [value] at h
-  refine single (Eq.trans h (ite_eq_left fits))
+  refine Quote.cleanOne (Eq.trans h (ite_eq_left fits)) ?_
+  refine fun arena len => ?_
+  have yes : Quote.inside 65536 65548 x.toNat 4 = true := decide_eq_true (And.intro lo ok)
+  cases which with
+  | inl a => cases a; refine yes
+  | inr b => cases b with
+    | inl a => cases a; refine yes
+    | inr a => cases a; refine yes
 
 def declared (n : Word) : Wide := 16 + n.setWidth 64 * 16
 
@@ -679,52 +697,52 @@ theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n heapLen : Wo
     (magic : BitVec.ofNat 32 (readBytes mem 65536 4) = 827608134)
     (nodes : BitVec.ofNat 32 (readBytes mem 65540 4) = n)
     (heap : BitVec.ofNat 32 (readBytes mem 65544 4) = heapLen) :
-    Steps (Resume.code m d) 33 (starting mem size arg 0 0) (starting mem size arg 48 n) := by
-  have a : Steps (Resume.code m d) 3 (starting mem size arg 0 0)
+    Quote.Clean (Resume.code m d) 33 (starting mem size arg 0 0) (starting mem size arg 48 n) := by
+  have a : Quote.Clean (Resume.code m d) 3 (starting mem size arg 0 0)
       (starting mem size arg 3 0 [.i32 (boolI32 (decide (size.toNat < 16)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
   have long : ¬ size.toNat < 16 := by omega
   simp only [decide_eq_false long] at a
-  have b : Steps (Resume.code m d) 2 (starting mem size arg 3 0 [.i32 0])
+  have b : Quote.Clean (Resume.code m d) 2 (starting mem size arg 3 0 [.i32 0])
       (starting mem size arg 8 0 [.i32 65536]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
-  have c := headerLoad m d mem size arg 8 0 65536 827608134 [] (.inl rfl) (by decide +kernel) magic
-  have e : Steps (Resume.code m d) 4 (starting mem size arg 9 0 [.i32 827608134])
+  have c := headerLoad m d mem size arg 8 0 65536 827608134 [] (.inl rfl) (by decide +kernel) (by decide +kernel) magic
+  have e : Quote.Clean (Resume.code m d) 4 (starting mem size arg 9 0 [.i32 827608134])
       (starting mem size arg 16 0 [.i32 65540]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
-  have g := headerLoad m d mem size arg 16 0 65540 n [] (.inr (.inl rfl)) (by decide +kernel) nodes
-  have h : Steps (Resume.code m d) 4 (starting mem size arg 17 0 [.i32 n])
+  have g := headerLoad m d mem size arg 16 0 65540 n [] (.inr (.inl rfl)) (by decide +kernel) (by decide +kernel) nodes
+  have h : Quote.Clean (Resume.code m d) 4 (starting mem size arg 17 0 [.i32 n])
       (starting mem size arg 21 n [.i32 (boolI32 (decide (n.toNat ≥ 134217728)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
   have below : ¬ n.toNat ≥ 134217728 := Nat.not_le_of_gt small
   simp only [decide_eq_false below] at h
-  have j : Steps (Resume.code m d) 3 (starting mem size arg 21 n [.i32 0])
+  have j : Quote.Clean (Resume.code m d) 3 (starting mem size arg 21 n [.i32 0])
       (starting mem size arg 27 n [.i32 (boolI32 (decide (n = 0)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
   have nz : n ≠ 0 := by
     refine fun eq => ?_
     refine Nat.ne_of_gt positive (congrArg BitVec.toNat eq)
   simp only [decide_eq_false nz] at j
-  have k : Steps (Resume.code m d) 8 (starting mem size arg 27 n [.i32 0])
+  have k : Quote.Clean (Resume.code m d) 8 (starting mem size arg 27 n [.i32 0])
       (starting mem size arg 38 n [.i32 65544,.i64 (declared n)]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
   have load := headerLoad m d mem size arg 38 n 65544 heapLen [.i64 (declared n)]
-    (.inr (.inr rfl)) (by decide +kernel) heap
-  have test : Steps (Resume.code m d) 5 (starting mem size arg 39 n [.i32 heapLen,.i64 (declared n)])
+    (.inr (.inr rfl)) (by decide +kernel) (by decide +kernel) heap
+  have test : Quote.Clean (Resume.code m d) 5 (starting mem size arg 39 n [.i32 heapLen,.i64 (declared n)])
       (starting mem size arg 44 n [.i32 (boolI32 (decide (declared n + heapLen.setWidth 64 ≠ size.setWidth 64)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine Quote.cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
     refine fun f log => ?_
     refine rfl
   have fits : declared n + heapLen.setWidth 64 = size.setWidth 64 := by
@@ -733,13 +751,13 @@ theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n heapLen : Wo
     simp only [declared,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_setWidth,x]
     omega
   simp only [decide_eq_false (not_not_intro fits)] at test
-  have last : Steps (Resume.code m d) 1 (starting mem size arg 44 n [.i32 0])
+  have last : Quote.Clean (Resume.code m d) 1 (starting mem size arg 44 n [.i32 0])
       (starting mem size arg 48 n) := by
-    refine single rfl
-  have head := chain (chain (chain a b) c) (chain e g)
-  have middle := chain (chain h j) k
-  have tail := chain (chain load test) last
-  refine chain head (chain middle tail)
+    refine Quote.cleanOne rfl (fun _ _ => rfl)
+  have head := Quote.cleanChain (Quote.cleanChain (Quote.cleanChain a b) c) (Quote.cleanChain e g)
+  have middle := Quote.cleanChain (Quote.cleanChain h j) k
+  have tail := Quote.cleanChain (Quote.cleanChain load test) last
+  refine Quote.cleanChain head (Quote.cleanChain middle tail)
 
 def initialized (mem : Mem) (size n arg : Word) : State :=
   ⟨[],[],[.i32 size,.i32 65552,.i32 n,.i32 (ptr n),.i32 0,.i32 0,.i32 0,.i32 0,
@@ -784,7 +802,7 @@ theorem startArray (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (k
     simp only [ptr,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,v]
     omega
   simp only [Resume.binding]
-  refine Eq.trans (h 25 []) (Eq.trans (startReturn m d mem _ _ arg) ?_)
+  refine Eq.trans (h.1 25 []) (Eq.trans (startReturn m d mem _ _ arg) ?_)
   simp only [passZero,total,base,cap,chunk,arenaSize,layout,heapEq,len]
   refine rfl
 

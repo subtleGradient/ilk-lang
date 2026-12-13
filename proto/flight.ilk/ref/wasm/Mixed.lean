@@ -943,8 +943,6 @@ theorem literalTable (mem : Mem) (tab : tables mem) : holds mem 288 litTable := 
   simp only [addr,tab (32+j) (by omega)]
   refine agree ⟨j,h⟩
 
-def alignedBase (a : Row) := (65536+a.length+79)/16*16
-
 theorem heapReady (a : Row) (arg : Word) (mx n : Nat)
     (count : Flight.nodeCount a = n+1) (size : a.length = Flight.heapBase a + Flight.heapBytes a)
     (small : n+1 < 2^27) (fit : alignedBase a+65552 ≤ 2^32)
