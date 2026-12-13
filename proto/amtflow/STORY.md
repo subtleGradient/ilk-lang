@@ -252,6 +252,18 @@ signal. The remaining test is whether the signal can actually be
 read as the source tensor, and whether unstructured drives can
 produce it.
 
+## Why return to rotational velocity · 2026-12-13
+
+The [outgoing wave](AMT-DIRECTION-EMISSION-REVIEW.md) is real in
+the comparison, but [long waves](AMT-DIRECTION-LONG.md) distinguish
+the magnitude of rotation from the magnitude of its curl. A smooth
+local optical correction sensing only the field cannot in general
+pay a speed cost set by the former. [A stationary receiver](AMT-DIRECTION-STILL.md)
+tests this without guessing a Clebsch clock. Go back to the
+[rotational inertia question](AMT-ROTATION-INERTIA.md): can the
+velocity itself enter the restoring law and slow the signals,
+and what does that cost in source fidelity and independent state?
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

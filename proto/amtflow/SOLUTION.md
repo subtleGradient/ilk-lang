@@ -393,6 +393,11 @@ forward field modes too fast. [Dilated emissions](AMT-DIRECTION-LONG.md)
 also defeat smooth local quartic material responses when rotation
 is charged by velocity and its curl supplies the wedge. The curl
 of a projected potential requires a separate temporal check.
+[Invariant-action review](AMT-DIRECTION-NULL-REVIEW.md) confirms
+the escaping ray. [A supported receiver](AMT-DIRECTION-STILL.md)
+removes the temporal ambiguity on an exactly stationary slice.
+The next question is whether making rotation itself dynamical
+can supply the missing optical response.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

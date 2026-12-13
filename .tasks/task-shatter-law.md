@@ -423,6 +423,11 @@ both forward roots. [AT62](../proto/amtflow/AMT-DIRECTION-LONG.md)
 tests the long-wave rotational cost. Remove the unknown temporal
 Clebsch term on an exactly stationary observation patch.
 
+[AT61 review](../proto/amtflow/AMT-DIRECTION-NULL-REVIEW.md) verifies
+the null probe. [AT63](../proto/amtflow/AMT-DIRECTION-STILL.md)
+uses stationary supported reception. Pivot from field-only
+corrections to an explicit rotational rate and test all polarizations.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
