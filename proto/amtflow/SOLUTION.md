@@ -1232,6 +1232,10 @@ derivative cost even at the propagation speeds.
 confirms the frequency moment. [Absolute scale](AMT-NULL-TWO-SCALE.md)
 tests whether even a successful survivor could select
 a discrete mass on an open launch basin.
+[Scale review](AMT-NULL-TWO-SCALE-REVIEW.md) confirms
+the obstruction. [Relative phase law](AMT-NULL-TWO-LOCK.md)
+adds one universal restoring scale and tests the
+uniform oscillator at fixed common charge.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

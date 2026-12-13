@@ -141,6 +141,14 @@ over the copies; a common target with `0≤ε<1`
 permits at most `(1+ε)/(1−ε)`. No numerical
 resolution threshold is part of this argument.
 
+Here the list constrains the selected outputs. For
+the weaker requirement that **some** output hit the
+list at each dilation, require countably many candidates
+on the original history (automatic for disjoint
+positive-work components of a finite positive measure).
+Each candidate and target pair then supplies at most
+one λ, as in the [independent review](AMT-NULL-TWO-SCALE-REVIEW.md).
+
 If a nonzero total charge, total launch energy,
 externally fixed wavelength or intrinsic boundary
 scale is held exact, this path may leave the allowed

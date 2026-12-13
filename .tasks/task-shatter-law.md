@@ -1396,6 +1396,11 @@ independently of the unresolved fine structure.
 confirms the cylinder cost. [AT249](../proto/amtflow/AMT-NULL-TWO-SCALE.md)
 tests scale selection. Test a reciprocal phase restoring
 term for the already independent second clock.
+
+[AT249 review](../proto/amtflow/AMT-NULL-TWO-SCALE-REVIEW.md)
+confirms the scale obstruction. [AT250](../proto/amtflow/AMT-NULL-TWO-LOCK.md)
+tests one new scale. Check mean adjustment and the
+actual sideband spectrum of the uniform oscillator.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
