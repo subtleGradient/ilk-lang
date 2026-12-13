@@ -27,6 +27,7 @@ Status: drafted 2026-12-10, UNRATIFIED. The format is `amtstream/1`.
 | `amtstream.js` | the fetch-based ES-module reader for browsers, Bun and Node 18+, with no dependencies |
 | `make_sample.py` | writes the SYNTHETIC sample `sample/stream/sample-trefoil-synthetic/` and `sample/expect.json` (decoded digests) |
 | `test_amtstream.py` | container evidence: round trip per record type and encoding, crash safety, verify on corruption |
+| `replay/` | the [replay viewer](replay/README.md): reconstruct RECORD3 controls on demand and scrub, draw and pick them |
 | `test_js.mjs`, `test_js.html`, `browser_check.sh` | the JS reader against Python's decoded bytes, under Bun and headless Chromium |
 
 ## On disk

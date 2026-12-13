@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>amtstream replay</title>
+<style>
+  :root { color-scheme: dark; --bg:#12151a; --panel:#1b2028; --line:#2d3540; --fg:#e4e8ee; --dim:#9aa5b4;
+          --warn:#f0b34a; --bad:#ef6b6b; --ok:#6fcf97; --acc:#6ea8fe; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui, sans-serif; }
+  body { max-width: 1200px; margin: 0 auto; padding: 8px; overflow-x: hidden; }
+  h1 { font-size: 16px; margin: 4px 0; } h2 { font-size: 13px; margin: 0 0 6px; color: var(--dim); text-transform: uppercase; letter-spacing:.04em; }
+  #banner { padding: 6px 8px; border: 1px solid var(--warn); color: var(--warn); border-radius: 6px; font-size: 12px; margin: 4px 0; overflow-wrap:anywhere; }
+  #banner.bad { border-color: var(--bad); color: var(--bad); }
+  main { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 8px; }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0,1fr); } }
+  .stage { position: relative; background:#000; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  canvas#gl { display:block; width:100%; aspect-ratio: 1 / 1; max-height: 70vh; touch-action: none; }
+  @media (min-width: 761px) { canvas#gl { aspect-ratio: 4 / 3; } }
+  #badges { position:absolute; left:6px; top:6px; display:flex; gap:4px; flex-wrap:wrap; pointer-events:none; max-width: calc(100% - 12px); }
+  .chip { padding: 1px 7px; border-radius: 999px; font-size: 11px; background:#0009; border:1px solid var(--line); white-space: nowrap; }
+  .chip.actual { color: var(--ok); border-color: var(--ok); } .chip.interp { color: var(--warn); border-color: var(--warn); }
+  .chip.held { color: var(--acc); border-color: var(--acc); } .chip.stop { color: var(--bad); border-color: var(--bad); }
+  #legend { position:absolute; left:6px; bottom:6px; right:6px; display:flex; gap:6px; align-items:center; font-size:11px; pointer-events:none; }
+  #legend { background:#000a; padding:2px 6px; border-radius:6px; } #legend canvas { height: 8px; flex: 1 1 auto; min-width: 20px; width: 0; border-radius: 4px; } #legend span { flex: none; }
+  #events li, #events span, .dim { overflow-wrap: anywhere; word-break: break-word; }
+  section { background: var(--panel); border:1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; min-width: 0; }
+  .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin: 4px 0; }
+  select, button, input[type=number] { background:#252c37; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding: 6px 8px; font: inherit; min-height: 34px; max-width:100%; }
+  button { cursor:pointer; } button:disabled { opacity:.45; cursor:not-allowed; }
+  input[type=range] { width:100%; margin: 6px 0; min-height: 28px; }
+  #ticks { position:relative; height: 12px; margin-top:-6px; }
+  #ticks i { position:absolute; width:2px; height:10px; background:var(--dim); top:0; }
+  #ticks i.ev { background: var(--warn); height: 12px; }
+  table { border-collapse: collapse; width:100%; font-size: 12px; }
+  td, th { text-align:left; padding: 2px 4px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap:anywhere; }
+  td.n { text-align:right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { font-size: 10px; padding: 0 5px; border-radius: 4px; border:1px solid var(--line); color: var(--dim); white-space:nowrap; }
+  .tag.law { color: var(--warn); border-color: var(--warn); } .tag.absent { color: var(--bad); border-color: var(--bad); }
+  .dim { color: var(--dim); } .small { font-size: 12px; } .mono { font-family: ui-monospace, monospace; overflow-wrap:anywhere; }
+  label.chk { display:inline-flex; gap:4px; align-items:center; min-height:30px; } label.chk.off { color: var(--dim); }
+  details > summary { cursor:pointer; color: var(--dim); } ul { margin: 4px 0; padding-left: 18px; }
+  #events li { cursor:pointer; } #events li.cur { color: var(--acc); }
+  #spark { width:100%; height: 54px; display:block; }
+  #status { font-size: 12px; color: var(--dim); min-height: 1.4em; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<h1>amtstream replay <span class="dim small" id="host"></span></h1>
+<div id="banner">No run loaded.</div>
+<main>
+  <div>
+    <div class="stage">
+      <canvas id="gl" aria-label="3D replay"></canvas>
+      <div id="badges"></div>
+      <div id="legend"></div>
+    </div>
+    <section>
+      <div class="row"><b id="clock">t = —</b><span class="dim small" id="stepinfo"></span></div>
+      <input type="range" id="time" min="0" max="1" step="any" value="0" aria-label="time">
+      <div id="ticks"></div>
+      <div class="row">
+        <button id="prev" title="previous stored state">◀</button>
+        <button id="play">▶ play</button>
+        <button id="next" title="next stored state">▶|</button>
+        <label class="chk"><input type="checkbox" id="snap"> snap to stored states</label>
+      </div>
+      <div id="status"></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Run</h2>
+      <div class="row"><select id="run" aria-label="run"></select></div>
+      <div class="row small">Layers:
+        <label class="chk"><input type="checkbox" id="L-exterior" checked> exterior</label>
+        <label class="chk"><input type="checkbox" id="L-seams" checked> shattered boundary (seams)</label>
+        <label class="chk"><input type="checkbox" id="L-elements" checked> elements</label>
+        <label class="chk"><input type="checkbox" id="L-wire" checked> mesh edges</label>
+      </div>
+      <div class="row small">Color elements by <select id="field" aria-label="field"></select></div>
+      <div id="absent" class="small dim"></div>
+    </section>
+    <section>
+      <h2>Picked element</h2>
+      <div id="pick" class="small dim">Tap an element dot in the view.</div>
+    </section>
+    <section>
+      <h2>Diagnostics at this state</h2>
+      <table id="diag"></table>
+      <div class="row small">Plot <select id="sparkSel" aria-label="plot"></select></div>
+      <canvas id="spark"></canvas>
+    </section>
+    <section>
+      <h2>Events</h2>
+      <ul id="events"></ul>
+    </section>
+    <section>
+      <h2>Provenance</h2>
+      <div id="prov" class="small"></div>
+    </section>
+    <section>
+      <h2>Regenerate on the replay host</h2>
+      <div class="small dim" id="regenNote">Reconstruction runs server-side from the compact input (recipe + epoch) on the host that wrote it.</div>
+      <div class="row"><select id="rArchive" aria-label="compact input"></select><select id="rMode" aria-label="mode"></select></div>
+      <div class="row small">steps <input type="number" id="rLo" placeholder="from" style="width:90px"> <input type="number" id="rHi" placeholder="to" style="width:90px"></div>
+      <div class="row"><button id="rGo">Regenerate</button><button id="verify">Verify sha256 of this run</button></div>
+      <div id="rStatus" class="small"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="replay.js"></script>
+</body>
+</html>
