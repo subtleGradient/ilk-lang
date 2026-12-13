@@ -1024,9 +1024,16 @@ confirms one-shot gain despite the second pulse.
 [Invariant control](AMT-NULL-PHASE-LOAD.md) uses a second
 rate bump selected by a linear event to test growth
 of the metric response itself.
+[Paired control review](AMT-NULL-PHASE-LOAD-REVIEW.md)
+verifies the signed field test.
 [Flux extremum](AMT-NULL-PHASE-FLUX.md) tests a fixed
 single bump without restricting the detector to the
 sound layer. The large response is electric there.
+[Flux review](AMT-NULL-PHASE-FLUX-REVIEW.md) confirms
+the single fixed seed and the finite-window qualification.
+[Static phase test](AMT-NULL-PHASE-STATIC.md) excludes
+a stationary remnant in the regular domain by varying
+only the unbroken clock difference and gauge potentials.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
