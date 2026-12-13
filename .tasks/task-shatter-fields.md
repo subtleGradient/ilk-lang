@@ -1,7 +1,7 @@
 ---
 id: task-shatter-fields
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-shatter-zoo", "task-shatter-collider-plan"]
 ---
 
