@@ -1428,6 +1428,11 @@ near the new gap rather than equating gain with binding.
 tests the periodic profile. Determine whether its
 negative size direction gives a genuine growing
 mode of the slow dynamical equations.
+
+[AT254 review](../proto/amtflow/AMT-NULL-TWO-LOCK-COMPACT-REVIEW.md)
+confirms the compact release. [AT256](../proto/amtflow/AMT-NULL-TWO-LOCK-MODULATION.md)
+tests the slow instability. Remove the assumption
+of a periodic expansion for the evolving parent.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

@@ -1256,6 +1256,10 @@ an expanding, increasingly expensive pump.
 [Near-gap core](AMT-NULL-TWO-LOCK-CORE.md) derives
 a necessary focusing envelope and negative size
 variation for a putative broad periodic family.
+[Compact review](AMT-NULL-TWO-LOCK-COMPACT-REVIEW.md)
+confirms the compact threshold and vanishing seed
+cost. [Dynamical envelope](AMT-NULL-TWO-LOCK-MODULATION.md)
+tests a real growing mode in the slow problem.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
