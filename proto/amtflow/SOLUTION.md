@@ -308,6 +308,11 @@ qualification. [The mixed moving current](AMT-ENTROPY-EXCHANGE.md)
 ties the stress and relaxation force to the same energy. It can
 shift the relaxed shape in an existing field, but starting with
 zero skew leaves it zero under purely mechanical forcing.
+[The finite-field margin](AMT-ENTROPY-MARGIN.md) tests the frozen
+coupled cone near reference. [A first-wave test](AMT-ENTROPY-ONSET.md)
+shows that one symmetric shape cannot orient an algebraic skew source.
+A separate bath permits a higher-order curl under potential forcing,
+but its recoil and loaded cone are unresolved.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
