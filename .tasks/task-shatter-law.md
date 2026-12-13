@@ -563,6 +563,11 @@ confirm the periodic tests. [AT89](../proto/amtflow/AMT-ROTATION-LONGITUDINAL.md
 reduces the longitudinal spectrum. Check a three-dimensional
 energetic failure test independent of polarization.
 
+[AT89 review](../proto/amtflow/AMT-ROTATION-LONGITUDINAL-REVIEW.md)
+confirms the finite band. [AT90](../proto/amtflow/AMT-ROTATION-DILATION.md)
+tests canonical spin. Check fixed total physical momentum and
+angular momentum by allowing remote material motion.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
