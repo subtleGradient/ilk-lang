@@ -53,7 +53,10 @@ The surviving stress carries waves without supplying a scale equation.
 orthogonality requirements leave a rotational rate undetermined on
 regular patches. [The finite-derivative test](AMT-PACKET-JETS.md)
 uses that freedom to exclude an algebraic load term even when regular
-derivative stresses are allowed. A law fixing that rate changes the test.
+derivative stresses are allowed. [Independent review](AMT-PACKET-JETS-REVIEW.md)
+extends the algebraic classification to regular orthogonal patches
+admitting the review's probes. A law restricting those probes changes
+the test.
 
 [Compact packets](AMT-COMPACT-LIFT.md) expose the price of imposing
 pointwise perpendicular slip and rotational velocity: the free fields
