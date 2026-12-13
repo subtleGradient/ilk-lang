@@ -1,7 +1,7 @@
 # AMT-LOSS · does the source force shear loss, or can a solid branch keep order reversibly?
 
 2026-12-12 · independent source reading · feeds the U-questions on [state](AMT-STATE.md) and
-[recurrence](SC1-RECURRENCE.md) · **Status: frozen reading and predictions; results below are added after the checks.**
+[recurrence](SC1-RECURRENCE.md) · **Status: reading and predictions frozen in `d042bd3`; checks run, all pass (see Results).**
 
 **Question.** [SC1-RECURRENCE](SC1-RECURRENCE.md) excludes localized recurrence in our closure partly because
 R1 dissipates strictly: `Q = μ tr[(dev Y)²]/(2τ) > 0` whenever `Y ≠ I`. Is that positivity *in Binyamin's source*, or
@@ -109,3 +109,49 @@ Checks live in `shatter/amt_loss_check.py` (nice, one thread, tosh, lane `amt-lo
 
 Any change after seeing results is a new version. **No claim** follows about nature, wave speeds, a recurring lump, or the
 truth of Binyamin's theory; this tests which of two readings of his text a closure implements.
+
+## Results · 2026-12-12 · tosh, lane `amt-loss`, nice, one thread
+
+[Checker](shatter/amt_loss_check.py), [receipt](shatter/amt_loss.jsonl) (18 rows), NumPy/SciPy DOP853 at `rtol 1e-13`.
+**All 18 pass.** Two first-run failures were bugs in my check, not results, and are disclosed rather than hidden:
+the held-deformation test demanded `max|C−I|>1` when its value is exactly 1 for `γ=1` (the frozen intent is `C≠I`; now
+`>0.5`), and the "doubled τ" control compared equal multiples of τ instead of the same absolute hold time (now `T_h=1`
+with `τ=2`). No other mark moved.
+
+* **L1.** Linear Maxwell through P: `R = −μγ₀(1−e^{−T_h/τ})`, `L = μγ₀²(1−e^{−T_h/τ})` to 1e-12, equal to the integral of
+  `σ²/η` over the hold and the later relaxation to 1e-10; `R<0<L` in all nine cases and `R/γ₀` is independent of `γ₀`.
+* **L2.** Algebraic stress: `R=L=0`. Yield surface (`γ_y=.05`): zero below; at `γ₀=.2` `R=−μγ_y=−0.05μ`, `L=0.01375μ`,
+  **identical for every `T_h`**. The three classes are separated by the predicted signatures.
+* **L3.** Steady oscillation: loss per cycle `πG″γ₀²` and in-phase/quadrature moduli equal `iωL[G]` to 1e-8 at
+  `De = .5, 1, 2, 13.4`; `G″>0` at every finite `De`. The step test and the frequency test describe one linear law.
+* **L4 (R1, finite strain).** `R<0`, hold heat `>0` and loop work `>0` in all nine `(γ₀,T_h)`. Energy closes:
+  loop work = hold heat + stored shear energy at unload (1e-9), and relaxing at zero strain converts **all** of that
+  stored energy into heat (1e-9), memory determinant 1. `T_h=0` leaves no residual, heat or work. As `γ₀→0`,
+  `R/(μγ₀)→−(1−e^{−T_h/τ})` with errors `7.3×10⁻⁶` at `γ₀=.01` and `7.3×10⁻⁴` at `.1`, so R1's linear limit is the
+  source's Maxwell sentence. **Held deformation:** after `30τ` at `γ=1`, `Y−I<10⁻¹³`, `Q≈6×10⁻²⁹` while `C≠I`.
+* **L5.** CM's quoted `G′/μ` (69.5%, 99.5%) and `G″/μ` (46%) follow from its own formula. The same formula gives
+  `Q=De`, an e-fold in `0.24` (muon) and `2.1` (proton) cycles, against the quoted `3.5×10¹⁷`.
+* **L6.** A zero-loss closure, a doubled-τ closure and a yield closure each fail the prediction they should.
+
+## What follows, and what does not
+
+* The strict positivity SC1-RECURRENCE uses is **R1's**: the finite-strain extension of one linear Maxwell sentence
+  (CM A), at `Y≠I`. The source does not state it as a law for finite deformation, and nothing in the source forbids a
+  rate-independent region; nothing supplies one either (yield and glass statements are thresholds, L6's stress is
+  algebraic). "Positive at every nonzero stored deformation" is false for R1 in the literal sense (the held test) and
+  true for elastic strain relative to memory.
+* **What escapes recurrence, exactly:** the hypothesis that the relaxation rate is bounded below on `Y≠I`. Where it fails,
+  `Dγ=0` with `Σ≠0` allowed, so §2's `Q=0 ⇒ Σ=0` and §3's divergence step do not apply. Budgets, the trace virial and
+  static heat in SC1-RECURRENCE are unaffected. The branch would be OURS and needs a yield function and a flow rule.
+* **Falsifier for a closure:** protocol P. Signed `R(γ₀,T_h)` and `L` decide the class: threshold in `γ₀` and no `T_h`
+  dependence means yield; `R∝−γ₀(1−e^{−T_h/τ})` means finite relaxation; `R=0` at every `T_h` means zero loss, with
+  `τ=∞` excluded only by the `T_h` scaling. These are model-class tests with no fitted knob; they do not touch nature.
+* **Not shown:** that a solid branch yields a recurring state (the hyperelastic problem with frozen memory is untouched
+  here and is the next question, with [AMT-SCALE](AMT-SCALE.md)); anything about nonlinear or relativistic Maxwell beyond
+  R1; whether CM's cycle count is topological or energetic. Heat transport, boundary supply and tails remain separate
+  escapes from SC1-RECURRENCE.
+
+**Draft for Binyamin, unsent.** Your CM gives a universal Maxwell time, while the Lean stress is algebraic. For a
+state at `De≫1`, does the stress relax at the rate `1/t_r` when the strain is held (as the Maxwell equation says), or
+is there a rate-independent solid branch with a yield condition? A held-strain, signed-unloading measurement separates
+them. If a branch exists, what is its yield function and what does it do beyond yield?
