@@ -90,7 +90,9 @@ In the [quadratic two-form test](LAW-SLOPE.md), a luminal field at rest must hav
 
 [Electric, magnetic and crossed backgrounds](LAW-NONLINEAR.md) impose compatible leading-order bounds on a nonlinear field energy. This changes the field law even at zero strain, unlike G1. The added coefficients have no independent determination here.
 
-At the minimum tested correction, [both light polarizations propagate at exactly c](LAW-FINITE.md) on the stable, uniform, unstrained backgrounds. A sufficiently strong magnetic background still destabilizes the coupled material. One null plane wave leaves the material at rest, but overlapping waves can exert a force. The next test is whether strain breaks the exact speed equality. This action is also even under reversal of the field, so a purely mechanical drive still cannot create a field from zero in a unique evolution.
+At the minimum tested correction, [both light polarizations propagate at exactly c](LAW-FINITE.md) on the stable, uniform, unstrained backgrounds. A sufficiently strong magnetic background still destabilizes the coupled material. One null plane wave leaves the material at rest, but overlapping waves can exert a force. This action is also even under reversal of the field, so a purely mechanical drive still cannot create a field from zero in a unique evolution.
+
+[Compression breaks the equality](LAW-EDGE.md). For either mass the required weak-field coefficient rises as `4α²s³/(m−4αs/3)` on the isotropic branch with positive longitudinal gap. Keeping its rest value makes one mode superluminal. Tracking that formula instead fails the finite electric-field test. Elastic shear also changes the requirement by direction at fixed density. A larger coefficient passed the sampled tests but gives up exact equality of the two polarization speeds in this model.
 
 The [G1 cone certificate](LAW-G1-CONE.md) gives sufficient conditions for causal propagation in every direction, including the interaction. **Passing initially does not guarantee continued causality.** In [three exact homogeneous controls](LAW-G1-PATH.md), relaxing strain lowers the dielectric coefficient. Conserved electric displacement then amplifies the field by more than 26 times in the formal relaxed limit. The weakest path stays certified. The middle path loses the certificate but remains causal by a sharper proof. The strongest develops a superluminal mixed mode despite exact energy balance. These prepared states do not demonstrate formation from rest.
 
@@ -112,6 +114,8 @@ With a nonzero field, [a separate constraint check](LAW-SHIFT-CONSTRAINTS.md) fo
 
 ### U7 · Can the same motion come back?
 
+[Conserved helicity need not keep energy together](LAW-HELICITY.md). In both proposed field laws an exact knotted wave conserves its electric and magnetic helicities while its energy leaves every fixed-radius ball, even one following the wave. Scaling the wave keeps those helicities while making the energy arbitrarily small. In general the coupled laws do not even conserve the usual combined optical charge. This is a constructed counterexample to protection by helicity alone.
+
 [The source's linear Maxwell law](AMT-LOSS.md) gives positive loss per driven cycle at every positive finite frequency. At fixed strain amplitude and relaxation time, increasing frequency drives the loss per cycle toward zero but leaves finite mean heating power. Neither the storage fraction nor the loss ratio gives a free structure's lifetime. One discriminating test is to hold a fixed shear for different durations, unload, and measure signed residual stress and net work. Linear Maxwell relaxation depends on hold duration; the tested rate-independent yield rule does not.
 
 For smooth, unforced SC-1 + R1 in full space with the stated decay, [a localized state that repeats up to translation](SC1-RECURRENCE.md) has **no mechanical motion**. Heat production cannot be positive cycle after cycle if the heat distribution returns. With production zero, the relaxed memory follows the deformation without shear. A separate integral identity then rules out localized expansion and rotation. This works even if the region has a net material deficit.
@@ -119,6 +123,8 @@ For smooth, unforced SC-1 + R1 in full space with the stated decay, [a localized
 Static heat can remain in any shape. It cannot travel relative to the far medium and repeat with the moving state. This excludes a recurrent mechanical survivor in the [field-free G1 sector](LAW-G1-REST.md) too. It gives no lifetime for a transient, and it does not apply across a cut or shock.
 
 [Adding a permanent spring](LAW-MINORS.md) to I-A or I-B does not restore recurrent motion if even a small positive fraction still relaxes under the proposed rate. Once flow stops, a separate scaling argument rules out isolated static spring strain at finite relative energy.
+
+Nor does declaring a [lossless high-strain core](AMT-LOSS-CORE.md) suffice. If every intermediate small nonzero elastic strain produces heat regardless of the other variables, a continuous profile connecting the relaxed exterior to the core must dissipate somewhere. Exact recurrence forbids that under the heat-budget assumptions. A jump in memory or a continuous path of zero-loss states would change this test.
 
 [Removing relaxation entirely](LAW-REVERSIBLE.md) still excludes weak localized waves in these two models. A rigid traveler would need a speed between roughly `0.070c` and `0.577c` and a peak transverse label displacement gradient norm above `0.1`. Periodic displacement without drift requires peak gradient norm above `1/64`. These are necessary bounds for the specified smooth profiles, not evidence of solutions above the thresholds.
 
