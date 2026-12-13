@@ -786,6 +786,8 @@ allow a superlight compact control.
 the distinction. [Supercritical edges](AMT-RECOIL-FRONT.md)
 must pay a superlight support cost in at least one time
 direction under the stated endpoint assumptions.
+[Front review](AMT-RECOIL-FRONT-REVIEW.md) checks the
+boundary sign and corrects the inward-shell comparison.
 [A nonlinear torsion edge test](AMT-RECOIL-EDGE.md) uses
 the actual implicit connection near a smooth cold exterior,
 not a small-amplitude expansion of the interior. It excludes
@@ -794,6 +796,10 @@ compact support under its closure and rest-frame assumptions.
 implicit torsion estimates. [Constitutive switching](AMT-RECOIL-SWITCH.md)
 shows why a correction confined to the strong interior
 cannot repair that cold boundary.
+[Switch review](AMT-RECOIL-SWITCH-REVIEW.md) confirms both
+index lifts. [A separate Maxwell test](AMT-RECOIL-REFLECTION.md)
+removes the resting-exterior assumption below the critical
+coefficient when the material frame extends regularly.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

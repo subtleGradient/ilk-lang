@@ -880,6 +880,12 @@ verifies the nonlinear estimate. [AT151](../proto/amtflow/AMT-RECOIL-SWITCH.md)
 tests switching. Try an independent Maxwell multiplier
 to control the magnetic kernel even at a moving exterior.
 
+[AT149 review](../proto/amtflow/AMT-RECOIL-FRONT-REVIEW.md)
+corrects the inward control. [AT151 review](../proto/amtflow/AMT-RECOIL-SWITCH-REVIEW.md)
+checks both lifts. [AT152](../proto/amtflow/AMT-RECOIL-REFLECTION.md)
+tests moving frames. Remove dependence on differentiating
+the material axis at a cold degeneracy.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

@@ -93,7 +93,10 @@ smooth nonnegative history, or D is a sum of squares
 of smooth velocities vanishing there. Consequently all
 boundary terms vanish. We require this endpoint condition;
 an arbitrary one-sided nonnegative scalar with a nonzero
-initial rate at its zero is not covered. This is automatic
+initial rate at its zero was not needed here. The
+[independent review](AMT-RECOIL-FRONT-REVIEW.md#which-branch-survives)
+also checks that the boundary sign suffices for `β≤0`.
+The zero-rate condition is automatic
 on every closed subinterval of an open smooth history.
 
 Take g approaching the maximum of the two lines in the
@@ -129,9 +132,10 @@ edges, the interval is at most `w/(c_*−1)` by the same
 comparison. A load halo can matter. A pure load with
 zero first skew need not be reversible on the evidence
 of forward containment alone: an inward superlight
-spherical wave on a short annular interval can shrink
-its outer radius while failing the local signal test at
-its inner edge.
+spherical wave illustrates retreat but alone violates the
+integrated temporal balance. The [review's balanced control](AMT-RECOIL-FRONT-REVIEW.md)
+uses two shells to keep that balance while the combined
+outer radius retreats.
 
 These are necessary balance tests in the inertial bath,
 with the entire packet, launch and detector transformed
