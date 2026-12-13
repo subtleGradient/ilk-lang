@@ -1118,6 +1118,10 @@ only a boundary for a single clock.
 the classification. [Directional cost](AMT-NULL-HESSIAN-COST.md)
 tests the obstruction without assuming manifest order
 of the coupled gauge equation.
+[Cost review](AMT-NULL-HESSIAN-COST-REVIEW.md) confirms
+the directional necessity. [Quadratic Hessian test](AMT-NULL-HESSIAN-QUADRATIC.md)
+finds a fourth-derivative symmetry obstruction even
+when scalar counterterms are allowed.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

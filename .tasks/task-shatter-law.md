@@ -1261,6 +1261,11 @@ verifies the boosted degeneracy argument.
 confirms the source classification. [AT223](../proto/amtflow/AMT-NULL-HESSIAN-COST.md)
 tests unchanged mechanical dynamics. Allow a compensating
 scalar sector and test the leading quadratic Hessian source.
+
+[AT223 review](../proto/amtflow/AMT-NULL-HESSIAN-COST-REVIEW.md)
+checks the cost. [AT224](../proto/amtflow/AMT-NULL-HESSIAN-QUADRATIC.md)
+tests a quadratic source. Differentiate the degeneracy
+conditions in the load to constrain every higher order.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
