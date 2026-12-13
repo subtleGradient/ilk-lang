@@ -690,6 +690,10 @@ load acceleration for weak solenoidal saturated releases.
 the test. [Circular coverage](AMT-OPTICAL-RESIDUAL-RING.md)
 extends the inequality to a short smooth interval for compact
 azimuthal releases, including zero nodes.
+[Circular review](AMT-OPTICAL-RESIDUAL-RING-REVIEW.md) confirms
+the local sign. [The carrier test](AMT-OPTICAL-RESIDUAL-CARRIER.md)
+finds that even a positive excess need not be the squared
+speed of any smooth global longitudinal potential.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

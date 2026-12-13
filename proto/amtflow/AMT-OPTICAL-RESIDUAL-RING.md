@@ -40,7 +40,7 @@ reflection. Thus `div r=0` identically for `r_t=A d`.
 The primitive is an angular lift `r♭=ρ r_θ dθ` away from
 the axis with orthogonal spatial gradients. In this sector
 its azimuthal component can alternatively be read from
-the circulation of b over the filled disk divided by `2πρ`.
+the flux of b through the filled disk divided by `2πρ`.
 No elliptic update is used.
 
 The initial exterior is exactly cold. Before using the
