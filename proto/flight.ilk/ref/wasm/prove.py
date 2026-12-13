@@ -315,17 +315,23 @@ def string_cases(original):
     cases += [("\x00", 1023), ("ascii-cycle", 1023), ("ascii-cycle", 1024)]
     cases += [(c, n) for c in ("¢", "€", "😀", "\ud7ff", "ed", "low")
               for n in range(16 - (3 if c in ("ed", "low") else len(c.encode())) + 1, 16)]
+    # Cover every ED lane with counting enabled and disabled, plus tail-only ED.
+    cases += [(c, base + lane) for c in ("block-high", "block-low", "ordinary-ed")
+              for base in (1024, 3072) for lane in range(16)]
     probe = r"""
       const m = new WebAssembly.Module(require('fs').readFileSync(0));
       const results = [];
       for (const [c, n] of JSON.parse(process.argv[1])) {
-        const lone = c === 'ed' || c === 'low';
+        const low = c === 'low' || c === 'block-low';
+        const lone = low || c === 'ed' || c === 'block-high';
+        const suffix = c.startsWith('block-') || c === 'ordinary-ed' ? 'B'.repeat(16) : '';
         const split = ['¢', '€', '😀', '\ud7ff'].includes(c) && n < 16;
-        const str = lone ? 'A'.repeat(n) + (c === 'low' ? '\udfff' : '\ud800') :
+        const str = lone ? 'A'.repeat(n) + (low ? '\udfff' : '\ud800') + suffix :
+                    c === 'ordinary-ed' ? 'A'.repeat(n) + '\ud7ff' + suffix :
                     split ? 'A'.repeat(n) + c + '"' :
                     c === 'ascii-cycle' ? Array.from({length:n},(_,i)=>String.fromCharCode(i%128)).join('') :
                     c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
-        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from(c === 'low' ? [237,191,191] : [237,160,128])])
+        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from(low ? [237,191,191] : [237,160,128]),Buffer.from(suffix)])
                            : Buffer.from(str);
         const text = !lone && str.length >= 1024;
         const expected = text ? `1:T${bytes.length.toString(16)},${str}0:"$1"\n`
@@ -590,7 +596,8 @@ def main():
                            "depth-zero valid WTF-8 from fetched string through return to next for len < 1024; "
                            "internal valid WTF-8 quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
-                           "and confined stores; finite exported string/key stream witnesses; "
+                           "and confined stores; internal textrow through return equals draft Flight.isTextRow "
+                           "for readable valid WTF-8 below 2^31 bytes; finite exported string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},

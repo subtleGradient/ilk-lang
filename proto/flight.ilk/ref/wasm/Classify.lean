@@ -324,4 +324,216 @@ theorem inspectRun (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Ro
       refine ih
   refine all k a j h size limit
 
+theorem noED (a : Row) (k : Nat) (size : k ≤ a.length)
+    (none : ∀ j, j < k → Flight.byteAt a j ≠ 237) : clean a = clean (a.drop k) := by
+  refine Nat.rec (motive := fun n => ∀ b : Row, n ≤ b.length →
+    (∀ j, j < n → Flight.byteAt b j ≠ 237) → clean b = clean (b.drop n))
+    (fun _ _ _ => rfl) ?_ k a size none
+  refine fun n ih b enough clear => ?_
+  cases b with
+  | nil => cases enough
+  | cons x xs =>
+    have ne : x.toNat ≠ 237 := clear 0 (Nat.succ_pos _)
+    simp only [clean,good,ite_eq_right ne,Bool.true_and,List.drop_succ_cons]
+    refine ih xs (Nat.le_of_succ_le_succ enough) ?_
+    refine fun j hj => ?_
+    refine clear (j+1) (Nat.succ_lt_succ hj)
+
+def blockAt (s : State) (src len i u : Word) (v : Vec) (j : Word) :=
+  ts s src len i 0 u (counting len) v j 13 blocks
+
+theorem blockTest (s : State) (src len i u : Word) (v : Vec) (j : Word)
+    (a : Row) (h : Slice s src len i a) (many : 16 ≤ a.length) :
+    let w := blockWord s (src+i)
+    Checked s (blockAt s src len i u v j) src len i u w a 16 ∧
+    (increment w).toNat ≤ 32 ∧ tally a = (increment w).toNat + tally (a.drop 16) :=
+  let w := blockWord s (src+i)
+  let q := fun vec pc st => ts s src len i 0 u (counting len) vec j pc blocks st
+  by
+    have ⟨size,small,room,max,_,read,_⟩ := h
+    have addr : (src+i).toNat = src.toNat+i.toNat :=
+      Nat.mod_eq_of_lt (by omega : src.toNat+i.toNat < 2^32)
+    have sixteen : (16 : Word).toNat = 16 := rfl
+    have add : (i+16).toNat = i.toNat+16 := by simp only [BitVec.toNat_add,sixteen]; omega
+    have bytes : ∀ k, k < 16 → lane w k = Flight.byteAt a k := by
+      refine fun k hk => ?_
+      have eq := loaded s (src+i) k hk
+      simp only [addr,read k (by omega)] at eq
+      refine eq
+    refine ⟨?_,vectorTally w a many bytes⟩
+    have test : Steps classifier 5 (blockAt s src len i u v j)
+        (q v 18 [.i32 (boolI32 (decide ((i+16).toNat > len.toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [decide_eq_false (by omega : ¬ (i+16).toNat > len.toNat)] at test
+    have get : Steps classifier 4 (q v 18 [.i32 0]) (q v 22 [.i32 (src+i)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have load : step classifier (q v 22 [.i32 (src+i)]) =
+        if inBounds s (src+i).toNat 16 then Outcome.next (q v 23 [.v128 w]) []
+        else .trap "out of bounds load" := rfl
+    have fit : inBounds s (src+i).toNat 16 = true :=
+      decide_eq_true (by omega : (src+i).toNat+16 ≤ s.pages*65536)
+    simp only [ite_eq_left fit] at load
+    have checkED : Steps classifier 5 (q v 23 [.v128 w])
+        (q w 28 [.i32 (boolI32 (decide (vrel .eq w eds ≠ 0)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have path := chain (chain test get) (chain (single load) checkED)
+    cases Decidable.em (vrel .eq w eds = 0) with
+    | inl zero =>
+      have no : ¬ vrel .eq w eds ≠ 0 := by
+        refine fun ne => ?_
+        refine ne zero
+      simp only [decide_eq_false no] at path
+      have pass : Steps classifier 1 (q w 28 [.i32 0]) (checkedBlock s src len i u w j) := single rfl
+      refine Or.inr ⟨noED a 16 many ?_,j,_,chain path pass⟩
+      refine fun k hk eq => ?_
+      have bit := compareBit .eq w eds k hk
+      have ed : lane eds k = 237 := (constants ⟨k,hk⟩).2.2.2
+      simp only [zero,bytes k hk,eq,ed] at bit
+      have low : topBit 0 k = false := Nat.testBit_lt_two_pow (Nat.two_pow_pos _)
+      simp only [low] at bit
+      cases bit
+    | inr nz =>
+      simp only [decide_eq_true nz] at path
+      have enter : Steps classifier 4 (q w 28 [.i32 1]) (probeStart s src len i u w i false 0) := by
+        refine quiet _ _ _ _ ?_
+        refine fun f log => ?_
+        refine rfl
+      have pre : Reach (blockAt s src len i u v j) (probeStart s src len i u w i false 0) :=
+        ⟨_,chain path enter⟩
+      cases inspectRun s src len i u w i a 15 h many add.symm with
+      | inl bad => refine Or.inl ⟨bad.1,via pre bad.2⟩
+      | inr ok =>
+        have ⟨eq,r,out⟩ := ok
+        refine Or.inr ⟨eq,r,via pre out⟩
+
+theorem blockUpdate (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Row)
+    (same : clean a = clean (a.drop 16)) (sum : tally a = (increment v).toNat + tally (a.drop 16))
+    (fit : u.toNat+tally a < 2^32) :
+    ∃ n : Word, Reach (checkedBlock s src len i u v j) (blockAt s src len (i+16) n v j) ∧
+      n.toNat+tally (a.drop 16) < 2^32 ∧ answer len u a = answer len n (a.drop 16) := by
+  cases Nat.lt_or_ge len.toNat 3072 with
+  | inl count =>
+    have path : Steps classifier 25 (checkedBlock s src len i u v j)
+        (blockAt s src len (i+16) (u+increment v) v j) := by
+      simp only [checkedBlock,blockAt,counting,decide_eq_true count]
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have add : (u+increment v).toNat = u.toNat+(increment v).toNat :=
+      Nat.mod_eq_of_lt (by omega : u.toNat+(increment v).toNat < 2^32)
+    refine ⟨_,⟨_,path⟩,by omega,?_⟩
+    simp only [answer,same,sum,add,Nat.add_assoc]
+  | inr skip =>
+    have path : Steps classifier 8 (checkedBlock s src len i u v j)
+        (blockAt s src len (i+16) u v j) := by
+      simp only [checkedBlock,blockAt,counting,decide_eq_false (Nat.not_lt_of_ge skip)]
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    refine ⟨_,⟨_,path⟩,by omega,?_⟩
+    simp only [answer,same,decide_eq_true skip,Bool.true_or]
+
+theorem classifyLoop (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Row)
+    (h : Slice s src len i a) (fit : u.toNat+tally a < 2^32) :
+    Reach (blockAt s src len i u v j) (result s (answer len u a)) := by
+  refine Nat.rec (motive := fun n => ∀ b : Row, ∀ p r : Word, ∀ vec k, b.length < n →
+    Slice s src len p b → r.toNat+tally b < 2^32 →
+    Reach (blockAt s src len p r vec k) (result s (answer len r b)))
+    (fun _ _ _ _ _ lt => False.elim (Nat.not_lt_zero _ lt)) ?_ (a.length+1) a i u v j (Nat.lt_succ_self _) h fit
+  refine fun n ih b p r vec k lt ok bound => ?_
+  cases Nat.lt_or_ge b.length 16 with
+  | inl few =>
+    have ⟨size,small,_⟩ := ok
+    have sixteen : (16 : Word).toNat = 16 := rfl
+    have gt : (p+16).toNat > len.toNat := by simp only [BitVec.toNat_add,sixteen]; omega
+    have test : Steps classifier 5 (blockAt s src len p r vec k)
+        (ts s src len p 0 r (counting len) vec k 18 blocks
+          [.i32 (boolI32 (decide ((p+16).toNat > len.toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [decide_eq_true gt] at test
+    have go : Steps classifier 3 (ts s src len p 0 r (counting len) vec k 18 blocks [.i32 1])
+        (tailAt s src len p r vec k 0) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    refine via ⟨_,chain test go⟩ (tailRun s src len p r vec k 0 b ok bound)
+  | inr many =>
+    have ⟨path,_,sum⟩ := blockTest s src len p r vec k b ok many
+    cases path with
+    | inl bad =>
+      simp only [answer,bad.1,Bool.false_and]
+      refine bad.2
+    | inr pass =>
+      have ⟨same,q,pre⟩ := pass
+      have ⟨z,post,room,eq⟩ := blockUpdate s src len p r _ q b same sum bound
+      simp only [eq]
+      refine via pre (via post (ih (b.drop 16) (p+16) z _ q (by simp only [List.length_drop]; omega)
+        (shiftSlice s src len p 16 b ok many) room))
+
+def textEntry (s : State) (src len : Word) := ts s src len 0 0 0 0 0 0 0
+
+theorem classify (s : State) (src len : Word) (a : Row) (valid : Flight.wtf8Ok a = true)
+    (caller : s.frames ≠ []) (size : len.toNat = a.length) (small : len.toNat < 2^31)
+    (room : src.toNat+len.toNat ≤ s.pages*65536) (max : s.pages ≤ 65536)
+    (read : holds s.mem src.toNat a) :
+    ∃ f, Steps encoder f (textEntry s src len) (result s (Flight.isTextRow a)) := by
+  simp only [textBinding]
+  have ⟨units,well,lower⟩ := textLaw a valid
+  have upper := unitsBound a valid
+  have test : Steps classifier 3 (textEntry s src len)
+      (ts s src len 0 0 0 0 0 0 3 [] [.i32 (boolI32 (decide (len.toNat < 1024)))]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  cases Nat.lt_or_ge len.toNat 1024 with
+  | inl short =>
+    have skip : Flight.isTextRow a = false := by
+      have e : decide (1024 ≤ Flight.units a) = false :=
+        decide_eq_false (by omega : ¬ 1024 ≤ Flight.units a)
+      have z := congr (congrArg Bool.and e) (Eq.refl (Flight.wellFormed a))
+      refine z
+    simp only [decide_eq_true short] at test
+    have ret : Steps classifier 3 (ts s src len 0 0 0 0 0 0 3 [] [.i32 1]) (result s false) := by
+      cases s with
+      | mk st fs g m p =>
+        cases fs with
+        | nil => refine False.elim (caller rfl)
+        | cons fr rest =>
+          refine quiet _ _ _ _ ?_
+          refine fun f log => ?_
+          refine rfl
+    simp only [skip]
+    refine ⟨_,chain test ret⟩
+  | inr long =>
+    simp only [decide_eq_false (Nat.not_lt_of_ge long)] at test
+    have enter : Steps classifier 7 (ts s src len 0 0 0 0 0 0 3 [] [.i32 0])
+        (blockAt s src len 0 0 0 0) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have zero : (0 : Word).toNat = 0 := rfl
+    have h : Slice s src len 0 a :=
+      ⟨by omega,small,room,max,caller,read,(lawBytes a valid).1⟩
+    have law : answer len 0 a = Flight.isTextRow a := by
+      have eq : Flight.isTextRow a = (decide (1024 ≤ Flight.units a) && Flight.wellFormed a) := rfl
+      simp only [answer,eq,zero,Nat.zero_add,units,well]
+      cases Nat.lt_or_ge len.toNat 3072 with
+      | inl few =>
+        simp only [decide_eq_false (Nat.not_le_of_gt few),Bool.false_or]
+        refine Bool.and_comm _ _
+      | inr many =>
+        have large : 1024 ≤ Flight.units a := by omega
+        simp only [decide_eq_true many,decide_eq_true large,Bool.true_or,Bool.and_true,Bool.true_and]
+    have run := classifyLoop s src len 0 0 0 0 a h (by omega)
+    simp only [law] at run
+    refine via ⟨_,chain test enter⟩ run
+
 end Quote
