@@ -139,8 +139,49 @@ pieces `132,1`. The separate [growth sample](../../ref/wasm/RegionGrowth.lean)
 runs the Lean checker on a 12,000-byte text slice. With `B = 131040`,
 the text piece fits on three pages; after yielding, the string reservation
 grows to four. Returns: `12008,6,1,0`. This execution is not a kernel
-proof. Proving the region premise for **all** arenas and chunks of the
+proof. Proving region confinement for **all** arenas and chunks of the
 nested theorem remains open.
+
+### Symbolic traversal and remaining node rules
+
+[Quote.bySegments](../../ref/wasm/Traversal.lean) proves the same `Regional`
+conclusion without a replay, fuel ceiling or piece list **if two local
+rules hold**. Both rules quantify over node positions, layouts, buffers
+and machine states satisfying the traversal invariants. Neither has been
+discharged for the whole domain.
+
+- `StringRule`: from scan PC 36 to PC 80, classify a string of at least
+  1024 bytes and, for a text row, emit its header and copy the heap bytes.
+  `shortScan` proves the earlier return below 1024 bytes. When `M < 1024`,
+  `shortStrings` discharges this entire premise.
+- `DispatchRule`: from model PC 154 after reservation to `nextHead`,
+  handle separators, keys, values, pushes and closing frames. This includes
+  the calls to the quote and number formatters.
+
+The [segment calculus](../../ref/wasm/Passage.lean) pairs `Steps` with a
+permission proof at every shorter `runGo` prefix for **any** incoming
+store history. `joinRoute` splits a prefix at the segment boundary.
+`clearPC` reduces fixed fragments on symbolic states; the last step's
+successor comes from `Steps`. `Suffix` includes the return instruction.
+The policy above is shared with the executable checker.
+
+[Exports](../../ref/wasm/Exports.lean) covers prepare (including growth),
+start (three four-byte reads at 65536, 65540 and 65544), successful `out`
+and terminal zero. For node `i`, `nodeRange` uses the layout and count to
+bound the first 12 bytes at `p = 65552 + 16*i` below the heap. Both passes
+read `[p,p+1)`; scan strings read `[p+4,p+8)` and `[p+8,p+12)`, and the
+model reads `[p+4,p+8)` before reserving space. The non-string and short
+string scan paths are complete. The two inductions also cover the switch's `0:` store,
+the final newline, chunk tests and resumptions.
+
+[Leg and Flow](../../ref/wasm/Flow.lean) connect each local bound to the
+eventual return. A leg proves permissions for every length at least as
+large as the buffered prefix it leaves. `flowBefore` obtains that lower
+bound from the continuation and instantiates the permission proof at
+the actual return length. A yield resets the buffered length to zero.
+`weave` uses the existing `SafeTrace` to supply actual calls, termination
+and bytes. Thus the local rules must cover reads and even overwritten
+stores; neither a final memory comparison nor a reservation bound suffices.
 
 **Control.** Moving both integer scratch endpoints from 11808 to 11809
 preserves the exported rows for `42` and `1.5`. On `42`, byte 11808
@@ -830,7 +871,7 @@ remaining positive-piece count at every resumption. See also the
 [multi-node ID proof](#checked-mixed-flat-arrays).
 
 **Rejection control.** Changing byte 705 from 0 to 1 fails the reset step in
-`Quote.switchModel`. On a 1024-byte slice at heap offset 6, Node still emits
+`Quote.switchRoute` (the segment underlying `switchModel`). On a 1024-byte slice at heap offset 6, Node still emits
 row 1 but refers to `$2` instead of `$1`. The [receipt](../../ref/results/wasm-lit.json)
 checks chunks 0, 1031, 1032 and `0xffffffff`, covering both cuts, only the
 scan cut, only the model cut and neither. Piece lengths alone would miss it.
