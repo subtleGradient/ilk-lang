@@ -1114,6 +1114,10 @@ confirms the full acceleration-sector necessity result.
 [Full Hessian test](AMT-NULL-HESSIAN.md) finds that a
 manifestly second-order gauge source at zero field is
 only a boundary for a single clock.
+[Hessian review](AMT-NULL-HESSIAN-REVIEW.md) confirms
+the classification. [Directional cost](AMT-NULL-HESSIAN-COST.md)
+tests the obstruction without assuming manifest order
+of the coupled gauge equation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

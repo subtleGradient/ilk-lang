@@ -1256,6 +1256,11 @@ single scalar pair with an independently healthy
 zero-field scalar law.
 [AT221 review](../proto/amtflow/AMT-NULL-DERIVATIVE-BOOST-REVIEW.md)
 verifies the boosted degeneracy argument.
+
+[AT222 review](../proto/amtflow/AMT-NULL-HESSIAN-REVIEW.md)
+confirms the source classification. [AT223](../proto/amtflow/AMT-NULL-HESSIAN-COST.md)
+tests unchanged mechanical dynamics. Allow a compensating
+scalar sector and test the leading quadratic Hessian source.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
