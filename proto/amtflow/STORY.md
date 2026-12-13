@@ -382,6 +382,19 @@ then propagates compact loads but loses cold sound and
 changes the work budget. Check the missing shear response
 before treating that change as a viable direction.
 
+## Why a second primitive is worth testing · 2026-12-13
+
+The [threshold shear test](AMT-REACTION-SHEAR.md) fails
+at launch. A [coupled carrier](AMT-REACTION-HYBRID.md)
+can store the missing work but slows its gapless mode.
+An [exact light branch](AMT-REACTION-DOUBLET.md) can
+instead use a dual primitive whose curl supplies slip.
+Its energy can be invisible on an open cold tensor patch.
+This is an acknowledged extra state cost, not a recovery
+of PP's macroscopic background. Test whether nonlinear
+feedback can keep both primitive and derivative work
+before treating this as more than a linear comparison.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

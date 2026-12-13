@@ -850,6 +850,10 @@ prepared energy invisible on a local cold patch.
 the instability. [Standing packets](AMT-REACTION-STANDING.md)
 hide order-one extension energy even on fixed observation
 windows, including compact data under polynomial constraints.
+[Standing review](AMT-REACTION-STANDING-REVIEW.md) verifies
+the compact construction. [One visible helicity](AMT-REACTION-HELICITY.md)
+already forces inverse-square cost from later rotational
+load, independently of any energy assigned to silent modes.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
