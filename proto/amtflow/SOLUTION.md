@@ -198,7 +198,7 @@ Independent audits confirm the [dilution estimate](AST-CUBIC-DILUTE-REVIEW.md) a
 
 [Independent review](AST-CUBIC-SELF-HARMONIC-REVIEW.md) confirms this sign and extends the coefficient through acoustic decay. Its growth as the inverse cube of the relaxation rate is not a uniform nonlinear gain. [Characteristic crossing](AST-CUBIC-STEEPEN.md), [independently reviewed](AST-CUBIC-STEEPEN-REVIEW.md), interrupts smooth planar evolution at sufficiently weak loss on the inverse-amplitude time scale with only a small scalar energy fraction.
 
-[At a fixed law](AST-CUBIC-FIXED-SHOCK.md), shortening the launch wavelength gives a candidate obstruction to smooth continuation even with vanishing total work and bounded initial first derivatives. The derivative bound need not be small. These short waves are not resonant with the original fixed field mass.
+[At a fixed law](AST-CUBIC-FIXED-SHOCK.md), shortening the launch wavelength obstructs smooth continuation even with vanishing total work and bounded initial first derivatives. [Independent review](AST-CUBIC-FIXED-SHOCK-REVIEW.md) confirms the construction. The derivative bound depends on the deadline and need not be small. These short waves are not resonant with the original fixed field mass.
 
 [A planar shock audit](AST-CUBIC-SHOCK.md) finds that simply retaining the smooth R1 heat source across a compressive jump violates the energy budget at cold rest. Conservation requires extra heat cubic in weak compression. The coefficient also controls acoustic steepening and can reverse sign on large field backgrounds even when the linear sound speed is unchanged. A proposed singular heat term is a new continuation assumption.
 
