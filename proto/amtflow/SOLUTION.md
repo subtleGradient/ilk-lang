@@ -1043,6 +1043,10 @@ gaps near sound and light.
 [Drift review](AMT-NULL-PHASE-DRIFT-REVIEW.md) verifies
 both ranges. [Quiet tails](AMT-NULL-PHASE-TAIL.md) tests
 compact and faster-than-Gaussian ends away from exact sound.
+[Tail review](AMT-NULL-PHASE-TAIL-REVIEW.md) confirms
+the exclusions up to uniform clock offsets.
+[Sonic edge](AMT-NULL-PHASE-EDGE.md) tests a transverse
+quiet half-space using the exact exceptional cancellation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

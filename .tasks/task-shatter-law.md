@@ -1172,6 +1172,12 @@ verifies the speed gaps. [AT207](../proto/amtflow/AMT-NULL-PHASE-TAIL.md)
 tests quiet longitudinal tails. At sound, try a transverse
 weight on the clock potentials and first-order Maxwell rows.
 
+[AT208](../proto/amtflow/AMT-NULL-PHASE-EDGE.md) tests
+compact sonic profiles. Remove exact support using a
+scale-sensitive bound on the integrated gauge exchange.
+[AT207 review](../proto/amtflow/AMT-NULL-PHASE-TAIL-REVIEW.md)
+confirms the longitudinal estimate.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
