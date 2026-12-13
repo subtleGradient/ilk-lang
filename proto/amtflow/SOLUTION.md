@@ -896,6 +896,10 @@ fixed-axis result. [A reciprocal scalar clock](AMT-NULL-CLOCK.md)
 supplies the missing momentum. Mixing defeats the original
 cone, but the weaker invariant cone survives in the tested
 domain. Zero skew is still invariant.
+[Clock review](AMT-NULL-CLOCK-REVIEW.md) checks the recoil
+and both cones. [Coupled residence](AMT-NULL-RESIDENCE.md)
+tests the time spent in a weak core below the acoustic
+speed, allowing finite exterior radiation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
