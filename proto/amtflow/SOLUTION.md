@@ -30,6 +30,8 @@ C  interaction    ▆▁▅▁▇▁▁▂▄▄▄▇▂▇█▅▄▂▂▇�
 
 [Replaying every saved state exactly](DETECT3-D4.md) can still miss a closure between observations. For one historical MEET opening, specifying straight motion between **each regenerated step** certified continuous enclosure across 31 steps. In [manufactured openings with two passages](DETECT3-D5.md), a touch split the opening only when it closed the last passage. Sampling the endpoints and midpoint missed all eight instantaneous splits. These tests certify geometry under specified motion, not collision dynamics.
 
+Spatial sampling matters too. In [eight manufactured penetrations](DETECT3-D6.md), every original vertex stayed clear for the entire step. The surfaces crossed between vertices. Exact arithmetic on recorded coordinates cannot resolve distinctions already lost to rounding.
+
 The strips are placeholders, not a statistical score or physical initial condition. For a real comparison, freeze the observable, units, noise distribution, simpler competing predictor, loss, uncertainty and independent test seeds **before** seeing outcomes. Compare at equal information and search cost. Report improvement over both baselines, including misses and abstentions. An honest null result can replace noise. A picture selected because it looks familiar cannot.
 
 The [synthetic dry run](SHATTER-NOISE.md) separated useful forecasts from chance and flagged panels with no eligible observations. It also caught a forecaster reading hidden answers. In panel B, a forecast beat both baselines on probability error yet missed 48% of planted replacements at a 50% decision threshold. Better forecasts alone cannot certify identity.
