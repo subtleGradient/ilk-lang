@@ -395,6 +395,19 @@ of PP's macroscopic background. Test whether nonlinear
 feedback can keep both primitive and derivative work
 before treating this as more than a linear comparison.
 
+## A different reading of photon load · 2026-12-13
+
+Keeping the [preprint's velocity charge](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L149)
+on all waves forces a local speed reduction even where
+the rotational primitive crosses zero. [Derivative work](AMT-REACTION-SYMBOL.md)
+then conflicts with the speed test for the examined
+primitive systems. But [Cavitation Mechanics](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L167)
+assigns photons zero static depletion. Test a distinct
+comparison in which a null wave does not deplete q but
+wave overlap can. Neither the overlap rule nor its dynamics
+is implied by that sentence. Require actual feedback on
+both polarizations and account for any missing recoil.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

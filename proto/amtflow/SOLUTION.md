@@ -882,6 +882,10 @@ first-derivative work at its least expensive pitch.
 rotation test. [Higher derivative symbols](AMT-REACTION-SYMBOL.md)
 fail by their highest weight. For gradient-free work a
 resonant scalar source leaves a distinct unresolved term.
+[Symbol review](AMT-REACTION-SYMBOL-REVIEW.md) verifies
+the higher-order exclusion. [One resonant scalar](AMT-REACTION-RESONANCE.md)
+cannot pay that missing term on a closed two-amplitude
+branch without accelerating the scalar beyond light.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
