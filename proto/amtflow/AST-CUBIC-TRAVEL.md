@@ -149,3 +149,58 @@ bounding absolute energy exchange. Predict conditional orbital control
 via the moving variational inequality instead of direct work. Check
 mixed frequencies, cosine derivatives and boundary terms. Do not
 transfer this prediction to the unbounded response.
+
+### CT2 result · yes for orbital control, not a bound on absolute work
+
+Let `δ=l+h` as in §2. Use only the §1 hypotheses and L² bootstrap.
+The low-frequency cutoff gives `‖l‖∞+‖l‖₆≤Cd` by Bernstein and
+Sobolev. Also `‖h‖₂≤Cd`, `‖h‖∞+‖∇h‖∞≤Cε`. In particular
+
+    ‖l³‖₂ + ‖l²h‖₂ + ‖lh²‖₂ ≤ C(d³+εd²) ≤ Cεd².
+
+The same estimate with another factor l or h costs at most Cε more.
+Thus in the spatial exchange integral
+
+    P′ = ∫ [δ³∇sin(φ)/3 + δ⁴∇sin(ψ)/4]
+
+all terms containing l pair directly with the L² field gradients.
+For `p=3,4` and the corresponding component u, the remaining integral
+has the exact form
+
+    ∫ hᵖ ∇sin(u)/p = −∫ sin(u) h^(p−1) ∇h.
+
+This costs at most `‖h‖₂² ‖h‖∞^(p−3) ‖∇h‖∞`. The cutoff boundary
+term vanishes since `hᵖ` is integrable. Integration by parts must
+keep the cosine factor as part of the derivative of sine; no scalar
+derivative is lost. This gives `|P′|≤Cεd²`. It exploits bounded
+response and does not replace a spatial derivative with a time
+derivative. In particular it does not estimate `∫|E′|`.
+
+For the orbital conclusion define initial error
+
+    B₀ = D_m(0) + |J_v(0)−I(q)| + |Q(0)−q|.
+
+Take q a fixed positive binding charge, v fixed sublight, and assume
+small initial material data as in §1. When Q stays near q, §3 gives
+`J_v≥I(q)−C|Q−q|`: in the reduced functional replace `Q²/(2N)` by
+`q²/(2N)`. N is bounded below by `Q²/(2J_v)` and `J_v≤Γ(1+|v|)E`
+by positivity of V. Total energy stays bounded on the bootstrap.
+Using `E=J_v/Γ+vP_x` and conservation,
+
+    M(T) ≤ M(0) + [J_v(0)−I(q)+C|Q(T)−q|]/Γ
+                   + |v| |P_x(T)−P_x(0)|
+         ≤ C B₀ + Cε [D_m(0)+D_m(T)].
+
+For `B₀≪ε²`, absorption and continuity close both the material and
+charge bootstraps. Thus uniformly on the assumed intervals,
+
+    sup_t (D_m(t)+|J_v(t)−I(q)|) + ∫ d² dt ≤ C B₀,
+    ∫ (|P′|+|Q′|) dt ≤ Cε B₀.
+
+The upper bound for J_v also follows from `M≥0` and the impulse
+bound. Compactness in §3 now gives the same moving-set conclusion
+without the extra Hölder assumption. Net scalar energy change is
+bounded by `C B₀` on each prefix, distinct from total variation.
+The small Lipschitz material hypothesis, `∇Z` bound and heat and
+smooth continuation requirements remain. Analytic result after
+`833afd9`.
