@@ -1244,6 +1244,11 @@ preferred duality angle.
 tests the quadratic jet. Ask whether a nonlinear
 remainder necessarily adds an independent clock pair
 when the Cauchy slice is tilted.
+[AT220 review](../proto/amtflow/AMT-NULL-DERIVATIVE-FLUX-REVIEW.md)
+checks the quadratic jet. [AT221](../proto/amtflow/AMT-NULL-DERIVATIVE-BOOST.md)
+tests the full K sector. Change the derivative type:
+allow an arbitrary Hessian but first demand manifest
+second-order gauge equations.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

@@ -1104,6 +1104,11 @@ confirms the affine classification.
 [Two-flux test](AMT-NULL-DERIVATIVE-FLUX.md) examines
 quadratic counterterms in the electric Legendre chart,
 using compact support and positive linear energy.
+[Two-flux review](AMT-NULL-DERIVATIVE-FLUX-REVIEW.md)
+verifies the necessary jet condition.
+[All-slice degeneracy](AMT-NULL-DERIVATIVE-BOOST.md)
+tests the full nonlinear remainder by tilting the
+initial cut at a fixed physical jet.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
