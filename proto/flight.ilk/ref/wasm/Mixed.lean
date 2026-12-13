@@ -188,6 +188,68 @@ theorem skipId (a : Row) (j : Nat) (no : countedText a j = false) :
     prior a (j+1) = prior a j ∧ fragment a j = [] := by
   simp only [prior,fragment,no,Bool.false_eq_true,ite_false,and_self]
 
+-- Discharge heap reads at the arena boundary. Keep the output ceiling
+-- symbolic until the caller knows the length of this particular return.
+theorem stringBody (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Word) (t : Tail)
+    (pre : Row) (ok : Arena l a mx) (data : DataAt mem a) (more : i.toNat < Flight.nodeCount a)
+    (valid : StringNode a i.toNat)
+    (acc : Flat.Acc l mem pos pre) (here : pos.toNat ≤ l.1*65536) (fit : pos.toNat+6*mx+120 ≤ 2^32) :
+    ∃ v f log out q u, Trip encoder (fun arena n => arena = a ∧ OutSpan pos.toNat q.toNat a n) f
+      (rowAt (textWorld l mem saved 0 (byte (prior a i.toNat)) 0) pos (i+1)
+        (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels)
+      (scanCursor v out saved (byte (prior a (i.toNat+1))) q (i+1) u 80) log ∧
+      Arena v a mx ∧ base v = base l ∧ modelId v = modelId l ∧ q.toNat ≤ v.1*65536 ∧
+      DataAt out a ∧ Flat.Acc l out q (pre ++ fragment a i.toNat) :=
+  let id := byte (prior a i.toNat)
+  let s := textWorld l mem saved 0 id 0
+  let len := field mem i
+  let src := source l mem (ptr i)
+  let u : Tail := (ptr i,t.2.1,len,src,t.2.2.2.2)
+  by
+    have ⟨dom,count,size,gap,big⟩ := ok
+    have cache := dom.2.2.2.2.1
+    have low := acc.1
+    have ⟨str,bound,wtf⟩ := valid
+    have ⟨_,lengthField,sz,addr,before,read⟩ := slice l mem a i data.1 dom count size gap more bound
+    have width : len.toNat ≤ mx := Nat.le_trans (Nat.le_of_eq lengthField) (big _ more str)
+    have input : src.toNat+len.toNat ≤ l.1*65536 := Nat.le_trans before (by omega)
+    have heap : ∀ n, Input src len a n := by
+      refine fun _ => ?_; simp only [Input,src,len,addr,lengthField]; and_intros <;> omega
+    cases text : Flight.isTextRow (Flight.strOf a i.toNat) with
+    | false =>
+      have no : countedText a i.toNat = false := by simp only [countedText,text,Bool.and_false]
+      have eq := skipId a _ no
+      have ⟨_,skip⟩ := routeRow s pos (i+1) src len (ptr i,t.2) _ wtf sz (by omega) input dom.2.1 read
+      simp only [text,Bool.false_eq_true,ite_false] at skip
+      simp only [eq.1,eq.2,List.append_nil]
+      refine ⟨l,_,_,mem,pos,u,⟨skip.1,by refine fun arena n h => ?_; cases h.1; refine skip.2 _ n (heap n)⟩,ok,rfl,rfl,here,data,acc⟩
+    | true =>
+      have h : id.toNat = prior a i.toNat := (indexId l a mx i ok more).1
+      have nz : id.toNat+1 < 2^32 := (indexId l a mx i ok more).2
+      have fits : rowGoal pos len ≤ 2^32 := by simp only [rowGoal]; omega
+      have ⟨_,_,out,q,emit,piece,inc,space,_⟩ := emitRow l mem saved id pos (i+1) src len (ptr i,t.2)
+        a i.toNat 0 more str wtf text lengthField sz read (by omega) input (Nat.le_trans before (by omega))
+        (by omega) data.2.1 nz dom.2.1 cache fits
+      have pair := idPair a _ str text
+      have updatedId : id+1 = byte (prior a (i.toNat+1)) := by
+        refine BitVec.eq_of_toNat_eq ?_
+        simp only [inc,byte,BitVec.toNat_ofNat,pair.1]
+        omega
+      have resized := (resizeBounds l _ dom fits).1
+      simp only [resizeEq l _ cache,updatedId] at emit space
+      simp only [h] at piece
+      have keep : Stable l mem out := by
+        refine fun x lt _ => ?_
+        refine piece.2.1 x (Or.inl (by omega))
+      refine ⟨resizeTo l (rowGoal pos len),_,_,out,q,u,⟨emit.1,?_⟩,
+        ⟨resized,count,size,gap,big⟩,rfl,rfl,Nat.le_trans (Nat.le_add_right _ _) space,
+        retain l a mx mem out ok data keep,?_⟩
+      · refine fun arena n h => ?_; cases h.1; refine emit.2 _ n ⟨heap n,h.2⟩
+      simp only [pair.2.1]
+      refine joinSpan (transfer acc ?_) piece.1
+      refine fun x _ lt => ?_
+      refine piece.2.1 x (Or.inl lt)
+
 theorem scanStep (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Word) (t : Tail)
     (pre : Row) (ok : Arena l a mx) (data : DataAt mem a) (more : i.toNat < Flight.nodeCount a)
     (valid : Flight.tagOf a i.toNat = 4 → StringNode a i.toNat)
@@ -232,43 +294,8 @@ theorem scanStep (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Wo
       have tagEq : tag mem i = 4 := Eq.trans kind (congrArg byte str)
       simp only [tagEq] at enter
       have path := chain enter (scanString l mem saved id pos i t room)
-      have ⟨_,bound,wtf⟩ := valid str
-      have ⟨_,lengthField,sz,_,before,read⟩ := slice l mem a i data.1 dom count size gap more bound
-      have width : len.toNat ≤ mx := Nat.le_trans (Nat.le_of_eq lengthField) (big _ more str)
-      have input : src.toNat+len.toNat ≤ l.1*65536 := Nat.le_trans before (by omega)
-      cases text : Flight.isTextRow (Flight.strOf a i.toNat) with
-      | false =>
-        have no : countedText a i.toNat = false := by simp only [countedText,text,Bool.and_false]
-        have eq := skipId a _ no
-        have ⟨_,skip⟩ := routeRow s pos (i+1) src len (ptr i,t.2) _ wtf sz (by omega) input dom.2.1 read
-        simp only [text,Bool.false_eq_true,ite_false] at skip
-        simp only [ScanStep,eq.1,eq.2,List.append_nil]
-        refine ⟨l,_,_,mem,pos,u,chain path skip,ok,rfl,rfl,here,data,acc⟩
-      | true =>
-        have h : id.toNat = prior a i.toNat := (indexId l a mx i ok more).1
-        have nz : id.toNat+1 < 2^32 := (indexId l a mx i ok more).2
-        have fits : rowGoal pos len ≤ 2^32 := by simp only [rowGoal]; omega
-        have ⟨_,_,out,q,emit,piece,inc,space,_⟩ := emitRow l mem saved id pos (i+1) src len (ptr i,t.2)
-          a i.toNat 0 more str wtf text lengthField sz read (by omega) input (Nat.le_trans before (by omega))
-          (by omega) data.2.1 nz dom.2.1 cache fits
-        have pair := idPair a _ str text
-        have updatedId : id+1 = byte (prior a (i.toNat+1)) := by
-          refine BitVec.eq_of_toNat_eq ?_
-          simp only [inc,byte,BitVec.toNat_ofNat,pair.1]
-          omega
-        have resized := (resizeBounds l _ dom fits).1
-        simp only [resizeEq l _ cache,updatedId] at emit space
-        simp only [h] at piece
-        have keep : Stable l mem out := by
-          refine fun x lt _ => ?_
-          refine piece.2.1 x (Or.inl (by omega))
-        refine ⟨resizeTo l (rowGoal pos len),_,_,out,q,u,chain path emit,
-          ⟨resized,count,size,gap,big⟩,rfl,rfl,Nat.le_trans (Nat.le_add_right _ _) space,
-          retain l a mx mem out ok data keep,?_⟩
-        simp only [pair.2.1]
-        refine joinSpan (transfer acc ?_) piece.1
-        refine fun x _ lt => ?_
-        refine piece.2.1 x (Or.inl lt)
+      have ⟨v,f,log,out,q,u,body,post⟩ := stringBody l a mx mem saved pos i t pre ok data more (valid str) acc here fit
+      refine ⟨v,_,log,out,q,u,chain path body.1,post⟩
 
 def ValidSlices (a : Row) := ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → StringNode a j
 

@@ -10,11 +10,53 @@ def ts (s : State) (src len i c u count : Word) (v : Vec) (j : Word) (pc : Nat)
   { s with stack := stack, frames := ⟨8,pc,[.i32 src,.i32 len,.i32 i,.i32 c,.i32 u,.i32 count,
     .v128 v,.i32 j],labels,0,1⟩ :: s.frames }
 def result (s : State) (b : Bool) := { s with stack := [.i32 (boolI32 b)] }
-def Reach (s t : State) := ∃ f, Steps classifier f s t
-theorem via {s t u : State} (a : Reach s t) (b : Reach t u) : Reach s u := by
+-- A helper only needs the permission facts for the spans it uses. The
+-- caller instantiates them at the actual arena and eventual piece length.
+abbrev Scope := Row → Nat → Prop
+
+def Input (src len : Word) : Scope := fun a _ =>
+  65536+Flight.heapBase a ≤ src.toNat ∧ src.toNat+len.toNat ≤ 65536+a.length
+
+def OutSpan (lo hi : Nat) : Scope := fun a n => alignedBase a ≤ lo ∧ hi ≤ alignedBase a+n
+
+def Both (src len : Word) (lo hi : Nat) : Scope := fun a n => Input src len a n ∧ OutSpan lo hi a n
+
+def Trip (M : Module) (Q : Scope) (k : Nat) (s t : State) (ws : List Store := []) :=
+  Steps M k s t ws ∧ ∀ a n, Q a n → PermPrefix M a n k s
+
+theorem reframe {M : Module} {P Q : Scope} {k : Nat} {s t : State} {ws : List Store}
+    (x : Trip M P k s t ws) (sub : ∀ a n, Q a n → P a n) : Trip M Q k s t ws :=
+  ⟨x.1,fun a n h => x.2 a n (sub a n h)⟩
+
+theorem link {M : Module} {Q : Scope} {k r : Nat} {s t u : State} {x y : List Store}
+    (l : Trip M Q k s t x) (rgt : Trip M Q r t u y) : Trip M Q (r+k) s u (x++y) := by
+  refine ⟨chain l.1 rgt.1,fun a n h => ?_⟩
+  refine (joinRoute (a := a) (len := n) ⟨l.1,l.2 a n h⟩ ⟨rgt.1,rgt.2 a n h⟩).2
+
+theorem plain {M : Module} {Q : Scope} {k : Nat} {s t : State} (x : Clean M k s t) : Trip M Q k s t :=
+  ⟨x.1,fun a n _ => x.2 a n⟩
+
+theorem site {M : Module} {Q : Scope} {s t : State} {ws : List Store} (x : step M s = .next t ws)
+    (ok : ∀ a n, Q a n → permitted M a n s = true) : Trip M Q 1 s t ws :=
+  ⟨single x,fun a n h => clearPrefix (n := 1) (ok a n h)⟩
+
+theorem heapSite {M : Module} {s t : State} (src len i : Word) (off width : Nat) (nonwrap : src.toNat+len.toNat ≤ 2^32) (positive : 0 < width)
+    (x : step M s = .next t []) (endAt : i.toNat+off+width ≤ len.toNat)
+    (op : ∀ a n, permitted M a n s = inside (65536+Flight.heapBase a) (65536+a.length) ((src+i).toNat+off) width) :
+    Trip M (Input src len) 1 s t := by
+  refine site x ?_
+  refine fun a n span => ?_
+  have ⟨lo,hi⟩ := span
+  -- The caller also needs a non-wrapping slice; derive it from the
+  -- classifier's own live-page bound, not the arena permission.
+  have eq : (src+i).toNat = src.toNat+i.toNat := Nat.mod_eq_of_lt (by omega : src.toNat+i.toNat < 2^32)
+  simp only [op,inside,eq,decide_eq_true_eq]; and_intros <;> omega
+
+def Reach (src len : Word) (s t : State) := ∃ f, Trip classifier (Input src len) f s t
+theorem via {src len : Word} {s t u : State} (a : Reach src len s t) (b : Reach src len t u) : Reach src len s u := by
   have ⟨f,p⟩ := a
   have ⟨g,q⟩ := b
-  refine ⟨_,chain p q⟩
+  refine ⟨_,link p q⟩
 
 def Slice (s : State) (src len i : Word) (a : Row) :=
   i.toNat + a.length = len.toNat ∧ len.toNat < 2^31 ∧
@@ -69,7 +111,7 @@ def probeStart (s : State) (src len i u : Word) (v : Vec) (j : Word) (tail : Boo
 
 theorem probePath (s : State) (src len i u : Word) (v : Vec) (j : Word) (tail : Bool) (c : Word)
     (x : UInt8) (xs : Row) (h : Slice s src len j (x::xs)) :
-    Reach (probeStart s src len i u v j tail c)
+    Reach src len (probeStart s src len i u v j tail c)
       (if good x xs then probe s src len i u v j tail (byte x.toNat) 57 else result s false) :=
   let q := fun pc ls st => probe s src len i u v j tail (byte x.toNat) pc ls st
   let l := [Label.mk (if tail then 128 else 57) 0 0]
@@ -79,40 +121,47 @@ theorem probePath (s : State) (src len i u : Word) (v : Vec) (j : Word) (tail : 
     (if tail then tails else inner) st
   by
     have ⟨ok,val,look⟩ := sliceLoad s src len j x xs h
-    have a : Steps classifier 3 (probeStart s src len i u v j tail c)
+    have a : Trip classifier (Input src len) 3 (probeStart s src len i u v j tail c)
         (pre 35 [.i32 (src+j)]) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; cases tail <;> refine rfl) ?_)
       refine fun f log => ?_
       cases tail <;> refine rfl
     have b : step classifier (pre 35 [.i32 (src+j)]) =
         if inBounds s (src+j).toNat 1 then Outcome.next (pre 36 [.i32 (headWord s.mem (src+j))]) []
         else .trap "out of bounds load" := by cases tail <;> refine rfl
     simp only [ite_eq_left ok,val] at b
-    have d : Steps classifier (if tail then 4 else 2) (pre 36 [.i32 (byte x.toNat)])
+    have d : Trip classifier (Input src len) (if tail then 4 else 2) (pre 36 [.i32 (byte x.toNat)])
         (q 38 [] [.i32 (boolI32 (decide (byte x.toNat = 237)))]) := by
-      cases tail <;> refine quiet _ _ _ _ ?_ <;> refine fun f log => ?_ <;> refine rfl
+      cases tail <;> refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_) <;> refine fun f log => ?_ <;> refine rfl
     have test : ∀ k : Fin 256, decide (byte k.val = 237) = decide (k.val = 237) := by decide +kernel
     have e : decide (byte x.toNat = 237) = decide (x.toNat = 237) := test ⟨_,x.toBitVec.isLt⟩
     simp only [e] at d
-    have start := chain (chain a (single b)) d
+    have size := h.1
+    simp only [List.length_cons] at size
+    have room := h.2.2.1
+    have max := h.2.2.2.1
+    have lim : src.toNat+len.toNat ≤ 2^32 := by omega
+    have first := heapSite src len j 0 1 lim (by decide) b (by omega)
+      (by refine fun _ _ => ?_; cases tail <;> refine rfl)
+    have start := link (link a first) d
     cases Decidable.em (x.toNat = 237) with
     | inr ne =>
       simp only [decide_eq_false ne] at start
-      have advance : Steps classifier 1 (q 38 [] [.i32 0]) (q 57 [] []) := by
-        cases tail <;> refine single rfl
+      have advance : Trip classifier (Input src len) 1 (q 38 [] [.i32 0]) (q 57 [] []) := by
+        cases tail <;> refine plain (cleanOne rfl (by refine fun _ _ => ?_; refine rfl))
       simp only [good,ite_eq_right ne,ite_true]
-      refine ⟨_,chain start advance⟩
+      refine ⟨_,link start advance⟩
     | inl ed =>
       have ⟨more,fit,data⟩ := look ed
       simp only [decide_eq_true ed] at start
-      have f : Steps classifier 6 (q 38 [] [.i32 1])
+      have f : Trip classifier (Input src len) 6 (q 38 [] [.i32 1])
           (q 44 l [.i32 (boolI32 (decide ((j+1).toNat < len.toNat)))]) := by
-        refine quiet _ _ _ _ ?_
+        refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; cases tail <;> refine rfl) ?_)
         refine fun fuel log => ?_
         cases tail <;> refine rfl
       simp only [decide_eq_true more] at f
-      have g : Steps classifier 4 (q 44 l [.i32 1]) (q 48 m [.i32 (src+j)]) := by
-        refine quiet _ _ _ _ ?_
+      have g : Trip classifier (Input src len) 4 (q 44 l [.i32 1]) (q 48 m [.i32 (src+j)]) := by
+        refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; cases tail <;> refine rfl) ?_)
         refine fun fuel log => ?_
         cases tail <;> refine rfl
       have z : step classifier (q 48 m [.i32 (src+j)]) =
@@ -120,39 +169,44 @@ theorem probePath (s : State) (src len i u : Word) (v : Vec) (j : Word) (tail : 
             (q 49 m [.i32 (byte (readBytes s.mem ((src+j).toNat+1) 1))]) []
           else .trap "out of bounds load" := by cases tail <;> refine rfl
       simp only [ite_eq_left fit,data] at z
-      have r : Steps classifier 2 (q 49 m [.i32 (byte (Flight.byteAt xs 0))])
+      have r : Trip classifier (Input src len) 2 (q 49 m [.i32 (byte (Flight.byteAt xs 0))])
           (q 51 m [.i32 (boolI32 (decide ((byte (Flight.byteAt xs 0)).toNat ≥ 160)))]) := by
-        refine quiet _ _ _ _ ?_
+        refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; cases tail <;> refine rfl) ?_)
         refine fun fuel log => ?_
         cases tail <;> refine rfl
       have limit : Flight.byteAt xs 0 < 256 := (xs.getD 0 0).toBitVec.isLt
       have small : (byte (Flight.byteAt xs 0)).toNat = Flight.byteAt xs 0 :=
         Nat.mod_eq_of_lt (by omega : Flight.byteAt xs 0 < 2^32)
       simp only [small] at r
-      have path := chain (chain (chain start f) g) (chain (single z) r)
+      have one : (1 : Word).toNat = 1 := rfl
+      have next : (j+1).toNat = j.toNat+1 := by
+        have small := h.2.1; simp only [BitVec.toNat_add,one]; omega
+      have second := heapSite src len j 1 1 lim (by decide) z (by omega)
+        (by refine fun _ _ => ?_; cases tail <;> refine rfl)
+      have path := link (link (link start f) g) (link second r)
       cases Nat.lt_or_ge (Flight.byteAt xs 0) 160 with
       | inl low =>
         simp only [decide_eq_false (Nat.not_le_of_gt low)] at path
-        have pass : Steps classifier 3 (q 51 m [.i32 0]) (q 57 [] []) := by
-          refine quiet _ _ _ _ ?_
+        have pass : Trip classifier (Input src len) 3 (q 51 m [.i32 0]) (q 57 [] []) := by
+          refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; cases tail <;> refine rfl) ?_)
           refine fun fuel log => ?_
           cases tail <;> refine rfl
         simp only [good,ite_eq_left ed,decide_eq_true low,ite_true]
-        refine ⟨_,chain path pass⟩
+        refine ⟨_,link path pass⟩
       | inr high =>
         simp only [decide_eq_true high] at path
-        have fail : Steps classifier 3 (q 51 m [.i32 1]) (result s false) := by
+        have fail : Trip classifier (Input src len) 3 (q 51 m [.i32 1]) (result s false) := by
           have caller := h.2.2.2.2.1
           cases s with
           | mk st frames globals mem pages =>
             cases frames with
             | nil => refine False.elim (caller rfl)
             | cons fr fs =>
-              refine quiet _ _ _ _ ?_
+              refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; cases tail <;> refine rfl) ?_)
               refine fun fuel log => ?_
               cases tail <;> refine rfl
         simp only [good,ite_eq_left ed,decide_eq_false (Nat.not_lt_of_ge high),Bool.false_eq_true,ite_false]
-        refine ⟨_,chain path fail⟩
+        refine ⟨_,link path fail⟩
 
 def answer (len u : Word) (a : Row) :=
   clean a && (decide (3072 ≤ len.toNat) || decide (1024 ≤ u.toNat + tally a))
@@ -162,18 +216,18 @@ def tailAt (s : State) (src len i u : Word) (v : Vec) (j c : Word) :=
 
 theorem tailEnd (s : State) (src len i u : Word) (v : Vec) (j c : Word)
     (h : Slice s src len i []) :
-    Reach (tailAt s src len i u v j c) (result s (answer len u [])) := by
-  have a : Steps classifier 3 (tailAt s src len i u v j c)
+    Reach src len (tailAt s src len i u v j c) (result s (answer len u [])) := by
+  have a : Trip classifier (Input src len) 3 (tailAt s src len i u v j c)
       (ts s src len i c u (counting len) v j 100 tails [.i32 (boolI32 (decide (i.toNat ≥ len.toNat)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
     refine fun f log => ?_
     refine rfl
   have eq : i.toNat = len.toNat := h.1
   simp only [eq,decide_eq_true (Nat.le_refl _)] at a
-  have b : Steps classifier 7 (ts s src len i c u (counting len) v j 100 tails [.i32 1])
+  have b : Trip classifier (Input src len) 7 (ts s src len i c u (counting len) v j 100 tails [.i32 1])
       (ts s src len i c u (counting len) v j 153 []
         [.i32 (boolI32 (decide (counting len = 0)) ||| boolI32 (decide (u.toNat ≥ 1024)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
     refine fun f log => ?_
     refine rfl
   have e : (boolI32 (decide (counting len = 0)) ||| boolI32 (decide (u.toNat ≥ 1024))) =
@@ -189,36 +243,36 @@ theorem tailEnd (s : State) (src len i u : Word) (v : Vec) (j c : Word)
         decide_eq_true ge,Bool.true_and,Bool.true_or]
       cases decide (1024 ≤ u.toNat) <;> refine rfl
   simp only [e] at b
-  have d : Steps classifier 1 (ts s src len i c u (counting len) v j 153 []
+  have d : Trip classifier (Input src len) 1 (ts s src len i c u (counting len) v j 153 []
       [.i32 (boolI32 (answer len u []))]) (result s (answer len u [])) := by
     have caller := h.2.2.2.2.1
     cases s with
     | mk st fs g m p =>
       cases fs with
       | nil => refine False.elim (caller rfl)
-      | cons fr rest => refine single rfl
-  refine ⟨_,chain (chain a b) d⟩
+      | cons fr rest => refine plain (cleanOne rfl (by refine fun _ _ => ?_; refine rfl))
+  refine ⟨_,link (link a b) d⟩
 
 def bump (c : Word) := boolI32 (decide (c &&& 192 ≠ 128)) + boolI32 (decide (c.toNat ≥ 240))
 
 theorem tailRun (s : State) (src len i u : Word) (v : Vec) (j c : Word) (a : Row)
     (h : Slice s src len i a) (fit : u.toNat+tally a < 2^32) :
-    Reach (tailAt s src len i u v j c) (result s (answer len u a)) := by
+    Reach src len (tailAt s src len i u v j c) (result s (answer len u a)) := by
   refine List.rec (motive := fun b : Row => ∀ p n d : Word, Slice s src len p b → n.toNat+tally b < 2^32 →
-    Reach (tailAt s src len p n v j d) (result s (answer len n b)))
+    Reach src len (tailAt s src len p n v j d) (result s (answer len n b)))
     (fun p n d ok _ => tailEnd s src len p n v j d ok) ?_ a i u c h fit
   refine fun x xs ih p n d ok bound => ?_
   have size := ok.1
   simp only [List.length_cons] at size
-  have guardStep : Steps classifier 3 (tailAt s src len p n v j d)
+  have guardStep : Trip classifier (Input src len) 3 (tailAt s src len p n v j d)
       (ts s src len p d n (counting len) v j 100 tails [.i32 (boolI32 (decide (p.toNat ≥ len.toNat)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
     refine fun f log => ?_
     refine rfl
   simp only [decide_eq_false (by omega : ¬ p.toNat ≥ len.toNat)] at guardStep
-  have advance : Steps classifier 1 (ts s src len p d n (counting len) v j 100 tails [.i32 0])
-      (probeStart s src len j n v p true d) := single rfl
-  have path := via ⟨_,chain guardStep advance⟩ (probePath s src len j n v p true d x xs ok)
+  have advance : Trip classifier (Input src len) 1 (ts s src len p d n (counting len) v j 100 tails [.i32 0])
+      (probeStart s src len j n v p true d) := plain (cleanOne rfl (by refine fun _ _ => ?_; refine rfl))
+  have path := via ⟨_,link guardStep advance⟩ (probePath s src len j n v p true d x xs ok)
   cases test : good x xs with
   | false =>
     simp only [test,Bool.false_eq_true,ite_false] at path
@@ -226,9 +280,9 @@ theorem tailRun (s : State) (src len i u : Word) (v : Vec) (j c : Word) (a : Row
     refine path
   | true =>
     simp only [test,ite_true] at path
-    have step : Steps classifier 18 (probe s src len j n v p true (byte x.toNat) 57)
+    have step : Trip classifier (Input src len) 18 (probe s src len j n v p true (byte x.toNat) 57)
         (tailAt s src len (p+1) (n+bump (byte x.toNat)) v j (byte x.toNat)) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have law : ∀ k : Fin 256, (bump (byte k.val)).toNat = weight k.val := by decide +kernel
@@ -249,8 +303,8 @@ def checkedBlock (s : State) (src len i u : Word) (v : Vec) (j : Word) :=
   ts s src len i 0 u (counting len) v j 69 blocks
 
 def Checked (s start : State) (src len i u : Word) (v : Vec) (a : Row) (n : Nat) :=
-  (clean a = false ∧ Reach start (result s false)) ∨
-  (clean a = clean (a.drop n) ∧ ∃ j, Reach start (checkedBlock s src len i u v j))
+  (clean a = false ∧ Reach src len start (result s false)) ∨
+  (clean a = clean (a.drop n) ∧ ∃ j, Reach src len start (checkedBlock s src len i u v j))
 
 theorem inspectRun (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Row) (k : Nat)
     (h : Slice s src len j a) (size : k+1 ≤ a.length)
@@ -276,10 +330,10 @@ theorem inspectRun (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Ro
           refine Or.inl ⟨by simp only [clean,test,Bool.false_and],path⟩
         | true =>
           simp only [test,ite_true] at path
-          have next : Steps classifier 9 (probe s src len i u v p false (byte x.toNat) 57)
+          have next : Trip classifier (Input src len) 9 (probe s src len i u v p false (byte x.toNat) 57)
               (ts s src len i 0 u (counting len) v (p+1) 66 inner
                 [.i32 (boolI32 (decide ((p+1).toNat < (i+16).toNat)))]) := by
-            refine quiet _ _ _ _ ?_
+            refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
             refine fun f log => ?_
             refine rfl
           have one : (1 : Word).toNat = 1 := rfl
@@ -288,21 +342,21 @@ theorem inspectRun (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Ro
           cases n with
           | zero =>
             simp only [decide_eq_false (by omega : ¬ (p+1).toNat < (i+16).toNat)] at next
-            have last : Steps classifier 3 (ts s src len i 0 u (counting len) v (p+1) 66 inner [.i32 0])
+            have last : Trip classifier (Input src len) 3 (ts s src len i 0 u (counting len) v (p+1) 66 inner [.i32 0])
                 (checkedBlock s src len i u v (p+1)) := by
-              refine quiet _ _ _ _ ?_
+              refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
               refine fun f log => ?_
               refine rfl
-            refine Or.inr ⟨?_,_,via path ⟨_,chain next last⟩⟩
+            refine Or.inr ⟨?_,_,via path ⟨_,link next last⟩⟩
             simp only [clean,test,Bool.true_and,List.drop_succ_cons,List.drop_zero]
           | succ n =>
             simp only [decide_eq_true (by omega : (p+1).toNat < (i+16).toNat)] at next
-            have again : Steps classifier 2 (ts s src len i 0 u (counting len) v (p+1) 66 inner [.i32 1])
+            have again : Trip classifier (Input src len) 2 (ts s src len i 0 u (counting len) v (p+1) 66 inner [.i32 1])
                 (probeStart s src len i u v (p+1) false 0) := by
-              refine quiet _ _ _ _ ?_
+              refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
               refine fun f log => ?_
               refine rfl
-            have pre := via path ⟨_,chain next again⟩
+            have pre := via path ⟨_,link next again⟩
             have rest := ih (Nat.succ_pos _) xs (p+1)
               (shiftSlice _ _ _ _ 1 (x::xs) ok (Nat.succ_le_succ (Nat.zero_le _)))
               (Nat.le_of_succ_le_succ enough) (by omega)
@@ -361,14 +415,14 @@ theorem blockTest (s : State) (src len i u : Word) (v : Vec) (j : Word)
       simp only [addr,read k (by omega)] at eq
       refine eq
     refine ⟨?_,vectorTally w a many bytes⟩
-    have test : Steps classifier 5 (blockAt s src len i u v j)
+    have test : Trip classifier (Input src len) 5 (blockAt s src len i u v j)
         (q v 18 [.i32 (boolI32 (decide ((i+16).toNat > len.toNat)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     simp only [decide_eq_false (by omega : ¬ (i+16).toNat > len.toNat)] at test
-    have get : Steps classifier 4 (q v 18 [.i32 0]) (q v 22 [.i32 (src+i)]) := by
-      refine quiet _ _ _ _ ?_
+    have get : Trip classifier (Input src len) 4 (q v 18 [.i32 0]) (q v 22 [.i32 (src+i)]) := by
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have load : step classifier (q v 22 [.i32 (src+i)]) =
@@ -377,20 +431,22 @@ theorem blockTest (s : State) (src len i u : Word) (v : Vec) (j : Word)
     have fit : inBounds s (src+i).toNat 16 = true :=
       decide_eq_true (by omega : (src+i).toNat+16 ≤ s.pages*65536)
     simp only [ite_eq_left fit] at load
-    have checkED : Steps classifier 5 (q v 23 [.v128 w])
+    have checkED : Trip classifier (Input src len) 5 (q v 23 [.v128 w])
         (q w 28 [.i32 (boolI32 (decide (vrel .eq w eds ≠ 0)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
-    have path := chain (chain test get) (chain (single load) checkED)
+    have vec := heapSite src len i 0 16 (by omega) (by decide) load (by omega)
+      (by refine fun _ _ => ?_; refine rfl)
+    have path := link (link test get) (link vec checkED)
     cases Decidable.em (vrel .eq w eds = 0) with
     | inl zero =>
       have no : ¬ vrel .eq w eds ≠ 0 := by
         refine fun ne => ?_
         refine ne zero
       simp only [decide_eq_false no] at path
-      have pass : Steps classifier 1 (q w 28 [.i32 0]) (checkedBlock s src len i u w j) := single rfl
-      refine Or.inr ⟨noED a 16 many ?_,j,_,chain path pass⟩
+      have pass : Trip classifier (Input src len) 1 (q w 28 [.i32 0]) (checkedBlock s src len i u w j) := plain (cleanOne rfl (by refine fun _ _ => ?_; refine rfl))
+      refine Or.inr ⟨noED a 16 many ?_,j,_,link path pass⟩
       refine fun k hk eq => ?_
       have bit := compareBit .eq w eds k hk
       have ed : lane eds k = 237 := (constants ⟨k,hk⟩).2.2.2
@@ -400,12 +456,12 @@ theorem blockTest (s : State) (src len i u : Word) (v : Vec) (j : Word)
       cases bit
     | inr nz =>
       simp only [decide_eq_true nz] at path
-      have enter : Steps classifier 4 (q w 28 [.i32 1]) (probeStart s src len i u w i false 0) := by
-        refine quiet _ _ _ _ ?_
+      have enter : Trip classifier (Input src len) 4 (q w 28 [.i32 1]) (probeStart s src len i u w i false 0) := by
+        refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
         refine fun f log => ?_
         refine rfl
-      have pre : Reach (blockAt s src len i u v j) (probeStart s src len i u w i false 0) :=
-        ⟨_,chain path enter⟩
+      have pre : Reach src len (blockAt s src len i u v j) (probeStart s src len i u w i false 0) :=
+        ⟨_,link path enter⟩
       cases inspectRun s src len i u w i a 15 h many add.symm with
       | inl bad => refine Or.inl ⟨bad.1,via pre bad.2⟩
       | inr ok =>
@@ -415,14 +471,14 @@ theorem blockTest (s : State) (src len i u : Word) (v : Vec) (j : Word)
 theorem blockUpdate (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Row)
     (same : clean a = clean (a.drop 16)) (sum : tally a = (increment v).toNat + tally (a.drop 16))
     (fit : u.toNat+tally a < 2^32) :
-    ∃ n : Word, Reach (checkedBlock s src len i u v j) (blockAt s src len (i+16) n v j) ∧
+    ∃ n : Word, Reach src len (checkedBlock s src len i u v j) (blockAt s src len (i+16) n v j) ∧
       n.toNat+tally (a.drop 16) < 2^32 ∧ answer len u a = answer len n (a.drop 16) := by
   cases Nat.lt_or_ge len.toNat 3072 with
   | inl count =>
-    have path : Steps classifier 25 (checkedBlock s src len i u v j)
+    have path : Trip classifier (Input src len) 25 (checkedBlock s src len i u v j)
         (blockAt s src len (i+16) (u+increment v) v j) := by
       simp only [checkedBlock,blockAt,counting,decide_eq_true count]
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have add : (u+increment v).toNat = u.toNat+(increment v).toNat :=
@@ -430,10 +486,10 @@ theorem blockUpdate (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : R
     refine ⟨_,⟨_,path⟩,by omega,?_⟩
     simp only [answer,same,sum,add,Nat.add_assoc]
   | inr skip =>
-    have path : Steps classifier 8 (checkedBlock s src len i u v j)
+    have path : Trip classifier (Input src len) 8 (checkedBlock s src len i u v j)
         (blockAt s src len (i+16) u v j) := by
       simp only [checkedBlock,blockAt,counting,decide_eq_false (Nat.not_lt_of_ge skip)]
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     refine ⟨_,⟨_,path⟩,by omega,?_⟩
@@ -441,10 +497,10 @@ theorem blockUpdate (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : R
 
 theorem classifyLoop (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : Row)
     (h : Slice s src len i a) (fit : u.toNat+tally a < 2^32) :
-    Reach (blockAt s src len i u v j) (result s (answer len u a)) := by
+    Reach src len (blockAt s src len i u v j) (result s (answer len u a)) := by
   refine Nat.rec (motive := fun n => ∀ b : Row, ∀ p r : Word, ∀ vec k, b.length < n →
     Slice s src len p b → r.toNat+tally b < 2^32 →
-    Reach (blockAt s src len p r vec k) (result s (answer len r b)))
+    Reach src len (blockAt s src len p r vec k) (result s (answer len r b)))
     (fun _ _ _ _ _ lt => False.elim (Nat.not_lt_zero _ lt)) ?_ (a.length+1) a i u v j (Nat.lt_succ_self _) h fit
   refine fun n ih b p r vec k lt ok bound => ?_
   cases Nat.lt_or_ge b.length 16 with
@@ -452,19 +508,19 @@ theorem classifyLoop (s : State) (src len i u : Word) (v : Vec) (j : Word) (a : 
     have ⟨size,small,_⟩ := ok
     have sixteen : (16 : Word).toNat = 16 := rfl
     have gt : (p+16).toNat > len.toNat := by simp only [BitVec.toNat_add,sixteen]; omega
-    have test : Steps classifier 5 (blockAt s src len p r vec k)
+    have test : Trip classifier (Input src len) 5 (blockAt s src len p r vec k)
         (ts s src len p 0 r (counting len) vec k 18 blocks
           [.i32 (boolI32 (decide ((p+16).toNat > len.toNat)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     simp only [decide_eq_true gt] at test
-    have go : Steps classifier 3 (ts s src len p 0 r (counting len) vec k 18 blocks [.i32 1])
+    have go : Trip classifier (Input src len) 3 (ts s src len p 0 r (counting len) vec k 18 blocks [.i32 1])
         (tailAt s src len p r vec k 0) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
-    refine via ⟨_,chain test go⟩ (tailRun s src len p r vec k 0 b ok bound)
+    refine via ⟨_,link test go⟩ (tailRun s src len p r vec k 0 b ok bound)
   | inr many =>
     have ⟨path,_,sum⟩ := blockTest s src len p r vec k b ok many
     cases path with
@@ -484,13 +540,13 @@ theorem classify (s : State) (src len : Word) (a : Row) (valid : Flight.wtf8Ok a
     (caller : s.frames ≠ []) (size : len.toNat = a.length) (small : len.toNat < 2^31)
     (room : src.toNat+len.toNat ≤ s.pages*65536) (max : s.pages ≤ 65536)
     (read : holds s.mem src.toNat a) :
-    ∃ f, Steps encoder f (textEntry s src len) (result s (Flight.isTextRow a)) := by
+    ∃ f, Trip encoder (Input src len) f (textEntry s src len) (result s (Flight.isTextRow a)) := by
   simp only [textBinding]
   have ⟨units,well,lower⟩ := textLaw a valid
   have upper := unitsBound a valid
-  have test : Steps classifier 3 (textEntry s src len)
+  have test : Trip classifier (Input src len) 3 (textEntry s src len)
       (ts s src len 0 0 0 0 0 0 3 [] [.i32 (boolI32 (decide (len.toNat < 1024)))]) := by
-    refine quiet _ _ _ _ ?_
+    refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
     refine fun f log => ?_
     refine rfl
   cases Nat.lt_or_ge len.toNat 1024 with
@@ -501,22 +557,22 @@ theorem classify (s : State) (src len : Word) (a : Row) (valid : Flight.wtf8Ok a
       have z := congr (congrArg Bool.and e) (Eq.refl (Flight.wellFormed a))
       refine z
     simp only [decide_eq_true short] at test
-    have ret : Steps classifier 3 (ts s src len 0 0 0 0 0 0 3 [] [.i32 1]) (result s false) := by
+    have ret : Trip classifier (Input src len) 3 (ts s src len 0 0 0 0 0 0 3 [] [.i32 1]) (result s false) := by
       cases s with
       | mk st fs g m p =>
         cases fs with
         | nil => refine False.elim (caller rfl)
         | cons fr rest =>
-          refine quiet _ _ _ _ ?_
+          refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
           refine fun f log => ?_
           refine rfl
     simp only [skip]
-    refine ⟨_,chain test ret⟩
+    refine ⟨_,link test ret⟩
   | inr long =>
     simp only [decide_eq_false (Nat.not_lt_of_ge long)] at test
-    have enter : Steps classifier 7 (ts s src len 0 0 0 0 0 0 3 [] [.i32 0])
+    have enter : Trip classifier (Input src len) 7 (ts s src len 0 0 0 0 0 0 3 [] [.i32 0])
         (blockAt s src len 0 0 0 0) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have zero : (0 : Word).toNat = 0 := rfl
@@ -534,7 +590,7 @@ theorem classify (s : State) (src len : Word) (a : Row) (valid : Flight.wtf8Ok a
         simp only [decide_eq_true many,decide_eq_true large,Bool.true_or,Bool.and_true,Bool.true_and]
     have run := classifyLoop s src len 0 0 0 0 a h (by omega)
     simp only [law] at run
-    refine via ⟨_,chain test enter⟩ run
+    refine via ⟨_,link test enter⟩ run
 
 -- Both passes carry the number of text nodes already visited in global 6.
 def textWorld (l : Layout) (mem : Mem) (saved pass id sp : Word) : State :=
@@ -584,7 +640,7 @@ theorem classifyValue (l : Layout) (mem : Mem) (saved id sp pos i p len : Word) 
     have ⟨_,test⟩ := classify caller src len bs valid (List.cons_ne_nil _ _) size small room max input
     have nb : inBounds s (p.toNat+8) 4 = true := decide_eq_true node
     simp only [textBinding] at test ⊢
-    refine ⟨_,chain (chain (chain a (single (Eq.trans b (ite_eq_left nb)))) c) test⟩
+    refine ⟨_,chain (chain (chain a (single (Eq.trans b (ite_eq_left nb)))) c) test.1⟩
 
 -- The empty string also executes the load at 290. Require an accessible byte,
 -- but no particular value there: the length guard masks it out.

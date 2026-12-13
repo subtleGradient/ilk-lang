@@ -91,7 +91,17 @@ theorem shortStrings (a : Row) (mx : Nat) (short : mx < 1024) : StringRule a mx 
   have bound := ok.2.2.2.2 _ more str.1
   refine False.elim (Nat.not_le_of_gt short (Nat.le_trans long bound))
 
-theorem firstPass (a : Row) (mx : Nat) (strings : StringRule a mx) : ScanRule a mx :=
+theorem longStrings (a : Row) (mx : Nat) : StringRule a mx := by
+  refine fun l mem saved pos i t pre addr ok data more str acc here fit _ => ?_
+  have ⟨v,f,log,out,q,u,body,post⟩ := stringBody l a mx mem saved pos i t pre ok data more str acc here fit
+  have low := acc.1
+  have endAt := post.2.2.2.2.2.1
+  simp only [encoder,Resume.binding] at body
+  refine ⟨v,f,log,out,q,u,⟨body.1,?_⟩,post⟩
+  refine fun n enough => ?_
+  refine body.2 a n ⟨rfl,by omega,by omega⟩
+
+theorem firstPass (a : Row) (mx : Nat) : ScanRule a mx :=
   fun l mem saved pos i t pre baseEq ok data more valid acc here fit =>
   let id := byte (prior a i.toNat)
   let s := textWorld l mem saved 0 id 0
@@ -134,7 +144,7 @@ theorem firstPass (a : Row) (mx : Nat) (strings : StringRule a mx) : ScanRule a 
       have body : StringLeg l a mx mem saved pos i t pre := by
         cases Nat.lt_or_ge (Flight.fieldA a i.toNat) 1024 with
         | inl short => refine shortScan l a mx mem saved pos i t pre ok data more (valid str) acc here short
-        | inr long => refine strings l mem saved pos i t pre baseEq ok data more (valid str) acc here fit long
+        | inr long => refine longStrings a mx l mem saved pos i t pre baseEq ok data more (valid str) acc here fit long
       have ⟨v,f,log,out,q,u,path,post⟩ := body
       refine ⟨v,_,log,out,q,u,nodeLeg (nodeJoin enter fields) span path,post⟩
 
@@ -336,7 +346,7 @@ theorem bySegments (arg : Word) (a : Row) (mx n : Nat) (ok : Flight.WellFormed a
     (fit : alignedBase a+65552 ≤ 2^32)
     (width : ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx)
     (budget : alignedBase a+(Flight.encode a).length+6*mx+120 ≤ 2^32)
-    (sr : StringRule a mx) (mr : DispatchRule a mx) : Regional checked arg a :=
+    (mr : DispatchRule a mx) : Regional checked arg a :=
   let mem := Decimal.mem
   let tab := initialTables
   let dig := initialPairs a
@@ -362,7 +372,7 @@ theorem bySegments (arg : Word) (a : Row) (mx n : Nat) (ok : Flight.WellFormed a
       startSafe a arg _ _ (eq_of_beq magic) count size (by omega) (by omega) small upload,
       k,weave _ _ _ _ _ trace ?_⟩
     simp only [moduleBinding,encoder,Resume.binding]
-    refine nextFlow _ a mx _ nodes keys ok arena rfl data (by simp only [addr]; refine budget) ?_ addr (firstPass a mx sr) (secondPass a mx mr) (k+2)
+    refine nextFlow _ a mx _ nodes keys ok arena rfl data (by simp only [addr]; refine budget) ?_ addr (firstPass a mx) (secondPass a mx mr) (k+2)
     have lower := (rounded _ fit).1
     have pages : (heapLayout a arg (n+1)).1 = pageCount (alignedBase a+65552) := by
       simp only [← addr]; refine rfl
