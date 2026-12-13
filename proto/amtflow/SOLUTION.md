@@ -806,6 +806,11 @@ cumulative pressure needed for brief excursions.
 the threshold. [Moving parcels](AMT-CONE-MATERIAL.md)
 tests the swings in proper time and constrains
 expansion and vorticity at a regular first contact.
+[Material review](AMT-CONE-MATERIAL-REVIEW.md)
+verifies the moving-line test. [Normal-flow
+regularity](AMT-CONE-STEKLOV.md) derives continuous
+parcel histories from weak conservation for a smooth
+normal flow with locally square-integrable pressure.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

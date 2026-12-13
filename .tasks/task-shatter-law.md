@@ -1500,6 +1500,11 @@ material labels and test expansion at first contact.
 confirms the impulse budget. [AT269](../proto/amtflow/AMT-CONE-MATERIAL.md)
 tests moving parcels. Seek temporal regularity from
 the weak conservation law itself in a normal foliation.
+
+[AT269 review](../proto/amtflow/AMT-CONE-MATERIAL-REVIEW.md)
+confirms moving contacts. [AT270](../proto/amtflow/AMT-CONE-STEKLOV.md)
+tests normal-flow regularity. Remove integrability
+of the rest planes; control the time flux commutator.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
