@@ -159,12 +159,13 @@ with the perpendicular polarization exactly at c.
   threshold passes (real roots in [0, 1]); at half the threshold it
   fails.
 * **Shared slopes `I′ = 2α`, `k = α`.** In canonical field units
-  (`f/k²`), the threshold is `4/(m − 4α/3)`, about 8.1 or 4.0 per `P_c`.
-  So the self-interaction must change the speed of light parallel to E
-  at order one once the field energy is a fraction of `P_c`.
+  (`f/k²`), the threshold is `4/(m − 4α/3)` per `ρ_τc²`, about 4.08
+  or 2.02 per `P_c`. [Normalization check](LAW-NONLINEAR.md) corrects
+  the factor of two in `5556f2b`. A weak-field coefficient alone
+  does not determine propagation at finite field.
 * **Sign.** This is the sign of Euler–Heisenberg vacuum birefringence:
-  light polarized along E slows down. The size is fixed relative to
-  `P_c`. It is not an observed or sourced value.
+  light polarized along E slows down. The bound is a minimum, not a
+  measured coefficient or a prediction of its actual magnitude.
 
 **Scope.** This is a *necessary* leading-order condition for one mode and
 one background. It is not a law and not a sufficiency result.

@@ -2,7 +2,7 @@
 id: task-shatter-detect
 level: low
 status: pending
-blocked_by: ["task-shatter-collider-plan", "task-shatter-zoo"]
+blocked_by: ["task-shatter-collider-plan", "task-shatter-zoo", "task-shatter-contact"]
 ---
 
 # Surface branch · detect enclosure and track material events
