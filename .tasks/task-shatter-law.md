@@ -1534,6 +1534,11 @@ verify the full cold cone and edge sign.
 [AT275](../proto/amtflow/AMT-CONE-WIDTH.md) tests
 width. Quantify energy leakage past the deadline
 without assuming a compact exterior.
+
+[AT275 review](../proto/amtflow/AMT-CONE-WIDTH-REVIEW.md)
+confirms the deadline. [AT276](../proto/amtflow/AMT-CONE-LEAKAGE.md)
+tests leakage. Reconnect the high-boost requirement
+to competing identifications of the PP velocity ledger.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

@@ -787,6 +787,9 @@ and [tangency review](AMT-CONE-TANGENCY-REVIEW.md)
 verify the full cold domain and edge direction.
 [Tube width](AMT-CONE-WIDTH.md) bounds the time
 the entire support can fit inside a moving ball.
+[Width review](AMT-CONE-WIDTH-REVIEW.md) verifies
+the diameter deadline. [Leakage](AMT-CONE-LEAKAGE.md)
+tests the minimum outside energy beyond it.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
