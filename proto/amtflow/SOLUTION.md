@@ -32,6 +32,8 @@ C  interaction    ▆▁▅▁▇▁▁▂▄▄▄▇▂▇█▅▄▂▂▇�
 
 Spatial sampling matters too. In [eight manufactured penetrations](DETECT3-D6.md), every original vertex stayed clear for the entire step. The surfaces crossed between vertices. Exact arithmetic on recorded coordinates cannot resolve distinctions already lost to rounding.
 
+The same bits can answer different questions. [Whole occupied cubes](STRANDS.md) certified all ten requested strand signatures at 96³ and 128³ without supplied centerlines. At 64³ three cases remained unresolved. If the bits describe only the centers, a small knot or crossing change can fit between samples on every tested grid. Even the whole-cube signatures do not uniquely identify a knot.
+
 The strips are placeholders, not a statistical score or physical initial condition. For a real comparison, freeze the observable, units, noise distribution, simpler competing predictor, loss, uncertainty and independent test seeds **before** seeing outcomes. Compare at equal information and search cost. Report improvement over both baselines, including misses and abstentions. An honest null result can replace noise. A picture selected because it looks familiar cannot.
 
 The [synthetic dry run](SHATTER-NOISE.md) separated useful forecasts from chance and flagged panels with no eligible observations. It also caught a forecaster reading hidden answers. In panel B, a forecast beat both baselines on probability error yet missed 48% of planted replacements at a 50% decision threshold. Better forecasts alone cannot certify identity.
