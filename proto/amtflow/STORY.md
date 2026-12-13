@@ -85,6 +85,10 @@ The [massless rotor](AST-WEDGE-ROTOR.md) cannot keep its oscillatory tail locali
 
 The first charged cycle could pump sound, and [pure mechanical loading](AST-CHARGE-MECH-EXIT.md) could drive the material cone past light. Moving the interaction to [higher order in compression](AST-CUBIC.md) preserves signed charging but changes the acoustic prediction: the field first affects the quadratic pressure response. The bounded version now has two distinct conditional outcomes. [Small total releases disperse](AST-CUBIC-SCATTER.md), whereas [small errors around a prepared cycle](AST-CUBIC-TRACK.md) leave a moving energy core. Both depend on material regularity. We still need to explain how the medium gets from a neutral drive to the second regime, and why it would have this extra field content at all.
 
+## First reverse bridge from mechanical work to a binding inequality · 2026-12-12
+
+The [engineered preparation](AST-CUBIC-PREP.md) begins at neutral rest and controls only material motion. Two harmonics let us control the relative field phase. The result beats the free-radiation energy at the charge on the release slice. Even [paying for heat and memory](AST-CUBIC-RELEASE.md) is possible over a chosen finite horizon if the law permits long enough relaxation. The price is a large coherent drive and an observation-time-dependent sufficient bound on a constitutive parameter. The next distinction is between avoiding complete dispersal and forming a single reproducible moving object. This remains a reverse test of an added sector, not an AMT discovery.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

@@ -53,6 +53,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [Independent train review](../proto/amtflow/AST-CUBIC-TRAIN-REVIEW.md) confirms the construction. [Critical gradients](../proto/amtflow/AST-CUBIC-CRITICAL.md) only give a time-dependent orbital estimate so far. Challenge [engineered scalar binding](../proto/amtflow/AST-CUBIC-PREP.md) with the full mechanical and thermal budget, then follow charge after switch-off. It is a preparation control only.
 
+[CP1 review](../proto/amtflow/AST-CUBIC-PREP-REVIEW.md) confirms the scalar comparison; [actuator costs](../proto/amtflow/AST-CUBIC-ACTUATOR.md) include residual R1 stress. [CP2](../proto/amtflow/AST-CUBIC-RELEASE.md) pays the total-work bill on a chosen finite horizon by allowing sufficiently long τ. Test fixed-law retention separately. A lower bound somewhere on every slice does not certify one survivor.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
