@@ -14,7 +14,7 @@ def boundary (endPos start : Nat) : Bool :=
 theorem hexBoundary : boundary 514 512 = true := by decide +kernel
 
 open Lit Next Flat
-def formatter := Resume.code ⟨[],[{ hexFn with body := hexBody },text,fn],65536⟩ unused
+def formatter := Resume.code ⟨[],[{ hexFn with body := hexBody },text,fn] ++ Decimal.numeric,65536⟩ unused
 theorem hexBinding : encoder = formatter := by
   have h : hexFn.body = hexBody := ((sameBody hexFn.body hexBody).get (by decide +kernel)).down
   simp only [encoder,Resume.binding,formatter,rest,← h]

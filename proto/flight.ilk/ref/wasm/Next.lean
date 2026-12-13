@@ -125,14 +125,6 @@ def arms : List Label :=
 
 def clean (s : State) : State := { s with stack := [], frames := [] }
 
-def pad (log : List Store) : Nat → List Store
-  | 0 => log
-  | n + 1 => pad log n ++ []
-
-theorem unpad (log : List Store) (n : Nat) : pad log n = log :=
-  Nat.rec (motive := fun k => pad log k = log) rfl
-    (fun k h => Eq.trans (List.append_nil (pad log k)) h) n
-
 def pick (k : Bool × Bool) : Word × Word × Word × Nat :=
   match k with
   | (false,false) => (0,288,4,0)

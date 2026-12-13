@@ -138,17 +138,27 @@ def Arena (l : Layout) (a : Row) (mx : Nat) :=
   a.length = Flight.heapBase a + Flight.heapBytes a ∧ 65536+a.length ≤ (base l).toNat ∧
   (∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx)
 
-def DataAt (mem : Mem) (a : Row) := holds mem 65536 a ∧ tables mem ∧ holds mem 288 litTable
+-- The pair table matters only for arenas containing number nodes.
+def Pairs (mem : Mem) (a : Row) := ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 3 → Decimal.Table mem
+
+theorem pairsKeep (mem out : Mem) (a : Row) (pairs : Pairs mem a)
+    (same : ∀ x, x < 200 → out x = mem x) : Pairs out a := by
+  refine fun j more tag i small => ?_
+  refine Eq.trans (b := readBytes mem (2*i) 2) ?_ (pairs j more tag i small)
+  simp only [readBytes,same (2*i) (by omega),same (2*i+1) (by omega)]
+
+def DataAt (mem : Mem) (a : Row) := holds mem 65536 a ∧ tables mem ∧ holds mem 288 litTable ∧ Pairs mem a
 
 theorem retain (l : Layout) (a : Row) (mx : Nat) (mem out : Mem)
     (ok : Arena l a mx) (data : DataAt mem a) (same : Stable l mem out) : DataAt out a := by
   have gap := ok.2.2.2.1
-  refine ⟨fun j h => ?_,fun j h => ?_,keepTable l mem out ok.1 same data.2.2⟩
+  refine ⟨fun j h => ?_,fun j h => ?_,keepTable l mem out ok.1 same data.2.2.1,pairsKeep mem out a data.2.2.2 ?_⟩
   · simp only [same (65536+j) (by omega) (Or.inr (by omega))]
     refine data.1 j h
   · have len : quoteTable.length = 256 := by decide +kernel
     simp only [same (256+j) (by omega) (Or.inl (by omega))]
     refine data.2.1 j h
+  · refine fun x low => ?_; refine same x (by omega) (Or.inl (by omega))
 
 theorem nodeFacts (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (i : Word)
     (ok : Arena l a mx) (data : DataAt mem a) (more : i.toNat < Flight.nodeCount a) :
@@ -634,7 +644,7 @@ theorem fixedChild (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : 
       | inl z => simp only [resultPos,Flat.endPos,ite_eq_left z,BitVec.toNat_add,one]; omega
       | inr nz => simp only [resultPos,Flat.endPos,ite_eq_right nz]; omega
     have kept := stable l mem pos fst k (remain n) root dst (by omega)
-    have output := outputBytes l mem pos fst k (remain n) n dom room data.2.2
+    have output := outputBytes l mem pos fst k (remain n) n dom room data.2.2.1
     -- appendChild only inspects the remaining count, not the remaining tags.
     have append : Flat.Acc l out (resultPos pos fst k (remain n))
         (pre ++ (sep fst ++ bytesFor k ++ bracketBytes n)) := by
@@ -984,11 +994,30 @@ theorem mixedStream (mem : Mem) (arg : Word) (a : Row) (mx n : Nat) (ok : Mixed 
   have ⟨arena,addr,limit⟩ := heapReady a arg mx (n+1) ok.2.2.1 ok.2.2.2.1 small fit width
   have gap : 65536+a.length ≤ alignedBase a := by simp only [alignedBase]; omega
   have high : (outputBase (byte a.length)).toNat = alignedBase a := addr
-  have ⟨_,magic,count,size,_,_,_⟩ := ok
+  have ⟨_,magic,count,size,root,_,members⟩ := ok
   simp only [Flight.heapBase,count] at size
   have upload := arenaUpload mem a
   have table := tableUpload mem a tab
-  have data : DataAt (writeArena mem a) a := ⟨upload,table,literalTable _ table⟩
+  have no : ∀ k j, Members a j k → ∀ i, j ≤ i → i < j+k → Flight.tagOf a i ≠ 3 := by
+    refine Nat.rec ?_ ?_
+    · refine fun j _ i lo hi => ?_; refine False.elim (Nat.not_lt_of_ge lo hi)
+    · refine fun k ih j ms i lo hi => ?_
+      cases Nat.eq_or_lt_of_le lo with
+      | inl eq =>
+        cases eq
+        cases ms.1 with
+        | inl str => simp only [str.1]; decide
+        | inr lit =>
+          have ⟨key,h⟩ := lit
+          simp only [h]; cases key with
+          | mk x y => cases x <;> cases y <;> decide +kernel
+      | inr lt => refine ih (j+1) ms.2 i lt (by omega)
+  have pairs : Pairs (writeArena mem a) a := by
+    refine fun j more tag => ?_
+    cases j with
+    | zero => simp only [root] at tag; cases tag
+    | succ k => refine False.elim (no _ _ members _ (by omega) (by omega) tag)
+  have data : DataAt (writeArena mem a) a := ⟨upload,table,literalTable _ table,pairs⟩
   refine ⟨prepareArray rest unused mem _ (by omega) (by omega),
     startHeap _ arg a _ magic count size (by omega) (by omega) small upload,
     mixedNext _ a mx n _ ok arena rfl data ?_ ?_⟩

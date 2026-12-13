@@ -1,7 +1,6 @@
 -- Connect the flat walk to the draft law and the host's sequence of reads.
 namespace Flat
 open IlkLean.Wasm Lit Next
-abbrev Row := IlkLean.Linux.Bytes
 
 def Tags (a : Row) : Nat → List Key → Prop
   | _, [] => True
@@ -77,38 +76,6 @@ theorem law (a : Row) (ks : List Key) (ok : Canonical a ks) :
     have nz : (h :: t).length ≠ 0 := Nat.succ_ne_zero _
     simp only [decide_eq_true pos,ite_true,ite_eq_right nz,body]
     refine rfl
-
-def Span (mem : Mem) (p q : Nat) (bs : Row) :=
-  p + bs.length = q ∧ holds mem p bs
-
-theorem joinSpan {mem : Mem} {p q r : Nat} {a b : Row}
-    (x : Span mem p q a) (y : Span mem q r b) : Span mem p r (a ++ b) := by
-  have ⟨ha,xa⟩ := x
-  have ⟨hb,xb⟩ := y
-  refine ⟨by simp only [List.length_append]; omega, fun j hj => ?_⟩
-  simp only [List.length_append] at hj
-  cases Nat.lt_or_ge j a.length with
-  | inl lt =>
-    simp only [Flight.byteAt,List.getD,List.getElem?_append_left lt]
-    refine xa j lt
-  | inr ge =>
-    have e : p+j = q+(j-a.length) := by omega
-    simp only [Flight.byteAt,List.getD,List.getElem?_append_right ge,e]
-    refine xb _ (by omega)
-
-theorem singleton {mem : Mem} {p : Nat} (b : UInt8) (h : (mem p).toNat = b.toNat) :
-    Span mem p (p+1) [b] := by
-  refine ⟨rfl,fun j hj => ?_⟩
-  have eq : j = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hj)
-  cases eq
-  refine h
-
-theorem transfer {old new : Mem} {p q : Nat} {a : Row} (h : Span old p q a)
-    (keep : ∀ x, p ≤ x → x < q → new x = old x) : Span new p q a := by
-  have ⟨len,bs⟩ := h
-  refine ⟨len,fun j hj => ?_⟩
-  simp only [keep (p+j) (by omega) (by omega)]
-  refine bs j hj
 
 def Acc (l : Layout) (mem : Mem) (pos : Word) := Span mem (base l).toNat pos.toNat
 

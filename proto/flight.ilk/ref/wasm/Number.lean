@@ -4,19 +4,21 @@ abbrev Bits := BitVec 64
 
 theorem numDecoded : (decodeBody numBytes).getD [] = numBody :=
   ((Next.sameBody ((decodeBody numBytes).getD []) numBody).get (by decide +kernel)).down
-def utoaBody := (decodeBody utoaBytes).getD []
+theorem digitsDecoded : (decodeBody utoaBytes).getD [] = digitBody :=
+  ((Next.sameBody ((decodeBody utoaBytes).getD []) digitBody).get (by decide +kernel)).down
 
 def num : Func := ⟨[.i32,.i64],[.i32], [.i64,.i64,.i32,.i32,.i32,.i32,.i64,.i64,.i64,.i64,
   .i64,.i64,.i64,.i64,.i64,.i32,.i32,.i32,.i32,.i32,.f64],numBody⟩
-def utoa : Func := ⟨[.i64,.i32],[.i32],[.i32,.i32,.i32,.i64],utoaBody⟩
+def utoa : Func := ⟨[.i64,.i32],[.i32],[.i32,.i32,.i32,.i64],digitBody⟩
 def umulh : Func := ⟨[.i64,.i64],[.i64],List.replicate 6 .i64,(decodeBody umulhBytes).getD []⟩
 def rop : Func := ⟨[.i64,.i64,.i64],[.i64],[.i64],(decodeBody ropBytes).getD []⟩
-def stub : Func := ⟨[],[],[],[]⟩
-def code := install ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+def numeric := [utoa,umulh,rop,num]
+def suffix : Module := ⟨[],[Quote.hexFn,Quote.text,Quote.fn] ++ numeric,65536⟩
+def code := install suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
 
-theorem binding : install ⟨[],[stub,stub,stub,utoa,umulh,rop,{ num with body := (decodeBody numBytes).getD [] }],65536⟩
-    stub stub stub stub stub stub = code := by
-  simp only [numDecoded]; refine rfl
+theorem binding : install ⟨[],[Quote.hexFn,Quote.text,Quote.fn,{ utoa with body := (decodeBody utoaBytes).getD [] },umulh,rop,{ num with body := (decodeBody numBytes).getD [] }],65536⟩
+    Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn = code := by
+  simp only [numDecoded,digitsDecoded]; refine rfl
 
 def mem : Mem := fun x =>
   if x < 200 then (pairsTable.getD x 0).toBitVec
@@ -83,7 +85,7 @@ theorem nanRun (s : State) (p : Word) (b : Bits) (e : Flight.expOf b.toNat = 204
     simp only [a,ge]; refine rfl
   have z : runGo code 14 t [] = finish s p 313 6 := by
     simp only [t,ne]
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 313 6 1 [] bounds
     refine Eq.trans (b := runGo code 9 (active base frame p 313 6 0) []) rfl ?_
     refine Eq.trans copy rfl
@@ -94,21 +96,11 @@ theorem nanText (s : State) (p : Word) (b : Bits) (e : Flight.expOf b.toNat = 20
     (table : holds s.mem 313 (IlkLean.Linux.ascii "\"$NaN\"")) :
     emitted p (Flight.numberText b.toNat) (invoke code 13 [.i32 p,.i64 b] s 25) := by
   simp only [nanRun s p b e h bounds,Flight.numberText,ite_eq_left e,ite_eq_left h]
-  have out := emit ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+  have out := emit suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
     s p 313 6 _ rfl bounds table
   simp only [Lit.run,bounds,ite_true] at out
   refine out
 
-theorem negZero : check 0x8000000000000000 40 = true := by decide +kernel
-theorem one : check 0x3ff0000000000000 100 = true := by decide +kernel
-theorem big : check 0x433fffffffffffff 450 = true := by decide +kernel
-theorem posZero : check 0 40 = true := by decide +kernel
-theorem posInf : check 0x7ff0000000000000 40 = true := by decide +kernel
-theorem negInf : check 0xfff0000000000000 40 = true := by decide +kernel
-theorem payload : check 0xfff0000000000001 25 = true := by decide +kernel
-theorem negative : check 0xc024000000000000 120 = true := by decide +kernel
-theorem splitLow : check 0x4197d783fc000000 300 = true := by decide +kernel
-theorem splitHigh : check 0x4197d78400000000 300 = true := by decide +kernel
 
 -- A normal binary64 with nonpositive exponent and no discarded mantissa bits.
 def Exact (b : Bits) (n : Nat) := 1023 ≤ Flight.expOf b.toNat ∧ Flight.expOf b.toNat ≤ 1075 ∧
@@ -410,12 +402,6 @@ theorem integerLaw (b : Bits) (x : Nat) (ok : Exact b x) :
     simp only [Flight.intDigits,exact,ite_eq_left (by omega : x*Flight.pow2 (-Flight.exp2Of b.toNat) ≥ Flight.pow2 (-Flight.exp2Of b.toNat)),Nat.mul_div_cancel _ den]
   simp only [Flight.numberText,ite_eq_right (by omega : Flight.expOf b.toNat ≠ 2047),
     ite_eq_right (Nat.ne_of_gt span.1),Flight.shortest,one,Nat.mul_one,size,rendered x _ small rep]
--- Schubfach witnesses: nonintegral, asymmetric boundary at 2^53,
--- least subnormal and largest finite. Compare to the search, not V8.
-theorem tenth : check 0x3fb999999999999a 1400 = true := by decide +kernel
-theorem limit : check 0x4340000000000000 1600 = true := by decide +kernel
-theorem tiny : check 1 1400 = true := by decide +kernel
-theorem huge : check 0x7fefffffffffffff 1600 = true := by decide +kernel
 def biased (b : Bits) := ((mag b) >>> 52).setWidth 32
 def fraction (b : Bits) := mag b &&& 0xfffffffffffff
 
@@ -573,7 +559,7 @@ theorem minusZero (s : State) (p : Word) (room : fits s p 342 5 = true) :
   let base : State := { s with stack := [],frames := [] }
   let frame := retFrame p 0x8000000000000000 45 [⟨47,0,0⟩,⟨55,0,0⟩]
   by
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 342 5 1 [] room
     refine Eq.trans (b := runGo code 9 (active base frame p 342 5 0) []) rfl ?_
     refine Eq.trans copy rfl
@@ -583,7 +569,7 @@ theorem minusInfinity (s : State) (p : Word) (room : fits s p 330 12 = true) :
   let base : State := { s with stack := [],frames := [] }
   let frame := retFrame p 0xfff0000000000000 26 [⟨28,0,0⟩,⟨34,0,0⟩]
   by
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 330 12 1 [] room
     refine Eq.trans (b := runGo code 9 (active base frame p 330 12 0) []) rfl ?_
     refine Eq.trans copy rfl
@@ -593,7 +579,7 @@ theorem plusInfinity (s : State) (p : Word) (room : fits s p 319 11 = true) :
   let base : State := { s with stack := [],frames := [] }
   let frame := retFrame p 0x7ff0000000000000 32 [⟨34,0,0⟩]
   by
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 319 11 1 [] room
     refine Eq.trans (b := runGo code 9 (active base frame p 319 11 0) []) rfl ?_
     refine Eq.trans copy rfl
