@@ -111,9 +111,13 @@ def split_checks(advance, diff, limit):
         require(False, "accepted unstable step")
 
 
+failures = []
+
+
 def require(ok, label):
     if not ok:
-        raise AssertionError(label)
+        print("FAIL", label)
+        failures.append(label)
 
 
 if __name__ == "__main__":
@@ -123,9 +127,11 @@ if __name__ == "__main__":
             rows = np.array([wave(n, np.array(mode), degree) for n in (16, 32, 64)])
             rates = np.log2(rows[:-1]/rows[1:])
             print(mode, degree, "L2, phase\n", rows, "\nrates\n", rates)
-            require(np.all(rates >= (1.8 if degree == 2 else 3.7)), "order")
+            require(np.all(rates >= (1.8 if degree == 2 else 3.7)), f"{mode} D{degree} order")
             errors[degree] = rows
         require(np.all(errors[4] < errors[2]), "dispersion")
     split_checks(d2.step, d2.derivative, 2/np.sqrt(3))
     split_checks(step, derivative, CFL)
+    if failures:
+        raise SystemExit(", ".join(failures))
     print("PASS")
