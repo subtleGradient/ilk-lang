@@ -659,6 +659,10 @@ wedge while retaining perpendicular slip and vorticity.
 the spatial determinant. [Horizontal shell classification](AMT-WEDGE-SHELL.md)
 leaves just one unoriented horizontal frequency direction
 for an orthogonal chart in this separated wave family.
+[Shell review](AMT-WEDGE-SHELL-REVIEW.md) verifies this
+classification. [A finite line test](AMT-WEDGE-GAP.md)
+gives a positive first-derivative repair cost for orthogonal
+charts representing a common physical rotation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

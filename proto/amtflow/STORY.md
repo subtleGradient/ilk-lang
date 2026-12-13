@@ -334,6 +334,18 @@ come from a spatial wedge when the local rest planes turn?
 Separate what the tensor already fixes from additional history
 before adding further source terms.
 
+## Why keep the velocity budget separate from the radius · 2026-12-13
+
+The [moving wedge test](AMT-WEDGE-TRANSPORT.md) can determine
+an area without determining a velocity. Building the whole
+skew field from one spacetime pair instead creates a
+[cold propagation obstruction](AMT-WEDGE-FAST.md). Even a
+[free standing wave](AMT-WEDGE-STANDING.md) can keep slip
+perpendicular to vorticity and lose every orthogonal spatial
+chart locally. Keep the original velocity budget as a test
+in its own right. Unknown contributions are nonnegative:
+do even the observable slots fit inside the available load?
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
