@@ -13,7 +13,7 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 ## Active comparison
 
-For any proposed source of recurrent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence exclusion](../proto/amtflow/SC1-RECURRENCE.md) changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls.
+For any proposed source of persistent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence](../proto/amtflow/SC1-RECURRENCE.md) or [nonperiodic limit](../proto/amtflow/SC1-LIMIT.md) argument changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls. Numerical loss of regularity alone does not demonstrate a physical escape.
 
 Test a constrained common state against an independent field with gradient feedback. Require either to reproduce its uncoupled mechanical limit where claimed. The [analytic acoustic bound](../proto/amtflow/SC1-CONE.md) is a check on that limit only.
 

@@ -55,7 +55,7 @@ My reading of the larger ambition is **explanatory compression**. How many facts
 
 We first asked whether the material could transmit waves causally. Even a positive answer would leave a harder question: can a localized motion repeat without spending more energy each cycle? [The recurrence argument](SC1-RECURRENCE.md) rules that out for smooth isolated SC-1 + R1 under its decay assumptions. Heat production must stop, and compatibility then rules out the localized flow. Static stored heat can still look like a survivor.
 
-This changes what a large search could teach us. [G1 from a field-free start](LAW-G1-REST.md) follows those same mechanical equations under mechanical driving alone. For exact recurrent motion we need a justified way out of the argument, not more seeds for the same intact law. Transients, changes in the material law, additional dynamical sectors and transitions outside smooth intact evolution remain distinct questions.
+This changes what a large search could teach us. [G1 from a field-free start](LAW-G1-REST.md) follows those same mechanical equations under mechanical driving alone. [Dropping exact recurrence](SC1-LIMIT.md) still excludes fixed-amplitude mechanical peaks when relative energy is finite, density stays away from zero and the specified regularity holds. Prioritize a justified way out of those hypotheses over more seeds for the same intact law. Transient lifetimes, changes in the material law, additional dynamical sectors and transitions outside smooth intact evolution remain distinct questions.
 
 ## What to carry into the next session
 
