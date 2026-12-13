@@ -358,6 +358,18 @@ reciprocal work before treating an independent scalar wave
 as the missing motion. The cost of long wavelengths and
 the transverse slip condition still have to be paid.
 
+## Why test the edge rather than tune the core · 2026-12-13
+
+The [flat whole current](AMT-CONE-SHELL.md) sends finite
+energy into relative light shells under the stated global
+trace bounds. A connection can change that test. But the
+[implicit torsion estimate](AMT-RECOIL-EDGE.md) needs only
+a smooth cold boundary, not a weak interior. Check whether
+the edge obstruction survives motion of the material frame.
+If so, any proposed escape for compact pulses must identify
+what changes at weak load, including the actual conservation
+and closure equations there.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

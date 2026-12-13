@@ -790,6 +790,10 @@ direction under the stated endpoint assumptions.
 the actual implicit connection near a smooth cold exterior,
 not a small-amplitude expansion of the interior. It excludes
 compact support under its closure and rest-frame assumptions.
+[Edge review](AMT-RECOIL-EDGE-REVIEW.md) confirms the
+implicit torsion estimates. [Constitutive switching](AMT-RECOIL-SWITCH.md)
+shows why a correction confined to the strong interior
+cannot repair that cold boundary.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
