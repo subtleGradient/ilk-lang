@@ -177,6 +177,10 @@ need its own work and signal-speed tests.
 passes that center test, but the reciprocal term with the unchanged
 canonical variables fails a finite-signal test on a loaded background.
 Dropping the reaction is not an energy-conserving fix.
+[Independent center review](AMT-OPTICAL-CENTER-REVIEW.md) shows
+two half-turns suffice. [Shifting the conjugate variables together](AMT-OPTICAL-TRANSFORM.md)
+restores finite support in a comparison model, but its speed
+follows the shifted scale, not the measured tensor entry.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
