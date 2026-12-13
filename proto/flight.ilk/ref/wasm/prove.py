@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, fixed roots, flat arrays, quoting and controls. See impl/wasm/README.md."""
+"""Replay $lit, fixed/string roots, flat literal and mixed arrays, quoting and controls."""
 import argparse
 import json
 from pathlib import Path
@@ -768,9 +768,12 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": ("fresh canonical fixed roots, canonical flat arrays with n+1 < 2^27 nodes, "
-                         "and well-formed one-node string roots with aligned output base + text row bytes "
-                         "+ 6*fieldA + 122 <= 2^32, initialized tables, "
+               "scope": ("fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
+                         "well-formed one-node string roots with aligned output base + text row bytes "
+                         "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
+                         "literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max "
+                         "string bytes+14*n+122 <= prepared cache limit (B = aligned output base); "
+                         "both passes indexed by preceding text count across yields; initialized tables, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
                            "uploaded in-bounds heap slices for every addressable node; "

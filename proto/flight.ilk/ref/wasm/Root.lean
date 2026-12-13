@@ -7,6 +7,27 @@ theorem lowOffset (a : Row) (j : Nat) (small : Flight.u64 a j < 2^32) :
   simp only [Flight.u64,Flight.le] at small ⊢
   omega
 
+theorem nodeHeader (l : Layout) (mem : Mem) (a : Row) (i : Word)
+    (upload : holds mem 65536 a) (domain : Domain l)
+    (count : Flight.nodeCount a = (total l).toNat)
+    (size : a.length = Flight.heapBase a + Flight.heapBytes a)
+    (gap : 65536+a.length ≤ (base l).toNat)
+    (more : i.toNat < Flight.nodeCount a) :
+    (ptr i).toNat+12 ≤ (base l).toNat ∧ (i+1).toNat = i.toNat+1 ∧
+    tag mem i = byte (Flight.tagOf a i.toNat) ∧
+    readBytes mem ((ptr i).toNat+4) 4 = Flight.fieldA a i.toNat := by
+  have heap : Flight.heapBase a = 16+16*(total l).toNat := by simp only [Flight.heapBase,count]
+  have ⟨addr,_,inc⟩ := Flat.index l i domain (by omega)
+  have atNode : (ptr i).toNat = 65536+(16+16*i.toNat) := by omega
+  have tagEq : tag mem i = byte (Flight.tagOf a i.toNat) := by
+    simp only [tag,atNode,readBytes,upload (16+16*i.toNat) (by omega),Nat.mul_zero,Nat.add_zero,Flight.tagOf]
+    refine rfl
+  have loadA : readBytes mem ((ptr i).toNat+4) 4 = Flight.fieldA a i.toNat := by
+    have eq : (ptr i).toNat+4 = 65536+(16+16*i.toNat+4) := by omega
+    simp only [eq]
+    refine readLe mem a upload (16+16*i.toNat+4) 4 (by omega)
+  refine ⟨by omega,inc,tagEq,loadA⟩
+
 theorem slice (l : Layout) (mem : Mem) (a : Row) (i : Word)
     (upload : holds mem 65536 a) (domain : Domain l)
     (count : Flight.nodeCount a = (total l).toNat)
@@ -23,13 +44,7 @@ theorem slice (l : Layout) (mem : Mem) (a : Row) (i : Word)
   have heap : Flight.heapBase a = 16+16*(total l).toNat := by simp only [Flight.heapBase,count]
   have addr := (Flat.index l i domain (by omega)).1
   have atNode : (ptr i).toNat = 65536+(16+16*i.toNat) := by omega
-  have tagEq : tag mem i = byte (Flight.tagOf a i.toNat) := by
-    simp only [tag,atNode,readBytes,upload (16+16*i.toNat) (by omega),Nat.mul_zero,Nat.add_zero,Flight.tagOf]
-    refine rfl
-  have loadA : readBytes mem ((ptr i).toNat+4) 4 = Flight.fieldA a i.toNat := by
-    have eq : (ptr i).toNat+4 = 65536+(16+16*i.toNat+4) := by omega
-    simp only [eq]
-    refine readLe mem a upload (16+16*i.toNat+4) 4 (by omega)
+  have ⟨_,_,tagEq,loadA⟩ := nodeHeader l mem a i upload domain count size gap more
   have loadB : readBytes mem ((ptr i).toNat+8) 4 = Flight.fieldB a i.toNat := by
     have eq : (ptr i).toNat+8 = 65536+(16+16*i.toNat+8) := by omega
     simp only [eq]
@@ -410,7 +425,7 @@ theorem inspectNode (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
       refine fun f log => ?_
       refine rfl
     have c : step M (u 24 [.i32 (ptr i)]) =
-        if inBounds (s) (ptr i).toNat 1 then Outcome.next (u 25 [.i32 (tag mem i)]) []
+        if inBounds s (ptr i).toNat 1 then Outcome.next (u 25 [.i32 (tag mem i)]) []
         else .trap "out of bounds load" := rfl
     have r1 : inBounds s (ptr i).toNat 1 = true := decide_eq_true (by omega : (ptr i).toNat+1 ≤ l.1*65536)
     simp only [encoder,Resume.binding]
@@ -431,18 +446,18 @@ theorem scanString (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
       refine fun f log => ?_
       refine rfl
     have e : step M (v 29 [.i32 (ptr i)]) =
-        if inBounds (s) ((ptr i).toNat+4) 4 then Outcome.next (v 30 [.i32 (field mem i)]) []
+        if inBounds s ((ptr i).toNat+4) 4 then Outcome.next (v 30 [.i32 (field mem i)]) []
         else .trap "out of bounds load" := rfl
     have f : Steps M 3 (v 30 [.i32 (field mem i)]) (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) := by
       refine quiet _ _ _ _ ?_
       refine fun x log => ?_
       refine rfl
     have g : step M (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) =
-        if inBounds (s) ((ptr i).toNat+8) 4 then Outcome.next
+        if inBounds s ((ptr i).toNat+8) 4 then Outcome.next
           (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)]) []
         else .trap "out of bounds load" := rfl
     have h : Steps M 2 (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)])
-        (rowAt (s) pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) := by
+        (rowAt s pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) := by
       refine quiet _ _ _ _ ?_
       refine fun x log => ?_
       refine rfl
@@ -549,9 +564,11 @@ theorem rootNext (l : Layout) (mem : Mem) (a : Row) (ok : Root a) (ready : ready
     simp only [rootLaw a ok]
     refine earlier 9 enter (precede load trace [])
 
-def rootLayout (a : Row) (arg : Word) : Layout :=
+def heapLayout (a : Row) (arg : Word) (n : Nat) : Layout :=
   let size := byte a.length
-  (initialPages size,1,outputBase size,cached (initialPages size),Resume.normalized arg,size,0)
+  (initialPages size,byte n,outputBase size,cached (initialPages size),Resume.normalized arg,size,0)
+
+def rootLayout (a : Row) (arg : Word) := heapLayout a arg 1
 
 theorem rootReady (a : Row) (arg : Word) (ok : Root a) :
     let l := rootLayout a arg
@@ -561,7 +578,7 @@ theorem rootReady (a : Row) (arg : Word) (ok : Root a) :
   have start : (base (rootLayout a arg)).toNat = (65536+a.length+79)/16*16 := by
     have x : (65536 : Word).toNat = 65536 := rfl
     have y : (79 : Word).toNat = 79 := rfl
-    simp only [rootLayout,base,outputBase,byte,align16,BitVec.toNat_add,BitVec.toNat_ofNat,x,y]
+    simp only [rootLayout,heapLayout,base,outputBase,byte,align16,BitVec.toNat_add,BitVec.toNat_ofNat,x,y]
     omega
   have pages : (rootLayout a arg).1 = pageCount ((base (rootLayout a arg)).toNat+65552) := rfl
   have ⟨lo,_,hi⟩ := rounded ((base (rootLayout a arg)).toNat+65552) (by omega)
@@ -571,25 +588,46 @@ theorem rootReady (a : Row) (arg : Word) (ok : Root a) :
   refine ⟨⟨⟨by omega,by omega,by omega,by omega,by omega,Resume.positive arg⟩,rfl,rfl,by omega,limit⟩,
     by omega,start⟩
 
+theorem startHeap (mem : Mem) (arg : Word) (a : Row) (n : Nat)
+    (magic : Flight.u32 a 0 = Flight.magic) (count : Flight.nodeCount a = n)
+    (size : a.length = 16+16*n+Flight.heapBytes a) (fit : a.length < 2^32)
+    (positive : 0 < n) (small : n < 2^27) (upload : holds mem 65536 a) :
+    invoke encoder 1 [.i32 arg] (Resume.returned (prepared mem (byte a.length)) 65536) 58 =
+      Resume.done (passZero (heapLayout a arg n) mem) 0 [] := by
+  have x : byte (readBytes mem 65536 4) = 827608134 :=
+    congrArg byte (Eq.trans (readLe mem a upload 0 4 (by omega)) magic)
+  have y : byte (readBytes mem 65540 4) = byte n :=
+    congrArg byte (Eq.trans (readLe mem a upload 4 4 (by omega)) count)
+  have z : byte (readBytes mem 65544 4) = byte (Flight.heapBytes a) :=
+    congrArg byte (readLe mem a upload 8 4 (by omega))
+  have len : (byte a.length).toNat = 16+16*(byte n).toNat+(byte (Flight.heapBytes a)).toNat := by
+    simp only [byte,BitVec.toNat_ofNat]
+    omega
+  have nodes : (byte n).toNat = n := Nat.mod_eq_of_lt (by omega : n < 2^32)
+  have path := startChecks rest unused mem _ arg _ _ len (by omega) (by omega) x y z
+  have addr : 65552+16*byte n = ptr (byte n) := by
+    refine BitVec.eq_of_toNat_eq ?_
+    have x16 : (16 : Word).toNat = 16 := rfl
+    simp only [ptr,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,x16]
+    omega
+  simp only [encoder,Resume.binding]
+  refine Eq.trans (path 25 []) (Eq.trans (startReturn rest unused mem _ _ arg) ?_)
+  simp only [passZero,heapLayout,total,addr]
+  refine rfl
+
 theorem startRoot (mem : Mem) (arg : Word) (a : Row) (ok : Root a)
     (upload : holds mem 65536 a) :
     invoke encoder 1 [.i32 arg] (Resume.returned (prepared mem (byte a.length)) 65536) 58 =
       Resume.done (passZero (rootLayout a arg) mem) 0 [] := by
   have ⟨magic,small,size,_,_⟩ := rootFacts a ok
-  have x : byte (readBytes mem 65536 4) = 827608134 :=
-    congrArg byte (Eq.trans (readLe mem a upload 0 4 (by omega)) magic)
-  have y : byte (readBytes mem 65540 4) = 1 :=
-    congrArg byte (Eq.trans (readLe mem a upload 4 4 (by omega)) ok.2.1)
-  have z : byte (readBytes mem 65544 4) = byte (Flight.heapBytes a) :=
-    congrArg byte (readLe mem a upload 8 4 (by omega))
-  have len : (byte a.length).toNat = 16+16*(1 : Word).toNat+(byte (Flight.heapBytes a)).toNat := by
-    have one : (1 : Word).toNat = 1 := rfl
-    simp only [byte,BitVec.toNat_ofNat,one]
-    omega
-  have path := startChecks rest unused mem _ arg _ _ len (by decide) (by decide) x y z
-  simp only [encoder,Resume.binding]
-  refine Eq.trans (path 25 []) (Eq.trans (startReturn rest unused mem _ _ arg) ?_)
-  refine rfl
+  refine startHeap mem arg a 1 magic ok.2.1 size (by omega) (by decide) (by decide) upload
+
+theorem tableUpload (mem : Mem) (a : Row) (tab : tables mem) : tables (writeArena mem a) := by
+  refine fun j hj => ?_
+  have len : quoteTable.length = 256 := by decide +kernel
+  have outside : ¬ (65536 ≤ 256+j ∧ 256+j < 65536+a.length) := by omega
+  simp only [writeArena,ite_eq_right outside]
+  refine tab j hj
 
 -- The extra textRows term allows the whole first pass to stay buffered.
 -- No assumption about where the user's chunk threshold cuts the stream.
@@ -607,12 +645,7 @@ theorem stringStream (mem : Mem) (arg : Word) (a : Row) (ok : Root a) (tab : tab
   have high : (outputBase (byte a.length)).toNat = (65536+a.length+79)/16*16 := addr
   have ⟨_,small,size,_,_⟩ := rootFacts a ok
   have upload := arenaUpload mem a
-  have table : tables (writeArena mem a) := by
-    refine fun j hj => ?_
-    have len : quoteTable.length = 256 := by decide +kernel
-    have outside : ¬ (65536 ≤ 256+j ∧ 256+j < 65536+a.length) := by omega
-    simp only [writeArena,ite_eq_right outside]
-    refine tab j hj
+  have table := tableUpload mem a tab
   refine ⟨prepareArray rest unused mem (byte a.length) (by omega) (by omega),
     startRoot _ arg a ok upload,rootNext _ _ a ok ready upload table (by omega) ?_⟩
   simp only [rootBudget,addr]

@@ -155,16 +155,7 @@ theorem nodeFacts (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (i : Word)
     (ptr i).toNat+12 ≤ (base l).toNat ∧ (i+1).toNat = i.toNat+1 ∧
     tag mem i = byte (Flight.tagOf a i.toNat) ∧
     readBytes mem ((ptr i).toNat+4) 4 = Flight.fieldA a i.toNat := by
-  have ⟨dom,count,len,gap,_⟩ := ok
-  have ⟨addr,_,inc⟩ := Flat.index l i dom (by omega)
-  have heap : Flight.heapBase a = 16+16*(total l).toNat := by simp only [Flight.heapBase,count]
-  have atNode : (ptr i).toNat = 65536+(16+16*i.toNat) := by omega
-  refine ⟨by omega,inc,?_,?_⟩
-  · simp only [tag,atNode,readBytes,data.1 (16+16*i.toNat) (by omega),Nat.mul_zero,Nat.add_zero,Flight.tagOf]
-    refine rfl
-  · have eq : (ptr i).toNat+4 = 65536+(16+16*i.toNat+4) := by omega
-    simp only [eq]
-    refine readLe mem a data.1 _ 4 (by omega)
+  refine nodeHeader l mem a i data.1 ok.1 ok.2.1 ok.2.2.1 ok.2.2.2.1 more
 
 theorem indexId (l : Layout) (a : Row) (mx : Nat) (i : Word) (ok : Arena l a mx)
     (more : i.toNat < Flight.nodeCount a) :
@@ -728,5 +719,195 @@ theorem modelAllIds (l : Layout) (a : Row) (mx n : Nat) (ok : Arena l a mx) :
   refine Nat.rec (motive := fun k => ModelSuffix l a mx k) (modelStop l a mx ok) ?_ n
   · refine fun k ih mem saved pos i t fst pre count tags data acc stack fit => ?_
     refine modelStep l a mx k ok ih mem saved pos i t fst pre count tags data acc (stack (Nat.succ_pos _)) fit
+
+theorem memberSlices (a : Row) (i n : Nat) (tags : Members a i n) :
+    ∀ j, i ≤ j → j < i+n → Flight.tagOf a j = 4 → StringNode a j := by
+  refine Nat.rec (motive := fun k => ∀ start, Members a start k →
+    ∀ j, start ≤ j → j < start+k → Flight.tagOf a j = 4 → StringNode a j)
+    (fun _ _ _ lo hi _ => False.elim (Nat.not_lt_of_ge lo hi)) ?_ n i tags
+  refine fun k ih start members j lo hi str => ?_
+  cases Nat.eq_or_lt_of_le lo with
+  | inl eq =>
+    cases eq
+    cases members.1 with
+    | inl h => refine h
+    | inr h =>
+      have ⟨key,kind⟩ := h
+      have no := (literalTests key).1
+      simp only [← kind,str] at no
+      refine False.elim (Bool.noConfusion no)
+  | inr lt => refine ih (start+1) members.2 j lt (by omega) str
+
+def modelPart (a : Row) (n : Nat) := [48,58,91] ++ valuesFrom a 1 n true ++ [10]
+def modelSpace (a : Row) (n mx : Nat) :=
+  3+(valuesFrom a 1 n true).length+allowance mx n
+
+theorem beginModel (l : Layout) (a : Row) (mx n : Nat) (ok : Mixed a (n+1))
+    (arena : Arena l a mx) (reset : modelId l = 0) :
+    AfterScan l a (modelSpace a (n+1) mx) (modelPart a (n+1)) := by
+  refine fun mem saved pos t pre data acc fit =>
+    let m := writeBytes mem pos.toNat 2 14896
+    let p := pos+2
+    let r := byte (n+1)
+    let out := pushed m p r
+    by
+      have ⟨_,_,count,_,root,size,tags⟩ := ok
+      have ⟨dom,totalEq,_,gap,_⟩ := arena
+      have cache := dom.2.2.2.2.1
+      have small := dom.2.2.1
+      have low := acc.1
+      have hit : pos.toNat+123 ≤ (cap l).toNat := by
+        simp only [modelSpace,allowance] at fit
+        omega
+      have rn : r.toNat = n+1 := (remainNat n (by omega)).1
+      have nz : r ≠ 0 := by
+        refine fun h => ?_
+        refine Nat.succ_ne_zero n (Eq.trans rn.symm (congrArg BitVec.toNat h))
+      have add : p.toNat = pos.toNat+2 := Nat.mod_eq_of_lt (by omega : pos.toNat+2 < 2^32)
+      have inc : (p+1).toNat = p.toNat+1 := Nat.mod_eq_of_lt (by omega : p.toNat+1 < 2^32)
+      have piece := pairPiece mem pos.toNat 14896 48 58 rfl rfl
+      have old := transfer acc (new := m) (by refine fun x _ lt => ?_; refine piece.2.1 x (Or.inl lt))
+      have buffered : Flat.Acc l m p (pre ++ [48,58]) := by
+        simp only [Flat.Acc,add]
+        refine joinSpan old piece.1
+      have kept := retain l a mx mem m arena data (by
+        refine fun x lt _ => ?_; refine piece.2.1 x (Or.inl (by omega)))
+      have z : (0 : Word).toNat = 0 := rfl
+      have one : (1 : Word).toNat = 1 := rfl
+      have ⟨_,_,kind,lengthField⟩ := nodeFacts l a mx m 0 arena kept (by omega)
+      simp only [z,root,size] at kind lengthField
+      have fieldEq : field m 0 = r := congrArg byte lengthField
+      have prefixPath := switchModel l mem saved (byte (prior a (Flight.nodeCount a))) pos t dom reset (by omega)
+      have rootPath := rootAt rest unused l m saved p r t dom (by omega) (by omega) kind fieldEq
+      have openPath := openArrayAt rest unused l m saved p r t dom.1 (by omega) nz
+      have stack : Stack out true (n+1) := by
+        have h := pushStack m p r
+        simp only [rn] at h
+        refine h
+      have dataOut := retain l a mx m out arena kept (pushStable l m p r (by omega))
+      have mark : (pushed m p r p.toNat).toNat = 91 := by
+        have a1 : ¬ (11264 ≤ p.toNat ∧ p.toNat < 11264+4) := by omega
+        have a2 : ¬ (11268 ≤ p.toNat ∧ p.toNat < 11268+2) := by omega
+        have a3 : p.toNat ≤ p.toNat ∧ p.toNat < p.toNat+1 := by and_intros <;> omega
+        simp only [pushed,decMem,writeBytes,ite_eq_right a1,ite_eq_right a2,ite_eq_left a3,Nat.sub_self]
+        refine rfl
+      have prefixAcc := openBytes l m p r _ dom buffered (by omega) mark
+      have space : (p+1).toNat+(valuesFrom a 1 (n+1) true).length+allowance mx (n+1) ≤ (cap l).toNat := by
+        simp only [modelSpace] at fit
+        omega
+      have body := modelAllIds l a mx (n+1) arena out saved (p+1) 1 (top (arrayAt r t)) true _
+        (by omega) tags dataOut prefixAcc (by refine fun _ => ?_; refine stack) space
+      have start : atIndex l a (1 : Word).toNat = l := by
+        have firstId : prior a 1 = 0 := by simp only [prior,countedText,root]; refine rfl
+        simp only [atIndex,one,firstId,counted]
+        have eq : byte 0 = modelId l := reset.symm
+        simp only [eq]
+        refine rfl
+      simp only [one] at start
+      simp only [one,start,encoder,Resume.binding,List.append_assoc] at body
+      simp only [encoder,Resume.binding,modelPart,List.append_assoc] at prefixPath ⊢
+      refine precede (chain (chain prefixPath rootPath) openPath) body
+
+theorem mixedNext (l : Layout) (a : Row) (mx n : Nat) (mem : Mem) (ok : Mixed a (n+1))
+    (arena : Arena l a mx) (reset : modelId l = 0) (data : DataAt mem a)
+    (budget : (base l).toNat+(rowsFrom a 0 (n+1+1)).length+modelSpace a (n+1) mx ≤ (cap l).toNat) :
+    Streams encoder l (call encoder (Resume.returned (passZero l mem) 0)) (Flight.encode a) := by
+  have ⟨_,_,count,_,root,_,tags⟩ := ok
+  have valid : ValidSlices a := by
+    refine fun j more str => ?_
+    cases j with
+    | zero => refine False.elim ((by decide : (5 : Nat) ≠ 4) (Eq.trans root.symm str))
+    | succ k =>
+      have eq : Flight.nodeCount a = 1+(n+1) := Eq.trans count (Nat.add_comm _ _)
+      refine memberSlices a 1 (n+1) tags _ (Nat.succ_pos _) (Nat.lt_of_lt_of_eq more eq) str
+  have tail := beginModel l a mx n ok arena reset
+  have room : 6*mx+120 ≤ modelSpace a (n+1) mx := by simp only [modelSpace,allowance]; omega
+  have blank : Flat.Acc l mem (base l) [] := by
+    refine ⟨rfl,fun j h => ?_⟩
+    refine False.elim (Nat.not_lt_zero j h)
+  have path := scanAllIds l a mx _ (n+1+1) _ arena valid room tail mem 0 (base l) 0 zeroes []
+    (by simp only [count]; refine Nat.zero_add _) data blank budget
+  have enter : ∀ f, call encoder (Resume.returned (passZero l mem) 0) (f+9) =
+      runGo encoder f (scanCursor l mem 0 0 (base l) 0 zeroes 9) [] := by
+    simp only [encoder,Resume.binding]
+    refine fun f => ?_
+    refine rfl
+  simp only [mixedLaw a n ok]
+  refine earlier 9 enter (path [])
+
+theorem literalTable (mem : Mem) (tab : tables mem) : holds mem 288 litTable := by
+  have agree : ∀ j : Fin 59, Flight.byteAt quoteTable (32+j.val) = Flight.byteAt litTable j.val :=
+    by decide +kernel
+  refine fun j h => ?_
+  have len : litTable.length = 59 := rfl
+  have full : quoteTable.length = 256 := by decide +kernel
+  have addr : 288+j = 256+(32+j) := by omega
+  simp only [addr,tab (32+j) (by omega)]
+  refine agree ⟨j,h⟩
+
+def alignedBase (a : Row) := (65536+a.length+79)/16*16
+
+theorem mixedReady (a : Row) (arg : Word) (mx n : Nat) (ok : Mixed a n)
+    (small : n+1 < 2^27) (fit : alignedBase a+65552 ≤ 2^32)
+    (width : ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx) :
+    let l := heapLayout a arg (n+1)
+    Arena l a mx ∧ (base l).toNat = alignedBase a ∧
+    (cap l).toNat+16 = pageCount (alignedBase a+65552)*65536 := by
+  have ⟨_,_,count,size,_,_,_⟩ := ok
+  have heap : Flight.heapBase a = 16+16*(n+1) := by simp only [Flight.heapBase,count]
+  have addr : (base (heapLayout a arg (n+1))).toNat = alignedBase a := by
+    have x : (65536 : Word).toNat = 65536 := rfl
+    have y : (79 : Word).toNat = 79 := rfl
+    simp only [alignedBase] at fit
+    simp only [heapLayout,base,outputBase,byte,align16,BitVec.toNat_add,BitVec.toNat_ofNat,x,y,alignedBase]
+    omega
+  have pages : (heapLayout a arg (n+1)).1 = pageCount (alignedBase a+65552) := by
+    simp only [← addr]; refine rfl
+  have ⟨lo,_,hi⟩ := rounded _ fit
+  have gap : 65536+a.length ≤ alignedBase a := by simp only [alignedBase]; omega
+  have limit : (cap (heapLayout a arg (n+1))).toNat+16 = (heapLayout a arg (n+1)).1*65536 :=
+    cachedNat (heapLayout a arg (n+1)).1 (by omega) (Nat.le_trans (Nat.le_of_eq pages) hi)
+  have nodes : (total (heapLayout a arg (n+1))).toNat = n+1 :=
+    Nat.mod_eq_of_lt (by omega : n+1 < 2^32)
+  have start : 65536+a.length ≤ (base (heapLayout a arg (n+1))).toNat :=
+    Nat.le_trans gap (Nat.le_of_eq addr.symm)
+  have nodeEnd : 65552+16*(total (heapLayout a arg (n+1))).toNat ≤
+      (base (heapLayout a arg (n+1))).toNat := by simp only [nodes]; omega
+  have dom : Domain (heapLayout a arg (n+1)) :=
+    ⟨by omega,Nat.le_trans (Nat.le_of_eq pages) hi,by simp only [nodes]; refine small,
+     nodeEnd,Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq limit),Resume.positive arg⟩
+  refine ⟨⟨dom,Eq.trans count nodes.symm,size,start,width⟩,addr,?_⟩
+  simp only [limit,pages]
+
+-- A sufficient cache-hit domain for every chunk, including no yield
+-- before the model. Use actual concatenated bytes, not heap size: many
+-- different nodes can select the very same string.
+theorem mixedStream (mem : Mem) (arg : Word) (a : Row) (mx n : Nat) (ok : Mixed a (n+1))
+    (small : n+1+1 < 2^27) (fit : alignedBase a+65552 ≤ 2^32)
+    (width : ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx)
+    (budget : alignedBase a+(Flight.encode a).length+allowance mx (n+1)+16 ≤
+      pageCount (alignedBase a+65552)*65536) (tab : tables mem) :
+    let size := byte a.length
+    let ready := prepared mem size
+    let l := heapLayout a arg (n+1+1)
+    let started := passZero l (writeArena mem a)
+    invoke encoder 0 [.i32 size] (Resume.fresh mem) 58 = Resume.done ready 65536 [] ∧
+    invoke encoder 1 [.i32 arg] { Resume.returned ready 65536 with mem := writeArena ready.mem a } 58 =
+      Resume.done started 0 [] ∧
+    Streams encoder l (call encoder (Resume.returned started 0)) (Flight.encode a) := by
+  have ⟨arena,addr,limit⟩ := mixedReady a arg mx (n+1) ok small fit width
+  have gap : 65536+a.length ≤ alignedBase a := by simp only [alignedBase]; omega
+  have high : (outputBase (byte a.length)).toNat = alignedBase a := addr
+  have ⟨_,magic,count,size,_,_,_⟩ := ok
+  simp only [Flight.heapBase,count] at size
+  have upload := arenaUpload mem a
+  have table := tableUpload mem a tab
+  have data : DataAt (writeArena mem a) a := ⟨upload,table,literalTable _ table⟩
+  refine ⟨prepareArray rest unused mem _ (by omega) (by omega),
+    startHeap _ arg a _ magic count size (by omega) (by omega) small upload,
+    mixedNext _ a mx n _ ok arena rfl data ?_⟩
+  simp only [mixedLaw a n ok,List.length_append,List.length_cons,List.length_nil] at budget
+  simp only [addr,modelSpace]
+  omega
 
 end Quote
