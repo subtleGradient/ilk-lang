@@ -18,7 +18,7 @@ already contains the couple. In particular G5 is a supplied-slip control.
 None of the records below establishes the first slip from two freely
 arriving compression fronts. This is a provenance statement under the
 [source hold](../../../.tasks/task-source-reset.md), not a physical verdict.
-See [onset](wiki/onset.md) and the [replay question](../ACCELERATOR.md#L17-L24).
+See [onset](wiki/onset.md) and the [replay question](../ACCELERATOR.md#first-replay-after-admission).
 
 ## Plan, generator and run are different records
 
@@ -113,7 +113,7 @@ Search scope: [vendored TeX family](TEX.md) and [Lean editions](LEAN.md)
 for Tresca, slip plane, offset fronts, antiparallel motion and roll-up;
 [May Master text](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=244)
 (local extraction, PDF MD5 `dca41ec6343adbb9de60287003d22525`), [cross-edition guide](BRIDGES.md)
-and [recorded clarifications](../STORY.md#L11-L40) for alternate premises.
+and [recorded clarifications](../STORY.md#the-question-behind-the-experiments) for alternate premises.
 The [condensed Tresca example](../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3786-L3789)
 projects an area under tension. The [preprint momentum expansion](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L430)
 starts from a shear-free baseline and weak field; [v6.1 `kinematic_navier_stokes_clebsch_eq46`](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1609-L1627)

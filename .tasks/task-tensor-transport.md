@@ -1,7 +1,7 @@
 ---
 id: task-tensor-transport
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-overlap"]
 ---
 
@@ -16,3 +16,9 @@ In [PP §§2–3](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tenso
 - `cm-rate-jet` (cake): independently assemble the [linear stress](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L226-L235) and [Levi-Civita connection](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1774-L1798) on a skew-free first jet. Freeze exact signed fixtures before comparison with the derivation. Include zero drift and zero compression.
 
 Compare the derived rates with shear-free tangency and the envelope equation separately. Close on agreement or a located discrepancy with a reproducible check. No independent velocity state, chosen slip source or physical launch.
+
+## Reviewed outcome
+
+- [Source comparison](../proto/amtflow/sources/TENSOR-TRANSPORT.md) `1250e09`: the preprint carries the boost into the convective flux. On the shear-free patch equal squared speeds suffice for the flux comparison. Their time derivatives need separate justification. The v6.1 convective derivative uses the fields entering the mixed slip entries.
+- [Split rates](../proto/amtflow/sources/TENSOR-RATE-SPLIT.md) `f40992d` and [independent exact check](../proto/amtflow/report/cm-front3/RATE-JET.md) `6a2fabd`: 20 substitutions passed all four stress rows. Under compression at nonzero sampled drift, both q and squared boost speed decrease, failing the differentiated identification. The q rate also misses envelope continuity. Reflection reverses only the signed boost rate. At rest neither the compression gradient nor the acceleration is recoverable from this jet.
+- This confirms the **zero skew growth** branch. The [conditional skew-growth calculation](../proto/amtflow/sources/TENSOR-RATE-SPLIT.md#if-first-skew-growth-is-allowed) tests two choices of derivative lift under half torsion. It neither selects that completion nor supplies a source. Next: [remove the special spatial gradient](task-tensor-compression-patch.md).
