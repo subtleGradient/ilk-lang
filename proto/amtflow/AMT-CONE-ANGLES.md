@@ -64,9 +64,9 @@ The skew drops out of this derivative, not out of M.
 Consequently `|M′|≤(1+K²)‖∇²f‖∞ ∫_{|y|≤K} D dx/s`
 is integrable in time. The locally absolutely continuous
 representative has a finite limit `M_∞`. This is why
-one-homogeneous tests are useful: the Hessian misses
-precisely the radial spacetime direction, including its
-mixed terms with the transverse plane.
+one-homogeneous tests are useful: the Hessian annihilates
+the radial spacetime direction, including its mixed terms
+with the transverse plane. Its kernel can be larger.
 
 ### 3. Bounded energy selects the same limit
 

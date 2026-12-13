@@ -753,6 +753,10 @@ asymptotically lies at radius/time one under those hypotheses.
 [Shell review](AMT-CONE-SHELL-REVIEW.md) confirms this and
 derives a radial launch bound. [Angular convergence](AMT-CONE-ANGLES.md)
 gives a unique limiting energy distribution on the sphere.
+[Angular review](AMT-CONE-ANGLES-REVIEW.md) verifies convergence.
+[The spacetime stress limit](AMT-CONE-NULL.md) is a measure
+of null rays. Its angular first moment is fixed by an
+integrable initial momentum modulo a solenoidal part.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
