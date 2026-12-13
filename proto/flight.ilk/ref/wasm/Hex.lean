@@ -143,7 +143,7 @@ def writtenDigit (s : State) (p x : Word) := { s with mem := digitMem s.mem p x 
 theorem hexIteration (s : State) (p x stop : Word) (base : 512 < p.toNat)
     (room : p.toNat ≤ s.pages*65536) (tab : tables s.mem) :
     let t := writtenDigit s p x
-    Steps formatter 15 (hexLoop s p x stop)
+    Trip formatter (OutSpan (p-1).toNat p.toNat) 15 (hexLoop s p x stop)
       (hs t (p-1) (x >>> 4) stop 27 [⟨11,0,0⟩] [.i32 (x >>> 4)]) [⟨(p-1).toNat,1⟩] ∧
     Piece s.mem t.mem (p-1).toNat p.toNat [Flight.hexDigit (x.toNat%16)] [⟨(p-1).toNat,1⟩] :=
   let q := fun state pc st => hs state (p-1) x stop pc [⟨11,0,0⟩] st
@@ -154,8 +154,8 @@ theorem hexIteration (s : State) (p x stop : Word) (base : 512 < p.toNat)
     have digitEq := (nibbleLaw x).2.1
     have one : (1 : Word).toNat = 1 := rfl
     have addr : (p-1).toNat+1 = p.toNat := by simp only [BitVec.toNat_sub,one]; omega
-    have a : Steps formatter 8 (hexLoop s p x stop) (q s 20 [.i32 idx,.i32 (p-1)]) := by
-      refine quiet _ _ _ _ ?_
+    have a : Clean formatter 8 (hexLoop s p x stop) (q s 20 [.i32 idx,.i32 (p-1)]) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have b : step formatter (q s 20 [.i32 idx,.i32 (p-1)]) =
@@ -165,9 +165,9 @@ theorem hexIteration (s : State) (p x stop : Word) (base : 512 < p.toNat)
     have c : step formatter (q s 21 [.i32 (digit idx),.i32 (p-1)]) =
         if inBounds s (p-1).toNat 1 then Outcome.next (q t 22 []) [⟨(p-1).toNat,1⟩]
         else .trap "out of bounds store" := rfl
-    have d : Steps formatter 5 (q t 22 [])
+    have d : Clean formatter 5 (q t 22 [])
         (hs t (p-1) (x >>> 4) stop 27 [⟨11,0,0⟩] [.i32 (x >>> 4)]) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have lb : inBounds s (idx.toNat+256) 1 = true :=
@@ -179,7 +179,16 @@ theorem hexIteration (s : State) (p x stop : Word) (base : 512 < p.toNat)
     have span := appendDigit _ _ _ _ (loNibble x) init
     simp only [digitEq,addr,List.nil_append] at span
     have width : p.toNat-(p-1).toNat = 1 := by omega
-    refine ⟨chain (chain a (single b)) (chain (single c) d),span,?_,?_⟩
+    refine ⟨link (link (plain a) (site b ?_)) (link (site c ?_) (plain d)),span,?_,?_⟩
+    · refine fun _ _ _ => ?_
+      have yes : inside 256 272 (idx.toNat+256) 1 = true := by
+        simp only [inside,decide_eq_true_eq]; and_intros <;> omega
+      refine yes
+    · refine fun arena n range => ?_
+      have ⟨lo,hi⟩ := range
+      have yes : inside (alignedBase arena) (alignedBase arena+n) (p-1).toNat 1 = true := by
+        simp only [inside,decide_eq_true_eq]; and_intros <;> omega
+      refine yes
     · simp only [width]
       refine storeFrame _ _ _ _
     · simp only [width]
@@ -191,7 +200,7 @@ theorem hexBranch (s : State) (p x stop : Word) :
       else Outcome.next (hs s p x stop 11) [] := rfl
 
 def HexRun (s : State) (start : Nat) (p x stop : Word) (k : Nat) :=
-  ∃ f log mem, Steps formatter f (hexLoop s p x stop) (hexExit { s with mem := mem } stop) log ∧
+  ∃ f log mem, Trip formatter (OutSpan start p.toNat) f (hexLoop s p x stop) (hexExit { s with mem := mem } stop) log ∧
     Piece s.mem mem start p.toNat (Flight.hexAux k x.toNat) log
 
 theorem hexRun (s : State) (start : Nat) (p x stop : Word) (k : Nat)
@@ -216,22 +225,23 @@ theorem hexRun (s : State) (start : Nat) (p x stop : Word) (k : Nat)
     have zero : y >>> 4 = 0 := BitVec.eq_of_toNat_eq (Eq.trans shift (Nat.div_eq_of_lt small))
     simp only [zero,ite_true] at br
     simp only [zero] at path
-    have leave : Steps formatter 3 (hs (writtenDigit t q y) (q-1) 0 stop 28 [⟨11,0,0⟩])
+    have leave : Clean formatter 3 (hs (writtenDigit t q y) (q-1) 0 stop 28 [⟨11,0,0⟩])
         (hexExit (writtenDigit t q y) stop) := by
       cases t with
       | mk st fs g m pages =>
         cases fs with
         | nil => refine False.elim (cont rfl)
         | cons fr rest =>
-          refine quiet _ _ _ _ ?_
+          refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
           refine fun f log => ?_
           refine rfl
     have out : Flight.hexAux i.succ y.toNat = [Flight.hexDigit (y.toNat%16)] := by
       simp only [Flight.hexAux,ite_eq_left small,Nat.mod_eq_of_lt small]
     simp only [out,List.length_cons,List.length_nil] at last
     have eq : start = (q-1).toNat := by omega
-    refine ⟨_,_,_,chain (chain path (single br)) leave,?_⟩
-    simp only [out,eq]
+    simp only [eq]
+    refine ⟨_,_,_,link (link path (plain (cleanOne br (by refine fun _ _ => ?_; refine rfl)))) (plain leave),?_⟩
+    simp only [out]
     refine piece
   | inr big =>
     have ne : y >>> 4 ≠ 0 := by
@@ -239,8 +249,8 @@ theorem hexRun (s : State) (start : Nat) (p x stop : Word) (k : Nat)
       have val : (y >>> 4).toNat = 0 := congrArg BitVec.toNat h
       omega
     simp only [ite_eq_right ne] at br
-    have loop : Steps formatter 1 (hs (writtenDigit t q y) (q-1) (y >>> 4) stop 11)
-        (hexLoop (writtenDigit t q y) (q-1) (y >>> 4) stop) := single rfl
+    have loop : Clean formatter 1 (hs (writtenDigit t q y) (q-1) (y >>> 4) stop 11)
+        (hexLoop (writtenDigit t q y) (q-1) (y >>> 4) stop) := cleanOne rfl (by refine fun _ _ => ?_; refine rfl)
     have out : Flight.hexAux i.succ y.toNat =
         Flight.hexAux i (y >>> 4).toNat ++ [Flight.hexDigit (y.toNat%16)] := by
       simp only [Flight.hexAux,ite_eq_right (Nat.not_lt_of_ge big),shift]
@@ -249,27 +259,32 @@ theorem hexRun (s : State) (start : Nat) (p x stop : Word) (k : Nat)
     have ⟨f,l,m,run,pre⟩ := ih (writtenDigit t q y) (q-1) (y >>> 4) cont
       (keepDigits piece (by omega) table) (Nat.le_trans (by omega : (q-1).toNat ≤ q.toNat) space)
       (by omega) (by omega) (by omega)
-    refine ⟨_,_,_,chain (chain (chain path (single br)) loop) run,?_⟩
+    have lower : start ≤ (q-1).toNat := by omega
+    have upper : (q-1).toNat ≤ q.toNat := by omega
+    have back := cleanChain (cleanOne br (by refine fun _ _ => ?_; refine rfl)) loop
+    refine ⟨_,_,_,link (link (reframe path ?_) (plain back)) (reframe run ?_),?_⟩
+    · refine fun a n span => ?_; refine ⟨Nat.le_trans span.1 lower,span.2⟩
+    · refine fun a n span => ?_; refine ⟨span.1,Nat.le_trans upper span.2⟩
     simp only [out]
     refine reverseJoin piece pre
 
 theorem formatHex (s : State) (p x : Word) (caller : s.frames ≠ []) (tab : tables s.mem)
     (base : 512 ≤ p.toNat) (pos : 0 < x.toNat)
     (room : p.toNat+8 < s.pages*65536) (max : s.pages ≤ 65536) :
-    ∃ f log mem q, Steps encoder f (hs s p x 0 0) (hexExit { s with mem := mem } q) log ∧
+    ∃ f log mem q, Trip encoder (OutSpan p.toNat q.toNat) f (hs s p x 0 0) (hexExit { s with mem := mem } q) log ∧
       Piece s.mem mem p.toNat q.toNat (Flight.hex x.toNat) log ∧ q.toNat ≤ p.toNat+8 := by
   have ⟨law,_,hi⟩ := widthLaw x pos
   have endPos : (p+digitsNeeded x).toNat = p.toNat+(digitsNeeded x).toNat :=
     Nat.mod_eq_of_lt (by omega : p.toNat+(digitsNeeded x).toNat < 2^32)
-  have enter : Steps formatter 12 (hs s p x 0 0)
+  have enter : Clean formatter 12 (hs s p x 0 0)
       (hexLoop s (p+digitsNeeded x) x (p+digitsNeeded x)) := by
-    refine quiet _ _ _ _ ?_
+    refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
     refine fun f log => ?_
     refine rfl
   have ⟨_,_,_,path,bytes⟩ := hexRun s p.toNat (p+digitsNeeded x) x (p+digitsNeeded x) 16
     caller tab base (by omega) pos (Nat.lt_trans x.isLt (by decide))
     (Eq.trans (congrArg (Nat.add p.toNat) law.symm) endPos.symm)
   simp only [hexBinding]
-  refine ⟨_,_,_,_,chain enter path,bytes,by omega⟩
+  refine ⟨_,_,_,_,link (plain enter) path,bytes,by omega⟩
 
 end Quote

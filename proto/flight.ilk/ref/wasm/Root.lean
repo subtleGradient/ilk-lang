@@ -553,7 +553,7 @@ theorem rootNext (l : Layout) (mem : Mem) (a : Row) (ok : Root a) (ready : ready
           refine False.elim (Nat.not_lt_zero j hj)
         simp only [text,ite_false,Bool.false_eq_true] at skip
         simp only [empty]
-        refine precede skip (scanCut l mem 0 pos t a [] ok ready upload tab blank here (by omega))
+        refine precede skip.1 (scanCut l mem 0 pos t a [] ok ready upload tab blank here (by omega))
       | true =>
         have goal : rowGoal pos len ≤ 2^32 := by simp only [rowGoal]; omega
         have ⟨_,_,out,q,path,piece,_,_,_,_,law⟩ := emitRow l mem 0 0 pos 1 src len rootTail a 0 0
@@ -593,7 +593,7 @@ theorem rootNext (l : Layout) (mem : Mem) (a : Row) (ok : Root a) (ready : ready
         have tail := scanCut v out 1 q t a (Flight.textRows a) ok good
           (preserveUpload a mem out _ _ upload gap piece.2.1) (keepDigits piece low tab) pre (by omega) (by omega)
         simp only [Pending,Streams,same] at tail
-        refine precede path tail
+        refine precede path.1 tail
     simp only [rootLaw a ok]
     refine earlier 9 enter (precede load trace [])
 

@@ -120,14 +120,40 @@ valid arenas, proof reuse tracks the module and model, and the proof rejects a b
   locally. The whitelist is byte-identical to `83d1519`; no model, gate,
   axiom or ledger change.
 
+## Evidence — scan and separators from `cd0590c`
+
+- `c0761c1`: [longStrings and firstPass](../proto/flight.ilk/ref/wasm/Traversal.lean)
+  discharge `StringRule` without a certificate. [classifyLoop](../proto/flight.ilk/ref/wasm/Classify.lean)
+  carries the input bounds through SIMD blocks, byte probes including
+  cross-block lookahead, tails and early returns. [emitRow](../proto/flight.ilk/ref/wasm/Emit.lean)
+  joins growth, both reverse hex spans, punctuation and the copy. The
+  heap bounds follow from the uploaded node and slice; the output ceiling
+  follows from the returned piece via the row's accumulated prefix.
+- `36f5334`: [separateNode and enterNode](../proto/flight.ilk/ref/wasm/Nested.lean)
+  carry the permission proof through the model's PC 154–187 paths.
+  Frame offsets 4 and 5 follow from the live stack and depth bound.
+  The comma consumes a byte of the current piece; a first-item flag
+  update consumes none. `bySegments` now needs only `DispatchRule` at
+  PC 188. See [the symbolic domain](../proto/flight.ilk/impl/wasm/README.md#symbolic-traversal-and-remaining-node-rules).
+- Extra tosh kernel boundary check outside the receipt, using constructed
+  pre-step states, not a reachability proof: with a 1024-byte heap ending
+  at 66592 and output base 66656, `$textrow` PC 22 allowed a 16-byte load
+  at 66576 but not 66577. `next` PC 73 allowed copying `[65568,66592)` to
+  `[66663,67687)` at returned length 1031. Moving either address up by
+  one or reducing the length ceiling to 1030 was rejected.
+- [Full tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) at
+  `36f5334` for `wasm:ede65051cdc2c112`: 806 distinct audited theorems,
+  only `propext` and `Quot.sound`, 21 targeted mutant rejections including
+  reset and the output-preserving scratch overrun. Growth sample
+  `12008,6,1,0`, pages 3 to 4. Receipt inputs matched locally. No change
+  to the whitelist, instruction model, axioms, extraction, gate or ledger.
+
 ## Remaining for a cell verdict
 
-1. Discharge both local rules on the entire `wholeEncoder` domain. Start
-   `StringRule` for strings of at least 1024 bytes at scan PC 36 with
-   [routeRow](../proto/flight.ilk/ref/wasm/Row.lean)
-   and [emitRow](../proto/flight.ilk/ref/wasm/Emit.lean). Start `DispatchRule`
-   at model PC 154 with [separateNode](../proto/flight.ilk/ref/wasm/Nested.lean)
-   and continue through each node's helpers and closing frames. Carry
+1. Discharge `DispatchRule` on the entire `wholeEncoder` domain. Start
+   at model PC 188 with the marked stack and buffered separator, following
+   [nestedStep](../proto/flight.ilk/ref/wasm/Nested.lean) through keys,
+   open containers, scalar and empty values, and closing frames. Carry
    `Leg` through the actual steps: `Steps` alone forgets internal reads.
    Include both sides of copies, eager reads, scratch and speculative stores.
 2. Admit a checked multi-export statement and its extraction boundary.

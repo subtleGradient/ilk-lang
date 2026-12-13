@@ -204,4 +204,34 @@ theorem enterSuffix {M : Module} {g : Nat} {args : List Val} {s : State} {a : Ro
     simp only [e,runGo] at h; simp only [e] at pre
     refine h i [] t log pre
 
+-- A helper only needs the permission facts for the spans it uses. The
+-- caller instantiates them at the actual arena and eventual piece length.
+abbrev Scope := Row → Nat → Prop
+
+def Input (src len : Word) : Scope := fun a _ =>
+  65536+Flight.heapBase a ≤ src.toNat ∧ src.toNat+len.toNat ≤ 65536+a.length
+
+def OutSpan (lo hi : Nat) : Scope := fun a n => alignedBase a ≤ lo ∧ hi ≤ alignedBase a+n
+
+def Both (src len : Word) (lo hi : Nat) : Scope := fun a n => Input src len a n ∧ OutSpan lo hi a n
+
+def Trip (M : Module) (Q : Scope) (k : Nat) (s t : State) (ws : List Store := []) :=
+  Steps M k s t ws ∧ ∀ a n, Q a n → PermPrefix M a n k s
+
+theorem reframe {M : Module} {P Q : Scope} {k : Nat} {s t : State} {ws : List Store}
+    (x : Trip M P k s t ws) (sub : ∀ a n, Q a n → P a n) : Trip M Q k s t ws :=
+  ⟨x.1,fun a n h => x.2 a n (sub a n h)⟩
+
+theorem link {M : Module} {Q : Scope} {k r : Nat} {s t u : State} {x y : List Store}
+    (l : Trip M Q k s t x) (rgt : Trip M Q r t u y) : Trip M Q (r+k) s u (x++y) := by
+  refine ⟨chain l.1 rgt.1,fun a n h => ?_⟩
+  refine (joinRoute (a := a) (len := n) ⟨l.1,l.2 a n h⟩ ⟨rgt.1,rgt.2 a n h⟩).2
+
+theorem plain {M : Module} {Q : Scope} {k : Nat} {s t : State} (x : Clean M k s t) : Trip M Q k s t :=
+  ⟨x.1,fun a n _ => x.2 a n⟩
+
+theorem site {M : Module} {Q : Scope} {s t : State} {ws : List Store} (x : step M s = .next t ws)
+    (ok : ∀ a n, Q a n → permitted M a n s = true) : Trip M Q 1 s t ws :=
+  ⟨single x,fun a n h => clearPrefix (n := 1) (ok a n h)⟩
+
 end Quote

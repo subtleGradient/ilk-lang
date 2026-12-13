@@ -13,62 +13,62 @@ theorem routeRow (s : State) (pos i src len : Word) (t : Tail) (a : Row)
     (valid : Flight.wtf8Ok a = true) (size : len.toNat = a.length) (small : len.toNat < 2^31)
     (room : src.toNat+len.toNat ≤ s.pages*65536) (max : s.pages ≤ 65536)
     (read : holds s.mem src.toNat a) :
-    ∃ f, Steps encoder f (rowAt s pos i src len t 36 stringLabels)
+    ∃ f, Trip encoder (Input src len) f (rowAt s pos i src len t 36 stringLabels)
       (if Flight.isTextRow a then rowAt s pos i src len t 40
        else rowAt s pos i src len t 80 Resume.scanLabels) :=
   let caller := rowAt s pos i src len t 39 stringLabels
   by
-    have enter : Steps classifier 3 (rowAt s pos i src len t 36 stringLabels)
+    have enter : Trip classifier (Input src len) 3 (rowAt s pos i src len t 36 stringLabels)
         (textEntry caller src len) := by
-      refine quiet _ _ _ _ ?_
+      refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have ⟨_,test⟩ := classify caller src len a valid (List.cons_ne_nil _ _) size small room max read
     simp only [textBinding] at test ⊢
-    have path := chain enter test
+    have path := link enter test
     cases e : Flight.isTextRow a with
     | false =>
       simp only [e] at path
-      have skip : Steps classifier 2 (result caller false) (rowAt s pos i src len t 80 Resume.scanLabels) := by
-        refine quiet _ _ _ _ ?_
+      have skip : Trip classifier (Input src len) 2 (result caller false) (rowAt s pos i src len t 80 Resume.scanLabels) := by
+        refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
         refine fun f log => ?_
         refine rfl
-      refine ⟨_,chain path skip⟩
+      refine ⟨_,link path skip⟩
     | true =>
       simp only [e] at path
-      have take : Steps classifier 1 (result caller true) (rowAt s pos i src len t 40) := single rfl
-      refine ⟨_,chain path take⟩
+      have take : Trip classifier (Input src len) 1 (result caller true) (rowAt s pos i src len t 40) := plain (cleanOne rfl (by refine fun _ _ => ?_; refine rfl))
+      refine ⟨_,link path take⟩
 
 def rowMem (mem : Mem) (dst src len : Word) :=
   moved (writeBytes mem dst.toNat 1 44) (dst+1) src len
 
 theorem rowCopy (s : State) (old dst i src len : Word) (t : Tail)
     (before : src.toNat+len.toNat ≤ dst.toNat)
-    (room : dst.toNat+1+len.toNat < s.pages*65536) :
-    Steps encoder 18 (rowAt s old i src len t 62 rowLabels [.i32 dst])
+    (room : dst.toNat+1+len.toNat < s.pages*65536) (max : s.pages ≤ 65536) :
+    Trip encoder (Both src len dst.toNat (dst.toNat+1+len.toNat)) 18 (rowAt s old i src len t 62 rowLabels [.i32 dst])
       (rowAt { s with mem := rowMem s.mem dst src len } (dst+1+len) i src len t 80 Resume.scanLabels)
       (⟨dst.toNat,1⟩ :: writes (dst+1) len) :=
   let m := put s dst 1 44
   let out := { s with mem := rowMem s.mem dst src len }
   let q := fun state pos pc st => rowAt state pos i src len t pc rowLabels st
   by
-    have a : Steps classifier 3 (q s old 62 [.i32 dst]) (q s dst 65 [.i32 44,.i32 dst]) := by
-      refine quiet _ _ _ _ ?_
+    have a : Clean classifier 3 (q s old 62 [.i32 dst]) (q s dst 65 [.i32 44,.i32 dst]) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have b : step classifier (q s dst 65 [.i32 44,.i32 dst]) =
         if inBounds s dst.toNat 1 then Outcome.next (q m dst 66 []) [⟨dst.toNat,1⟩]
         else .trap "out of bounds store" := rfl
-    have c : Steps classifier 7 (q m dst 66 []) (q m (dst+1) 73 [.i32 len,.i32 src,.i32 (dst+1)]) := by
-      refine quiet _ _ _ _ ?_
+    have c : Clean classifier 7 (q m dst 66 []) (q m (dst+1) 73 [.i32 len,.i32 src,.i32 (dst+1)]) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have d : step classifier (q m (dst+1) 73 [.i32 len,.i32 src,.i32 (dst+1)]) =
         if fits s (dst+1) src len then Outcome.next (q out (dst+1) 74 []) (writes (dst+1) len)
         else .trap "out of bounds memory.copy" := rfl
-    have e : Steps classifier 6 (q out (dst+1) 74 [])
+    have e : Clean classifier 6 (q out (dst+1) 74 [])
         (rowAt out (dst+1+len) i src len t 80 Resume.scanLabels) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have one : (1 : Word).toNat = 1 := rfl
@@ -79,7 +79,24 @@ theorem rowCopy (s : State) (old dst i src len : Word) (t : Tail)
     simp only [ite_eq_left ok] at b
     simp only [ite_eq_left both] at d
     simp only [textBinding]
-    have path := chain (chain (chain a (single b)) c) (chain (single d) e)
+    have oneMore : (dst+1).toNat = dst.toNat+1 := by simp only [BitVec.toNat_add,one]; omega
+    have comma : Trip classifier (Both src len dst.toNat (dst.toNat+1+len.toNat)) 1
+        (q s dst 65 [.i32 44,.i32 dst]) (q m dst 66 []) [⟨dst.toNat,1⟩] := by
+      refine site b ?_; refine fun arena n h => ?_
+      have ⟨lo,hi⟩ := h.2
+      have yes : (frameBytes dst.toNat 1 || inside (alignedBase arena) (alignedBase arena+n) dst.toNat 1) = true := by
+        have span : alignedBase arena ≤ dst.toNat ∧ dst.toNat+1 ≤ alignedBase arena+n := by and_intros <;> omega
+        simp only [inside,decide_eq_true span,Bool.or_true]
+      refine yes
+    have copy : Trip classifier (Both src len dst.toNat (dst.toNat+1+len.toNat)) 1
+        (q m (dst+1) 73 [.i32 len,.i32 src,.i32 (dst+1)]) (q out (dst+1) 74 []) (writes (dst+1) len) := by
+      refine site d ?_; refine fun arena n h => ?_
+      have ⟨lo,hi⟩ := h.2
+      have read : inside (65536+Flight.heapBase arena) (65536+arena.length) src.toNat len.toNat = true := decide_eq_true h.1
+      have write : inside (alignedBase arena) (alignedBase arena+n) (dst+1).toNat len.toNat = true := by
+        simp only [inside,oneMore,decide_eq_true_eq]; and_intros <;> omega
+      refine Bool.and_eq_true_iff.mpr ⟨Bool.or_eq_true_iff.mpr (Or.inl read),write⟩
+    have path := link (link (link (plain a) comma) (plain c)) (link copy (plain e))
     simp only [List.append_nil,List.nil_append,List.cons_append] at path
     refine path
 
@@ -171,7 +188,7 @@ theorem completeRow (s : State) (old dst i src len : Word) (t : Tail)
     let out := rowMem s.mem dst src len
     let log := ⟨dst.toNat,1⟩ :: writes (dst+1) len
     let row := rowHeader a index id ++ (44 :: Flight.strOf a index)
-    Steps encoder 18 (rowAt s old i src len t 62 rowLabels [.i32 dst])
+    Trip encoder (Both src len dst.toNat (dst.toNat+1+len.toNat)) 18 (rowAt s old i src len t 62 rowLabels [.i32 dst])
       (rowAt { s with mem := out } (dst+1+len) i src len t 80 Resume.scanLabels) log ∧
     Span out start (dst+1+len).toNat row ∧
     FrameOK s.mem out dst.toNat (1+len.toNat) ∧ Covers dst.toNat (1+len.toNat) log ∧
@@ -185,7 +202,7 @@ theorem completeRow (s : State) (old dst i src len : Word) (t : Tail)
     refine transfer header ?_
     refine fun x _ h => ?_
     refine frame x (Or.inl h)
-  refine ⟨rowCopy s old dst i src len t sep room,
+  refine ⟨rowCopy s old dst i src len t sep room max,
     joinSpan pre (rowSuffix s dst src len _ size read sep room max),frame,rowStores dst len next,
     rowLaw a index id fuel more tag textual⟩
 

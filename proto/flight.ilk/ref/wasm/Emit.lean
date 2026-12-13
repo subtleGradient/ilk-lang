@@ -20,30 +20,30 @@ theorem reserveRow (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t :
     (max : l.1 ≤ 65536) (valid : (cap l).toNat ≤ l.1*65536)
     (fit : rowGoal pos len ≤ 2^32) :
     let v := layoutAfter l (rowGoal pos len)
-    Steps encoder (ensureCost l.1 (cap l) (rowGoal pos len) + 17)
+    Clean encoder (ensureCost l.1 (cap l) (rowGoal pos len) + 17)
       (rowAt (textWorld l mem saved 0 id 0) pos i src len t 40)
       (rowAt (textWorld v mem saved 0 id 0) pos i src len t 46) ∧
     rowGoal pos len ≤ v.1*65536 ∧ l.1 ≤ v.1 ∧ v.1 ≤ 65536 :=
   let s := textWorld l mem saved 0 id 0
   let fr : Frame := ⟨5,46,.i32 pos :: .i32 i :: locals (t.1,t.2.1,len,src,t.2.2.2.2),rowLabels,0,1⟩
   by
-    have a : Steps (Resume.code rest unused) 17 (rowAt s pos i src len t 40)
+    have a : Clean (Resume.code rest unused) 17 (rowAt s pos i src len t 40)
         (ensuring (env s (cap l) 0) fr pos (rowNeed len) 11 0
           [.i32 (boolI32 (irel .leU (wanted pos (rowNeed len)) ((cap l).setWidth 64)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have wide : (32 : Wide).toNat = 32 := rfl
     have goal : pos.toNat+(rowNeed len).toNat+16 = rowGoal pos len := by
       simp only [rowNeed,rowGoal,BitVec.toNat_add,BitVec.toNat_setWidth,wide]
       omega
-    have plan := ensurePlan rest unused s fr pos (cap l) 0 (rowNeed len) max valid
+    have plan := ensureRoute rest unused s fr pos (cap l) 0 (rowNeed len) max valid
       (Nat.le_trans (Nat.le_of_eq goal) fit)
     have eq : ensured s 0 (cap l) (rowGoal pos len) =
         textWorld (layoutAfter l (rowGoal pos len)) mem saved 0 id 0 := (streamAfter _ _ _ _ _ _ _).1
     simp only [goal,eq] at plan
     simp only [encoder,Resume.binding]
-    refine ⟨chain a plan.1,plan.2.1,plan.2.2.1,plan.2.2.2.1⟩
+    refine ⟨cleanChain a plan.1,plan.2.1,plan.2.2.1,plan.2.2.2.1⟩
 
 theorem pairPiece (mem : Mem) (p data : Nat) (a b : UInt8) (lo : data%256 = a.toNat)
     (hi : data/256%256 = b.toNat) :
@@ -60,47 +60,46 @@ theorem pairPiece (mem : Mem) (p data : Nat) (a b : UInt8) (lo : data%256 = a.to
 theorem rowId (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t : Tail)
     (next : id.toNat+1 < 2^32) (tab : tables mem) (base : 512 ≤ pos.toNat)
     (room : pos.toNat+8 < l.1*65536) (max : l.1 ≤ 65536) :
-    ∃ f log m p, Steps encoder f (rowAt (textWorld l mem saved 0 id 0) pos i src len t 46)
+    ∃ f log m p, Trip encoder (OutSpan pos.toNat p.toNat) f (rowAt (textWorld l mem saved 0 id 0) pos i src len t 46)
         (rowAt (textWorld l m saved 0 (id+1) 0) pos i src len t 53 rowLabels [.i32 p]) log ∧
       Piece mem m pos.toNat p.toNat (Flight.hex (id.toNat+1)) log ∧ p.toNat ≤ pos.toNat+8 :=
   let caller := rowAt (textWorld l mem saved 0 (id+1) 0) pos i src len t 53
   by
-    have enter : Steps encoder 7 (rowAt (textWorld l mem saved 0 id 0) pos i src len t 46)
+    have enter : Clean encoder 7 (rowAt (textWorld l mem saved 0 id 0) pos i src len t 46)
         (hs caller pos (id+1) 0 0) := by
       simp only [hexBinding]
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have eq : (id+1).toNat = id.toNat+1 := Nat.mod_eq_of_lt next
     have ⟨_,_,_,_,path,piece,hi⟩ := formatHex caller pos (id+1) (List.cons_ne_nil _ _)
       tab base (by omega) room max
     simp only [eq] at piece
-    refine ⟨_,_,_,_,chain enter path,piece,hi⟩
+    refine ⟨_,_,_,_,link (plain enter) path,piece,hi⟩
 
 theorem rowLength (s : State) (pos p i src len : Word) (t : Tail)
     (nz : 0 < len.toNat) (tab : tables s.mem) (base : 512 ≤ p.toNat)
     (room : p.toNat+10 < s.pages*65536) (max : s.pages ≤ 65536) :
-    ∃ f log m q, Steps encoder f (rowAt s pos i src len t 53 rowLabels [.i32 p])
+    ∃ f log m q, Trip encoder (OutSpan p.toNat q.toNat) f (rowAt s pos i src len t 53 rowLabels [.i32 p])
         (rowAt { s with mem := m } p i src len t 62 rowLabels [.i32 q]) log ∧
       Piece s.mem m p.toNat q.toNat (IlkLean.Linux.ascii ":T" ++ Flight.hex len.toNat) log ∧
       q.toNat ≤ p.toNat+10 :=
   let u := put s p 2 21562
   let caller := rowAt u p i src len t 62
   by
-    have a : Steps formatter 3 (rowAt s pos i src len t 53 rowLabels [.i32 p])
+    have a : Clean formatter 3 (rowAt s pos i src len t 53 rowLabels [.i32 p])
         (rowAt s p i src len t 56 rowLabels [.i32 21562,.i32 p]) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
     have b : step formatter (rowAt s p i src len t 56 rowLabels [.i32 21562,.i32 p]) =
         if inBounds s p.toNat 2 then Outcome.next (rowAt u p i src len t 57) [⟨p.toNat,2⟩]
         else .trap "out of bounds store" := rfl
     have fit : inBounds s p.toNat 2 = true := decide_eq_true (by omega : p.toNat+2 ≤ s.pages*65536)
-    have c : Steps formatter 5 (rowAt u p i src len t 57) (hs caller (p+2) len 0 0) := by
-      refine quiet _ _ _ _ ?_
+    have c : Clean formatter 5 (rowAt u p i src len t 57) (hs caller (p+2) len 0 0) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun f log => ?_
       refine rfl
-    have enter := chain (chain a (single (Eq.trans b (ite_eq_left fit)))) c
     have two : (2 : Word).toNat = 2 := rfl
     have add : (p+2).toNat = p.toNat+2 := by simp only [BitVec.toNat_add,two]; omega
     have sep : Piece s.mem caller.mem p.toNat (p+2).toNat (IlkLean.Linux.ascii ":T") [⟨p.toNat,2⟩] := by
@@ -109,7 +108,18 @@ theorem rowLength (s : State) (pos p i src len : Word) (t : Tail)
     have ⟨_,_,_,_,path,piece,hi⟩ := formatHex caller (p+2) len (List.cons_ne_nil _ _)
       (keepDigits sep base tab) (by omega) nz (by omega : (p+2).toNat+8 < s.pages*65536) max
     simp only [hexBinding] at path ⊢
-    refine ⟨_,_,_,_,chain enter path,combine sep piece,by omega⟩
+    have after := piece.1.1
+    refine ⟨_,_,_,_,link (link (plain a) (site (Eq.trans b (ite_eq_left fit)) ?_))
+      (link (plain c) (reframe path ?_)),combine sep piece,by omega⟩
+    · refine fun arena n span => ?_
+      have ⟨lo,upper⟩ := span
+      have yes : (frameBytes p.toNat 2 || inside (alignedBase arena) (alignedBase arena+n) p.toNat 2) = true := by
+        have enough : alignedBase arena ≤ p.toNat ∧ p.toNat+2 ≤ alignedBase arena+n := by and_intros <;> omega
+        simp only [inside,decide_eq_true enough,Bool.or_true]
+      refine yes
+    · refine fun arena n span => ?_
+      have ⟨lo,upper⟩ := span
+      refine ⟨by omega,upper⟩
 
 theorem emitRow (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t : Tail)
     (a : Row) (index fuel : Nat) (more : index < Flight.nodeCount a)
@@ -123,7 +133,7 @@ theorem emitRow (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t : Ta
     (fit : rowGoal pos len ≤ 2^32) :
     let v := layoutAfter l (rowGoal pos len)
     let row := rowHeader a index id.toNat ++ (44 :: Flight.strOf a index)
-    ∃ f log m q, Steps encoder f (rowAt (textWorld l mem saved 0 id 0) pos i src len t 36 stringLabels)
+    ∃ f log m q, Trip encoder (Both src len pos.toNat q.toNat) f (rowAt (textWorld l mem saved 0 id 0) pos i src len t 36 stringLabels)
         (rowAt (textWorld v m saved 0 (id+1) 0) q i src len t 80 Resume.scanLabels) log ∧
       Piece mem m pos.toNat q.toNat row log ∧ (id+1).toNat = id.toNat+1 ∧
       q.toNat+16 ≤ v.1*65536 ∧ l.1 ≤ v.1 ∧ v.1 ≤ 65536 ∧
@@ -161,7 +171,6 @@ theorem emitRow (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t : Ta
     have ⟨copy,_,preserved,stores,law⟩ := completeRow (textWorld v n saved 0 (id+1) 0) p q i src len t
       a index id.toNat fuel pos.toNat more tag textual size orig header.1 before
       (by omega : q.toNat+1+len.toNat < v.1*65536) limit
-    have path := chain (chain (chain (chain test reserved) firstPath) secondPath) copy
     have one : (1 : Word).toNat = 1 := rfl
     have endPos : (q+1+len).toNat = q.toNat+1+len.toNat := by
       simp only [BitVec.toNat_add,one]
@@ -174,7 +183,13 @@ theorem emitRow (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t : Ta
       simp only [Piece,diff]
       refine ⟨suffix,preserved,stores⟩
     have slack : (q+1+len).toNat+16 ≤ v.1*65536 := by omega
-    refine ⟨_,_,_,_,path,combine header piece,Nat.mod_eq_of_lt next,slack,mono,ceiling,law⟩
+    have right := secondPiece.1.1
+    refine ⟨_,_,_,_,link (link (link (link (reframe test ?_) (plain reserved)) (reframe firstPath ?_))
+      (reframe secondPath ?_)) (reframe copy ?_),combine header piece,Nat.mod_eq_of_lt next,slack,mono,ceiling,law⟩
+    · refine fun arena n h => ?_; refine h.1
+    · refine fun arena n h => ?_; have ⟨lo,upper⟩ := h.2; refine ⟨lo,by omega⟩
+    · refine fun arena n h => ?_; have ⟨lo,upper⟩ := h.2; refine ⟨by omega,by omega⟩
+    · refine fun arena n h => ?_; have ⟨lo,upper⟩ := h.2; refine ⟨h.1,by omega,by omega⟩
 
 def valueAt (s : State) (pos i p src len : Word) (t : Tail) (pc : Nat) (st : List Val := []) :=
   atPC s pos i (p,4,len,src,t.2.2.2.2) pc (⟨297,0,0⟩ :: arms.drop 6) st
@@ -216,7 +231,7 @@ theorem refPrefix (l : Layout) (mem : Mem) (saved id sp pos i p src len : Word) 
       (keepDigits pre base tab) (by omega) (by omega) (by omega : (pos+2).toNat+8 < l.1*65536) max
     simp only [eq] at piece
     simp only [hexBinding] at path ⊢
-    refine ⟨_,_,_,_,chain enter path,combine pre piece,by omega⟩
+    refine ⟨_,_,_,_,chain enter path.1,combine pre piece,by omega⟩
 
 theorem refEnd (s : State) (pos q i p src len : Word) (t : Tail)
     (room : q.toNat+1 < s.pages*65536) (max : s.pages ≤ 65536) :

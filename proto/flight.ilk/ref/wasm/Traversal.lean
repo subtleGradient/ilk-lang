@@ -91,7 +91,17 @@ theorem shortStrings (a : Row) (mx : Nat) (short : mx < 1024) : StringRule a mx 
   have bound := ok.2.2.2.2 _ more str.1
   refine False.elim (Nat.not_le_of_gt short (Nat.le_trans long bound))
 
-theorem firstPass (a : Row) (mx : Nat) (strings : StringRule a mx) : ScanRule a mx :=
+theorem longStrings (a : Row) (mx : Nat) : StringRule a mx := by
+  refine fun l mem saved pos i t pre addr ok data more str acc here fit _ => ?_
+  have ⟨v,f,log,out,q,u,body,post⟩ := stringBody l a mx mem saved pos i t pre ok data more str acc here fit
+  have low := acc.1
+  have endAt := post.2.2.2.2.2.1
+  simp only [encoder,Resume.binding] at body
+  refine ⟨v,f,log,out,q,u,⟨body.1,?_⟩,post⟩
+  refine fun n enough => ?_
+  refine body.2 a n ⟨rfl,by omega,by omega⟩
+
+theorem firstPass (a : Row) (mx : Nat) : ScanRule a mx :=
   fun l mem saved pos i t pre baseEq ok data more valid acc here fit =>
   let id := byte (prior a i.toNat)
   let s := textWorld l mem saved 0 id 0
@@ -134,39 +144,41 @@ theorem firstPass (a : Row) (mx : Nat) (strings : StringRule a mx) : ScanRule a 
       have body : StringLeg l a mx mem saved pos i t pre := by
         cases Nat.lt_or_ge (Flight.fieldA a i.toNat) 1024 with
         | inl short => refine shortScan l a mx mem saved pos i t pre ok data more (valid str) acc here short
-        | inr long => refine strings l mem saved pos i t pre baseEq ok data more (valid str) acc here fit long
+        | inr long => refine longStrings a mx l mem saved pos i t pre baseEq ok data more (valid str) acc here fit long
       have ⟨v,f,log,out,q,u,path,post⟩ := body
       refine ⟨v,_,log,out,q,u,nodeLeg (nodeJoin enter fields) span path,post⟩
 
--- The post-reservation layout, with the old buffer and node unchanged.
-def reservedLayout (l : Layout) (a : Row) (m : Mem) (pos i : Word) :=
-  resizeTo l (pos.toNat+need (byte (Flight.tagOf a i.toNat)) (field m i)+120)
-
+-- PC 188 has the marked stack and any separator already buffered. The
+-- remaining rule must account for all stores up to the next node or cut.
 def DispatchRule (a : Row) (mx : Nat) := ∀ (l : Layout) (m : Mem) (saved pos i : Word) (t : Tail)
-    (pre : Row) (st : Frames), (base l).toNat = alignedBase a → ∀ (_ok : Arena l a mx) (_buf : Buffer l a m pos pre st)
-    (_more : i.toNat < Flight.nodeCount a) (_node : WalkNode a i.toNat) (_keys : KeyWidths a mx)
-    (_depthOk : opens a i.toNat = true → st.length < 64)
-    (_here : pos.toNat+1 ≤ l.1*65536) (_fit : pos.toNat+6*mx+120 ≤ 2^32),
-    ∃ v f log o q u, Leg nestedCode a (pre ++ segment a i.toNat st).length f
-      (atPC (world (atIndex (reservedLayout l a m pos i) a i.toNat) m saved (level st)) pos (i+1)
-        (ptr i,byte (Flight.tagOf a i.toNat),field m i,t.2.2.2) 154)
-      (nextHead (atIndex v a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (bypassCut a i.toNat)) log ∧
-      Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ segment a i.toNat st) (advance a i.toNat st) ∧
-      q.toNat+1 ≤ v.1*65536
+    (pre : Row) (st : Frames), (base l).toNat = alignedBase a → Arena l a mx →
+    Buffer l a m pos (pre ++ comma (isKey a i.toNat) st) (marked (isKey a i.toNat) st) →
+    i.toNat < Flight.nodeCount a → WalkNode a i.toNat → KeyWidths a mx →
+    (opens a i.toNat = true → st.length < 64) →
+    pos.toNat+need (byte (Flight.tagOf a i.toNat)) (field m i)+119 ≤ l.1*65536 →
+    ∃ f log o q u, Leg nestedCode a (pre ++ segment a i.toNat st).length f
+      (atPC (world (atIndex l a i.toNat) m saved (level (marked (isKey a i.toNat) st))) pos (i+1)
+        (stringLocals (ptr i) (byte (Flight.tagOf a i.toNat)) (field m i) t) 188)
+      (nextHead (atIndex l a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (bypassCut a i.toNat)) log ∧
+      Buffer l a o q (pre ++ segment a i.toNat st) (advance a i.toNat st) ∧ q.toNat+1 ≤ l.1*65536
+
+theorem commaBound (a : Row) (j : Nat) (st : Frames) : (comma (isKey a j) st).length ≤ (segment a j st).length := by
+  cases h : isKey a j <;> simp only [segment,h,ite_true,Bool.false_eq_true,ite_false,List.length_append] <;> omega
 
 theorem secondPass (a : Row) (mx : Nat) (dispatch : DispatchRule a mx) : ModelRule a mx := by
   refine fun l m saved pos i t pre st baseEq ok buf more node keys depthOk here fit => ?_
-  have count := ok.2.1
+  have ⟨v,k,ws,b,p,d,enter,good,same,after,room⟩ := enterNode l a mx m saved pos i t pre st ok buf more node keys here fit
+  have ⟨f,log,o,q,u,path,post⟩ := dispatch v b saved p i d pre st (Eq.trans (congrArg BitVec.toNat same) baseEq)
+    good after more node keys depthOk room
+  refine ⟨v,_,_,o,q,u,⟨chain enter.1 path.1,?_⟩,good,same,post⟩
+  refine fun n enough => ?_
   have low := buf.2.1.1
-  have ⟨ptrEnd,_,kind,_⟩ := nodeFacts l a mx m i ok buf.1 more
-  have load := Flat.fetchPath rest unused (atIndex l a i.toNat) m saved pos i t (level st) _
-    (by omega : i.toNat < (total l).toNat) (by omega : (ptr i).toNat+8 ≤ l.1*65536) kind
-  have facts := reserveFacts l a mx m i ok buf.1 more node keys
-  have needBound := facts.2.2
-  have ⟨_,plan⟩ := reserveNode (atIndex l a i.toNat) m saved (level st) pos (i+1) (ptr i) _ (field m i) t
-    ok.1 facts.1 (by omega)
-  have ⟨v,f,log,o,q,u,path,post⟩ := dispatch l m saved pos i t pre st baseEq ok buf more node keys depthOk here fit
-  refine ⟨v,_,log,o,q,u,nodeLeg (nodeJoin load (nodeClean plan)) (nodeRange l a i mx ok more) path,post⟩
+  have endAt := after.2.1.1
+  have le := commaBound a i.toNat st
+  have suffixPath := path.2 n enough
+  simp only [List.length_append,same] at endAt enough
+  have prefixPath := enter.2 a n ⟨nodeRange l a i mx ok more,by omega,by omega⟩
+  refine (joinRoute (a := a) (len := n) ⟨enter.1,prefixPath⟩ ⟨path.1,suffixPath⟩).2
 
 def ModelFlow (l : Layout) (a : Row) (mx n : Nat) :=
   ∀ (m : Mem) (saved pos i : Word) (t : Tail) (pre : Row) (st : Frames),
@@ -336,7 +348,7 @@ theorem bySegments (arg : Word) (a : Row) (mx n : Nat) (ok : Flight.WellFormed a
     (fit : alignedBase a+65552 ≤ 2^32)
     (width : ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx)
     (budget : alignedBase a+(Flight.encode a).length+6*mx+120 ≤ 2^32)
-    (sr : StringRule a mx) (mr : DispatchRule a mx) : Regional checked arg a :=
+    (mr : DispatchRule a mx) : Regional checked arg a :=
   let mem := Decimal.mem
   let tab := initialTables
   let dig := initialPairs a
@@ -362,7 +374,7 @@ theorem bySegments (arg : Word) (a : Row) (mx n : Nat) (ok : Flight.WellFormed a
       startSafe a arg _ _ (eq_of_beq magic) count size (by omega) (by omega) small upload,
       k,weave _ _ _ _ _ trace ?_⟩
     simp only [moduleBinding,encoder,Resume.binding]
-    refine nextFlow _ a mx _ nodes keys ok arena rfl data (by simp only [addr]; refine budget) ?_ addr (firstPass a mx sr) (secondPass a mx mr) (k+2)
+    refine nextFlow _ a mx _ nodes keys ok arena rfl data (by simp only [addr]; refine budget) ?_ addr (firstPass a mx) (secondPass a mx mr) (k+2)
     have lower := (rounded _ fit).1
     have pages : (heapLayout a arg (n+1)).1 = pageCount (alignedBase a+65552) := by
       simp only [← addr]; refine rfl
