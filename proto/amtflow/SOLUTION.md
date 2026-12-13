@@ -264,6 +264,10 @@ has six sublight and three stationary modes on a bounded open
 domain. The frozen support proof uses differentiated velocity
 because the nine original variables lack a common first-order
 energy on anisotropic backgrounds.
+[AT36 review](AMT-ENTROPY-CURRENT-REVIEW.md) confirms the conditional
+reduction. [A moving-frame estimate](AMT-ENTROPY-DEPENDENCE.md)
+extends finite baseline dependence to differences of smooth solutions
+while they stay in the regular domain.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
