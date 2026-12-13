@@ -1,11 +1,6 @@
 namespace Quote
 open IlkLean.Wasm Lit Next Flat
 
--- Both passes carry the number of text nodes already visited in global 6.
-def textWorld (l : Layout) (mem : Mem) (saved pass id sp : Word) : State :=
-  ⟨[],[],[.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
-    .i32 saved,.i32 pass,.i32 id,.i32 sp,.i32 (base l),.i32 (cap l),.i32 (chunk l)],mem,l.1⟩
-
 theorem streamAfter (l : Layout) (mem : Mem) (saved pass id sp : Word) (goal : Nat) :
     ensured (textWorld l mem saved pass id sp) sp (cap l) goal =
       textWorld (layoutAfter l goal) mem saved pass id sp ∧
@@ -180,5 +175,156 @@ theorem emitRow (l : Layout) (mem : Mem) (saved id pos i src len : Word) (t : Ta
       refine ⟨suffix,preserved,stores⟩
     have slack : (q+1+len).toNat+16 ≤ v.1*65536 := by omega
     refine ⟨_,_,_,_,path,combine header piece,Nat.mod_eq_of_lt next,slack,mono,ceiling,law⟩
+
+def valueAt (s : State) (pos i p src len : Word) (t : Tail) (pc : Nat) (st : List Val := []) :=
+  atPC s pos i (p,4,len,src,t.2.2.2.2) pc (⟨297,0,0⟩ :: arms.drop 6) st
+def classified (s : State) (pos i p src len : Word) (t : Tail) :=
+  result (atPC s pos i (p,4,len,src,t.2.2.2.2) 261 (arms.drop 6)) true
+
+theorem refPrefix (l : Layout) (mem : Mem) (saved id sp pos i p src len : Word) (t : Tail)
+    (next : id.toNat+1 < 2^32) (tab : tables mem) (base : 512 ≤ pos.toNat)
+    (room : pos.toNat+10 < l.1*65536) (max : l.1 ≤ 65536) :
+    ∃ f log m q, Steps encoder f (classified (textWorld l mem saved 1 id sp) pos i p src len t)
+        (valueAt (textWorld l m saved 1 (id+1) sp) pos i p src len t 274 [.i32 q]) log ∧
+      Piece mem m pos.toNat q.toNat (IlkLean.Linux.ascii "\"$" ++ Flight.hex (id.toNat+1)) log ∧
+      q.toNat ≤ pos.toNat+10 :=
+  let s := textWorld l mem saved 1 (id+1) sp
+  let u := put s pos 2 9250
+  let caller := valueAt u pos i p src len t 274
+  by
+    have a : Steps formatter 7 (classified (textWorld l mem saved 1 id sp) pos i p src len t)
+        (valueAt s pos i p src len t 268 [.i32 9250,.i32 pos]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have b : step formatter (valueAt s pos i p src len t 268 [.i32 9250,.i32 pos]) =
+        if inBounds s pos.toNat 2 then Outcome.next (valueAt u pos i p src len t 269) [⟨pos.toNat,2⟩]
+        else .trap "out of bounds store" := rfl
+    have fit : inBounds s pos.toNat 2 = true := decide_eq_true (by omega : pos.toNat+2 ≤ l.1*65536)
+    have c : Steps formatter 5 (valueAt u pos i p src len t 269) (hs caller (pos+2) (id+1) 0 0) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have enter := chain (chain a (single (Eq.trans b (ite_eq_left fit)))) c
+    have two : (2 : Word).toNat = 2 := rfl
+    have add : (pos+2).toNat = pos.toNat+2 := by simp only [BitVec.toNat_add,two]; omega
+    have pre : Piece mem caller.mem pos.toNat (pos+2).toNat (IlkLean.Linux.ascii "\"$") [⟨pos.toNat,2⟩] := by
+      simp only [add]
+      refine pairPiece _ _ 9250 34 36 rfl rfl
+    have eq : (id+1).toNat = id.toNat+1 := Nat.mod_eq_of_lt next
+    have ⟨_,_,_,_,path,piece,hi⟩ := formatHex caller (pos+2) (id+1) (List.cons_ne_nil _ _)
+      (keepDigits pre base tab) (by omega) (by omega) (by omega : (pos+2).toNat+8 < l.1*65536) max
+    simp only [eq] at piece
+    simp only [hexBinding] at path ⊢
+    refine ⟨_,_,_,_,chain enter path,combine pre piece,by omega⟩
+
+theorem refEnd (s : State) (pos q i p src len : Word) (t : Tail)
+    (room : q.toNat+1 < s.pages*65536) (max : s.pages ≤ 65536) :
+    Steps encoder 10 (valueAt s pos i p src len t 274 [.i32 q])
+      (atPC (put s q 1 34) (q+1) i (p,4,len,src,t.2.2.2.2) 348 outer) [⟨q.toNat,1⟩] ∧
+    Piece s.mem (put s q 1 34).mem q.toNat (q+1).toNat (IlkLean.Linux.ascii "\"") [⟨q.toNat,1⟩] := by
+  have a : Steps formatter 3 (valueAt s pos i p src len t 274 [.i32 q])
+      (valueAt s q i p src len t 277 [.i32 34,.i32 q]) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have b : step formatter (valueAt s q i p src len t 277 [.i32 34,.i32 q]) =
+      if inBounds s q.toNat 1 then Outcome.next (valueAt (put s q 1 34) q i p src len t 278) [⟨q.toNat,1⟩]
+      else .trap "out of bounds store" := rfl
+  have c : Steps formatter 6 (valueAt (put s q 1 34) q i p src len t 278)
+      (atPC (put s q 1 34) (q+1) i (p,4,len,src,t.2.2.2.2) 348 outer) := by
+    refine quiet _ _ _ _ ?_
+    refine fun f log => ?_
+    refine rfl
+  have one : (1 : Word).toNat = 1 := rfl
+  have add : (q+1).toNat = q.toNat+1 := by simp only [BitVec.toNat_add,one]; omega
+  have fit : inBounds s q.toNat 1 = true := decide_eq_true (Nat.le_of_lt room)
+  simp only [hexBinding]
+  refine ⟨chain a (chain (single (Eq.trans b (ite_eq_left fit))) c),?_⟩
+  simp only [Piece,add,Nat.add_sub_cancel_left]
+  refine ⟨singleton 34 (writtenAt s.mem q.toNat 1 34 0 (by decide)),storeFrame _ _ _ _,oneStore _ _⟩
+
+theorem referenceLaw (a : Row) (index id : Nat) (tag : Flight.tagOf a index = Flight.tString)
+    (textual : Flight.isTextRow (Flight.strOf a index) = true) :
+    Flight.scalar a index id =
+      (IlkLean.Linux.ascii "\"$" ++ Flight.hex (id+1) ++ IlkLean.Linux.ascii "\"",id+1) := by
+  simp only [Flight.scalar,tag,textual]
+  refine rfl
+
+def Reference (start : State) (l : Layout) (mem : Mem) (saved id sp pos i p len : Word)
+    (t : Tail) (a : Row) (index : Nat) :=
+  let value := Flight.scalar a index id.toNat
+  ∃ f log m q, Steps encoder f start
+      (atPC (textWorld l m saved 1 (id+1) sp) q i (p,4,len,source l mem p,t.2.2.2.2) 348 outer) log ∧
+    Piece mem m pos.toNat q.toNat value.1 log ∧ (id+1).toNat = value.2 ∧ q.toNat ≤ pos.toNat+11
+
+-- PC 253 follows separator handling. No depth assumption is needed here.
+theorem emitReference (l : Layout) (mem : Mem) (saved id sp pos i p len : Word) (t : Tail)
+    (a : Row) (index : Nat) (tag : Flight.tagOf a index = Flight.tString)
+    (valid : Flight.wtf8Ok (Flight.strOf a index) = true)
+    (textual : Flight.isTextRow (Flight.strOf a index) = true)
+    (size : len.toNat = (Flight.strOf a index).length) (small : len.toNat < 2^31)
+    (node : p.toNat+12 ≤ l.1*65536) (input : (source l mem p).toNat+len.toNat ≤ l.1*65536)
+    (read : holds mem (source l mem p).toNat (Flight.strOf a index))
+    (next : id.toNat+1 < 2^32) (tab : tables mem) (base : 512 ≤ pos.toNat)
+    (room : pos.toNat+11 < l.1*65536) (max : l.1 ≤ 65536) :
+    Reference (atPC (textWorld l mem saved 1 id sp) pos i (stringLocals p 4 len t) 253 (arms.drop 6))
+      l mem saved id sp pos i p len t a index :=
+  let src := source l mem p
+  by
+    have ⟨_,test⟩ := classifyValue l mem saved id sp pos i p len t _ valid read size node small input max
+    simp only [textual] at test
+    have ⟨_,_,m,q,pre,piece,hi⟩ := refPrefix l mem saved id sp pos i p src len t next tab base (by omega) max
+    have ⟨last,close⟩ := refEnd (textWorld l m saved 1 (id+1) sp) pos q i p src len t
+      (by omega : q.toNat+1 < l.1*65536) max
+    have one : (1 : Word).toNat = 1 := rfl
+    have endPos : (q+1).toNat ≤ pos.toNat+11 := by simp only [BitVec.toNat_add,one]; omega
+    simp only [Reference,referenceLaw a index id.toNat tag textual]
+    refine ⟨_,_,_,_,chain (chain test pre) last,combine piece close,Nat.mod_eq_of_lt next,endPos⟩
+
+theorem beforeReference {s u : State} {f : Nat} {l : Layout} {mem : Mem}
+    {saved id sp pos i p len : Word} {t : Tail} {a : Row} {index : Nat}
+    (pre : Steps encoder f s u) (run : Reference u l mem saved id sp pos i p len t a index) :
+    Reference s l mem saved id sp pos i p len t a index := by
+  have ⟨_,_,_,_,path,post⟩ := run
+  refine ⟨_,_,_,_,chain pre path,post⟩
+
+theorem reserveReference (l : Layout) (mem : Mem) (saved id pos i p len : Word) (t : Tail)
+    (a : Row) (index : Nat) (tag : Flight.tagOf a index = Flight.tString)
+    (valid : Flight.wtf8Ok (Flight.strOf a index) = true)
+    (textual : Flight.isTextRow (Flight.strOf a index) = true)
+    (size : len.toNat = (Flight.strOf a index).length)
+    (node : p.toNat+12 ≤ l.1*65536) (before : (source l mem p).toNat+len.toNat ≤ pos.toNat)
+    (read : holds mem (source l mem p).toNat (Flight.strOf a index))
+    (next : id.toNat+1 < 2^32) (tab : tables mem) (base : 512 ≤ pos.toNat)
+    (max : l.1 ≤ 65536) (cache : (cap l).toNat ≤ l.1*65536)
+    (fit : pos.toNat+len.toNat*6+120 ≤ 2^32) :
+    let v := layoutAfter l (pos.toNat+len.toNat*6+120)
+    Reference (atPC (textWorld l mem saved 1 id 0) pos i (stringLocals p 4 len t) 137)
+      v mem saved id 0 pos i p len t a index ∧
+    pos.toNat+len.toNat*6+120 ≤ v.1*65536 ∧ l.1 ≤ v.1 ∧ v.1 ≤ 65536 :=
+  let goal := pos.toNat+len.toNat*6+120
+  let v := layoutAfter l goal
+  by
+    have plan := stringReserve rest unused (textWorld l mem saved 1 id 0) pos (cap l) 0 i p 4 len t
+      (Or.inl rfl) max cache fit
+    have eq := streamAfter l mem saved 1 id 0 (pos.toNat+len.toNat*6+120)
+    simp only [eq.1] at plan
+    have room : goal ≤ v.1*65536 := plan.2.1
+    have mono : l.1 ≤ v.1 := plan.2.2.1
+    have bound : v.1 ≤ 65536 := plan.2.2.2.1
+    have space : pos.toNat+len.toNat*6+120 ≤ v.1*65536 := room
+    have same : source v mem p = source l mem p := by
+      have tot : total v = total l := eq.2
+      simp only [source,tot]
+    have input : (source v mem p).toNat+len.toNat ≤ v.1*65536 := by simp only [same]; omega
+    have bytes : holds mem (source v mem p).toNat (Flight.strOf a index) := by
+      simp only [same]
+      refine read
+    have run := emitReference v mem saved id 0 pos i p len t a index tag valid textual
+      size (by omega) (Nat.le_trans node (Nat.mul_le_mul_right 65536 mono)) input bytes next tab base
+      (Nat.lt_of_lt_of_le (by omega : pos.toNat+11 < pos.toNat+len.toNat*6+120) space) bound
+    have from154 := beforeReference (selectString v mem saved id pos i p len t) run
+    refine ⟨beforeReference plan.1 from154,space,mono,bound⟩
 
 end Quote
