@@ -1034,6 +1034,12 @@ the single fixed seed and the finite-window qualification.
 [Static phase test](AMT-NULL-PHASE-STATIC.md) excludes
 a stationary remnant in the regular domain by varying
 only the unbroken clock difference and gauge potentials.
+[Static phase review](AMT-NULL-PHASE-STATIC-REVIEW.md)
+confirms the exclusion and extends finite-work control
+on the stationary slice through `a=1/2`.
+[Rigid phase drift](AMT-NULL-PHASE-DRIFT.md) bounds weak
+translation below and above sound with explicit velocity
+gaps near sound and light.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

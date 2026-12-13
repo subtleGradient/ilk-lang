@@ -1161,6 +1161,12 @@ using the bounded interaction and directional stress.
 [AT204 review](../proto/amtflow/AMT-NULL-PHASE-FLUX-REVIEW.md)
 confirms the single-seed metric response.
 
+[AT206](../proto/amtflow/AMT-NULL-PHASE-DRIFT.md) tests
+velocity gaps. Check whether the supersonic reduction
+admits incoming-free tails using the actual gauge source.
+[AT205 review](../proto/amtflow/AMT-NULL-PHASE-STATIC-REVIEW.md)
+confirms the static exclusion.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
