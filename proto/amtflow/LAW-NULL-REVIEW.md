@@ -21,3 +21,14 @@ Require the physical reduced symbol, not positivity on a gauge direction.
   construction for arbitrary field values, or identify the obstruction.
 * Constructed analytic and rational controls only. No admission from
   samples, no claim that Maxwell focusing prepares arbitrary strain.
+
+## Extension freeze · uniaxial challenge
+
+After the initial three exact groups, test the stronger condition
+`G f″ ≥ 2 k₀(f′)²` when the neighbourhood includes uniaxial strain
+parallel to propagation. Compare the uniaxial shape energy to its
+quadratic Taylor coefficient independently and construct a threshold
+case satisfying the isotropic mixed bound strictly but failing the
+uniaxial bound. Use both signs, both masses, rational cube stretches
+and a locally affine-plus-quadratic response. This is a new necessary
+test, not an assertion of sufficiency for any direction set.
