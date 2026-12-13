@@ -122,9 +122,11 @@ arbitrary disturbances.
 [The source audit](AMT-ORTHOGONAL-SOURCE.md) finds that gradient
 orthogonality is required for the regular radius conversion but is
 not proven to propagate. Without imposing it, [a planar jet test](AMT-PLANAR-RATES.md)
-finds that equal scale derivatives through order three suffice on
-compatible open disks; order two suffices with nonzero initial wedge.
-Exact agreement still needs a separate stability test.
+and [independent review](AMT-PLANAR-RATES-REVIEW.md) find that equal
+scale derivatives through order three suffice on compatible open
+disks; order two suffices with nonzero initial wedge. [A stability
+test](AMT-RATE-STABILITY.md) finds that no finite number of derivatives
+gives a uniform Lipschitz prediction bound near rest on this class.
 
 [A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
 local recovery of signed rotational velocity from the wedge alone,

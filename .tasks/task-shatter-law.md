@@ -185,6 +185,10 @@ fourth-order compatibility; [the source audit](../proto/amtflow/AMT-ORTHOGONAL-S
 does not establish propagation. [AT15](../proto/amtflow/AMT-PLANAR-RATES.md)
 tests how much local scale data suffice on the velocity-only branch.
 
+[AT15 review](../proto/amtflow/AMT-PLANAR-RATES-REVIEW.md) confirms
+the sharp exact-data orders. [AT16](../proto/amtflow/AMT-RATE-STABILITY.md)
+separates exact prediction from stable prediction near rest.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
