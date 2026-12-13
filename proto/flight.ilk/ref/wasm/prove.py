@@ -80,7 +80,7 @@ def candidate(module, index, symbol):
                 text = ".i64ExtendI32 false"
             elif name == "eqz":
                 text = ".iEqz .w32"
-            elif name in ("ctz", "popcnt"):
+            elif name in ("ctz", "clz", "popcnt"):
                 text = f".iUn .w32 .{name}"
             else:
                 group = "iRel" if name in ("eq", "ne", "lt_u", "gt_u", "ge_u", "ge_s") else "iBin"
@@ -115,6 +115,7 @@ def callers(module):
             "out": function(module, 2, (), ("i32",), ()),
             "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
             "next": function(module, 5, (), ("i32",), ("i32",) * 8),
+            "hex": function(module, 7, ("i32",)*2, ("i32",), ("i32",)),
             "textrow": function(module, 8, ("i32",) * 2, ("i32",), ("i32",) * 4 + ("v128", "i32")),
             "quote": function(module, 9, ("i32",) * 4, ("i32",), ("i32",) * 4 + ("v128", "i32"))}
 
@@ -396,6 +397,7 @@ def quote_controls(original, quoting, subset):
          "([34] ++ List.replicate 15 65 ++ [34,34])"),
         ("surrogate", "(i32.ge_u (i32.load8_u offset=1 (local.get $src)) (i32.const 0xa0))",
          "0xa0", "0xa1", "check [237,160,128] false [(0,2),(1,1),(2,2),(4,1)] 140 [34,237,160,128,34]"),
+        ("hexBoundary", "(i32.sub (i32.const 35) (i32.clz (local.get $v)))", "35", "34", "boundary 513 511"),
         ("threshold", "(i32.lt_u (local.get $len) (i32.const 1024))", "1024", "1025", "atThreshold 0"),
     ]
     results = []
@@ -404,7 +406,7 @@ def quote_controls(original, quoting, subset):
             raise ValueError(old)
         data = wat(source.replace(old, old.replace(a, b)))
         off, = (i for i, (x, y) in enumerate(zip(original, data, strict=True)) if x != y)
-        target = "textrow" if name == "threshold" else "quote"
+        target = {"threshold": "textrow", "hexBoundary": "hex"}.get(name, "quote")
         start, code = callers(data)[target]
         if not start <= off < start + len(code):
             raise ValueError(f"expected one changed byte in {target}")
@@ -419,6 +421,10 @@ def quote_controls(original, quoting, subset):
         if target == "textrow":
             src = ("import IlkLean.Wasm\n" + f"def textrowBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
                    + (HERE / "Text.lean").read_text().split("theorem threshold")[0]
+                   + f"theorem changed : {observation} = true := by decide +kernel\n")
+        if target == "hex":
+            src = ("import IlkLean.Wasm\n" + f"def hexBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
+                   + (HERE / "Hex.lean").read_text().split("theorem hexBoundary")[0]
                    + f"theorem changed : {observation} = true := by decide +kernel\n")
         line = src.count("\n") + 1
         src += witness + "\nend Quote\n"
@@ -483,7 +489,7 @@ def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
-             HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean",
+             HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -526,7 +532,7 @@ def main():
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
-                          "Text.lean", "Classify.lean", "Row.lean"))
+                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
@@ -549,7 +555,7 @@ def main():
                     audited += flat_names
                 if data == module:
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
-                    src += candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
+                    src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
                     audited += quote_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
@@ -617,7 +623,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz, surrogate and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":

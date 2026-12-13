@@ -58,9 +58,10 @@ theorem splitED : check (List.replicate 15 65 ++ [237,191,191]) false
     [(0,2),(1,16),(16,4),(19,1),(20,1),(21,1),(22,1)] 240 = true := by decide +kernel
 
 def unused : Func := ⟨[],[],[],[]⟩
+def hexFn : Func := ⟨[.i32,.i32],[.i32],[.i32],(decodeBody hexBytes).getD []⟩
 def text : Func :=
   ⟨[.i32,.i32],[.i32],[.i32,.i32,.i32,.i32,.v128,.i32],(decodeBody textrowBytes).getD []⟩
-def rest : Module := ⟨[],[unused,text,fn],65536⟩
+def rest : Module := ⟨[],[hexFn,text,fn],65536⟩
 def encoder := Resume.actual rest unused
 
 open Flat Next
@@ -84,7 +85,7 @@ def slashes : Vec := 0x5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c
 def eds : Vec := 0xedededededededededededededededed
 
 def bodyCheck := sameBody fn.body quoteBody
-def scan := Resume.code ⟨[],[unused,text,{ fn with body := quoteBody }],65536⟩ unused
+def scan := Resume.code ⟨[],[hexFn,text,{ fn with body := quoteBody }],65536⟩ unused
 
 theorem scanBinding : encoder = scan := by
   have h : fn.body = quoteBody := (bodyCheck.get (by decide +kernel)).down
