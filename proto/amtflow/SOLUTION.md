@@ -204,7 +204,7 @@ Independent audits confirm the [dilution estimate](AST-CUBIC-DILUTE-REVIEW.md) a
 
 [Independent jump review](AST-CUBIC-SHOCK-REVIEW.md) confirms the heat cost for fixed traces and resolves the doubly degenerate case. [A proposed planar weak evolution](AST-CUBIC-BV.md) uses conserved stress, advected memory and nonnegative shock heating. [Independent review](AST-CUBIC-BV-REVIEW.md) upheld the small-variation existence argument for fixed finite horizons, clarifying that shock–shock interactions must be included. It does not establish general weak uniqueness or 3D continuation.
 
-[A narrow axial pulse](AST-CUBIC-THROUGH.md) puts the proposed weak and smooth solutions on the same data. The relative energy argument gives agreement while smooth, and characteristic crossing occurs before the proposed weak existence horizon. This is a provisional planar continuation result, not a 3D solver or evidence of natural matter formation.
+[A narrow axial pulse](AST-CUBIC-THROUGH.md) puts the proposed weak and smooth solutions on the same data. [Independent review](AST-CUBIC-THROUGH-REVIEW.md) confirms agreement while smooth and existence of a weak solution beyond the classical endpoint at fixed relaxation time. This does not establish uniqueness after breakdown, 3D continuation or natural matter formation.
 
 [The clock comparison](AST-FREQUENCY.md) leaves one conditional interpretation of the proposed frequency increase. A carrier with spatially uniform rest phase oscillates γ times faster at a fixed lab detector after a boost. The moving center completes only `1/γ` as many cycles per lab second. The first rate can track energy without spinning anything up. The rest energy–frequency relation is an input.
 
