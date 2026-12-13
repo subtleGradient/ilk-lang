@@ -958,6 +958,10 @@ fastest scale and its dependence on the preparation.
 [Nonlinear tilt growth](AMT-NULL-TILT-GROWTH.md) tests
 departure to a fixed small load over logarithmic time
 on the prepared periodic profile.
+[Growth review](AMT-NULL-TILT-GROWTH-REVIEW.md) checks
+the logarithmic interval. [Compact tilt packet](AMT-NULL-TILT-PACKET.md)
+tests frequency selection by a fixed smooth localized
+seed with no carrier wave.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

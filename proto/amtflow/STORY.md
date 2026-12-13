@@ -419,6 +419,20 @@ cannot start the two-form. Test a reciprocal source whose
 variation leaves the checked highest derivatives intact;
 count any extra independent gradients explicitly.
 
+## From emission to a prepared instability · 2026-12-13
+
+The [three-gradient exchange](AMT-NULL-PUMP.md) gives
+mechanical onset without changing the principal cone.
+[Small localized data scatter](AMT-NULL-PUMP-DECAY.md);
+the [radiated energy](AMT-NULL-ESCAPE.md) is not a
+survivor. A [relative tilt](AMT-NULL-TILT.md) on a
+broad patch instead creates a growing band. Its preferred
+scale depends on the tilt, so it cannot yet explain
+reproducible particle properties. Remove planted spatial
+tilt and prescribed frequencies before asking what the
+instability leaves behind. The extra clocks, modified
+Gauss law and changed metric charge remain explicit costs.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
