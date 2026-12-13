@@ -13,4 +13,6 @@
 
 **Starting from rest?** [PP 425–435](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L425-L435) defines dynamic density from motion in a shear-free baseline. At rest this weight vanishes. The [v6.1 Eq. 46 theorem](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1609-L1627) constrains weighted acceleration given continuity, conservation and the stress partitions. [Trace those premises](../FRONT-MOMENTUM.md) before using it to assign the first acceleration.
 
+**Which signs advance the transverse sample?** [PP §13.1](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873) uses *raised* divergence but *lower* cyclic closure. [Raising reverses only mixed entries](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L701). Compare the [two sign conventions](../TENSOR-INDUCTION.md) before using a wave-speed check: reversing both first-order signs leaves the second derivative unchanged. [Our indexed control](../../report/cm-front3/STEP.md) tests one ordered plane separately.
+
 Next: [rotation](rotation.md) · [buoyancy](attraction.md) · [which clock?](observer.md) · [Lean reading checklist](lean.md)

@@ -1,0 +1,28 @@
+# What can we advance from tensor samples?
+
+[Phone replay](https://tosh.tailb4944b.ts.net/amtflow/amt-transverse.html) · [Offline](amt-transverse.html) · [Tensor coordinates](TENSOR.md) · [Frozen checks](../../../../.tasks/task-tensor-step.md)
+
+[PP §§4–5](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435) applies spacetime conservation to stress. With weak loading on a flat background the divergence reduces to partial derivatives. [§13.1](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873) treats defect-free transverse waves separately: the spatial momentum equations of the skew sector and cyclic closure together propagate the skew entries. Separate skew conservation is a stronger premise than conservation of the sum.
+
+## Which derivatives are fixed?
+
+Given the same past and spatial neighbors, the [stencil probe](../../shatter/amt_step_check.py) varies the ten coordinates of one future sample. Around `q=1−2⁻¹⁰, S^0i=0`, the weak temporal stress row divided by `Pc` responds to `−δq` and `δS^0i−δA₀ᵢ`. Both hosts gave rank 4. Counting the three temporal cycles adds three spatial skew rates (rank 7). Counting separate skew divergence would give rank 10. The last two counts stack algebraic coefficient rows, not proof that the equations jointly apply to a mixed front. At `q=1` there is no unrestricted frame variation. The [Lean v6.1 structure](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1194-L1207) takes conservation as input.
+
+For `q=1−2⁻ⁿ`, n=10,20,30, the probe constructs unequal future tensors with matching temporal stress rows: their divergence residuals differ by at most `3.18e−17`. Equal residuals do not imply vanishing residuals or two physical solutions. [§12](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1770-L1786) also couples the connection to derivatives outside the flat approximation. No boundary law follows from the local test.
+
+[Weak incompatibility](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L371-L380) is second order. The [exact coefficient check](../../shatter/amt_inc_check.py) on cake recovered all nine spatial second-time derivatives of an unrestricted lower matrix from their pure temporal contribution `Y=(I tr B−Bᵀ)/4`, `B=∂₀²Uᵢⱼ`. The seven slots with a time index are invisible to this coefficient. Do not add that rank to the first-order count. [Next test](../../../../.tasks/task-tensor-mixed.md): include mixed and spatial terms and the compatibility domain.
+
+## What ran
+
+For `e=A₀ᵢ`, `b=(A₂₃,A₃₁,A₁₂)` and time coordinate `ct`, the [indexed implementation](../../shatter/amt_transverse.py) uses `e′=−curl b`, `b′=curl e`. We used the explicit index equations because they specify which index is raised and differentiated. The [printed field-pair reading](../../sources/TENSOR-INDUCTION.md) reverses both signs; the intended orientation remains open. [Lean v6.1](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L4694-L4712) assumes the second-order equality. The ordered `012` test with `∂₁A₀₂=1` gave cyclic residual 0 for the indexed update, −2 with both signs reversed.
+
+Our [manufactured wave](../../shatter/amt_transverse_check.py) supplies normalized tensor data, not an intact-medium launch. Periodic unit cube, centered differences, symmetric split, `Δct=Δx/2`, end `ct=1/8`. On tosh and cake maximum component errors were 0.03889, 0.009880 and 0.002471 at 16³, 32³ and 64³. Orders 1.977 and 1.999. Exact rest; divergence drift below `9.60e−14`, reversal error below `1.78e−15`. The 65-frame display runs the 32³ control farther, to `ct=1`, and quantizes only the image. The first export failed on noncontiguous slices; explicit byte ordering fixed it. Served SHA-256 `0557eaf903fe159869db8782e1b384b538727847fa555d8638eb26eff75edf58`, initial frame verified in Chromium.
+
+Reproduce on a remote host, preprint blob `03763aebdefad695680bbf4619936bdbfe4d0572`:
+
+```sh
+nice -n 10 ilk-python proto/amtflow/shatter/amt_step_check.py
+nice -n 10 ilk-python proto/amtflow/shatter/amt_inc_check.py
+nice -n 10 ilk-python proto/amtflow/shatter/amt_transverse_check.py
+nice -n 10 ilk-python proto/amtflow/shatter/amt_transverse_view.py new-transverse.html
+```
