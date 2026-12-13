@@ -69,6 +69,10 @@ Tom asked us to abort work that omits relativistic effects. The [source audit](R
 
 The [retrospective](COMPRESSIBILITY-RETRO.md) found that gap I4 and the physical model label were recorded together before implementation. The solver did what the plan asked. Our mistake was allowing the provenance of a viscosity or shear term to stand for fidelity of the whole model. A source gap must be able to stop the queue and change the wording of a report, not just appear in a table.
 
+## Can the pattern outrun its constituents? · 2026-12-12
+
+We separated three hypotheses: the same material moves, new parcels replace old ones, or only a radiation pulse passes. For the proposed law with retained heat, [parcel displacement](AST-REMODEL.md) and [energy along moving tracks](AST-RADIATION-REVIEW.md) now face different conditional exclusions. Stop investing in seed searches for those excluded states. One consequential assumption is that heat travels with the labels. Any proposed transport beyond that must carry its own momentum, respect the physical signal cone and explain the entropy budget.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
