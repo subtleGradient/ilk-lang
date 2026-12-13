@@ -1233,6 +1233,14 @@ whether longitudinal degeneracy suffices obliquely.
 confirms the loaded obstruction. [AT218](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL.md)
 tests electric dependence. Broaden to all isotropic
 effort vectors, including magnetic dependence.
+
+[AT219](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR.md)
+tests general affine coupling. Change to canonical
+electric and magnetic fluxes to test quadratic K
+completion in both polarizations without choosing a
+preferred duality angle.
+[AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
+checks the complex-frequency support test.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 

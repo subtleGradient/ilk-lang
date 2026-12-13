@@ -1094,6 +1094,11 @@ electric sector.
 confirms equal shifts are necessary. [Oblique dual test](AMT-NULL-DERIVATIVE-DUAL.md)
 tests the apparent freedom to vary the shift with
 electric displacement.
+[Oblique review](AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
+confirms loss of physical signal support.
+[Affine vector test](AMT-NULL-DERIVATIVE-VECTOR.md)
+extends the obstruction to arbitrary local effort
+vectors multiplying `dY∧dφ` in the dual action.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
