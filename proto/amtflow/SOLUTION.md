@@ -616,6 +616,10 @@ enforces slip perpendicular to vorticity, but the quadratic
 actions tested admit nonreal front frequencies at arbitrarily
 weak fields. The spatial-only rotation cost also gives a
 superluminal mode.
+[Action review](AMT-WEDGE-ACTION-REVIEW.md) confirms the
+quadratic failures. [The scaled pencil](AMT-WEDGE-PENCIL.md)
+retains the nonreal mode under smooth constitutive changes
+with the stated isotropic cold block and regular recoil.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
