@@ -14,6 +14,8 @@ For a change of frame, use [PP §10](../../../../repos/asymmetric-tensor/Asymmet
 
 **Which longitudinal speed?** [CM 152–166](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L152-L166) uses `c² = K_bulk/ρ_τ` for the bulk speed. [Nuclear Geometry 405–410](../../../../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L405-L410) uses `c² = (K_bulk + 4μ_s/3)/ρ_τ` for the P-wave. Keep each passage’s Poisson ratio with its definition. See [intact waves](../FRONT-WAVE.md).
 
+**Is the transport velocity the slip?** [PP §5](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L425-L478) carries the boost velocity into the convective flux. Lean v6.1 [`convective_deriv`](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1547-L1555) uses the three fields that also enter the [transverse part of `v_clebsch_field`](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1251-L1256). Check [the frame and the rate separately](../TENSOR-TRANSPORT.md) before using that derivative for a moving patch with zero slip.
+
 ## Preparing a moving projectile
 
 In [May §145, p. 181](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=181), the transverse round trip sets the translating cavity’s clock. Matching the longitudinal round trip to it preserves resonance and gives [longitudinal length `L₀/γ`, p. 182](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=182). See [§§106 and 145 together](../PAIR-091-146.md).

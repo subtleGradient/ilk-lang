@@ -98,8 +98,11 @@ weight the statement cannot select acceleration by division. See the
 
 **Waves.** [PP §13.1](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1849-L1874)
 retains compression in the symmetric sector. In defect-free weak-load
-vacuum, skew divergence gives `∂t V/c²=t_p div Ω`; cyclic closure gives
-`t_p ∂t Ω=−dV`. Solenoidal slip then gives the second-order wave at `c`.
+vacuum, the **printed** pair is `∂t V/c²=t_p div Ω`,
+`t_p ∂t Ω=−dV`. Using the [ordered lower entries](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L187-L203)
+in the lower cycle instead gives `t_p ∂t Ω=+dV`. The [component check](TENSOR-INDUCTION.md)
+finds the opposite momentum sign as well, with the printed divergence
+convention. Both pairs yield the second-order wave at `c` for solenoidal slip.
 Here `dV` drives a **time derivative**. `transverse_wave_propagation`
 in [L6](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L4709-L4712)
 and [modular WavesForces](../../../repos/asymmetric-tensor/AsymmetricTensor/Applications/WavesForces.lean#L72-L75)

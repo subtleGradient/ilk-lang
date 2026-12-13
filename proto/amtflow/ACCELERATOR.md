@@ -17,6 +17,8 @@ The [exact-time budget](report/cm-front3/PEAK-BUDGET.md) first passed at D2 816�
 
 Both grids passed the [direct signed comparison](report/cm-front3/PEAK-PARITY.md) against split powers at all 61 times. The smaller D6 grid streamed the transit about 2.69× faster in these single trials. At [equal 96³ resolution](report/cm-front3/GPU-ORDER6.md), D6 was slower per cell and slightly less accurate on two smooth modes at fixed time step. Keep the [separate space and time scores](report/cm-front3/PEAK-SPLIT.md): endpoint errors partly cancel.
 
+[Four fresh transverse starts](report/cm-front3/TRANSIT-HOLDOUT.md) passed at D6 96³. Use this configuration for one transit of this input family. On 2 of 244 saves the brightest sites disagreed despite peak values agreeing within 0.074%. Record signed neighborhoods before drawing conclusions about motion.
+
 [Phone replay](https://tosh.tailb4944b.ts.net/amtflow/amt-peak-space.html) · [Spatial audit](report/cm-front3/PEAK-SPACE.md). The original split recording reached 7.127× versus 3.152× in the Fourier limit at the marked event. The [brightest and highest slip-floor samples](report/cm-front3/PEAK-RESERVE.md) differ. Neither identifies a projectile.
 
 ### Starting conditions

@@ -95,7 +95,6 @@ Lean, [coverage notes](../../../repos/asymmetric-tensor/docs/equation-coverage.m
 and local source notes did not identify a clarification choosing between
 the readings. No sign correction or extension beyond the stated regime is inferred.
 
-For [the tensor wiki](wiki/tensor.md): read [the earlier one-plane check](../AMT-CHANNELS.md#c1--first-order-orientation)
-alongside [Translate state](TRANSLATE-STATE.md#L99-L106) and [Front slip](FRONT-SLIP.md#L33).
-The latter two report the printed equations; their wording “gives” should
-not be taken as an independent component derivation.
+See [the tensor wiki](wiki/tensor.md), [the earlier one-plane check](../AMT-CHANNELS.md#c1--first-order-orientation),
+[state translation](TRANSLATE-STATE.md#what-the-evolution-passages-support) and
+[first slip](FRONT-SLIP.md#could-another-passage-supply-the-velocities).
