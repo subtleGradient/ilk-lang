@@ -202,6 +202,16 @@ gradients on the perturbed slice removes both regular probes.
 distinction. [A time derivative test](AMT-OPTICAL-TANGENCY.md)
 finds that the canonical equations already fail to preserve the
 whole modulated family under the tested velocity constraints.
+[Independent review](AMT-OPTICAL-TANGENCY-REVIEW.md) confirms the
+first-rate mismatch even without a specified rotational rate.
+
+[A returned shear](AMT-SHEAR-RETURN.md) can leave a signed Maxwell
+stress when a potential motion has returned to rest. The tested
+longitudinal tensor assignment misses its linear response. With
+the signed velocity history, one decaying displacement integral
+does recover the compatible linear stress. A [nonlinear curvature
+test](AMT-MEMORY-CURVATURE.md) asks whether that reduction survives
+finite deformation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
