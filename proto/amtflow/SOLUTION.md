@@ -88,6 +88,14 @@ data with opposite scale rates. Their surrounding fields and
 histories differ. This tests local snapshot sufficiency, not
 the necessity of a new physical field.
 
+[One scale rate suffices](AMT-SCALE-RATE.md) for causal local
+prediction in that known axial polarization. The squared rotational
+velocity obeys a wave equation driven by the difference of squared
+slip and wedge entries. Its sign ambiguity never needs a square
+root. On a full compatible slice the rate can instead be reconstructed
+from circulation. This is a one-way leading-order reduction, not a
+reciprocal tensor law.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
