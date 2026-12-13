@@ -213,3 +213,31 @@ then composes these against the package laws and checks freshness and rejection 
 - Still in progress: allow cache refresh and growth during mixed traversal,
   then cover nesting, object keys, number formatting and general exported
   composition. No general encoder verdict.
+
+### Mixed streams with dynamic growth — 2026-12-13
+
+- From `2976254`, `e87cf89` adds [Flat.resizeBounds](../proto/flight.ilk/ref/wasm/Flat.lean), which
+  supplies the post-reservation domain and physical room on cache hits,
+  refreshes and successful multi-page growth. Both
+  [mixed walks](../proto/flight.ilk/ref/wasm/Mixed.lean) now recurse with
+  the actual post-reservation layout, preserving the uploaded arena, tables,
+  buffered prefix, text ID and live array stack across yields. The pass switch
+  and root opening check their own reservations. The quote lemma allows for
+  the byte spent on a comma after reserving.
+- `Quote.mixedStream` still covers every i32 chunk through terminal zero
+  against draft `Flight.encode`. The previous prepared-cache ceiling becomes
+  a Wasm32 bound: `B + E + 6*M + 14*n + 122 ≤ 2^32`, alongside
+  `B + 65552 ≤ 2^32` and `1 ≤ n`, `n+1 < 2^27`. See the
+  [domain and reservation sites](../proto/flight.ilk/impl/wasm/README.md#checked-mixed-flat-arrays)
+  for definitions and host assumptions.
+- `d93ea06`: byte 468 changes the rounding bias to 65534. At one byte
+  beyond three pages the mutant stays at three instead of growing to four
+  in both passes. Equality and two bytes over agree, as do all emitted bytes
+  and piece lengths. The driver requires a type mismatch in `Next.rounding`.
+  [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) for
+  `wasm:ede65051cdc2c112`: 383 distinct audited theorems, only `propext` and
+  `Quot.sound`, thirteen targeted Lean mutant rejections. Receipt inputs
+  match locally. No trusted-base change or general encoder verdict.
+- Still in progress: nested containers, object keys, number formatting and
+  general exported composition. The sufficient bound budgets an uncut
+  stream; inputs that fit only with early yields are outside the result.

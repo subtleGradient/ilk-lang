@@ -279,23 +279,57 @@ dollars and lone surrogates) and fixed literals leave the count alone.
 magic and exact declared size, a tag-5 root with field A equal to `n`, and
 exactly `n` scalar children as above, with bounded valid WTF-8 slices.
 Offsets may be nonzero or repeated. Require `n ≥ 1`, `n+1 < 2^27`, the
-checked tables at `[256,512)`, successful growth in `prepare`, and enough
-engine stack. Let `M` bound each string's **byte** length, `E` be the byte
+checked tables at `[256,512)`, successful required growth in `prepare` and
+`next`, and enough engine stack. Let `M` bound each string's **byte** length, `E` be the byte
 length of `Flight.encode a`, and `B = floor((65536+a.length+79)/16)*16`.
 
 ```text
 B + 65552 ≤ 2^32
-C = ceil((B + 65552)/65536)*65536 - 16
-B + E + 6*M + 14*n + 122 ≤ C
+B + E + 6*M + 14*n + 122 ≤ 2^32
 ```
 
-`C` is the prepared cache limit. Budgeting the entire output permits no
-yield until the end; the additional terms cover the sixfold string
-reservation, the existing fixed-child bound and prefix slack. This proof
-requires cache hits in `next`. A small heap alone is insufficient because
-many rows can use the same slice. Larger mixed streams needing refresh or
-growth, nested containers, keys and numbers remain outside this theorem.
-The separate literal-array proof covers `[]` and dynamic growth.
+These are Wasm32 address bounds, not preallocation requirements. Budgeting
+the entire output covers a stream with no intermediate yield, even when
+many rows use one slice. The extra terms cover the sixfold string
+reservation, the fixed-child bound and prefix slack. A smaller chunk may
+make a larger input work, but this theorem does not rely on early yields.
+The separate literal-array proof covers `[]`. Nested containers, keys and
+numbers remain outside the mixed theorem.
+
+**Capacity across calls.** [Flat.resizeBounds](../../ref/wasm/Flat.lean)
+and the checked `ensurePlan` distinguish three cases for a reservation end
+`G`: a cache hit, a cache miss within physical memory (refresh only), and
+growth to `ceil(G/65536)` pages. On a miss the cache becomes physical
+capacity minus 16. The end may equal `2^32`; it is computed in i64.
+The two inductions use the resulting layout for both continuation and
+restart. Growth preserves the arena, tables, buffered prefix, stack and
+ID. A yield restarts at `B` with the new capacity, not the prepared one.
+
+| Reservation site | `G` from the current cursor `p` |
+| --- | --- |
+| Scan text row, byte length `L` | `p + L + 48` |
+| Pass switch, `0:` | `p + 18` |
+| Array opening or fixed child | `p + 120` |
+| String child, including a reference | `p + 6*L + 120` |
+
+The string reservation precedes the optional comma. After it,
+[Quote.quoteWtf](../../ref/wasm/Loop.lean) needs only `6*L + 119` bytes
+from the new cursor and leaves at least two bytes for `]` and newline.
+Physical headroom is proved separately from the remaining Wasm32 budget.
+
+**Growth boundary control.** At byte 468 the [driver](../../ref/wasm/prove.py)
+changes the page-rounding bias from 65535 to 65534. Node starts with three
+pages and targets `G = 196608 + d`, for `d` in `0, 1, 2`, at the third
+text row or the third reference. Equality refreshes the cache without
+growing. At one byte over, the original reaches four pages while the
+mutant stays at three; at two bytes over both reach four. The reserved
+slack hides the error from output and piece-length comparisons. The
+[receipt](../../ref/results/wasm-lit.json) records `[length, pages]` after
+each `next`, including zero. The scan case also grows to five pages in
+the model after a yield. Lean rejects the changed constant at
+[Next.rounding](../../ref/wasm/Next.lean), the PC 26 step used by
+`Flat.growMany`. Isolating this step avoids counting a recursion limit
+while reducing the later shift as a rejection.
 
 **Changed-ID control.** The [driver](../../ref/wasm/prove.py) alters only
 the pass-one `$hex` argument for ID 3. Three 1024-byte text nodes share one
@@ -455,7 +489,7 @@ dollar to the input) and the non-wrapping end pointer. Its domain is:
   `512 ≤ dst` and the checked tables at `[256,512)`. There is no 1024-byte cutoff
   inside `$quote`. The caller supplies a Boolean dollar flag and a nonempty continuation
   at operand height zero.
-- `dst + 6*len + 120 ≤ pages*65536`, `pages ≤ 65536`, in natural arithmetic. This
+- `dst + 6*len + 119 ≤ pages*65536`, `pages ≤ 65536`, in natural arithmetic. This
   reservation implies `len < 2^31`; the loop maintains `src + remaining = stop`,
   `stop ≤ dst`, `remaining < 2^31` and room for `6*remaining + 2` at the moving cursor.
   The signed cutover therefore agrees with natural subtraction on every iteration.
