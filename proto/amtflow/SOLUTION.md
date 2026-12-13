@@ -498,6 +498,11 @@ slowing factor to be stationary even if beats are allowed.
 the argument. [The mean energy flux](AMT-ROTATION-CLOCK.md)
 also freezes the clock for smooth finite-energy periodic motion
 without a frequency cutoff.
+[Clock review](AMT-ROTATION-CLOCK-REVIEW.md) confirms this.
+[The spatial spectrum](AMT-ROTATION-SPECTRUM.md) then excludes
+all periodic finite-energy transverse cycles on cold stationary
+material with the stated spatial regularity. Harmonics above
+the gap cannot localize, leaving only finitely many to test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
