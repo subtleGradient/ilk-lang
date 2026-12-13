@@ -1647,6 +1647,13 @@ that material allowance, optimizing over exact shifts.
 The round control gives a sharp bound. [AT294](../proto/amtflow/AMT-DIRECTOR-LOOPS.md)
 tests the full loop criterion for arbitrary compact curvature
 and varying remaining shear, without prescribing a geometry.
+The loop supremum gives strict feasibility for compact
+curvature; no instantaneous lift evolution follows.
+
+[AT295](../proto/amtflow/AMT-BUOYANCY-LAUNCH.md)
+checks the actual pressure force in the radiating comparison
+against the depletion and buoyancy reading before using
+its dispersion result to reason about the source.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
