@@ -212,6 +212,12 @@ the signed velocity history, one decaying displacement integral
 does recover the compatible linear stress. A [nonlinear curvature
 test](AMT-MEMORY-CURVATURE.md) asks whether that reduction survives
 finite deformation.
+[Independent review](AMT-SHEAR-RETURN-REVIEW.md) verifies the
+signed return and the energy supplied by traction across the
+patch boundary. [At a symmetry center](AMT-MEMORY-CENTER.md),
+even the complete pointwise tensor history can be identical for
+opposite traction contrasts under the proposed R1 law. This does
+not settle what spatial derivatives recover.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
