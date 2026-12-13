@@ -1,7 +1,7 @@
 ---
 id: task-tensor-axial
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-transport"]
 ---
 
@@ -13,3 +13,5 @@ blocked_by: ["task-tensor-transport"]
 
 - `c21a48d` [source reading](../proto/amtflow/sources/TENSOR-AXIAL-READING.md): distinguish strain, stress, displacement and rate.
 - `cm-axial` (cake): independent exact controls at rest, with boosts, skew, reflections and invalid domains. Test whether matching resolved shear suffices to identify signed strain. Close on comparison and name the next tensor-history question.
+
+**Reviewed.** [Exact comparison](../proto/amtflow/report/cm-front3/AXIAL.md) `9194d4f`: 18 parameter rows passed, nine invalid inputs rejected. The projector gives nonnegative normal packing in every inertial frame. A deliberately matched absolute difference `16/75` hid opposite signed axial readings. This uses illustrative comparison values, not CM's baseline Poisson ratio. Next: [check rates across a recording](task-tensor-axial-history.md).

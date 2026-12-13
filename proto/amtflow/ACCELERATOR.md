@@ -53,6 +53,9 @@ For the Lecture 7 comparison use its own viscosity premise. The [May revision hi
 |---|---|
 | What enters from outside? | [Intact wave](sources/FRONT-WAVE.md): specify the boundary quantity, spatial profile, timing and release. Keep the source’s bulk and P-wave conventions distinct. |
 | What drives motion from rest? | [Compatible momentum](sources/FRONT-MOMENTUM.md): the dynamic density weighting vanishes at rest. Do not divide by it to initialize acceleration. |
+| Which quantity shortened? | [Signed strain test](report/cm-front3/AXIAL.md): record axial and lateral signs separately. Symmetric packing can match an absolute shear while missing the shortening. |
+| Which velocity changed? | Compare the [frame gradient and curl](report/cm-front3/AXIAL-HISTORY.md) with the [transported tensor](report/cm-front3/LIE-HISTORY.md). A signed transverse match checks the measurement, not the choice of material velocity. |
+| Is the incoming patch intact? | Check the assumed [stress orders and clock](sources/TENSOR-WEAK-PATCH.md), [envelope](sources/TENSOR-COMPRESSION-PATCH.md) and [compatibility](report/cm-front3/ACOUSTIC-INC.md) separately. Preserve the full signed residual across times. |
 | Did the launch supply the couple? | [Launch provenance](sources/FRONT-LAUNCHES.md): G5 supplies the velocity gradient. RANDOM-LOAD already records a kick at step zero. |
 | What changes during contact? | [Slip trace](sources/FRONT-SLIP.md): follow both velocity derivatives, incoming vorticity and pressure–density alignment. The step from imposed compression to first slip remains open. |
 | What initializes a new boundary? | [Inception to moving wall](sources/FRONT-DEFECT.md): identify the first surface, normal speed and transfers before continuing through yield. |

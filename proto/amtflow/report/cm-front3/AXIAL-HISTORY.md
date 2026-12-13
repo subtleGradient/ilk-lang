@@ -64,3 +64,26 @@ nice -n 10 timeout 15s prlimit --as=536870912 --cpu=10 env OPENBLAS_NUM_THREADS=
 Five controls passed. Rejected unity q at each of nine positions, eight
 boundary nodes, nonfinite neighboring skew and unknown magic. For JSON
 use `rates FILE T X Y Z` instead of `check`.
+
+### Independent CLI check
+
+Replayed `check` and the JSON CLI on tosh with the same caps and reader
+SHA-256 `dec9551cf17c8416c8a767cc4aea6500b5e2a3fab5791918a6208c81def4d8cc`.
+For shape `(4,5,6,7)` and node `(2,1,3,4)`, take integer spatial index
+offsets `X` from that node, `Δx=1/4`, `Δct=1/8`, `q=1/2`, skew slots
+`(1,…,6)/64` and the same momentum fixture rule with
+
+```text
+128 W = (16,−8,4) + A X,     A = [ 2  3 −1 ]
+                                   [−1  1  2 ]
+                                   [ 1 −2 −3 ].
+```
+
+The expected symmetric gradient is `(A+Aᵀ)/64`, curl `(-4,−2,−4)/32`,
+local packing rate zero. For each neighbor write `N=128 W` and compute
+the directional part of packing exactly as `3 NᵢNⱼ/[4(128²−N·N)]`.
+Difference each pair and contract with the central `W/(2Δx)`. All CLI
+values agreed within `2e−15` absolute; the largest transport difference
+was `1.312e−17`. Rewriting just the skew slots as AMTSKEW1 was rejected.
+This checks the axis order and signed calculation, not convergence or
+the absence of [centered-grid blind modes](../../sources/TENSOR-EDGE.md).

@@ -96,7 +96,9 @@ ends at the order tested. Since `a_t=1/R`, predict
 | `(0,1,0)` | `0` | `C⁰ˣ=4`, `Cˣʸ=−4` |
 | `(3,5,0)` | `12/64` | Here even the time-time entry detects the failure. |
 
-In fact `C⁰⁰=4t/R³`. Both stress orders vanish at both events. This
+In fact `C⁰⁰=4t/R³`. Both stress orders vanish at both events. The
+[independent permutation sum](../report/cm-front3/ACOUSTIC-INC.md#receipt)
+matched both full matrices and the uniform control. This
 diagnostic differs from the [quartic momentum circulation test](TENSOR-WEAK-PATCH.md#does-the-acoustic-example-extend-one-more-order),
 which does not impose compatibility. Neither a nonzero residual nor a
 failed extension of a weak family establishes yield, slip or a moving wall.

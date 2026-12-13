@@ -2,7 +2,7 @@
 id: task-shatter-accelerator
 level: medium
 status: pending
-blocked_by: ["task-front3-control", "task-front3-backend", "task-front3-state", "task-tensor-step", "task-tensor-mixed", "task-tensor-edge", "task-tensor-wave-load", "task-tensor-random", "task-tensor-reserve", "task-tensor-spatial", "task-tensor-symbol", "task-tensor-response", "task-tensor-frame-load", "task-tensor-transit", "task-tensor-overlap", "task-tensor-transport", "task-tensor-holdout", "task-tensor-compression-patch", "task-tensor-weak-patch", "task-tensor-axial", "task-shatter-fronts", "task-shatter-beams", "task-shatter-impact"]
+blocked_by: ["task-front3-control", "task-front3-backend", "task-front3-state", "task-tensor-step", "task-tensor-mixed", "task-tensor-edge", "task-tensor-wave-load", "task-tensor-random", "task-tensor-reserve", "task-tensor-spatial", "task-tensor-symbol", "task-tensor-response", "task-tensor-frame-load", "task-tensor-transit", "task-tensor-overlap", "task-tensor-transport", "task-tensor-holdout", "task-tensor-compression-patch", "task-tensor-weak-patch", "task-tensor-axial", "task-tensor-axial-history", "task-tensor-connection-shear", "task-tensor-lie-rate", "task-shatter-fronts", "task-shatter-beams", "task-shatter-impact"]
 ---
 
 # From compression to a controlled particle encounter
@@ -16,6 +16,8 @@ The [comoving load ledger](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetri
 For each owner: follow the [source restatement rule](AGENTS.md), starting with the [tensor guide](../proto/amtflow/sources/wiki/tensor.md) and cited originals. Record assumptions, independent checks, discrepancies and unresolved quantities in the assigned output. Only tensor samples carry state. Fixtures and archived comparisons are diagnostics; no physical launch. Freeze predictions before any comparison with reality.
 
 The [resident transit](task-tensor-transit.md) passed the signed checks and [four fresh starts](task-tensor-holdout.md). The [overlap](task-tensor-overlap.md) failed a necessary reserve test. After checking [independent frame and load rates](task-tensor-transport.md) and [general gradients](task-tensor-compression-patch.md), distinguish [weak stress on two clocks](task-tensor-weak-patch.md) from the [signed strain needed in Lecture 1](task-tensor-axial.md).
+
+The [history reader](task-tensor-axial-history.md) measures changing packing and frame gradients separately. A [spatial connection component](task-tensor-connection-shear.md) misses the frame contrast; [transporting both tensor slots](task-tensor-lie-rate.md) recovers it by identity. An axis from the symmetric part need not identify a material trajectory.
 
 ## Encounter acceptance
 

@@ -12,6 +12,8 @@
 | A propagating signal | [PP §13](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1838-L1967), [Master §155](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=192) and [§163](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=198) | Identify plasma or material nodes. Separate phase delay from a decrease in intensity. |
 | Background impedance | [Condensed §17](../../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2174-L2331) and [optical uses](../OPTICS.md) | Identify the particular response called impedance before assigning a propagation distance. |
 
+**Similar exponentials, different experiments.** [Master §102](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=146) treats an absorbed fracture impulse. [PP §13.4](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1929-L1950) explicitly excludes energetic damping in the plasma screening example. [Compare the source and length](../TRANSLATE-LOSS.md) before transferring either to a freely travelling wave.
+
 **Still tracing:** which passage connects long-distance attenuation through the background to the curvature dependence described for a wall? Keep the setting and energy recipient in any new citation.
 
 Next: [steady circulation](rotation.md) · [wall pressure](wall.md) · [focusing](attraction.md)

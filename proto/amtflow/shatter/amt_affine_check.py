@@ -1,4 +1,5 @@
 """Frozen synthetic controls only. Run directly with NumPy."""
+from fractions import Fraction
 from itertools import product
 import unittest
 
@@ -6,6 +7,7 @@ import numpy as np
 
 from amt_affine import affine
 from amt_connection import Jet, connection
+from amt_rate_jet_check import fixture
 
 
 CHOICES = tuple(product(("S", "eta"), ("metric", "half")))
@@ -13,6 +15,33 @@ ETA = np.diag([-1., 1., 1., 1.])
 
 
 class AffineChecks(unittest.TestCase):
+    def test_drift_normal_difference(self):
+        """The transverse contrast should eliminate the unknown time rates."""
+        rates = np.vstack((np.zeros(4), np.eye(4)))
+        worst = 0.
+        for g, p in product((.125, -.125, .03125, -.03125), (.0625, -.0625)):
+            u, dx = (np.asarray(a, float) for a in fixture(Fraction(g), Fraction(p)))
+            q = 1-g*g
+            b = q**-2 - 1
+            n = np.array([-1., 0., 0., g])
+            expected = b*p/q*np.array([1., 0., 0., g])
+            du = np.zeros((4, 4, 4))
+            du[1] = dx
+            for rate in rates:
+                # Differentiate S = η/q + B n nᵀ before tying the speed to q.
+                dq, *dw = rate
+                dn = np.array([0., *dw])
+                db = (-(1+q**-2)*dq + 2*b*g*dn[3])/q
+                du[0] = (-dq/q**2*ETA + db*np.outer(n, n)
+                         + b*(np.outer(dn, n) + np.outer(n, dn)))
+                for lift, closure in CHOICES:
+                    gamma = affine(u, du, lift=lift, closure=closure)
+                    contrast = gamma[:, 1, 1] - gamma[:, 2, 2]
+                    error = np.max(np.abs(contrast - expected))
+                    self.assertLess(error, 1e-14, (g, p, rate, lift, closure))
+                    worst = max(worst, error)
+        print("drift normal difference, worst absolute error", worst)
+
     def test_exact_and_oblique(self):
         # Constant old-from-new Lorentz Jacobian, boost along (1,2,2)/3.
         # This keeps eta fixed; no inhomogeneous connection term.

@@ -16,4 +16,6 @@ Start by identifying the boundary. Binyamin changes the question several times w
 
 For a **new** wall, [trace the change of inertia](../FRONT-DEFECT.md). What selects the first closed surface and its normal velocity from the incident fields? Keep both as questions before applying the moving-wall equation.
 
+**Same root, same knot or same history?** In [CM 932–966](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L932-L966) a closed overtone can relax. In [CM 968–996](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L968-L996) a trefoil can switch basins. Compare [the persistence tests](../TRANSLATE-SURVIVAL.md) before calling a later enclosure the same projectile.
+
 Next: [how the opening begins](onset.md) · [what volume moves](volume.md) · [when shedding ends](loss.md)

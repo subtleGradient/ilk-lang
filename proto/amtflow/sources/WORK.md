@@ -17,3 +17,24 @@ This is the first routing pass for [reconciliation](../../../.tasks/task-source-
 | [Campaigns](../../../.tasks/task-amtflow-campaign.md), [replay](../../../.tasks/task-shatter-replay.md), [wall chart](../../../.tasks/task-continuum-picture.md), reports and correspondence | Separate instrument behavior, planted illustrations and the source’s own examples. Attach source passages to every physical caption or claim. Revisit [issue 117](https://github.com/lilalittle/asymmetric-tensor/issues/117#issuecomment-7656022835), issues 118–123 and [PR 124](https://github.com/lilalittle/asymmetric-tensor/pull/124) as historical interpretations. No sending or publishing. |
 
 For the next pass, record per claim: old task and receipt → exact source passage and edition → starting object and conditions → author’s conclusion → substitution we made → disposition and downstream tasks affected. For an unresolved reading, list passages already searched and the next synonym, example or edition to check. The [release blocker](../../../.tasks/task-source-release.md) remains independent of reading progress.
+
+## Reading dispositions for the first update
+
+Use the [edition pins](README.md#editions-and-navigation) and [balance comparison](BRIDGES.md#which-balance-can-be-simplified). These dispositions concern particular substitutions, not clearance of an old campaign.
+
+| Receipt and substitution | Source constraint and consequence |
+|---|---|
+| [G5 and the random kick](FRONT-LAUNCHES.md): supplied velocity treated as a possible origin test | [CM 169–188](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L169-L188) first resolves shear, then uses opposite motions. Keep the [prescribed states](TRANSLATE-DRIVE.md#what-the-old-orders-can-supply) as controls. [First circulation](../../../.tasks/task-shatter-fronts.md) needs incoming and applied contributions separately. |
+| [C1 and C2](TRANSLATE-STATE.md#disposition-of-the-three-historical-receipts): selected plane, field identification and fixed frame | [PP §13.1](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873) derives a weak transverse wave. Both [first-order sign choices](TENSOR-INDUCTION.md) give that wave speed. Keep ordered entries for [law admission](../../../.tasks/task-shatter-law.md); the GPU comparison tests one indexed convention. |
+| [Compression fixture](TENSOR-CONTINUITY.md): one velocity carries the load and fixes the boost | [PP §5](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L425-L478) uses the boost in the flux; the [velocity trace](TENSOR-TRANSPORT.md) distinguishes equality on a slice from equality of rates. [Independent rates](../report/cm-front3/RATE-JET.md) can balance stress without preserving that identification. A residual is not a slip source. |
+| [Displacement replay](../report/cm-front3/README.md): measured motion of a linear fixture | [CM's displacement equation](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L151) uses baseline inertia. [PP's packing](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L713-L718) cannot directly supply [signed axial strain](TENSOR-AXIAL-READING.md). Keep the replay as an instrument; [history checks](../../../.tasks/task-tensor-axial-history.md) must distinguish a rate from deformation. |
+
+## From launch to flight
+
+| Receipt and substitution | Source constraint and consequence |
+|---|---|
+| [Prepared-pair phase](../STORY.md#an-interaction-with-a-phase-test--2026-12-12) used as a proxy for adjacent flow | [CM 1086–1097](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1086-L1097) takes the dot product of the two local wakes. [Identify the responder](TRANSLATE-FORCES.md#transfer-to-the-accelerator-record) before transferring the sign to [encounters](../../../.tasks/task-shatter-impact.md). |
+| [Stopped rate comparison](../AMT-BIHARMONIC-LOSS.md) as a possible free-flight loss | [CM 932–943](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L932-L943) separates a squared-curvature rate from fourth-power pressure. [Track the recipient](TRANSLATE-LOSS.md#which-curvature-and-which-impedance) before adopting a loss in [law admission](../../../.tasks/task-shatter-law.md). No restart. |
+| [Radial survival score](../SHATTER-PREREG.md#L52-L58) on a supplied shape | A [standing root can relax](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L932-L966). [Distinguish loss, persistence and recurrence](TRANSLATE-SURVIVAL.md#what-our-earlier-records-actually-counted); require continuous unforced histories for [beam qualification](../../../.tasks/task-shatter-beams.md). |
+
+Keep volume, surface, observer, nuclear calibration and external-claim routes above open for claim-level review.

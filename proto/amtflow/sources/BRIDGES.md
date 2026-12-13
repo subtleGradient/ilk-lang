@@ -9,6 +9,25 @@ These are source readings, not assertions of physical validity. The passages bel
 | [Which Reynolds number?](TRANSLATE-REYNOLDS.md) | The May 21 pinch-off proof changes the viscosity premise; the cited result in the fracture paragraph retains 137. | How the author connects the revised proof to the older identification. |
 | [Which volume per product?](TRANSLATE-PAIR-VOLUME.md) | The conversion text changes the volume returned on annihilation from trapped fluid to the entrained share. | Whether §199 uses the product labels as shorthand for that share. |
 | [Which clock?](TRANSLATE-CLOCKS.md) | The midpoint tick and material frequency occur in the same edition. The modular Lean correspondence assumes free fall and equal admittances. | What maps driven encounter timing to the applied probe interval. |
+| [What was imposed?](TRANSLATE-DRIVE.md) | [CM 141–151](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L151) balances the acceleration of displacement against its spatial derivatives. [CM 169–188](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L169-L188) starts with a signed strain, then describes moving layers. | Which tensor histories connect an applied disturbance and its release to the two velocity gradients. |
+| [What does a sample measure?](TRANSLATE-STATE.md) | The [PP projector](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L164-L177) fixes reciprocal rest packing. The [boost](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L425-L449) adds directional momentum and flux. | The [normal packing sign](TENSOR-AXIAL-READING.md) rules out a direct reading of axial shortening. Frame motion, deformation and slip require separate identification. |
+| [What feels the pressure?](TRANSLATE-FORCES.md) | [Condensed 2655–2662](../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2655-L2662) differentiates a translating boundary. [CM 1086–1097](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1086-L1097) compares two existing wakes. | What drives distributed strain before either core exists. |
+| [Which signal attenuates?](TRANSLATE-LOSS.md) | [PP 1940–1950](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1940-L1950) shortens spatial reach without energy loss. [CM 571–576](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L571-L576) sends power from an expanding wall into the wake. | Which mode, distance law and recipient apply to a freely travelling disturbance. |
+| [What survives?](TRANSLATE-SURVIVAL.md) | A [sealed overtone can relax](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L932-L966) and a [trefoil can switch basins](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L968-L996). | Which observable tracks continuity through exchange or splitting. |
+
+### Which balance can be simplified?
+
+[PP §5.1](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L454-L478)
+halves the spatial balance, groups the product derivatives, then assumes
+continuity of the dynamic density to cancel a term. In the v6.1 draft
+[`eulerian_momentum_pde_eq46`](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1592-L1606)
+requires four product rules, continuity and flux conservation. At weak
+shear-free load the normalized temporal stress flux begins at `2|W|²W`,
+whereas the envelope uses `|W|²W`. Test [both rows](TENSOR-CONTINUITY.md)
+on a transient. The [acoustic comparison](TENSOR-ACOUSTIC-CHECK.md)
+shows how retaining one more term in the squared speed can change which
+compressions satisfy the stress rows. It does not identify the physical
+clock or establish [background compatibility](TENSOR-ACOUSTIC-INC.md).
 
 ## Strain volume: start one section earlier
 

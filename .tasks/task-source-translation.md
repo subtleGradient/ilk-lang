@@ -9,6 +9,8 @@ blocked_by: ["task-source-cavitation", "task-source-master"]
 
 **First pass recorded:** [accelerator decisions](../proto/amtflow/sources/BRIDGES.md#accelerator-decisions). The revision history identifies the change of viscosity and supports an added-share reading of pair energy. Keep the three remaining questions explicit. Continue through the other [prior-work routes](../proto/amtflow/sources/WORK.md) before closing this task.
 
+**First-update pass:** [state and drive dispositions](../proto/amtflow/sources/WORK.md#reading-dispositions-for-the-first-update) now separate the signed loading, supplied motion, frame and dynamic-envelope assumption. For the next pass trace the material reference and transport of deformation across a finite disturbance. Keep the [remaining routes](../proto/amtflow/sources/WORK.md) open.
+
 Start with the [227 box/proof comparisons](task-source-master.md) and [accelerator traces](../proto/amtflow/ACCELERATOR.md#checks-before-writing-the-first-update). Prioritize the [two May Reynolds labels](../proto/amtflow/sources/wiki/accelerator.md#before-choosing-a-resting-reference), [pair-volume convention](../proto/amtflow/sources/wiki/volume.md) and [clock constructions](../proto/amtflow/sources/wiki/observer.md#preparing-a-moving-projectile). Carry forward any remaining exceptions with their original conditions.
 
 **December 13 reading:** [Nuclear Geometry](../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L471-L473)

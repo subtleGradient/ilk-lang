@@ -64,7 +64,7 @@ For JSON replace `check` with `rates FILE T X Y Z ax ay az bx by bz`
 (zero-based interior indices). Use an immutable recording. The reader
 reconstructs G by adding half the curl cross-product matrix to D. It
 decodes S without adding and subtracting skew (controls have all six
-skew entries `2^60`). It rejects unresolved frames, zero central drift,
+skew entries `2^60`). It rejects unresolved frames,
 invalid pairs and loss of transverse action: pair Gram, perpendicularity
 to unit drift and `qS_sp v=v` for both vectors must agree within 32
 float64 epsilons per entry. These checks do not certify small differences
@@ -83,6 +83,24 @@ vectors, central rest and unresolved `P_z=2^60`.
 | 1/16 | +5.84965471667e−6 |
 | 1/32 | +1.46232888246e−6 |
 
-Finite-grid equality fails at every spacing. The discrepancy tracks
+Finite-grid equality fails at every oblique spacing. The discrepancy tracks
 the predicted transport term; no output was corrected to enforce the
 smooth identity. These are synthetic chart checks only.
+
+### Loaded rest versus an unloaded sample
+
+The original reader rejected every zero drift. The [exact control](LIE-RATE.md)
+shows why this was too restrictive: when `q<1` and `W=0`, **any supplied
+orthonormal pair** is transverse. Still reject a flat center, where the
+axis itself is undetermined. At `r=2`, `W=x e_x/16`, `h=1/4` and the
+oblique pair above, predict zero transport and a signed difference
+`(4/5)²/16=1/25` at the origin. The flat fixture uses `q=1, W=0` in
+the generator; no velocity is passed to the reader.
+
+On tosh the revised reader (SHA-256
+`bf66b228c3df04d685a54bdd76dfc259e66073a626afa1cb397c1572cdad78ef`)
+passed the same capped check including the new loaded-rest and flat
+fixtures. Also checked the JSON command on a `(3,4,5,6)` recording with
+`Δct=1/8`, `Δx=1/4`, `q=3/4`, `W=(z−z_center)e_z/16` at node `(1,2,3,2)`.
+The ordered `(z,y)` and `(y,z)` contrasts returned `±0.062499999999999986`
+against `±1/16`, both with zero transport.

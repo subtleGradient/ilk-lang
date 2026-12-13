@@ -29,9 +29,11 @@ def rates(path, node, pair):
     with np.errstate(all="raise"):
         speed = np.hypot.reduce(w)
         tol = 32*np.finfo(float).eps
-        if (not speed or np.max(abs(pair @ pair.T-np.eye(2))) > tol
-                or np.max(abs(pair @ (w/speed))) > tol):
-            raise ValueError("need resolved drift and orthonormal transverse pair")
+        # At loaded rest every supplied plane is transverse. A flat sample
+        # has no resolved axis and was already rejected by the axial reader.
+        if (np.max(abs(pair @ pair.T-np.eye(2))) > tol
+                or (speed and np.max(abs(pair @ (w/speed))) > tol)):
+            raise ValueError("need an orthonormal transverse pair")
         qs = q*amt_sample.lower(center)[1:, 1:]
         if np.max(abs(qs @ pair.T-pair.T)) > tol:
             raise ArithmeticError("transverse action of qS unresolved at float64 precision")
@@ -104,10 +106,15 @@ def check():
             previous = gap
         for pair in ([a, a], [a, n], [a, b*np.nan]):
             np.testing.assert_raises(ValueError, rates, path, node, pair)
-        for name, p in (("rest", 0.), ("unresolved", 2.**60)):
-            path = fixture(name, .25, 2., w, momentum=p)
-            np.testing.assert_raises(ValueError, rates, path, node, [ex, ey])
-    print("affine signs, oblique refinement and five guards passed")
+        path = fixture("loaded-rest", .25, 2., x[..., None]*ex/64)
+        out = rates(path, node, [a, b])
+        close(out["delta"]["lie"], .04)  # (4/5)^2 / 16
+        close(out["transport"], 0)
+        path = fixture("flat", .25, 1., np.zeros_like(w))
+        np.testing.assert_raises(ValueError, rates, path, node, [ex, ey])
+        path = fixture("unresolved", .25, 2., w, momentum=2.**60)
+        np.testing.assert_raises(ValueError, rates, path, node, [ex, ey])
+    print("affine signs, oblique refinement, loaded rest and five guards passed")
 
 
 if __name__ == "__main__":
