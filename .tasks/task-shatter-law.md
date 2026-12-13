@@ -13,6 +13,8 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 ## Active comparison
 
+For any proposed source of recurrent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence exclusion](../proto/amtflow/SC1-RECURRENCE.md) changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls.
+
 Test a constrained common state against an independent field with gradient feedback. Require either to reproduce its uncoupled mechanical limit where claimed. The [analytic acoustic bound](../proto/amtflow/SC1-CONE.md) is a check on that limit only.
 
 The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mode. The [G1 coupled certificate](../proto/amtflow/LAW-G1-CONE.md) covers an explicit domain for the frozen symbol. [Exact relaxation paths](../proto/amtflow/LAW-G1-PATH.md) disprove forward invariance even for homogeneous states. An initial check alone fails. Separate lost certification from actual cone exit and challenge pointwise input limits with nonuniform flux concentration. Require independent evolution and reconstruction before admission.

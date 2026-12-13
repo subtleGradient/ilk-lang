@@ -98,6 +98,12 @@ There is a simpler experimental limit: [reversing the field leaves the mechanica
 
 On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel the extra acceleration mode exactly. Tuning that cancellation at rest alone leaves a growing mode under strain. A state-dependent change of variables leaves a possible nonlinear source. The unmatched magnetic term passes a plane-wave speed test but [fails finite propagation even with localized original data](LAW-SOURCE-SUPPORT.md). The material acceleration starts at zero in the coupled example, yet its time derivative is immediately nonzero arbitrarily far away. A bounded high-frequency wave speed did not guarantee causal signals.
 
+### U7 · Can the same motion come back?
+
+For smooth, unforced SC-1 + R1 in full space with the stated decay, [a localized state that repeats up to translation](SC1-RECURRENCE.md) has **no mechanical motion**. Heat production cannot be positive cycle after cycle if the heat distribution returns. With production zero, the relaxed memory follows the deformation without shear. A separate integral identity then rules out localized expansion and rotation. This works even if the region has a net material deficit.
+
+Static heat can remain in any shape. It cannot travel relative to the far medium and repeat with the moving state. This excludes a recurrent mechanical survivor in the [field-free G1 sector](LAW-G1-REST.md) too. It gives no lifetime for a transient, and it does not apply across a cut or shock.
+
 ### U4 · What we learned by holding more of the state fixed
 
 The [topology audit](AMT-TOPOLOGY.md) caught a mistake: two changes of variables preserved the antisymmetric field but changed q. The [replacement checks](shatter/amt_spin_flux_gauge_check.py) now hold the **whole tensor** fixed. Even with orthogonal gradients, trading load between channels changes the proposed power through a face and the spin couple (W2). If the load split is also fixed, that example no longer applies. A separate example (W0) changes the proposed normal traction by varying a potential absent from the stored state.

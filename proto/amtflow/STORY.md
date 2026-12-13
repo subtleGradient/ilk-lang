@@ -51,11 +51,18 @@ My reading of the larger ambition is **explanatory compression**. How many facts
 | Wider physics | Quantum, gravitational and cosmological observations constrain any proposed universal account. Deriving all of them is a wider project than demonstrating spontaneous localization. |
 | ILK, computation and visualization | Make decisive tests cheap, reproducible and inspectable. A faster solver or better picture cannot improve the physical verdict by itself. |
 
+## Why the intact mechanical model is now a control · 2026-12-12
+
+We first asked whether the material could transmit waves causally. Even a positive answer would leave a harder question: can a localized motion repeat without spending more energy each cycle? [The recurrence argument](SC1-RECURRENCE.md) rules that out for smooth isolated SC-1 + R1 under its decay assumptions. Heat production must stop, and compatibility then rules out the localized flow. Static stored heat can still look like a survivor.
+
+This changes what a large search could teach us. [G1 from a field-free start](LAW-G1-REST.md) follows those same mechanical equations under mechanical driving alone. For exact recurrent motion we need a justified way out of the argument, not more seeds for the same intact law. Transients, changes in the material law, additional dynamical sectors and transitions outside smooth intact evolution remain distinct questions.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
 2. Check the [live blockers](../../.tasks/task-shatter.md). A completed negative test does not pass its physical gate. Pivot when learning slows; don't revive regularized results, planted searches or plain-fluid campaigns as discovery evidence.
 3. Work independently of Binyamin's availability. Preserve his attribution and check the source before claiming a gap. Show Tom proposed correspondence before sending; don't invent his views. [Earlier correspondence](https://github.com/lilalittle/asymmetric-tensor/issues/117) is context, not authorization for new messages.
 4. Follow the [repository workflow](../../AGENTS.md) for compute and local commits. Spend machine time on discriminating tests. Freeze criteria before looking; a changed test needs new data.
+5. Tom's standing direction (2026-12-12): continue into the next useful investigation without waiting for permission between milestones. Run independent work in parallel. Preserve the review requirement for correspondence.
 
 **Maintenance:** update this story when the objective, a project boundary, a standing instruction or the reason for a major pivot changes. Date the change and link the evidence or decision. Keep Tom's directions distinct from our interpretations. Ordinary results belong in the [living solution](SOLUTION.md), detailed derivations in linked notes and execution state in the task graph.
