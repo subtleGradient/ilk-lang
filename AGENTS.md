@@ -18,8 +18,8 @@ fallback, launch physics or send upstream follow-ups on an old order.
 For **every individual task** involving Binyamin’s work, every agent
 and subagent starts with its own brief, visible restatement. This applies
 to reading, planning, implementation and review, including resumed work.
-Read the relevant original passages first. Use the [source map](proto/amtflow/sources/README.md)
-to find them. Binyamin’s texts and direct clarifications are the authority
+Use the [question index and wiki](proto/amtflow/sources/wiki/README.md)
+to find and read the relevant original passages first. Binyamin’s texts and direct clarifications are the authority
 on what he means; our summaries, models and prior verdicts are not.
 
 1. **Explain in your own words.** What does he start with? Under what
@@ -62,6 +62,13 @@ supporting passage or declaration. If the references do not support the
 assigned premise, report the mismatch and pause dependent work. The
 parent must check the citations against the originals before using the
 result. Return unsupported work for a fresh reading.
+
+Include the nearest wiki page alongside the original when one exists.
+When a search reveals a missing connection, misleading cue or recurring
+ambiguity, [extend the wiki](proto/amtflow/sources/wiki/CONTRIBUTING.md)
+with the verified source link and why it matters. Agents and subagents
+may do this within their assigned scope; if edits would overlap or the
+assignment is read-only, return the proposed addition to the parent.
 
 For project history consult the [project story](proto/amtflow/STORY.md), [living solution](proto/amtflow/SOLUTION.md) and [task graph](.tasks/task-shatter.md). Keep the story current when the objective, assumptions or direction change. Update the living solution when evidence changes what we can claim; link the detailed record.
 

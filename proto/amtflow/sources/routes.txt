@@ -1,0 +1,359 @@
+# Section start | short subject | when to reread and why. See index_sources.py.
+[CM]
+109 Three speeds | Before assigning a velocity, separate phase propagation, material shear and drift. Scalar Ω is frequency here.
+141 Moduli and wave speeds | Translating stiffness into speed? Check which modulus and inertia enter each mode.
+169 Rotation from compression | Where does a vortex start? Resolve diagonal slip first, then find the offset fronts that supply the shear couple.
+190 Pressure depletion | Before calling a point cavitated, count translation and material shear against their respective capacities.
+217 Rayleigh collapse | Use for the unspinning, incompressible spherical example. Identify what is inside before transferring its collapse time.
+225 Tangential reflection | For a jet at a wall, distinguish radial stream velocity at the turning point from motion of the radius.
+236 Biharmonic lock | For radius selection, follow curvature pressure through the force scales to the external pressure it balances.
+269 Balloon law | When ambient pressure drops, check what expands at fixed mass.
+299 Added mass | Before attributing inertia to an empty interior, follow the exterior flow and distinguish coasting from acceleration.
+327 Rest energy | When shear moves slower than c, locate the modulus conversion and the volume multiplying pressure.
+334 Two volumes | Before comparing radii with mass, separate the hollow sphere from the exterior displaced strain.
+361 Bending potential | To recover the potential coefficients, check the curvature variable and equilibrium conditions.
+396 Spin | Before identifying circulation with angular momentum, distinguish local rotation from wave frequency.
+421 Kinetic energy | Use for the slow translational dipole calculation; check its speed assumption before moving to relativity.
+466 Relativistic action | For energy and momentum at finite drift, check what is held fixed in the Lagrangian.
+504 Pendulum and buoyancy | For pressure-driven motion, identify the bob, its displaced volume and the imposed gradient.
+558 Radiation damping | Where does wall energy go? Start outside the existing core and find the wall mismatch driving the wake.
+571 Curvature loss | For dissipation, compare work required to compress with outward shedding and the condition that stops it.
+578 Standing-wave roots | For trapping, distinguish a zero of the field from a zero of its derivative at a neck.
+630 Convective rigidity | When flow is steady, check which acceleration survives and how it enters stiffness.
+638 Trefoil geometry | Before borrowing a pitch or angle, recover the cube normalization and moving frame.
+749 Traceless strain | For the eight generators, check the trace constraint and which deformations remain.
+771 Clebsch and charge | When relating linking to charge, identify the circulation partition and exterior induction.
+817 Spring stiffness | For a stretched lobe, trace the stiffness back to the equilibrium and loading assumptions.
+873 Rupture | Before using the quoted snap distance, check which tether is pulled and what is released.
+932 Metastable roots | Why can a standing root decay? Separate the Fourier rate, fourth-power pressure and expelled strain volume.
+945 Deborah number | For relaxation or muon lifetime, identify the material clock and the probe clock.
+968 Beta decay | For neutron switching, follow the two basins before reading the mass split, axial ratio or lifetime.
+1027 Reynolds similarity | For a cascade claim, check the fluid equation and the scale of the stated transition.
+1053 Fracture area | When tracing the electroweak scale, identify the slip-plane projection.
+1086 Secondary forces | For attraction or repulsion, identify the neighboring oscillators and their relative phase.
+1099 Magnetic moments | For a moment sign, trace the Magnus response and spin convention.
+1116 Form factors | For a negative neutron mean-square radius, check which observable and frame are used.
+1129 Atomic capture | When asking what locks an orbit, distinguish drift matching from phase speed.
+1142 Observer and relativity | Before comparing local and measured light speed, track rulers and clocks as well as both moduli.
+1172 Benchmark ledger | For a quoted prediction, find its lecture, precision and comparison row, then read the premises there.
+[CS]
+840 Causal boundary | Identify the clock used to measure expansion before interpreting the horizon.
+877 Redshift clock | When inferring emission age, check the epoch and normalization of redshift.
+924 Spacetime bridge | Before translating stretch into velocity, recover the Doppler and time factors.
+1021 Kinematic gradients | For an expansion rate, distinguish the local derivative from the observer’s apparent rate.
+1120 Optical dilatation | Before comparing distances, identify which path length was stretched.
+1173 Acoustic limit | For cosmic expansion, check what the observer treats as invariant.
+1226 Acoustic oscillations | Before using a cosmological ruler, compare transverse and radial distances.
+1284 Pressure deficits | When opposing flows cancel, check what happens to the scalar pressure contributions.
+1345 Galactic shear | For rotation curves, locate the change in response regime.
+1436 Stress birefringence | For galaxy lensing, identify the stress component sampled by each polarization.
+1538 Particle entropy | For thermal counting, recover the boundary and its clock.
+1610 Equation of state | When pressure signs differ, identify the baseline and the topological contribution.
+1674 Rheological gradient | Before assuming incompressibility, locate the region in which the modulus ratio changes.
+1739 Fine structure | Check which speed ratio is squared before substituting α.
+1820 Cosmological Deborah number | When a probe changes scale or epoch, track both frequency and relaxation.
+2079 Phase stiffening | For moving clocks, distinguish kinematic dilation from material response.
+2174 Impedance | Before treating impedance as damping, check the direction and conjugate response being defined.
+2337 Hydrodynamic inertia | For mass normalization, identify the added-mass coefficient and the volume it weights.
+2379 Pinch-off | Before importing a cutoff, trace the proposed eddy limit and boundary transition.
+2467 Inertia and pressure | For acceleration, check which gradient acts on the displaced region.
+2548 Volume approximations | When converting between strain and coordinate volume, recover the compaction convention.
+2600 Material acceleration | For feedback on the medium, find the material derivative, pressure, shear and rotational terms together.
+2711 Local vortex | For a steady exterior, distinguish local vorticity from circulation around the core.
+2891 Topological engine | For confinement, follow how turning, curvature and cavity size enter the same balance.
+2973 Confinement work | Before equating bag pressure with background pressure, check the volume used for work.
+3010 Circulation and spin | For angular momentum, identify the path, speed and cycle convention.
+3060 Strain exchange | When a body slows, identify the invariant volume and the dynamic and potential contributions.
+3121 Action | Before varying a proposed law, recover the author’s variables and modal weights.
+3245 Hamiltonian | For energy accounting, check what stays independent of velocity in the transform.
+3318 Dirac correspondence | When moving from curl to spinors, identify the frame being represented.
+3427 Wave states | For a wave equation, distinguish propagation channels from localized phase states.
+3550 LC correspondence | When translating electrical to mechanical quantities, check dimensions and the chosen analogy.
+3705 Fractional flux | For fractional charges, recover the one-dimensional projection.
+3765 Scale invariance | Before transferring a constant between scales, identify the assumed short-distance limit.
+3855 Modulus ratio | Check how transverse leakage is normalized to the restorative force.
+3917 Magnetic anomaly | For charge or g−2, follow the circulation and correction separately.
+3971 Coulomb and shells | Before applying an inverse-square result, recover the flux geometry and orbital condition.
+4086 Tensor dictionary | To translate strain into tensor components, check symmetric and skew entries separately.
+4233 Force regimes | Before combining pressures, identify the scale and boundary at which each is evaluated.
+4577 Hooke and SU(3) | For generator counting, check the distinction between rotation and traceless deformation.
+[PP]
+100 Clebsch variables | For the velocity split, identify which gradient, slip and rotational terms are independent.
+130 Pressure budget | Before adding loads, distinguish ambient depletion, remaining compliance and the modulus ratio.
+158 Tensor assembly | For signs, indices or storage, read the comoving matrix before inferring fields from its entries.
+225 Continuous field | When translating a matrix into fields, check the derivative convention and reference geometry.
+421 Divergence and motion | For conservation and buoyancy, distinguish the assumed balance from terms extracted from it.
+665 Action and bending | For a fourth derivative, locate the static weak-field reduction before assigning a time evolution.
+846 Lie constraints | When claiming symmetry, identify the generator and what is transported.
+1055 Mass and yield | Before using a reciprocal at the boundary, locate the limiting argument.
+1207 Gauge and phase | For electromagnetic evolution, identify the gauge choice and phase conditions.
+1400 Non-inertial frames | Before equating a change of coordinates with material motion, check transformed components.
+1541 Galactic boundary | For rotation profiles, identify the background and distant boundary conditions.
+1770 Affine connection | When conservation laws look different, compare the connection terms and the flat limit.
+1838 Transverse waves | For attenuation, distinguish the plasma setting from an isolated wall or empty propagation path.
+1968 Pressure forces | For force unification, identify the surface, scale and pressure loading.
+2129 Optical gradient | For ray bending, identify the probe and the pressure field it traverses.
+2211 Verification and scope | Before calling a result proved, read the domain restrictions and future-work list.
+[NG]
+146 Inputs and trefoil | Before calling a result parameter-free, separate external constants, chosen shape, calibration and reductions.
+240 Unfolded strings | When comparing lengths, distinguish a filament’s relaxed scale from the enclosing cube.
+335 Circulation classes | Before assigning particle type, check winding, lobe count and closure.
+399 Medium induction | For a far field, trace which source multipoles survive the throttle.
+453 Director and rotational elasticity | For steady drag or Clebsch topology, compare local curl with circulation and symmetric shear rate.
+493 Electric induction | For charge distributions, check the exterior Laplace problem and surface weighting.
+527 Magnetic moments | For single-nucleon magnetism, trace the curvature-binormal current before consulting laser inputs.
+573 Form factors and stress | When radii disagree, separate electric, mechanical and energy radii and check the shell cancellation.
+721 Interacting rotors | Before assigning a coupling, identify the relative orientation and shear ceiling.
+806 Pair parity | For allowed channels, check midpoint symmetry and the magnetic coupling.
+862 Seed nuclei | When tracing bank calibration, distinguish the two fitted A=2 quantities from the five-shear comparison.
+943 Boundary clusters | Before reusing a sealed core, identify the environment, box mass and which interior variables were eliminated.
+1130 Cluster projection | For spectra and transition strength, check the basis, antisymmetry and electric response corrections.
+1247 Light nuclei | For halo size or a gamma line, identify the state, channel and comparison observable.
+1419 Larger nuclei | Before comparing architectures, separate closed cores, open-shell spin currents and vacancies.
+1633 Self-focusing and decay | Why do fronts turn inward? Locate the existing pocket, strain-dependent speed and barrier before using the lifetime.
+1765 Limits and forecasts | To avoid repeating work, distinguish completed reductions from the six open directions and three forecasts.
+[DL]
+39 Laser target list | For a forecast, check the isotope, observable and reliability flag before quoting its value.
+117 Correction levels | Before comparing numbers, separate the raw reduced calculation from analytic and empirical corrections.
+127 Published benchmarks | For performance claims, use the 23 comparison cases, not the 47 forecasts.
+171 Preregistration | For reproducibility, identify the frozen bank, external magnetic inputs and payload digest.
+[CLE]
+92 Measurement | Before inferring expansion, identify what is actually measured and what is inferred.
+155 Potential gradient | For optical delay, reconstruct the velocity-potential mapping.
+210 Results | Before quoting a comparison, check the sample and interpretation.
+295 Declarations | For provenance, check the author’s data and disclosure statements.
+308 A · Potential data | Before converting brightness to potential, check the photon-number assumption.
+385 B · Velocity profile | When using the analytic profile, recover its boundary conditions.
+460 C · Statistics | For robustness questions, check the comparison and uncertainty procedure.
+520 D · Chronometer | When dating a high-redshift source, distinguish travel time from emission age.
+572 E · Dark energy signal | For apparent acceleration, locate the optical contribution to the inferred signal.
+643 F · Vacuum metric | Before comparing indices, identify the metric and coordinate speed used here.
+726 G · Schlieren proposal | For an independent observation, distinguish the proposed signature from existing measurements.
+[M]
+1 Identify the clock behind linear expansion.
+2 Infer emission age from redshift, not travel duration.
+3 Trace how stretch is matched to velocity and dilation.
+4 Decide where the expansion gradient is evaluated.
+5 Separate coordinate distance from optical distance.
+6 Compare the inward-flow and optical descriptions of acceleration.
+7 Check which background flow defines the refractive index.
+8 Identify the initial epoch and the two wavefronts supplied at genesis.
+9 Recover the local cycle used for particle entropy.
+10 Follow entropy into the partition function.
+11 Locate the incompressible sphere behind the entrained fraction.
+12 Separate empty interior from the medium supplying inertia.
+13 Track the inverse relation between displaced and coordinate volumes.
+14 Identify which boundaries serve as rulers.
+15 Check what remains invariant during expansion.
+16 Find where inward phase and outward drift cancel.
+17 Identify the epoch dependence assumed for bare mass.
+18 Follow the released tension in neutron conversion.
+19 Check velocity relative to the free-fall current before assigning drag.
+20 Identify the two directions in the orthogonality claim.
+21 Distinguish radial and transverse acoustic rulers.
+22 Check rapid forcing and the far-field conditions on gravitational radiation.
+23 Translate a transverse disturbance into arm-length differences.
+24 Contrast resisting the current with free fall in §19.
+25 Find the background acceleration used for circular motion.
+26 Identify density and modulus changes in galactic refraction.
+27 Locate the integration distance behind the rest-energy argument.
+28 Identify which horizon mode enters the null-action claim.
+29 Separate gravitational, Doppler and clock factors for a falling probe.
+30 Follow the power attributed to declining entrainment at fixed volume.
+31 Check the early-time assumption in the burst estimate.
+32 Identify modes excluded by the plate separation.
+33 Check how the empty interior enters the area argument.
+34 Recover the pressure law of a single trapped boundary.
+35 Translate circuit variables using the same yield area.
+36 Find the displacement work included in enthalpy.
+37 Distinguish zero chemical potential from mechanical yield.
+38 Check the co-location assumption behind nonlinear intake demand.
+39 Identify which modulus stays fixed along the gradient.
+40 Set the probe frequency before reading the Deborah number.
+41 Separate probe redshift from the changing relaxation time.
+42 Follow the moving clock’s energy substitution.
+43 Identify the older speed partition before comparing with CM.
+44 Locate the unity crossing for a length-scale probe.
+45 Check which density or spacing sets the astrophysical transition.
+46 Follow the partition between trapped and free medium.
+47 Switch from the cosmic profile to a local convergent one.
+48 Recover the geometric integral of excess radial strain before using energy.
+49 Identify which volume equals the incident wave volume.
+50 Locate the incompressible throat within compressible surroundings.
+51 Check what happens to transverse transmission near the core.
+52 Identify the work required to keep the sphere open.
+53 Check the sign convention for ambient pressure.
+54 Compare forces at their stated radii.
+55 Separate the excluded volume feeling pressure from the added mass resisting acceleration.
+56 Distinguish the impulses of starting and stopping from coasting.
+57 Check whether the density uses added or total volume.
+58 Locate the ambient volume associated with a yield event.
+59 Distinguish a compressed shell from an empty interior.
+60 Compare the two boundary-support mechanisms.
+61 Trace where rotational inflow can exit.
+62 Follow convective acceleration into shell heating.
+63 Identify the free energy left after the entropy term.
+64 Check which incompressibility assumption redirects the disturbance.
+65 Compare bath and horizon temperatures before assigning the sign of mass change.
+66 Find acceleration in a time-independent velocity field.
+67 Separate the compliant envelope from its anchor.
+68 Check the root and boundary condition before assigning a mode.
+69 Locate choking in a variable-area throat.
+70 Follow continuity around linked jets.
+71 Distinguish reservoir capacity from the outgoing jet.
+72 Identify the overlap volume used for a baryon.
+73 Compare bare and dressed lepton ratios.
+74 Find which rotation supplies the proposed formation bias.
+75 Check how magnification changes apparent mass.
+76 Follow a ray through the drain’s optical gradient.
+77 Compare ordinary fluid buoyancy with the sealed void in §55.
+78 Distinguish directed motion from the thermal noise threshold.
+79 Check what must close against surrounding pressure.
+80 Recover the axis used by a linear probe.
+81 Identify the yielding contact before interpreting jet count.
+82 Follow cancellation in a balanced dipole.
+83 Track how twist and folds enter the labels.
+84 Compare the surviving winding with §82.
+85 Find the buckling step connecting loop geometry to spin.
+86 Check which fraction of flux reaches one tether.
+87 Separate extension, limiting tension and rupture.
+88 Identify what scattering resolves outside the cavity.
+89 Look for the residual field beyond the tether.
+90 Distinguish stored transverse shear from longitudinal loss.
+91 Identify the empirical fraction used to normalize coupling.
+92 Check the response time before assigning a coupling regime.
+93 Trace the common mobility in drift and diffusion.
+94 Separate the initial rupture from barrier transmission.
+95 Check the small-displacement assumption behind the spring slope.
+96 Find both places where imposed strain changes the decay argument.
+97 Follow the local lobe turn during beta decay.
+98 Check what remains linked despite that local turn.
+99 Compare a shared brace with the isolated neutron’s barrier.
+100 Identify the assumed independent transverse capacities.
+101 Check the projection of the fracture plane.
+102 Recover the damped response to a point source.
+103 Distinguish net charge from the current moment.
+104 Check the orthogonality behind the total speed budget.
+105 Separate background epoch, index and relative drift.
+106 Identify which ruler and clock produce the null comparison.
+107 Follow spherical flux into the inverse-square force.
+108 Check the shear modulus used in this macroscopic limit.
+109 Translate the mechanical variables into Maxwell notation.
+110 Identify the strain components assigned to generators.
+111 Separate trace and deviatoric stress in the constitutive law.
+112 Check the two length scales behind the hierarchy comparison.
+113 Trace the projection and transmission factors used for α.
+114 Locate the electron boundary used for evaluating pressure.
+115 Identify the resonance boundary before applying a series solution.
+116 Check which degeneracies enter shell capacity.
+117 Compare Cartesian saturation with the shell count.
+118 Recover the node dependence of orbital energy.
+119 Find the strain expelled during an orbital transition.
+120 Check the cycle required for quantized transfer.
+121 Identify the assumptions behind the fourth-power temperature law.
+122 Compare incident radiation pressure with inward gravity.
+123 Check what nonrotating heating can change about winding.
+124 Locate the no-heat-transfer premise in the entropy argument.
+125 Identify the distribution used in the Fourier uncertainty bound.
+126 Check the probe energy relative to closure and yield.
+127 Contrast elastic sensing with the inelastic case in §126.
+128 Identify the common wake supplied by the preceding event.
+129 Follow the pilot disturbance through the two apertures.
+130 Identify the extraction threshold for an electron.
+131 Track the angle and momentum change in scattering.
+132 Identify the effective area behind the cross section.
+133 Distinguish phase accumulated on a path from local curl.
+134 Locate the orbit-dependent contribution to fine structure.
+135 Check the relative orientation of paired spins.
+136 Follow opposite windings into cancellation.
+137 Identify how expelled strain is divided between outgoing disturbances.
+138 Check the field gradient responsible for deflection.
+139 Separate viscous drag from pressure-driven drift.
+140 Check which baseline tension defines the yield scale here.
+141 Locate the buffeting mechanism behind the level shift.
+142 Check the equilibrium-density far-field assumption.
+143 Identify the potential presented to incident shear.
+144 Distinguish continuous spreading from discrete reception.
+145 Track the observer’s measuring apparatus under a boost.
+146 Translate between tensor components and geometric bending.
+147 Check how detector sampling enters the statistics.
+148 Identify which wake the environment overwrites.
+149 Locate the waveguide boundary controlled by the gate.
+150 Check how absorbed motion becomes separated current.
+151 Use band curvature when impedance means effective mass.
+152 Find the junction’s acoustic boundary conditions.
+153 Identify the field-induced change to optical propagation.
+154 Trace induction through the conducting medium.
+155 Recover the intensity attenuation from the complex wave number.
+156 Distinguish boundary conduction from the bulk.
+157 Check what sets the protective gap relative to thermal agitation.
+158 Locate the infinite-modulus assumption inside the shared tether.
+159 Identify the symmetry needed to couple pressure and shear.
+160 Find the zero-resistance assumption behind persistent storage.
+161 Check how prestress changes the breakdown threshold.
+162 Locate the steady-flow assumption in the two-port argument.
+163 Separate the real delay from the imaginary material loss.
+164 Recover the bond stiffness from the standing wavelength.
+165 Check how spacing and tether strength enter lattice sound speed.
+166 Identify the departure from harmonic motion used for heat transport.
+167 Distinguish electrical resistance units from mechanical impedance.
+168 Check which phase lock must break to initiate sliding.
+169 Find the compensation proposed for expansion at fixed radius.
+170 Check what energy gap enters the large-number comparison.
+171 Recover deformation work from a volume Jacobian.
+172 Check the cosmic acceleration assumption behind the pressure sign.
+173 Identify the speed used for circulation in this edition.
+174 Locate the density change in the moving-medium equation.
+175 Trace the proposed effect of transverse forcing on added mass.
+176 Compare replenishment and leakage over a full cycle.
+177 Identify the axes used for the flavor projection.
+178 Distinguish the translating frame from internal inertia axes.
+179 Check the initial data of the driven resonance.
+180 Trace the two expressions identified as the same compliance.
+181 Check which density converts mass into total displacement.
+182 Follow the shear-plane area into the weak scale.
+183 Compare equilibrium divergence with the fracture regime.
+184 Check the field normalization used for rest-energy density.
+185 Translate the moving vortex frame into spinor notation.
+186 Identify the velocity budget and the separate modal weights.
+187 Check what stays fixed when differentiating the action.
+188 Separate propagating modes from localized rotation.
+189 Locate polar intake and equatorial rotation before combining speeds.
+190 Identify where the remaining pressure is sampled.
+191 Find how phase mismatch enters the decay width.
+192 Check the radius and rotation used at the relaxation crossover.
+193 Distinguish perimeter ratios from area ratios.
+194 Follow the toroidal construction used to avoid point convergence.
+195 Locate the rim energy balance behind the charge argument.
+196 Check equal size and opposite winding before cancellation.
+197 Find the cylindrical base state of the pinch instability.
+198 Follow collision energy after the first windings cancel.
+199 Identify the incident shear and heavy nuclear gradient supplied at pair creation.
+200 Compare the proton’s circulation with the lepton construction.
+201 Separate net transverse cancellation from longitudinal output.
+202 Identify the path length used to convert speed to frequency.
+203 Check the reflected phase at the baryon boundary.
+204 Locate the two-electron phase condition.
+205 Check which eddy speed and minimum length are postulated.
+206 Identify where zero divergence is imposed during collapse.
+207 Locate the projected area exposed to thermal buffeting.
+208 Track the leader’s pressure wake acting on a follower.
+209 Check when uncoordinated acceleration enters the viscous loss argument.
+210 Identify the probe dependence of the reported radius.
+211 Find the low-speed expansion connecting curvature and pressure deficit.
+212 Check the high-frequency restriction on transverse support.
+213 Identify γ as a gyromagnetic ratio in this passage.
+214 Follow the transverse deflection of a current.
+215 Check how the applied field splits rotational states.
+216 Locate the change from dissipative rate to stored stress.
+217 Read the inverse relation inside the high-De hadron.
+218 Compare the Deborah number at the core and charge surface.
+219 Name the invariant volume before balancing kinetic and potential strain.
+220 Map intake, rotation, exhaust and axis orientation separately.
+221 Check how the internal pressure scales with the boundary.
+222 Locate the closure assumption behind charge quantization.
+223 Identify global and proper clocks in the optical path.
+224 Compare the empty particle interior with the finite bulk minimum.
+225 Separate cancellation of opposing velocities from addition of scalar potentials.
+226 Track the fraction of internal force identified as transverse leakage.
+227 Check which compliance and length are used in the compressible limit.

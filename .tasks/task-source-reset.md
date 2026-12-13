@@ -9,6 +9,8 @@ blocked_by: ["task-source-inventory", "task-source-cavitation", "task-source-mas
 
 **First step for every task, including delegated readings:** follow the
 [repository restatement rule](../AGENTS.md#restate-binyamins-argument-before-building-on-it).
+Use the [question index](../proto/amtflow/sources/wiki/README.md) to find
+the relevant TeX or Lean passage and include both links in the assignment.
 Use this prompt if helpful: “What has Binyamin already explained here?
 What had to be true first? Which step would we skip if we started from
 our previous answer?” Include a direct source link and check the answer.

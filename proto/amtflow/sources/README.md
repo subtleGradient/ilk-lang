@@ -1,5 +1,7 @@
 # Reading Binyamin’s continuum in his own order
 
+**Looking for a particular question?** [Open the wiki and section guides](wiki/README.md) for short reading paths, including when to use each section and which assumptions to check.
+
 Start with *Cavitation Mechanics 101*, November 2026, by Binyamin Tsadik Bair-Mosheh. His [closing synthesis](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1172-L1224) describes boundary-value solutions. To understand each one, first identify what is already present at the start of that passage. The summaries below report the author’s claims. The [source reset](../../../.tasks/task-source-reset.md) keeps earlier research paused.
 
 ## Eight lectures, second reading

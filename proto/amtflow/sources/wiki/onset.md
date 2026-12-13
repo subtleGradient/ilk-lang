@@ -1,0 +1,15 @@
+# How does compression turn into circulation?
+
+[Wiki](README.md) · [Lecture 1 guide](CM.md#lecture-1)
+
+Binyamin starts with **axial compression and lateral expansion**. The strain matrix is diagonal in those axes. Resolving the same loading on a plane inclined at 45° exposes the maximum sliding shear. Rotating the coordinate axes has not yet described material rolling.
+
+In the next step **two offset fronts** slide past each other in opposite directions. The couple turns the material between them. Binyamin writes down vorticity transport here, before introducing the pressure threshold.
+
+1. [CM 169–181: resolve the slip plane](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L169-L181). Read for the initial strain, signs and orientation.
+2. [CM 182–188: follow the moving layers](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L182-L188). Look for the offset, velocity gradient and closed path. This is the passage to cite for roll-up.
+3. [CM 190–207: ask when a cavity opens](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L190-L207). Both longitudinal flow and rotational shear consume static pressure. The pure shear example uses the full shear allowance.
+
+**Check your starting state.** [Master §199](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=244) supplies a gamma wave and a nuclear gradient. [Lecture 2](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L217-L235) supplies an existing void. Which ingredients does your question already assume?
+
+Next: [which speed?](observer.md) · [rotation after roll-up](rotation.md) · [what holds the wall open?](wall.md)

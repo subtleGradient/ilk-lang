@@ -1,6 +1,7 @@
 """Build reading indexes only; no field calculations or network access.
 
 Usage: python3 index_sources.py MASTER_PDF [CURRENT_NUCLEAR_TEX LASER_TEX]
+       python3 index_sources.py --wiki  # offline, uses checked-in Master index
 All TeX defaults to the vendored subtree. Explicit paths allow historical replay.
 """
 
@@ -90,31 +91,37 @@ def master(path):
     return rows
 
 
+SOURCES = [
+    ("CM", "Cavitation Mechanics/Cavitation Mechanics.tex", "47f8eb0ef90a773e2dd4dbacdae79758ca5af074"),
+    ("CS", "Continuum Mechanics/Cheat Sheet - Condensed.tex", "6ad25ed5eef31139bf19bfaa30f57ee93388b47b"),
+    ("PP", "AsymmetricTensor/Asymmetric Tensor Preprint.tex", "03763aebdefad695680bbf4619936bdbfe4d0572"),
+    ("CLE", "Cosmological Lensing Effect/CLE Preprint.tex", "242085331894af409210689308f87b4e155c69c8"),
+    ("NG", "Nuclear Geometry/Nuclear Geometry.tex", "38ad612e2a3e9ea412984076cf86cdcc8d5b1c8c"),
+    ("DL", "Nuclear Geometry/Desktop Laser1.tex", "d8353be7c8f9d7f291b30edadb1ecf3c9a8629d6"),
+]
+
+
+def pinned_lines(path, blob):
+    data = path.read_bytes()
+    if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != blob:
+        raise ValueError(f"Different source: {path}. Review the edition and reading cues.")
+    return data.decode().splitlines()
+
+
 def tex(nuclear=None, laser=None):
-    sources = [
-        ("CM", "Cavitation Mechanics/Cavitation Mechanics.tex", "47f8eb0ef90a773e2dd4dbacdae79758ca5af074"),
-        ("CS", "Continuum Mechanics/Cheat Sheet - Condensed.tex", "6ad25ed5eef31139bf19bfaa30f57ee93388b47b"),
-        ("PP", "AsymmetricTensor/Asymmetric Tensor Preprint.tex", "03763aebdefad695680bbf4619936bdbfe4d0572"),
-        ("CLE", "Cosmological Lensing Effect/CLE Preprint.tex", "242085331894af409210689308f87b4e155c69c8"),
-        ("NG", "Nuclear Geometry/Nuclear Geometry.tex", "38ad612e2a3e9ea412984076cf86cdcc8d5b1c8c"),
-        ("DL", "Nuclear Geometry/Desktop Laser1.tex", "d8353be7c8f9d7f291b30edadb1ecf3c9a8629d6"),
-    ]
     rows = [
         "# TeX · locate a source point",
         "",
         "Headings, labels, and (for CM) unlabelled displays, list items, law boxes and table rows in source order. "
         "Use the [reading map](README.md) for context. IDs are the source's labels; line numbers distinguish repeated names.",
     ]
-    for key, name, blob in sources:
+    for key, name, blob in SOURCES:
         external = {"NG": nuclear, "DL": laser}
         path = external.get(key) or VENDOR / name
-        data = path.read_bytes()
-        if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != blob:
-            raise ValueError(f"Different source: {name}")
         base = (GITHUB if key in external else "../../../repos/asymmetric-tensor/") + quote(name)
         rows.extend(["", f"## {key}", "", f"[{name}]({base}) · Git blob `{blob}`", ""])
         count = 0
-        for i, raw in enumerate(data.decode().splitlines(), 1):
+        for i, raw in enumerate(pinned_lines(path, blob), 1):
             line = re.split(r"(?<!\\)%", raw, maxsplit=1)[0].strip()
             link = f"[{key}:{i}]({base}#L{i})"
             if re.match(r"\\(?:part|(?:sub)*section)\b", line):
@@ -156,7 +163,114 @@ def lean():
     return rows
 
 
+def reading_cues():
+    cues = {}
+    for line in (HERE / "routes.txt").read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("["):
+            key = line.strip("[]")
+            if key in cues:
+                raise ValueError(f"Duplicate reading guide: {key}")
+            cues[key] = {}
+        else:
+            start, text = line.split(" ", 1)
+            fields = text.split(" | ")
+            if (int(start) in cues[key] or len(fields) != (1 if key == "M" else 2)
+                    or not all(fields)):
+                raise ValueError(f"Check reading cue: {key} {line}")
+            cues[key][int(start)] = fields
+    return cues
+
+
+def master_guide(cues):
+    master_index = (HERE / "MASTER.md").read_text()
+    titles = re.findall(r"^### (\d+)\. (.+)$", master_index, re.M)
+    proofs = re.findall(r"^\[M(\d+) · p\. (\d+)\]", master_index, re.M)
+    numbers = list(range(1, 228))
+    if any(section_ids != numbers for section_ids in (
+        list(cues["M"]), [int(n) for n, _ in titles], [int(n) for n, _ in proofs]
+    )):
+        raise ValueError("Check Master titles, page links and reading cues")
+    rows = ["# Master Reference · when to reread", "",
+            "[Wiki](README.md) · [Part I and proof steps](../MASTER.md) · [Later condensed text](CS.md)", "",
+            "Binyamin Tsadik Bair-Mosheh, [May 2026 Master](https://zenodo.org/records/20368016), "
+            "titles adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
+            "Generated from [reading cues](../routes.txt). Check later terminology before reuse.", "",
+            "[1–48](#1) · [49–90](#49) · [91–146](#91) · [147–186](#147) · [187–227](#187)"]
+    companions = {1: "001-048", 49: "049-090", 91: "091-146", 147: "147-186", 187: "187-227"}
+    for (number, title), (_, page) in zip(titles, proofs):
+        n = int(number)
+        if n in companions:
+            span = companions[n]
+            rows.extend(["", f"## {n}", "", f"[Reading notes for §§{span}](../M{span}.md)", ""])
+        rows.append(f"- [§{n} · {title}]({PDF}#page={page}) — {cues['M'][n][0]}")
+    return rows
+
+
+def wiki():
+    """Join editorial reading cues to verified section boundaries."""
+    guides = {
+        "CM": ("Cavitation Mechanics", "onset"),
+        "CS": ("Condensed reference", "volume"),
+        "PP": ("Tensor preprint and Lean v6.1", "tensor"),
+        "NG": ("Nuclear Geometry", "nuclear"),
+        "DL": ("Desktop Laser1", "nuclear"),
+        "CLE": ("Cosmological lensing", "observer"),
+    }
+    cues = reading_cues()
+    prefix = "../../../../repos/asymmetric-tensor/"
+    draft = "AsymmetricTensor/Asymmetric Tensor v6.1.lean"
+    lean_lines = (VENDOR / draft).read_text().splitlines()
+    lean_starts = {}
+    for i, line in enumerate(lean_lines, 1):
+        if match := re.match(r"-- SECTION ([1-9]\d*):", line):
+            lean_starts[int(match[1])] = i
+    if list(lean_starts) != list(range(1, 17)):
+        raise ValueError("Recheck preprint / v6.1 correspondence")
+    lean_starts[17] = len(lean_lines) + 1
+    pages = {"Master": master_guide(cues)}
+    for key, name, blob in SOURCES:
+        lines = pinned_lines(VENDOR / name, blob)
+        starts = [i for i, line in enumerate(lines, 1)
+                  if line.startswith(r"\subsection" if key == "CM" else r"\section")]
+        if list(cues[key]) != starts:
+            raise ValueError(f"Missing or out-of-order section in {key}")
+        ends = [i for i, line in enumerate(lines, 1)
+                if re.match(r"\\(?:part|section)\b", line) or line.startswith(r"\begin{thebibliography}")]
+        title, topic = guides[key]
+        rows = [f"# {title} · when to reread", "",
+                f"[Wiki](README.md) · [Related question]({topic}.md) · [Original]({prefix}{quote(name)}) · [All labels](../TEX.md#{key.lower()})",
+                "", "Generated from [reading cues](../routes.txt). Use the linked text for the author’s premises.", ""]
+        if key == "PP":
+            rows.extend(["Lean links open whole sections. Use the [declaration index](../LEAN.md) to cite a specific statement and its hypotheses.", ""])
+        for n, start in enumerate(starts, 1):
+            end = min(i for i in ends + starts + [len(lines)+1] if i > start) - 1
+            subject, why = cues[key][start]
+            number = str(n)
+            if key == "CM":
+                lecture = next(i for i in reversed(ends) if i < start)
+                number = re.search(r"Lecture (\d+)", lines[lecture-1])[1]
+                if not any(lecture < k < start for k in starts):
+                    if n > 1:
+                        rows.append("")
+                    rows.extend([f"## Lecture {number}", ""])
+                number += "." + str(sum(lecture < k <= start for k in starts))
+            elif key == "CLE":
+                number = ["1", "2", "3", "Declarations", *"ABCDEFG"][n-1]
+            source = f"[{key} {number} · {subject}]({prefix}{quote(name)}#L{start}-L{end})"
+            if key == "PP":
+                source += f" · [Lean §{n}]({prefix}{quote(draft)}#L{lean_starts[n]}-L{lean_starts[n+1]-1})"
+            rows.append(f"- **{source}** — {why}")
+        pages[key] = rows
+    for key, rows in pages.items():
+        (HERE / "wiki" / f"{key}.md").write_text("\n".join(rows) + "\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--wiki"]:
+        wiki()
+        sys.exit()
     pdf, *overrides = map(Path, sys.argv[1:])
     if len(overrides) not in (0, 2):
         raise SystemExit(__doc__)
