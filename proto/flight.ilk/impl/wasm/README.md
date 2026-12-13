@@ -492,8 +492,8 @@ binding. The exported `number` test wrapper is exercised separately in Node.
   through arbitrary remaining fuel and prior store history.
 - **Schubfach.** `fallback` follows a failed gate to PC 92. `unpack`
   reaches PC 115 with `Flight.mantOf` and `Flight.exp2Of`, including
-  subnormals. Products, rounding intervals, candidate selection and final
-  layout are not generally proved. Full kernel executions compare the
+  subnormals. [Scaling and candidate bounds](#schubfach-arithmetic)
+  continue through PC 217. Full kernel executions compare the
   returned pointer, bytes and store confinement to scratch/output at
   destination 65536 in two pages. They cover the specials, `1`, `-10`,
   `99999999`, `100000000`, `2^53-1`, `0.1`, `2^53`, the smallest positive
@@ -509,6 +509,65 @@ from 100000000 to 100000001 while leaving the split threshold alone.
 The changed module prints `000000000` and `-000000000` at the two
 signed boundaries. `99999999` and `100000001` still print correctly.
 Lean rejects the constant feeding PC 6 at `Decimal.divisor`.
+
+### Schubfach arithmetic
+
+[Product.lean](../../ref/wasm/Product.lean) follows the decoded functions
+11 and 12. `mulRun` returns in 52 steps with no writes, preserving either
+an empty operand stack or one saved i64 underneath the result. `mulExact`
+proves the four 32-bit partial products and carry give `floor(a*b/2^64)`
+for every unsigned i64 pair. `ropRun` includes both calls and returns in
+130 steps with no writes. For limbs `a,b < 2^63` and even unsigned i64
+`c`, let `P = (2^63*a+b)*c`. `ropExact` gives `floor(P/2^127)` with its
+low bit set if bits 64–126 of `P` are nonzero. The low 64 bits do **not**
+participate in the sticky test. Even `c` matters because the high-limb
+product is shifted before adding the low-limb contribution.
+
+[Scale.lean](../../ref/wasm/Scale.lean) checks the signed Wasm multiplies,
+shifts and table loads for both branches at every `-1074 ≤ e ≤ 971` by
+kernel reduction. Write `N/D = 2^e / 10^k` using the draft integer powers.
+The ordinary branch gives `1 ≤ N/D < 10`; the asymmetric branch gives
+`1 ≤ 3*N/(4*D) < 10`. In both cases `-324 ≤ k ≤ 292`, `1 ≤ h ≤ 5`.
+Two little-endian loads at `1024 + 16*(k+324)` and eight bytes later
+give 63-bit limbs of `G = 2^63*a+b` with `2^125 ≤ G < 2^126` and
+
+```text
+N*2^127 < G*2^h*D ≤ N*2^127 + 2^h*D.
+```
+
+[Bounds.lean](../../ref/wasm/Bounds.lean) connects those expressions to
+`$num` PCs 115–216. `throughProducts` assumes at least one page and
+`Powers` (both loaded words match the checked table for every legal `k`).
+It returns the exact state at PC 217, including all three `$rop` results
+and the lower candidate, with no writes. The asymmetric case is precisely
+`m = 2^52` and `e > -1074`. For the centre and endpoints `u`, `u*2^h`
+is even and below `2^61`. The upward product error is therefore smaller
+than one unit at bit 64.
+
+That error bound alone does not rule out a near miss. For ordinary
+endpoints `u` is even and `u/2 < 2^54`. `separated` uses Euclidean
+division to bound how closely multiples of `N` can approach the even
+grid: a near hit for `n,d` gives one for `d,n%d` with a smaller
+coefficient bound. `certificates` checks the descent for each exponent;
+the asymmetric branch instead checks the three fixed `u` values directly.
+Thus `u*N*2^127` is either exactly `2*t*D*2^127` or differs by at least
+`2^64*D`. `grid` proves that even exact ties survive the truncated sticky
+test.
+
+For `0 < m < 2^53` and the exponent range above,
+[Grid.lean](../../ref/wasm/Grid.lean) proves `floorLaw` equals the
+`shortestAux` floor at power `k`, `centreLaw` preserves even-grid
+comparisons including the midpoint, and `intervalLaw` equates the
+projected endpoint tests with [Flight.roundsTo](../../laws/_flight.ilk.lean)
+for every candidate at `k`. Still open: the instructions from PC 217,
+shortening by ten, selection and nearest-even ties against the first
+successful draft precision, final layout and general finite-number streams.
+
+**Arithmetic control.** Byte 2619 changes `$rop` PC 24 from OR to XOR.
+`1` and `0.1` still print correctly, but `0.013` becomes
+`0.012999999999999999` and the smallest positive subnormal becomes
+`4e-324` instead of `5e-324`. The [receipt](../../ref/results/wasm-lit.json)
+requires rejection at `Decimal.roundBit` on the changed instruction.
 
 ## Checked exported string roots
 

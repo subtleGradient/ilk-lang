@@ -341,3 +341,27 @@ then composes these against the package laws and checks freshness and rejection 
 - Still open: general Schubfach arithmetic, selection and layout against
   the draft law, remaining finite doubles in streams, early-yield-only
   fits and the general encoder verdict.
+
+## Evidence — Schubfach arithmetic from `38eeb11`
+
+- `e5d1336`: [decoded helpers](../proto/flight.ilk/ref/wasm/Product.lean)
+  prove unsigned multiply-high and the actual truncated sticky operation
+  for 63-bit limbs and even i64 input. Byte 2619 changed OR to XOR:
+  `0.013` became `0.012999999999999999` and `5e-324` became `4e-324`.
+  Lean rejected `Decimal.roundBit` at `$rop` PC 24.
+- `8a1101f`: [scaling](../proto/flight.ilk/ref/wasm/Scale.lean),
+  [execution and separation](../proto/flight.ilk/ref/wasm/Bounds.lean)
+  and [grid laws](../proto/flight.ilk/ref/wasm/Grid.lean) cover both
+  branches for `-1074 ≤ e ≤ 971`, `0 < m < 2^53`. PC 115 through
+  arrival at 217 includes the two table loads and all three products.
+  With initialized powers and one page, the lower candidate is the draft
+  floor at `k`; even-grid comparisons and `Flight.roundsTo` at `k`
+  are exact. See [domains and bounds](../proto/flight.ilk/impl/wasm/README.md#schubfach-arithmetic).
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) on
+  `wasm:ede65051cdc2c112`: 553 distinct audited theorems, only `propext`
+  and `Quot.sound`, 18 targeted rejections. Receipt inputs matched
+  locally. No trusted-base change.
+- Next: PC 217 onward, prove the multiple-of-ten and unit candidates,
+  tie selection and equivalence to the first successful `shortestAux`
+  precision. General layout, finite-number stream composition,
+  early-yield-only fits and the general encoder verdict remain open.
