@@ -1330,6 +1330,10 @@ total norm or fixed launch radius.
 [AT236](../proto/amtflow/AMT-NULL-TWO-VIRIAL.md)
 tests whole-work confinement. Weight the dilation
 to test partial retention inside moving balls.
+[AT235 review](../proto/amtflow/AMT-NULL-TWO-SUBTRACTION-REVIEW.md)
+confirms the bias failure. [AT237](../proto/amtflow/AMT-NULL-TWO-RESIDENCE.md)
+tests partial retention. Resolve the sonic endpoint
+for rigid translation in the emitting action.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
