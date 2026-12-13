@@ -1465,6 +1465,11 @@ pressure bound and test a distributional tail criterion.
 confirms the concentration estimate. [AT262](../proto/amtflow/AMT-CONE-QUANTILE.md)
 tests pressure ordering. Change cap geometry to
 handle arbitrarily high pressure near thin sets.
+
+[AT262 review](../proto/amtflow/AMT-CONE-QUANTILE-REVIEW.md)
+verifies the rank estimate. [AT263](../proto/amtflow/AMT-CONE-CURVATURE.md)
+tests null spatial projections. Include singular
+sheets moving causally, where projection can fill volume.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

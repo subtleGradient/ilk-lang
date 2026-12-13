@@ -781,6 +781,9 @@ pressure moment even when q approaches zero.
 verifies the estimate. [Pressure quantiles](AMT-CONE-QUANTILE.md)
 remove the relative pressure bound by ordering
 the layers with energy plus pressure.
+[Quantile review](AMT-CONE-QUANTILE-REVIEW.md) confirms
+the logarithmic test. [Curvature caps](AMT-CONE-CURVATURE.md)
+test spatially thin singularities with no tail hypothesis.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the
