@@ -357,6 +357,11 @@ the estimate. [A local evolution argument](AMT-DIRECTION-LOCAL.md)
 includes the moving gauge constraints and the mechanical equations.
 This remains an alternative with extra material structure, not
 an identification of the PP velocity channels.
+[Local evolution review](AMT-DIRECTION-LOCAL-REVIEW.md) confirms
+the theorem with a one-sided start. [A moving virial](AMT-DIRECTION-RETURN.md)
+excludes sufficiently weak whole-state recurrence at each fixed
+sublight speed for nonnegative net entropy excess. A separate
+core with an outgoing tail is not covered.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
