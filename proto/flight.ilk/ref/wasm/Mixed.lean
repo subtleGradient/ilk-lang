@@ -315,16 +315,16 @@ theorem scanAllIds (l : Layout) (a : Row) (mx extra n : Nat) (bs : Row)
 
 def atIndex (l : Layout) (a : Row) (j : Nat) := counted l (byte (prior a j))
 
-theorem stringValue (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Word)
+theorem stringValue (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved sp pos i : Word)
     (t : Tail) (ok : Arena l a mx) (data : DataAt mem a) (more : i.toNat < Flight.nodeCount a)
     (str : StringNode a i.toNat) (low : (base l).toNat ≤ pos.toNat)
     (room : pos.toNat+6*(field mem i).toNat+119 ≤ l.1*65536) :
     ∃ f log out q u, Steps encoder f
-      (atPC (world (atIndex l a i.toNat) mem saved 1) pos (i+1)
+      (atPC (world (atIndex l a i.toNat) mem saved sp) pos (i+1)
         (stringLocals (ptr i) 4 (field mem i) t) 253 (arms.drop 6))
-      (atPC (world (atIndex l a (i.toNat+1)) out saved 1) q (i+1) u 348) log ∧
+      (atPC (world (atIndex l a (i.toNat+1)) out saved sp) q (i+1) u 348) log ∧
       Span out pos.toNat q.toNat (tokenAt a i.toNat) ∧
-      q.toNat+2 ≤ l.1*65536 ∧ (∀ x, x < pos.toNat → out x = mem x) :=
+      q.toNat+65 ≤ l.1*65536 ∧ (∀ x, x < pos.toNat → out x = mem x) :=
   let v := atIndex l a i.toNat
   let id := byte (prior a i.toNat)
   let p := ptr i
@@ -332,7 +332,7 @@ theorem stringValue (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i :
   let src := source l mem p
   let bs := Flight.strOf a i.toNat
   let u : Tail := (p,4,len,src,t.2.2.2.2)
-  let s := world v mem saved 1
+  let s := world v mem saved sp
   by
     have ⟨dom,count,size,gap,big⟩ := ok
     have ⟨kind,bound,wtf⟩ := str
@@ -345,7 +345,7 @@ theorem stringValue (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i :
     have basePos : 512 ≤ pos.toNat := by omega
     cases text : Flight.isTextRow (Flight.strOf a i.toNat) with
     | true =>
-      have ⟨_,_,out,q,path,piece,_,high⟩ := emitReference l mem saved id 1 pos (i+1) p len t a i.toNat
+      have ⟨_,_,out,q,path,piece,_,high⟩ := emitReference l mem saved id sp pos (i+1) p len t a i.toNat
         kind wtf text sz (by omega) node (by omega : src.toNat+len.toNat ≤ l.1*65536)
         read (indexId l a mx i ok more).2 data.2.1 basePos (by omega) max
       have inc : id+1 = byte (prior a (i.toNat+1)) := by
@@ -357,7 +357,7 @@ theorem stringValue (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i :
       refine ⟨_,_,out,q,u,path,piece.1,by omega,fun x lt => ?_⟩
       refine piece.2.1 x (Or.inl lt)
     | false =>
-      have ⟨_,start⟩ := dispatchAt v mem saved 1 pos (i+1) p len t bs wtf read sz text node
+      have ⟨_,start⟩ := dispatchAt v mem saved sp pos (i+1) p len t bs wtf read sz text node
         (by omega : src.toNat+1 ≤ l.1*65536) (by omega)
         (by omega : src.toNat+len.toNat ≤ l.1*65536) max
       let caller := suspended s pos (i+1) p len src t
@@ -373,7 +373,7 @@ theorem stringValue (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i :
       have quotePath := chain start (active.symm ▸ path : Steps encoder fuel (activeQuote s pos (i+1) p len src t)
         { caller with mem := out,stack := [.i32 q] } log)
       have exit : Steps encoder 3 { caller with mem := out,stack := [.i32 q] }
-          (atPC (world v out saved 1) q (i+1) u 348) := by
+          (atPC (world v out saved sp) q (i+1) u 348) := by
         simp only [encoder,Resume.binding]
         refine quiet _ _ _ _ ?_
         refine fun f history => ?_
@@ -564,7 +564,7 @@ theorem stringChild (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i :
       simp only [field,x,y]
     have start : (base l).toNat+(pre ++ sep fst).length = p.toNat := old.1
     have ceil : p.toNat ≤ pos.toNat+1 := high
-    have ⟨_,_,out,q,u,path,span,highQ,keep⟩ := stringValue resized a mx m saved p i (top t) grown data' more str
+    have ⟨_,_,out,q,u,path,span,highQ,keep⟩ := stringValue resized a mx m saved 1 p i (top t) grown data' more str
       (by omega : (base l).toNat ≤ p.toNat) (by simp only [equal]; omega)
     simp only [equal] at path
     have post := joinSpan (transfer old (new := out)
@@ -934,13 +934,13 @@ theorem literalTable (mem : Mem) (tab : tables mem) : holds mem 288 litTable := 
 
 def alignedBase (a : Row) := (65536+a.length+79)/16*16
 
-theorem mixedReady (a : Row) (arg : Word) (mx n : Nat) (ok : Mixed a n)
+theorem heapReady (a : Row) (arg : Word) (mx n : Nat)
+    (count : Flight.nodeCount a = n+1) (size : a.length = Flight.heapBase a + Flight.heapBytes a)
     (small : n+1 < 2^27) (fit : alignedBase a+65552 ≤ 2^32)
     (width : ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx) :
     let l := heapLayout a arg (n+1)
     Arena l a mx ∧ (base l).toNat = alignedBase a ∧
     (cap l).toNat+16 = pageCount (alignedBase a+65552)*65536 := by
-  have ⟨_,_,count,size,_,_,_⟩ := ok
   have heap : Flight.heapBase a = 16+16*(n+1) := by simp only [Flight.heapBase,count]
   have addr : (base (heapLayout a arg (n+1))).toNat = alignedBase a := by
     have x : (65536 : Word).toNat = 65536 := rfl
@@ -981,7 +981,7 @@ theorem mixedStream (mem : Mem) (arg : Word) (a : Row) (mx n : Nat) (ok : Mixed 
     invoke encoder 1 [.i32 arg] { Resume.returned ready 65536 with mem := writeArena ready.mem a } 58 =
       Resume.done started 0 [] ∧
     Streams encoder l (call encoder (Resume.returned started 0)) (Flight.encode a) := by
-  have ⟨arena,addr,limit⟩ := mixedReady a arg mx (n+1) ok small fit width
+  have ⟨arena,addr,limit⟩ := heapReady a arg mx (n+1) ok.2.2.1 ok.2.2.2.1 small fit width
   have gap : 65536+a.length ≤ alignedBase a := by simp only [alignedBase]; omega
   have high : (outputBase (byte a.length)).toNat = alignedBase a := addr
   have ⟨_,magic,count,size,_,_,_⟩ := ok

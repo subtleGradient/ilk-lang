@@ -241,3 +241,33 @@ then composes these against the package laws and checks freshness and rejection 
 - Still in progress: nested containers, object keys, number formatting and
   general exported composition. The sufficient bound budgets an uncut
   stream; inputs that fit only with early yields are outside the result.
+
+## Evidence — nested arrays from `dc3f5b7`
+
+- `2e64e63`: [Flat.lean](../proto/flight.ilk/ref/wasm/Flat.lean) generalizes the
+  separator, push, empty pair, decrement and pop steps to the actual depth
+  global. [Quote.unwindAll](../proto/flight.ilk/ref/wasm/Nested.lean)
+  implements `Flight.complete` down the live stack with a fixed node cursor.
+  Byte 1250 changing the pop decrement to zero loses two brackets on
+  `[[text,[[]]],text]` without changing either text ID. The driver requires
+  a type mismatch at the constant push in `Flat.popAt`. Tosh replay:
+  398 audited theorems, fourteen targeted rejections, staged inputs
+  matched the receipt.
+- `9654818`: `Quote.nestedStream` composes `scanAllIds`, the pass switch and `walkAll`
+  through terminal zero. `shapeStep` carries the law's remaining shape
+  check; `segmentLaw` relates the bytes to `modelGo`. Pushes skip the
+  chunk test; values unwind before the test. Both continuation and restart
+  consume one node, carrying the post-reservation layout and live frames.
+  See [bounds and invariant](../proto/flight.ilk/impl/wasm/README.md#checked-nested-arrays).
+  [Full tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) for
+  `wasm:ede65051cdc2c112`: 418 distinct audited theorems, only `propext`
+  and `Quot.sound`, fourteen targeted mutant rejections. Receipt inputs
+  match locally. No trusted-base change or general encoder verdict.
+- Supplemental Node probes on tosh (outside the receipt) matched expected
+  bytes through zero at chunks 0, 1, 128 and `0xffffffff`. A chain of 64
+  unary arrays ending in `[]` gave lengths `132,1,0` at chunk 1. With
+  63 unary arrays between two references in a root array, both strings
+  sharing 98,000 bytes, chunk 1 gave `98009,98009,7,129,6,1,0`; memory
+  reached five pages in the scan and twelve in the model.
+- Still in progress: objects and keys, number formatting, inputs fitting
+  only with early yields, and general exported composition.

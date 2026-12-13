@@ -553,7 +553,7 @@ def Quoted (s : State) (dst : Word) (expected : Row) (start : State) :=
   ∃ (fuel : Nat) (log : List Store) (mem : Mem) (q : Word),
     Steps encoder fuel start { s with mem := mem, stack := [.i32 q] } log ∧
     Span mem dst.toNat q.toNat expected ∧
-    q.toNat+2 ≤ s.pages*65536 ∧
+    q.toNat+65 ≤ s.pages*65536 ∧
     FrameOK s.mem mem dst.toNat expected.length ∧ Covers dst.toNat expected.length log
 
 theorem quoteWtf (s : State) (dst src len : Word) (a : Row) (b : Bool)

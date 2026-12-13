@@ -241,7 +241,8 @@ theorem modelValue (l : Layout) (mem : Mem) (saved pos : Word) (t : Tail) (a pre
         refine rfl
       have tail := valueEnd v mem out saved pos q (modelId v) (65552,4,len,source l mem 65552,t.2.2.2.2)
         pre (Flight.scalar a 0 0).1 good.1 good.2.1 old span
-        (by refine fun x h => ?_; refine frame x (Or.inl h)) room
+        (by refine fun x h => ?_; refine frame x (Or.inl h))
+        (Nat.le_trans (Nat.add_le_add_left (by decide : 2 ≤ 65) _) room)
       simp only [Pending,Streams,same] at tail
       refine precede path (precede exit tail)
 
