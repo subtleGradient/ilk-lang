@@ -1365,6 +1365,11 @@ and [AT242 review](../proto/amtflow/AMT-NULL-TWO-READOUT-REVIEW.md)
 confirm the conditional encoding. [AT243](../proto/amtflow/AMT-NULL-TWO-LIGHT.md)
 tests the light endpoint. Remove rigidity at sonic
 drift using the full time-dependent currents.
+
+[AT243 review](../proto/amtflow/AMT-NULL-TWO-LIGHT-REVIEW.md)
+confirms the uniform near-light exclusion. [AT244](../proto/amtflow/AMT-NULL-TWO-SONIC-ORBIT.md)
+tests deforming sonic patterns. Test the exact light
+endpoint without any rigid or periodic assumption.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

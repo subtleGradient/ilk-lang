@@ -1205,6 +1205,12 @@ confirm the conditional encoding and cone obstruction.
 [Light endpoint](AMT-NULL-TWO-LIGHT.md) tests the
 remaining rigid speed range by keeping the moving
 Maxwell energy rather than dividing by its speed gap.
+[Light review](AMT-NULL-TWO-LIGHT-REVIEW.md) verifies
+the endpoint. Together with the sonic result this
+excludes weak finite-work rigid translation at every
+speed through light for the original action.
+[Sonic orbit test](AMT-NULL-TWO-SONIC-ORBIT.md) finds
+a frequency cost for deforming sonic localization.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
