@@ -297,6 +297,12 @@ average bound. [An instantaneous momentum test](AMT-ENTROPY-PULSE.md)
 also excludes isolated nonvanishing late pulses if the stated
 rest energy flux is complete, except when the cold wave speed
 is light speed and its entropy-density derivative vanishes.
+[Pulse review](AMT-ENTROPY-PULSE-REVIEW.md) confirms that exception.
+[The anisotropy test](AMT-ENTROPY-ANISOTROPY.md) shows why it matters:
+if both polarizations already reach the baseline speed at rest,
+requiring causality for both signs of a small density change forces
+that speed derivative to vanish. A mixed density and elastic-shape
+coupling survives the zero-field test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
