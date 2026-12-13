@@ -451,6 +451,11 @@ insufficient to slow waves on a pure slip patch.
 intermediate ratios without changing the conclusion. Even
 [allowing an independent curl force](AMT-ROTATION-FLUX.md)
 leaves the same obstruction under the stated local work law.
+[Flux review](AMT-ROTATION-FLUX-REVIEW.md) confirms both loads.
+[A sharper exterior argument](AMT-DIRECTION-EXTERIOR.md) shows
+that the original directional medium stays exactly at rest beyond
+its slower front. Two gradient drives alone exclude a continuous
+weak single-pair lift there, with no receiver support.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
