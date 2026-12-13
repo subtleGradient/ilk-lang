@@ -25,8 +25,10 @@ Use the [AT41 rest identities](AMT-ENTROPY-SKEW.md) including the
 virtual stress, isotropic positive smooth coefficients and curl
 pair. Assume a smooth local moving completion whose equations pass
 to limits of spacetime translates on compact sets, for example
-smooth first-order quasilinear equations with uniform bounds on
-states and first derivatives. Assume a compact regular state range,
+smooth first-order quasilinear equations. As clarified in the
+[independent audit](AMT-ENTROPY-AVERAGE-REVIEW.md), require uniform
+bounds on first spacetime derivatives of all translated fields
+in addition to limit closure. Assume a compact regular state range,
 the [AT36](AMT-ENTROPY-CURRENT.md) shape rate, and entropy balance
 `div(nu)=production` with continuous nonnegative production vanishing
 exactly at shape identity. Require:

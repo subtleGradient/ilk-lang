@@ -292,6 +292,11 @@ periodic exclusion. [A moving detector test](AMT-ENTROPY-AVERAGE.md)
 extends it to nonperiodic time averages under explicit uniform
 energy, production and regularity bounds. It does not by itself
 exclude isolated late pulses.
+[Review](AMT-ENTROPY-AVERAGE-REVIEW.md) confirms the moving
+average bound. [An instantaneous momentum test](AMT-ENTROPY-PULSE.md)
+also excludes isolated nonvanishing late pulses if the stated
+rest energy flux is complete, except when the cold wave speed
+is light speed and its entropy-density derivative vanishes.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
