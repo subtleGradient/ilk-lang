@@ -150,6 +150,8 @@ With a nonzero field, [a tilted reduction](LAW-SHIFT-CONSTRAINTS.md) found an ex
 
 ### U7 · Can the same motion come back?
 
+For [heat-dependent geometry](AST-HEAT-RETURN.md), a localized return without drift cannot confine a nonzero field under the stated stiffness and decay assumptions if total label excess is nonnegative. A separate [transport argument](AST-TRANSPORT.md) excludes a heated return with nonzero drift for either sign of label excess when the full material metric returns, stays uniformly regular and the exterior is at rest. The field then disperses. A repeating shape alone does not establish this kind of return.
+
 [Conserved helicity need not keep energy together](LAW-HELICITY.md). In both proposed field laws an exact knotted wave conserves its electric and magnetic helicities while its energy leaves every fixed-radius ball, even one following the wave. Scaling the wave keeps those helicities while making the energy arbitrarily small. In general the coupled laws do not even conserve the usual combined optical charge. This is a constructed counterexample to protection by helicity alone.
 
 Even with a field initially present, [G1 excludes localized recurrence](LAW-G1-RETURN.md) under the stated smoothness, positive heating factor and isolation assumptions. Returning velocity and heat force the material to rest. Momentum balance then forces uniform density, leaving a free finite-energy field that disperses. This rules out recurrence, not every transient.
