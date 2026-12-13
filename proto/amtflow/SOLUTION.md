@@ -863,6 +863,10 @@ confirms the local-current qualification.
 [Gradient-dependent speed](AMT-REACTION-GRADIENT-SPEED.md)
 still fails on a closed scalar branch: work requires opposite
 signs for the two corrections needed to slow the wave.
+[Gradient review](AMT-REACTION-GRADIENT-SPEED-REVIEW.md)
+verifies the cubic identity. [Two-way release](AMT-REACTION-BIDIRECTIONAL.md)
+tests conversion to the opposite direction and polarization
+without assuming scalar invariance.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
