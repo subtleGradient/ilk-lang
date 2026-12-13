@@ -594,6 +594,12 @@ distinguishes sampling several events from differentiating
 at one. [Rank-two geometry](AMT-WEDGE-ORTHOGONAL.md) permits
 both orthogonal gradients and a unique rotational velocity
 when the projected area density separates and the speed is known.
+[Rank-two review](AMT-WEDGE-ORTHOGONAL-REVIEW.md) confirms
+this. [The total-load test](AMT-WEDGE-SPLIT.md) finds a
+continuous ambiguity if the longitudinal gradient is free,
+but separates both speeds for pairwise perpendicular velocities
+with nonzero slip along the magnetic axis. Its longitudinal
+sign still needs independent information.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

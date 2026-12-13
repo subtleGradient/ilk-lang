@@ -651,6 +651,12 @@ verify the corrected controls and distinguish sample rank.
 [AT106](../proto/amtflow/AMT-WEDGE-ORTHOGONAL.md) tests rank
 two. Drop the separately supplied longitudinal budget.
 
+[AT106 review](../proto/amtflow/AMT-WEDGE-ORTHOGONAL-REVIEW.md)
+verifies the orthogonal case. [AT107](../proto/amtflow/AMT-WEDGE-SPLIT.md)
+tests unknown longitudinal load. Compare the recovered area
+with the closed skew field and test whether the same pair
+could carry a localized transverse wave.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
