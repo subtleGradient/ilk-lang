@@ -10,6 +10,7 @@ import itertools
 import unittest
 
 from law_source_check import Poly, X, exterior
+from sc1_relax_check import State, I as I3R, ZERO, spatial
 
 ALPHA = F(1, 137)
 G1 = F(1, 2)*ALPHA
@@ -112,7 +113,9 @@ def real_roots(p):
     return vneg - vinf
 
 
-def pencil(k, w, cL2, cT2, eps, nu, sig, G):
+def pencil(k, w, cL2, cT2, eps, nu, sig, G, b=(0, 0, 0)):
+    """G: magnetic jet, R_B = sig G x xi_t (G = grad_perp lambda, sig = sigma).
+    b: electric jet, R_E = b (k.xi) from -delta(lambda) dw0; its k-parallel part is removed by Gauss."""
     Gx, Gy, Gz = G
     S = [[0, -Gz, Gy], [Gz, 0, -Gx], [-Gy, Gx, 0]]
     H = [[UP([0]) for _ in range(5)] for _ in range(3)]
@@ -127,9 +130,13 @@ def pencil(k, w, cL2, cT2, eps, nu, sig, G):
         K[i][i] = OM*OM*w - w*k*k*stiff[i]
     for i in (3, 4):
         K[i][i] = OM*OM*eps
-    for a in range(5):
-        for b in range(5):
-            K[a][b] = K[a][b] - sum((H[i][a]*H[i][b] for i in range(3)), UP([0]))*nu
+    HE = [[UP([0]) for _ in range(5)] for _ in range(2)]     # transverse E_y, E_z
+    HE[0][3], HE[1][4] = OM, OM
+    HE[0][0], HE[1][0] = UP([-k*b[1]]), UP([-k*b[2]])
+    for p_ in range(5):
+        for q_ in range(5):
+            K[p_][q_] = (K[p_][q_] - sum((H[i][p_]*H[i][q_] for i in range(3)), UP([0]))*nu
+                         + sum((HE[i][p_]*HE[i][q_] for i in range(2)), UP([0]))*eps - (OM*OM*eps if (p_ == q_ and p_ >= 3) else UP([0])))
     return K
 
 
@@ -139,6 +146,17 @@ def sc1a(s, r=F(1, 2), m=F(1, 2)):
     cL2 = s*(1 + 4*ALPHA/3)/(m + s)
     cT2 = ALPHA*s/(m + s)
     return w, cL2, cT2, G1 + 2*D/ALPHA, G1 + 2*r*D/ALPHA
+
+
+def sc1h(s, m=F(1, 2), chi=F(0), r=F(1, 2)):
+    """Isotropic SC-1 point with heat: w, cL2, cT2, cb2 (= s^2/w), eps, nu."""
+    D = (s - 1)**2/2
+    w = s*(m + chi + s)
+    return (w, s*s*(1 + 4*ALPHA/3)/w, ALPHA*s*s/w, s*s/w, G1 + 2*D/ALPHA, G1 + 2*r*D/ALPHA)
+
+
+def block_light_cone(w, cL2, eps, nu, G, b):
+    return (w*(1 - cL2) + eps*b*b - nu*G*G)*(eps - nu) - (eps*b + nu*G)**2
 
 
 class Shift(unittest.TestCase):
@@ -190,7 +208,9 @@ class Shift(unittest.TestCase):
                 self.assertGreater(w - nu*sig*sig*Gy*Gy, 0)               # kinetic positivity
 
     def test_luminal_points_any_gradient(self):
-        """D = 0 (s = 1, Phi = 0, any heat): eps = nu, every G with a component perp to k is superluminal."""
+        """D = 0 (s = 1, Phi = 0, any heat): eps = nu, every G with a component perp to k is superluminal.
+        On shell this jet alone is the exact static heat spot (G = lambda_chi grad chi, no acceleration);
+        a density gradient also forces acceleration (see test_luminal_on_shell_cases)."""
         w, cL2, cT2, eps, nu = sc1a(F(1))
         self.assertEqual(eps, nu)
         for G in ((0, F(1, 1000), 0), (F(1, 100), F(1, 50), F(-1, 70)), (0, 0, F(1, 10**4))):
@@ -254,6 +274,109 @@ class Shift(unittest.TestCase):
                 self.assertNotEqual(p.c, det(K0).c)
                 above = roots_above(p, F(1) + F(1, 10**9))
                 self.assertEqual(above >= 1, luminal)
+    # ------------------------------------------------------------ correction (on-shell jets)
+    def test_on_shell_accelerations(self):
+        """At s = 1, Phi = 0, rest, gradient ds/dy = sp: momentum balance w a_y = -d_y T^yy.
+        Uniaxial labels, gamma = I: d_y T^yy = (1 + 4 alpha/3) sp = w cL2 sp.
+        Relaxed memory (B = I, gamma = C everywhere): d_y T^yy = sp = w cb2 sp.
+        Heat gradient: no stress gradient, a = 0 (exact static heat spot)."""
+        sp = F(3, 7)
+        for m in (F(1, 2), F(1)):
+            for chi in (F(0), F(1, 7)):
+                st = State(spatial(I3R), I3R, m, chi, F(1))
+                w = st.e + st.b
+                self.assertEqual(w, m + chi + 1)
+                dp = ZERO.copy()
+                dp[1, 2] = sp                                   # d_y of label gradient, uniaxial along y
+                dT = st.jet(dp, 0*I3R)[0]
+                self.assertEqual(dT[2, 2], (1 + 4*ALPHA/3)*sp)
+                self.assertEqual((dT[1, 2], dT[3, 2], dT[0, 2]), (0, 0, 0))
+                dg = sp*I3R*F(2, 3)
+                dg[1, 1] = -sp*F(4, 3)                          # d_y C at B = I
+                dT = st.jet(dp, dg)[0]
+                self.assertEqual(dT[2, 2], sp)
+                self.assertEqual((dT[1, 2], dT[3, 2]), (0, 0))
+                dT = st.jet(ZERO, 0*I3R, sp)[0]
+                self.assertTrue(all(dT[i, j] == 0 for i in range(4) for j in range(4) if (i, j) != (0, 0)))
+
+    def test_block_formula_with_acceleration(self):
+        w, cL2, cT2, cb2, eps, nu = sc1h(F(11, 10))
+        for G, b in ((F(1, 100), F(-1, 70)), (F(1, 3), F(2, 5)), (F(0), F(1, 9))):
+            K = pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, G, 0), (0, b, 0))
+            for a_ in (0, 3):
+                for b_ in (1, 2, 4):
+                    self.assertEqual(K[a_][b_].deg(), -1)
+            blk = K[0][0]*K[3][3] - K[0][3]*K[3][0]
+            self.assertEqual(blk.at(F(1)), block_light_cone(w, cL2, eps, nu, G, b))
+
+    def test_luminal_on_shell_cases(self):
+        """D = 0 (s = 1, Phi = 0), w = u (sigma = 1): b = -c*^2 G with c* = 0 (heat spot),
+        cL (uniaxial labels) or cb (relaxed memory). Light-cone block det = -nu^2 G^2 (1 - c*^2)^2 < 0."""
+        for m in (F(1, 2), F(1)):
+            for chi in (F(0), F(1, 7)):
+                w, cL2, cT2, cb2, eps, nu = sc1h(F(1), m, chi)
+                self.assertEqual(eps, nu)
+                for c2 in (F(0), cL2, cb2):
+                    for G in (F(1, 1000), F(1, 10)):
+                        b = -c2*G
+                        self.assertEqual(block_light_cone(w, cL2, eps, nu, G, b), -(nu*G*(1 - c2))**2)
+                        p = det(pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, G, 0), (0, b, 0)))
+                        self.assertGreaterEqual(roots_above(p, F(1)), 1)
+        # exceptional cancellation b = -G (possible only for other sigma choices): block det zero
+        w, cL2, cT2, cb2, eps, nu = sc1h(F(1))
+        self.assertEqual(block_light_cone(w, cL2, eps, nu, F(1, 10), F(-1, 10)), 0)
+
+    def test_bound_relaxed_memory_r_half(self):
+        """s = 1.1, r = 1/2, relaxed-memory compression (b = -cb2 G). Three necessary limits on the
+        k ⊥ G ray: light-cone sign of the block (~3.99), transverse kinetic speed (~2.54), and the effective
+        longitudinal stiffness w cL2 - eps b^2 (~1.88), which binds first (imaginary roots). Bracket the exact threshold by Sturm."""
+        s = F(11, 10)
+        w, cL2, cT2, cb2, eps, nu = sc1h(s)
+        den = (nu - eps*cb2*cb2)*(eps - nu) + (nu - eps*cb2)**2
+        block = w*(1 - cL2)*(eps - nu)/den
+        trans = w*(1 - cT2)/nu
+        self.assertLess(trans, block)
+
+        def ok(G):
+            p = det(pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, G, 0), (0, -cb2*G, 0)))
+            return roots_above(p, F(1)) == 0 and real_roots(p) == 10
+
+        def stiff(G):                      # block quadratic in Om at Om = 0: nu (w cL2 - eps b^2)
+            b = -cb2*G
+            return w*cL2 - eps*b*b
+        lo, hi = F(0), F(2)
+        self.assertTrue(ok(lo + F(1, 10**6)) and not ok(hi))
+        for _ in range(30):
+            mid = (lo + hi)/2
+            lo, hi = (mid, hi) if ok(mid) else (lo, mid)
+        self.assertTrue(ok(lo) and not ok(hi))
+        self.assertLess(hi*hi, trans)                  # binds before both other limits
+        self.assertGreater(stiff(lo), 0)               # it is the sign of the effective longitudinal
+        self.assertLess(stiff(hi), 0)                  # stiffness: Om < 0 root, growth ~ k (Hadamard)
+        self.assertTrue(F(18, 10) < lo*lo < F(19, 10))
+
+    def test_lambda_of_D_bounded_gradient_domain(self):
+        """lambda = lambda(D), lambda' = 1, relaxed-memory compression: G = (s-1) ds. The necessary
+        gradient bound |ds|^2 <= bound/(s-1)^2 tends to a finite nonzero limit as s -> 1."""
+        vals = []
+        for s in (1 + F(1, 10**3), 1 + F(1, 10**4), 1 + F(1, 10**5)):
+            w, cL2, cT2, cb2, eps, nu = sc1h(s)
+            den = (nu - eps*cb2*cb2)*(eps - nu) + (nu - eps*cb2)**2
+            vals.append(w*(1 - cL2)*(eps - nu)/den/(s - 1)**2)
+        self.assertTrue(all(v > 0 for v in vals))
+        self.assertLess(abs(vals[2] - vals[1]), vals[2]/100)
+        w0, cL0, _, cb0, g, _ = sc1h(F(1))
+        limit = w0*(1 - cL0)*(F(1, 2))/ALPHA/(g*g*(1 - cb0)**2)
+        self.assertLess(abs(vals[2] - limit), limit/100)
+
+    def test_lambda_of_Phi_isotropic(self):
+        """At isotropic points Phi has a minimum: grad Phi = 0 and the first variation of Phi vanishes
+        (tr dY = 0 at Y = I by unimodularity). So lambda(Phi) gives R = 0 there at linear order."""
+        for tt in (F(1, 10), F(1, 1000)):
+            Y = [1 + tt, F(1), 1/(1 + tt)]
+            self.assertEqual(Y[0]*Y[1]*Y[2], 1)
+            self.assertEqual(sum(Y) - 3, tt*tt/(1 + tt))              # second order
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

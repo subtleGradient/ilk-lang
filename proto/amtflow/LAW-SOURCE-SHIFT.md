@@ -169,3 +169,88 @@ superluminality. **5/5 OK.**
 * The general-r bound is necessary only, holds at isotropic points, and was checked on the `k ⊥ G` ray.
 * `dw₀` jets were not analyzed.
 * Nonlinear well-posedness is out of scope.
+
+## Correction · 2026-12-12 (supersedes L1, L2 and the conclusion above where they differ)
+
+The freeze above and the first-edition results are preserved. Four
+defects were found on review. **The conclusion now holds only for the
+states listed below.**
+
+1. **Block direction.** For `k ⊥ G`, `R_B ∝ G×ξ̇_∥` points along `k×G`, so `k×C` must too. The invariant block is therefore `{ξ_∥k, C along G}`, not "C along k×G". The code (`G ∥ ŷ`, `C_y`) was right; the text was wrong.
+2. **Normalization.** Write `G = ∇_⊥λ` and `R_B = σG×ξ̇`. The bounds carry `σ²G²`; the earlier text doubled σ. Every check uses `σ = 1` (`w = u♭`), so no number changes.
+3. **On-shell jets.** A density gradient at rest forces acceleration, `w a = −∇·T`. Then `dw₀ ≠ 0`, and `R` gains the electric term `−δλ dw₀ = b(k·ξ)` with `b = λ_s s a`. The earlier gradient-only pencil is on-shell only for the **static heat spot**: there `G = λ_χ∇χ`, `a = 0`, `dw₀ = 0` ([AMT-LOCALIZE L3](AMT-LOCALIZE.md#3-an-exact-static-family-isobaric-heat-spots-l3)).
+4. **Scope of "D = 0".** `s=1` alone does not give `D=0`; Φ must vanish too, and after memory evolves Φ need not vanish where `s=1`. The claims about "every unloaded point" and "every compression" are withdrawn.
+
+### On-shell accelerations (exact, R1 jets)
+
+At `s=1, Φ=0`, at rest, with `∂_y s = s′`, the R1 stress jet gives
+`∂_y T^yy`:
+
+| Data | `∂_y T^yy` | `a = −∂_yT^yy/w` | `b = λ_s s a` |
+|---|---|---|---|
+| uniaxial labels, `γ = I` | `(1+4α/3)s′ = w c_L² s′` | `−c_L² s′` | `−c_L² G` |
+| relaxed memory (`B_el = I`, `γ = C`) | `s′ = w c_b² s′` | `−c_b² s′` | `−c_b² G` |
+| heat gradient only | 0 | 0 | 0 |
+
+Here `w = m+χ+1` and `c_b² = s/(m+χ+s)` (`= s²/w`). For relaxed memory
+at general isotropic s, `b = −c_b²G`.
+
+### Corrected block and what is proved
+
+With both jets, the `{ξ_∥k, C along G}` light-cone determinant is
+
+    det/k⁴ = (w(1−c_L²) + εb² − νσ²G²)(ε−ν) − (εb + νσG)².
+
+This is checked against the full 5×5 pencil.
+
+**Proved superluminal at a point** (`w = u`, frozen coefficients):
+
+* **(a) Static heat spot.** `s=1, Φ=0`, relaxed memory, any heat χ, `∇χ ≠ 0`, and `λ_χ ≠ 0` at that state.
+* **(b) Initial data at rest with `D=0`.** That is `s=1, Φ=0` with `∇s ≠ 0`, given by either uniaxial labels with `γ=I`, or relaxed memory, and `λ_s(1,0,χ) ≠ 0`. Here `det/k⁴ = −ν²G²(1−c_*²)² < 0` with `c_* = c_L` or `c_b`.
+* **(c) `r = 1` with a heat gradient** at the isotropic point `s = 1.1`.
+
+All three pass for both masses, `χ = 0, 1/7`, and `G = 10⁻³, 10⁻¹`, with
+Sturm counts confirming a root above the cone.
+
+### `r<1, D>0` — sampled bounds (`s = 1.1, r = ½`, SC-1a)
+
+* **Heat gradient (on shell):** `G² ≤ 0.39` from the light-cone block.
+* **Relaxed-memory compression (on shell, `b = −c_b²G`):** three necessary limits apply on the `k ⊥ G` ray:
+  * block light-cone sign, `≈ 3.99`;
+  * transverse speed `w(1−c_T²)/ν ≈ 2.54`;
+  * **effective longitudinal stiffness** `w c_L² − εb² > 0`, which binds first at `G² ≈ 1.88`. Beyond it the pencil has imaginary roots, a growth rate ∝ k (Hadamard), rather than a superluminal one.
+
+  An exact Sturm bracket gives `1.8 < G*² < 1.9`, with all 10 roots real below it.
+
+### What is not closed
+
+* **λ depending only on Φ.** At isotropic points Φ has its minimum: `∇Φ = 0`, and the first variation vanishes (`tr δY = 0` at `Y=I` by unimodularity). So `R = 0` there and the arguments above do not apply. Anisotropic points (`Φ>0`, hence `D>0`) are not analyzed.
+* **λ with vanishing first derivatives at `D=0`.** Example: `λ(D)`, which has `λ_s = λ_χ = 0` there, so (a) and (b) do not apply. Near `D=0` the light-cone block yields a **finite gradient domain**. For `λ′(D) = 1` and relaxed-memory compression, `|∇s|²` is at most a limit `w₀(1−c_L²)(1−r)/(αg²(1−c_b²)²) ≈ 2.27·10⁷` at `r=½`, so `|∇s| ≲ 4.8·10³` in G1 units. Whether evolution stays in such a domain (gradient steepening) is unknown.
+* **Other σ.** With `σ ≠ 1` the electric jet gains `∇σ` and `δσ` terms. At luminal points the block determinant is `−ν²(b+σG)²`, which can vanish (`b = −σG`). So cancellation is possible and is not excluded.
+* **Not analyzed:** vorticity jets (magnetic `dw₀`), anisotropic points, nonlinear well-posedness.
+
+**Corrected conclusion.** A state-dependent shift with `w = u` is acausal
+on explicit on-shell data wherever `λ_χ` or `λ_s` is nonzero at a `D=0`
+state: heat spots, or `D=0` crossings of uniaxial or relaxed-memory
+compressions. Shifts depending only on Φ, or vanishing to first order at
+`D=0`, survive the tests made here. They are causal at most on a
+bounded-gradient domain, which is a constrained, not closed, loophole.
+
+### Checks and receipt
+
+New exact tests:
+* R1 stress jets for the three data types (both masses, two heats);
+* the corrected block formula against the pencil;
+* the luminal on-shell cases (a–c) with Sturm;
+* the `b = −σG` cancellation;
+* the relaxed-memory bracket with the stiffness sign;
+* the λ(D) gradient-domain limit (agreement within 1% at `s−1 = 10⁻⁴, 10⁻⁵`);
+* the second-order Φ variation.
+
+The earlier gradient-only tests are relabelled as the heat-gradient
+(on-shell) case.
+
+**Receipt.** cake, lane `amt-source`, nice 10, one BLAS thread.
+* First, the bound test failed because its "above" sample lost hyperbolicity rather than turning superluminal.
+* Next, I misattributed the binding limit to the discriminant. A diagnosis showed it is the stiffness sign, and the assertion now checks that.
+* **11/11 OK.**
