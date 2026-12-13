@@ -1,7 +1,7 @@
 ---
 id: task-shatter-detect
 level: low
-status: in-progress
+status: pending
 blocked_by: ["task-shatter-collider-plan", "task-shatter-zoo"]
 ---
 
@@ -18,3 +18,5 @@ Done when known answers, random fields, adversarial replacements and two indepen
 2026-12-12: [D2 preregistration](../proto/amtflow/DETECT3-D2-FREEZE.md) and [scoped affine-column pass](../proto/amtflow/DETECT3-D2.md). At both grids A/B certified 64/80 and 80/80 true continuations, ruled out 64/64 replacements and abstained on all geometry-only or gapped pairs. The shared proof requires complete within-step material motion. Pending for general mesh lineage, D1a topology and outstanding field/event criteria. Planted only.
 
 2026-12-12: [D3 freeze](../proto/amtflow/DETECT3-D3-FREEZE.md) and [periodic tetrahedral panel](../proto/amtflow/DETECT3-D3.md). Both traversals matched 260 endpoint enclosures, 128 timed events and 188 pair verdicts per setting; missing motion cost 42/42 true links. Prescribed PL surfaces only. Pending for replay-derived motion bounds, independent event reduction, D1a strand clearance, fracture/flow association and physical collisions.
+
+2026-12-12: [D4 freeze](../proto/amtflow/DETECT3-D4-FREEZE.md) and [replay certificate](../proto/amtflow/DETECT3-D4.md). Independent Boolean reduction matched all D3 answers on both grids. One MEET fan stays enclosed across 31 regenerated drift chords by exact oriented completion; prescribed octahedron samples permit an unseen closure. Conditional discrete geometry only. Next: adjacent fans sharing a moving rim through touch; general contact, strand clearance and flow attribution remain open.
