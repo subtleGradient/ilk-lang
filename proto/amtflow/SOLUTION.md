@@ -876,6 +876,8 @@ co-moving pressure at quadratic order.
 confirms the mixing calculation. [General scalar production](AMT-REACTION-PRODUCTION.md)
 adds a nonnegative work cost for freely preparable gapless
 scalar modes with positive quadratic work.
+[Turning polarization](AMT-REACTION-TWIST.md) tests handed
+first-derivative work at its least expensive pitch.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
