@@ -944,6 +944,11 @@ global reconstruction from hidden local work. Test whether
 opposite light modes necessarily defeat stable tensor energy
 readout even when the squared rotation load is measured.
 
+[AT163 review](../proto/amtflow/AMT-REACTION-DOUBLET-REVIEW.md)
+checks the inverse. [AT164](../proto/amtflow/AMT-REACTION-STANDING.md)
+tests extension energy. Remove bookkeeping modes from the
+argument by requiring only later observable rotational work.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

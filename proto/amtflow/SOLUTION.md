@@ -846,6 +846,10 @@ distinction between the extension and its constraints.
 [Isotropic constrained control](AMT-REACTION-DOUBLET.md)
 restores a light branch at the cost of independently
 prepared energy invisible on a local cold patch.
+[Carrier review](AMT-REACTION-DOUBLET-REVIEW.md) verifies
+the instability. [Standing packets](AMT-REACTION-STANDING.md)
+hide order-one extension energy even on fixed observation
+windows, including compact data under polynomial constraints.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
