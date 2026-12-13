@@ -97,6 +97,10 @@ The [engineered preparation](AST-CUBIC-PREP.md) begins at neutral rest and contr
 
 [Tilted timing](AST-CUBIC-CONTROL.md) can supply the phase gradient of a moving cycle without moving the whole bath. The [longer-hold argument](AST-CUBIC-DWELL.md) trades preparation time for a chosen finite interval of unforced motion. Its quantifiers matter: preparing for a longer observation is different from following one release forever. A second discriminating question is whether two such cycles exert measurable forces and exchange charge.
 
+## An interaction with a phase test · 2026-12-12
+
+For two prepared profiles the [momentum flux at the midpoint](AST-CUBIC-PAIR.md) could have measured only interference in the tails. [The local center calculation](AST-CUBIC-PAIR-CORE.md) recovers the same leading force at each core. Equal phases pull inward, opposite phases push outward, and a quarter turn maximizes initial charge exchange instead. The force falls exponentially with separation. These are reverse controls for the proposed fields, not a fit to a known force or evidence that the medium selects these states.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
