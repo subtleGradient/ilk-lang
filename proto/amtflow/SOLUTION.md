@@ -833,6 +833,9 @@ outruns the threshold load for coincident compact launch radii.
 [Shear review](AMT-REACTION-SHEAR-REVIEW.md) confirms the cap.
 [Launch-time work](AMT-REACTION-INFRARED.md) tests arbitrary
 signed local skew corrections without waiting a wavelength.
+[Launch review](AMT-REACTION-INFRARED-REVIEW.md) also rejects
+diagonal equality at fourth order. [Two coupled branches](AMT-REACTION-HYBRID.md)
+pay rotation but require extra data and slow the gapless mode.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
