@@ -1109,6 +1109,11 @@ verifies the necessary jet condition.
 [All-slice degeneracy](AMT-NULL-DERIVATIVE-BOOST.md)
 tests the full nonlinear remainder by tilting the
 initial cut at a fixed physical jet.
+[Boost review](AMT-NULL-DERIVATIVE-BOOST-REVIEW.md)
+confirms the full acceleration-sector necessity result.
+[Full Hessian test](AMT-NULL-HESSIAN.md) finds that a
+manifestly second-order gauge source at zero field is
+only a boundary for a single clock.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -1249,6 +1249,13 @@ checks the quadratic jet. [AT221](../proto/amtflow/AMT-NULL-DERIVATIVE-BOOST.md)
 tests the full K sector. Change the derivative type:
 allow an arbitrary Hessian but first demand manifest
 second-order gauge equations.
+
+[AT222](../proto/amtflow/AMT-NULL-HESSIAN.md) tests
+manifest order. Drop that assumption and retain the
+single scalar pair with an independently healthy
+zero-field scalar law.
+[AT221 review](../proto/amtflow/AMT-NULL-DERIVATIVE-BOOST-REVIEW.md)
+verifies the boosted degeneracy argument.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
