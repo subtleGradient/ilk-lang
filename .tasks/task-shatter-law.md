@@ -29,4 +29,4 @@ The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mo
 
 [General strain feedback](../proto/amtflow/LAW-NULL-GENERAL.md) distinguishes a field-dependent strain domain from one common neighbourhood. State which is required and why. A quartic escape under the weaker requirement gives up field-dependent linear stiffness at rest.
 
-[Inertia audit](../proto/amtflow/LAW-INERTIA.md) rejects simultaneous CM front and instantaneous-modulus readings for a single displacement. For the globally causal frozen I-A/B alternatives, check recurrent motion, residual static strain and relaxed dilute stability before considering evolution. Keep amplitude thresholds distinct from front speeds.
+[Inertia audit](../proto/amtflow/LAW-INERTIA.md) rejects simultaneous CM front and instantaneous-modulus readings for a single displacement. [I-A/B with a relaxing fraction](../proto/amtflow/LAW-MINORS.md) fail the scoped recurrence test and show dilute instabilities despite causal frozen waves. Test fully reversible motion separately. Keep amplitude thresholds distinct from front speeds.
