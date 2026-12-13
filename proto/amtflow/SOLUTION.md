@@ -750,6 +750,9 @@ the weighted estimate and the all-time trace limit.
 [Relative shells](AMT-CONE-SHELL.md) also control the far
 exterior through a later energy trace: all initial energy
 asymptotically lies at radius/time one under those hypotheses.
+[Shell review](AMT-CONE-SHELL-REVIEW.md) confirms this and
+derives a radial launch bound. [Angular convergence](AMT-CONE-ANGLES.md)
+gives a unique limiting energy distribution on the sphere.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
