@@ -218,6 +218,13 @@ patch boundary. [At a symmetry center](AMT-MEMORY-CENTER.md),
 even the complete pointwise tensor history can be identical for
 opposite traction contrasts under the proposed R1 law. This does
 not settle what spatial derivatives recover.
+[Spatial recovery](AMT-MEMORY-JETS.md) succeeds at that center if
+the metric axis transports matter and load controls its speed.
+Third spatial derivatives suffice and can be necessary. [Curvature
+review](AMT-MEMORY-CURVATURE-REVIEW.md) confirms that the recovered
+nonlinear memory need not be a displacement metric even after
+rescaling, for a controlled history that exceeds unit proper density
+somewhere.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -185,6 +185,18 @@ does allow reciprocal exchange, but the simplest control fails
 the load and pressure tests. We need to distinguish an actual
 exchange law from a prescribed refractive index.
 
+## What does the tensor remember? · 2026-12-13
+
+The [optical comparison](AMT-OPTICAL-TANGENCY-REVIEW.md) failed even
+the first time derivative of one proposed velocity constraint.
+We turned to a different question: does the tensor already contain
+the signed shear history needed by a relaxing medium? [Two returns](AMT-MEMORY-CENTER.md)
+look identical at the center despite opposite residual tractions
+in our R1 comparison. But [nearby entries](AMT-MEMORY-JETS.md) can
+restore that information if the metric axis is the material velocity.
+Before adding memory to the record, test whether that identification
+works along moving paths and what precision it requires.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
