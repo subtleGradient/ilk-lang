@@ -84,8 +84,9 @@ with slip perpendicular to the wedge initially and to first order.
 restores a compact free-wave control with bounded integrated load.
 If slip is perpendicular to vorticity, two pulses starting with
 zero rotational velocity can reach identical local leading tensor
-data with opposite scale rates. Their surrounding fields and
-histories differ. This tests local snapshot sufficiency, not
+data with opposite scale rates. [Independent review](AMT-ORTHOGONAL-RADIATION-REVIEW.md)
+confirms that their surrounding fields and histories differ.
+This tests local snapshot sufficiency, not
 the necessity of a new physical field.
 
 [One scale rate suffices](AMT-SCALE-RATE.md) for causal local

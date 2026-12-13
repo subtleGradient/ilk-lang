@@ -158,8 +158,10 @@ to **vorticity** predict different outcomes. The [former](AMT-RADIATION-LIFT.md)
 forces growing integrated load for compact outgoing free radiation.
 The [latter](AMT-ORTHOGONAL-RADIATION.md) permits a bounded-load wave
 but exposes what can be lost in a local tensor snapshot: signed
-circulation through the surrounding region. The next question is
-whether tensor rates can supply that information causally.
+circulation through the surrounding region. [Independent review](AMT-ORTHOGONAL-RADIATION-REVIEW.md)
+confirmed this local ambiguity. [One scale rate](AMT-SCALE-RATE.md)
+appears to restore local prediction in the axial example. The next
+question is what survives when the polarization is unrestricted.
 
 ## What to carry into the next session
 
