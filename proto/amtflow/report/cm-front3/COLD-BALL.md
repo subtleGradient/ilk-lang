@@ -111,3 +111,24 @@ For a supplied file on the compute host, replace `check` with
 JSON keys are `bulk`, `radial`, `residual`. Full support checks extent,
 not resolution; even a ball containing only one nonzero-weight node may
 fit inside a recording.
+
+## Independent command-line comparison
+
+Before running: shape `(13,9,11,10)`, center `(5,4,6,4)`, `Δct=1/8`,
+`Δx=1/4`, `R=5/8`. For integer offsets `t,x,y,z` from the center take
+`q=1` on `x=y=0`, otherwise `q=(12+t−x)/32`. Use the manufactured
+`W=(t+z,x−y,x+y)/32`, `p=(1/q−q)W/(1−|W|²)`, lower skew slots
+`(1,…,6)/16`. Evaluate the full ordered raised projector deviation
+including skew against the two test matrices using exact rational
+offsets. Compare the CLI's three volume-weighted sums with that reference
+within `1e−14` absolute. This checks noncubic strides and a subset with
+flat **symmetry** (the skew entries are nonzero),
+not an evolution.
+
+On tosh (nice +10, 512 MiB address cap, 15 CPU seconds), reader SHA-256
+`c2a7919cb5fac2edadee874c1547af447e504529a4d3b0ec258f68e4ac64645c`,
+401 interior nodes gave `bulk=0.2027733356810536`,
+`radial=0.25454896385998776`, `residual=−0.05177562817893416`.
+Maximum absolute discrepancy from exact rational sums: `1.631e−16` or less.
+See the [continuum bound](../../sources/TENSOR-COLD-BALL.md) for the
+distinction between a sampled moment and an exact local balance.

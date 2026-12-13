@@ -89,7 +89,9 @@ is twice rotation squared minus twice slip squared in tensor units.
   to `dy`, so `j_F=0`, and `dF=0` by construction. Yet `I_F/4=−2fg`.
   With `f=g` the smooth function `exp(−1/s)` for positive argument and
   zero otherwise, at `x=0`, `x⁰>0`, the time component on the right is
-  `4f²/(x⁰)²`. It is not uniformly `O(f²+g²)` near zero. This tests
+  `−4f²/(x⁰)²`: differentiate `−2fg` with respect to `x⁰` on
+  the diagonal. The first transcription omitted the minus sign; the
+  magnitude is not uniformly `O(f²+g²)` near zero. This tests
   first-order hypotheses, **not** solvability of the second row for a
   prescribed `D`. Fixed-scale amplitude order is not a pointwise bound.
 
@@ -202,3 +204,6 @@ This counterexample concerns the stated subsystem only. It neither
 realizes a Clebsch load history nor satisfies the weak cyclic equation.
 It isolates why full stress conservation and even exact partial skew
 divergence cannot by themselves justify the raw ball estimate.
+
+The [slice test](TENSOR-COLD-SLICE.md) and [two-flux test](TENSOR-COLD-COMBINED.md)
+remove the uniform skew-square hypothesis under different conditions.
