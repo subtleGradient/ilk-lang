@@ -1326,6 +1326,10 @@ confirms the shock defect. [AT235](../proto/amtflow/AMT-NULL-TWO-SUBTRACTION.md)
 tests zero-flux repair. Return to binding: test broad,
 weak, possibly time-dependent cores without a small
 total norm or fixed launch radius.
+
+[AT236](../proto/amtflow/AMT-NULL-TWO-VIRIAL.md)
+tests whole-work confinement. Weight the dilation
+to test partial retention inside moving balls.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
