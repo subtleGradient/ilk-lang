@@ -268,6 +268,10 @@ energy on anisotropic backgrounds.
 reduction. [A moving-frame estimate](AMT-ENTROPY-DEPENDENCE.md)
 extends finite baseline dependence to differences of smooth solutions
 while they stay in the regular domain.
+[Frozen-symbol review](AMT-ENTROPY-SYMBOL-REVIEW.md) confirms
+all nine modes. [A transported coframe](AMT-ENTROPY-LOCAL.md)
+gives a short-time existence argument using auxiliary label
+gradients, without specifying new physical initial data.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
