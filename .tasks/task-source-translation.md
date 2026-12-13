@@ -7,6 +7,8 @@ blocked_by: ["task-source-cavitation", "task-source-master"]
 
 # Relate editions, variables, observers and applications
 
+Start with the [227 box/proof comparisons](task-source-master.md) and [accelerator traces](../proto/amtflow/ACCELERATOR.md#checks-before-writing-the-first-update). Prioritize the [two May Reynolds labels](../proto/amtflow/sources/wiki/accelerator.md#before-choosing-a-resting-reference), [pair-volume convention](../proto/amtflow/sources/wiki/volume.md) and [clock constructions](../proto/amtflow/sources/wiki/observer.md#preparing-a-moving-projectile). Carry forward any remaining exceptions with their original conditions.
+
 **December 13 reading:** [Nuclear Geometry](../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L471-L473)
 now states the director identification and explains how a circulating
 exterior can have zero local rotational stress. Read the [import notes](../proto/amtflow/sources/UPSTREAM-b31ebfc.md)

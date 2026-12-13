@@ -1,7 +1,7 @@
 ---
 id: task-source-master
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-source-inventory"]
 ---
 
@@ -31,5 +31,12 @@ Done only after point-wise source review, including exceptions.
 The [five Part II companions](../proto/amtflow/sources/README.md#master-reading-companions)
 cover §§1–227. [Initial cross-references](../proto/amtflow/sources/BRIDGES.md)
 restore §48 before §49. All 227 Part I box headings are paired with
-Part II page links by printed number. Still check the substance of each
-pair and record later reuse and exceptions beyond explicit section references.
+Part II page links by printed number. The substantive comparisons cover
+[1–48](../proto/amtflow/sources/PAIR-001-048.md),
+[49–90](../proto/amtflow/sources/PAIR-049-090.md),
+[91–146](../proto/amtflow/sources/PAIR-091-146.md),
+[147–186](../proto/amtflow/sources/PAIR-147-186.md) and
+[187–227](../proto/amtflow/sources/PAIR-187-227.md).
+Verified one row per number in order. Qualifications and unresolved
+readings carry into [translation](task-source-translation.md); completing
+this reading does not assert agreement between all formulations.

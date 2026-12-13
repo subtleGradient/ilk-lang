@@ -25,6 +25,8 @@ Start with *Cavitation Mechanics 101*, November 2026, by Binyamin Tsadik Bair-Mo
 
 ## Master reading companions
 
+For every section the [Master guide](wiki/Master.md) links both the proof notes and a comparison of the Part I box with Part II, including qualifications and later uses. Look up the number in the comparison before transferring a formula to another setting.
+
 [§§1–48 · glossary through distributed strain](M001-048.md) → [§§49–90 · wave conversion, pressure and confinement](M049-090.md) → [§§91–146 · interactions and wave mechanics](M091-146.md) → [§§147–186 · materials and invariants](M147-186.md) → [§§187–227 · high energy and synthesis](M187-227.md).
 
 Next: [cross-edition readings](BRIDGES.md) and [old questions and their source antecedents](WORK.md).

@@ -203,7 +203,8 @@ def master_guide(cues):
         n = int(number)
         if n in companions:
             span = companions[n]
-            rows.extend(["", f"## {n}", "", f"[Reading notes for §§{span}](../M{span}.md)", ""])
+            rows.extend(["", f"## {n}", "", f"[Reading notes for §§{span}](../M{span}.md) · "
+                         f"[Box versus proof and later uses](../PAIR-{span}.md)", ""])
         rows.append(f"- [§{n} · {title}]({PDF}#page={page}) — {cues['M'][n][0]}")
     return rows
 

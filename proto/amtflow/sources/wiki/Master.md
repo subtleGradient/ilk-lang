@@ -8,7 +8,7 @@ Binyamin Tsadik Bair-Mosheh, [May 2026 Master](https://zenodo.org/records/203680
 
 ## 1
 
-[Reading notes for §§001-048](../M001-048.md)
+[Reading notes for §§001-048](../M001-048.md) · [Box versus proof and later uses](../PAIR-001-048.md)
 
 - [§1 · Macroscopic Kinematics and the Causal Boundary](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=45) — Identify the clock behind linear expansion.
 - [§2 · The High-Redshift Chronometer](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=45) — Infer emission age from redshift, not travel duration.
@@ -61,7 +61,7 @@ Binyamin Tsadik Bair-Mosheh, [May 2026 Master](https://zenodo.org/records/203680
 
 ## 49
 
-[Reading notes for §§049-090](../M049-090.md)
+[Reading notes for §§049-090](../M049-090.md) · [Box versus proof and later uses](../PAIR-049-090.md)
 
 - [§49 · Mass-Volume Equivalence (E = mc2 )](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=95) — Identify which volume equals the incident wave volume.
 - [§50 · Viscoelastic Compressibility (Time Dilation & Choked Flow)](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=96) — Locate the incompressible throat within compressible surroundings.
@@ -108,7 +108,7 @@ Binyamin Tsadik Bair-Mosheh, [May 2026 Master](https://zenodo.org/records/203680
 
 ## 91
 
-[Reading notes for §§091-146](../M091-146.md)
+[Reading notes for §§091-146](../M091-146.md) · [Box versus proof and later uses](../PAIR-091-146.md)
 
 - [§91 · The Ground State Coupling Limits](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=136) — Identify the empirical fraction used to normalize coupling.
 - [§92 · Dynamic Kinematic Impedance (Asymptotic Freedom)](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=137) — Check the response time before assigning a coupling regime.
@@ -169,7 +169,7 @@ Binyamin Tsadik Bair-Mosheh, [May 2026 Master](https://zenodo.org/records/203680
 
 ## 147
 
-[Reading notes for §§147-186](../M147-186.md)
+[Reading notes for §§147-186](../M147-186.md) · [Box versus proof and later uses](../PAIR-147-186.md)
 
 - [§147 · The Statistical Sampling Axiom (Macroscopic Boundary Collision)](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=184) — Check how detector sampling enters the statistics.
 - [§148 · Wake Decoherence (Macroscopic Overwrite)](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=184) — Identify which wake the environment overwrites.
@@ -214,7 +214,7 @@ Binyamin Tsadik Bair-Mosheh, [May 2026 Master](https://zenodo.org/records/203680
 
 ## 187
 
-[Reading notes for §§187-227](../M187-227.md)
+[Reading notes for §§187-227](../M187-227.md) · [Box versus proof and later uses](../PAIR-187-227.md)
 
 - [§187 · The Legendre Hamiltonian Translation](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=225) — Check what stays fixed when differentiating the action.
 - [§188 · Continuous Wave Mechanics & Topological Phase States](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=227) — Separate propagating modes from localized rotation.

@@ -14,6 +14,8 @@ Three distinctions matter for simulation:
 
 ## Before choosing a resting reference
 
+**May uses `Re_c` twice.** [§44, pp. 89–90](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=89) takes the electron scale down to the relaxation length and [identifies `γ_crit = 1/α ≈ 137` with `Re_c`](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=90). [§205, p. 253](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=253) uses the inertial-to-viscous ratio at pinch-off and obtains 2. Both mention pinch-off. Keep the definitions with their passages; the identification between them remains open. See [§44 in context](../PAIR-001-048.md).
+
 [May §205](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=252) follows a shrinking eddy to a Compton length. The [condensed pinch-off proof](../../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2414-L2428) gives `Re_c = 2`. But the [condensed defect at rest](../../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2621-L2636) retains internal shear, so `α_s,rest < 1` and `Re_q,rest > 2`. Keep the critical ratio and the loaded defect’s ratio separately labelled. See [§205 in context](../PAIR-187-227.md).
 
 For acceleration, [May §174, pp. 209–210](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=209) partitions the force response by mode. In [condensed 2642–2676](../../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2642-L2676), effective density cancels from gravity but still weights surface forces. [Trace the force terms](../PAIR-147-186.md) before carrying a Reynolds comparison into an acceleration law.
