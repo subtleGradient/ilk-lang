@@ -425,6 +425,10 @@ audit](AMT-DIRECTION-HELICITY-REVIEW.md) confirm both collisions.
 [A general wave argument](AMT-WEDGE-RADIATION.md) extends the
 conflict to any compact free leading Maxwell pulse admitting
 separated rotated copies, even before slower material fronts meet.
+[The general audit](AMT-WEDGE-RADIATION-REVIEW.md) restricts
+that separation to the leading sources. [A quantitative bound](AMT-WEDGE-ERROR.md)
+requires a leading-order change in the incoming data or evolution,
+even allowing fine scales at bounded energy on fixed causal domains.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
