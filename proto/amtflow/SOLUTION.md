@@ -1061,6 +1061,12 @@ confirms the bound and `∫Z≤2𝓔`.
 [Phase occupation](AMT-NULL-PHASE-OCCUPATION.md) tests
 the signed work required on each phase arc, without
 assuming excursions stay within one period.
+[Occupation review](AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
+verifies the signed arc test; uniform occupation is not
+excluded by that inequality.
+[Phase capacity](AMT-NULL-PHASE-CAPACITY.md) bounds
+excursion by conserved launch work and maximal tilt;
+even near-minimal preparations can remain skew-free.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

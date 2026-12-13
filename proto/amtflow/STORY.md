@@ -490,6 +490,17 @@ long-tailed profiles distinct, and turn to deforming
 or oscillating cores, where the response to a finite
 phase excursion can differ from a stationary balance.
 
+## What information paid for the emitter? · 2026-12-13
+
+The [one-shot gain](AMT-NULL-PHASE-RELEASE-REVIEW.md)
+is a positive comparison result in a theory with extra
+labels. Before extending this branch further, test if
+the label assignment is observable in the metric,
+field and stress before two disturbances meet. If it
+is not, the apparent simplicity of the mechanical
+launch hides independent preparation data. That cost
+matters for the primary tensor-only objective.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
