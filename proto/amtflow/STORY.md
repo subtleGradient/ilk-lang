@@ -468,6 +468,17 @@ at opposite ends. Require a measured field in the pulse,
 finite transverse preparation and a distinction between
 amplification and a persistent object.
 
+## One simultaneous release · 2026-12-13
+
+The [independent release check](AMT-NULL-PHASE-RELEASE-REVIEW.md)
+confirms that both disturbances can be rates on a single
+flat initial slice. The second sound pulse remains in
+the causal calculation. The demonstrated gain is a ratio
+to a shrinking seed with growing preparation area. It
+does not resolve saturation. Return to localization:
+the old stationary exclusion used amplitude homogeneity
+that the periodic phase law no longer has.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
