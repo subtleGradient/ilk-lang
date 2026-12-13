@@ -1,7 +1,10 @@
-"""One synthetic closed shell; no opening selection or evolution.
+"""Disposable display geometry for one synthetic closed shell.
+
+Only the tensor is simulation state. This instrument accepts already derived
+vertices and triangles; it neither selects a surface nor supplies evolution
+or restart state.
 
 CM 217–235: stream tangency does not prescribe motion of the wall.
-Each triangle carries its own signed speed along its winding normal.
 Preprint §5.2, 516–531: coordinate volume is not effective strain volume.
 Assume an embedded surface: checks cover combinatorial manifold topology
 and degenerate geometry, not triangle/triangle intersection detection.
@@ -71,35 +74,31 @@ def _buffer(array, dtype):
 class FaceIndex:
     positions: np.ndarray
     faces: np.ndarray
-    normal_speeds: np.ndarray
 
     def __post_init__(self):
-        p, f, s = map(np.asarray, (self.positions, self.faces, self.normal_speeds))
+        p, f = np.asarray(self.positions), np.asarray(self.faces)
         if p.ndim != 2 or p.shape[1] != 3 or not 4 <= len(p) <= 2**32:
             raise ValueError("expected V x 3 positions, 4 <= V <= 2**32")
         if f.ndim != 2 or f.shape[1] != 3 or len(f) < 4 or f.dtype.kind not in "iu":
             raise ValueError("expected F x 3 integer indices, F >= 4")
         if f.min() < 0 or f.max() >= len(p):
             raise ValueError("vertex index out of range")
-        if s.shape != (len(f),):
-            raise ValueError("expected one normal speed per triangle")
-        if p.dtype.kind not in "iuf" or s.dtype.kind not in "iuf":
-            raise ValueError("expected real positions and speeds")
-        p, f, s = _buffer(p, np.float64), _buffer(f, np.uint32), _buffer(s, np.float64)
-        if not np.isfinite(p).all() or not np.isfinite(s).all():
-            raise ValueError("nonfinite position or speed")
+        if p.dtype.kind not in "iuf":
+            raise ValueError("expected real positions")
+        p, f = _buffer(p, np.float64), _buffer(f, np.uint32)
+        if not np.isfinite(p).all():
+            raise ValueError("nonfinite position")
         if len(np.unique(p, axis=0)) != len(p):
             raise ValueError("coincident vertices")
         _topology(f, len(p))
         object.__setattr__(self, "positions", p)
         object.__setattr__(self, "faces", f)
-        object.__setattr__(self, "normal_speeds", s)
         self.geometry()  # reject degenerate shells; retain no derived arrays
 
     @property
     def nbytes(self):
-        """Raw array payload only."""
-        return self.positions.nbytes + self.faces.nbytes + self.normal_speeds.nbytes
+        """Display buffers only: 24 bytes per vertex and 12 per triangle."""
+        return self.positions.nbytes + self.faces.nbytes
 
     def geometry(self):
         """Oriented tetrahedra about a local reference reduce translation error."""
