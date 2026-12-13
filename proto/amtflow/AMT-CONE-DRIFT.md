@@ -106,7 +106,7 @@ This is a pointwise countercontrol, not a solution.
 Assume constant finite positive slice energy E
 and `𝓣=∫(3p−e) dx dt<∞` over the future, for
 example under the [AT2 global compact-cone hypotheses](AMT-CONE-TRACE.md).
-For any threshold B in density units the charged
+For any threshold `B≥0` in density units the charged
 bound gives `γ²≤1+CB/P_c` where `ρ≤B`. Since
 `ρ≤2pγ²` and `3p−e≥2p`, one has
 

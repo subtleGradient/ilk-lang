@@ -794,6 +794,11 @@ tests the minimum outside energy beyond it.
 confirms a positive fraction at strict slack.
 [Drift ledger](AMT-CONE-DRIFT.md) tests whether
 the PP velocity split can pay for the high boosts.
+[Drift review](AMT-CONE-DRIFT-REVIEW.md) verifies the
+cost. [Smooth null front](AMT-CONE-NULL-BIRTH.md)
+constructs a local smooth tensor with a singular
+axis and conserved current. Its projected slip
+divergence fails despite a passing pointwise budget.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

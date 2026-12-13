@@ -1545,6 +1545,12 @@ verifies leakage. [AT277](../proto/amtflow/AMT-CONE-DRIFT.md)
 tests charged drift. Try constructing an actual
 smooth tensor front with an unbounded independent
 axis, then test the slip lift.
+
+[AT277 review](../proto/amtflow/AMT-CONE-DRIFT-REVIEW.md)
+verifies the drift cost. [AT278](../proto/amtflow/AMT-CONE-NULL-BIRTH.md)
+tests an explicit front. Derive the material current
+forced by projected solenoidal slip and test it
+against sublight energy evacuation.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
