@@ -365,3 +365,29 @@ then composes these against the package laws and checks freshness and rejection 
   tie selection and equivalence to the first successful `shortestAux`
   precision. General layout, finite-number stream composition,
   early-yield-only fits and the general encoder verdict remain open.
+
+## Evidence — shortest selection from `2991c58`
+
+- `14b19c8`: [checked selection](../proto/flight.ilk/ref/wasm/Select.lean)
+  from PC 217 to PC 322, including reciprocal division, tens and unit
+  tests and signed midpoint/parity. Changing byte 3249 from 1 to 0
+  forced the lower candidate on ties. `±(2^50 + 0.75)` ended in `.7`
+  instead of `.8`; the `.25` and `.5` controls agreed. Lean rejected
+  the altered constant at `Decimal.tieMask`.
+- `68fd29a`: [window](../proto/flight.ilk/ref/wasm/WindowLaw.lean),
+  [search](../proto/flight.ilk/ref/wasm/Decision.lean) and
+  [composition](../proto/flight.ilk/ref/wasm/Shortest.lean) prove
+  equivalence to the first successful draft `Flight.shortestAux`
+  precision after normalization. Domain `0 < m < 2^53`,
+  `−1074 ≤ e ≤ 971`; the coefficient is positive and below `10^17`.
+  `fallbackSelection` connects PC 67 to PC 322 without writes on finite
+  nonzero integer-gate misses with one or more pages and initialized
+  powers. See [proof boundary](../proto/flight.ilk/impl/wasm/README.md#shortest-selection).
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) on
+  `wasm:ede65051cdc2c112`: 603 distinct audited theorems, only `propext`
+  and `Quot.sound`, 19 targeted rejections. Receipt inputs matched.
+  No trusted-base change or counterexample to the normalized law.
+- Next: compose the PC 322 digit call, prove actual zero trimming and
+  fixed/scientific layout against `Flight.toStringPos`, then return and
+  extend the stream theorem. Early-yield-only fits and the general
+  encoder verdict remain open.

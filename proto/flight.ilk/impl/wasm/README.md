@@ -493,7 +493,8 @@ binding. The exported `number` test wrapper is exercised separately in Node.
 - **Schubfach.** `fallback` follows a failed gate to PC 92. `unpack`
   reaches PC 115 with `Flight.mantOf` and `Flight.exp2Of`, including
   subnormals. [Scaling and candidate bounds](#schubfach-arithmetic)
-  continue through PC 217. Full kernel executions compare the
+  reach PC 217; [shortest selection](#shortest-selection) reaches
+  PC 322. Full kernel executions compare the
   returned pointer, bytes and store confinement to scratch/output at
   destination 65536 in two pages. They cover the specials, `1`, `-10`,
   `99999999`, `100000000`, `2^53-1`, `0.1`, `2^53`, the smallest positive
@@ -559,15 +560,63 @@ For `0 < m < 2^53` and the exponent range above,
 `shortestAux` floor at power `k`, `centreLaw` preserves even-grid
 comparisons including the midpoint, and `intervalLaw` equates the
 projected endpoint tests with [Flight.roundsTo](../../laws/_flight.ilk.lean)
-for every candidate at `k`. Still open: the instructions from PC 217,
-shortening by ten, selection and nearest-even ties against the first
-successful draft precision, final layout and general finite-number streams.
+for every candidate at `k`.
 
 **Arithmetic control.** Byte 2619 changes `$rop` PC 24 from OR to XOR.
 `1` and `0.1` still print correctly, but `0.013` becomes
 `0.012999999999999999` and the smallest positive subnormal becomes
 `4e-324` instead of `5e-324`. The [receipt](../../ref/results/wasm-lit.json)
 requires rejection at `Decimal.roundBit` on the changed instruction.
+
+### Shortest selection
+
+[Select.lean](../../ref/wasm/Select.lean) follows `$num` from PC 217 to
+PC 322 without writes. Local 5 holds decimal power `k`, local 15 the
+selected coefficient. For floor `s ≥ 10`, the call to `$umulh` at PC 224,
+shift and multiply produce `10 * floor(s/10)`. The two multiples of ten
+are tested first. If neither wins, the unit tests compare `s` and `s+1`.
+The signed midpoint difference lies between −2 and 1 because
+`s = floor(vb/4)`. At zero the low bit of `s` decides which is even.
+
+[WindowLaw.lean](../../ref/wasm/WindowLaw.lean) proves at least one
+unit candidate is admissible and any two admissible coefficients differ
+by less than ten. In particular, the two multiples cannot both win.
+This includes the asymmetric interval and the ordinary width-one case,
+where the centre is integral.
+
+[Decision.lean](../../ref/wasm/Decision.lean) unfolds one step of the
+[independent search](../../laws/_flight.ilk.lean) and relates midpoint
+comparison to `Flight.dist`. `firstIndex` puts `intDigits - 1` between
+`k` and `k+16`, strictly above `k` exactly when `s ≥ 10`. A candidate
+at power `p+1` rounds identically to ten times that coefficient at `p`.
+Any earlier success in the 17-step search must therefore reduce to
+the unique admissible multiple of ten at `k`. `firstSuccess` carries
+that result through the draft's trailing-zero normalization. If there
+is no earlier success, the unit choice at `k` wins.
+
+[Shortest.lean](../../ref/wasm/Shortest.lean) proves `shortestLaw` for
+every `0 < m < 2^53`, `−1074 ≤ e ≤ 971`, including subnormals. With
+`y` the selected coefficient and `sp = Flight.stripZeros 20 y k`:
+
+```text
+0 < y < 10^17
+Flight.shortest m e = (sp.1, sp.2 + Flight.ndigits sp.1)
+```
+
+`throughSelection` connects this result to PC 115; `fallbackSelection`
+starts at PC 67 after sign handling for finite nonzero bits with a failed
+integer gate. Both require at least one page and initialized powers.
+The equality uses the **draft** normalization: `1.5` has coefficient
+`15000000000000000` at power `−16`, while the law returns `(15,1)`.
+The actual `$utoa` call from PC 322, trailing-zero loop, fixed/scientific
+layout, return and general finite-number streams still need composition.
+
+**Tie control.** Byte 3249 changes the PC 309 parity mask from 1 to 0.
+For magnitude `2^50 + 0.75` the mutant prints `1125899906842624.7`
+instead of `1125899906842624.8` for both signs. `2^50 + 0.25` still
+rounds to the lower even candidate and `2^50 + 0.5` is exact. The
+[receipt](../../ref/results/wasm-lit.json) requires rejection at
+`Decimal.tieMask`.
 
 ## Checked exported string roots
 
