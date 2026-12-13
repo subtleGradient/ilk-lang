@@ -469,6 +469,11 @@ the error bound. [AT71](../proto/amtflow/AMT-WEDGE-RANK.md) tests
 regular multiple charts. Check whether a local velocity Hamiltonian
 can maintain transverse slip and still sense rotational load.
 
+[AT71 review](../proto/amtflow/AMT-WEDGE-RANK-REVIEW.md) confirms
+the rank test. [AT72](../proto/amtflow/AMT-ROTATION-TRANSVERSE.md)
+blocks canonical tangency on unrestricted solenoidal data. Test
+a different state manifold: `div H_r=0` instead of `div r=0`.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

@@ -434,6 +434,11 @@ even allowing fine scales at bounded energy on fixed causal domains.
 represent arbitrary rotation as coordinates of one velocity,
 whereas two lose a polarization in the stated regularity class.
 This drops a source restriction and leaves transverse slip unresolved.
+[Chart review](AMT-WEDGE-RANK-REVIEW.md) confirms the count.
+[A transverse tangency test](AMT-ROTATION-TRANSVERSE.md) finds
+that keeping the canonical slip divergence-free removes the
+required response to uniform rotation. Projecting the tested
+radial force instead gives instantaneous tails.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
