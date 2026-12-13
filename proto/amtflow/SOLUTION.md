@@ -352,6 +352,11 @@ negative margin for the actual prepared profile. [Weighting original
 directions equally](AMT-REFERENCE-DIRECTION.md) instead of by squared
 stretch retains the first curl with one fifth its coefficient and
 removes that dependence on accumulated distortion in the frozen test.
+[The directional review](AMT-REFERENCE-DIRECTION-REVIEW.md) confirms
+the estimate. [A local evolution argument](AMT-DIRECTION-LOCAL.md)
+includes the moving gauge constraints and the mechanical equations.
+This remains an alternative with extra material structure, not
+an identification of the PP velocity channels.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
