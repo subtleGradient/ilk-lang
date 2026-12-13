@@ -14,7 +14,7 @@ The [overnight 3D runs](COMPRESSIBILITY-RETRO.md) tested projected incompressibl
 
 ### How long can the whole disturbance stay together?
 
-Draw a ball of radius R around a disturbance and move it at constant speed v relative to the bath. Suppose Binyamin’s flat preprint (PP) current accounts for **all** the conserved energy and momentum, with no extra surface storage or connection force. Then the entire disturbance can remain in the ball for at most `2R/(c−v)` for `v<c`.
+Draw a ball of radius R around a disturbance and move it at constant speed v relative to the bath. Suppose we take the preprint (PP) tensor with a moving axis, raise both indices with the flat background and conserve that current alone, with no extra surface storage or connection force. Then the entire disturbance can remain in the ball for at most `2R/(c−v)` for `v<c`. This is a conditional test of our reading of the equations.
 
 | Ball speed | Maximum duration in units of one light crossing, `2R/c` |
 |---|---:|
@@ -25,9 +25,11 @@ Draw a ball of radius R around a disturbance and move it at constant speed v rel
 
 This is a [proved upper bound](AMT-CONE-WIDTH.md), [independently checked](AMT-CONE-WIDTH-REVIEW.md), not a measured lifetime. Beyond it, the [leakage calculation](AMT-CONE-LEAKAGE.md) gives a [positive lower bound](AMT-CONE-LEAKAGE-REVIEW.md) on the fraction outside, averaged over the observation window, for constant finite energy and integrable pressure. **A leaking core could still exist at that deadline.** For a global release with the [stated launch and pressure bounds](AMT-CONE-INTERIOR.md), even the energy inside any slower-than-light expanding ball [eventually tends to zero](AMT-CONE-INTERIOR-REVIEW.md). That rules out keeping a fixed share in a slow core indefinitely in this model.
 
-### Why a light-speed edge is not enough
+### A disturbance front is not a material wall
 
-An initially undisturbed ball stays undisturbed inside its [inward light cone](AMT-CONE-DETERMINANT-REVIEW.md) under the two cold launch conditions, even with unbounded pressure and boosts. We also [constructed a local planar edge](AMT-CONE-SOLENOIDAL-REVIEW.md) that moves at light speed and satisfies the projected slip constraint. The tensor can be smooth to any chosen finite order there, while the material speed approaches light speed.
+**The material shear limit is `v_s=√α c`, about `0.085c` for `α=1/137`.** As Binyamin [clarified](https://github.com/lilalittle/asymmetric-tensor/issues/117#issuecomment-7656022835), the phase can travel at c. The [pressure ledger](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L150) gives `v_perp²+v_circ² ≤ v_s²[1−(v₀²+v_parallel²)/c²]` for nonnegative compliance. Saturation means `α_s²→0` from above. No continuation through saturation is assumed.
+
+An initially undisturbed ball stays undisturbed inside its [inward light cone](AMT-CONE-DETERMINANT-REVIEW.md) under the two cold launch conditions. In our [local planar example](AMT-CONE-SOLENOIDAL-REVIEW.md) the edge of nonzero disturbance moves at c. There `α_s²→1`, **not zero**. Its independent, uncharged frame axis approaches c, so it fails any interpretation bounding that drift by the material shear limit. It is not a cavitation wall or an admissible material launch.
 
 Now send a small compression **through already loaded material**. Along the rotation axis the same flat balances with projected solenoidal slip give speed `c/q` if the longitudinal mode is allowed. The proposed metric gives light speed `cq`. At `q=0.8` that means **1.25c for sound versus 0.8c for light** in the same frame. An [exact traveling wave](AMT-CONE-LOADED-SOUND.md) and [independent derivation](AMT-CONE-LOADED-SOUND-REVIEW.md) confirm the conflict. A repair must change the balance or explain the missing longitudinal response. This finding does not cover every connection-dependent AMT law.
 
@@ -905,7 +907,8 @@ vanishes at `1/20`.
 [Mixed loads](AMT-FILLED-MIXED.md) give a positive
 trace bound for arbitrary field orientations under
 full work convexity when the filled axis is at bath
-rest. This is a local inequality pending review,
+rest. [Independent review](AMT-FILLED-MIXED-REVIEW.md)
+confirms this local inequality,
 not a bound for drifting material.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential

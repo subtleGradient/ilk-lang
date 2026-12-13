@@ -4,6 +4,8 @@
 
 ## The question behind the experiments
 
+**Speed clarification · 2026-12-13.** Binyamin reiterated the material shear ceiling `√α c` and throttling as compliance collapses. His [phase/material distinction](https://github.com/lilalittle/asymmetric-tensor/issues/117#issuecomment-7656022835) separates that ceiling from c. Our [null support control](AMT-CONE-SOLENOIDAL.md) approaches cold compliance, not saturation, and uses an uncharged axis of unbounded rapidity. Retain it only as a test of the reduced balances. A wall needs its own kinematics and work balance. For source-facing work distinguish the shear budget, pattern propagation, frame drift and normal wall motion explicitly.
+
 Imagine giving someone a simulation of an electron. They look inside the code and find an electron-shaped hole, a rule that keeps the hole open and a constant chosen to give it the right mass. What have they learned? Perhaps how a proposed electron would behave. They still have to explain why the universe makes electrons.
 
 Tom wants to be able to hand over something far less specific: a description of a medium, the laws that govern it and a way to disturb it. Someone else should be able to run the experiment without knowing which structures to look for, and discover what the laws themselves select.

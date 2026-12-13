@@ -1634,6 +1634,12 @@ tests the mixed dilation trace under local work convexity.
 The aligned estimate uses a spatial variation that
 need not be a constrained plane wave. Test tilted
 filled axes with the actual bath subtraction next.
+[AT292 review](../proto/amtflow/AMT-FILLED-MIXED-REVIEW.md)
+confirms the aligned estimate. For AMT, enforce the
+[material speed distinction](../proto/amtflow/STORY.md#the-question-behind-the-experiments):
+the cold support construction is not a wall solution.
+Require explicit assignment of drift, phase and shear
+before applying Binyamin's saturation condition.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
