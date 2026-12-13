@@ -160,12 +160,18 @@ the printed deviation and the linear traction work on that branch.
 without requiring either energy normalization or a static slip
 branch. With the full rotational rate set equal to slip, even a
 constant-slope part of the pulse requires two different potential
-curvatures at rest.
+curvatures at rest. [Independent review](AMT-OPTICAL-TRAVEL-REVIEW.md)
+confirms the contradiction for either matched curl convention.
 [The equilibrium audit](AMT-OPTICAL-WORK-REVIEW.md) also identifies
 a matched start that overspends the available load. [A nodal annulus](AMT-OPTICAL-NODE.md)
 tests the pure shear branch with arbitrary curl-free rotational
 rate. Even that freedom cannot supply the required scale acceleration
 everywhere on the annulus.
+[A second test](AMT-OPTICAL-CENTER.md) uses three half-turns to
+prevent any signed velocity from filling the deficit at the center.
+There the shear gradient is nonzero even though the velocity,
+divergence and curl are zero. A compensating gradient term would
+need its own work and signal-speed tests.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
