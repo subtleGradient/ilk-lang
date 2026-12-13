@@ -130,3 +130,21 @@ then composes these against the package laws and checks freshness and rejection 
 - Still open: derive heap slices from upload, prove longer text classification and
   text-row emission, keys and nested traversal, numbers, and exported resumption.
   No general encoder verdict.
+
+### Checked text classification and row suffix — 2026-12-12
+
+- From `39e9ca7`, `06359ac` and `844962a` bind function 8, relate byte progress to
+  UTF-16 units and surrogate absence, and prove the [SIMD popcounts](../proto/flight.ilk/ref/wasm/Text.lean).
+  `9144141` and `f6b45ac` compose the inner ED loop, scalar tail and outer blocks
+  through [Quote.classify](../proto/flight.ilk/ref/wasm/Classify.lean). It returns
+  `Flight.isTextRow` with no writes for readable valid WTF-8 below `2^31` bytes,
+  including splits and the 1024/3072 shortcuts.
+- `7c41b2c` lifts the fetched non-text root cutoff and connects the pass-zero call
+  at PC 38. `2900050` joins the [comma and payload](../proto/flight.ilk/ref/wasm/Row.lean)
+  to `Flight.textRowsGo` **assuming the header**. See [bounds and PC gaps](../proto/flight.ilk/impl/wasm/README.md#checked-string-segments-and-examples).
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json): 292 audited theorems,
+  only `propext` and `Quot.sound`, 268 string streams and 58 array cases. Nine Lean
+  mutant rejections, including the previously Node-only byte 1399 threshold change.
+  The mutant returns zero at 1024 bytes instead of entering the scan. No trusted-base change.
+- Next: pass-zero PCs 40–61 (ensure, ID, hex, `:T`), pass-one reference, arena
+  mapping and streaming across yields. Keys, nesting and numbers remain open.

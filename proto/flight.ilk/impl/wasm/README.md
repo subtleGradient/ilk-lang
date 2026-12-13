@@ -247,14 +247,46 @@ nesting, strings and numbers remain outside the stream theorem. No general encod
 [Quote.lean](../../ref/wasm/Quote.lean) uses function 8 (`$textrow`) and function 9
 (`$quote`, 500 bytes at offset 1723). The [driver](../../ref/wasm/prove.py) checks signatures
 and locals, extracts active data at `[256,512)` in segment order and records the body hashes.
-Lean checks the full decoded `$quote` body against the generated instruction list and
-checks the short `$textrow` prefix while retaining the decoded suffix. The standalone
-examples invoke the decoded body directly.
+Lean checks both complete decoded bodies against generated instruction lists. The
+standalone examples invoke the decoded bodies directly.
+
+**Text classification.** [Quote.classify](../../ref/wasm/Classify.lean) proves the
+return from function 8 (318 bytes at offset 1396) equals the i32 Boolean for
+[`Flight.isTextRow`](../../laws/_flight.ilk.lean). It supplies finite fuel, an empty
+store log and the original memory, globals and pages. The call starts at operand
+height zero with a nonempty caller continuation. The input must satisfy `Flight.wtf8Ok`,
+match `len` and memory at `src`, and satisfy `len < 2^31` and
+`src + len ≤ pages*65536 ≤ 2^32` in natural arithmetic. No output reservation or
+table contents are needed. This sufficient length bound keeps the `i+16` test and
+unit accumulation representable. It does not assert failure above the bound.
+
+[Text.lean](../../ref/wasm/Text.lean) proves `units ≤ len ≤ 3*units` by re-encoding
+the decoded code points. Below 1024 bytes the result is false. At 3072 bytes or
+more the unit threshold is guaranteed, but surrogate detection still runs. In the
+middle, a block contributes 16 minus the popcount of signed lanes below −64
+(`80..BF`) plus the popcount of unsigned lanes at least `F0`. This byte sum equals
+`Flight.units` over the complete input; individual blocks need not be valid strings.
+The scalar tail counts the same way. A block with any `ED` gets an inner scan:
+`ED 80..9F` passes and `ED A0..BF` returns false immediately. The next byte is
+checked against the whole slice even in lane 15. `Safe` supplies the lookahead.
+`Quote.textLaw` identifies the absence of those surrogate triples with
+`Flight.wellFormed`, including when an earlier block ended mid-character.
+
+**Pass 0.** [Quote.routeRow](../../ref/wasm/Row.lean) takes `next` PC 36 with the
+source and length in locals through `call 8` to PC 40 (reserve a text row) or
+PC 80 (skip). Separately, `Quote.completeRow` starts at PC 62 with the second hex
+result on the stack. It **assumes** the header `hex(id+1):Thex(byteLength)` already
+occupies `[start,dst)`, the source ends at or before `start`, and
+`dst+1+len < pages*65536 ≤ 2^32`. In 18 steps it writes the comma and copies the
+raw bytes through PC 80, preserving the header and everything outside the suffix.
+For an in-range text string node the combined span is precisely the next fragment
+of `Flight.textRowsGo`. The gap at PCs 40–61 includes the reservation, row ID
+increment, both hex calls and `:T` store. The pass-1 text reference is also open.
 
 **Symbolic segments.** `Quote.enterQuote` starts in `next` at PC 137, tag 4, depth zero,
 with a valid cached limit, at most 65,536 pages and `pos + 6*len + 120 ≤ 2^32`.
-For `len < 1024` bytes, it composes `Flat.stringReserve`, the offset load, the early
-`$textrow` return and the leading-dollar test through `call 9` in `68 + ensureCost` steps.
+For valid WTF-8 with `Flight.isTextRow = false`, it composes `Flat.stringReserve`,
+the offset load, the full `$textrow` decision and the leading-dollar test through `call 9`.
 The offset field must be readable. PC 290 reads one byte even at length zero. For
 `src ≤ pos`, the **post-reservation** bound implies `src+1 ≤ pages*65536` even if the
 empty slice starts at the old memory end. `Quote.emptyDollar` proves the length guard
@@ -315,11 +347,12 @@ store by that interval and preserves every byte outside it. It does not give a c
 form for total fuel or a unique log formula.
 
 `Quote.inlineWtf` composes the checked reservation, leading-dollar decision and
-return to `next` PC 295 against `Flight.scalar` for depth-zero tag 4 and `len < 1024`.
+return to `next` PC 295 against `Flight.scalar` for depth-zero tag 4 and any non-text
+string fitting the reservation, including long strings with lone surrogates.
 It assumes the fetched length and bytes at the computed i32 source match the root
 string in the law arena, with the source ending at or before `pos`. It does not derive
-that mapping from the arena upload. The short bound is in bytes; `Quote.unitsBound`
-proves UTF-16 units never exceed byte length on valid WTF-8. The caller needs successful growth
+that mapping from the arena upload. The reservation implies the classifier's length
+bound. The caller needs successful growth
 and sufficient engine stack.
 
 **Finite evidence against the [draft laws](../../laws/_flight.ilk.lean).** Kernel reduction
@@ -331,18 +364,22 @@ and `ED BF BF` starting in lane 15. Four well-formed examples additionally check
 empty, dollar then quote, the split surrogate, and an object sharing the dollar/quote
 slice between key and value. The object log includes the traversal stack stores.
 
-The [receipt](../../ref/results/wasm-lit.json) includes 76 Node streams at chunks 1 and
+The [receipt](../../ref/results/wasm-lit.json) includes 268 Node streams at chunks 1 and
 `0xffffffff`, probing UTF-16 counts, the 1024/3072-byte shortcuts, lone surrogates,
 1023 NULs and repeated ASCII cycles at 1023/1024 bytes. Boundary probes split
 ¢, €, 😀, U+D7FF, U+D800 and U+DFFF at every internal byte across offset 16.
-Changing the 1024 shortcut to 1025 fails in Node. Lean rejects byte 2048 changing the
+Full-block probes place U+D7FF, U+D800 and U+DFFF in every ED lane with counting
+enabled and disabled. Changing byte 1399 from a 1024 shortcut to 1025 fails both
+Node chunks. `Quote.threshold` checks that after six instructions on 1024 ASCII
+bytes the original is scanning at PC 9; Lean verifies the mutant instead returned
+zero and rejects the original witness on it. Lean rejects byte 2048 changing the
 escape prefix and byte 1759 raising the SIMD threshold to 17. The latter still emits
 correct bytes but replaces the block store with scalar stores; both changed observations
 are checked separately. Changing `ctz` to `clz` at byte 1901 skips a last-lane quote;
 the mutant emits the unescaped byte and fails `Quote.lastLane`. Raising the surrogate
 threshold from `A0` to `A1` at byte 2083 fails `Quote.surrogate`: Lean checks the
-mutant emits raw `ED A0 80` between quotes instead of `\ud800`. General text-row
-classification, object traversal and exported string resumption are still open.
+mutant emits raw `ED A0 80` between quotes instead of `\ud800`. Header emission,
+object traversal and exported string resumption are still open.
 
 ## Design
 
