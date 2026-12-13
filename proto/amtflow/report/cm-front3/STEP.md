@@ -26,3 +26,25 @@ nice -n 10 ilk-python proto/amtflow/shatter/amt_inc_check.py
 nice -n 10 ilk-python proto/amtflow/shatter/amt_transverse_check.py
 nice -n 10 ilk-python proto/amtflow/shatter/amt_transverse_view.py new-transverse.html
 ```
+
+## Compatibility and grid parity
+
+[PP 371–380](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L371-L380) acts on the entire lower tensor before macroscopic averaging. [PP 516–518](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L516-L518) distinguishes compatible strain from yield. We apply the weak operator to mathematical samples only. A failed stencil check is not cavitation.
+
+The [full stencil](../../shatter/amt_inc.py) passed [160 quadratic cases](../../shatter/amt_inc_full_check.py) on cake and tosh. Holding past and neighbors fixed, the two futures above give different spatial residuals; all time-index residuals are unchanged. Neither gives zero incompatibility. Equal divergence residuals did not select either candidate. The [independent pressure budget](../../sources/TENSOR-CANDIDATES.md) excludes the second sample for n=10 even locally. Passing that necessary condition at n=20 and 30 does not establish admissibility.
+
+| Deficit exponent n | Max divergence difference | Max incompatibility difference |
+|---:|---:|---:|
+| 10 | 1.58e−17 | 6.22e−5 |
+| 20 | 3.17e−17 | 6.06e−8 |
+| 30 | 1.75e−18 | 5.91e−11 |
+
+**Additional numerical probe.** Start with a constant sample of the second kind at n=20. Reversing `pᵢ=A₀ᵢ` together changes only `Uᵢ₀`. At the future center, both tests miss that change. Moving it to a mixed-derivative neighbor gives a nonzero response. The [volume test](../../shatter/amt_mixed_check.py) fixes the faces and checks this restricted change across every interior site. On 5³ nodes the centered matrix had numerical nullity 3 of 81; on 6³ it had nullity 0 of 192. For each axis, flipping the signs at all odd/odd/odd nodes on 5³ gave exactly zero centered divergence and incompatibility throughout. A neighboring-node mixed derivative measured `9.6881e−7` on each axis. That checks one derivative, not the entire operator at an edge. This is a grid artifact, not evidence of multiple physical futures.
+
+Run on either remote in `cm-front3` with the same preprint pin:
+
+```sh
+nice -n 10 ilk-python proto/amtflow/shatter/amt_inc_full_check.py
+nice -n 10 ilk-python proto/amtflow/shatter/amt_candidate_check.py
+nice -n 10 env OPENBLAS_NUM_THREADS=1 ilk-python proto/amtflow/shatter/amt_mixed_check.py
+```

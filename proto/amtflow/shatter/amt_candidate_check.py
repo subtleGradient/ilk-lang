@@ -1,6 +1,5 @@
 """Pointwise PP §2–3 load test on the actual finite probes of amt_step_check."""
 from fractions import Fraction
-from unittest.mock import patch
 
 import numpy as np
 
@@ -28,12 +27,8 @@ def check(sample):
 
 
 def main():
-    # Observe inputs without changing the probe or using its residuals.
-    with patch.object(amt_step_check, "divergence", wraps=amt_step_check.divergence) as probe:
-        amt_step_check.main()
-    pairs = probe.call_args_list[-6:]
-    for i, n in enumerate((10, 20, 30)):
-        first, second = (call.args[0] for call in pairs[2*i:2*i+2])
+    for n in (10, 20, 30):
+        first, second = amt_step_check.candidates(n)
         assert second[0] == 1 - 2.**-n and second[1] == second[4] > 0
         assert first[0] < second[0] and np.all(first[1:] == 0)
         print("n =", n, "first then second")

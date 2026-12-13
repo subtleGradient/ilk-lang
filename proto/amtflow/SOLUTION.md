@@ -1,5 +1,7 @@
 # How does one continuum make matter?
 
+**[Compatibility check](report/cm-front3/STEP.md#compatibility-and-grid-parity).** Neither proposed future passes the full centered weak compatibility test. On a separate 5³ fixture, alternating tensor signs escaped both centered checks at every interior node. [Verify at common edge locations](../../.tasks/task-tensor-edge.md) before using zero residual as evidence.
+
 **[First tensor-only transverse step](report/cm-front3/STEP.md).** We can propagate the six skew entries in a manufactured weak transverse control. The indexed and printed sign readings agree on wave speed but differ on a signed plane. Full stress divergence alone did not select a unique next tensor in the local algebra check. [Test compatibility next](../../.tasks/task-tensor-mixed.md).
 
 **[Tensor-only state](report/cm-front3/TENSOR.md).** In the tested subcritical family ten tensor coordinates reconstruct the common-frame matrix without storing velocity. The seven-coordinate version requires a known comoving frame. We can read static pressure and check a flat weak-limit divergence from tensor history. Predicting the next tensor sample remains open.

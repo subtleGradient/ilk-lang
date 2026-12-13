@@ -15,7 +15,7 @@ would silently impose its load partition.
 **Result.** The second candidate at `n=10` cannot pay even for its slip.
 At `n=20,30` both candidates pass this necessary test. None of the pairs
 establishes two admissible evolutions. Only the [two future samples per
-case](../shatter/amt_step_check.py#L41-L53) enter the calculation below;
+case](../shatter/amt_step_check.py#L25-L33) enter the calculation below;
 neither the [matching residuals](../report/cm-front3/STEP.md#L9-L13) nor
 independent velocity or pressure data enter the bound.
 

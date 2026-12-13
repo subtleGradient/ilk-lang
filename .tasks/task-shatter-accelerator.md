@@ -2,7 +2,7 @@
 id: task-shatter-accelerator
 level: medium
 status: pending
-blocked_by: ["task-front3-control", "task-front3-backend", "task-front3-state", "task-tensor-step", "task-tensor-mixed", "task-shatter-fronts", "task-shatter-beams", "task-shatter-impact"]
+blocked_by: ["task-front3-control", "task-front3-backend", "task-front3-state", "task-tensor-step", "task-tensor-mixed", "task-tensor-edge", "task-shatter-fronts", "task-shatter-beams", "task-shatter-impact"]
 ---
 
 # From compression to a controlled particle encounter

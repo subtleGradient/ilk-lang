@@ -8,14 +8,28 @@ import numpy as np
 import amt_sample
 
 
-def divergence(future):
+def stencil(future):
     # Centered stencil with fixed past and nontrivial spatial neighbors.
     a = np.zeros((10, 3, 3, 3, 3))
     a[0] = 1.
     a[0, 1, 2, 1, 1] = .999
     a[9, 1, 1, 2, 1] = 1e-6
     a[:, 2, 1, 1, 1] = future
-    return amt_sample.weak_divergence(a, (.5, 1., 1., 1.))[:, 0, 0, 0, 0]
+    return a
+
+
+def divergence(future):
+    return amt_sample.weak_divergence(stencil(future), (.5, 1., 1., 1.))[:, 0, 0, 0, 0]
+
+
+def candidates(exponent):
+    q, beta = 1-2.**-exponent, .125
+    k = (1/q-q)/(1-beta**2)
+    first, second = np.zeros((2, 10))
+    first[0] = q-k*beta**2
+    second[0] = q
+    second[1] = second[4] = k*beta
+    return first, second
 
 
 def main():
@@ -41,14 +55,9 @@ def main():
     # Two distinct algebraic future samples even at finite increments.
     # Their temporal stress rows coincide; no claim of full compatibility.
     for exponent in (10, 20, 30):
-        q, beta = 1-2.**-exponent, .125
-        k = (1/q-q)/(1-beta**2)
-        first, second = np.zeros((2, 10))
-        first[0] = q-k*beta**2
-        second[0] = q
-        second[1] = second[4] = k*beta
+        first, second = candidates(exponent)
         error = np.max(abs(divergence(first)-divergence(second)))
-        print("q", q, "mixed difference", second[1], "residual difference", error)
+        print("q", second[0], "mixed difference", second[1], "residual difference", error)
         if not error < 1e-13 or not second[1] > 1e-13:
             raise AssertionError("failed finite ambiguity check")
 
