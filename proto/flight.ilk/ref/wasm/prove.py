@@ -64,8 +64,9 @@ def candidate(module, index, symbol):
             text = f".v128Const {int.from_bytes(args[0], 'little')}"
         elif op in ("v128.load", "v128.store"):
             text = f".{op[5:]} .v128 {args[1]}"
-        elif op in ("v128.or", "i8x16.bitmask", "i8x16.eq", "i8x16.lt_u"):
+        elif op in ("v128.or", "v128.any_true", "i8x16.bitmask", "i8x16.eq", "i8x16.lt_u", "i8x16.lt_s", "i8x16.ge_u"):
             text = {"v128.or": ".vOr", "i8x16.bitmask": ".vBitmask",
+                    "v128.any_true": ".vAnyTrue", "i8x16.lt_s": ".vRel .ltS", "i8x16.ge_u": ".vRel .geU",
                     "i8x16.eq": ".vRel .eq", "i8x16.lt_u": ".vRel .ltU"}[op]
         elif op.startswith(("i32.", "i64.")):
             ty, name = op.split(".")
@@ -79,10 +80,10 @@ def candidate(module, index, symbol):
                 text = ".i64ExtendI32 false"
             elif name == "eqz":
                 text = ".iEqz .w32"
-            elif name == "ctz":
-                text = ".iUn .w32 .ctz"
+            elif name in ("ctz", "popcnt"):
+                text = f".iUn .w32 .{name}"
             else:
-                group = "iRel" if name in ("eq", "ne", "lt_u", "ge_u", "ge_s") else "iBin"
+                group = "iRel" if name in ("eq", "ne", "lt_u", "gt_u", "ge_u", "ge_s") else "iBin"
                 text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U').replace('_s', 'S')}"
         else:
             name = {"return": "ret", "br_if": "brIf", "memory.copy": "memoryCopy"}.get(op, op)
@@ -389,6 +390,7 @@ def quote_controls(original, quoting, subset):
          "([34] ++ List.replicate 15 65 ++ [34,34])"),
         ("surrogate", "(i32.ge_u (i32.load8_u offset=1 (local.get $src)) (i32.const 0xa0))",
          "0xa0", "0xa1", "check [237,160,128] false [(0,2),(1,1),(2,2),(4,1)] 140 [34,237,160,128,34]"),
+        ("threshold", "(i32.lt_u (local.get $len) (i32.const 1024))", "1024", "1025", "atThreshold 0"),
     ]
     results = []
     for name, old, a, b, observation in cases:
@@ -396,9 +398,10 @@ def quote_controls(original, quoting, subset):
             raise ValueError(old)
         data = wat(source.replace(old, old.replace(a, b)))
         off, = (i for i, (x, y) in enumerate(zip(original, data, strict=True)) if x != y)
-        start, code = callers(data)["quote"]
+        target = "textrow" if name == "threshold" else "quote"
+        start, code = callers(data)[target]
         if not start <= off < start + len(code):
-            raise ValueError("expected one changed byte in quote")
+            raise ValueError(f"expected one changed byte in {target}")
         witness, = re.findall(rf"^theorem {name} .*? := by decide \+kernel$", quoting, re.M | re.S)
         witness = " ".join(witness.split())
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
@@ -407,6 +410,10 @@ def quote_controls(original, quoting, subset):
                + "namespace Lit\nabbrev Word := BitVec 32\nend Lit\n"
                + quoting.split("theorem empty")[0]
                + f"theorem changed : {observation} = true := by decide +kernel\n")
+        if target == "textrow":
+            src = ("import IlkLean.Wasm\n" + f"def textrowBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
+                   + (HERE / "Text.lean").read_text().split("theorem threshold")[0]
+                   + f"theorem changed : {observation} = true := by decide +kernel\n")
         line = src.count("\n") + 1
         src += witness + "\nend Quote\n"
         findings = subset_gate.check_source(src, "pkg", subset)
@@ -417,8 +424,11 @@ def quote_controls(original, quoting, subset):
             path.write_text(src)
             p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        rejection = r".*decide.*false"
+        if target == "textrow":
+            rejection = r"(?:.*decide.*false|\(kernel\) application type mismatch.*decide \(atThreshold 1 = true\))"
         if p.returncode != 1 or p.stdout.count("error:") != 1 or not re.search(
-                rf"QuoteCheck\.lean:{line}:\d+: error: .*decide.*false", p.stdout, re.S):
+                rf"QuoteCheck\.lean:{line}:\d+: error: {rejection}", p.stdout, re.S):
             raise RuntimeError(f"expected Quote.{name} rejection: " + p.stdout[:1000])
         results.append({"sha256": labels.sha(data), "offset": off, "edit": f"{a} -> {b}",
                         "observed": observation, "rejected": "Quote." + name})
@@ -467,6 +477,7 @@ def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
+             HERE / "Text.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -508,7 +519,8 @@ def main():
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
-                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean"))
+                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
+                          "Text.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
@@ -531,7 +543,7 @@ def main():
                     audited += flat_names
                 if data == module:
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
-                    src += candidate(data, 9, "quoteBody") + quoting
+                    src += candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
                     audited += quote_names
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
@@ -597,7 +609,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz and surrogate mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz, surrogate and text threshold mutants.")
 
 
 if __name__ == "__main__":

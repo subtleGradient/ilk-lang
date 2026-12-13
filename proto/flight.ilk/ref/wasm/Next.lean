@@ -33,6 +33,11 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .v128Const x, .v128Const y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .vRel .eq, .vRel .eq => some ⟨rfl⟩
   | .vRel .ltU, .vRel .ltU => some ⟨rfl⟩
+  | .vRel .ltS, .vRel .ltS => some ⟨rfl⟩
+  | .vRel .geU, .vRel .geU => some ⟨rfl⟩
+  | .vAnyTrue, .vAnyTrue => some ⟨rfl⟩
+  | .iUn .w32 .popcnt, .iUn .w32 .popcnt => some ⟨rfl⟩
+  | .iRel .w32 .gtU, .iRel .w32 .gtU => some ⟨rfl⟩
   | .vOr, .vOr => some ⟨rfl⟩
   | .vBitmask, .vBitmask => some ⟨rfl⟩
   | .iUn .w32 .ctz, .iUn .w32 .ctz => some ⟨rfl⟩
