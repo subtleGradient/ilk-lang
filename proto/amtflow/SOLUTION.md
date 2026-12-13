@@ -814,6 +814,11 @@ verifies the path bound. [Causal edge retreat](AMT-RECOIL-CAUSAL.md)
 requires a superlight retreat of compact support under
 forward containment from each slice for any finite critical
 or supercritical exterior coefficient.
+[Causal review](AMT-RECOIL-CAUSAL-REVIEW.md) corrected
+the electric square without changing the slope bound.
+[Local causal completion](AMT-RECOIL-COMPLETION.md) tests a
+stronger obstruction: the normals allowed by tensor balance
+and by a same-support causal energy estimate are disjoint.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

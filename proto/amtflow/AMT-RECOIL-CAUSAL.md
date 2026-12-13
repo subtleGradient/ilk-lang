@@ -56,12 +56,16 @@ decreases for `0≤u<1/|s|`. The second inequality uses
 the invariant norm. All slopes considered refer to the
 same initial apparatus; c is not a proposed material speed.
 
-With `Q₀,M` as in AT153 the square completion gives
+With `Q₀,M` as in AT153 split e parallel and perpendicular
+to z, which is nonzero in the allowed band. As the
+[independent review](AMT-RECOIL-CAUSAL-REVIEW.md#worst-boost-and-corrected-contraction)
+found, the original square counted the parallel electric
+entry twice. The corrected completion gives
 
-    (Q₀+M)[ξ] ≥ D(|z|²−b₀²τ²)
-                   +(τ²−|z|²)|e|²+|z×b ± τ e|².
+    (Q₀+M)[ξ] = D(|z|²−b₀²τ²) + D²|z|²/[q(1+h₀)]
+                   +(τ²−|z|²)|e_parallel|²+|z×b ± τ e_perp|².
 
-When the second term is negative, the first two together
+When the parallel term is negative, it and the first term together
 are at least `D[(1−a)(|z|²−τ²)+(1−b₀²)τ²]`,
 `a=α³`. Thus the only normalized zero directions have
 zero D and electric entry and magnetic vector parallel to
