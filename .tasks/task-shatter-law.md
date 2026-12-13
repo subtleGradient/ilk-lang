@@ -1266,6 +1266,11 @@ scalar sector and test the leading quadratic Hessian source.
 checks the cost. [AT224](../proto/amtflow/AMT-NULL-HESSIAN-QUADRATIC.md)
 tests a quadratic source. Differentiate the degeneracy
 conditions in the load to constrain every higher order.
+
+[AT224 review](../proto/amtflow/AMT-NULL-HESSIAN-QUADRATIC-REVIEW.md)
+checks the null test. [AT225](../proto/amtflow/AMT-NULL-HESSIAN-SMOOTH.md)
+tests smooth sources. Normalize the initial linear
+mixing and return to the actual mechanical release.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
