@@ -72,6 +72,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 ### U3 · Can strain generate a field?
 
+[Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics. The [shared-modulus test](LAW-SLOPE.md) asks whether an additional transverse field can use the same strain-dependent modulus without pushing a mixed mode outside the light cone.
+
 [PROPOSED G1](LAW-GRADIENT.md) lets electric and magnetic disturbances respond differently to deformation. Equal coefficients fail near rest. Unequal coefficients can pass locally, but an electric load of `137/400` defeats the tested family near nonzero compression. G1 replaces the PP load map and introduces a coefficient ratio r.
 
 There is a simpler experimental limit: [reversing the field leaves the mechanical equations unchanged](LAW-G1-REST.md). From zero field, mechanical driving alone gives exactly SC-1 + R1 wherever the smooth solution is unique. To distinguish r, send an independently justified weak field probe through strained material. A compression-only run cannot measure it.
