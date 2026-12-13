@@ -229,6 +229,16 @@ the material motion we prescribed, that same curl cannot be the
 required wedge. Before trying another coupling, check what assigning
 inertia to the rotational velocity itself costs the wave law.
 
+## Why the original shape matters · 2026-12-13
+
+The [weak-field test](AMT-ENTROPY-COMMUTATOR-MARGIN.md) depended
+on the original shape staying bounded. [Slow creep](AMT-REFERENCE-PREPARE.md)
+can quietly accumulate that distortion; a later [small load](AMT-REFERENCE-EXIT.md)
+can then break the signal cone. This is why a bound on current
+velocity and relaxing strain is inadequate. A law using the
+orientation of the initial shape must explain whether the magnitude
+of the accumulated stretch also multiplies the response.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

@@ -106,7 +106,10 @@ trace-free strain rate. Its C-dependent remainder is `O_M(ε²)`.
 The zero-field logarithmic relaxation has linear part `−C/τ`;
 the clock correction costs two additional powers. The field
 contribution to the shape force is bounded by a constant times
-`(|h|+|C|)|X|²+h²|X|` in the product estimate. Production is
+`(‖h‖+‖C‖)F²+‖h‖²F` where `F=‖X‖+‖v‖ ‖J‖=O_M(ε²)`.
+The [independent audit](AMT-REFERENCE-PREPARE-REVIEW.md) corrects
+the estimate at `60a6f42`: the boost of the polarization offsets
+the electric field even at zero lab flux. Production is
 quadratic in the resulting deviator, with `s,Θ` bounded away
 from zero. Integrating along the prescribed smooth flow, whose
 composition operators are uniformly bounded for the fixed slow

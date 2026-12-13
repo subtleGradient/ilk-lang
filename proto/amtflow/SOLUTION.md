@@ -339,6 +339,14 @@ accumulates large reference distortion at small net work while
 the other fields stay small. [A periodic helical test](AMT-REFERENCE-HELIX.md)
 finds an outside-light mode after creep and heating. Both use
 controlled motion, not spontaneous formation.
+[Compact review](AMT-REFERENCE-PREPARE-REVIEW.md) includes the
+moving polarization offset. [Helix review](AMT-REFERENCE-HELIX-REVIEW.md)
+confirms the violation for a prescribed spatial force, with power
+determined by the material velocity.
+[A second compact load](AMT-REFERENCE-EXIT.md) exposes a faster-than-light
+mode after slow preparation. This rejects the raw commutator coupling
+as a uniform weak-state law without a restriction on reference
+distortion. Its first failed event blocks physical continuation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
