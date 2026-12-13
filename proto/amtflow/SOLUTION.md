@@ -429,6 +429,11 @@ separated rotated copies, even before slower material fronts meet.
 that separation to the leading sources. [A quantitative bound](AMT-WEDGE-ERROR.md)
 requires a leading-order change in the incoming data or evolution,
 even allowing fine scales at bounded energy on fixed causal domains.
+[Weak-error review](AMT-WEDGE-ERROR-REVIEW.md) confirms the bound.
+[Cold chart rank](AMT-WEDGE-RANK.md) shows that three pairs can
+represent arbitrary rotation as coordinates of one velocity,
+whereas two lose a polarization in the stated regularity class.
+This drops a source restriction and leaves transverse slip unresolved.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
