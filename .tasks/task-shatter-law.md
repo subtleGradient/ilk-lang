@@ -578,6 +578,11 @@ confirms charge restoration. [AT92](../proto/amtflow/AMT-ROTATION-ENERGY.md)
 bounds the weak branch. Test the angular structure of a mixed
 top harmonic at spatial infinity.
 
+[AT92 review](../proto/amtflow/AMT-ROTATION-ENERGY-REVIEW.md)
+strengthens the bound. [AT93](../proto/amtflow/AMT-ROTATION-TAIL.md)
+finds an angular winding contradiction. Derive or falsify the
+far-field hypotheses for all strictly subgap returns.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

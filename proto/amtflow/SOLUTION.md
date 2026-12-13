@@ -528,6 +528,10 @@ at arbitrarily small quadratic cost. This is not a growth theorem.
 confirms the compensation. [The energy bound](AMT-ROTATION-ENERGY.md)
 requires total energy to diverge if the peak of a nonzero
 three-dimensional periodic return tends to zero at fixed law.
+[Energy review](AMT-ROTATION-ENERGY-REVIEW.md) strengthens the
+constant. [The angular tail test](AMT-ROTATION-TAIL.md) rules
+out a nonzero analytic Yukawa amplitude for the mixed top mode
+under the stated far-field hypotheses.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
