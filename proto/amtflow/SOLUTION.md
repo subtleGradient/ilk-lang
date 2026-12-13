@@ -242,6 +242,12 @@ specified reader.
 acceleration. [A radial construction](AMT-MEMORY-RADIAL.md)
 matches even the second rates across the whole slice with opposite
 accelerations in one shell on a purely longitudinal branch.
+[Independent review](AMT-MEMORY-RADIAL-REVIEW.md) confirms the
+matching for compressible motion. [A two-pulse return](AMT-MEMORY-HEAT.md)
+can also leave just retained heat. Equal net work and identical
+tensor records throughout an arbitrarily long quiet interval then
+permit unequal acceleration under the same new force, if heat
+contributes inertia but no pressure or tensor load.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

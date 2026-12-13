@@ -96,6 +96,10 @@ and the dissipation `Q=0`. **So this is an exact static solution** for every
 shape and amplitude, and translates of it are solutions too. Its
 `−τ/J⁰⁰ = 1`, consistent with L1 at `v=0`.
 
+[A later controlled return](AMT-MEMORY-HEAT.md) reaches a nontrivial
+member of this family from cold rest and tests a longitudinal
+tensor reader. It uses a designed force, not generic capture.
+
 **What is not shown:**
 
 * That generic disturbances end in such a state. Dissipation `Q>0` wherever the deviatoric stress is nonzero, so heat is produced locally. Whether the material comes to rest with that heat in place is not derived; convergence is not derived either.
