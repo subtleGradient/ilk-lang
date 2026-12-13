@@ -532,6 +532,10 @@ three-dimensional periodic return tends to zero at fixed law.
 constant. [The angular tail test](AMT-ROTATION-TAIL.md) rules
 out a nonzero analytic Yukawa amplitude for the mixed top mode
 under the stated far-field hypotheses.
+[Angular review](AMT-ROTATION-TAIL-REVIEW.md) confirms the
+winding obstruction. [The forced tail](AMT-ROTATION-YUKAWA.md)
+then leaves only an exact gap-edge highest frequency for a
+nonzero periodic return with AT89 regularity.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
