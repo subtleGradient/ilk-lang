@@ -584,6 +584,10 @@ example. [Tensor wedge transport](AMT-WEDGE-TRANSPORT.md)
 gives a local test independent of the evolution law. On a
 full-rank patch the turning rest planes determine the missing
 temporal components of a candidate single-pair area form.
+[Repeated load measurements](AMT-WEDGE-LOAD.md) can then
+fix its rotational velocity if the other loads are resolved.
+The full-rank case excludes the extra orthogonal-gradient
+condition used for the radius conversion.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
