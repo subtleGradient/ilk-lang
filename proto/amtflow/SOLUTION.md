@@ -641,6 +641,11 @@ obstruction, even without global potentials.
 tilted-frame argument. [Cold characteristic limits](AMT-WEDGE-COLD-SYMBOL.md)
 test whether a change to physical variables can preserve
 all regular magnetic modes at a single smooth vacuum.
+[Cold symbol review](AMT-WEDGE-COLD-SYMBOL-REVIEW.md) confirms
+that obstruction. [The two rate equations](AMT-WEDGE-RATES.md)
+exclude compact electric response inside a regular real chart
+for a common pair with orthogonal gradients and solenoidal
+slip in a fixed bath.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
