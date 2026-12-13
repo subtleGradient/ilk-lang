@@ -298,3 +298,24 @@ then composes these against the package laws and checks freshness and rejection 
   scan reached five pages and the model thirteen.
 - Still in progress: number formatting, streams fitting only with early
   yields and general exported composition. No general encoder verdict.
+
+## Evidence — number paths from `2a9be56`
+
+- `c10f3cc`: [checked formatter](../proto/flight.ilk/ref/wasm/Number.lean)
+  and [domain](../proto/flight.ilk/impl/wasm/README.md#checked-number-paths).
+  Internal `$num` returns the exact state and writes for signed zeros,
+  infinities and every NaN payload. `Decimal.exactEntry` takes the two
+  signs of nonzero exact integers below `2^53` through call 10, including
+  unsigned conversion. `integerLaw` proves the signed digits from the
+  draft search and rounding interval, independently of the formatter.
+  `unpack` relates PC 92–115 to the draft mantissa and binary exponent.
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) on
+  `wasm:ede65051cdc2c112`: 475 distinct audited theorems (47 number
+  results), only `propext` and `Quot.sound`, 16 targeted rejections.
+  Byte 2804 sent fractions down the integer path; Lean rejected
+  `Decimal.testGate`. Receipt inputs matched. No trusted-base change.
+- Next: prove `$utoa`'s pair loops, scratch range and copy through return;
+  connect `$umulh`, `$rop`, the powers table and Schubfach selection to
+  the draft rounding and shortest rules. The four complete Schubfach
+  executions are witnesses only. Tag 3 stream composition, early-yield-only
+  fits and the general encoder verdict remain open.
