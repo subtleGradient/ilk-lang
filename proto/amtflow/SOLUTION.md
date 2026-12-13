@@ -978,6 +978,9 @@ failure. [Periodic phase coupling](AMT-NULL-PHASE.md)
 tests a different action with a coercive relative work
 and the same leading emission, but no growing tilt mode
 in its sufficient small-coefficient range.
+[Periodic tilt threshold](AMT-NULL-PHASE-BAND.md) locates
+linear exponential growth only above unit sine amplitude,
+including the oblique Bloch tests.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
