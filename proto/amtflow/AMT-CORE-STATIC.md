@@ -1,8 +1,7 @@
 # AMT-CORE-STATIC · a bounded, self-equilibrated, lossless core as a static state
 
 2026-12-12 · follows [AMT-LOSS-CORE](AMT-LOSS-CORE.md) (Proposition 3(a) and its open item 1) · analytic and numerical, **OURS**, on
-the R1 stress law with an arbitrary zero-loss closure above `y_b` · **Status: statements, candidates and check plan frozen; results
-added below after the run.** No physical campaign; nothing here is evidence about nature, wave speeds or AMT.
+the R1 stress law with an arbitrary zero-loss closure above `y_b` · **Status: statements, candidates and check plan frozen in `c0a232c`; results below (22 checks, 21 pass, one frozen mark missed).** No physical campaign; nothing here is evidence about nature, wave speeds or AMT.
 
 **Question.** AMT-LOSS-CORE left open a *bounded* core with `n≥y_b` throughout, bounded by a material surface where memory
 jumps, with zero shear traction on that surface against a relaxed hydrostatic outside. Does one exist as a **static state with
@@ -111,3 +110,45 @@ named parameter grid for B). `α=1/137.035999084`, `τ=1`.
 6. **M6 limits.** Report that no `ψ` is constructed, that the exterior flux requirement is `b<0`, and the maximum `s−1` and `|s−1|` in A and B.
 
 Any change after seeing results is a new version.
+
+## Results · 2026-12-12 · tosh, lane `amt-loss`, nice, one thread
+
+[Checker](shatter/amt_core_static_check.py), [receipt](shatter/amt_core_static.jsonl) (22 rows). **21 pass; one frozen mark was
+missed and is reported, not moved:** M2's first-order estimate of `N` was required to be within 5% at `ε/α=0.25`; it is
+within 5.8% there (errors `0.058, 0.113, 0.205, 0.332` at `ε/α=0.25, 0.5, 1, 2`, growing roughly linearly in `ε/α`, consistent
+with the cubic `det D` term dropped from `s²≈…`). The estimate is not used anywhere; the exact identity is.
+
+* **M1 finite cylinder (A).** Equilibrium residual `1.4×10⁻¹²`; `T_RR(1)=0`; both end faces traction-free for every `L` (the field is
+  `z`-independent with `T_zz=T_Rz=0`); `min|dev T|=0.5345` at `R=√(2/7)`, `0.816` on the axis, so `dev T` never vanishes and
+  `n≥y_b` can hold throughout: the Rolle obstruction of the radial families is avoided by `T_zz=0`.
+* **M2 SC1 inversion and budget on A.** The stress inverts at all 400 nodes for `ε/α=0.25…2` (residual `<10⁻¹²`, `B` positive
+  definite, `det B=1`), with strain `n∈[0.13,0.41]` to `[1.07,3.39]`. The virial integral of `b−½` is `10⁻¹⁶`.
+  **`N=−α∫s²Φ−½∫(s−1)²` to 1e-10 and `N<0`:** `N/|Ω|=−3.6×10⁻⁴` at `ε/α=0.5`; `E_el=0.001125≤|N|=0.001130`.
+  `s` ranges over `[0.99659, 1.00216]`. Exterior sink `b=3N/4π=−2.7×10⁻⁴` (L=1).
+* **M3 smooth torus (B).** `R₀=2`, `a=1`, deterministic grid; chosen `(g₁,g₂,g₃,m₀,m₁)=(0.5,0.3,0,−0.5,−0.2)`, `κ₀=1`, `min|dev T|=0.754`
+  on a 61×120 polar grid. Both axisymmetric equilibrium equations hold (`4×10⁻¹³`), the boundary traction is `8×10⁻¹⁵` on 720
+  points with tangential stress `≥0.5` there (so `dev T≠0` at the surface). SC1 inversion at 2 304 nodes, virial `10⁻¹⁶`, exact
+  `N` identity, `N<0`: with `n_min=0.30`, `n_max=3.2`: `N/V=−3.3×10⁻³`, `E_el=0.1285≤|N|=0.1291`, `s∈[0.983,1.0024]`.
+* **M4 controls.** The ball field `h=1−r²` has `dev T=0` at the center, the meridionally isotropic annulus at `R*=0.75` (Rolle);
+  `h(1)=0.2` breaks radial traction; a non-equilibrated field has virial residual `3.8×10⁻³` and breaks the exact identity.
+* **M5, M6.** Edges: A has 90° edges, so Lemma C(i) (smooth boundary) is unavailable there; B is smooth. No `ψ` constructed.
+
+## What this establishes, and what it does not
+
+* **Established (numerically, with exact algebraic identities):** bounded, localized, self-equilibrated stress fields exist that
+  are traction-free against the relaxed hydrostatic outside, invert to a valid SC1 state (`s>0`, `B` positive definite,
+  `det B=1`, `γ` defined by `γ=s^{2/3}FᵀB⁻¹F` for any `F` with `det F=1/s`), and keep the elastic strain `n` bounded away from zero
+  **everywhere in the core, at the surface included**. Two examples: a finite cylinder of any length (sharp edges) and a torus of
+  revolution (smooth). This closes AMT-LOSS-CORE's open item 1 **at the level of stress, inversion and budgets**.
+* **Exact consequence:** `N=−α∫s²Φ−½∫(s−1)²<0`. Integral compensation never holds; the core carries a label deficit of at least its
+  stored shear energy and the exterior must carry the matching sink displacement. This was the part that could have killed the
+  construction; it does not, because a label deficit is allowed by a decaying exterior displacement (conditional on Lemma C).
+* **Label compatibility is conditional.** For the smooth torus the Jacobian equation and the exterior volume-preserving extension
+  follow from cited theorems (Dacorogna–Moser) which I have not re-proved or constructed. For the cylinder it is unavailable at the edges.
+* **Not shown:** formation from the unstrained start (§5: needs net label flux, a lossy smooth path or a transformation front);
+  dynamic stability; that any physically motivated closure has `λ=0` for `n≥n_min`, or that the source supplies one (it does not;
+  see [AMT-LOSS](AMT-LOSS.md)); that the rest of AMT survives with such a branch; anything about nature or wave speeds. Metastability:
+  the stored energy `E_el` would be released as heat if the closure allowed relaxation.
+* **Consequence for the recurrence result.** SC1-RECURRENCE's exclusion does not extend to a closure with a zero-loss branch: a
+  static bounded core is a stationary solution there. The surviving question is formation and the existence of such a closure, not
+  the existence of the state.

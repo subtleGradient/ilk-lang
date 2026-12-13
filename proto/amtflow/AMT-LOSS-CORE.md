@@ -12,7 +12,7 @@ because a connected profile must cross the lossy barrier `(0,y_b)` to reach the 
 holds for **every** yield function above `y_b`. A core therefore needs one of three things outside the theorem: a bridge
 through other state variables (heat, density, an auxiliary variable) that removes the barrier, a surface where memory jumps
 (a material interface), or a void. The first is a hypothesis of the theorem, the other two are real, open escapes; for the
-interface one exact planar example is computed below, and a smooth spherical core is excluded.
+interface one exact planar example is computed below, and a smooth spherical core is excluded. A bounded non-spherical static core (finite cylinder, smooth torus) is then constructed at the level of stress, SC1 inversion and budgets in [AMT-CORE-STATIC](AMT-CORE-STATIC.md): it exists there with a forced label deficit, its label compatibility is conditional on cited theorems, and its formation is not shown.
 
 ## 1. Setting
 
@@ -171,7 +171,7 @@ fixed without changing the frozen criterion, which is "cost scales as `1/G`".
   `s`, `χ`, an auxiliary variable, orientation of `dev Y`, or time, or else H2 or H1 fails.
 * **Quantitative cost.** Under `Q≥cn²` and Lipschitz `n`, connecting costs power `≥ c y_b³P_min/(3G)`; the bound vanishes as `G→∞`
   (a sharp transition); **this does not show sharp interfaces are cheap** (the bound becomes vacuous at `G=∞`, see the scope note in Proposition 4). The memory-jump interface remains an open escape on its own conditions, not because of the `1/G` bound.
-* **Still open, precisely:** (1) a **localized** non-spherical core (now taken up in [AMT-CORE-STATIC](AMT-CORE-STATIC.md)) with `n≥y_b` throughout and zero shear traction on a
+* **Still open, precisely:** (1) a **localized** non-spherical core (constructed at the stress level in [AMT-CORE-STATIC](AMT-CORE-STATIC.md); formation and label compatibility remain open) with `n≥y_b` throughout and zero shear traction on a
   bounding material surface (the slab has the first two properties but is not localized; the sphere is excluded; the
   intermediate shapes are not); (2) how such a core would be created from the unstrained start, since the protocol starts at
   `Y=I` and an interface with `[Y]≠0` needs a transformation front, whose dissipation is unconstrained here; (3) void-bounded

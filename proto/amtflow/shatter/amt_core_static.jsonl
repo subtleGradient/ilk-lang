@@ -1,0 +1,24 @@
+{"check": "M1 cylinder: equilibrium d(T_RR)/dR + (T_RR-T_thth)/R = 0, finite-difference residual", "passed": true, "residual": 1.3766765505351941e-12}
+{"check": "M1 cylinder: radial traction T_RR(1)=0", "passed": true}
+{"check": "M1 cylinder: both end faces have T nu = (T_Rz, T_thz, T_zz) = 0 for L in {0.1, 1, 10, 100} (T_zz = T_Rz = 0 identically)", "passed": true}
+{"at_R": 0.53452, "axis": 0.816496580927726, "check": "M1 cylinder: |dev T| > 0.3 everywhere on R in [0,1] (axis included)", "min": 0.534522483855627, "passed": true}
+{"check": "M2 cylinder: SC1 stress inverts at every node (forward residual < 1e-12, B positive definite, det B = 1)", "n_max": [0.40945757025106183, 0.8220731874972707, 1.6595462371969, 3.392725398770628], "n_min": [0.13350138226790104, 0.2667788531640967, 0.5329110943066824, 1.0653512305277208], "passed": true}
+{"check": "M2 cylinder: virial integral of (b - 1/2) vanishes", "passed": true, "v0.25": 1.207801220148852e-16, "v0.5": 2.1684043449710089e-16, "v1.0": 4.150325916274511e-16, "v2.0": 8.326672684688674e-16}
+{"N@0.25": -0.0003000637364966197, "N@0.5": -0.0011296976435568012, "N@1.0": -0.004048713517207085, "N@2.0": -0.01360450654868067, "check": "M2 cylinder: N = -alpha int s^2 Phi - 1/2 int (s-1)^2 exactly (1e-10) and N < 0", "passed": true}
+{"check": "M2 cylinder: first-order estimate -(eps^2/4alpha) int|dev T|^2 matches N, error shrinking with eps (error at eps/alpha=.25 below 5%)", "err@0.25": 0.057609700342588166, "err@0.5": 0.11300836177036744, "err@1.0": 0.20527960383202182, "err@2.0": 0.3323941797754303, "passed": false}
+{"E@0.25": 0.00029913756712148404, "E@0.5": 0.0011253762840416767, "E@1.0": 0.004026825560201955, "E@2.0": 0.013486050353074493, "check": "M2 cylinder: stored shear energy E_el > 0 and E_el <= |N|", "passed": true}
+{"N_over_V": -0.00035959392834266187, "b": -0.00026969544625699644, "check": "M2 report: exterior sink amplitude b = 3N/(4 pi) and N/|Omega| at eps/alpha = 0.5", "passed": true, "s_max": 1.0021601145854186, "s_min": 0.9965912050330086}
+{"check": "M3 torus: deterministic grid finds parameters with min|dev T| > 0.05 on a 61x120 polar grid", "min_dev": 0.7539083565011614, "params": [0.5, 0.3, 0.0, -0.5, -0.2], "passed": true}
+{"check": "M3 torus: both axisymmetric equilibrium equations hold (finite-difference residual)", "passed": true, "residual": 4.427393833407507e-13}
+{"check": "M3 torus: traction-free on the whole section boundary; tangential stress nonzero there (dev T != 0 at the surface)", "min_tangential": 0.5000000000000004, "passed": true, "traction": 7.993605777301127e-15}
+{"check": "M3 torus: SC1 stress inverts at every quadrature node (residual < 1e-12, B positive definite, det B = 1)", "n_max": [3.228613908709994, 1.5825475898752852], "n_min": [0.2991693156573253, 0.1497803673406963], "passed": true}
+{"check": "M3 torus: virial integral of (b - 1/2) vanishes (3D quadrature)", "passed": true, "v0.189": -3.2612801348363973e-16, "v0.378": -2.2898349882893854e-16}
+{"N@0.189": -0.03668477804886648, "N@0.378": -0.12912223264578102, "check": "M3 torus: N = -alpha int s^2 Phi - 1/2 int (s-1)^2 and N < 0", "passed": true}
+{"E_el": 0.12848337633324164, "N": -0.12912223264578102, "check": "M3 torus: E_el > 0 and E_el <= |N|", "passed": true}
+{"N_over_V": -0.003270704361552961, "b": -0.03082566238295662, "check": "M3 report: exterior sink amplitude and N/V", "passed": true, "s_max": 1.0023765553151502, "s_min": 0.9832445503519756}
+{"at_r": 0.0, "check": "M4(i) ball: radial field h=1-r^2 has dev T = 0 at the center (isotropic), so n = 0 inside the core", "min_dev": 0.0, "passed": true}
+{"R_star": 0.75, "check": "M4(i) annulus: meridionally isotropic h(R) has an isotropic point at R*=0.75 (Rolle)", "passed": true}
+{"check": "M4(ii) cylinder with h(1)=0.2: radial traction nonzero, so continuity with the relaxed outside fails", "passed": true, "traction": 0.19999999999999996}
+{"check": "M4(iii) non-equilibrated T=diag(1-R^2,1-R^2,0): virial residual nonzero and the exact N identity fails", "identity": 1.0833601533000818, "passed": true, "virial": 0.00382088487038627}
+{"check": "M5 edges: cylinder A has 90 degree edges at R=1, z=+-L/2; T and s are continuous up to them; Dacorogna-Moser needs a smooth boundary, so label compatibility there is NOT established; torus B has a smooth boundary", "passed": true}
+{"check": "M6 limits: no psi is constructed; exterior displacement needs a sink flow with b<0; static imposed memory only, formation not addressed", "cyl_smax_minus1": 0.0021601145854186488, "passed": true}
