@@ -717,6 +717,11 @@ stiffness at positive q on a uniform release.
 failure from the absence of a linear frequency gap. A quartic
 potential permits exact weak uniform returns with frequency
 tending to zero, without restoring general transversality.
+[Gapless review](AMT-ROTATION-GAPLESS-REVIEW.md) and
+[restoring review](AMT-ROTATION-RESTORING-REVIEW.md) confirm
+the distinction. [Transverse modulation](AMT-ROTATION-MODULATION.md)
+finds an open long-wave instability band for the exact weak
+uniform quartic orbit.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
