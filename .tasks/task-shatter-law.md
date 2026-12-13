@@ -19,6 +19,8 @@ Apply [relativistic admission](task-shatter-relativity.md) while deriving the ca
 
 Resolve the [exterior zero-divergence assertion](../proto/amtflow/AST-ISOCHORIC.md) against longitudinal propagation in the same velocity before claiming source fidelity. For [independent heat transport](../proto/amtflow/AST-HEAT-FLUX.md), test coupled momentum and thermal modes, positive entropy and neutral preparation of any reversible current.
 
+Before identifying boundary work with mass, [close the integrated stress](../proto/amtflow/AST-BOUNDARY-MASS.md) and boost the whole excess current, including the compensating sector. Derive any excess-energy bound independently of absolute positivity. Distinguish the radial generalized force from net translation.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
