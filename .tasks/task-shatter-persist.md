@@ -11,4 +11,6 @@ Follow each qualified localized structure through the frozen unforced interval. 
 
 When the [SC-1 duration estimate](../proto/amtflow/SC1-DURATION.md) applies, count all active intervals against one budget and include moving-window fluxes. Freeze independently justified strength and rate bounds before forecasting. A retrospectively evaluated bound can falsify a history, not certify a lifetime.
 
+For translating cores compare tracked parcel displacement to the [finite-energy distortion bound](../proto/amtflow/AST-DISPLACEMENT.md) where applicable. Use reconstructed flow maps. A local sample of the largest stretch is a lower bound, not the upper bound needed to reject a trajectory. Do not credit a pattern with retaining parcels from motion of its center alone.
+
 Update [panel B](../proto/amtflow/SOLUTION.md) with independent lineage checks, durations and uncertainties at refined observation cadence, or a documented no-survivor limit. A surviving final frame is insufficient. Reblock stability on a null or unresolved result.
