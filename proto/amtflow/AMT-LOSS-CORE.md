@@ -96,8 +96,14 @@ smooth core cannot have `n≥y_b` throughout. A shell, or a non-symmetric core w
 
 *Proof.* Coarea with `|∇n|≤G`: `∫_{0<n<y_b} n² dx ≥ G⁻¹∫₀^{y_b} s² H²({n=s}) ds`. For a.e. `s` the set `{n>s}` contains the core, so
 its perimeter is at least `P_min` by the isoperimetric inequality; integrate `s²`. ∎ So a connected core costs a sustained
-power `≥ c y_b³ P_min/(3G)`, which has to be supplied and exported; over one period that is the contradiction of Lemma 0. The bound
-falls as `1/G`: a sharp transition is cheap, which is why the interface (H2) is the real escape.
+power `≥ c y_b³ P_min/(3G)`, which has to be supplied and exported; over one period that is the contradiction of Lemma 0. **Scope (corrected after review).**
+This is a *lower* bound inside the smooth class `G<∞`. That it decreases as `1/G` does **not** show that a sharp transition is
+nearly free: a bound tending to 0 is merely uninformative at `G=∞`. In 1D the bound is attained by a linear ramp (K2), so it is
+the exact power per area of a *static-looking* ramp of slope `G`; but a layer with `Q>0` is not static (its memory relaxes on the
+timescale `τ`), and the bound says nothing about (i) whether thin layers are compatible with the other equations, (ii) the heat of
+*forming* a layer, or (iii) a genuine discontinuity, which is a different solution class that is not the `G→∞` limit of this
+family. Whether a memory-jump interface is admissible and reachable has to be decided on its own conditions (jump conditions,
+transformation-front production, formation), not by this bound. See [AMT-CORE-STATIC](AMT-CORE-STATIC.md).
 
 **Source reading kept distinct.** R1's `Q>0` for `n>0` is OURS (see [AMT-LOSS](AMT-LOSS.md)). Nothing in the pinned source
 supplies H4, a yield function, an auxiliary variable or an interface law. This note says only what any such closure must satisfy.
@@ -163,9 +169,9 @@ fixed without changing the frozen criterion, which is "cost scales as `1/G`".
 * **Necessary vs sufficient.** Sufficient to exclude a core on the infinity component: H1–H4. Necessary for a core to be
   reached on a connected smooth profile: a zero-loss state at **every** strain level `n*∈(0,n_max)`, i.e. a bridge through
   `s`, `χ`, an auxiliary variable, orientation of `dev Y`, or time, or else H2 or H1 fails.
-* **Quantitative cost.** Under `Q≥cn²` and Lipschitz `n`, connecting costs power `≥ c y_b³P_min/(3G)`; it vanishes as `G→∞`
-  (a sharp transition), which is why the memory-jump interface is the live escape rather than any smooth bridge.
-* **Still open, precisely:** (1) a **localized** non-spherical core with `n≥y_b` throughout and zero shear traction on a
+* **Quantitative cost.** Under `Q≥cn²` and Lipschitz `n`, connecting costs power `≥ c y_b³P_min/(3G)`; the bound vanishes as `G→∞`
+  (a sharp transition); **this does not show sharp interfaces are cheap** (the bound becomes vacuous at `G=∞`, see the scope note in Proposition 4). The memory-jump interface remains an open escape on its own conditions, not because of the `1/G` bound.
+* **Still open, precisely:** (1) a **localized** non-spherical core (now taken up in [AMT-CORE-STATIC](AMT-CORE-STATIC.md)) with `n≥y_b` throughout and zero shear traction on a
   bounding material surface (the slab has the first two properties but is not localized; the sphere is excluded; the
   intermediate shapes are not); (2) how such a core would be created from the unstrained start, since the protocol starts at
   `Y=I` and an interface with `[Y]≠0` needs a transformation front, whose dissipation is unconstrained here; (3) void-bounded
