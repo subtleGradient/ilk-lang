@@ -557,6 +557,10 @@ changes the law: distinguishing label density from entropy
 density permits shear heating to generate both electric and
 magnetic entries within the weak two-load cone. The resulting
 slip is not perpendicular to rotational velocity.
+[Screened static data](AMT-ROTATION-SCREEN.md) can retain a
+continuous family of entropy records. Each nonzero equilibrium
+has a net material deficit, so a compact drive would need a
+compensating exterior.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
