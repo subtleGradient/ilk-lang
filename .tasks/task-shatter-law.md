@@ -1385,6 +1385,12 @@ frequency scale away from both propagation speeds.
 spectral concentration. Use the exceptional clocks'
 exact coordinate change to remove pure quadratic
 fluxes before estimating residence in a cylinder.
+
+[AT246 review](../proto/amtflow/AMT-NULL-TWO-TUBE-REVIEW.md)
+and [AT247 review](../proto/amtflow/AMT-NULL-TWO-BAND-REVIEW.md)
+confirm the scale costs. [AT248](../proto/amtflow/AMT-NULL-TWO-CYLINDER.md)
+tests infinite cylinders. Check absolute scale selection
+independently of the unresolved fine structure.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

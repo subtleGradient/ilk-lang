@@ -553,6 +553,17 @@ The three-label ambiguity need not recur with two:
 Gauss and the measured field rate may expose the
 relative gradient on a whole slice.
 
+## A scale test beyond weak binding · 2026-12-13
+
+[Rigid exclusion](AMT-NULL-TWO-LIGHT-REVIEW.md) now
+covers the original weak emitter through light speed.
+The [moving band bound](AMT-NULL-TWO-BAND-REVIEW.md)
+still allows increasingly fine deforming patterns.
+Before pursuing those, ask whether the equations
+could select **absolute** work and size even if
+such patterns survived. A reproducible dimensionless
+shape is a different target from a discrete mass.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

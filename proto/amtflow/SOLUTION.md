@@ -1223,6 +1223,11 @@ confirms pointwise escape with longitudinal tail control.
 residence along any fixed line, including changing speeds.
 [Moving band test](AMT-NULL-TWO-BAND.md) separates
 the two propagation speeds from intermediate drift.
+[Tube review](AMT-NULL-TWO-TUBE-REVIEW.md) and
+[band review](AMT-NULL-TWO-BAND-REVIEW.md) confirm
+the global frequency costs. [Infinite cylinder](AMT-NULL-TWO-CYLINDER.md)
+uses the separate clock coordinates to test the
+derivative cost even at the propagation speeds.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
