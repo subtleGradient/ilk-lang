@@ -65,9 +65,49 @@ results even if the errors are nonmonotone.
    `−a π²R⁴/2 ∫₀¹ s²(1−s)⁴[3+(1+a s)⁻²] ds` (48-point Gauss–Legendre).
 3. Oblique pair `q=4/5`, `p=±b z₀(e·z_space)e`, `e=(2,−1,2)/3`,
    `b=1/4`. The even blocks agree. Differentiating the mixed difference
-   gives source moment density `2b[z₀²+(e·z_space)²]w`. Thus the **plus
-   minus minus** residual difference is `−b π²R⁴/105`, with equal bulk.
+   gives source moment density `2b[z₀²+(e·z_space)²]w`. Thus the residual
+   difference `residual(+p)−residual(−p)` is `−b π²R⁴/105`, with equal bulk.
 
 Reject clipped support, bad centers/radii, incomplete, skew-only or
 invalid records, including nonfinite skew outside the ball. These are
 instrument checks, with no evolution or comparison to physical data.
+
+## Receipt · tosh, December 13
+
+Frozen at `97f2787`. [Offline reader and controls](../../shatter/amt_cold_ball.py),
+preprint blob `03763aebdefad695680bbf4619936bdbfe4d0572`. All frozen
+criteria passed. Unloaded rest gave three exact zeros at each resolution.
+Adding huge skew left all three boost results identical.
+
+| n | Boost bulk | Boost radial | Boost residual | Rest profile residual | Oblique difference |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 2.0793704205 | 2.0885746057 | −9.20419e−3 | −0.4617446963 | −0.1185525607 |
+| 6 | 2.0818500433 | 2.0818501350 | −9.17399e−8 | −0.4424801533 | −0.1189562411 |
+| 12 | 2.0818693911 | 2.0818650942 | +4.29691e−6 | −0.4424059743 | −0.1189638485 |
+| Continuum | 2.0818696784 | 2.0818696784 | 0 | −0.4424119982 | −0.1189639816 |
+
+The boost residual **worsened from 6 to 12** and changed sign: at 6 the
+two quadrature errors almost cancelled. Both sums improved individually.
+At 12 the rest profile had bulk `0.9150599492`, radial `1.3574659235`
+and relative residual error `1.36e−5`. The oblique pair had equal bulk
+`1.5842705911` but residuals `−0.0635479405` and `+0.0554159080`;
+the difference had relative error `1.12e−6`. Inspect both sums and refine
+before interpreting a small difference on another record.
+
+The reader validates the entire memory-mapped payload in blocks of at
+most 8,192 nodes. Bad centers, radii, clipped time and spatial support,
+out-of-chart coordinates, nonfinite channels, pending, skew-only and
+truncated payloads were rejected. Reproduce from the repository root:
+
+```sh
+tools/ilk-remote --no-merge --rm --lane cm-cold-ball tosh -- \
+  nice -n 10 prlimit --as=536870912 --cpu=60 -- \
+  env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TMPDIR=. \
+  ilk-python proto/amtflow/shatter/amt_cold_ball.py check
+```
+
+For a supplied file on the compute host, replace `check` with
+`ball PATH T X Y Z R` (zero-based sample indices, then radius in metres).
+JSON keys are `bulk`, `radial`, `residual`. Full support checks extent,
+not resolution; even a ball containing only one nonzero-weight node may
+fit inside a recording.
