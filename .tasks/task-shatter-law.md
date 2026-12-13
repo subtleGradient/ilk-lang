@@ -1433,6 +1433,12 @@ mode of the slow dynamical equations.
 confirms the compact release. [AT256](../proto/amtflow/AMT-NULL-TWO-LOCK-MODULATION.md)
 tests the slow instability. Remove the assumption
 of a periodic expansion for the evolving parent.
+
+[AT255 review](../proto/amtflow/AMT-NULL-TWO-LOCK-CORE-REVIEW.md)
+and [AT256 review](../proto/amtflow/AMT-NULL-TWO-LOCK-MODULATION-REVIEW.md)
+verify the profile and envelope mode. [AT257](../proto/amtflow/AMT-NULL-TWO-LOCK-LIMIT.md)
+tests strong tracking. Apply it to an actual
+near-ground preparation and quantify the exit.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
