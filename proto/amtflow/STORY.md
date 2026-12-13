@@ -73,6 +73,10 @@ The [retrospective](COMPRESSIBILITY-RETRO.md) found that gap I4 and the physical
 
 We separated three hypotheses: the same material moves, new parcels replace old ones, or only a radiation pulse passes. For the proposed law with retained heat, [parcel displacement](AST-REMODEL.md) and [energy along moving tracks](AST-RADIATION-REVIEW.md) now face different conditional exclusions. Stop investing in seed searches for those excluded states. One consequential assumption is that heat travels with the labels. Any proposed transport beyond that must carry its own momentum, respect the physical signal cone and explain the entropy budget.
 
+## Where would the confining stress live? · 2026-12-12
+
+The preprint's exterior work integral gives a radius-dependent energy. Testing the [boosted momentum](AST-BOUNDARY-MASS.md) exposed the cost of the stress needed to hold it together. Changing only the interior cannot repair the printed exterior, even allowing [uniform translation](AST-BOUNDARY-REVIEW.md). The [symmetric connection](AST-BOUNDARY-CURVED.md) also fails in the tested radial sector. A viable explanation must account for the exterior traction and the energy of its carrier together. An increase in [fixed-detector frequency](AST-FREQUENCY.md) is not evidence of internal spin-up.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
