@@ -285,6 +285,16 @@ test](AMT-ROTATION-MOMENT.md) challenges the whole quartic energy
 choice. Instead of another coefficient change, test whether
 induction and a local work balance allow a different force law.
 
+## What a closed line means · 2026-12-13
+
+A [closed magnetic line](AMT-DIRECTION-LOOP.md) in a stationary
+region gives a direct test of the velocity: its circulation must
+vanish by perpendicularity, but its spanning flux need not vanish
+in the emitted wave. The line is a spatial curve at one instant.
+Even if we give up the single-pair identification, we need to
+check whether the coupled law can sustain any weak localized
+pattern after release, including one that never exactly repeats.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

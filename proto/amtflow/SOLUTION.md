@@ -459,6 +459,10 @@ weak single-pair lift there, with no receiver support.
 [A simple magnetic zero](AMT-DIRECTION-NULLPOINT.md) can even
 exclude a smooth chart in a small ball. A singular angular chart
 can sometimes carry a smooth velocity through such a zero.
+[Null review](AMT-DIRECTION-NULLPOINT-REVIEW.md) confirms that
+distinction. [A closed magnetic line with nonzero spanning flux](AMT-DIRECTION-LOOP.md)
+instead rules out even a smooth physical single-pair velocity on
+one cold ball. The line is a snapshot, not a surviving object.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
