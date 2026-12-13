@@ -1,0 +1,259 @@
+"""Exact checks for LAW-SOURCE-SHIFT.md (freeze d1be00d). Rationals only.
+
+Frozen pencil at a background point (rest frame of u, isotropic elastic state, frozen memory),
+k = k x, unknowns v = (xi_x, xi_y, xi_z, C_y, C_z), only jet G = sigma grad_perp(lambda):
+    2L = w om^2 |xi|^2 - w k^2 (cL2 xi_x^2 + cT2 (xi_y^2 + xi_z^2)) + eps om^2 |C|^2 - nu |Bt|^2,
+    Bt = k x C - om sigma G x xi            (R_B = sigma G x xi_t; common phase i removed).
+"""
+from fractions import Fraction as F
+import itertools
+import unittest
+
+from law_source_check import Poly, X, exterior
+
+ALPHA = F(1, 137)
+G1 = F(1, 2)*ALPHA
+
+
+# ---------------------------------------------------------------- univariate polynomials in omega
+class UP:
+    def __init__(self, c):
+        c = [F(x) for x in c]
+        while len(c) > 1 and c[-1] == 0:
+            c.pop()
+        self.c = c or [F(0)]
+
+    def __add__(self, o):
+        o = o if isinstance(o, UP) else UP([o])
+        n = max(len(self.c), len(o.c))
+        return UP([(self.c[i] if i < len(self.c) else 0) + (o.c[i] if i < len(o.c) else 0) for i in range(n)])
+    __radd__ = __add__
+
+    def __neg__(self):
+        return UP([-x for x in self.c])
+
+    def __sub__(self, o):
+        return self + (-(o if isinstance(o, UP) else UP([o])))
+
+    def __mul__(self, o):
+        if not isinstance(o, UP):
+            return UP([x*o for x in self.c])
+        r = [F(0)]*(len(self.c) + len(o.c) - 1)
+        for i, a in enumerate(self.c):
+            for j, b in enumerate(o.c):
+                r[i+j] += a*b
+        return UP(r)
+    __rmul__ = __mul__
+
+    def deg(self):
+        return len(self.c) - 1 if any(self.c) else -1
+
+    def at(self, x):
+        return sum(c*x**i for i, c in enumerate(self.c))
+
+    def deriv(self):
+        return UP([i*c for i, c in enumerate(self.c)][1:] or [0])
+
+    def divmod(self, d):
+        r, q = list(self.c), [F(0)]*max(1, len(self.c) - len(d.c) + 1)
+        while len(r) >= len(d.c) and any(r):
+            s = len(r) - len(d.c)
+            f = r[-1]/d.c[-1]
+            q[s] = f
+            for i, x in enumerate(d.c):
+                r[i+s] -= f*x
+            r.pop()
+        return UP(q), UP(r or [0])
+
+
+OM = UP([0, 1])
+
+
+def det(M):
+    n = len(M)
+    if n == 1:
+        return M[0][0]
+    tot = UP([0])
+    for j in range(n):
+        if M[0][j].deg() < 0:
+            continue
+        minor = [row[:j] + row[j+1:] for row in M[1:]]
+        term = M[0][j]*det(minor)
+        tot = tot + (term if j % 2 == 0 else -term)
+    return tot
+
+
+def sturm(p):
+    seq = [p, p.deriv()]
+    while seq[-1].deg() > 0:
+        _, r = seq[-2].divmod(seq[-1])
+        if r.deg() < 0:
+            break
+        seq.append(-r)
+    return seq
+
+
+def variations(vals):
+    s = [v for v in vals if v != 0]
+    return sum(1 for a, b in zip(s, s[1:]) if (a > 0) != (b > 0))
+
+
+def roots_above(p, a):
+    seq = sturm(p)
+    va = variations([q.at(a) for q in seq])
+    vinf = variations([q.c[-1] for q in seq])
+    return va - vinf
+
+
+def real_roots(p):
+    seq = sturm(p)
+    vneg = variations([q.c[-1]*(-1)**q.deg() for q in seq])
+    vinf = variations([q.c[-1] for q in seq])
+    return vneg - vinf
+
+
+def pencil(k, w, cL2, cT2, eps, nu, sig, G):
+    Gx, Gy, Gz = G
+    S = [[0, -Gz, Gy], [Gz, 0, -Gx], [-Gy, Gx, 0]]
+    H = [[UP([0]) for _ in range(5)] for _ in range(3)]
+    for i in range(3):
+        for j in range(3):
+            H[i][j] = OM*(-sig*S[i][j])
+    H[2][3] = UP([k])        # C_y -> k z
+    H[1][4] = UP([-k])       # C_z -> -k y
+    K = [[UP([0]) for _ in range(5)] for _ in range(5)]
+    stiff = [cL2, cT2, cT2]
+    for i in range(3):
+        K[i][i] = OM*OM*w - w*k*k*stiff[i]
+    for i in (3, 4):
+        K[i][i] = OM*OM*eps
+    for a in range(5):
+        for b in range(5):
+            K[a][b] = K[a][b] - sum((H[i][a]*H[i][b] for i in range(3)), UP([0]))*nu
+    return K
+
+
+def sc1a(s, r=F(1, 2), m=F(1, 2)):
+    D = (s - 1)**2/2
+    w = s*(m + s)
+    cL2 = s*(1 + 4*ALPHA/3)/(m + s)
+    cT2 = ALPHA*s/(m + s)
+    return w, cL2, cT2, G1 + 2*D/ALPHA, G1 + 2*r*D/ALPHA
+
+
+class Shift(unittest.TestCase):
+    def test_identities(self):
+        t, x, y, z = X
+        lam = 2 + x*y + t*z*z
+        w = [Poly.const(-1) + x*t, y*z, t*x*x, z*y*t]
+        A = [x*z, t*y, z*z + x, t*x*y]
+        Fl, Wl = exterior(A), exterior(w)
+        Ap = [A[m] - lam*w[m] for m in range(4)]
+        Fp = exterior(Ap)
+        Ft = [[Fl[m][n] - lam*Wl[m][n] for n in range(4)] for m in range(4)]
+        for m in range(4):
+            for n in range(4):
+                wedge = lam.d(m)*w[n] - lam.d(n)*w[m]
+                self.assertTrue((Ft[m][n] - Fp[m][n] - wedge).is_zero())
+        cyc = lambda T, a, b, c: T[a][b].d(c) + T[b][c].d(a) + T[c][a].d(b)
+        for a, b, c in itertools.combinations(range(4), 3):
+            dl_dw = (lam.d(a)*Wl[b][c] + lam.d(b)*Wl[c][a] + lam.d(c)*Wl[a][b])
+            self.assertTrue((cyc(Ft, a, b, c) + dl_dw).is_zero())
+        nonzero = [cyc(Ft, a, b, c) for a, b, c in itertools.combinations(range(4), 3)]
+        self.assertFalse(all(q.is_zero() for q in nonzero))
+        # L0: constant background w0 = -sigma0 dt: d(dl) ^ w0 = d(dl w0), electric part a gradient
+        sig0 = F(3, 2)
+        dl = x*y*t + z*z
+        w0 = [Poly.const(-sig0), Poly(), Poly(), Poly()]
+        ex = exterior([dl*c for c in w0])
+        for m in range(4):
+            for n in range(4):
+                self.assertTrue((dl.d(m)*w0[n] - dl.d(n)*w0[m] - ex[m][n]).is_zero())
+        for i in range(1, 4):
+            for j in range(1, 4):
+                self.assertTrue(ex[i][j].is_zero())                       # no magnetic part
+            self.assertTrue((ex[0][i] - dl.d(i)*sig0).is_zero())          # electric = sigma0 grad(dl)
+
+    def test_invariant_block_and_light_cone(self):
+        for s in (F(1), F(11, 10), F(9, 10)):
+            w, cL2, cT2, eps, nu = sc1a(s)
+            for Gy in (F(1, 1000), F(1, 10)):
+                k, sig = F(1), F(1)
+                K = pencil(k, w, cL2, cT2, eps, nu, sig, (0, Gy, 0))
+                for a in (0, 3):
+                    for b in (1, 2, 4):
+                        self.assertEqual(K[a][b].deg(), -1)
+                        self.assertEqual(K[b][a].deg(), -1)
+                blk = K[0][0]*K[3][3] - K[0][3]*K[3][0]
+                expect = (w*(1 - cL2) - nu*sig*sig*Gy*Gy)*(eps - nu) - nu*nu*sig*sig*Gy*Gy
+                self.assertEqual(blk.at(k), expect*k**4)
+                self.assertGreater(w - nu*sig*sig*Gy*Gy, 0)               # kinetic positivity
+
+    def test_luminal_points_any_gradient(self):
+        """D = 0 (s = 1, Phi = 0, any heat): eps = nu, every G with a component perp to k is superluminal."""
+        w, cL2, cT2, eps, nu = sc1a(F(1))
+        self.assertEqual(eps, nu)
+        for G in ((0, F(1, 1000), 0), (F(1, 100), F(1, 50), F(-1, 70)), (0, 0, F(1, 10**4))):
+            p = det(pencil(F(1), w, cL2, cT2, eps, nu, F(1), G))
+            self.assertGreaterEqual(roots_above(p, F(1)), 1)
+        # control: G = 0 has no root above the light cone
+        p = det(pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, 0, 0)))
+        self.assertEqual(roots_above(p, F(1) + F(1, 10**9)), 0)
+        # r = 1 at D > 0 is also luminal
+        w, cL2, cT2, eps, nu = sc1a(F(11, 10), r=F(1))
+        self.assertEqual(eps, nu)
+        p = det(pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, F(1, 1000), 0)))
+        self.assertGreaterEqual(roots_above(p, F(1)), 1)
+
+    def test_bound_for_r_below_one(self):
+        s = F(11, 10)
+        w, cL2, cT2, eps, nu = sc1a(s)
+        bound = w*(1 - cL2)*(eps - nu)/(eps*nu)
+        # rational G with G^2 just below and above the bound
+        lo, hi = F(0), F(1)
+        while hi*hi <= bound:
+            hi *= 2
+        for _ in range(40):
+            mid = (lo + hi)/2
+            if mid*mid < bound:
+                lo = mid
+            else:
+                hi = mid
+        self.assertLess(lo*lo, bound)
+        self.assertGreater(hi*hi, bound)
+        for Gy, causal in ((lo*F(9, 10), True), (hi*F(11, 10), False)):
+            p = det(pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, Gy, 0)))
+            self.assertEqual(p.deg(), 10)
+            above = roots_above(p, F(1))
+            if causal:
+                self.assertEqual(above, 0)
+                self.assertNotEqual(p.at(F(1)), 0)
+                self.assertEqual(real_roots(p), 10)                     # all real and distinct
+            else:
+                self.assertGreaterEqual(above, 1)
+        # the bound vanishes with D and with r -> 1
+        for r in (F(1, 2), F(9, 10), F(1)):
+            w, cL2, cT2, eps, nu = sc1a(s, r=r)
+            self.assertEqual(eps - nu, 2*(1 - r)*(s - 1)**2/2/ALPHA)
+
+    def test_electric_jet_not_absorbable(self):
+        """FROZEN SIDE-CLAIM FALSIFIED. Electric jet R_E = D(lambda) xi_t (transverse part):
+        eps om^2 |C + Dl P_T xi|^2 is a perfect square in the electric term, but the shift of C
+        re-enters through k x C. The determinant changes, and at luminal points (D = 0) every
+        sampled Dl != 0 gives a root above the light cone. Sampled D > 0, r = 1/2: none above."""
+        for s, luminal in ((F(1), True), (F(11, 10), False)):
+            w, cL2, cT2, eps, nu = sc1a(s)
+            K0 = pencil(F(1), w, cL2, cT2, eps, nu, F(1), (0, 0, 0))
+            for Dl in (F(1, 1000), F(1, 10), F(2, 7)):
+                K = [row[:] for row in K0]
+                for xi_i, c_i in ((1, 3), (2, 4)):
+                    K[xi_i][xi_i] = K[xi_i][xi_i] + OM*OM*(eps*Dl*Dl)
+                    K[xi_i][c_i] = K[xi_i][c_i] + OM*OM*(eps*Dl)
+                    K[c_i][xi_i] = K[c_i][xi_i] + OM*OM*(eps*Dl)
+                p = det(K)
+                self.assertNotEqual(p.c, det(K0).c)
+                above = roots_above(p, F(1) + F(1, 10**9))
+                self.assertEqual(above >= 1, luminal)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
