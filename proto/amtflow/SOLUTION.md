@@ -566,6 +566,10 @@ compensating exterior.
 tests. [The work identity](AMT-ROTATION-POWER.md) shows that
 enforcing slip perpendicular to rotation prevents this entire
 comoving-current mechanism from generating the two-form.
+[Oblique forcing](AMT-ROTATION-OBLIQUE.md) also breaks
+perpendicularity to the magnetic vector and the simultaneous
+identification of the model's rotation and curl with one
+spatial Clebsch pair.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
