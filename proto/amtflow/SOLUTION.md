@@ -782,6 +782,10 @@ free Maxwell stress.
 test. [The critical coefficient](AMT-RECOIL-CRITICAL.md)
 still fails immediately. Above it the reduced balances
 allow a superlight compact control.
+[Critical review](AMT-RECOIL-CRITICAL-REVIEW.md) confirms
+the distinction. [Supercritical edges](AMT-RECOIL-FRONT.md)
+must pay a superlight support cost in at least one time
+direction under the stated endpoint assumptions.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
