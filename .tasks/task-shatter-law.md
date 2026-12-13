@@ -1374,6 +1374,12 @@ endpoint without any rigid or periodic assumption.
 [AT245](../proto/amtflow/AMT-NULL-TWO-LIGHT-ORBIT.md)
 tests light detectors. Use transverse moments to
 control deforming localization at intermediate speeds.
+
+[AT244 review](../proto/amtflow/AMT-NULL-TWO-SONIC-ORBIT-REVIEW.md)
+corrected the energy sign. [AT245 review](../proto/amtflow/AMT-NULL-TWO-LIGHT-ORBIT-REVIEW.md)
+confirms the light bound. [AT246](../proto/amtflow/AMT-NULL-TWO-TUBE.md)
+tests arbitrary axial motion. Test the attainable
+frequency scale away from both propagation speeds.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

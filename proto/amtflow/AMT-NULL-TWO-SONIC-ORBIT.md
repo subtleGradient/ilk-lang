@@ -67,13 +67,18 @@ variables its longitudinal scaling derivative is
 momentum integral's density `T₁₁−c m₁` receives
 `U−4U=−3U`, the transverse trace minus the scalar
 correction receives `2U−4U=−2U`, and the relative
-energy combination `e−flux₁/c` receives `−3U`:
+energy combination `e−flux₁/c` receives `+3U`:
 here `a_i=−c l_i` makes its clock part
 `Σ l_i(j_i¹−cπ_i)−ℓ`. Gauge products in those
 expressions vanish for G zero. Errors are `O(|l|⁵)`
-by smoothness. Thus even the natural addition of a
-positive multiple of that energy combination does
-not restore positivity on the differential direction.
+by smoothness. As the [independent review](AMT-NULL-TWO-SONIC-ORBIT-REVIEW.md)
+found, the original `−3U` energy sign in `6a3d2fe`
+was wrong: the displayed contraction gives `4U−U`.
+Adding λ times this energy combination needs `λ≥5/3`
+to avoid negativity at leading order. But on pure
+outgoing Maxwell data the quadratic coefficient per
+unit field energy becomes `1−c+λ(1−1/c)`, negative
+for `λ>c`. Thus the combined positivity test still fails.
 These are tests of a pointwise estimate, not claims
 that constant states are finite-work orbits.
 

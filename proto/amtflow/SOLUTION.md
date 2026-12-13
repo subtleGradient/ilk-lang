@@ -1214,6 +1214,13 @@ a frequency cost for deforming sonic localization.
 [Light detector](AMT-NULL-TWO-LIGHT-ORBIT.md) tests
 partial returns to a moving light ray with a uniform
 longitudinal frequency tail.
+[Sonic orbit review](AMT-NULL-TWO-SONIC-ORBIT-REVIEW.md)
+corrects an energy sign; the independent Maxwell test
+preserves the obstruction and the frequency cost passes.
+[Light detector review](AMT-NULL-TWO-LIGHT-ORBIT-REVIEW.md)
+confirms pointwise escape with longitudinal tail control.
+[Tube estimate](AMT-NULL-TWO-TUBE.md) tests partial
+residence along any fixed line, including changing speeds.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
