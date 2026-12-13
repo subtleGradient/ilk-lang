@@ -1065,6 +1065,11 @@ confirms every sublight drift. [AT187](../proto/amtflow/AMT-NULL-PUMP-CORE.md)
 tests differential tilt. Check whether broad relative
 clock motion actually destabilizes the zero-skew state.
 
+[AT187 review](../proto/amtflow/AMT-NULL-PUMP-CORE-REVIEW.md)
+checks the virial. [AT188](../proto/amtflow/AMT-NULL-TILT.md) tests tilt and
+finite gain. Determine whether amplification reaches a
+fixed nonlinear observable as the seed shrinks.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

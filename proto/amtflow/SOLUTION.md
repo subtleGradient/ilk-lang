@@ -948,6 +948,11 @@ including the acoustic threshold, at weak amplitude.
 speeds. [Differential clock motion](AMT-NULL-PUMP-CORE.md)
 constrains nonrigid subacoustic residence through a
 spatial L³ norm, without high derivative smallness.
+[Pump core review](AMT-NULL-PUMP-CORE-REVIEW.md) verifies
+the tilt and tail estimates.
+[Tilt instability](AMT-NULL-TILT.md) finds an open
+long-wave band on a prepared two-direction clock
+background, accessible from a mechanical rate seed.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
