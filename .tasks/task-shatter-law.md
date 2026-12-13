@@ -1662,6 +1662,10 @@ For buoyancy, distinguish binding from an attractive
 correction to otherwise outward propagation. Test the
 pressure and energy response of general rate launches
 before choosing a different interaction.
+[AT295 review](../proto/amtflow/AMT-BUOYANCY-LAUNCH-REVIEW.md)
+confirms both directions. [AT296](../proto/amtflow/AMT-BUOYANCY-RAY.md)
+tests the relation between initial spreading and the
+actual constrained longitudinal speeds.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
