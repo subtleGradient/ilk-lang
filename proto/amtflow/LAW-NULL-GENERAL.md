@@ -20,3 +20,14 @@ neighbourhoods from a common product domain.
   the whole electric field at fixed displacement, and challenge that
   argument with Gauss and incomplete Legendre range. Check exact
   mixed jets and a planted wrong fixed-E inference. No campaigns.
+
+## Extension freeze · common patch
+
+After the first three controls, challenge the stronger proof that no
+extra surjectivity assumption is needed on a common strain patch with
+all fields, positive electric Hessian and strictly negative reduced
+spatial form. Check the Gauss-free magnetic direction in three
+dimensions and the algebraic kernel of the mixed light test with and
+without rotation covariance. Test a bounded electric-gradient fake
+counterexample against the required light signs. The global range
+and propagation arguments themselves must be analytic.
