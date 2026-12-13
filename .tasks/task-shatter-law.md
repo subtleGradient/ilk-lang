@@ -636,6 +636,11 @@ tests the wedge alone. Return to tensor-only data: derive a
 local projection test without assuming a closed field or a
 particular comparison law.
 
+[AT103 review](../proto/amtflow/AMT-ROTATION-TWIST-REVIEW.md)
+confirms the crossing. [AT104](../proto/amtflow/AMT-WEDGE-TRANSPORT.md)
+derives a tensor-only wedge test. Check whether repeated load
+on a kernel leaf determines the missing rotational velocity.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

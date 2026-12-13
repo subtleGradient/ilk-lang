@@ -579,6 +579,11 @@ to slip for an open set of drives.
 the obstruction. [A twisting-plane test](AMT-ROTATION-TWIST.md)
 also rejects the projected wedge alone for a locally rotational
 drive with zero total torque.
+[Twist review](AMT-ROTATION-TWIST-REVIEW.md) confirms that
+example. [Tensor wedge transport](AMT-WEDGE-TRANSPORT.md)
+gives a local test independent of the evolution law. On a
+full-rank patch the turning rest planes determine the missing
+temporal components of a candidate single-pair area form.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
