@@ -667,6 +667,11 @@ charts representing a common physical rotation.
 [A magnetic node](AMT-OPTICAL-MAGNETIC-NODE.md) forces an
 immediate shortfall in the canonical scale even if it need
 only cover measured slip. Unknown positive loads cannot help.
+[Magnetic-node review](AMT-OPTICAL-MAGNETIC-NODE-REVIEW.md)
+confirms the sign. [A residual-scale comparison](AMT-OPTICAL-RESIDUAL.md)
+puts slip into the measured scale algebraically. It bounds
+signal speeds by q and covers the remaining rotational cost
+at quadratic order for the specified transverse releases.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
