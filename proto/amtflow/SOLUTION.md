@@ -919,6 +919,10 @@ separation in the weak planar test.
 the matched law. [Three-dimensional small-data decay](AMT-NULL-DECAY.md)
 tests dispersion and scattering for the constrained system,
 not only the special plane polarization.
+[Decay review](AMT-NULL-DECAY-REVIEW.md) verifies the
+scattering estimate. [Three-gradient onset](AMT-NULL-PUMP.md)
+starts the closed skew from distinct mechanical rates
+at the cost of two extra clocks and modified Gauss.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
