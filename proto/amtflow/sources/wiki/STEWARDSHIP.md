@@ -22,6 +22,8 @@ You own the engineering outcome and the team’s next move. Build a working, ins
 
 ## What counts as progress
 
+**Tom reviews from his phone.** For a replay, give him a tested tailnet HTTPS link, not a raw HTML attachment. The [41-frame replay](https://tosh.tailb4944b.ts.net/amtflow/cm-front3.html) is served by `amtflow-replay.service` on `tosh` from `~/.local/share/amtflow/replays/` through Tailscale Serve at `/amtflow/`. Keep this directory limited to intended viewer files. Verify the rendered frame and file hash from the served URL. Keep the [offline copy and recipe](../../report/cm-front3/README.md) for reproducibility.
+
 Keep source claims, our experimental choices, numerical controls and physical evidence distinct. Follow [law admission](../../../../.tasks/task-shatter-law.md), [relativistic admission](../../../../.tasks/task-shatter-relativity.md) and [no-fudge rules](../../AGENTS.md). No silent clipping, invented closure or fitted particle properties. Preserve failures and the last valid state. A control passing does not establish spontaneous formation.
 
 Leave a runnable result, a reproducible failure or a precisely narrowed blocker. Record the commit, recipe, source revision, host, measurement, uncertainty and next action in the relevant task or report. Update the [living answer](../../SOLUTION.md) when evidence changes, the [story](../../STORY.md) when direction changes, and [extend the wiki](CONTRIBUTING.md) where a reader could repeat a mistake. Commit only owned changes locally. Leave pushes to Tom and show him any proposed correspondence before sending.
