@@ -258,6 +258,12 @@ relaxed pressure the inertial contrast vanishes. A proposed
 reciprocal law then evolves entropy density, material velocity and
 elastic shape without separately advancing label density and heat.
 It still lacks a derivation of the PP skew dynamics.
+[The pressure audit](AMT-MEMORY-PRESSURE-REVIEW.md) specifies equal
+force per volume for the contrast. [The loaded entropy symbol](AMT-ENTROPY-SYMBOL.md)
+has six sublight and three stationary modes on a bounded open
+domain. The frozen support proof uses differentiated velocity
+because the nine original variables lack a common first-order
+energy on anisotropic backgrounds.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
