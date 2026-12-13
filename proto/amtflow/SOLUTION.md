@@ -879,6 +879,15 @@ verifies the restriction. [Filled overlap](AMT-FILLED-OVERLAP.md)
 tests a second gradient with variable optical stiffness.
 [Overlap review](AMT-FILLED-OVERLAP-REVIEW.md) confirms
 the coupled cone and derives the local cubic response.
+[Escape](AMT-FILLED-ESCAPE.md) separates transverse
+work from mechanical radiation at equal cold speeds.
+[Residence](AMT-FILLED-RESIDENCE.md) gives a second
+test outside the small smooth data regime: even for
+broad disturbances, if the state stays sufficiently
+weak and smooth, a ball translating at fixed sublight
+speed v retains at most `C_v √(R/T)` of the work
+on average over time T in bath units. The weakness
+threshold depends on v. This bound awaits review.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

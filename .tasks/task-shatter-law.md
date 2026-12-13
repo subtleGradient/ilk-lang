@@ -1605,6 +1605,11 @@ tests permanent transverse work and weak localization.
 For broad or fine-scale data beyond scattering smallness,
 [AT289](../proto/amtflow/AMT-FILLED-RESIDENCE.md)
 tests partial trapping by a sublinear radial moment.
+The derived mean fraction decays even without a
+small derivative norm for constant sublight drift
+under observer-dependent pointwise smallness.
+Check accelerated tracking before extending that
+claim to detectors following an unknown trajectory.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
