@@ -25,4 +25,6 @@ The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mo
 
 [Compact focusing](../proto/amtflow/LAW-G1-FOCUS.md) defeats a pointwise launch bound. The [independently checked null-line exclusion](../proto/amtflow/LAW-NULL-REVIEW.md) rules out unrestricted nonconstant `D f` feedback with free Maxwell at rest. For a restricted law state the admissible preparation and unresolved exit. For [nonlinear unloaded field energy](../proto/amtflow/LAW-NONLINEAR.md), test finite-field stability beyond the weak-field bound.
 
-[General strain feedback](../proto/amtflow/LAW-NULL-GENERAL.md) distinguishes a field-dependent strain domain from one common neighbourhood. State which is required and why. A quartic escape under the weaker requirement gives up field-dependent linear stiffness at rest. Recheck the source constraints on inertia independently of SC-1's chosen masses.
+[General strain feedback](../proto/amtflow/LAW-NULL-GENERAL.md) distinguishes a field-dependent strain domain from one common neighbourhood. State which is required and why. A quartic escape under the weaker requirement gives up field-dependent linear stiffness at rest.
+
+[Inertia audit](../proto/amtflow/LAW-INERTIA.md) rejects simultaneous CM front and instantaneous-modulus readings for a single displacement. For the globally causal frozen I-A/B alternatives, check recurrent motion, residual static strain and relaxed dilute stability before considering evolution. Keep amplitude thresholds distinct from front speeds.

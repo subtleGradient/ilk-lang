@@ -74,6 +74,12 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 **How to read an exclusion.** Could a smooth nonlinear response switch on gently enough to work? [The same function gets two opposite tests](SC1-RESPONSE.md#can-an-arbitrarily-flat-interaction-escape). For independent AC-W2 plane modes with positive kinetic energy and the original free wave cone, causal propagation requires the interaction energy correction to be nonpositive along the rate test. A static energy minimum requires it to be nonnegative at the same load. If the correction depends only on that load at fixed material state, it must vanish locally. A shared state could forbid one of the tests. A separate gradient response could change the speed test. A strained medium that orders spontaneously could fail the minimum test; that alone would not establish ordering.
 
+### U2 · Which material numbers can coexist?
+
+For one isotropic displacement with common inertia, the [ratio of squared shear and longitudinal front speeds](LAW-INERTIA.md) is `G/(K+4G/3)`. Inertia cancels. CM's instantaneous moduli give `α/(1+4α/3)`, not `α`. Changing the rest mass or adding passive Maxwell relaxation cannot keep both quoted speeds and these moduli. A shear **amplitude** threshold need not be a propagation speed.
+
+Two proposed alternatives keep a luminal longitudinal front. **I-A** keeps the moduli and lowers the shear speed by 0.48%. **I-B** keeps both speeds and raises the instantaneous shear modulus by 0.98%. Their [finite-strain constructions](LAW-INERTIA.md#5-explicit-finite-strain-existence-check-for-i-a-and-i-b) have causal frozen waves at every regular strain. Both change the loaded stress law and give negative pressure at sufficiently low density. Neither supplies a photon or establishes localized stability.
+
 ### U3 · Can strain generate a field?
 
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
