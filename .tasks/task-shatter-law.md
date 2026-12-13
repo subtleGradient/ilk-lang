@@ -1349,6 +1349,12 @@ axis observation and compare actual optical histories.
 [AT240](../proto/amtflow/AMT-NULL-TWO-INVISIBLE.md)
 tests invisible common motion. Replace the independent
 axis by a scalar energy reading and its rate.
+
+[AT239 review](../proto/amtflow/AMT-NULL-TWO-INVERSE-REVIEW.md)
+and [AT240 review](../proto/amtflow/AMT-NULL-TWO-INVISIBLE-REVIEW.md)
+confirm the inverse and missing mode. [AT241](../proto/amtflow/AMT-NULL-TWO-ENERGY-INVERSE.md)
+tests energy observation. Can the scalar be carried by
+the optical factor without changing the principal law?
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

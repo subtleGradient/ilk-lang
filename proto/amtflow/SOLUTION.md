@@ -1191,6 +1191,12 @@ next field accelerations.
 [Invisible collision](AMT-NULL-TWO-INVISIBLE.md) tests
 the loss of the axis at zero optical load with two
 compact releases of equal total charges.
+[Inverse review](AMT-NULL-TWO-INVERSE-REVIEW.md) confirms
+the distinction between local prediction and global
+recovery. [Collision review](AMT-NULL-TWO-INVISIBLE-REVIEW.md)
+confirms that the optical movie can miss common sound.
+[Energy inverse](AMT-NULL-TWO-ENERGY-INVERSE.md) tests
+one signed scalar observation instead of the axis.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
