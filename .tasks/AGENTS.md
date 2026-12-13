@@ -1,7 +1,8 @@
 # DotOK tasks
 
-**2026-12-13 source reset:** [Source work only](task-source-reset.md)
-for Binyamin-related projects. Earlier `done` is historical evidence,
+**Accelerator restart:** Follow the [stewardship entrypoint](../proto/amtflow/sources/wiki/STEWARDSHIP.md).
+Source-based accelerator engineering and diagnostics proceed alongside
+[reconciliation](task-source-reset.md). Earlier `done` is historical evidence,
 not source clearance. The [restart gate](task-source-release.md) takes
 precedence over any old “resume”, “next”, or autonomous instructions.
 

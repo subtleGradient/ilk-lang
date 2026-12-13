@@ -1,5 +1,7 @@
 # Binyamin’s continuum · where should I look?
 
+**Taking over the project? [Resume accelerator stewardship](STEWARDSHIP.md).** Start here even if the previous conversation is unavailable.
+
 Start with the question you actually have. The pages explain **why to reread** each passage. Follow the links to Binyamin’s words before answering.
 
 | If you need to explain… | Start here | Then check |
@@ -37,4 +39,4 @@ rg 'eq:compliance_pressure|nested_ledger_compliance' proto/amtflow/sources/{TEX,
 
 Give the worker a question, a wiki page **and** the original passage. Example: “Read [onset](onset.md) and [CM 169–188](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L169-L188). Which step needs offset fronts? Restate both steps and cite the relevant lines.” A page is a shortcut to the evidence, not the evidence. Follow the [restatement and delegation rules](../../../../AGENTS.md#restate-binyamins-argument-before-building-on-it).
 
-[How to extend this wiki](CONTRIBUTING.md) · [Editions and source pins](../README.md) · [Open reading questions](../BRIDGES.md) · [Source-only hold](../../../../.tasks/task-source-reset.md)
+[How to extend this wiki](CONTRIBUTING.md) · [Editions and source pins](../README.md) · [Open reading questions](../BRIDGES.md) · [Restart scope](../../../../.tasks/task-source-release.md)

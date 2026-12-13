@@ -4,10 +4,11 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 
 ## Continuum research
 
-**Source reset, 2026-12-13.** Pause all previous AMT, continuum and
-nuclear research lines, including autonomous comparisons and audits.
-Only source extraction, understanding, cross-referencing and task
-reconciliation are active. Start with the [source gate](.tasks/task-source-reset.md)
+**Accelerator stewardship.** When Tom asks you to take over, follow the
+[single restart entrypoint](proto/amtflow/sources/wiki/STEWARDSHIP.md).
+His [December 13 restart](.tasks/task-source-release.md) authorizes
+source-based accelerator engineering and diagnostics alongside reconciliation.
+Earlier research lines remain paused. Start with the [source gate](.tasks/task-source-reset.md)
 and [Cavitation Mechanics](repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex).
 Presume an apparent failure is our misreading. Search the full
 source family before drawing conclusions. Do not restart the hourly

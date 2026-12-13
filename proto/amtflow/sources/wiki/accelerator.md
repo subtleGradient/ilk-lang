@@ -1,6 +1,6 @@
 # Where does the accelerator argument start?
 
-[Wiki](README.md) · [Onset](onset.md) · [Speeds and observers](observer.md)
+[Wiki](README.md) · [Resume stewardship](STEWARDSHIP.md) · [Onset](onset.md) · [Speeds and observers](observer.md)
 
 In [Lecture 7, §7.4](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1051), Binyamin starts the Reynolds comparison with a **resting spin-½ vortex**. Its `ν_visc = ℏ/(2m) = c r_c/2` gives `Re_c = 2` on the `c r_c` scale. In a relativistic impact, longitudinal motion or material shear draws down the static reserve. Effective viscosity falls with `α_s`. He describes convective stretching and splitting, followed by fragments cooling back to the laminar regime. His list of products is a claim to investigate, not a rule for assigning daughters.
 

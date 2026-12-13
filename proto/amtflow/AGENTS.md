@@ -1,8 +1,9 @@
 # AMT simulation evidence
 
-**Source-only hold · 2026-12-13.** Follow the [source reset](../../.tasks/task-source-reset.md)
-before any prior work order. No new model, derivation, test, audit of
-our physics, simulation, publication or automated restart. Treat
+**Accelerator restart · 2026-12-13.** [Resume stewardship](sources/wiki/STEWARDSHIP.md)
+for source-based engineering and diagnostics. Respect the [remaining
+evidence gate](../../.tasks/task-source-release.md) and [source reset](../../.tasks/task-source-reset.md)
+for prior work. Treat
 discrepancies first as a missed definition or regime in our reading.
 
 Each agent and subagent must [restate the relevant argument](../../AGENTS.md#restate-binyamins-argument-before-building-on-it)
