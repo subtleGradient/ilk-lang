@@ -174,6 +174,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [Stable localized sets also exist just below the binding edge](AST-CUBIC-SUBEDGE.md) on the isolated scalar branch. Their rest energy is higher than free radiation at the same charge, but nearby states cannot cross the gradient-energy barrier. The free-radiation comparison cannot serve as a necessary survival test. The lower endpoint of stability is unknown.
 
+[The moving barrier](AST-CUBIC-BARRIER.md) gives a finite net charge and momentum exchange cost for leaving this localized regime when recoverable material energy is small. At rest, momentum transfer alone cannot pay it. The fixed-law finite-duration preparation argument extends to these targets, still with deliberately prescribed loading.
+
 [Unequal cycles exchange charge reversibly at leading order](AST-CUBIC-BEAT.md). Starting in phase, charge and energy first cross the midpoint toward the larger cycle. Opposite phase reverses the flow. Over a full beat the leading transfer cancels, and moving the dividing plane changes its amplitude. This does not show net growth of the larger core.
 
 [A direct core test](AST-CUBIC-ABSORB.md) finds zero leading retained energy or charge at the larger core throughout a fixed beat when separation tends to infinity before the window grows. The smaller core's partial-beat coefficient depends on the window. Its full-beat cancellation is established when the faster tail exponent is at most three times the slower one.
