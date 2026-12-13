@@ -1265,6 +1265,8 @@ and [modulation review](AMT-NULL-TWO-LOCK-MODULATION-REVIEW.md)
 verify the necessary profile and envelope instability.
 [Exact tracking](AMT-NULL-TWO-LOCK-LIMIT.md) tests
 conditional slow-time control along actual histories.
+[Compressed basin](AMT-NULL-TWO-LOCK-BASIN.md) tests
+a finite slow-time exit at matched charge and work.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
