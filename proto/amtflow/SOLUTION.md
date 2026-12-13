@@ -28,7 +28,7 @@ C  interaction    ▆▁▅▁▇▁▁▂▄▄▄▇▂▇█▅▄▂▂▇�
 
 **A–B · What stayed put?** In [manufactured fully occupied fields](FIELDS-F2.md), a compact pattern stayed in place while all the material inside it passed through. The trackers distinguished compact profiles from dispersal, but removing one observation made continuous motion, splitting and replacement look identical. Both trackers then withheld every verdict. Physical use still needs a verified energy balance and enough spatial and temporal resolution to detect interruptions.
 
-[Replaying every saved state exactly](DETECT3-D4.md) can still miss a closure between observations. For one historical MEET opening, specifying straight motion between **each regenerated step** certified continuous enclosure across 31 steps. That result concerns the discrete geometry; it cannot repair the failed physics.
+[Replaying every saved state exactly](DETECT3-D4.md) can still miss a closure between observations. For one historical MEET opening, specifying straight motion between **each regenerated step** certified continuous enclosure across 31 steps. In [manufactured openings with two passages](DETECT3-D5.md), a touch split the opening only when it closed the last passage. Sampling the endpoints and midpoint missed all eight instantaneous splits. These tests certify geometry under specified motion, not collision dynamics.
 
 The strips are placeholders, not a statistical score or physical initial condition. For a real comparison, freeze the observable, units, noise distribution, simpler competing predictor, loss, uncertainty and independent test seeds **before** seeing outcomes. Compare at equal information and search cost. Report improvement over both baselines, including misses and abstentions. An honest null result can replace noise. A picture selected because it looks familiar cannot.
 
@@ -75,6 +75,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics. The [shared-modulus test](LAW-SLOPE.md) asks whether an additional transverse field can use the same strain-dependent modulus without pushing a mixed mode outside the light cone.
 
 [PROPOSED G1](LAW-GRADIENT.md) lets electric and magnetic disturbances respond differently to deformation. Equal coefficients fail near rest. Unequal coefficients can pass locally, but an electric load of `137/400` defeats the tested family near nonzero compression. G1 replaces the PP load map and introduces a coefficient ratio r.
+
+The [G1 cone certificate](LAW-G1-CONE.md) now gives explicit sufficient conditions for causal propagation in every direction, including the interaction. It passes nonzero crossed fields for both masses. A failed bound means unresolved. We have yet to establish which trajectories stay inside it.
 
 There is a simpler experimental limit: [reversing the field leaves the mechanical equations unchanged](LAW-G1-REST.md). From zero field, mechanical driving alone gives exactly SC-1 + R1 wherever the smooth solution is unique. To distinguish r, send an independently justified weak field probe through strained material. A compression-only run cannot measure it.
 
