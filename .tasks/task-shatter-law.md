@@ -938,6 +938,12 @@ checks the spectrum. [AT162](../proto/amtflow/AMT-REACTION-LIGHT.md) separates
 principal and constrained rates. Test an isotropic escape
 with both branches and local reconstruction from tensor jets.
 
+[AT162 review](../proto/amtflow/AMT-REACTION-LIGHT-REVIEW.md)
+verifies saturation. [AT163](../proto/amtflow/AMT-REACTION-DOUBLET.md) distinguishes
+global reconstruction from hidden local work. Test whether
+opposite light modes necessarily defeat stable tensor energy
+readout even when the squared rotation load is measured.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

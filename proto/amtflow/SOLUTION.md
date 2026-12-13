@@ -841,6 +841,11 @@ state count and inverse-square launch suppression.
 [Light-slope rigidity](AMT-REACTION-LIGHT.md) forces a passive
 completion's limiting light branch into exact transport,
 but constrained primitive rates leave an escape.
+[Light review](AMT-REACTION-LIGHT-REVIEW.md) verifies the
+distinction between the extension and its constraints.
+[Isotropic constrained control](AMT-REACTION-DOUBLET.md)
+restores a light branch at the cost of independently
+prepared energy invisible on a local cold patch.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
