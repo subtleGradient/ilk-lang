@@ -1591,6 +1591,13 @@ confirms the collar test. [AT286](../proto/amtflow/AMT-FILLED-CONE.md)
 tests one filled clock. Permit relative motion
 and loaded optical stiffness with a common cold cone.
 
+[AT286 review](../proto/amtflow/AMT-FILLED-CONE-REVIEW.md)
+confirms the one-clock restriction. [AT287](../proto/amtflow/AMT-FILLED-OVERLAP.md)
+tests a common cold cone with mechanical activation.
+Test whether the generated transverse response
+carries independent escaping work despite coincident
+cold speeds, and bound what can stay localized.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to

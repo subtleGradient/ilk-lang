@@ -1,14 +1,48 @@
 # How does one continuum make matter?
 
-**Living solution · 2026-12-12 · [Why we're doing this](STORY.md) · [Research graph](../../.tasks/task-shatter.md)**
+**Living solution · 2026-12-13 · [Why we're doing this](STORY.md) · [Research graph](../../.tasks/task-shatter.md) · [Discovery panels](#the-three-discovery-panels)**
 
 Give us one law, its universal constants and a seed. Starting from an intact medium at rest, we should be able to show you what forms, follow it after the disturbance ends, predict how it responds to a second disturbance, and compare the prediction with nature. The law never receives a particle name, shape or desired answer.
 
-**Today we can reproduce the start, but we cannot yet predict what survives.** We have two candidate descriptions of intact material, a way to account for heat, and several reasons why particular versions of the theory cannot work. No single law has earned the whole demonstration.
+**We can predict when a disturbance must leak, and we can generate a field from mechanical motion. We have not shown that an ordinary disturbance makes a persistent object.** Those two predictions come from different laws. No single law has passed the [intact-law](../../.tasks/task-shatter-law.md) and [relativity](../../.tasks/task-shatter-relativity.md) tests needed for a discovery run.
+
+All three [discovery panels](#the-three-discovery-panels) still show the original synthetic noise. **A** needs a measured energy history from an admitted law. **B** needs a naturally formed object we can follow. **C** needs two such objects and a prediction made before they meet. The results below are mathematical predictions and deliberately prepared controls.
 
 The [overnight 3D runs](COMPRESSIBILITY-RETRO.md) tested projected incompressible models, including the elastic variant. The projection removed longitudinal forcing. Those runs cannot tell us how compression would change the outcome. Later compressible models require separate judgments: [MEET](MEET-CAUSAL.md), for example, had a longitudinal mode but it was too fast.
 
 ## 1. What we can predict today
+
+### How long can the whole disturbance stay together?
+
+Draw a ball of radius R around a disturbance and move it at constant speed v relative to the bath. Suppose Binyamin’s flat preprint (PP) current accounts for **all** the conserved energy and momentum, with no extra surface storage or connection force. Then the entire disturbance can remain in the ball for at most `2R/(c−v)` for `v<c`.
+
+| Ball speed | Maximum duration in units of one light crossing, `2R/c` |
+|---|---:|
+| Stationary | 1 |
+| 0.5c | 2 |
+| 0.75c | 4 |
+| 0.9c | 10 |
+
+This is a [proved upper bound](AMT-CONE-WIDTH.md), [independently checked](AMT-CONE-WIDTH-REVIEW.md), not a measured lifetime. Beyond it, the [leakage calculation](AMT-CONE-LEAKAGE.md) gives a [positive lower bound](AMT-CONE-LEAKAGE-REVIEW.md) on the fraction outside, averaged over the observation window, for constant finite energy and integrable pressure. **A leaking core could still exist at that deadline.** For a global release with the [stated launch and pressure bounds](AMT-CONE-INTERIOR.md), even the energy inside any slower-than-light expanding ball [eventually tends to zero](AMT-CONE-INTERIOR-REVIEW.md). That rules out keeping a fixed share in a slow core indefinitely in this model.
+
+### Why a light-speed edge is not enough
+
+An initially undisturbed ball stays undisturbed inside its [inward light cone](AMT-CONE-DETERMINANT-REVIEW.md) under the two cold launch conditions, even with unbounded pressure and boosts. We also [constructed a local planar edge](AMT-CONE-SOLENOIDAL-REVIEW.md) that moves at light speed and satisfies the projected slip constraint. The tensor can be smooth to any chosen finite order there, while the material speed approaches light speed.
+
+Now send a small compression **through already loaded material**. Along the rotation axis the same flat balances with projected solenoidal slip give speed `c/q` if the longitudinal mode is allowed. The proposed metric gives light speed `cq`. At `q=0.8` that means **1.25c for sound versus 0.8c for light** in the same frame. An [exact traveling wave](AMT-CONE-LOADED-SOUND.md) and [independent derivation](AMT-CONE-LOADED-SOUND-REVIEW.md) confirm the conflict. A repair must change the balance or explain the missing longitudinal response. This finding does not cover every connection-dependent AMT law.
+
+### What has worked, and what it cost
+
+| Question | Best positive result | Remaining obstacle |
+|---|---|---|
+| Can motion generate a field from zero? | In [our two-clock comparison](AMT-NULL-TWO-ESCAPE-REVIEW.md), one compact rate disturbance emits a wave that carries energy away permanently. | Emission is not binding. The comparison changes the PP load rule. |
+| Can a filled medium contain a localized object? | [A prepared charged cycle](AST-CHARGE.md) stays localized on a special branch. Two prepared cycles [attract or repel at leading order](AST-CUBIC-PAIR-REVIEW.md) depending on phase. | We supplied extra fields, a binding potential and the objects. Their [masses vary continuously](AST-CUBIC-SPECIES.md). |
+| Can adding a universal scale select a stable core? | A [relative-phase restoring force](AMT-NULL-TWO-LOCK-COMPACT-REVIEW.md) allows a tiny modulation to trigger a fixed response in a prepared wave. | The preparation costs unbounded work in that limit. [Slightly compressed broad profiles](AMT-NULL-TWO-LOCK-BASIN-REVIEW.md) must leave the tested regular regime or lose smoothness. |
+
+**Current test.** Simply [swapping the pressure and energy laws](AMT-INVERSE-STRESS.md) fixes sound speed but [fails immediately at a regular compact edge](AMT-INVERSE-COLLAR-REVIEW.md) under the stated curl condition. Our [filled-medium comparison](AMT-FILLED-OVERLAP.md) instead keeps inertia at rest and lets relative motion change wave speeds. Its local calculation predicts a magnetic response from one mechanical rate disturbance. Independent review is pending. The next question is how much work leaves and whether any stays localized.
+
+<details>
+<summary>Detailed derivations and independent checks, from the tensor channels to the latest comparisons</summary>
 
 [Can scale strain start rotation?](AMT-FIRST-TURN.md) In a fixed
 inertial rest frame with exact transverse slip and PP induction,
@@ -836,6 +870,9 @@ verifies the bilateral obstruction. [Filled cone](AMT-FILLED-CONE.md)
 tests nonzero background enthalpy: matching the
 normalized-gradient cone with one scalar forces
 the rest sound speed to depend on proper rate alone.
+[Filled-clock review](AMT-FILLED-CONE-REVIEW.md)
+verifies the restriction. [Filled overlap](AMT-FILLED-OVERLAP.md)
+tests a second gradient with variable optical stiffness.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
@@ -1391,6 +1428,10 @@ the homogeneous inverse-derivative norm.
 [Locked inverse review](AMT-NULL-TWO-LOCK-INVERSE-REVIEW.md)
 confirms the two-sided estimate on compatible slices.
 
+</details>
+
+### The three discovery panels
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
@@ -1451,7 +1492,7 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 | **U3 · What exchanges momentum?** | A common action; kinematic constraint; independent sectors with reciprocal flux; an effective law after averaging. | [E1](SC1-E1.md) exposes missing reaction. Coupling q to [the full reserve](SC1-EXCHANGE.md) or [just the deformation energy](SC1-RESPONSE.md) fails for either sign in the tested plane mode. Even arbitrarily small compression exposes the latter failure. |
 | **U4 · What is physically equivalent?** | Frame choice; true gauge; distinct underlying states with identical tensor U. | [Exact comparisons](AMT-SPIN-FLUX.md#same-a-same-u-same-stored-state) give different proposed face powers and spin torques at the same U when the load split can vary. JC-1's symmetric flux is unchanged. Does a physical law fix the split or make the distinction unobservable? |
 | **U5 · What happens at a core?** | Full occupancy with changed order; material separation; phase transition; singular description; inaccessible limit. | [The limit q → 0](OPENING-TRACTION.md) does not supply a free surface. Under SC-1's p = s²/2, separation means vacuum, reached only as s → 0. In planar 1D, continuity requires a non-integrable expansion for vacuum in finite time; that is excluded for classical solutions while the Riemann-invariant ranges do not cross. A release from rest needs 0.94–0.98c per side ([softening](OPENING-SOFTENING.md), proof under stated assumptions). Measure occupancy, order, proper distance and stress independently. Next: kinematic depletion at finite density and multi-D focusing. |
-| **U6 · What selects size?** | Conserved integral; competing gradient energies; nonlinear geometry; dynamical localization; no selected radius. | [The flat PP virial](AMT-SCALE.md) excludes stationary and periodic localized positive-energy states under its assumptions. The [empty-ball test](AMT-EMPTY-BALL.md), [independently reviewed](AMT-EMPTY-BALL-REVIEW.md), excludes even short compact pulses with locally bounded boosts and q bounded away from zero in a cold exterior for this same conserved current. Connection recoil needs its own test. |
+| **U6 · What selects size?** | Conserved integral; competing gradient energies; nonlinear geometry; dynamical localization; no selected radius. | [Flat PP support tangency](AMT-CONE-TANGENCY-REVIEW.md) excludes even short compact pulses with locally bounded boosts, without a q margin. [Dilation symmetry](AMT-NULL-TWO-SCALE-REVIEW.md) prevents isolated mass selection on an open dilation-compatible basin of the tested first-gradient laws. A new scale must also pass a stability test. |
 | **U7 · What persists?** | Material region; propagating pattern; conserved charge; topological defect; long-lived transient; nothing. | [Tensor winding](AMT-TOPOLOGY.md) does not protect a regular texture. [SC-1 + R1](AMT-LOCALIZE.md) permits static heat spots of arbitrary shape because heat adds inertia without pressure or conduction. No restoring force selects their shape. In panel A report stored heat separately from total excess energy. |
 | **U8 · What makes a species?** | Discrete attractors; families indexed by a conserved quantity; continuous debris; selection artifact. | [The first classifier failed](SHATTER-NULL.md). Recalibrate the entire search against continuous and injected populations before naming anything. |
 

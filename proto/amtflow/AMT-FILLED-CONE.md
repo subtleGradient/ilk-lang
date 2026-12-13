@@ -113,8 +113,10 @@ by duality. This verifies containment even with
 cold saturation. But the added flux `8r² y`
 in bath components is not generally parallel to
 `b^♯`, for example at `y₀=0,y_sp≠0`.
-The comparison leaves an uncompensated torque
-or needs a responding bath. It is not admitted.
+As the [review](AMT-FILLED-CONE-REVIEW.md) clarifies,
+the imbalance is in the boost current, not spatial
+torque. The bath would need to supply the missing
+response. This comparison is not admitted.
 
 ### 3. What a filled symmetric rate-only clock can do
 
