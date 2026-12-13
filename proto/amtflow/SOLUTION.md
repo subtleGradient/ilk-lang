@@ -182,6 +182,10 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [A direct core test](AST-CUBIC-ABSORB.md) finds zero leading retained energy or charge at the larger core throughout a fixed beat when separation tends to infinity before the window grows. The smaller core's partial-beat coefficient depends on the window. Its full-beat cancellation is established when the faster tail exponent is at most three times the slower one.
 
+[The unequal-pair audit](AST-CUBIC-ABSORB-REVIEW.md) bounds that ratio strictly below 2.9 for global minimizers. Both cores therefore have zero leading full-beat change in the stated limits. This bound does not automatically extend to arbitrary excited profiles.
+
+[Dilute mechanical releases](AST-CUBIC-DILUTE.md) can be excluded from persistent scalar capture even at large total energy if material amplitudes stay sufficiently small for that budget and the stated gradient and regularity bounds hold. This is a condition on the full evolution, not a test on initial density alone.
+
 [The clock comparison](AST-FREQUENCY.md) leaves one conditional interpretation of the proposed frequency increase. A carrier with spatially uniform rest phase oscillates γ times faster at a fixed lab detector after a boost. The moving center completes only `1/γ` as many cycles per lab second. The first rate can track energy without spinning anything up. The rest energy–frequency relation is an input.
 
 [The source distinguishes compressible bulk from an incompressible core limit](RELATIVITY.md). Binyamin explicitly proposes that contraction accelerates internal circulation. Lean theorem 132 proves a volume relation given contraction and fixed transverse area. That same relation is compatible with unchanged proper density, so it cannot by itself predict faster internal motion. Derive the transfer and compare like clocks. [In a common homogeneous metric](AST-CONES.md), rods, clocks and light can agree locally; layering an additional clock slowdown onto ordinary relativistic Doppler kinematics gives a different, excluded prediction.

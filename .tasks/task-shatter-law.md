@@ -81,6 +81,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CS5](../proto/amtflow/AST-CUBIC-BARRIER.md) gives a moving barrier test, a necessary exchange cost for exit, and conditional material retention. It still requires entry into the localized basin; no generic capture or recurrent mass selection follows.
 
+[CS4 review](../proto/amtflow/AST-CUBIC-SUBEDGE-REVIEW.md) confirms scalar stability; [CS2–3 review](../proto/amtflow/AST-CUBIC-ABSORB-REVIEW.md) closes the exponent condition for global minimizers. [CS6](../proto/amtflow/AST-CUBIC-DILUTE.md) gives a conditional dilution exclusion even at large total energy. Seek a local concentration or work requirement that can be checked before launch.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
