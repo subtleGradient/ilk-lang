@@ -765,6 +765,11 @@ verifies short-time coverage. [AT128](../proto/amtflow/AMT-OPTICAL-RESIDUAL-CARR
 tests equality. Remove the pure-slip excess at release by
 constitutive identity and check the next nonzero time order.
 
+[AT128 review](../proto/amtflow/AMT-OPTICAL-RESIDUAL-CARRIER-REVIEW.md)
+confirms the global obstruction. [AT129](../proto/amtflow/AMT-OPTICAL-RESIDUAL-TUNED.md)
+tests exact matching. Drop the lift choice altogether and
+test a fixed point of proper rotations.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

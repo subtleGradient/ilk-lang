@@ -694,6 +694,10 @@ azimuthal releases, including zero nodes.
 the local sign. [The carrier test](AMT-OPTICAL-RESIDUAL-CARRIER.md)
 finds that even a positive excess need not be the squared
 speed of any smooth global longitudinal potential.
+[Carrier review](AMT-OPTICAL-RESIDUAL-CARRIER-REVIEW.md)
+confirms this obstruction. [Exact pure-slip matching](AMT-OPTICAL-RESIDUAL-TUNED.md)
+can defer the failure to fourth order in time for the
+canonical lift.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
