@@ -672,6 +672,11 @@ confirms the sign. [A residual-scale comparison](AMT-OPTICAL-RESIDUAL.md)
 puts slip into the measured scale algebraically. It bounds
 signal speeds by q and covers the remaining rotational cost
 at quadratic order for the specified transverse releases.
+[Residual review](AMT-OPTICAL-RESIDUAL-REVIEW.md) verifies
+the weak estimate. [The nonlinear sign test](AMT-OPTICAL-RESIDUAL-SIGN.md)
+proves exact coverage in planar symmetry, but a smooth
+three-dimensional release with a steep clock gradient
+defeats every regular lift by circulation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
