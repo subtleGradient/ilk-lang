@@ -8,29 +8,29 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "796474dc104288ea601a36507e5d25182f042107006e4a2eebc8f50089ef0457",
+    "proto/flight.ilk/ref/wasm/prove.py": "ad8d03a4e585b056366b0e522e5baa107d70b0302c32e8a3e986d9e02eb2b3d8",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "c1ffada796b76c58ca27daaf612db188d79a4c3fb91f47f14bf83482bb82b3df",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
     "proto/flight.ilk/ref/wasm/Flat.lean": "6885599663bd363bc18054f96b3d5fb49ec16adf0f1e49161cdf59213faebf3f",
     "proto/flight.ilk/ref/wasm/Array.lean": "857b064ba98dd672c643e64c69c873dbbed48321359feeac1652d04985b5f237",
-    "proto/flight.ilk/ref/wasm/QuoteBase.lean": "7cd3bd1b4a1f67c1850e4eb677c6bc417a4eb483ee340f41536f4829f023cad8",
-    "proto/flight.ilk/ref/wasm/Quote.lean": "599566f706f0073b9af963d4ad76cabd506ba115d706819d5236627c35ef94c5",
+    "proto/flight.ilk/ref/wasm/QuoteBase.lean": "9a1039732e882a7dfc95ceafc058f05059a6190066a80e03bb1f3f1f43c0b9f5",
+    "proto/flight.ilk/ref/wasm/Quote.lean": "49c09b13c548923da78304d681bbdf410717d12c100fb02b207c97f3b6ca37b2",
     "proto/flight.ilk/ref/wasm/Scan.lean": "3fe3fe34e3bb9c89a9169227e8f0b60e8cafddaca919441f5618abfa90c4788f",
     "proto/flight.ilk/ref/wasm/Window.lean": "b0c511b469b1fcef5ad73fb55688d2b953d1367baf569d7cf6f83924327d1569",
     "proto/flight.ilk/ref/wasm/Scalar.lean": "a6f8f13385c4eb4834b5bb783a85976bbe57119bda20e30472dd7b754fad8166",
     "proto/flight.ilk/ref/wasm/Wtf.lean": "f7914557017ce7d9da8dfaa967fff190390b0d56ce4a433c97b94c7c6c8d387c",
     "proto/flight.ilk/ref/wasm/ED.lean": "e89e3189fd5816f31c265e0cd1e75481526cc36d06dc710a656bdb540d136d21",
     "proto/flight.ilk/ref/wasm/Loop.lean": "ab00db67c0e671c0bda80b792923636607dd46fcb754d88cac1071028d4dd070",
-    "proto/flight.ilk/ref/wasm/Text.lean": "195e1fbc3175db9f7248ac463063d77efc472abef2fc4d5fa36672a5774cea4f",
+    "proto/flight.ilk/ref/wasm/Text.lean": "5dc3616c90d963358549c89ee86b2afa4218e83c5eaf3e59a787ce799f829f18",
     "proto/flight.ilk/ref/wasm/Classify.lean": "7b005479f9fcfca262cc0b8ff660e52dbcd36dba8544c29d41a0b45847db7e7f",
     "proto/flight.ilk/ref/wasm/Row.lean": "bc3bedcaa48bceb51f768afa64a7fe22e351130741033a3831ddba04a5226035",
-    "proto/flight.ilk/ref/wasm/Hex.lean": "bc81d1a6cb51886abdb37f8f4f64eccb7d37e1852e6c38ed589ee52f12172ce9",
+    "proto/flight.ilk/ref/wasm/Hex.lean": "823f709c47234beb2e60d1e305b443c5fcaf405d4de092235a8f9d614db96158",
     "proto/flight.ilk/ref/wasm/Emit.lean": "976917516b8635dc1caf0d2ff037fabb91f879755efad2305a8966fa752a047c",
     "proto/flight.ilk/ref/wasm/Root.lean": "20754b799019fee7ac3fdfe4a14861761b05e8d59baad85c8631def4cb979b27",
     "proto/flight.ilk/ref/wasm/Mixed.lean": "1d6c857d772e7490a8d6e5861086428cc00a14097f0d3ab92022d098658b35c1",
     "proto/flight.ilk/ref/wasm/Nested.lean": "1e3bd263f5a15175fcb72104db64f8376bf7b02672b946ce0cc835774fe3d506",
-    "proto/flight.ilk/ref/wasm/Number.lean": "351c30f26382790fa56baae90393e10f810a3bf1c97c2fc9cfe74d1c1538774c",
+    "proto/flight.ilk/ref/wasm/Number.lean": "1d5e9f5e28788c8d2139f37b8439088c97c5ffdb6998884794eaac2a0693ff07",
     "proto/flight.ilk/ref/wasm/Steps.lean": "bcf052b5c300862d553fefab721122cc9bc132c2238c760fa2b10f801cb8822b",
     "proto/flight.ilk/ref/wasm/Product.lean": "f43312bf024b72eb9440dceeaa1281f375129993fb2222a1bbe7034958d31530",
     "proto/flight.ilk/ref/wasm/Digits.lean": "92da8f2adcd2eff4efbdce735845ef7d35d0c8ff3504a87acab496c3cfebdd98",
@@ -48,6 +48,8 @@
     "proto/flight.ilk/ref/wasm/Fixed.lean": "67e1c0c1d56221121fbdb223568377a48a67fd59be1739c57f9d9d54c667ecb4",
     "proto/flight.ilk/ref/wasm/Scientific.lean": "f5d75b6f0a4ffae52f7a2b3e91b3fb8905b961c28de5dc08338bef3bf0ada44c",
     "proto/flight.ilk/ref/wasm/Layout.lean": "5d56c87e96e09eb6fd5113a76d6044ebc1c2e02a0913bb27ad7fc53c1812266e",
+    "proto/flight.ilk/ref/wasm/Access.lean": "950824e5196cf440d85ffded47e784fb283e52b586da91de654d7b6baa2c4108",
+    "proto/flight.ilk/ref/wasm/Whole.lean": "aec36b321035e9e21a7b616dca3f9cffdfd82f3b332d6eba8f4f9aae565c65d0",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -55,7 +57,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, well-formed one-node string roots with aligned output base + text row bytes + 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max string bytes+14*n+122 <= 2^32 (B = aligned output base); well-formed mixed arrays, objects, strings, fixed literals, all binary64 numbers including signed zero, infinities and all NaN payloads with < 2^27 total nodes, at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes+120 <= 2^32, including empty containers, quoted keys and multi-level closes; both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; uploaded in-bounds heap slices for every addressable node; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; internal textrow through return equals draft Flight.isTextRow for readable valid WTF-8 below 2^31 bytes; nonzero unsigned i32 hex; pass-zero PC 36-80 text row against textRowsGo and pass-one PC 253-348 reference against scalar (from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; finite exported string/key/text-array stream witnesses; internal num special paths through return, finite sign and integer gate, exact integers below 2^53 through utoa, scratch, copy and return against draft numberText, utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; Schubfach unpack, scaling and all three products through PC 217 with initialized powers, floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; with digit table, scratch digits and trailing-zero loop to PC 356 plus layout dispatch; fixed and scientific layout through return against draft toStringPos; all binary64 numberText at p >= 65536, p+25 in memory and below 2^32, with caller and initialized tables, writes only scratch [11776,11808) and output; no unrestricted encoder proof",
+  "scope": "Quote.wholeEncoder: checked 14 bodies and fresh image, prepare/upload/start/next/out through zero on the nested domain below; live page bounds for every memory access including scratch, growth and preservation outside logged writes, not a region whitelist; fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, well-formed one-node string roots with aligned output base + text row bytes + 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max string bytes+14*n+122 <= 2^32 (B = aligned output base); well-formed mixed arrays, objects, strings, fixed literals, all binary64 numbers including signed zero, infinities and all NaN payloads with < 2^27 total nodes, at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes+120 <= 2^32, including empty containers, quoted keys and multi-level closes; both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; uploaded in-bounds heap slices for every addressable node; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; internal textrow through return equals draft Flight.isTextRow for readable valid WTF-8 below 2^31 bytes; nonzero unsigned i32 hex; pass-zero PC 36-80 text row against textRowsGo and pass-one PC 253-348 reference against scalar (from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; finite exported string/key/text-array stream witnesses; internal num special paths through return, finite sign and integer gate, exact integers below 2^53 through utoa, scratch, copy and return against draft numberText, utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; Schubfach unpack, scaling and all three products through PC 217 with initialized powers, floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; with digit table, scratch digits and trailing-zero loop to PC 356 plus layout dispatch; fixed and scientific layout through return against draft toStringPos; all binary64 numberText at p >= 65536, p+25 in memory and below 2^32, with caller and initialized tables, writes only scratch [11776,11808) and output; no unrestricted encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -71,6 +73,11 @@
       "offset": 400,
       "bytes": 3,
       "sha256": "8282ba7f41cc1974c1744b40c53dac4b6c5136b272569063269cb54022807e26"
+    },
+    "wrapper": {
+      "offset": 405,
+      "bytes": 17,
+      "sha256": "d2972403add34dca484bf6c6b99b3ba9fd2e300ab60a372671ef727187b11774"
     },
     "ensure": {
       "offset": 426,
@@ -807,7 +814,41 @@
     "'Quote.nestedLaw' depends on axioms: [propext, Quot.sound]",
     "'Quote.nestedModel' depends on axioms: [propext, Quot.sound]",
     "'Quote.nestedNext' depends on axioms: [propext, Quot.sound]",
-    "'Quote.nestedStream' depends on axioms: [propext, Quot.sound]"
+    "'Quote.nestedStream' depends on axioms: [propext, Quot.sound]",
+    "'Quote.decoded0' depends on axioms: [propext]",
+    "'Quote.decoded1' depends on axioms: [propext]",
+    "'Quote.decoded2' depends on axioms: [propext]",
+    "'Quote.decoded3' depends on axioms: [propext]",
+    "'Quote.decoded4' depends on axioms: [propext]",
+    "'Quote.decoded5' depends on axioms: [propext]",
+    "'Quote.decoded6' depends on axioms: [propext]",
+    "'Quote.decoded7' depends on axioms: [propext]",
+    "'Quote.decoded8' depends on axioms: [propext]",
+    "'Quote.decoded9' depends on axioms: [propext]",
+    "'Quote.decoded10' depends on axioms: [propext]",
+    "'Quote.decoded11' depends on axioms: [propext]",
+    "'Quote.decoded12' depends on axioms: [propext]",
+    "'Quote.decoded13' depends on axioms: [propext]",
+    "'Quote.accessStep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.accessRun' depends on axioms: [propext, Quot.sound]",
+    "'Quote.accessInvoke' depends on axioms: [propext, Quot.sound]",
+    "'Quote.noWrite' depends on axioms: [propext]",
+    "'Quote.leaveSafe' depends on axioms: [propext]",
+    "'Quote.oneWrite' depends on axioms: [propext]",
+    "'Quote.bulkWrite' depends on axioms: [propext, Quot.sound]",
+    "'Quote.plainWrite' depends on axioms: [propext, Quot.sound]",
+    "'Quote.growSafe' depends on axioms: [propext]",
+    "'Quote.effectsStep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.effectsRun' depends on axioms: [propext, Quot.sound]",
+    "'Quote.prefixSize' depends on axioms: [propext, Quot.sound]",
+    "'Quote.invokeFoot' depends on axioms: [propext, Quot.sound]",
+    "'Quote.moduleBinding' depends on axioms: [propext]",
+    "'Quote.initialTables' depends on axioms: [propext, Quot.sound]",
+    "'Quote.initialPairs' depends on axioms: [propext]",
+    "'Quote.initialZero' depends on axioms: [propext, Quot.sound]",
+    "'Quote.checkedExport' depends on axioms: [propext, Quot.sound]",
+    "'Quote.safeTrace' depends on axioms: [propext, Quot.sound]",
+    "'Quote.wholeEncoder' depends on axioms: [propext, Quot.sound]"
   ],
   "number_mutant": {
     "sha256": "7e0bf323f024c0368fec32edcadb5e8c260666630fa7ef9dcd24c147162056a0",
@@ -920,6 +961,37 @@
       ]
     ],
     "rejected": "Decimal.layoutLimit"
+  },
+  "scratch_mutant": {
+    "sha256": "bfb8c0397d60cb86d5f69987d5f36ed5a2d45f3a1b5453e86ec9c195a87a80fb",
+    "offsets": [
+      2811,
+      2823
+    ],
+    "node": [
+      [
+        [
+          "0:42\n",
+          0
+        ],
+        [
+          "0:1.5\n",
+          0
+        ]
+      ],
+      [
+        [
+          "0:42\n",
+          50
+        ],
+        [
+          "0:1.5\n",
+          0
+        ]
+      ]
+    ],
+    "edit": "integer scratch end 11808 -> 11809",
+    "rejected": "Decimal.toDigits"
   },
   "number_stream": {
     "model": "0:[\"$1\",[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[-9007199254740991]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],[0,\"$-0\",10,-10,99999999,100000000,100000001,9007199254740991,-9007199254740991,\"$Infinity\",\"$-Infinity\",\"$NaN\"],\"$2\"]\n",

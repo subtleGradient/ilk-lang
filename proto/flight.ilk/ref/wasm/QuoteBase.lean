@@ -57,7 +57,7 @@ theorem lanes : ∀ j : Fin 16,
 theorem splitED : check (List.replicate 15 65 ++ [237,191,191]) false
     [(0,2),(1,16),(16,4),(19,1),(20,1),(21,1),(22,1)] 240 = true := by decide +kernel
 
-def unused : Func := ⟨[],[],[],[]⟩
+def unused : Func := ⟨[.i64],[.i32],[],(decodeBody wrapperBytes).getD []⟩
 def hexFn : Func := ⟨[.i32,.i32],[.i32],[.i32],(decodeBody hexBytes).getD []⟩
 def text : Func :=
   ⟨[.i32,.i32],[.i32],[.i32,.i32,.i32,.i32,.v128,.i32],(decodeBody textrowBytes).getD []⟩
