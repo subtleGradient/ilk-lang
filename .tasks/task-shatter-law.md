@@ -681,6 +681,13 @@ magnetic side would prevent onset itself.
 crossing. Check whether the extra massive stiffness can
 shield a compact start from the bad sector.
 
+[AT111 review](../proto/amtflow/AMT-WEDGE-PENCIL-REVIEW.md)
+and [AT112 review](../proto/amtflow/AMT-WEDGE-BIRTH-REVIEW.md)
+confirm the weak symbol and regular-value tests.
+[AT113](../proto/amtflow/AMT-WEDGE-MASS-BIRTH.md) forces
+failure in the massive quadratic case. Test the forced
+event with arbitrary positive temporal Hessian and recoil.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
