@@ -108,6 +108,8 @@ On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel th
 
 For the [state-dependent shift](LAW-SOURCE-SHIFT.md) with the material velocity, homogeneous field-free backgrounds give no new linear source. Nonzero first sensitivity to heat or density at relaxed rest allows superluminal modes on explicit heat spots or compression data, even including the material acceleration. Dependence on shape alone or a vanishing first derivative at rest escapes these tests.
 
+With a nonzero field, [a separate constraint check](LAW-SHIFT-CONSTRAINTS.md) found an extra oscillation in a spatially uniform reduction where the material moves relative to the observer. The tested deformation-energy shift exhibits it under compression; the shape shift exhibits it with anisotropic memory. The reduced energy argument predicts negative energy at weak field. The full spatial equations need an independent check before extending that verdict.
+
 ### U7 · Can the same motion come back?
 
 [The source's linear Maxwell law](AMT-LOSS.md) gives positive loss per driven cycle at every positive finite frequency. At fixed strain amplitude and relaxation time, increasing frequency drives the loss per cycle toward zero but leaves finite mean heating power. Neither the storage fraction nor the loss ratio gives a free structure's lifetime. One discriminating test is to hold a fixed shear for different durations, unload, and measure signed residual stress and net work. Linear Maxwell relaxation depends on hold duration; the tested rate-independent yield rule does not.
@@ -116,7 +118,9 @@ For smooth, unforced SC-1 + R1 in full space with the stated decay, [a localized
 
 Static heat can remain in any shape. It cannot travel relative to the far medium and repeat with the moving state. This excludes a recurrent mechanical survivor in the [field-free G1 sector](LAW-G1-REST.md) too. It gives no lifetime for a transient, and it does not apply across a cut or shock.
 
-[Adding a permanent spring](LAW-MINORS.md) to I-A or I-B does not restore recurrent motion if even a small positive fraction still relaxes under the proposed rate. Once flow stops, a separate scaling argument rules out isolated static spring strain at finite relative energy. This leaves fully reversible dynamics as a distinct question.
+[Adding a permanent spring](LAW-MINORS.md) to I-A or I-B does not restore recurrent motion if even a small positive fraction still relaxes under the proposed rate. Once flow stops, a separate scaling argument rules out isolated static spring strain at finite relative energy.
+
+[Removing relaxation entirely](LAW-REVERSIBLE.md) still excludes weak localized waves in these two models. A rigid traveler would need a speed between roughly `0.070c` and `0.577c` and a peak transverse label displacement gradient norm above `0.1`. Periodic displacement without drift requires peak gradient norm above `1/64`. These are necessary bounds for the specified smooth profiles, not evidence of solutions above the thresholds.
 
 **Exact repetition is unnecessary under stronger regularity conditions.** For [finite initial relative energy](SC1-LIMIT.md), the total heat produced over all time is finite. Suppose density stays bounded away from zero and late-time velocity profiles, viewed from any moving center, have smoothly convergent subsequences through first derivatives on bounded spacetime regions. Then velocity and elastic distortion approach their resting values uniformly, even at centers moving off to infinity. Density and pressure follow if density profiles also have locally uniformly convergent subsequences. A persistent peak would have to evade one of these conditions or the underlying equations. This gives neither a decay time nor disappearance of all energy: a disturbance can spread out, and stored heat can remain.
 
