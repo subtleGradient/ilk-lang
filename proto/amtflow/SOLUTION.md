@@ -802,6 +802,10 @@ to both zero and one on individual bath lines.
 that both extremes are required on the same lines.
 [Pressure impulse](AMT-CONE-DUTY.md) bounds the
 cumulative pressure needed for brief excursions.
+[Impulse review](AMT-CONE-DUTY-REVIEW.md) verifies
+the threshold. [Moving parcels](AMT-CONE-MATERIAL.md)
+tests the swings in proper time and constrains
+expansion and vorticity at a regular first contact.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

@@ -1495,6 +1495,11 @@ an integrated pressure cost relative to loaded time.
 verifies the fiber obstruction. [AT268](../proto/amtflow/AMT-CONE-DUTY.md)
 tests pressure impulse. Transfer the result to moving
 material labels and test expansion at first contact.
+
+[AT268 review](../proto/amtflow/AMT-CONE-DUTY-REVIEW.md)
+confirms the impulse budget. [AT269](../proto/amtflow/AMT-CONE-MATERIAL.md)
+tests moving parcels. Seek temporal regularity from
+the weak conservation law itself in a normal foliation.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
