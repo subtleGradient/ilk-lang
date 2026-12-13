@@ -52,6 +52,7 @@ For the Lecture 7 comparison use its own viscosity premise. The [May revision hi
 | Decision | Source record |
 |---|---|
 | What enters from outside? | [Intact wave](sources/FRONT-WAVE.md): specify the boundary quantity, spatial profile, timing and release. Keep the source’s bulk and P-wave conventions distinct. |
+| Can one pulse leave the source? | Mark the drive and any interfaces separately. On the remaining domain check the [initial-slice](sources/TENSOR-COLD-SLICE.md) and [open-region](sources/TENSOR-COLD-COMBINED.md) hypotheses. Follow [signed point residuals](report/cm-front3/COLD-RESIDUAL.md) and [integrated stress](report/cm-front3/COLD-BALL.md) under refinement. A peak beyond the driven nodes is insufficient. |
 | What drives motion from rest? | [Compatible momentum](sources/FRONT-MOMENTUM.md): the dynamic density weighting vanishes at rest. Do not divide by it to initialize acceleration. |
 | Which quantity shortened? | [Signed strain test](report/cm-front3/AXIAL.md): record axial and lateral signs separately. Symmetric packing can match an absolute shear while missing the shortening. |
 | Which velocity changed? | Compare the [frame gradient and curl](report/cm-front3/AXIAL-HISTORY.md) with the [transported tensor](report/cm-front3/LIE-HISTORY.md). A signed transverse match checks the measurement, not the choice of material velocity. |

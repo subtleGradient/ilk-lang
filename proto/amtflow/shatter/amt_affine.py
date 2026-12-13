@@ -15,8 +15,6 @@ def affine(u, du, *, lift, closure):
     Caller supplies the domain and consistent derivative units. Singular
     systems raise LinAlgError; no continuation or free solution is chosen.
     """
-    if lift not in ("S", "eta") or closure not in ("metric", "half"):
-        raise ValueError((lift, closure))
     u, du = np.asarray(u, dtype=float), np.asarray(du, dtype=float)
     if u.shape != (4, 4) or du.shape != (4, 4, 4):
         raise ValueError("expected lower U[4,4], du[4,4,4] derivative first")
@@ -25,6 +23,20 @@ def affine(u, du, *, lift, closure):
 
     s, a = (u + u.T)/2, (u - u.T)/2
     ds, da = (du + du.swapaxes(1, 2))/2, (du - du.swapaxes(1, 2))/2
+    return affine_split(s, a, ds, da, lift=lift, closure=closure)
+
+
+def affine_split(s, a, ds, da, *, lift, closure):
+    """As affine(), keeping lower symmetric and skew arrays separate for precision."""
+    if lift not in ("S", "eta") or closure not in ("metric", "half"):
+        raise ValueError((lift, closure))
+    for even, odd, shape in ((s, a, (4, 4)), (ds, da, (4, 4, 4))):
+        if even.shape != shape or odd.shape != shape:
+            raise ValueError(f"expected split arrays of shape {shape}")
+        if not (np.isfinite(even).all() and np.isfinite(odd).all()
+                and np.array_equal(even, even.swapaxes(-1, -2))
+                and np.array_equal(odd, -odd.swapaxes(-1, -2))):
+            raise ValueError("invalid symmetric/skew split")
     inv = np.linalg.inv(s)
     upper = inv if lift == "S" else np.diag([-1., 1., 1., 1.])
 

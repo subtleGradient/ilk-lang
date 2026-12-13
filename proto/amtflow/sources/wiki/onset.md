@@ -22,4 +22,6 @@ A launch can contain the sliding couple without containing a closed vortex. [G5 
 
 **Does spatial compatibility admit the launch?** [PP’s linear double dual](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L371-L380) includes a purely spatial constraint in its time-time slot. Our [local profile](../TENSOR-JET-ADMISSION.md) passes even the full linear test when held static, but then fails [stress conservation](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435). Keep both checks.
 
+**Can a pulse leave the drive?** [PP §5](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L425) specifies total balance. Before attributing sliding to the pulse, distinguish [full reserve, full rest and a flat initial slice](tensor.md#what-counts-as-rest-at-the-edge-of-a-pulse). Check whether an unforced spacetime path connects the candidate pulse to a region that was exactly at rest.
+
 Next: [which speed?](observer.md) · [rotation after roll-up](rotation.md) · [what holds the wall open?](wall.md) · [collider cascades](accelerator.md)
