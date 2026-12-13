@@ -240,7 +240,51 @@ single piece of `undefined` literals, the last reservation at 6,772 children rea
 15 bytes below the four-page end (cache refresh); at 6,773 it exceeds the end by 14 bytes
 (growth). Node observes page counts, not the cache itself. The four earlier controls require
 specific Lean rejections. No model or trusted byte-extraction change. Reused instances,
-nesting, strings and numbers remain outside the stream theorem. No general encoder verdict.
+nesting, string children and numbers remain outside the flat-array theorem. No general encoder verdict.
+
+## Checked exported string roots
+
+[Quote.stringStream](../../ref/wasm/Root.lean) proves the exported sequence on a
+fresh instance: `prepare` (58 fuel), host upload at 65536, `start` (58 fuel),
+then `next` and `out` through the first zero. For every unsigned i32 chunk
+argument (zero normalizes to one), the positive pieces read before buffer
+reuse concatenate to the [draft `Flight.encode`](../../laws/_flight.ilk.lean).
+The [trace](../../ref/wasm/Array.lean) requires an in-bounds read and the actual
+returned state at each link. It does not assert fixed-size pieces.
+
+**Domain.** `Flight.WellFormed a`, one node, root tag 4, and
+`B + R + 6*L + 122 ≤ 2^32`, where `B = floor((65536 + a.length + 79)/16)*16`,
+`R = (Flight.textRows a).length` and `L = Flight.fieldA a 0`. This sufficient
+bound allows the whole text row to stay buffered before the two-byte `0:`
+prefix and the `6*L+120` model reservation. It applies even to a reference
+because `next` reserves before classification. The checked tables must occupy
+`[256,512)` initially. As for arrays, execution assumes successful required
+growth and enough engine stack.
+
+**Upload and loads.** `Quote.rootFacts` derives the header, heap bound, slice
+bound and WTF-8 validity from the domain. `Quote.slice` works at any in-range
+node in a `Flat.Domain` layout with matching count and arena length, the arena
+uploaded before the output base, and `fieldB + fieldA ≤ heapBytes`. The upper
+four bytes of the 64-bit offset must be zero, so the checked i32 load gives
+the exact offset. The tag, length, address and bytes agree with the law,
+including nonzero offsets, unused heap bytes and empty slices. `Quote.scanLoad`
+and `Flat.fetch` connect these facts to the instructions in both passes.
+
+**IDs and progress.** A text root emits row 1. `Quote.scanResume` preserves
+global 6 at any scan index, whether the scan continues or saves its cursor,
+returns a piece, and restarts at PC 9. `Quote.toModel` checks the reset to zero
+before the second traversal; the reference increments back to 1. An inline
+root skips the text row and keeps ID zero. The model cut preserves the ID and
+cursor through the newline. Each yield consumes a stage: scan, model value,
+then newline, with no return to an earlier stage. `Flat.Trace` decreases its
+remaining positive-piece count at every resumption. The general multi-node
+correspondence between scan IDs and preorder references remains open.
+
+**Rejection control.** Changing byte 705 from 0 to 1 fails the reset step in
+`Quote.toModel`. On a 1024-byte slice at heap offset 6, Node still emits
+row 1 but refers to `$2` instead of `$1`. The [receipt](../../ref/results/wasm-lit.json)
+checks chunks 0, 1031, 1032 and `0xffffffff`, covering both cuts, only the
+scan cut, only the model cut and neither. Piece lengths alone would miss it.
 
 ## Checked string segments and examples
 
@@ -310,9 +354,8 @@ higher than current memory and successful growth when needed.
   reservation `pos+6*len+120 ≤ 2^32`, with the source ending by `pos`.
   This bound implies both the classifier length and reference output bounds.
 
-The incoming ID is a parameter in each segment. Linking the two counters across
-the complete scan, reset, nested traversal and resumptions is still open, as is
-deriving the matching local values and slices from arena upload.
+The incoming ID is a parameter in each segment. The [string-root proof](#checked-exported-string-roots)
+supplies it across both passes, including reset and resumptions.
 
 **Symbolic segments.** `Quote.enterQuote` starts in `next` at PC 137, tag 4, depth zero,
 with a valid cached limit, at most 65,536 pages and `pos + 6*len + 120 ≤ 2^32`.
@@ -381,8 +424,8 @@ form for total fuel or a unique log formula.
 return to `next` PC 295 against `Flight.scalar` for depth-zero tag 4 and any non-text
 string fitting the reservation, including long strings with lone surrogates.
 It assumes the fetched length and bytes at the computed i32 source match the root
-string in the law arena, with the source ending at or before `pos`. It does not derive
-that mapping from the arena upload. The reservation implies the classifier's length
+string in the law arena, with the source ending at or before `pos`. `Quote.modelValue`
+supplies that mapping from `Quote.rootSlice`. The reservation implies the classifier's length
 bound. The caller needs successful growth
 and sufficient engine stack.
 

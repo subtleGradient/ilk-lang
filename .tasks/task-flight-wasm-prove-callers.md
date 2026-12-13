@@ -168,3 +168,24 @@ then composes these against the package laws and checks freshness and rejection 
 - Next: derive local slice correspondence from upload and node loads, link
   pass-zero IDs through reset to pass-one preorder across yields, and compose
   nested separators, keys and numbers. The caller task remains in progress.
+
+### Exported string roots — 2026-12-13
+
+- From `8c176e6`, `bce97cc` derives the tag, length, exact low-word offset
+  and `strOf` slice for any in-range node with an uploaded, bounded slice.
+  The shared layout now tracks arena size and model ID. `9fa451d` proves
+  the pass-one fetch through resumption, newline and terminal zero.
+- `02fc410` proves [Quote.stringStream](../proto/flight.ilk/ref/wasm/Root.lean)
+  from fresh `prepare`, upload and `start` to `Flight.encode` for well-formed
+  one-node tag-4 arenas and all i32 chunks, with initialized tables, successful
+  growth and `outputBase + textRows.length + 6*fieldA + 122 ≤ 2^32`.
+  See [domains and progress](../proto/flight.ilk/impl/wasm/README.md#checked-exported-string-roots).
+- `c5236aa` generalizes scan resumption to arbitrary cursor and ID. The
+  byte-705 reset mutant preserves piece lengths but changes `$1` to `$2`
+  at all four cut combinations. [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json):
+  `wasm:ede65051cdc2c112`, 338 audited theorems, only `propext` and
+  `Quot.sound`, eleven Lean mutant rejections. No trusted-base change.
+- Still in progress: induct over multi-node scans and model traversal to
+  relate IDs to the count of preceding text values, including separators,
+  keys and nested containers. Number formatting and general exported
+  composition remain open. No general encoder verdict.
