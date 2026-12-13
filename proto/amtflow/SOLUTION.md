@@ -1267,6 +1267,12 @@ verify the necessary profile and envelope instability.
 conditional slow-time control along actual histories.
 [Compressed basin](AMT-NULL-TWO-LOCK-BASIN.md) tests
 a finite slow-time exit at matched charge and work.
+[Tracking review](AMT-NULL-TWO-LOCK-LIMIT-REVIEW.md)
+and [basin review](AMT-NULL-TWO-LOCK-BASIN-REVIEW.md)
+verify the conditional error and exit; radial symmetry
+excludes independent Maxwell radiation in that test.
+[Hidden work](AMT-NULL-TWO-LOCK-HIDDEN.md) tests the
+recording cost of a physical relative phase.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -1444,6 +1444,12 @@ near-ground preparation and quantify the exit.
 tests broad stability. Check whether the restoring
 scale introduces irreducible work hidden even from
 fixed-duration tensor movies with energy observations.
+
+[AT257 review](../proto/amtflow/AMT-NULL-TWO-LOCK-LIMIT-REVIEW.md)
+and [AT258 review](../proto/amtflow/AMT-NULL-TWO-LOCK-BASIN-REVIEW.md)
+confirm tracking and broad exit. [AT259](../proto/amtflow/AMT-NULL-TWO-LOCK-HIDDEN.md)
+tests the hidden phase. Derive a sufficient locked
+inverse norm without storing an extra recovered field.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

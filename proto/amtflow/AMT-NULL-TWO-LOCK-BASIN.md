@@ -153,10 +153,15 @@ This excludes a uniform broad stability neighborhood
 of the stated limiting preparation even on an
 exact matched-charge and matched-work slice. The
 control itself need not be a periodic parent state.
-Growth of spatial frequencies, common sound,
-electromagnetic leakage or concentration could all
-invalidate the scaled bounds. None is identified
-as the outcome by this test. The slow equation is
+Growth of spatial frequencies, common sound or
+concentration could invalidate the scaled bounds.
+As the [review](AMT-NULL-TWO-LOCK-BASIN-REVIEW.md)
+notes, the radial preparations above cannot lose
+work to independent Maxwell radiation: symmetry
+and regularity force divergence-free radial D and
+magnetic flux to vanish. This corrects the broader
+list of possibilities in `c0c643a`. No particular
+exit is identified by this test. The slow equation is
 used only with the controlled error on the indicated
 bath interval, with the apparatus jointly boosted.
 Analytic deduction after `27cce1c`.
