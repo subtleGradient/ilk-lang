@@ -996,6 +996,10 @@ positive-work range. The background is prepared.
 [Compact seed test](AMT-NULL-PHASE-SEED.md) bounds
 peak magnetic gain for a rate bump with zero initial
 field, without a seed-independent final amplitude.
+[Travel review](AMT-NULL-PHASE-TRAVEL-REVIEW.md) verifies
+the resonance. [Sonic test](AMT-NULL-PHASE-SONIC.md)
+places the subsonic growth boundary at `1−3v²=a²`
+and finds growth at sound itself for small a.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
