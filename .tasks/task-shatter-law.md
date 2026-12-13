@@ -15,6 +15,8 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 Apply [relativistic admission](task-shatter-relativity.md) while deriving the candidate. Explicitly distinguish compressible bulk, static divergence constraints and proposed core limits. Predict proper versus observed internal frequency and Clebsch circulation under contraction; [the source volume identity](../proto/amtflow/RELATIVITY.md) alone does not do this.
 
+[Trace and determinant tests](../proto/amtflow/AST-TRACE.md) do not supply a spin-up law. Compare a material loop normal parallel to loading with one perpendicular to it. Derive the area change and the flux source independently; distinguish signed circulation, local vorticity and proper clock rate before inferring any transfer.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
