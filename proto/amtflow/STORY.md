@@ -16,6 +16,16 @@ My reading of the larger ambition is **explanatory compression**. How many facts
 
 ## How we got here
 
+**Buoyancy check · 2026-12-13.** Binyamin emphasized that
+strain depletes background pressure and should attract
+itself through buoyancy. He distinguishes that response
+from impedance loss over megaparsecs. Our conservative
+comparison tests transport and channel conversion, not
+that attenuation hypothesis. The [launch audit](AMT-BUOYANCY-LAUNCH.md)
+compares what a probe feels with where the strain work
+actually goes. A slower cone alone cannot stand in for
+that feedback.
+
 **Director return · 2026-12-13.** The filled comparison
 can emit, but weak retention fails even on [turning tracks](AMT-FILLED-TRACK.md).
 The source's director proposal offers a different test:

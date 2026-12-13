@@ -1654,6 +1654,14 @@ curvature; no instantaneous lift evolution follows.
 checks the actual pressure force in the radiating comparison
 against the depletion and buoyancy reading before using
 its dispersion result to reason about the source.
+[AT293 review](../proto/amtflow/AMT-DIRECTOR-CAP-REVIEW.md)
+confirms the sharp compensated lift threshold.
+[AT294 review](../proto/amtflow/AMT-DIRECTOR-LOOPS-REVIEW.md)
+confirms strict loop feasibility for unrestricted lifts.
+For buoyancy, distinguish binding from an attractive
+correction to otherwise outward propagation. Test the
+pressure and energy response of general rate launches
+before choosing a different interaction.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
