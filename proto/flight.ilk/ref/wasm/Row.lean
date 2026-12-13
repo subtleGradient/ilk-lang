@@ -144,4 +144,49 @@ theorem rowStores (dst len : Word) (start : (dst+1).toNat = dst.toNat+1) :
           cases e
           and_intros <;> simp <;> omega
 
+def rowHeader (a : Row) (index id : Nat) :=
+  Flight.hex (id+1) ++ IlkLean.Linux.ascii ":T" ++ Flight.hex (Flight.fieldA a index)
+
+theorem rowLaw (a : Row) (index id fuel : Nat)
+    (more : index < Flight.nodeCount a) (tag : Flight.tagOf a index = Flight.tString)
+    (textual : Flight.isTextRow (Flight.strOf a index) = true) :
+    Flight.textRowsGo a (fuel+1) index id =
+      (rowHeader a index id ++ (44 :: Flight.strOf a index)) ++ Flight.textRowsGo a fuel (index+1) (id+1) := by
+  have yes : (Flight.tString == Flight.tString) = true := rfl
+  simp only [Flight.textRowsGo,ite_eq_right (Nat.not_le_of_gt more),tag,yes,textual,
+    Bool.true_and,ite_true,rowHeader,List.append_assoc]
+  refine rfl
+
+-- Starting at the return from the second hex call. The header is a
+-- precondition, not an assertion about the still-unproved formatter.
+theorem completeRow (s : State) (old dst i src len : Word) (t : Tail)
+    (a : Row) (index id fuel start : Nat)
+    (more : index < Flight.nodeCount a) (tag : Flight.tagOf a index = Flight.tString)
+    (textual : Flight.isTextRow (Flight.strOf a index) = true)
+    (size : len.toNat = (Flight.strOf a index).length)
+    (read : holds s.mem src.toNat (Flight.strOf a index))
+    (header : Span s.mem start dst.toNat (rowHeader a index id))
+    (before : src.toNat+len.toNat ≤ start)
+    (room : dst.toNat+1+len.toNat < s.pages*65536) (max : s.pages ≤ 65536) :
+    let out := rowMem s.mem dst src len
+    let log := ⟨dst.toNat,1⟩ :: writes (dst+1) len
+    let row := rowHeader a index id ++ (44 :: Flight.strOf a index)
+    Steps encoder 18 (rowAt s old i src len t 62 rowLabels [.i32 dst])
+      (rowAt { s with mem := out } (dst+1+len) i src len t 80 Resume.scanLabels) log ∧
+    Span out start (dst+1+len).toNat row ∧
+    FrameOK s.mem out dst.toNat (1+len.toNat) ∧ Covers dst.toNat (1+len.toNat) log ∧
+    Flight.textRowsGo a (fuel+1) index id = row ++ Flight.textRowsGo a fuel (index+1) (id+1) := by
+  have prefixLen := header.1
+  have sep : src.toNat+len.toNat ≤ dst.toNat := by omega
+  have one : (1 : Word).toNat = 1 := rfl
+  have next : (dst+1).toNat = dst.toNat+1 := by simp only [BitVec.toNat_add,one]; omega
+  have frame := rowFrame s dst src len next
+  have pre : Span (rowMem s.mem dst src len) start dst.toNat (rowHeader a index id) := by
+    refine transfer header ?_
+    refine fun x _ h => ?_
+    refine frame x (Or.inl h)
+  refine ⟨rowCopy s old dst i src len t sep room,
+    joinSpan pre (rowSuffix s dst src len _ size read sep room max),frame,rowStores dst len next,
+    rowLaw a index id fuel more tag textual⟩
+
 end Quote
