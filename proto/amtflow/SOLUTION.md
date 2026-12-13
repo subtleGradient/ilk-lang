@@ -831,6 +831,11 @@ confirms the free-axis exclusion from rest.
 [Bilateral collar test](AMT-INVERSE-COLLAR.md)
 tests incoming motion and other isotropic laws
 with the same cold sound speed.
+[Collar review](AMT-INVERSE-COLLAR-REVIEW.md)
+verifies the bilateral obstruction. [Filled cone](AMT-FILLED-CONE.md)
+tests nonzero background enthalpy: matching the
+normalized-gradient cone with one scalar forces
+the rest sound speed to depend on proper rate alone.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

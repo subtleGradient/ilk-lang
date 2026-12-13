@@ -1586,6 +1586,11 @@ tests nonflat data. Replace zero enthalpy by a
 filled bath, testing the exact optical cone as
 an integrability condition on one scalar action.
 
+[AT285 review](../proto/amtflow/AMT-INVERSE-COLLAR-REVIEW.md)
+confirms the collar test. [AT286](../proto/amtflow/AMT-FILLED-CONE.md)
+tests one filled clock. Permit relative motion
+and loaded optical stiffness with a common cold cone.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to

@@ -636,6 +636,22 @@ longitudinal mode. Instead test a change of translation
 stress derived from the required cone. This is our
 comparison, not a reinterpretation of the printed law.
 
+## Keep the bath filled · 2026-12-13
+
+The [inverse-stress comparison](AMT-INVERSE-STRESS.md)
+matches sound to the desired cone. But the
+[outer collar](AMT-INVERSE-COLLAR.md) shows why
+changing the nonlinear pressure alone still fails
+for regular irrotational launches: the entire
+inertia of the moving component vanishes at cold
+rest. Test finite reference enthalpy instead. The
+[one-clock test](AMT-FILLED-CONE.md) isolates the
+cost of distinguishing active drift from a joint
+coordinate boost. A second gradient lets the two
+motions differ, at a real information cost. Test
+whether loaded optical stiffness can now pay for
+both a drift charge and conversion to skew motion.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
