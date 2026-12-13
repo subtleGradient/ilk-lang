@@ -362,6 +362,11 @@ the theorem with a one-sided start. [A moving virial](AMT-DIRECTION-RETURN.md)
 excludes sufficiently weak whole-state recurrence at each fixed
 sublight speed for nonnegative net entropy excess. A separate
 core with an outgoing tail is not covered.
+[The return audit](AMT-DIRECTION-RETURN-REVIEW.md) confirms that
+scope. [A smooth gradient force](AMT-DIRECTION-FORCE.md) generates
+a signed magnetic signal that remains after forcing ends, with
+zero net spatial impulse and torque. This is a controlled comparison
+and not yet a test of outgoing radiation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
