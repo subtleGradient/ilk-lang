@@ -867,6 +867,11 @@ signs for the two corrections needed to slow the wave.
 verifies the cubic identity. [Two-way release](AMT-REACTION-BIDIRECTIONAL.md)
 tests conversion to the opposite direction and polarization
 without assuming scalar invariance.
+[Two-way review](AMT-REACTION-BIDIRECTIONAL-REVIEW.md)
+confirms the transverse result, excluding chiral work.
+[Pressure response](AMT-REACTION-COMPRESSION.md) includes
+the speed shift from longitudinal coupling by preparing
+co-moving pressure at quadratic order.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
