@@ -918,6 +918,11 @@ confirms the bound. [AT158](../proto/amtflow/AMT-REACTION-LONGITUDINAL.md)
 gives a compact threshold control. Test whether its tension
 permits the required leading free skew response as well.
 
+[AT158 review](../proto/amtflow/AMT-REACTION-LONGITUDINAL-REVIEW.md)
+checks the shell. [AT159](../proto/amtflow/AMT-REACTION-SHEAR.md)
+tests shear release. Determine whether changing only the
+local work density can cover every rotational lift.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
