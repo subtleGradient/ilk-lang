@@ -4,6 +4,10 @@
 
 [Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md) · [Tensor guide](sources/wiki/tensor.md)
 
+**[How much slip is unavoidable?](sources/TENSOR-RESERVE.md)** From one lower skew sample in a Minkowski orthonormal frame, take half the [signed contraction](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L701) `I` and the [squared Pfaffian](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2298) `J²`. For fixed `α > 0`, the slip deduction across timelike frames has infimum `L = (√(I² + 4J²) − I)/(2α³)`. Thus `q = P_static/P_c ≤ α_g² − L`. For a **nonzero null** sample, `I = J = 0` but every timelike frame pays positive slip: `q < α_g²`.
+
+Changing observer leaves `L` unchanged. Constraining the rest frame can raise the least slip cost; longitudinal and rotational loads further reduce available pressure. The six entries alone select neither the frame, actual `q`, nor the next tensor. Application to the [recordings](report/cm-front3/RANDOM.md) is pending: peak brightness alone gives neither invariant.
+
 **[Random starts, eight seeds](report/cm-front3/RANDOM.md).** In a signed six-entry wave control, roughly one third of raw noise’s squared norm was frozen at initialization. Removing stationary modes still gave transient peaks up to 7.13× the spatial mean. A nearby bright spot was a poor match for the original signed patch. [Watch the refined replay](https://tosh.tailb4944b.ts.net/amtflow/amt-random-fine.html).
 
 **Why check space separately?** The [time audit](report/cm-front3/RANDOM.md#how-much-is-numerical) uses exact time evolution on the same grid. Both calculations share its wavelength-dependent phase errors. Those errors can move or amplify a local interference peak even when the final whole-grid error against that reference is small.
