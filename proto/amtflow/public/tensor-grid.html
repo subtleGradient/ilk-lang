@@ -109,10 +109,7 @@ input[type=range].ctl:focus-visible{outline:3px solid var(--sense);outline-offse
 .split-vlab{fill:var(--ink);font-family:Nunito,ui-rounded,system-ui,sans-serif;font-size:11px;font-weight:900}
 .split-dot{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 .split-pad.dragging .split-dot{transform:translate(-50%,-50%) scale(1.15)}
-/* the split explanation lives behind this little ? in the
-   square's corner (the xyzsplit glossary entry, refreshed
-   with the current point's numbers) instead of as permanent
-   text — nothing in the layout moves when it changes */
+/* The ? explains the triangle's role in the current view. */
 .tok.split-help{position:absolute;z-index:2;top:3px;left:3px;width:18px;height:18px;padding:0;display:grid;place-items:center;font-size:.68rem;line-height:1;border-radius:50%}
 .split-tag{position:absolute;z-index:1;top:4px;right:5px;color:var(--muted);font-weight:900;font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;pointer-events:none}
 .split-reset{position:absolute;z-index:2;left:50%;bottom:2px;transform:translateX(-50%);font-weight:900;font-size:.58rem;background:var(--panel);border:1.5px solid var(--line);border-radius:100px;padding:0 7px;min-height:15px;cursor:pointer;color:var(--muted);line-height:1.25}
@@ -466,7 +463,13 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
  .hz-track{height:80px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.strain-view .xyz-split,.puck[hidden]{display:none}
+.puck[hidden]{display:none}
+.strain-view .split-tag{font-size:.51rem;right:3px}
+.probe{display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:5px;margin-top:6px;font:700 .72rem/1.4 ui-monospace,monospace;text-align:center}
+.probe[hidden]{display:none}
+.probe span{min-width:0;white-space:nowrap}
+.probe span::after{content:"";display:block;margin-top:2px;height:4px;border-radius:4px;background:linear-gradient(to right,var(--sense) var(--share,100%),var(--line) var(--share,100%))}
+.probe span:first-child::after{background:var(--ink)}
 .side-head .kicker{text-transform:none;font-size:.8rem;letter-spacing:.03em}
 .tcell .sign-tok.neg{background:none;color:inherit;margin:0;width:auto}
 .app button{-webkit-tap-highlight-color:transparent}
@@ -535,7 +538,7 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
         <div class="verdict"><div class="badge" id="badge">◆</div><h1 id="verdict-word">Macro crossover</h1></div>
         <h2 class="sec">Sample <button type="button" class="tok" data-tok="tensor" aria-haspopup="dialog" aria-expanded="false">tensor</button></h2>
       </div>
-      <div class="xyz-split" id="xyz-split" aria-label="Split the squared amplitude over three axes">
+      <div class="xyz-split" id="xyz-split" role="group" aria-label="XYZ direction probe">
         <div class="split-pad" id="split-pad" tabindex="0" role="slider" aria-label="XYZ split circle. Drag the dot toward X at the top, Y at the bottom right, or Z at the bottom left to grow that share. Middle is equal thirds, a corner is 100 percent. Arrow keys move the dot, Home resets to equal." aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" aria-valuetext="X 33⅓%, Y 33⅓%, Z 33⅓% — equally shared" title="XYZ split — drag the dot toward X, Y, or Z · middle = equal · corner = 100%">
           <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
             <circle class="split-ring" cx="50" cy="50" r="38"></circle>
@@ -553,13 +556,16 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
           </svg>
           <div class="split-dot" id="split-dot" aria-hidden="true"></div>
         </div>
-        <span class="split-tag" aria-hidden="true">split</span>
-        <button type="button" class="tok sign-help split-help" data-tok="xyzsplit" aria-haspopup="dialog" aria-expanded="false" aria-label="About the XYZ split at this point" title="About the XYZ split at this point">?</button>
+        <span class="split-tag" aria-hidden="true">probe</span>
+        <button type="button" class="tok sign-help split-help" data-tok="probe" aria-haspopup="dialog" aria-expanded="false" aria-label="About the XYZ direction probe" title="About the XYZ direction probe">?</button>
         <button type="button" class="split-reset" id="split-reset" aria-label="Reset XYZ split to equal thirds" title="Reset to equal thirds (X = Y = Z)">equal</button>
       </div>
     </div>
     <div class="tensor-top">
       <div class="tensor" id="tensor" aria-label="The full tensor at this point"></div>
+      <div class="probe" id="probe" role="group" aria-label="Directional reading and axis contributions" hidden>
+        <span></span><span></span><span></span><span></span>
+      </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Detail sections">
       <button type="button" role="tab" id="tab-details" aria-selected="true" aria-controls="pane-details">Details</button>
@@ -683,6 +689,10 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
           is:"The plot sets the amplitude before the signed multiplier above it. Its percentage uses α as a reference. The matrix and normalized vorticity use the net value.",
           isnt:"100% is not a spin limit. Zero multiplier simply sets these entries to zero.",
           formula:"(Uyz, Uzx, Uxy) = −α tₚ (Ωx, Ωy, Ωz)"},
+        probe: {sym:"XYZ", name:"Direction probe",
+          is:"Drag toward X, Y or Z to read Space along a direction. The percentages are the squared components of a unit direction. The row below the tensor shows the total and each axis’s contribution. Tap equal to return to the center.",
+          isnt:"The probe changes where you look, not the sample. All three spatial entries are equal, so every direction gives the same total. Values are rounded for display.",
+          formula:"Reading = wX × Uxx + wY × Uyy + wZ × Uzz. The three weights sum to 1."},
         xyzsplit: {sym:"XYZ", name:"Squared component shares",
           is:"Drag toward a vertex to place more of the squared amplitude on that axis. For rotation X refers to YZ, Y to ZX and Z to XY. This control shows directions with a common sign.",
           isnt:"A split of the spatial diagonal. Each spatial diagonal stays identical. The displayed percentages are rounded.",
@@ -1241,7 +1251,7 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
         const state = {perfect:"ok",sense:"ok",strained:"warn",crystal:"crystal",nonsense:"bad"}[kind];
         let html = '<div class="lab"></div>';
         labels.forEach((label,i) => {
-          const share = i && isOffdiagMode() ? ` <span class="lab-pct">${shares[i-1]}</span>` : "";
+          const share = i ? ` <span class="lab-pct">${shares[i-1]}</span>` : "";
           html += `<div class="lab">${label}${share}</div>`;
         });
         a.forEach((row,r) => {
@@ -1330,9 +1340,23 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
         if (spinBalanceOut) spinBalanceOut.textContent = spinBalancePctText();
         spinBalanceInput.setAttribute("aria-valuetext", spinBalancePctText() + " of selected amplitude");
       }
-      function updateSplitUI(t, s) {
+      const probe = document.getElementById("probe");
+      function updateSplitUI(a, kind) {
         updateSpinBalanceUI();
         var fracs = splitFracs();
+        probe.hidden = viewMode !== "space" || kind === "nonsense";
+        if (!probe.hidden) {
+          // nᵀ S n in the spatial block. The weights are nᵢ², not edits to S.
+          const parts = fracs.map((w,i) => w * a[i+1][i+1]);
+          const total = parts.reduce((sum,x) => sum+x,0);
+          const compact = x => x >= 1e5 || (x > 0 && x < .01) ? fmtSci(x,false) : Number(x.toPrecision(5));
+          probe.children[0].textContent = "Probe " + compact(total);
+          parts.forEach((value,i) => {
+            const el = probe.children[i+1];
+            el.textContent = "XYZ"[i] + " " + compact(value);
+            el.style.setProperty("--share", 100 * fracs[i] + "%");
+          });
+        }
         if (splitDot) {
           var p = splitPointFromWeights(fracs);
           splitDot.style.left = (50 + SPLIT_R * p[0]) + "%";
@@ -1650,7 +1674,7 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
         updatePctBars(t, s, m, showStrain);
 
         renderTensor(a, kind);
-        updateSplitUI(t, s);
+        updateSplitUI(a, kind);
 
         /* Keep the center on the selected coordinate. */
         puck.hidden = s === null;
@@ -2619,6 +2643,7 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
           edgeNoteEl=document.getElementById("edge-note");
       var SPACE_PANES = {
         other:`<p class="body-p">In the comoving frame one pressure fraction sets the whole diagonal. At home it is 1, so the diagonal is (−1, 1, 1, 1). With ¼ left, it becomes (−¼, 4, 4, 4).</p>
+          <p class="body-p">Drag the XYZ probe from the center to X. At ¼ left, the three contributions change from 4/3 each to 4, 0, 0. The total stays 4 in every direction.</p>
           <p class="body-p">Here all six independent skew entries are zero by choice. The other views isolate slip or rotation.</p>`,
         limit:`<p class="body-p">The diamond marks macro De = 1. With α ≈ 1/137, Time = −1/18,769 and Space = 18,769. Space and γ percentages use this reference. The tradeoff handle spans home to ◆; the plot extends farther.</p>
           <p class="body-p">As Time → 0⁻, Space grows without bound. There is no finite point at zero. A single finite matrix does not establish fracture.</p>`
@@ -2668,6 +2693,14 @@ body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
         viewState[prevMode]={t:current.t,s:current.s,preset:currentPreset};
         viewMode=mode;
         var offdiag=isOffdiagMode(), meta=VIEW_META[mode];
+        const triangle = document.getElementById("xyz-split");
+        const help = triangle.querySelector(".split-help");
+        const label = offdiag ? "XYZ amplitude split" : "XYZ direction probe";
+        triangle.setAttribute("aria-label",label);
+        triangle.querySelector(".split-tag").textContent = offdiag ? "split" : "probe";
+        help.dataset.tok = offdiag ? "xyzsplit" : "probe";
+        help.setAttribute("aria-label","About the "+label);
+        setElTitle(help,"About the "+label);
         document.body.classList.toggle("shear-view",offdiag);
         document.body.classList.toggle("spin-view",mode==="spin");
         document.body.classList.toggle("strain-view",mode==="space");

@@ -15,6 +15,12 @@ async function check(browser, width, height, mobile) {
   page.on('request', r => requests.push(r.url()));
   const click = selector => mobile ? page.tap(selector) : page.click(selector);
   const text = selector => page.innerText(selector);
+  const chooseX = async () => {
+    const pad = await page.locator('#split-pad').boundingBox();
+    const vertex = [pad.x+pad.width/2,pad.y+pad.height*.12];
+    if (mobile) await page.touchscreen.tap(...vertex);
+    else await page.mouse.click(...vertex);
+  };
   const matrix = async () => {
     const cells = await page.locator('.tcell').evaluateAll(els => els.map(el => el.title.split(' = ')[1]));
     assert.equal(cells.length,16);
@@ -22,20 +28,41 @@ async function check(browser, width, height, mobile) {
   };
   await page.goto(url);
   assert.equal(await page.locator('.view-tabs button').count(),3);
-  assert.equal(await page.locator('#xyz-split').isVisible(),false);
+  assert.ok(await page.isVisible('#xyz-split'));
   assert.equal(await text('#verdict-word'),'Macro crossover');
   assert.equal((await matrix())[5],18769);
   await click('[data-preset="¼ left"]');
   assert.deepEqual(await matrix(),[-.25,0,0,0, 0,4,0,0, 0,0,4,0, 0,0,0,4]);
   assert.match(await text('#clock-head'),/12 hours per day/);
+  const before = await matrix();
+  const readings = () => page.locator('#probe span').allTextContents();
+  const equal = await readings();
+  assert.deepEqual(equal,['Probe 4','X 1.3333','Y 1.3333','Z 1.3333']);
+  await chooseX();
+  assert.deepEqual(await readings(),['Probe 4','X 4','Y 0','Z 0']);
+  assert.deepEqual(await matrix(),before);
+  await click('#split-reset');
+  assert.deepEqual(await readings(),equal);
+  await page.press('#split-pad','ArrowRight');
+  const tilted = await readings();
+  assert.notDeepEqual(tilted,equal);
+  assert.equal(tilted[0],'Probe 4');
+  assert.deepEqual(await matrix(),before);
+  const weights = await page.getAttribute('#split-pad','aria-valuetext');
+  await click('.split-help');
+  assert.match(await text('#help-title'),/Direction probe/);
+  await click('#help-close');
   await click('#pair-time-pct');
   await page.press('#de-bar','Home');
   assert.equal(await text('#verdict-word'),'Limit only');
+  assert.ok(await page.isHidden('#probe'));
   assert.equal(await page.locator('.tcell').nth(5).innerText(),'—');
   await click('[data-preset="10⁶"]');
   assert.equal(await text('#verdict-word'),'Reciprocal');
 
   await click('#view-shear');
+  assert.ok(await page.isHidden('#probe'));
+  assert.match(await page.getAttribute('#split-pad','aria-valuetext'),/equally shared/);
   await click('[data-preset="+50%"]');
   const a = await matrix();
   assert.match(await text('#reason'),/25%/);
@@ -47,10 +74,7 @@ async function check(browser, width, height, mobile) {
   }
   await click('[data-preset="−50%"]');
   assert.equal((await matrix())[1],-a[1]);
-  const pad = await page.locator('#split-pad').boundingBox();
-  const vertex = [pad.x+pad.width/2,pad.y+pad.height*.12];
-  if (mobile) await page.touchscreen.tap(...vertex);
-  else await page.mouse.click(...vertex);
+  await chooseX();
   const x = await matrix();
   assert.equal(x[2],0);
   assert.equal(x[3],0);
@@ -80,6 +104,8 @@ async function check(browser, width, height, mobile) {
   await page.press('#view-spin','ArrowRight');
   assert.equal(await page.getAttribute('#view-space','aria-selected'),'true');
   assert.equal((await matrix())[5],1e6);
+  assert.equal(await page.getAttribute('#split-pad','aria-valuetext'),weights);
+  assert.ok(await page.isVisible('#probe'));
   await click('.help-btn');
   assert.ok(await page.isVisible('#help-sheet, .help-sheet'));
   await page.keyboard.press('Escape');
