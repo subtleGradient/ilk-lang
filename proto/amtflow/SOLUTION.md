@@ -156,6 +156,11 @@ initiate skew from a purely scalar disturbance.
 [A restoring potential](AMT-OPTICAL-WORK.md) can instead stabilize
 a uniform slip equilibrium, but its energy slope cannot meet both
 the printed deviation and the linear traction work on that branch.
+[A traveling probe](AMT-OPTICAL-TRAVEL.md) tests the same family
+without requiring either energy normalization or a static slip
+branch. With the full rotational rate set equal to slip, even a
+constant-slope part of the pulse requires two different potential
+curvatures at rest.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
