@@ -110,6 +110,8 @@ Across [an interval of compression](AST-INTERVAL.md), canceling the leading elec
 
 [Directional strain changes the result](AST-DRIFT.md). A field parallel to propagation still exposes a failure after enforcing Gauss's law if the light cone stays isotropic and differs from the baseline. Letting the physical cone itself respond to shear can cancel the mixing. One explicit metric built from material label gradients does so at the level of wave propagation, but its narrowing is already present at unloaded rest. This is a proposed change to the preprint, not an admitted rest-start law.
 
+[That narrowing cannot switch on smoothly](AST-UNLOADED.md) in the tested metric family starting from a flat unloaded cone. This holds even with arbitrary directional strain dependence if weak co-propagating waves and parallel electric fields are independently allowed throughout the strain neighbourhood. [The same two probes](AST-NONLINEAR.md) also remove the corrections from nonlinear functions of the two usual field invariants. The argument constrains this metric coupling, not the existence of relativistic swirl.
+
 ### U3 · Can strain generate a field?
 
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
