@@ -57,7 +57,7 @@ def l1():
 
 
 # ------------------------------------------------------------------------------------------ L2 other classes
-def algebraic(g0, h, mu=1.):
+def algebraic(g0, h, mu=1.):   # single-valued sigma(gamma), no other evolving state
     return 0., 0.
 
 
@@ -78,7 +78,7 @@ def l2():
     zero = algebraic(.2, 1.)
     below = [epp(g, h) for g in (.01, .05) for h in (.1, 5.)]
     above = [epp(.2, h) for h in (.1, 1., 5.)]
-    ok(zero == (0., 0.), "L2 algebraic (L6-type) stress: R=L=0")
+    ok(zero == (0., 0.), "L2 single-valued (hyperelastic-class) stress: R=L=0")
     ok(all(abs(R) < 1e-12 and abs(L) < 1e-12 for R, L in below), "L2 yield surface below gamma_y: R=L=0")
     ok(all(abs(R) > .04 and L > 0 for R, L in above) and len({round(R, 12) for R, _ in above}) == 1,
        "L2 yield surface above gamma_y: R nonzero (-mu*gamma_y) and independent of T_h", R=above[0][0], L=above[0][1])
@@ -207,10 +207,9 @@ def l5():
     for name, De, Gp_s, Gpp_s in (("muon", 1.51, .695, .46), ("proton", 13.40, .995, None)):
         Gp, Gpp = De**2/(1+De**2), De/(1+De**2)
         good &= abs(Gp-Gp_s) < 6e-4 and (Gpp_s is None or abs(Gpp-Gpp_s) < 6e-3)
-        out[name] = dict(Gp=Gp, Gpp=Gpp, loss_fraction_per_cycle=2*pi/De, efold_cycles=De/(2*pi))
-    ok(good, "L5 CM's quoted G'/mu and G''/mu follow from its own De formula", **{f"{k}_efold_cycles": v["efold_cycles"] for k, v in out.items()})
-    ok(out["muon"]["efold_cycles"] < 1 and out["proton"]["efold_cycles"] < 5 < 3.5e17,
-       "L5 e-fold cycle counts implied by G'' are far below the quoted 3.5e17 (conditional on cyclic Maxwell shear)")
+        out[name] = dict(Gp=Gp, Gpp=Gpp, loss_fraction_of_peak_storage_per_cycle=2*pi/De, relax_time_in_periods=De/(2*pi))
+    ok(good, "L5 CM's quoted G'/mu and G''/mu follow from its own De formula; t_r in drive periods is De/2pi (arithmetic only, no lifetime claim)",
+       **{f"{k}_relax_time_in_periods": v["relax_time_in_periods"] for k, v in out.items()})
     RECEIPT.append(dict(check="L5 detail", **{k: v for k, v in out.items()}))
 
 

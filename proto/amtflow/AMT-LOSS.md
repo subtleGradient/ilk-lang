@@ -1,7 +1,7 @@
 # AMT-LOSS · does the source force shear loss, or can a solid branch keep order reversibly?
 
 2026-12-12 · independent source reading · feeds the U-questions on [state](AMT-STATE.md) and
-[recurrence](SC1-RECURRENCE.md) · **Status: reading and predictions frozen in `d042bd3`; checks run, all pass (see Results).**
+[recurrence](SC1-RECURRENCE.md) · **Status: reading and predictions frozen in `d042bd3`; checks run, all pass (see Results). Scope corrected in a later commit: see [Corrections](#corrections-after-review); the frozen Preregistration text is retained verbatim.**
 
 **Question.** [SC1-RECURRENCE](SC1-RECURRENCE.md) excludes localized recurrence in our closure partly because
 R1 dissipates strictly: `Q = μ tr[(dev Y)²]/(2τ) > 0` whenever `Y ≠ I`. Is that positivity *in Binyamin's source*, or
@@ -31,37 +31,45 @@ Two further statements cut the other way and must be kept:
 * PP [1950](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1950): "the transverse wave
   is not energetically damped", its advection confined by geometry. A statement about one wave, not a constitutive law.
 
-**The Lean stress is algebraic.** `constitutive_stress U = P_c(U − η)` and `hyperelastic_stress` (L6
-[972–983](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L972)) are functions of the
-instantaneous tensor: single-valued, memoryless, reversible. No Lean statement carries a rate, history or heat. So the
-source has a reversible algebraic stress (L6) **and** a dissipative linear time-domain sentence (CM A), and never says
-which governs a given state. That is the actual gap.
+**The Lean stress map is algebraic.** `constitutive_stress U = P_c(U − η)` and `hyperelastic_stress` (L6
+[972–983](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L972)) give the stress as a function of
+the instantaneous tensor `U`. That fixes how the stress is *read from* `U`. It does **not** say that the underlying dynamics
+is conservative, memoryless or reversible: an unstated memory, heat or other internal variable could evolve and feed `U`,
+and no Lean statement either supplies or forbids one. No Lean statement carries a rate, history or heat. So the source has
+an algebraic stress map **and** a dissipative linear time-domain sentence (CM A), and never says how they fit together or
+which governs a given state. That is the actual gap; "algebraic" is not evidence of "reversible".
 
 ## 2. Verdict on the question as posed
 
 1. **Not imposed as a finite-strain law.** No passage states strictly positive dissipation at every nonzero stored
    deformation. What is stated is a universal finite `t_r` in linear Maxwell form (A). Taken literally and universally,
    A gives `Q = σ:σ/(2η) > 0` at every `σ ≠ 0`, no reversible solid, and stress that relaxes on `t_r` at any `De`.
-   `De ≫ 1` then means *the oscillation is faster than the relaxation*, i.e. the stored fraction `G′/μ` is high and the
-   loss per cycle is `2π/De` of the peak storage. It never means zero loss.
+   `De ≫ 1` then means *the drive is faster than the relaxation*: the stored fraction `G′/μ` is high. At fixed strain
+   amplitude `γ₀` the loss per cycle is `πG″γ₀² = πμγ₀² De/(1+De²)`, i.e. `2π/De` of the peak stored energy, which **tends to
+   zero as `De→∞` and never vanishes**. The mean dissipated power is `(μγ₀²/2τ) De²/(1+De²)`, which for fixed `τ` tends to
+   the finite limit `μγ₀²/(2τ)`. So high `De` suppresses the loss *per cycle*, not the loss rate in time.
 2. **R1 is the finite-strain reading of A, and its positivity is ours.** R1 makes the rate algebraic in `Y = γ⁻¹C`, with a
    quadratic dissipation potential and constant `τ`. Source A fixes only the linear time constant. **The positivity is
    at `Y ≠ I`: elastic strain relative to the memory.** It is *not* at every nonzero deformation: after a held deformation
    has relaxed (`Y → I`), `C ≠ I` and both stress and loss vanish. "Stored deformation" must mean `Y`.
 3. **A solid or yield branch is not excluded and not supplied.** D names thresholds without a sub-threshold law; L6 has a
    reversible algebraic stress; C has a loss tangent proportional to `Ω`. Any of these could be completed into a branch
-   with `τ(Y) = ∞` on a set `Y ≠ I`. That would be **OURS**, needs a yield function and a flow rule the source does not
-   give, and is a different law from R1, not a high-De limit of it: at fixed `τ`, `De → ∞` stays lossy.
-4. **Why this matters for recurrence.** SC1-RECURRENCE §2 uses `Q = 0 ⇒ Y = I` as its first step. With a region where
-   `Q = 0` but `Y ≠ I`, memory is frozen (`Dγ = 0`) and shear `Σ` is **not** forced to vanish, so the shear-free kinematics
-   of §2 and the divergence argument of §3 do not start. Everything else in that note (budgets, trace virial, static heat)
-   survives. What escapes is exactly the hypothesis "relaxation rate bounded below on `Y ≠ I`".
-5. **Internal tension in the source, flagged not resolved.** CM [965](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L965)
+   where the relaxation rate vanishes on a set with `Y ≠ I` (`τ(Y) = ∞` there). That would be **OURS**, needs a yield
+   function and a flow rule the source does not give, and is a different law from R1, not a high-De limit of it: at
+   fixed `τ`, `De → ∞` only shrinks the loss per cycle at fixed amplitude, while the mean power tends to `μγ₀²/(2τ)`.
+4. **Why this matters for recurrence.** SC1-RECURRENCE §2 needs the **pointwise** implication `Q = 0 ⇒ Y = I` (relaxed):
+   its heat balance gives `∫Q = 0`, hence `Q = 0` everywhere, hence `Y = I`. It does **not** need a uniform lower bound on
+   the rate; `Q` may be arbitrarily small as long as it vanishes only at `Y = I`. With a region where `Q = 0` while
+   `Y ≠ I`, memory is frozen (`Dγ = 0`) and shear `Σ` is **not** forced to vanish, so the shear-free kinematics of §2
+   and the divergence argument of §3 do not start. Everything else in that note (budgets, trace virial, static heat)
+   survives. What escapes is exactly the hypothesis "`Q = 0` implies relaxed".
+5. **A number the source leaves undefined, flagged not resolved.** CM [965](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L965)
    says elastic storage `G′/μ ≈ 69.5%` (muon, `De = 1.51`) "resists relaxation for 3.5×10¹⁷ cycles" and the proton
-   (`De = 13.4`) is permanently locked. By B the cyclic loss is `Q_factor = G′/G″ = De`, an e-fold in `De/2π` cycles
-   (0.24 and 2.1 cycles). If the lock is *topological* (crossings that cannot unknot) the stress can still relax while the
-   topology stays; if it is *energetic storage*, B contradicts the cycle count. Which one is meant is a question for the
-   source, not for us to decide.
+   (`De = 13.4`) is permanently locked. `G′` and `G″` alone neither imply nor contradict a lifetime. `De/2π = t_r/(2π/ω)` is
+   exactly the number of drive periods in one relaxation time `t_r` (0.24 and 2.1 here), which is the timescale of **held-stress
+   relaxation** under that law. It is not a general energy or amplitude e-fold, and not the lifetime of a free mode, of a driven
+   steady state or of a topological structure. Whether the quoted count is topological, energetic, driven or free, and what is
+   counted, is not stated; a question for the source, not something we can decide.
 
 ## 3. What would settle it: a signed history test
 
@@ -71,7 +79,7 @@ Homogeneous simple shear at fixed volume (no pressure work), from rest memory. *
 
 | Class | `R(γ₀,T_h)` | `L` | Signature |
 |---|---|---|---|
-| **Zero loss** (algebraic, L6) | 0 | 0 | single-valued `σ(γ)` |
+| **Zero loss** (hyperelastic class: single-valued `σ(γ)`, no other evolving state) | 0 | 0 | single-valued `σ(γ)`; an algebraic stress map alone does not guarantee this class (§1) |
 | **Finite relaxation** (A, R1) | `−μγ₀(1−e^{−T_h/τ})` in the linear limit: **negative** for every `γ₀>0`, `T_h>0` | `μγ₀²(1−e^{−T_h/τ})>0` | `R/γ₀` independent of `γ₀`; grows like `T_h/τ` for short holds |
 | **Yield surface** (elastic–perfectly plastic, shear yield `γ_y`) | 0 for `γ₀ ≤ γ_y`; nonzero only above, **independent of `T_h`** | 0 below `γ_y` | threshold in `γ₀`, no `T_h` dependence |
 | **Infinite relaxation time** | indistinguishable from zero loss at fixed `T_h`; `R/(γ₀T_h) → 0` as `τ→∞` | → 0 | only the `T_h` scaling can exclude a long finite `τ` |
@@ -112,15 +120,15 @@ truth of Binyamin's theory; this tests which of two readings of his text a closu
 
 ## Results · 2026-12-12 · tosh, lane `amt-loss`, nice, one thread
 
-[Checker](shatter/amt_loss_check.py), [receipt](shatter/amt_loss.jsonl) (18 rows), NumPy/SciPy DOP853 at `rtol 1e-13`.
-**All 18 pass.** Two first-run failures were bugs in my check, not results, and are disclosed rather than hidden:
+[Checker](shatter/amt_loss_check.py), [receipt](shatter/amt_loss.jsonl) (17 rows: 16 checks and one L5 detail row after the label correction; the first run had 18 rows), NumPy/SciPy DOP853 at `rtol 1e-13`.
+**All 16 checks pass.** Two first-run failures were bugs in my check, not results, and are disclosed rather than hidden:
 the held-deformation test demanded `max|C−I|>1` when its value is exactly 1 for `γ=1` (the frozen intent is `C≠I`; now
 `>0.5`), and the "doubled τ" control compared equal multiples of τ instead of the same absolute hold time (now `T_h=1`
 with `τ=2`). No other mark moved.
 
 * **L1.** Linear Maxwell through P: `R = −μγ₀(1−e^{−T_h/τ})`, `L = μγ₀²(1−e^{−T_h/τ})` to 1e-12, equal to the integral of
   `σ²/η` over the hold and the later relaxation to 1e-10; `R<0<L` in all nine cases and `R/γ₀` is independent of `γ₀`.
-* **L2.** Algebraic stress: `R=L=0`. Yield surface (`γ_y=.05`): zero below; at `γ₀=.2` `R=−μγ_y=−0.05μ`, `L=0.01375μ`,
+* **L2.** Single-valued (hyperelastic-class) stress: `R=L=0`. Yield surface (`γ_y=.05`): zero below; at `γ₀=.2` `R=−μγ_y=−0.05μ`, `L=0.01375μ`,
   **identical for every `T_h`**. The three classes are separated by the predicted signatures.
 * **L3.** Steady oscillation: loss per cycle `πG″γ₀²` and in-phase/quadrature moduli equal `iωL[G]` to 1e-8 at
   `De = .5, 1, 2, 13.4`; `G″>0` at every finite `De`. The step test and the frequency test describe one linear law.
@@ -129,29 +137,60 @@ with `τ=2`). No other mark moved.
   stored energy into heat (1e-9), memory determinant 1. `T_h=0` leaves no residual, heat or work. As `γ₀→0`,
   `R/(μγ₀)→−(1−e^{−T_h/τ})` with errors `7.3×10⁻⁶` at `γ₀=.01` and `7.3×10⁻⁴` at `.1`, so R1's linear limit is the
   source's Maxwell sentence. **Held deformation:** after `30τ` at `γ=1`, `Y−I<10⁻¹³`, `Q≈6×10⁻²⁹` while `C≠I`.
-* **L5.** CM's quoted `G′/μ` (69.5%, 99.5%) and `G″/μ` (46%) follow from its own formula. The same formula gives
-  `Q=De`, an e-fold in `0.24` (muon) and `2.1` (proton) cycles, against the quoted `3.5×10¹⁷`.
+* **L5 (arithmetic only).** CM's quoted `G′/μ` (69.5%, 99.5%) and `G″/μ` (46%) follow from its own formula. Its `t_r` spans
+  `De/2π = 0.24` (muon) and `2.1` (proton) drive periods, and the peak-energy fraction lost per cycle at fixed amplitude is
+  `2π/De`. Nothing is concluded about the quoted `3.5×10¹⁷` cycles, a different and undefined quantity (§2.5).
 * **L6.** A zero-loss closure, a doubled-τ closure and a yield closure each fail the prediction they should.
 
 ## What follows, and what does not
 
-* The strict positivity SC1-RECURRENCE uses is **R1's**: the finite-strain extension of one linear Maxwell sentence
+* The strict positivity (`Q>0` for `Y≠I`, hence `Q=0 ⇒ Y=I`) that SC1-RECURRENCE uses is **R1's**: the finite-strain extension of one linear Maxwell sentence
   (CM A), at `Y≠I`. The source does not state it as a law for finite deformation, and nothing in the source forbids a
   rate-independent region; nothing supplies one either (yield and glass statements are thresholds, L6's stress is
   algebraic). "Positive at every nonzero stored deformation" is false for R1 in the literal sense (the held test) and
   true for elastic strain relative to memory.
-* **What escapes recurrence, exactly:** the hypothesis that the relaxation rate is bounded below on `Y≠I`. Where it fails,
-  `Dγ=0` with `Σ≠0` allowed, so §2's `Q=0 ⇒ Σ=0` and §3's divergence step do not apply. Budgets, the trace virial and
+* **What escapes recurrence, exactly:** the pointwise implication `Q=0 ⇒ Y=I` (no uniform rate bound is needed or
+  claimed). Where it fails, `Dγ=0` with `Σ≠0` allowed, so §2's `Q=0 ⇒ Σ=0` and §3's divergence step do not apply. Budgets, the trace virial and
   static heat in SC1-RECURRENCE are unaffected. The branch would be OURS and needs a yield function and a flow rule.
 * **Falsifier for a closure:** protocol P. Signed `R(γ₀,T_h)` and `L` decide the class: threshold in `γ₀` and no `T_h`
   dependence means yield; `R∝−γ₀(1−e^{−T_h/τ})` means finite relaxation; `R=0` at every `T_h` means zero loss, with
   `τ=∞` excluded only by the `T_h` scaling. These are model-class tests with no fitted knob; they do not touch nature.
 * **Not shown:** that a solid branch yields a recurring state (the hyperelastic problem with frozen memory is untouched
   here and is the next question, with [AMT-SCALE](AMT-SCALE.md)); anything about nonlinear or relativistic Maxwell beyond
-  R1; whether CM's cycle count is topological or energetic. Heat transport, boundary supply and tails remain separate
+  R1; what CM's `3.5×10¹⁷` cycles counts, or whether any topological argument can hold stress while stress relaxes (not evaluated; no law in the source or here connects topology to the stress). Heat transport, boundary supply and tails remain separate
   escapes from SC1-RECURRENCE.
 
 **Draft for Binyamin, unsent.** Your CM gives a universal Maxwell time, while the Lean stress is algebraic. For a
 state at `De≫1`, does the stress relax at the rate `1/t_r` when the strain is held (as the Maxwell equation says), or
 is there a rate-independent solid branch with a yield condition? A held-strain, signed-unloading measurement separates
 them. If a branch exists, what is its yield function and what does it do beyond yield?
+
+## Corrections after review
+
+2026-12-12, same day, after the freeze `d042bd3` and the first results. **The Preregistration section above is retained
+verbatim**; where its wording differs from what follows, this section governs. No pass mark changed; the code changes are
+labels only (listed at the end).
+
+1. **Cycle counts.** Preregistration item 5 and the first results called `De/2π` an "e-fold cycle count" and §2.5 read it as an
+   energy decay. That was wrong. `G′/G″` alone gives no free-mode lifetime. `De/2π` is the relaxation time `t_r` measured in
+   drive periods (held-stress relaxation). The claimed tension with `3.5×10¹⁷` cycles is **withdrawn**; the count is
+   undefined in the source.
+2. **High-`De` loss.** At fixed amplitude, loss per cycle `πμγ₀²De/(1+De²) → 0` as `De→∞` (never zero); mean power
+   `(μγ₀²/2τ)De²/(1+De²) → μγ₀²/(2τ)` for fixed `τ`. Earlier phrases implying "stays lossy" or "never zero loss" are
+   corrected to this.
+3. **Algebraic stress.** A stress that is a function of `U` does not imply a conservative, memoryless or reversible
+   underlying dynamics. The "zero-loss" class in the history table is a model class (single-valued `σ(γ)` with no other
+   evolving state), not a reading of the Lean stress.
+4. **What recurrence needs.** Pointwise `Q=0 ⇒ Y=I`, not a uniform lower bound on the relaxation rate.
+5. **Topology.** CM's "topological lock" may separate stress from knot type. Nothing here shows a topological structure can keep
+   stress while the law relaxes stress, or the opposite. The source gives no law linking the two.
+6. **Limits of the checks.** They exercise specific model classes in one homogeneous protocol: instantaneous jumps (a real
+   ramp dissipates during the ramp), shear at fixed volume, `s=1`, `μ=α`, constant `τ`, and one yield toy (elastic–perfectly
+   plastic, rate independent, no creep, no hardening). The separation in §3 is between those models. A viscoplastic or
+   thixotropic law, strain-dependent `τ` or hardening can mimic a signature (for example a `T_h`-dependent `R` above yield),
+   so the table is a set of discriminating predictions, not a complete classification. Numerical results are ODE and
+   quadrature arithmetic at stated tolerances (`rtol 1e-13`; marks `1e-8` to `1e-12`), not proofs; "all pass" means those
+   marks met, and the closed forms were derived by hand and then confirmed.
+7. **Check labels corrected** in [the checker](shatter/amt_loss_check.py) and receipt: L2 "algebraic (L6-type)" is now
+   "single-valued (hyperelastic-class)"; L5 "e-fold cycle counts … far below the quoted 3.5e17" is now "t_r in drive
+   periods" with no comparison; receipt keys `efold_cycles` are now `relax_time_in_periods`.
