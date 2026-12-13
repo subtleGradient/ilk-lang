@@ -164,7 +164,9 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [Independent energy review](AST-CUBIC-PAIR-WORK-REVIEW.md) finds nonzero total momentum at a quarter cycle. Using invariant mass strengthens the mismatch. More generally the measured pressure and charge flux cannot both be derivatives of one potential in separation and relative phase for either reviewed preparation.
 
-[Independent pair review](AST-CUBIC-PAIR-REVIEW.md) confirms the leading transfer and center motion. [Sequential mechanical preparation](AST-CUBIC-PAIR-DRIVE.md) can in principle resolve these signs from cold rest for a finite set of phase controls at one sufficiently slow relaxation rate. The drive compensates for the nonlinear overlap and specifies both centers. The required accuracy tightens exponentially with separation.
+[Independent pair review](AST-CUBIC-PAIR-REVIEW.md) confirms the leading transfer and center motion. [Sequential mechanical preparation](AST-CUBIC-PAIR-DRIVE.md) can in principle resolve these signs from cold rest for a finite set of phase controls at one sufficiently slow relaxation rate. [Its audit](AST-CUBIC-PAIR-DRIVE-REVIEW.md) confirms the finite comparison. The drive compensates for the nonlinear overlap and specifies both centers. The required accuracy tightens exponentially with separation.
+
+[Preparing zero total momentum](AST-CUBIC-PAIR-REST.md) changes both subleading signs at a quarter cycle: the energy derivative now predicts outward force and the midpoint pressure points inward. The leading interaction survives. Both local centers can initially drift in the same direction, balanced by momentum outside the cores.
 
 [The clock comparison](AST-FREQUENCY.md) leaves one conditional interpretation of the proposed frequency increase. A carrier with spatially uniform rest phase oscillates γ times faster at a fixed lab detector after a boost. The moving center completes only `1/γ` as many cycles per lab second. The first rate can track energy without spinning anything up. The rest energy–frequency relation is an input.
 
