@@ -872,6 +872,10 @@ confirms the transverse result, excluding chiral work.
 [Pressure response](AMT-REACTION-COMPRESSION.md) includes
 the speed shift from longitudinal coupling by preparing
 co-moving pressure at quadratic order.
+[Pressure review](AMT-REACTION-COMPRESSION-REVIEW.md)
+confirms the mixing calculation. [General scalar production](AMT-REACTION-PRODUCTION.md)
+adds a nonnegative work cost for freely preparable gapless
+scalar modes with positive quadratic work.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
