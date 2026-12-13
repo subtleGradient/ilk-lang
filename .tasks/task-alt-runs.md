@@ -1,7 +1,7 @@
 ---
 id: task-alt-runs
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-alt-bench", "task-alt-phase", "task-alt-director"]
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: task-alt-paths
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-alt-shatter-boost", "task-alt-rotation", "task-alt-driven", "task-alt-report"]
 ---
 

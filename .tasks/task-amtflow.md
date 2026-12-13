@@ -1,9 +1,11 @@
 ---
 id: task-amtflow
 level: high
-status: pending
+status: stale
 blocked_by: ["task-amtflow-instruments", "task-amtflow-campaign"]
 ---
+
+**Aborted 2026-12-12.** The old CFD campaign lacks relativistic admission. No restarts, acceleration or evidence promotion. [Replacement gate](task-shatter-relativity.md).
 
 # Proton vs neutron: an AMT fluid experiment, run overnight
 

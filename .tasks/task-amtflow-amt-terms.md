@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-amt-terms
 level: low
-status: in-progress
+status: stale
 blocked_by: ["task-amtflow-plan", "task-amtflow-cfd-core"]
 ---
 

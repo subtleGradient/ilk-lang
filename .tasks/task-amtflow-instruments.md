@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-instruments
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-amtflow-cfd-core", "task-amtflow-amt-terms", "task-amtflow-stream", "task-amtflow-elastic"]
 ---
 

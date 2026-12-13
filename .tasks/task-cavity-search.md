@@ -1,7 +1,7 @@
 ---
 id: task-cavity-search
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-rung4", "task-cavity-events", "task-cavity-field"]
 ---
 

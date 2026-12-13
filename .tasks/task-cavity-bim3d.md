@@ -1,7 +1,7 @@
 ---
 id: task-cavity-bim3d
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-rung2"]
 ---
 

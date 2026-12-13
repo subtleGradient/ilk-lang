@@ -1,7 +1,7 @@
 ---
 id: task-cavity-reverse
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-cavity-events", "task-cavity-backward", "task-cavity-search", "task-cavity-report"]
 ---
 

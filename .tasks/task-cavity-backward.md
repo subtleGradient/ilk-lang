@@ -1,7 +1,7 @@
 ---
 id: task-cavity-backward
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-rung4"]
 ---
 

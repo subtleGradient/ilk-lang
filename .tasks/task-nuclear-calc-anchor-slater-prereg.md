@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-calc-anchor-slater-prereg
 level: low
-status: in-progress
-blocked_by: ["task-nuclear-calc-anchor-slater-replay", "task-nuclear-calc-anchor-slater-scale"]
+status: pending
+blocked_by: ["task-nuclear-calc-anchor-slater-replay", "task-nuclear-calc-anchor-slater-scale", "task-nuclear-relativity"]
 ---
 
 # Preregister heavy closed-shell anchors (binding, radius, symmetry energy)

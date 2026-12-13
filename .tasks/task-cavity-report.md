@@ -1,7 +1,7 @@
 ---
 id: task-cavity-report
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-backward", "task-cavity-search"]
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: task-alt-director
 level: low
-status: pending
+status: stale
 blocked_by: ["task-alt-prereg", "task-alt-director-audit"]
 ---
 

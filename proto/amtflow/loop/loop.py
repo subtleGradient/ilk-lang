@@ -482,11 +482,9 @@ class Driver:
         print(line, flush=True)
 
     def runner_cmd(self, it=None):
-        """The run.py CLI, or for an item with runner = "m3e" the elastic medium's wrapper (elastic/m3e.py: the campaign's
-        unmodified run.py with his Maxwell medium; same contract)."""
+        """Synthetic tests must never select an inherited physical runner."""
         fmt = {"python": str(ex(self.h["python"])), "code": str(ex(self.cfg["code"]))}
-        key = "cmd_" + it["runner"] if it and it.get("runner") else "cmd"
-        return [c.format(**fmt) for c in self.cfg["runner"].get(key, self.cfg["runner"]["cmd"])]
+        return [c.format(**fmt) for c in self.cfg["runner"]["cmd"]]
 
     def runner_caps(self):
         try:
@@ -1238,6 +1236,12 @@ def main(argv=None):
     if a.cmd == "rpc":
         return rpc(a.op)
     cfg = load_config()
+    if a.cmd in ("start", "driver") or (a.cmd == "stop" and a.clear):
+        # The archived physical queue predates relativistic admission. Only
+        # the isolated, synthetic loop harness may clear STOP or take work.
+        if (cfg["runner"]["cmd"] != ["{python}", "{code}/proto/amtflow/loop/runner_stub.py"]
+                or cfg["data"] not in ("~/amtflow-data-test", "~/amtflow-data-test-disk")):
+            ap.error("legacy physical campaign retired; see .tasks/task-shatter-relativity.md")
     if a.cmd == "python":
         print(ex(cfg["hosts"][a.host]["python"]))
         return 0

@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-calc-alpha-shape-gen
 level: low
-status: in-progress
-blocked_by: []
+status: pending
+blocked_by: ["task-nuclear-relativity"]
 ---
 
 # A judgment-free α-shape generator, so M05 can forecast unseen N = Z nuclei

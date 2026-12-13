@@ -1,7 +1,7 @@
 ---
 id: task-alt-phase
 level: low
-status: in-progress
+status: stale
 blocked_by: ["task-alt-prereg"]
 ---
 

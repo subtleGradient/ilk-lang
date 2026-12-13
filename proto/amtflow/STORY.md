@@ -63,6 +63,10 @@ Tom asked whether work that seems to demand faster-than-light motion might inste
 
 Tom clarified that the motivating case is **swirling**, not just straight motion. Compare the circumference and radius measured by local observers, spin-up history, torque work and pressure support. [Circulation constrains the PP load](AST-LOOP.md) only after a physical velocity identification. Do not assume that a material orbit, proper velocity, slip and Clebsch rotation are interchangeable.
 
+## Stop incompatible physics at the task boundary · 2026-12-12
+
+Tom asked us to abort work that omits relativistic effects. The [source audit](RELATIVITY.md) distinguishes a compressible exterior from a proposed core limit. The old campaign omitted compressibility; we stopped both legacy drivers and retired the queue and related work orders. [Independent relativistic admission](../../.tasks/task-shatter-relativity.md) now precedes physical baseline runs. Check the actual equations and what feeds back, not the name of a model or the presence of c in its units.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

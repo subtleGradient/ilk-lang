@@ -1,5 +1,7 @@
 # AMT simulation evidence
 
+Before proposing or running any physics, apply [relativistic admission](../../.tasks/task-shatter-relativity.md). Start with the [source distinctions](RELATIVITY.md). No incompressible bulk default, instantaneous pressure projection as physical evolution, or passive tensor diagnostic presented as feedback. Map each required source effect to its evolution term, conserved exchange and falsifier; mark gaps before launch. Stop incompatible work. The old unattended campaign remains retired.
+
 When a continuum result changes a prediction, constraint or surviving hypothesis, update the relevant passage in the [living solution](SOLUTION.md) with its scope and a relative link to the detailed evidence. Keep synthetic noise, instrument checks and physical results distinct. Preserve earlier frozen tests and receipts.
 
 Tom's recording rule: store independent tensor components and irreducible state only. Reconstruct anything derivable from those samples on read, never as redundant fields in the history. Missing physical channels are unknown, not zero.

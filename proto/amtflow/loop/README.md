@@ -1,5 +1,7 @@
 # amtflow loop: the unattended control loop
 
+**Retired 2026-12-12.** Both physical queues (including real-runner dry runs) lack [relativistic admission](../../../.tasks/task-shatter-relativity.md). Leave STOP in place on tosh. The launch instructions below are historical, including on older deployments. Only isolated synthetic driver tests may start. Preserve earlier results for diagnosis.
+
 This folder holds the driver of [PLAN.md](../PLAN.md) §4 on tosh and cake. It works through the queue of PLAN §3
 in the order of [report/plan.py](../report/plan.py), runs each item with the single-run CLI
 [run.py](../run.py), and after each cycle refreshes the report (build, gaps, verdicts). It calls no model. Nothing

@@ -13,6 +13,8 @@ Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [Ho
 
 ## Resume here · 2026-12-12
 
+**Relativity is required throughout.** Use the [source and campaign audit](../proto/amtflow/RELATIVITY.md) and [independent admission](task-shatter-relativity.md) before baseline. The legacy CFD, ideal cavity and alternative run orders are retired. Do not resume them from historical instructions.
+
 **No admitted evolution law, natural survivor, species or holdout pass.** The [channel audit](task-shatter-channels.md) is complete as an obstruction. [MEET failed causality](task-shatter-admission.md) and [mesh refinement](task-shatter-mesh.md). Strict audits, launch, replay and storage are instruments. [Selection calibration failed](task-shatter-null.md). Do not start a discovery campaign.
 
 Results and next steps:

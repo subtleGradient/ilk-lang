@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-fast
 level: low
-status: in-progress
+status: stale
 blocked_by: []
 ---
 

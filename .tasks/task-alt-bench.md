@@ -1,11 +1,13 @@
 ---
 id: task-alt-bench
 level: low
-status: in-progress
+status: pending
 blocked_by: ["task-alt-prereg"]
 ---
 
 # Run 1: the razor bench on sine-Gordon
+
+Only the Lorentz-covariant instrument check remains eligible. Resolve the failed boosted-width and negative controls before using RR5. No production ensembles. Validate simultaneity, proper time, energy–momentum and the physical cone per [relativistic admission](task-shatter-relativity.md).
 
 [ALTERNATIVES.md](../proto/amtflow/ALTERNATIVES.md) §5 item 1. A float64 1D solver; generic random starts (no kink put in); the measurements for RR3, RR4, RR5 and RR6 as reusable instruments (find structures, their charge, width, energy, speed, deceleration; the light-clock and rod test). Labelled `known-answer`. Run on idle CPU cores of cake and tosh, not gold.
 

@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-paper-template-c11
 level: low
-status: in-progress
-blocked_by: []
+status: pending
+blocked_by: ["task-nuclear-relativity"]
 ---
 
 # Draft the per-nuclide paper template on ¹¹C (Binyamin's pick)

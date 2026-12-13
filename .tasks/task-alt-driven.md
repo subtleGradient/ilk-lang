@@ -1,7 +1,7 @@
 ---
 id: task-alt-driven
 level: low
-status: pending
+status: stale
 blocked_by: ["task-alt-bench"]
 ---
 

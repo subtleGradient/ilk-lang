@@ -76,6 +76,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 ### U2–U3 · Could extra work become strain instead of excess speed?
 
+[The source distinguishes compressible bulk from an incompressible core limit](RELATIVITY.md). Binyamin explicitly proposes that contraction accelerates internal circulation. Lean theorem 132 proves a volume relation given contraction and fixed transverse area. That same relation is compatible with unchanged proper density, so it cannot by itself predict faster internal motion. Derive the transfer and compare like clocks. [In a common homogeneous metric](AST-CONES.md), rods, clocks and light can agree locally; layering an additional clock slowdown onto ordinary relativistic Doppler kinematics gives a different, excluded prediction.
+
 Relativistic motion constrains the material velocity. Whether a weak signal can outrun light depends on the stress response and inertia **at the state it passes through**. [A local test](AST-ONSET.md) separates the cases. A mechanism that leaves the linearized equations and light cone at rest unchanged cannot repair a wave already too fast there. If a wave starts exactly at light speed, its speed and the physical light speed must change together at first order under both signs of loading. Second-order feedback can still matter if that first test passes.
 
 **Rotation makes the distinction measurable.** If the PP velocity is identified with material motion and its longitudinal potential is single-valued, [circulation around a loop](AST-LOOP.md) forces a minimum load. A uniform orbit would exhaust the ledger by about `0.121c` at the latest for `α=1/137`, or `0.0854c` with a single circulating channel. The tighter bound also applies with no longitudinal component and a smooth single-valued real Clebsch potential β. These limits test the identification, not relativistic rotation in general. Even identical velocity, curl and remaining load can give different tensor entries.
@@ -85,6 +87,10 @@ Relativistic motion constrains the material velocity. Whether a weak signal can 
 [Opposite light paths around a ring](AST-RING.md) distinguish two possible readings of [the symmetric metric](AST-CONES.md). For a detector moving at baseline speed `βc`, the difference in return times divided by their sum is `β/q` if the optical frame is fixed in the baseline and `qβ` if it turns with the detector. This assumes the same uniform q, null propagation along the path and a timelike detector. The timing difference exists even at `q=1` with no skew field. Rotating coordinates alone do not demonstrate stored strain.
 
 [Free swirl needs support](AST-SWIRL.md). Pressure alone can balance a stationary column, but for a localized steady flow with only azimuthal velocity, axial balance fixes the isotropic pressure to its far value. A constructed directional stress can instead balance the swirl in three dimensions by lowering the pressure along the orbit. Conservation alone does not tell us whether the material can produce or retain that stress.
+
+[A relativistic string fluid](AST-HOOP.md) supplies such tension in constructed stationary swirls. The material current carries angular momentum. The same frozen flux law prevents the required string flux from arising smoothly from zero. This is a support example, not formation.
+
+In contrast, [SC-1 with relaxation can generate material circulation](AST-KELVIN.md) from uniform rest under a gradient force per label. Shear stress produces a cubic-in-time term even when the direct force contributes zero circulation around the loop. This establishes neither persistent motion nor a mapping to the preprint's internal rotation.
 
 ### U2 · Which material numbers can coexist?
 

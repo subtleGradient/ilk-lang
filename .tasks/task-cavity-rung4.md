@@ -1,7 +1,7 @@
 ---
 id: task-cavity-rung4
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-bim3d", "task-cavity-field", "task-cavity-rung1"]
 ---
 

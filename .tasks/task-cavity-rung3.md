@@ -1,7 +1,7 @@
 ---
 id: task-cavity-rung3
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-rung2"]
 ---
 

@@ -1,9 +1,11 @@
 ---
 id: task-cavity
 level: high
-status: pending
+status: stale
 blocked_by: ["task-cavity-rules", "task-cavity-forward", "task-cavity-reverse"]
 ---
+
+**Aborted 2026-12-12.** The ideal-exterior ladder does not establish causal bulk or wall dynamics. Preserve prior source readings and controls. New physical work requires [relativistic admission](task-shatter-relativity.md) and [surface verification](task-shatter-surfaces.md).
 
 # His cavity wall: does a cavity knot exist, and what event could have made one
 

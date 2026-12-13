@@ -1,9 +1,11 @@
 ---
 id: task-alt
 level: high
-status: pending
+status: stale
 blocked_by: ["task-alt-rules", "task-alt-runs", "task-alt-paths"]
 ---
+
+**Old run portfolio aborted 2026-12-12.** Phase and director failures stand. Retain source comparison and relativistic instrument calibration only. New laws must pass [relativistic admission](task-shatter-relativity.md) before physical runs.
 
 # Alternatives: reality first, then least unlike his theory
 

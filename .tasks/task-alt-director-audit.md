@@ -1,7 +1,7 @@
 ---
 id: task-alt-director-audit
 level: low
-status: in-progress
+status: stale
 blocked_by: ["task-alt-director-cones", "task-alt-charge-map"]
 ---
 

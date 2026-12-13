@@ -2,7 +2,7 @@
 id: task-nuclear-sim-engine
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-nuclear-relativity"]
 ---
 
 # Side quest (brain dump): a 3D physics simulator / game engine for nuclei, atoms and chemistry

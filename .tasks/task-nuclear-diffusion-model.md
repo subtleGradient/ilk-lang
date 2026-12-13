@@ -2,7 +2,7 @@
 id: task-nuclear-diffusion-model
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-nuclear-relativity"]
 ---
 
 # Side quest: a diffusion model trained on nuclear data, scored on unseen nuclei

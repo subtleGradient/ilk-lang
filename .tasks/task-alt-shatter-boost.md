@@ -2,7 +2,7 @@
 id: task-alt-shatter-boost
 level: low
 status: pending
-blocked_by: ["task-alt-bench", "task-shatter-closure", "task-shatter-stable"]
+blocked_by: ["task-alt-bench", "task-shatter-relativity", "task-shatter-stable"]
 ---
 
 # Reality razors on the shatter survivors

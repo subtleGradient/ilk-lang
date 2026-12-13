@@ -1,7 +1,7 @@
 ---
 id: task-amtflow-campaign
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-amtflow-plan", "task-amtflow-fallback-report", "task-amtflow-loop", "task-amtflow-overnight", "task-amtflow-handoff", "task-amtflow-mirror", "task-amtflow-no-fudge"]
 ---
 

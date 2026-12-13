@@ -1,7 +1,7 @@
 ---
 id: task-cavity-forward
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-cavity-rung0a", "task-cavity-rung0b", "task-cavity-rung0w", "task-cavity-note", "task-cavity-rung1", "task-cavity-rung2", "task-cavity-rung3", "task-cavity-field", "task-cavity-bim3d", "task-cavity-rung4"]
 ---
 

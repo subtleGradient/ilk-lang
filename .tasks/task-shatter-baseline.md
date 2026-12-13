@@ -2,7 +2,7 @@
 id: task-shatter-baseline
 level: low
 status: pending
-blocked_by: ["task-shatter-law"]
+blocked_by: ["task-shatter-law", "task-shatter-relativity"]
 ---
 
 # Falsify the resting medium before loading it

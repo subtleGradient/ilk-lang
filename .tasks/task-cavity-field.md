@@ -1,7 +1,7 @@
 ---
 id: task-cavity-field
 level: low
-status: pending
+status: stale
 blocked_by: ["task-cavity-rung0b"]
 ---
 

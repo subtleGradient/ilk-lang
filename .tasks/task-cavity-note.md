@@ -1,7 +1,7 @@
 ---
 id: task-cavity-note
 level: low
-status: in-progress
+status: stale
 blocked_by: ["task-cavity-rung0b", "task-cavity-rung0w"]
 ---
 
