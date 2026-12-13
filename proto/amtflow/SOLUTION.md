@@ -443,6 +443,10 @@ radial force instead gives instantaneous tails.
 an energy defect. [A nonlinear divergence constraint](AMT-ROTATION-CONSTRAINT.md)
 restores work balance for the radial law but changes the electric
 acceleration and load outside the light domain.
+[The tail audit](AMT-ROTATION-CONSTRAINT-REVIEW.md) confirms the
+effect. [A nonradial test](AMT-ROTATION-MOMENT.md) leaves only
+the magnetic fourth power in the specified constrained energy,
+insufficient to slow waves on a pure slip patch.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

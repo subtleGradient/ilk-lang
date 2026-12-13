@@ -479,6 +479,11 @@ adds a work counterexample. [AT73](../proto/amtflow/AMT-ROTATION-CONSTRAINT.md)
 rejects the radial constrained law. Test nonradial quartic terms
 using the integrated tangency identity on arbitrary incoming slips.
 
+[AT73 review](../proto/amtflow/AMT-ROTATION-CONSTRAINT-REVIEW.md)
+confirms the detector response. [AT74](../proto/amtflow/AMT-ROTATION-MOMENT.md)
+tests nonradial quartics. Drop the canonical work hypothesis;
+test a local curl flux with exact transverse induction.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

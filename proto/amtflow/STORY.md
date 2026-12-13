@@ -275,6 +275,16 @@ make a single regular velocity of the form λ grad β carry that
 curl. The issue is now whether keeping that velocity definition
 requires changing the leading collision law itself.
 
+## Transversality is doing real work · 2026-12-13
+
+The [massive control](AMT-ROTATION-MASS.md) bought slow signals
+with a longitudinal mode. Deleting it by [projecting the force](AMT-ROTATION-TRANSVERSE.md)
+or [constraining the rate](AMT-ROTATION-CONSTRAINT.md) can change
+a measured tensor entry outside the light cone. The [nonradial
+test](AMT-ROTATION-MOMENT.md) challenges the whole quartic energy
+choice. Instead of another coefficient change, test whether
+induction and a local work balance allow a different force law.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
