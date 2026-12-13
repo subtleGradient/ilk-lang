@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One peak, two grids · Seed 41</title>
+<style>
+:root{color-scheme:only dark;--mint:#8cebd1;--sand:#ffc584;--muted:#b1c2ca}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1218;color:#f1f6f7;font:1rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:46rem;padding:clamp(1rem,3vw,1.6rem)}
+h1{font-size:clamp(1.6rem,5vw,2rem);font-weight:600;letter-spacing:-.04em;margin:0 0 .3rem}
+.meta{font:.83rem ui-monospace,monospace;color:var(--mint);letter-spacing:.04em}
+.row,.maps{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.maps{margin:.9rem 0 .5rem}
+figure{min-width:0;flex:1;margin:0;color:var(--mint)}
+figure+figure{color:var(--sand)}
+output{display:block;font-size:clamp(1.5rem,5vw,2rem);font-weight:600;letter-spacing:-.03em}
+canvas{width:100%;display:block}
+.slice{position:relative;margin-top:.4rem}
+.slice canvas{image-rendering:pixelated}
+.slice:after{content:"";position:absolute;left:calc(42.5 / 48 * 100%);top:calc(20.5 / 48 * 100%);transform:translate(-50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;border:2px solid white;outline:1px solid #081122}
+.scale{height:.55rem;flex:1;background:linear-gradient(90deg,#0b142c,#245c86 12.5%,#26aaac 25%,#eed66c 50%,#fffdf0)}
+.small{font-size:.9rem;color:var(--muted)}
+.stats{margin:.6rem 0 1rem;border-bottom:1px solid #ffffff24;padding-bottom:.8rem}
+#trace{height:4rem;margin-top:.5rem}
+input,button,summary{cursor:pointer}
+input{width:100%;height:44px;accent-color:var(--mint);margin:0;display:block}
+button{font:inherit;color:inherit;background:transparent;border:1px solid #ffffff45;border-radius:.6rem;min-height:48px;flex:1}
+button:hover{background:#203938}
+#play{background:var(--mint);color:#0b191c;font-weight:600}
+#play:hover{background:#bbffeb}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+p{color:var(--muted);text-wrap:pretty;margin:.8rem 0}
+summary{padding:.6rem 0}
+@media(min-width:600px){figcaption{display:flex;align-items:center;justify-content:space-between}.maps{gap:1.25rem}}
+</style>
+<main>
+  <div class="meta">SEED 41 / TRANSVERSE</div>
+  <h1>One peak, two grids</h1>
+  <div class="row small"><span>Fixed site (42, 20, 37)</span><span>XY slice · z = 37</span></div>
+  <div class="maps">
+    <figure><figcaption>Recorded 48³ <output></output></figcaption>
+      <div class="slice"><canvas width="48" height="48" aria-label="Recorded concentration"></canvas></div></figure>
+    <figure><figcaption>Fourier limit <output></output></figcaption>
+      <div class="slice"><canvas width="48" height="48" aria-label="Fourier concentration"></canvas></div></figure>
+  </div>
+  <div class="row small">0 <div class="scale"></div> 8× mean</div>
+  <div class="row stats">Signed overlap · 5³ patch <strong id="score"></strong></div>
+  <div class="row"><strong id="time"></strong><span class="small">Site level over time</span></div>
+  <canvas id="trace" width="1200" height="128" aria-label="Site levels from ct 0 to 48, recorded in mint and Fourier in gold"></canvas>
+  <input type="range" name="frame" aria-label="Saved time" min="0" max="60" value="42">
+  <div class="row">
+    <button type="button" id="play">Play</button>
+    <button type="button" id="start">Start</button>
+    <button type="button" id="peak">Go to peak</button>
+  </div>
+  <p>The recorded peak drops from 7.127× to 3.152× at the same site in the Fourier limit. This tests grid error, not a physical prediction.</p>
+  <details>
+    <summary>How to read the comparison</summary>
+    <p>The rings stay fixed. Both maps show the sum of six squared tensor entries divided by that frame’s whole-grid mean. The lines connect 61 saved site values. Signed overlap compares all six entries in matching 5³ patches, from −1 (opposite) to +1 (aligned).</p>
+    <p>Both start from the same samples. The recording uses centered differences and finite time steps. The other view evolves a real Fourier interpolation exactly in time, keeping its small longitudinal remainder. The samples don’t uniquely fix what lies between them: we split alternating modes equally between opposite frequencies.</p>
+  </details>
+</main>
+<script>
+const frames = __FRAMES__;
+const slider = document.querySelector('input');
+const maps = document.querySelectorAll('.slice canvas');
+const levels = document.querySelectorAll('output');
+const play = document.querySelector('#play');
+const trace = document.querySelector('#trace').getContext('2d');
+const stops = [[0,11,20,44],[1,36,92,134],[2,38,170,172],[4,238,214,108],[8,255,253,240]];
+const colors = Array.from({length:256}, (_,i) => {
+  const v = i*8/255;
+  const k = stops.findIndex((s,j) => j && v <= s[0]);
+  const a = stops[k-1], b = stops[k];
+  return [1,2,3].map(j => a[j]+(b[j]-a[j])*(v-a[0])/(b[0]-a[0]));
+});
+function show(index) {
+  slider.value = index;
+  const frame = frames[index];
+  const label = 'ct = '+frame.ct.toFixed(1);
+  slider.setAttribute('aria-valuetext',label);
+  document.querySelector('#time').textContent = label;
+  document.querySelector('#score').textContent = frame.cosine.toFixed(3);
+  trace.clearRect(0,0,1200,128);
+  trace.fillStyle = '#ffffff80';
+  trace.fillRect(index*20-2,0,4,128);
+  frame.views.forEach(([level,encoded],j) => {
+    levels[j].textContent = level.toFixed(3)+'×';
+    const ctx = maps[j].getContext('2d');
+    const pixels = ctx.createImageData(48,48);
+    const raw = atob(encoded);
+    for(let i=0;i<raw.length;i++){
+      pixels.data.set(colors[raw.charCodeAt(i)],4*i);
+      pixels.data[4*i+3] = 255;
+    }
+    ctx.putImageData(pixels,0,0);
+    trace.beginPath();
+    frames.forEach((f,i) => trace.lineTo(i*20,128-16*f.views[j][0]));
+    trace.lineWidth = 4;
+    trace.strokeStyle = j ? '#ffc584' : '#8cebd1';
+    trace.stroke();
+  });
+}
+let timer;
+function pause(){
+  clearInterval(timer);
+  timer = null;
+  play.textContent = 'Play';
+}
+function jump(i){ pause(); show(i); }
+slider.oninput = () => jump(slider.valueAsNumber);
+document.querySelector('#start').onclick = () => jump(0);
+document.querySelector('#peak').onclick = () => jump(42);
+play.onclick = () => {
+  if(timer) return pause();
+  if(slider.valueAsNumber === 60) show(0);
+  play.textContent = 'Pause';
+  timer = setInterval(() => {
+    show(slider.valueAsNumber+1);
+    if(slider.valueAsNumber === 60) pause();
+  },200);
+};
+show(42);
+</script>
+</html>

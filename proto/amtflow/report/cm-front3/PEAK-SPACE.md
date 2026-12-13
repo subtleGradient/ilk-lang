@@ -1,5 +1,7 @@
 # Does seed 41’s 7.13× peak survive spatial refinement?
 
+[Phone replay](https://tosh.tailb4944b.ts.net/amtflow/amt-peak-space.html) · [Offline copy](amt-peak-space.html) · [Replay recipe](#replay-receipt)
+
 **Source and scope.** In [PP §13.1](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1874)
 Binyamin leaves compression in the symmetric diagonals. In defect-free
 vacuum with macro plus dynamic load small against Pc, raised skew divergence
@@ -96,3 +98,31 @@ Initial round trip relative L2 5.74e−16; agreement with the
 [independent centered calculation](../../shatter/amt_skew_exact.py)
 within 2.21e−15 relative at all three times. Checks passed for imaginary
 residuals, lifted norm and direct quarter-grid evaluation at common nodes.
+
+## Replay receipt
+
+**Go to peak** compares the actual split recording (7.127×) with the
+chosen Fourier limit (3.152×), not the exact-time 48 control (7.126×).
+**Start** returns to the shared initial sample. Play or scrub all 61 saved
+times, `ct=0…48` by .8. Rings mark the same site on z=37, x right and y
+down. The traces join site measurements. Only the images are quantized
+(8 bits, fixed 0–8×, range checked); levels and signed patch cosines
+come from the six float64 planes before display conversion.
+
+Copy the [generator](../../shatter/amt_peak_view.py) and
+[template](../../shatter/amt_peak_view.html) beside the audit on tosh
+in `~/ilk-lanes/cm-peak-space`. Use a fresh output name for a rerun:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 prlimit --as=1073741824 -- \
+  ../.venv-ref/bin/python amt_peak_view.py ../cm-front3/random02/41-transverse.amt amt-peak-space.html
+```
+
+Only the generated HTML was linked into the existing private replay
+directory using `ln -T` without replacement. Offline, generated and
+HTTPS SHA-256: `a72c5c0c61ac22323f8254efcb60965da550cb4792ab018be02225a064516b5b`.
+On tosh, Chromium 158 with GPU disabled (nice 15, 1 GiB scope) rendered
+the served URL at 390×844 and 1200×940. Both screenshots showed the
+marked maps, `ct=33.6`, 7.127×, 3.152× and signed overlap .821.
+Checked matching starting images, play/pause, scrub to 36.8, return to
+peak and viewport fit at both widths.
