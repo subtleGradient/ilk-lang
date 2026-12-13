@@ -383,6 +383,53 @@ def string_cases(original):
                             "edit": "byte shortcut 1024 -> 1025", "rows": changed}}
 
 
+def text_array_cases(original):
+    # Shared heap slice, distinct row IDs. Exercise both hex-width transitions
+    # in the same stream, including cuts between pass-zero rows and references.
+    cases = [[256, size, chunk] for size in (4095, 4096) for chunk in (1, 65536, 2**32 - 1)]
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const rows = [];
+      for (const [n, size, chunk] of JSON.parse(process.argv[1])) {
+        const {prepare, start, next, out, memory} = new WebAssembly.Instance(m).exports;
+        const heap = 32 + n*16;
+        const arena = prepare(heap + size);
+        const v = new DataView(memory.buffer, arena, heap + size);
+        v.setUint32(0, 0x31544c46, true);
+        v.setUint32(4, n+1, true);
+        v.setUint32(8, size, true);
+        v.setUint8(16, 5);
+        v.setUint32(20, n, true);
+        const payload = 'x'.repeat(size);
+        new Uint8Array(memory.buffer, arena+heap, size).fill(120);
+        const headers = [], refs = [];
+        for (let j = 0; j < n; ++j) {
+          v.setUint8(32+16*j, 4);
+          v.setUint32(36+16*j, size, true);
+          const id = (j+1).toString(16);
+          headers.push(`${id}:T${size.toString(16)},${payload}`);
+          refs.push('$'+id);
+        }
+        if (start(chunk)) throw Error('start');
+        const pieces = [];
+        for (;;) {
+          const len = next();
+          if (!len) break;
+          if (pieces.length >= 2*n+3) throw Error('no zero');
+          pieces.push(Buffer.from(new Uint8Array(memory.buffer, out(), len)));
+        }
+        const want = Buffer.from(headers.join('') + '0:' + JSON.stringify(refs) + '\n');
+        if (!Buffer.concat(pieces).equals(want)) throw Error(`text rows: ${size}/${chunk}`);
+        rows.push([n, size, chunk, pieces.length, want.length]);
+      }
+      console.log(JSON.stringify(rows));
+    """
+    rows = json.loads(subprocess.check_output(["node", "-e", probe, json.dumps(cases)], input=original))
+    if [row[:3] for row in rows] != cases:
+        raise ValueError("incomplete text-array replay")
+    return {"columns": ["strings", "bytes_each", "chunk", "pieces", "bytes_out"], "rows": rows}
+
+
 def quote_controls(original, quoting, subset):
     # Replay only the named witness, and prove the changed observation too.
     source = LISTING.with_name("encode.wat").read_text()
@@ -412,20 +459,17 @@ def quote_controls(original, quoting, subset):
             raise ValueError(f"expected one changed byte in {target}")
         witness, = re.findall(rf"^theorem {name} .*? := by decide \+kernel$", quoting, re.M | re.S)
         witness = " ".join(witness.split())
-        src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
-               + f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
-               + f"def quoteBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
-               + "namespace Lit\nabbrev Word := BitVec 32\nend Lit\n"
-               + quoting.split("theorem empty")[0]
-               + f"theorem changed : {observation} = true := by decide +kernel\n")
-        if target == "textrow":
-            src = ("import IlkLean.Wasm\n" + f"def textrowBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
-                   + (HERE / "Text.lean").read_text().split("theorem threshold")[0]
-                   + f"theorem changed : {observation} = true := by decide +kernel\n")
-        if target == "hex":
-            src = ("import IlkLean.Wasm\n" + f"def hexBytes : IlkLean.Wasm.Bytes := {list(code)}\n"
-                   + (HERE / "Hex.lean").read_text().split("theorem hexBoundary")[0]
-                   + f"theorem changed : {observation} = true := by decide +kernel\n")
+        src = "import IlkLean.Wasm\n"
+        if target == "quote":
+            src += ("import IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
+                    + f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
+                    + "namespace Lit\nabbrev Word := BitVec 32\nend Lit\n")
+            definitions = quoting.split("theorem empty")[0]
+        else:
+            file = {"textrow": "Text.lean", "hex": "Hex.lean"}[target]
+            definitions = (HERE / file).read_text().split(f"theorem {name}")[0]
+        src += f"def {target}Bytes : IlkLean.Wasm.Bytes := {list(code)}\n" + definitions
+        src += f"theorem changed : {observation} = true := by decide +kernel\n"
         line = src.count("\n") + 1
         src += witness + "\nend Quote\n"
         findings = subset_gate.check_source(src, "pkg", subset)
@@ -515,6 +559,7 @@ def main():
     count, count_control = wrong_count(module)
     arrays = array_cases(module)
     strings = string_cases(module)
+    text_arrays = text_array_cases(module)
     subset = subset_gate.load_subset()
     findings = subset_gate.check_files(driver.lib_files(), "lib", subset)
     if findings:
@@ -603,8 +648,10 @@ def main():
                            "internal valid WTF-8 quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
                            "and confined stores; internal textrow through return equals draft Flight.isTextRow "
-                           "for readable valid WTF-8 below 2^31 bytes; pass-zero dispatch and post-hex comma/payload "
-                           "copy; finite exported string/key stream witnesses; "
+                           "for readable valid WTF-8 below 2^31 bytes; positive i32 hex; pass-zero PC 36-80 "
+                           "text row against textRowsGo and pass-one PC 253-348 reference against scalar "
+                           "(from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; "
+                           "finite exported string/key/text-array stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
@@ -612,6 +659,7 @@ def main():
                 "audit": audit,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,
+               "text_array_cases": text_arrays,
                "array_node_cases": arrays,
                "array_mutant": count_control,
                "resume_mutant": cursor_control,

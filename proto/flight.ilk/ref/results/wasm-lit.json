@@ -8,7 +8,7 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "fa4f1ca2716de14f7b14af5482ea51b4af5d247cc97906b1adf542c7157018ca",
+    "proto/flight.ilk/ref/wasm/prove.py": "ed03490c0d8162ecd2cfd8d8887a64c5dc32c24eaef0fe6c88f0b83622ecfd6b",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "2bb7eb6feaadcc17242242767ee735a4cfaf06e5d80c57f392bd35a293ca1f89",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
@@ -33,7 +33,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; depth-zero valid non-text WTF-8 from fetched string through return to next; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; internal textrow through return equals draft Flight.isTextRow for readable valid WTF-8 below 2^31 bytes; pass-zero dispatch and post-hex comma/payload copy; finite exported string/key stream witnesses; no general encoder proof",
+  "scope": "fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; depth-zero valid non-text WTF-8 from fetched string through return to next; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; internal textrow through return equals draft Flight.isTextRow for readable valid WTF-8 below 2^31 bytes; positive i32 hex; pass-zero PC 36-80 text row against textRowsGo and pass-one PC 253-348 reference against scalar (from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; finite exported string/key/text-array stream witnesses; no general encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -3605,6 +3605,59 @@
         ]
       ]
     }
+  },
+  "text_array_cases": {
+    "columns": [
+      "strings",
+      "bytes_each",
+      "chunk",
+      "pieces",
+      "bytes_out"
+    ],
+    "rows": [
+      [
+        256,
+        4095,
+        1,
+        513,
+        1051880
+      ],
+      [
+        256,
+        4095,
+        65536,
+        17,
+        1051880
+      ],
+      [
+        256,
+        4095,
+        4294967295,
+        1,
+        1051880
+      ],
+      [
+        256,
+        4096,
+        1,
+        513,
+        1052392
+      ],
+      [
+        256,
+        4096,
+        65536,
+        17,
+        1052392
+      ],
+      [
+        256,
+        4096,
+        4294967295,
+        1,
+        1052392
+      ]
+    ]
   },
   "array_node_cases": [
     [
