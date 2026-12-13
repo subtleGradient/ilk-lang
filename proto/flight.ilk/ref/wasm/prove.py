@@ -1078,6 +1078,7 @@ def inputs(module):
              HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean", HERE / "Number.lean",
              HERE / "Steps.lean", HERE / "Product.lean", HERE / "Digits.lean", HERE / "NumberNode.lean",
              HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
+             HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1162,7 +1163,8 @@ def main():
                     if data == module:
                         # Exhaust the exponent domain once, on the checked table.
                         numbers += "\n".join((HERE / name).read_text() for name in
-                                             ("Scale.lean", "Bounds.lean", "Grid.lean", "Select.lean"))
+                                             ("Scale.lean", "Bounds.lean", "Grid.lean", "Select.lean",
+                                              "WindowLaw.lean", "Decision.lean", "Shortest.lean"))
                     src += quote_base + numbers + quoting
                     audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
                     audited += quote_names
@@ -1261,7 +1263,8 @@ def main():
                          "utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; "
                          "Schubfach unpack, scaling and all three products through PC 217 with initialized powers, "
                          "floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; "
-                         "PC 217 to 322 through both candidate branches and midpoint parity, no general shortest law yet; "
+                         "PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft "
+                         "Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; "
                          "Schubfach final output witnesses only; "
                          "no general finite-double or encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
