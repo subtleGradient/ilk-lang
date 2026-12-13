@@ -507,6 +507,11 @@ the gap cannot localize, leaving only finitely many to test.
 material to rest. Nonzero translation then fails even with a
 longitudinal mode. At zero translation the longitudinal spectrum
 still needs its own test.
+[Spectral review](AMT-ROTATION-SPECTRUM-REVIEW.md) and
+[return review](AMT-ROTATION-RETURN-REVIEW.md) confirm the
+two exclusions. [The full longitudinal reduction](AMT-ROTATION-LONGITUDINAL.md)
+leaves only finitely many subgap or threshold modes, with
+nontrivial spatial curl required at the highest frequency.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

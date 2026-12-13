@@ -557,6 +557,12 @@ rest and allow return up to a translation.
 translation for the full returning state. Check stationary
 longitudinal harmonics, including the spatial derivative couplings.
 
+[AT87 review](../proto/amtflow/AMT-ROTATION-SPECTRUM-REVIEW.md)
+and [AT88 review](../proto/amtflow/AMT-ROTATION-RETURN-REVIEW.md)
+confirm the periodic tests. [AT89](../proto/amtflow/AMT-ROTATION-LONGITUDINAL.md)
+reduces the longitudinal spectrum. Check a three-dimensional
+energetic failure test independent of polarization.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
