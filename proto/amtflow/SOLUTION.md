@@ -944,6 +944,10 @@ test static localization without a small total norm.
 exclusion over the stated domain. [Rigid drift](AMT-NULL-DRIFT.md)
 uses a directional dilation to test every sublight speed,
 including the acoustic threshold, at weak amplitude.
+[Drift review](AMT-NULL-DRIFT-REVIEW.md) verifies all
+speeds. [Differential clock motion](AMT-NULL-PUMP-CORE.md)
+constrains nonrigid subacoustic residence through a
+spatial L³ norm, without high derivative smallness.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
