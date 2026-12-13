@@ -53,3 +53,31 @@ From that directory, after clearance:
 OPENBLAS_NUM_THREADS=1 nice -n 10 ../amtflow-env/.venv/bin/python \
   amt_reserve_history.py ../cm-front3/random02
 ```
+
+## Archive comparison · 2026-12-13
+
+**None of the three brightness peaks selected the maximum slip floor.**
+In `iid` and `smooth` the conditional maximum shared the floor event.
+In `transverse` it shared the brightness event instead. The floor there
+was `8.064103742206501e-7`, below its maximum one saved frame earlier
+at a different site. These are comparisons of synthetic samples only.
+
+| Case | Maximum floor · step (x,y,z) | Conditional maximum · step (x,y,z) | Difference of maxima | Brightness maximum · step (x,y,z) |
+|---|---|---|---|---|
+| [iid](reserve.jsonl#L1) | 9.189605e-7 · 368 (12,19,3) | 9.380210e-7 · 368 (12,19,3) | 1.906049e-8 | 7.464968 · 672 (30,40,30) |
+| [smooth](reserve.jsonl#L2) | 8.128877e-7 · 656 (40,29,19) | 8.169913e-7 · 656 (40,29,19) | 4.103584e-9 | 8.149082 · 64 (16,46,39) |
+| [transverse](reserve.jsonl#L3) | 8.301396e-7 · 656 (40,29,19) | 9.531079e-7 · 672 (42,20,37) | 1.229683e-7 | 7.127070 · 672 (42,20,37) |
+
+The table rounds values. All three brightness values, steps and sites
+matched the [refined rows](random.jsonl#L25-L27) exactly. Each history
+had zero unattained floors. All input and arithmetic checks passed;
+no stop condition fired.
+
+Clearance followed controls `6650e32` (5/5) and `3dd8175` (70/70).
+The command above ran once on tosh in the specified SSH lane with a
+2 GiB address-space limit. The [reader](../../shatter/amt_reserve_history.py)
+and recording helpers matched `2548ddf`; [slip_floor](../../shatter/amt_reserve.py)
+matched Git blob `db3e92b590a6f6c10e68fadae4f3a7648aa65787`.
+[Unmodified stdout](reserve.jsonl) includes the three verified input
+SHA-256 hashes, ct and all measurements at each winner. Its SHA-256 is
+`5535e9c69adb08bad87bd41ef15e245244ba8a96e4aed1140bb6083b7a7f00fb`.
