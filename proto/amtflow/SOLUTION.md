@@ -546,6 +546,9 @@ derives the endpoint tail or forces zero. Taken together these
 calculations exclude smooth finite-energy whole-state periodic
 returns with AT88–89 bounds for this proposed law. They do not
 exclude a core that radiates into an exterior that never repeats.
+[A neutral temporal source](AMT-ROTATION-SOURCE.md) depending
+only on entropy density and one shape fails the longitudinal
+light test with the unchanged zero-field quadratic block.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
