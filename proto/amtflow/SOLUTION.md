@@ -225,6 +225,14 @@ review](AMT-MEMORY-CURVATURE-REVIEW.md) confirms that the recovered
 nonlinear memory need not be a displacement metric even after
 rescaling, for a controlled history that exceeds unit proper density
 somewhere.
+[A compact curl drive](AMT-MEMORY-ISOCHORIC.md) removes that
+density excess but still exceeds a separate ceiling on mean stress.
+[The central audit](AMT-MEMORY-CENTER-REVIEW.md) confirms the signed
+traction contrast for forced histories. [Moving-path replay](AMT-MEMORY-PATH.md)
+uses the same material-axis assumption as the spatial test. With
+bounded second spatial derivatives of velocity, continuous tensor
+values on a past light cone determine R1 stress with a sharp
+sixth-root error bound in the tested class.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

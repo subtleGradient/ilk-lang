@@ -261,6 +261,12 @@ recovery with a material metric frame.
 a stationary center from a third spatial jet history under a material
 axis bridge. Test conditioning from the field itself along moving paths.
 
+[AT29 audit](../proto/amtflow/AMT-MEMORY-CENTER-REVIEW.md) and
+[density control](../proto/amtflow/AMT-MEMORY-ISOCHORIC.md) distinguish
+pressure ceilings. [AT31](../proto/amtflow/AMT-MEMORY-PATH.md)
+tests causal replay. Check if returned stress changes free motion
+when complete terminal tensor slices agree.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
