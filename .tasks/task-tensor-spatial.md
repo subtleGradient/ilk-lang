@@ -1,7 +1,7 @@
 ---
 id: task-tensor-spatial
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-random"]
 ---
 
@@ -24,7 +24,10 @@ Report convergence or its failure separately for each input. No inference of obj
 
 [Seed-41 peak dispersion audit](../proto/amtflow/report/cm-front3/PEAK-SPACE.md) and [reader](../proto/amtflow/shatter/amt_peak_space.py) `4f64a7d`.
 
-## Additional assignments beyond frozen acceptance
+## Verification and limits
 
-- `cm-peak-oracle` (tosh) → `amt_peak_oracle.py` in [shatter](../proto/amtflow/shatter/): independently reconstruct signed components at the archived site and time. Compare with the audit before any change of mode selection.
-- `cm-peak-space` (tosh) → `amt-peak-space.html` in [cm-front3](../proto/amtflow/report/cm-front3/): replay the matched event, label the reference and spacing, and verify displayed values against the audit. Keep the original site distinct from a newly selected maximum.
+- [Matched sparse series](../proto/amtflow/report/cm-front3/MATCHED.md) `943a3fd`: all eight smooth seeds passed on cake; at 384³ four individual frame maxima still disagreed. [Full GPU boxes](../proto/amtflow/report/cm-front3/GPU-SPACE.md) `a270a19`: second order through 256³, exact NumPy agreement at both 64³ checkpoints on tosh.
+- [Fourth-order comparison](../proto/amtflow/report/cm-front3/ORDER4.md) `29c1a76`: D4 passed. **Combined suite failed** on D2 coarse L2 order 1.7932 versus 1.8. Keep that exit and threshold; the work order requires recording convergence or failure.
+- [Independent signed sum and resolution budget](../proto/amtflow/report/cm-front3/PEAK-BUDGET.md) `52d89d3`, `bbdeaf8` confirmed the marked event. [Phone replay and receipt](../proto/amtflow/report/cm-front3/PEAK-SPACE.md#replay-receipt) `c7fae05`: 7.127× recorded vs 3.152× limit. Tested 390 and 1200 px; served SHA-256 matched.
+
+The [finite-step GPU comparison](task-tensor-transit.md) must test its own errors. No physical conclusion or interpolation uniqueness follows.

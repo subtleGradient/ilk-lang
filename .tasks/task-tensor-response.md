@@ -1,7 +1,7 @@
 ---
 id: task-tensor-response
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-wave-load"]
 ---
 
@@ -39,3 +39,11 @@ Additional notes in [sources](../proto/amtflow/sources/), using the same tensor-
 - `curvature-bridge` → `TENSOR-CURVATURE-BRIDGE.md`: compare the [conditional affine construction](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1774-L1798) after linearization with the [ordered double dual](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L371-L380) on the same perturbation.
 - `spatial-inc` → `TENSOR-SPATIAL-INC.md`: test which parts of the spacetime contraction agree with [spatial compatibility of symmetric strain](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L715-L726); track the half factor and time derivatives.
 - `free-diagonals` → `TENSOR-FREE-DIAGONALS.md`: test reciprocal diagonals against the [source-free full wave equation](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L819-L843). Check its stress premise separately from [weak transverse closure](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873).
+
+## Disposition
+
+The [symbol](task-tensor-symbol.md) shows closure annihilates the skew double dual, while [spatial compatibility](../proto/amtflow/sources/TENSOR-SPATIAL-INC.md) `251b409` is a different condition. [First spatial data](../proto/amtflow/sources/TENSOR-JET-ADMISSION.md) `b2a4fe3` can be prolonged without fixing a rate. [Envelope continuity](../proto/amtflow/sources/TENSOR-CONTINUITY.md) `1c69372` does not follow from temporal stress balance on this jet.
+
+On tosh, the [affine checks](../proto/amtflow/shatter/amt_affine_check.py) `b498f5d` passed all three methods: four lift/closure choices, oblique errors within `1e−14`, independent residuals within `1e−13` and singular rejection. This does not choose between the [curvature completions](../proto/amtflow/sources/TENSOR-CURVATURE-BRIDGE.md) `ec493dc`. [Eight exact mixed checks](../proto/amtflow/report/cm-front3/QUADRATIC.md) `8e07f74` confirmed the corrected crossing coefficient and retained the original factor-of-two miss.
+
+The [finite slab](../proto/amtflow/sources/TENSOR-MIXED-SLAB.md) `0dbe9c0` and [independent audit](../proto/amtflow/sources/TENSOR-MIXED-SLAB-CHECK.md) `7f91805` distinguish endpoint existence from stable forward prediction. [Free propagation](../proto/amtflow/sources/TENSOR-FREE-DIAGONALS.md) `635635b` alone need not preserve the slip inequality. This completes the requested necessary tests. Continue with [overlap and nonlinear corrections](task-tensor-overlap.md).

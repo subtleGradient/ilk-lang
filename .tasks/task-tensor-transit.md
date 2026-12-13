@@ -1,0 +1,20 @@
+---
+id: task-tensor-transit
+level: low
+status: in-progress
+blocked_by: ["task-tensor-spatial"]
+---
+
+# Can the resident stepper resolve the seed-41 transit?
+
+[Tensor guide](../proto/amtflow/sources/wiki/tensor.md) · [Batch rules](task-shatter-accelerator.md#active-tensor-diagnostics)
+
+[PP §13.1](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873) combines raised skew divergence and lower closure in weak defect-free vacuum. [Raising](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L701) reverses mixed signs only. Compare all six signed entries, not just wave speed or the brightest pixel. Preserve the initial stationary mismatch as a numerical control.
+
+Use only the [pinned frame zero](../proto/amtflow/report/cm-front3/PEAK-SPACE.md#receipt) with the same split of Nyquist aliases. The [spatial budget](../proto/amtflow/report/cm-front3/PEAK-BUDGET.md) is exact in time. For the actual split, freeze D4 at 144³ and D6 at 96³, period 48, Δct=.05, 960 steps, every 16th step including zero. Compare on the common 48³ nodes. Require worst relative six-entry L2 and relative concentration error at `(42,20,37)` at `ct=33.6` both below 1% versus the chosen Fourier limit. Separate space, time and combined errors. Preserve every miss; no realignment or retuning.
+
+Outputs in [reports](../proto/amtflow/report/cm-front3/) and [shatter](../proto/amtflow/shatter/):
+
+- `cm-peak-split` (tosh CPU): predict both split results in the sparse basis; verify one step and report discrepancies.
+- `cm-order6` (cake CPU) and `cm-gpu-space` (tosh GPU): check signed reference derivatives, stability, reversal, parity and throughput. Require a verified kernel before its full transit.
+- `cm-peak-gpu` (tosh GPU): measure resident D4 first, then D6 when cleared; compare all 61 samples and the marked event with the independent calculation. Record memory and timing boundaries separately. No physical admission.

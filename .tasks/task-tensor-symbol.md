@@ -1,7 +1,7 @@
 ---
 id: task-tensor-symbol
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-edge", "task-tensor-step"]
 ---
 
@@ -18,6 +18,6 @@ blocked_by: ["task-tensor-edge", "task-tensor-step"]
 
 [Conditional kernels](../proto/amtflow/sources/TENSOR-SYMBOL.md) `cdbaba2` · [loaded-rest ranks and cancellation modes](../proto/amtflow/report/cm-front3/SYMBOL.md) `6d41134`.
 
-## Additional assignment beyond frozen acceptance
+## Endpoint verification
 
-`cm-symbol` (cake) → flat endpoint supplement in [SYMBOL](../proto/amtflow/report/cm-front3/SYMBOL.md). Recompute admissible perturbations and kernels at exact flat rest and compare with the loaded limit. Identify any rank change caused by the representation rather than the operator.
+On cake, [the signed oblique and flat checks](../proto/amtflow/report/cm-front3/SYMBOL.md#signed-oblique-and-fixed-ambient-follow-up) `69a4cdd` matched all 12 additional ranks and repeated the 120 loaded checks. Reversing just the spatial skew sign failed; swapping the static mixed pair gave `D⁰=−98`. The fixed-ambient flat tangent loses the scalar and three frame columns. Its two propagating polarizations survive, but the loaded time-varying mean does not. A centered Nyquist zero is a sampling artifact. This closes the operator comparison only.
