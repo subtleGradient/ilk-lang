@@ -136,6 +136,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [A train of widely separated sound pulses](AST-CUBIC-TRAIN.md) defeats a uniform bound on that integral. Each pulse focuses at a different time, so the spatial maximum visits many independent regions. The initial disturbance energy and first gradients can tend to zero. This is a family with growing support, not a singularity or evidence of damage to one core.
 
+[Independent review](AST-CUBIC-TRAIN-REVIEW.md) confirmed the fixed-interval construction. Bounded initial support also suffices on shrinking time intervals. The bounded-support version does not prove smooth continuation through later overlap on a common fixed interval.
+
 [A spatial overlap test](AST-CUBIC-OVERLAP.md) tolerates this train. It bounds momentum exchange where compression and scalar gradients actually coincide instead of integrating the largest density slope anywhere. Small local L⁶ density gradients and bounded local L⁶ field gradients suffice with the other stated material controls. This trades one continuation assumption for another; scalar energy alone does not bound those gradients.
 
 [The clock comparison](AST-FREQUENCY.md) leaves one conditional interpretation of the proposed frequency increase. A carrier with spatially uniform rest phase oscillates γ times faster at a fixed lab detector after a boost. The moving center completes only `1/γ` as many cycles per lab second. The first rate can track energy without spinning anything up. The rest energy–frequency relation is an input.
