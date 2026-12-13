@@ -1189,6 +1189,7 @@ def inputs(module):
              HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean", HERE / "Trim.lean",
              HERE / "Tables.lean", HERE / "Pieces.lean", HERE / "Fixed.lean", HERE / "Scientific.lean", HERE / "Layout.lean",
              HERE / "Access.lean", HERE / "Whole.lean", HERE / "Regions.lean", HERE / "Passage.lean", HERE / "Exports.lean",
+             HERE / "Flow.lean", HERE / "Traversal.lean",
              HERE / "RegionFrame.lean", HERE / "RegionControl.lean", HERE / "RegionGrowth.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1286,6 +1287,7 @@ def main():
                     if data == module:
                         tail += checked_module(data) + (HERE / "Access.lean").read_text() + (HERE / "Whole.lean").read_text()
                         tail += (HERE / "Regions.lean").read_text() + (HERE / "Exports.lean").read_text()
+                        tail += (HERE / "Flow.lean").read_text() + (HERE / "Traversal.lean").read_text()
                         tail += (HERE / "RegionFrame.lean").read_text()
                         tail += body_defs({"shiftedNum": number_bodies(shifted)["num"]}) + checked_module(shifted, shifted=True)
                         tail += (HERE / "RegionControl.lean").read_text()

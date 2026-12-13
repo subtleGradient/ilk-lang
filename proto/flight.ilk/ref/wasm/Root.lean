@@ -263,10 +263,12 @@ theorem preserveUpload (a : Row) (mem out : Mem) (p n : Nat) (upload : holds mem
 
 -- PC 94 reserves the model prefix. Only the single-root caller below
 -- relies on enough cached room after its one possible text row.
-theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
+theorem switchRoute (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
     (dom : Domain l) (reset : modelId l = 0) (fit : pos.toNat+18 ≤ 2^32) :
     ∃ fuel, Steps encoder fuel (scanCursor l mem saved id pos (total l) t 9)
-      (again (resizeTo l (pos.toNat+18)) (writeBytes mem pos.toNat 2 14896) saved 0 (pos+2) 0 t) [⟨pos.toNat,2⟩] :=
+      (again (resizeTo l (pos.toNat+18)) (writeBytes mem pos.toNat 2 14896) saved 0 (pos+2) 0 t) [⟨pos.toNat,2⟩] ∧
+      ∀ a len, alignedBase a ≤ pos.toNat → pos.toNat+2 ≤ alignedBase a+len →
+        PermPrefix encoder a len fuel (scanCursor l mem saved id pos (total l) t 9) :=
   let v := resizeTo l (pos.toNat+18)
   let post := textWorld v mem saved 0 id 0
   let s := textWorld l mem saved 0 id 0
@@ -276,27 +278,27 @@ theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
   by
     have max := dom.2.1
     have valid := dom.2.2.2.2.1
-    have a1 : Steps M 3 (scanCursor l mem saved id pos (total l) t 9)
+    have a1 : Clean M 3 (scanCursor l mem saved id pos (total l) t 9)
         (scanCursor l mem saved id pos (total l) t 12 [.i32 (boolI32 (decide ((total l).toNat ≥ (total l).toNat)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
       refine fun f log => ?_
       refine rfl
     simp only [decide_eq_true (Nat.le_refl (total l).toNat)] at a1
-    have a2 : Steps M 15 (scanCursor l mem saved id pos (total l) t 12 [.i32 1])
+    have a2 : Clean M 15 (scanCursor l mem saved id pos (total l) t 12 [.i32 1])
         (ensuring (env s (cap l) 0) fr pos 2 11 0
           [.i32 (boolI32 (irel .leU (wanted pos 2) ((cap l).setWidth 64)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
       refine fun f log => ?_
       refine rfl
-    have plan := (ensurePlan rest unused s fr pos (cap l) 0 2 max valid fit).1
+    have plan := (ensureRoute rest unused s fr pos (cap l) 0 2 max valid fit).1
     have goal : pos.toNat+(2 : Wide).toNat+16 = pos.toNat+18 := rfl
     have eq := (streamAfter l mem saved 0 id 0 (pos.toNat+18)).1
     simp only [resizeEq l _ valid] at eq
     simp only [goal,s,eq] at plan
     have space : pos.toNat+18 ≤ v.1*65536 := (resizeBounds l _ dom fit).2.1
-    have a3 : Steps M 2 { post with frames := [fr] }
+    have a3 : Clean M 2 { post with frames := [fr] }
         (atPC post pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) := by
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
       refine fun f log => ?_
       refine rfl
     have store : step M (atPC post pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) =
@@ -304,15 +306,27 @@ theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
           (atPC { post with mem := out } pos (total l) t 100 [⟨111,0,0⟩]) [⟨pos.toNat,2⟩]
         else .trap "out of bounds store" := rfl
     have safe : inBounds post pos.toNat 2 = true := decide_eq_true (by omega : pos.toNat+2 ≤ v.1*65536)
-    have switch : Steps M 17 (atPC { post with mem := out } pos (total l) t 100 [⟨111,0,0⟩])
+    have switch : Clean M 17 (atPC { post with mem := out } pos (total l) t 100 [⟨111,0,0⟩])
         (again v out saved 0 (pos+2) 0 t) := by
       simp only [again,world,show modelId v = 0 from reset]
-      refine quiet _ _ _ _ ?_
+      refine cleanQuiet _ _ _ _ (fun _ _ => rfl) ?_
       refine fun f log => ?_
       refine rfl
-    have path := chain (chain (chain a1 a2) plan) (chain a3 (chain (single (Eq.trans store (ite_eq_left safe))) switch))
+    have front := cleanChain (cleanChain (cleanChain a1 a2) plan) a3
+    have write := single (Eq.trans store (ite_eq_left safe))
     simp only [encoder,Resume.binding]
-    refine ⟨_,path⟩
+    refine ⟨_,chain front.1 (chain write switch.1),fun a len lo hi => ?_⟩
+    have allowed : (frameBytes pos.toNat 2 || inside (alignedBase a) (alignedBase a+len) pos.toNat 2) = true := by
+      simp only [inside,decide_eq_true (And.intro lo hi),Bool.or_true]
+    refine (joinRoute (a := a) (len := len) ⟨front.1,front.2 a len⟩
+      (joinRoute ⟨write,clearPrefix (n := 1) allowed⟩ ⟨switch.1,switch.2 a len⟩)).2
+
+theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
+    (dom : Domain l) (reset : modelId l = 0) (fit : pos.toNat+18 ≤ 2^32) :
+    ∃ fuel, Steps encoder fuel (scanCursor l mem saved id pos (total l) t 9)
+      (again (resizeTo l (pos.toNat+18)) (writeBytes mem pos.toNat 2 14896) saved 0 (pos+2) 0 t) [⟨pos.toNat,2⟩] := by
+  have ⟨fuel,path,_⟩ := switchRoute l mem saved id pos t dom reset fit
+  refine ⟨fuel,path⟩
 
 theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre : Row)
     (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
