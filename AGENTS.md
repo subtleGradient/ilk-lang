@@ -13,7 +13,37 @@ Presume an apparent failure is our misreading. Search the full
 source family before drawing conclusions. Do not restart the hourly
 fallback, launch physics or send upstream follow-ups on an old order.
 
-For AMT or continuum work, start with the [project story](proto/amtflow/STORY.md), [living solution](proto/amtflow/SOLUTION.md) and [task graph](.tasks/task-shatter.md). Keep the story current when the objective, assumptions or direction change. Update the living solution when evidence changes what we can claim; link the detailed record.
+### Restate Binyamin’s argument before building on it
+
+For **every individual task** involving Binyamin’s work, every agent
+and subagent starts with its own brief, visible restatement. This applies
+to reading, planning, implementation and review, including resumed work.
+Read the relevant original passages first. Use the [source map](proto/amtflow/sources/README.md)
+to find them. Binyamin’s texts and direct clarifications are the authority
+on what he means; our summaries, models and prior verdicts are not.
+
+1. **Explain in your own words.** What does he start with? Under what
+   conditions? What happens, why, and what does he conclude? State the
+   distinction that matters for this task and where our interpretation
+   begins. Link the exact passage, including its premises.
+2. **Check against the original.** Could a reader recover his argument
+   without silently changing the object, frame, scale, notation or causal
+   order? Name a concrete way we could misread it and how the source
+   resolves it. A quotation, formula list or inherited summary cannot pass.
+3. **If you cannot do this, keep reading.** Record the precise uncertainty.
+   Follow definitions, examples, proofs, other editions, Lean hypotheses
+   and direct clarifications. Exhaust the relevant sources and log where
+   you looked before calling anything missing. Leave unresolved points
+   open; do not fill them with our own mechanism.
+
+Put the restatement first in the task’s evidence or opening update, before
+dependent work. Repeat when the premise changes. When delegating, include
+this rule and source pointers; each worker must produce its own account.
+The parent checks it against the original before using the result. Correct
+drift at the premise and revisit dependent work. This rule survives the
+source hold; satisfying it neither lifts the hold nor verifies a physical claim.
+
+For project history consult the [project story](proto/amtflow/STORY.md), [living solution](proto/amtflow/SOLUTION.md) and [task graph](.tasks/task-shatter.md). Keep the story current when the objective, assumptions or direction change. Update the living solution when evidence changes what we can claim; link the detailed record.
 
 ## Git workflow
 

@@ -7,6 +7,12 @@ blocked_by: ["task-source-inventory", "task-source-cavitation", "task-source-mas
 
 # Understand Binyamin's theory before resuming any earlier project
 
+**First step for every task, including delegated readings:** follow the
+[repository restatement rule](../AGENTS.md#restate-binyamins-argument-before-building-on-it).
+Use this prompt if helpful: “What has Binyamin already explained here?
+What had to be true first? Which step would we skip if we started from
+our previous answer?” Include a direct source link and check the answer.
+
 **Controlling order · 2026-12-13.** Tom paused prior work. The hourly
 research trigger is paused too. Read the [source map](../proto/amtflow/sources/README.md).
 The work now is to explain what the author means, in his own sequence.

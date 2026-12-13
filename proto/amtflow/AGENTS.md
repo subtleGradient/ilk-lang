@@ -5,6 +5,10 @@ before any prior work order. No new model, derivation, test, audit of
 our physics, simulation, publication or automated restart. Treat
 discrepancies first as a missed definition or regime in our reading.
 
+Each agent and subagent must [restate the relevant argument](../../AGENTS.md#restate-binyamins-argument-before-building-on-it)
+in its own words at the start of each task. Check the original before
+relying on the reading companions or any earlier result.
+
 Before proposing or running any physics, apply [relativistic admission](../../.tasks/task-shatter-relativity.md). Start with the [source distinctions](RELATIVITY.md). No incompressible bulk default, instantaneous pressure projection as physical evolution, or passive tensor diagnostic presented as feedback. Map each required source effect to its evolution term, conserved exchange and falsifier; mark gaps before launch. Stop incompatible work. The old unattended campaign remains retired.
 
 When a continuum result changes a prediction, constraint or surviving hypothesis, update the relevant passage in the [living solution](SOLUTION.md) with its scope and a relative link to the detailed evidence. Keep synthetic noise, instrument checks and physical results distinct. Preserve earlier frozen tests and receipts.

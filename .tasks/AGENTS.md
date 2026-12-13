@@ -5,6 +5,11 @@ for Binyamin-related projects. Earlier `done` is historical evidence,
 not source clearance. The [restart gate](task-source-release.md) takes
 precedence over any old “resume”, “next”, or autonomous instructions.
 
+Every Binyamin-related work order begins with the agent’s own
+[source restatement](../AGENTS.md#restate-binyamins-argument-before-building-on-it).
+Require it separately from each subagent. If the explanation cannot be
+checked against the original, only the reading question is ready.
+
 Tom, 2026-12-12: for **every physical claim** require explicit relativistic treatment or a derived controlled limit with a quantitative error bound for the observable. Stop incompatible runs and reblock claims; `stale` orders cannot be resumed. [Continuum admission](task-shatter-relativity.md) and [nuclear assessment](task-nuclear-relativity.md) apply across task families, including replay, comparisons and reports. Historical `done` records establish only their stated scope. Source audits, mathematical falsifiers, nonphysical tools and synthetic controls do not authorize a physical claim.
 
 This `.tasks/` belongs to the repository root. The scope's `.ok/` and optional
