@@ -24,7 +24,7 @@
     "proto/flight.ilk/ref/wasm/Text.lean": "823350a3bdd446a116cbbe1f26fc59012f9652f4d2db2cc245a7791993b0958a",
     "proto/flight.ilk/ref/wasm/Classify.lean": "5a1a98cd666b7dd6f3a5a0901bfeba20a0138b7b934f8fb87751c12b15db41a0",
     "proto/flight.ilk/ref/wasm/Row.lean": "2b5048ca8b82eb9e8080c94a5e607832880814d4d9ec2ae62c4f2adbe79011b7",
-    "proto/flight.ilk/ref/wasm/Hex.lean": "791dc72b2bf76506b8da3a0ebac1b3b74a068c99a6fb3a359ce4839da6099fbc",
+    "proto/flight.ilk/ref/wasm/Hex.lean": "6fcb65a6889b050e50f073d2e8710cd63560165c03bb1e25584cae478843b62c",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -375,7 +375,14 @@
     "'Quote.logStep' depends on axioms: [propext, Quot.sound]",
     "'Quote.hexSize' depends on axioms: [propext, Quot.sound]",
     "'Quote.widthLaw' depends on axioms: [propext, Quot.sound]",
-    "'Quote.nibbleLaw' depends on axioms: [propext, Quot.sound]"
+    "'Quote.nibbleLaw' depends on axioms: [propext, Quot.sound]",
+    "'Quote.combine' depends on axioms: [propext, Quot.sound]",
+    "'Quote.reverseJoin' depends on axioms: [propext, Quot.sound]",
+    "'Quote.keepDigits' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexIteration' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexBranch' depends on axioms: [propext, Quot.sound]",
+    "'Quote.hexRun' depends on axioms: [propext, Quot.sound]",
+    "'Quote.formatHex' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {
