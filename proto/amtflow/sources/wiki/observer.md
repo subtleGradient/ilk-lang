@@ -14,4 +14,10 @@ For a change of frame, use [PP §10](../../../../repos/asymmetric-tensor/Asymmet
 
 **Which longitudinal speed?** [CM 152–166](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L152-L166) uses `c² = K_bulk/ρ_τ` for the bulk speed. [Nuclear Geometry 405–410](../../../../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L405-L410) uses `c² = (K_bulk + 4μ_s/3)/ρ_τ` for the P-wave. Keep each passage’s Poisson ratio with its definition. See [intact waves](../FRONT-WAVE.md).
 
+## Preparing a moving projectile
+
+In [May §145, p. 181](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=181), the transverse round trip sets the translating cavity’s clock. Matching the longitudinal round trip to it preserves resonance and gives [longitudinal length `L₀/γ`, p. 182](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=182). See [§§106 and 145 together](../PAIR-091-146.md).
+
+For pressure-dependent measurements, [condensed 1320–1331](../../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1320-L1331) uses coordinate transit `dr = α_s² c dt_bg`, proper ruler `dr/α_s` and tick `α_s dt_bg`. [CM 1149–1163](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1149-L1163) instead follows a local speed `α_s c` across an expanded ruler with clock frequency `α_s² Ω₀`. Both obtain `c_obs = c`. Keep each quotient intact; neither alone describes how to accelerate a [recovered projectile](accelerator.md).
+
 Next: [which pressure reserve?](tensor.md) · [why fronts bend inward](attraction.md) · [wall motion](wall.md)
