@@ -10,6 +10,13 @@ The [overnight 3D runs](COMPRESSIBILITY-RETRO.md) tested projected incompressibl
 
 ## 1. What we can predict today
 
+[Can scale strain start rotation?](AMT-FIRST-TURN.md) In a fixed
+inertial rest frame with exact transverse slip and PP induction,
+no smooth isotropic reflection-symmetric local law using only scale
+and its first spatial gradient can start the skew sector. This
+includes oblique scalar collisions. A moving tensor frame changes
+the inputs; resolving stress on an inclined plane alone does not.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
