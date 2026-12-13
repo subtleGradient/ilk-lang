@@ -145,18 +145,28 @@ nested theorem remains open.
 ### Symbolic traversal and remaining node rules
 
 [Quote.bySegments](../../ref/wasm/Traversal.lean) proves the same `Regional`
-conclusion without a replay, fuel ceiling or piece list **if two local
-rules hold**. Both rules quantify over node positions, layouts, buffers
-and machine states satisfying the traversal invariants. Neither has been
-discharged for the whole domain.
+conclusion without a replay, fuel ceiling or piece list **if `DispatchRule`
+holds**. This remaining rule starts at model PC 188, after reservation
+and separator handling, and ends at `nextHead`. It must cover keys,
+values, pushes and closing frames, including calls to the quote and
+number formatters. It quantifies over states satisfying the post-separator
+buffer, stack and space invariants.
 
-- `StringRule`: from scan PC 36 to PC 80, classify a string of at least
-  1024 bytes and, for a text row, emit its header and copy the heap bytes.
-  `shortScan` proves the earlier return below 1024 bytes. When `M < 1024`,
-  `shortStrings` discharges this entire premise.
-- `DispatchRule`: from model PC 154 after reservation to `nextHead`,
-  handle separators, keys, values, pushes and closing frames. This includes
-  the calls to the quote and number formatters.
+**Scan PC 36 to PC 80.** `longStrings` proves `StringRule` for arbitrary
+valid long slices. Together with `shortScan` and the non-string path,
+this discharges `firstPass`. The [classifier](../../ref/wasm/Classify.lean)
+proves that every 16-byte SIMD load, scalar probe and `0xed` lookahead
+fits the input slice, even when the lookahead crosses a block boundary.
+The slice lies in the heap by [slice](../../ref/wasm/Root.lean) and the
+node's offset and length bounds. Non-text rows skip emission.
+
+For text rows, [emitRow](../../ref/wasm/Emit.lean) covers reservation,
+growth, the ID, `:T`, byte length, comma and payload. Both reverse
+[hex loops](../../ref/wasm/Hex.lean) read `[256,272)` and write within
+their own digit spans. [rowCopy](../../ref/wasm/Row.lean) checks both
+the heap source and the output destination of `memory.copy`. The
+`Trip` proofs compose these permissions; [stringBody](../../ref/wasm/Mixed.lean)
+ties the resulting end position to the accumulated row bytes.
 
 The [segment calculus](../../ref/wasm/Passage.lean) pairs `Steps` with a
 permission proof at every shorter `runGo` prefix for **any** incoming
@@ -170,9 +180,12 @@ start (three four-byte reads at 65536, 65540 and 65544), successful `out`
 and terminal zero. For node `i`, `nodeRange` uses the layout and count to
 bound the first 12 bytes at `p = 65552 + 16*i` below the heap. Both passes
 read `[p,p+1)`; scan strings read `[p+4,p+8)` and `[p+8,p+12)`, and the
-model reads `[p+4,p+8)` before reserving space. The non-string and short
-string scan paths are complete. The two inductions also cover the switch's `0:` store,
-the final newline, chunk tests and resumptions.
+model reads `[p+4,p+8)` before reserving space. At model PCs 154–187,
+[separateNode](../../ref/wasm/Nested.lean) derives the active frame's
+kind and first-item byte permissions at offsets 4 and 5. It covers
+skipping the separator, clearing the flag, or writing a comma within
+the returned piece. The two inductions also cover the switch's `0:`
+store, the final newline, chunk tests and resumptions.
 
 [Leg and Flow](../../ref/wasm/Flow.lean) connect each local bound to the
 eventual return. A leg proves permissions for every length at least as
