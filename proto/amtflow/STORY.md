@@ -105,6 +105,10 @@ For two prepared profiles the [momentum flux at the midpoint](AST-CUBIC-PAIR.md)
 
 [Charge sharing](AST-CUBIC-SPECIES.md) changes the interpretation of the positive control. The proposed sector admits a continuous range of minimizing masses. At the lower edge an actual localized cycle ties the cost of spreading. A trial that transfers charge between equal copies lowers their combined energy. We need an independent dynamical reason for reproducible masses; minimizing the energy of the pair at fixed total charge does not supply it.
 
+## The free-radiation test is not a survival cutoff · 2026-12-12
+
+The [threshold audit](AST-CUBIC-SPECIES-REVIEW.md) identified a gradient-energy barrier. Following that barrier [below the binding edge](AST-CUBIC-SUBEDGE.md) gives stable localized scalar sets even where spreading costs less. This changes how to interpret a failed energy comparison: it can disprove strict binding without disproving persistence. Whether mechanical exchange preserves that barrier is a separate question.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

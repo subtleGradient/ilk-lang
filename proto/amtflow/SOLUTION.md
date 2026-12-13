@@ -172,6 +172,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [Independent onset review](AST-CUBIC-SPECIES-REVIEW.md) confirms the edge and proves orbital stability of its localized minimizing set on the scalar branch. A barrier in gradient energy separates that set from equally cheap spreading sequences.
 
+[Stable localized sets also exist just below the binding edge](AST-CUBIC-SUBEDGE.md) on the isolated scalar branch. Their rest energy is higher than free radiation at the same charge, but nearby states cannot cross the gradient-energy barrier. The free-radiation comparison cannot serve as a necessary survival test. The lower endpoint of stability is unknown.
+
 [Unequal cycles exchange charge reversibly at leading order](AST-CUBIC-BEAT.md). Starting in phase, charge and energy first cross the midpoint toward the larger cycle. Opposite phase reverses the flow. Over a full beat the leading transfer cancels, and moving the dividing plane changes its amplitude. This does not show net growth of the larger core.
 
 [A direct core test](AST-CUBIC-ABSORB.md) finds zero leading retained energy or charge at the larger core throughout a fixed beat when separation tends to infinity before the window grows. The smaller core's partial-beat coefficient depends on the window. Its full-beat cancellation is established when the faster tail exponent is at most three times the slower one.

@@ -77,6 +77,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CS3](../proto/amtflow/AST-CUBIC-ABSORB.md) excludes leading retained charge on the incident scale at the larger core in ordered limits. The smaller core's full-beat result requires `κ_R≤3κ_L`. Many-beat accumulation and actual mass selection remain open.
 
+[Onset review](../proto/amtflow/AST-CUBIC-SPECIES-REVIEW.md) proves scalar stability at the threshold. [CS4](../proto/amtflow/AST-CUBIC-SUBEDGE.md) extends local minimizing sets below it. Do not require `E<M|Q|` for survival. Challenge compactness and barrier retention under mechanical exchange.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
