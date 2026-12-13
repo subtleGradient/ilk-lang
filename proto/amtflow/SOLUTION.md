@@ -33,9 +33,11 @@ A [compact causal release bound](AMT-CONE-TRACE.md),
 trapping with the unmodified flat PP current. Even with unbounded
 frame boosts, the energy in any strictly sublight expanding ball must
 decay for a global compact causal release. With torsion included,
-[a separate calculation](AMT-RECOIL-PULSE.md) under review finds
-that four specific connection choices still fail a compact weak-wave
-test. It tests the leading coefficients, not a measured pulse lifetime.
+[a separate calculation](AMT-RECOIL-PULSE.md) finds that four specific
+connection choices still fail a compact weak-wave test. [Independent
+review](AMT-RECOIL-PULSE-REVIEW.md) sharpens the contradiction to six
+initial radii of light travel. It tests the leading coefficients, not
+a measured pulse lifetime or a purely second-order skew correction.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
