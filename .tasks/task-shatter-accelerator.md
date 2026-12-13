@@ -15,6 +15,8 @@ The [comoving load ledger](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetri
 
 For each owner: follow the [source restatement rule](AGENTS.md), starting with the [tensor guide](../proto/amtflow/sources/wiki/tensor.md) and cited originals. Record assumptions, independent checks, discrepancies and unresolved quantities in the assigned output. Only tensor samples carry state. Fixtures and archived comparisons are diagnostics; no physical launch. Freeze predictions before any comparison with reality.
 
+Each active order separates frozen acceptance from reviewed evidence and additional assignments. The five orders stay **in-progress** pending clearance. A reviewed derivation, test fixture or frozen comparison plan does not close its order.
+
 ## Encounter acceptance
 
 [Lecture 1](../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L169-L201) describes roll-up; [Lecture 7](../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1054) begins its scaling with an existing vortex. Connect them with [replayable histories](../proto/amtflow/ACCELERATOR.md). Close only when an independent reader can trace both incident objects to uniform rest and distinguish impact products from preparation artifacts. Species claims require [separate evidence](task-shatter-species.md).

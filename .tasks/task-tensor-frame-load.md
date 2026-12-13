@@ -15,3 +15,11 @@ blocked_by: ["task-front3-state", "task-tensor-wave-load"]
 - `cm-frame-precision` (tosh) → `FRAME-PRECISION.md` in [cm-front3](../proto/amtflow/report/cm-front3/): independently compare near-rest samples against higher precision or exact references; record loss of distinguishability and consequences for recovered loads.
 
 Separate mathematical ambiguity from rounding. Report unresolved cases without frame defaults, floors or assigned rotation cost.
+
+## Reviewed evidence
+
+[Common-frame precision audit](../proto/amtflow/report/cm-front3/FRAME-PRECISION.md) and [Decimal control](../proto/amtflow/shatter/amt_frame_precision.py) `28f6261`.
+
+## Additional assignment beyond frozen acceptance
+
+`cm-frame-precision` (tosh) → `FRAME-CHART.md` in [cm-front3](../proto/amtflow/report/cm-front3/). Compare an alternate tensor coordinate chart against the same independent near-rest references. Separate precision preserved at encoding from information already lost in rounded samples.

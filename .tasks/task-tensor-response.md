@@ -21,3 +21,21 @@ Given only manufactured tensor samples near unloaded rest and their supported sp
 - `cm-affine` (tosh) → `TENSOR-AFFINE-DOMAIN.md` plus `amt_affine.py` and `amt_affine_check.py` in [shatter](../proto/amtflow/shatter/). [PP §12](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1770-L1798) requires invertible symmetric strain for Levi-Civita and identifies contortion with half torsion only under the stated antisymmetry. From tensor samples and their first differences, test the implicit connection: the covariant gradient defining torsion itself uses the connection. State the raising convention, compare independent equation residuals and the flat limit, and flag singular or nonunique recovery.
 
 Each note must distinguish necessary conditions from a unique response and identify any missing information without adding state.
+
+## Reviewed evidence
+
+[Operator bridge](../proto/amtflow/sources/TENSOR-OPERATOR-BRIDGE.md) `ce1337e` · [first slip](../proto/amtflow/sources/TENSOR-FIRST-SLIP.md) `62cc058` · [rotation bound](../proto/amtflow/sources/TENSOR-ROTATION-BOUND.md) `f82502d` · [mixed order](../proto/amtflow/sources/TENSOR-MIXED-ORDER.md) `e32245d` · [second variation](../proto/amtflow/sources/TENSOR-SECOND-VARIATION.md) `eb4d729` · [conditional affine domain](../proto/amtflow/sources/TENSOR-AFFINE-DOMAIN.md) `146aed0`.
+
+## Additional assignments beyond frozen acceptance
+
+`cm-quad` (tosh) → `amt_mixed_quadratic_check.py` in [shatter](../proto/amtflow/shatter/): independently expand indexed quadratic terms and compare signs, traces and residuals with the mixed-order derivation.
+
+Additional notes in [sources](../proto/amtflow/sources/), using the same tensor-only fixtures:
+
+- `mixed-slab` → `TENSOR-MIXED-SLAB.md`: derive the mixed constraints across a finite spacetime slab, stating face data.
+- `mixed-slab-check` → `TENSOR-MIXED-SLAB-CHECK.md`: independently check boundary contributions and cancellations on a common fixture.
+- `continuity` → `TENSOR-CONTINUITY.md`: separate assumed continuity from consequences of conservation; test the rest limit.
+- `jet-admission` → `TENSOR-JET-ADMISSION.md`: check whether candidate local derivatives arise from admissible tensor families, including the flat endpoint.
+- `curvature-bridge` → `TENSOR-CURVATURE-BRIDGE.md`: compare the [conditional affine construction](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1774-L1798) after linearization with the [ordered double dual](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L371-L380) on the same perturbation.
+- `spatial-inc` → `TENSOR-SPATIAL-INC.md`: test which parts of the spacetime contraction agree with [spatial compatibility of symmetric strain](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L715-L726); track the half factor and time derivatives.
+- `free-diagonals` → `TENSOR-FREE-DIAGONALS.md`: test reciprocal diagonals against the [source-free full wave equation](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L819-L843). Check its stress premise separately from [weak transverse closure](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873).

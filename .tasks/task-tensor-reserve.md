@@ -15,3 +15,11 @@ blocked_by: ["task-tensor-wave-load", "task-tensor-random"]
 - `cm-reserve` (cake) → `amt_reserve.py` and implementation tests in [shatter](../proto/amtflow/shatter/): check the six-entry bound under boosts and near degeneracy; expose unresolved arithmetic.
 - `cm-oracle` (tosh) → `amt_reserve_oracle.py` in [shatter](../proto/amtflow/shatter/): construct independent exact cases and compare the implementation against them, including null versus zero.
 - `cm-reserve-history` (tosh) → `amt_reserve_history.py` in [shatter](../proto/amtflow/shatter/) and `RESERVE.md` in [reports](../proto/amtflow/report/cm-front3/). **Hold archive evaluation until implementation and oracle tests pass.** Record test receipts, input identity, coverage and bound statistics by preparation; preserve failures. A lower bound is not a recovered load.
+
+## Reviewed evidence
+
+[Observer-independent bound and null exception](../proto/amtflow/sources/TENSOR-RESERVE.md) `69d16f0` · [conditional rapidity bound](../proto/amtflow/sources/TENSOR-RESERVE-RAPIDITY.md) `5e866e9` · [exact synthetic witnesses](../proto/amtflow/shatter/amt_reserve_oracle.py) `169cc75` · [frozen comparison plan](../proto/amtflow/report/cm-front3/RESERVE.md) and [history reader](../proto/amtflow/shatter/amt_reserve_history.py) `2548ddf`. The plan is not an archive result.
+
+## Additional assignment beyond frozen acceptance
+
+`cm-loop-reserve` (cake) → `amt_loop_reserve.py` and `amt_loop_reserve_check.py` in [shatter](../proto/amtflow/shatter/). Compare signed spatial skew flux with the [rim reserve bound](../proto/amtflow/sources/TENSOR-ROTATION-BOUND.md) on enclosed fixtures. State frame and interpolation assumptions; distinguish a violated bound from inconclusive intervals.

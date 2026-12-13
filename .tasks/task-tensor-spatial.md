@@ -19,3 +19,12 @@ Outputs in [cm-front3](../proto/amtflow/report/cm-front3/), corresponding script
 - `cm-order4` (cake) → `ORDER4.md`: test a fourth-order spatial approximation on matched weak transverse samples. Compare signed errors and observed order against an independent wave reference and the centered baseline, isolating time error.
 
 Report convergence or its failure separately for each input. No inference of object persistence.
+
+## Reviewed evidence
+
+[Seed-41 peak dispersion audit](../proto/amtflow/report/cm-front3/PEAK-SPACE.md) and [reader](../proto/amtflow/shatter/amt_peak_space.py) `4f64a7d`.
+
+## Additional assignments beyond frozen acceptance
+
+- `cm-peak-oracle` (tosh) → `amt_peak_oracle.py` in [shatter](../proto/amtflow/shatter/): independently reconstruct signed components at the archived site and time. Compare with the audit before any change of mode selection.
+- `cm-peak-space` (tosh) → `amt-peak-space.html` in [cm-front3](../proto/amtflow/report/cm-front3/): replay the matched event, label the reference and spacing, and verify displayed values against the audit. Keep the original site distinct from a newly selected maximum.
