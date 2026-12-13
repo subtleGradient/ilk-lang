@@ -40,6 +40,11 @@ def symbol(q, k, v):
         a[i][j], a[j][i] = x, -x
         u[i][j] += x
         u[j][i] -= x
+    return operators(k, u, a)
+
+
+def operators(k, u, a):
+    """Act on lower ordered matrices, independently of the tangent chart."""
 
     def div(m):
         return [sum(k[i] * ETA[i] * ETA[j] * m[i][j] for i in I) for j in I]
@@ -107,6 +112,60 @@ def prediction(k, outputs):
     return result
 
 
+def flat_symbol(k, v):
+    """Fixed ambient, smooth zero-load rest: only six skew columns."""
+    a = [[0] * 4 for _ in I]
+    for (i, j), x in zip(PAIRS, v):
+        a[i][j], a[j][i] = x, -x
+    return operators(k, a, a)
+
+
+def signed_checks():
+    """Compare with TENSOR-SYMBOL.md, cdbaba2; use the first 24 rows only."""
+    s = (2, 3, 6)
+    zero = (0, 0, 0)
+    cases = [(7, s, 8, 4), (-7, s, 8, 4), (0, s, 9, 6),
+             (5, s, 10, 6), (1, zero, 7, 6), (0, zero, 0, 0)]
+
+    def loaded(k, v):
+        return symbol(F(1, 2), k, v)
+
+    for w, space, lr, fr in cases:
+        k = (-w, *space)
+        for op, n, target in ((loaded, 10, lr), (flat_symbol, 6, fr)):
+            rows = list(zip(*(op(k, e)[:24] for e in units(n))))
+            rank, basis = reduce_rows(rows, n)
+            if (rank != target or len(basis) != n - target
+                    or any(any(op(k, v)[:24]) for v in basis)):
+                raise ArithmeticError((k, n, rank, basis))
+            if abs(w) == 7:
+                b = tuple(F(x, w) for x in (-12, -18, 13))
+                e = (0,) * (n - 6) + (3, -2, 0)
+                if any(op(k, e + b)[:24]) or not any(op(k, e + tuple(-x for x in b))[:8]):
+                    raise ArithmeticError(("cone orientation", k, n))
+        print("signed", k, "loaded/flat ranks", lr, fr)
+
+    # m=e=s means lower H_0i=2s_i, H_i0=0. Transposition negates e only.
+    static = (0, *(-x for x in s))
+    k = (0, *s)
+    original = loaded(k, static + s + zero)[:24]
+    swapped = loaded(k, static + static[1:] + zero)[:24]
+    if any(original) or swapped != [-98] + [0] * 23:
+        raise ArithmeticError(("mixed order", original, swapped))
+    for m in units(3):
+        neg = tuple(-x for x in m)
+        if any(loaded((-1, *zero), (0, *neg, *neg, *zero))[:24]):
+            raise ArithmeticError(("spatial mean", m))
+
+    # A two-node period alternates; centered neighbors coincide even though
+    # the continuum covector in this direction is nonzero (scale irrelevant).
+    alternating = (1, -1, 1, -1)
+    centered = [alternating[(i+1) % 4] - alternating[i-1] for i in range(4)]
+    if any(centered) or not any(flat_symbol((0, 1, 0, 0), units(6)[0])[:24]):
+        raise ArithmeticError("centered versus continuum zero")
+    print("signed cones, swapped D^0=-98, mean, centered zero: pass")
+
+
 def main():
     print("rank/nullity: total, +spatial skew, +full skew")
     for name, k in CASES.items():
@@ -124,6 +183,7 @@ def main():
                         or any(any(symbol(q, k, v)[:end]) for v in basis + expected)):
                     raise ArithmeticError((name, q, extra, rank, basis, expected))
             print(name, q, *results)
+    signed_checks()
 
 
 if __name__ == "__main__":

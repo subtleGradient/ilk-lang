@@ -73,6 +73,49 @@ separate spatial skew divergence removes it. At zero all rows vanish.
 These cancellation modes are not evidence for physical longitudinal slip:
 the [transverse derivation][wave] also invokes solenoidal slip.
 
+## Signed oblique and fixed-ambient follow-up
+
+The [projector][chart] loses the boost columns at exact flat rest, as
+illustrated by the cubic [shear-free momentum][div]. With ambient reserve
+fixed, the [quadratic load partition](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L149-L156)
+also gives `δq=0` for smooth variations from zero velocity loads. We
+therefore assemble six lower skew columns directly, without inverting
+the loaded chart. The [ordered double dual][inc] and [lower cyclic
+closure][wave] still act on them. This is a tensor subspace test, not a
+claim that six independent potential variations exist.
+
+Compared with the [derivation and frozen predictions](../../sources/TENSOR-SYMBOL.md#exact-flat-rest-is-a-different-tangent)
+at `cdbaba2`, the checker uses the original 24 indexed rows, not the
+reduced vector equations. In that note's notation `a` is our background
+`q`, `H₀₀=−δq`, `m=−p`, `e=A₀ᵢ`, `b=(A₂₃,A₃₁,A₁₂)`, and the lower
+covector is `(-w,s)`. No separate skew divergence is appended.
+
+| Spatial `s` | `w` | Loaded `a=1/2` rank/nullity | Flat fixed ambient rank/nullity |
+|---|---:|---:|---:|
+| `(2,3,6)` | `+7` | 8/2 | 4/2 |
+| `(2,3,6)` | `−7` | 8/2 | 4/2 |
+| `(2,3,6)` | 0 | 9/1 | 6/0 |
+| `(2,3,6)` | 5 | 10/0 | 6/0 |
+| `(0,0,0)` | 1 | 7/3 | 6/0 |
+| `(0,0,0)` | 0 | 0/10 | 0/6 |
+
+All twelve ranks matched on cake; computed bases had zero exact residual.
+The earlier 120 checks passed again. For `e=(3,−2,0)`, both charts
+accepted `b=(−12,−18,13)/w` at both signed roots and rejected reversing
+`b` alone. Loaded static `m=e=s` has only `H₀ᵢ=2sᵢ`. Swapping to
+`Hᵢ₀=2sᵢ` leaves closure and Inc zero but gives raised `D⁰=−2|s|²=−98`
+(`D₀=+98` in the note). Conversely, at zero spatial frequency and
+`w=1`, each coordinate direction with `e=−m` passed in the loaded chart.
+This spatial mean freedom differs from the constant spacetime mode.
+
+**Sampling control.** On four periodic nodes `(+1,−1,+1,−1)` the centered
+first difference vanishes at every node, while the continuum `A₀₁`
+column at a nonzero spatial covector along axis 1 has nonzero divergence.
+The centered multiplier `i sin(κh)/h` vanishes at Nyquist as well as DC;
+the continuum multiplier `iκ` does not. This also affects compositions
+of centered first differences, not necessarily a direct second-difference
+stencil. No sampled alias was counted as a continuum kernel direction.
+
 Reproduce from repository root in the prepared cake lane:
 
 ```sh
