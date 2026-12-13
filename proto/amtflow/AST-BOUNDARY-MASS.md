@@ -117,3 +117,64 @@ using an outward radial multiplier and a large outer cutoff, allowing
 skew momentum that need not be spatially integrable. Require a bound
 on the cost of the cutoff, identify where it fails and check against
 the signed tangential stress from B1. Analytic only.
+
+## B2 result · a core alone cannot fix this exterior
+
+There is a stronger obstruction for the actual printed algebra. Even
+allowing an arbitrary core, the PP spatial stress has the wrong sign
+in the **tangential** directions for a static positive-pressure tail.
+The result extends to time averages without assuming spherical flow,
+recurrence or any boundary law inside the excluded ball.
+
+Take `x⁰=ct`, `∂μ J^μi=0` on `r>r₀`, and the same η-raised deviation
+as in [the full-space virial](AMT-SCALE.md#virial-independent-of-allowed-variations).
+For `C₁≥0` including zero, `X=U:U−4≥0` by [the load bound](AST-TRACE.md).
+In any fixed η inertial frame with spatial four-velocity components u
+of the tensor rest frame, the symmetric spatial part is
+
+    S = [(P_c+2C₁X)/q−P_c] I + (P_c+2C₁X)(1/q−q) uuᵀ
+      ≥ P_c D I,         D=1−q.
+
+This matrix inequality is stronger than a positive trace. It uses
+the exact boost, not a slow-flow approximation. Denote `g_i=J^0i`.
+Assume on the exterior uniform slice bounds `∫tr S≤M`, `‖g‖₂≤G`.
+For the linear current in a fixed tensor rest frame they follow from
+`∫P_c D≤E₀` and `q≥q_min>0`: `M=3E₀/q_min` suffices and
+`G²=P_c α³ E₀` suffices by the slip ledger. Here `q_min` must be a
+property of the solution, never a clamp. In a varying frame the
+boosted wedge can enter g, so verify G separately. A uniform bound
+on the load alone is not a general bound on that momentum.
+
+Fix any annulus `a≤r≤b` with `r₀<a`. Choose a smooth nondecreasing
+function f zero near and inside `r₀`, one from a onward. Multiply
+momentum by `V=f(r) n ζ(r/L)` with `L>b`, `0≤ζ≤1`, ζ one through
+unit radius and zero from two onward. Its derivative is symmetric;
+the skew spatial stress drops out everywhere. With `w=f ζ`,
+
+    S:∇V = w′ S_nn + (w/r)(tr S−S_nn).
+
+Only the outer derivative of ζ can give a negative term. On the
+annulus the second term is at least `2P_c D/b`. Integrate over any
+slab of coordinate length H in `x⁰`. Since the spatial integral of
+`S:∇V` equals the change of `∫g·V` per unit `x⁰`, Cauchy–Schwarz gives
+
+    (2P_c/b) mean_H ∫annulus D
+      ≤ 2G √(32π/3) L^(3/2)/H + M ‖ζ′‖∞/L.
+
+There is **no inner boundary term**. With a fixed reference length
+`L₀>0`, take `L=L₀(H/L₀)^(2/5)` for sufficiently large H. The mean
+load is `O(H^(−2/5))`, uniformly in start time. For static or periodic
+stress use exact endpoint cancellation over whole periods instead;
+only a finite mean M is needed, with no global bound on g. Sending L
+to infinity then forces zero load on every exterior annulus. For the
+printed pure longitudinal tail `D=A/(P_c r⁴)` the annular integral
+is `4πA(1/a−1/b)>0`, directly contradictory.
+
+**Sign control.** In B1, `p_t=−p_r` gives a radial integral proportional
+to `∫(w′/r²−2w/r³)dr=[w/r²]=0`. That exterior passes the multiplier
+because one principal stress is negative. Supplying compensating
+stress solely inside `r₀` cannot create this sign outside. A viable
+revision must change exterior exchange, stress, geometry or another
+hypothesis of the estimate. This is not an exclusion of incoming
+transients, isolated late peaks, the distinct modular stress, or a
+covariant divergence law with nonzero connection terms.

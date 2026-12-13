@@ -21,6 +21,8 @@ Resolve the [exterior zero-divergence assertion](../proto/amtflow/AST-ISOCHORIC.
 
 Before identifying boundary work with mass, [close the integrated stress](../proto/amtflow/AST-BOUNDARY-MASS.md) and boost the whole excess current, including the compensating sector. Derive any excess-energy bound independently of absolute positivity. Distinguish the radial generalized force from net translation.
 
+The [annular test](../proto/amtflow/AST-BOUNDARY-MASS.md#b2-result--a-core-alone-cannot-fix-this-exterior) requires a change **outside** the core for a persistent loaded exterior under the tested PP current. Identify the term that supplies tangential tension or exchanges momentum there. [Fixed-detector phase gain](../proto/amtflow/AST-FREQUENCY.md) does not demonstrate internal torque.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
