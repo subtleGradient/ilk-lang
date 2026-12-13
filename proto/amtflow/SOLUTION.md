@@ -130,7 +130,9 @@ gives a uniform Lipschitz prediction bound near rest on this class.
 [Independent review](AMT-RATE-STABILITY-REVIEW.md) confirms the
 instability for pairs of nearby states, not comparison directly
 against rest. [A weaker continuity estimate](AMT-RATE-CONTINUITY.md)
-under review uses bounded smoothness and an interior observation cone.
+uses bounded smoothness and an interior observation cone. [Review](AMT-RATE-CONTINUITY-REVIEW.md)
+strengthens the modulus and repairs the lift in the two-rate
+counterexample.
 
 [A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
 local recovery of signed rotational velocity from the wedge alone,
@@ -150,6 +152,10 @@ obstruction. [Evolving q itself](AMT-OPTICAL-SCALE.md) gives a
 comparison with a common cone and reciprocal work. It fails the
 instantaneous load rule, can exhaust q at finite time, and cannot
 initiate skew from a purely scalar disturbance.
+[Review](AMT-OPTICAL-SCALE-REVIEW.md) confirms this rejection.
+[A restoring potential](AMT-OPTICAL-WORK.md) can instead stabilize
+a uniform slip equilibrium, but its energy slope cannot meet both
+the printed deviation and the linear traction work on that branch.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
