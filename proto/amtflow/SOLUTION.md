@@ -757,6 +757,10 @@ gives a unique limiting energy distribution on the sphere.
 [The spacetime stress limit](AMT-CONE-NULL.md) is a measure
 of null rays. Its angular first moment is fixed by an
 integrable initial momentum modulo a solenoidal part.
+[Null review](AMT-CONE-NULL-REVIEW.md) verifies the boost
+law on interior energy traces. [Null plane flux](AMT-CONE-PLANES.md)
+recovers a finite-time outer energy cone from compact launch
+traces, as a necessary condition on a global solution.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
