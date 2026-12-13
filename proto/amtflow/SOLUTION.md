@@ -420,6 +420,11 @@ dispersion. No smooth single-pair velocity can then supply that curl.
 confirms the strict coefficient. [Cold mechanical emission](AMT-DIRECTION-HELICITY.md)
 also gives nonzero integrated helicity. A supported return to
 simultaneous rest removes the ambiguity about which slice to use.
+[Slip audit](AMT-ROTATION-HELICITY-REVIEW.md) and [mechanical
+audit](AMT-DIRECTION-HELICITY-REVIEW.md) confirm both collisions.
+[A general wave argument](AMT-WEDGE-RADIATION.md) extends the
+conflict to any compact free leading Maxwell pulse admitting
+separated rotated copies, even before slower material fronts meet.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

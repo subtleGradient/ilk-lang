@@ -264,6 +264,17 @@ tests this without guessing a Clebsch clock. Go back to the
 velocity itself enter the restoring law and slow the signals,
 and what does that cost in source fidelity and independent state?
 
+## A collision tests the meaning of rotation · 2026-12-13
+
+Each isolated [azimuthal pulse](AMT-ORTHOGONAL-RADIATION.md)
+can have a regular rotational velocity. Yet [two such slips](AMT-ROTATION-HELICITY.md)
+can produce a curl with nonzero integrated helicity. Even a
+[mechanical start with no initial skew](AMT-DIRECTION-HELICITY.md)
+can do this in the comparison. A different gradient choice cannot
+make a single regular velocity of the form λ grad β carry that
+curl. The issue is now whether keeping that velocity definition
+requires changing the leading collision law itself.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
