@@ -196,7 +196,7 @@ Independent audits confirm the [dilution estimate](AST-CUBIC-DILUTE-REVIEW.md) a
 
 [One acoustic harmonic can supply its own second harmonic](AST-CUBIC-SELF-HARMONIC.md). Relativistic inertia and nonlinear stress generate the missing mode. In the tuned standing-wave control the resulting bulk charge is eighth order and keeps its sign when the launch is reversed. A compact edge can mask this effect at seventh order, so the test uses an interior measurement or a paired reversal.
 
-[Independent review](AST-CUBIC-SELF-HARMONIC-REVIEW.md) confirms this sign and extends the coefficient through acoustic decay. Its growth as the inverse cube of the relaxation rate is not a uniform nonlinear gain. [A characteristic crossing argument](AST-CUBIC-STEEPEN.md) predicts that at sufficiently weak loss the smooth planar launch fails on the inverse-amplitude time scale with only a small scalar energy fraction. This argument is under independent review.
+[Independent review](AST-CUBIC-SELF-HARMONIC-REVIEW.md) confirms this sign and extends the coefficient through acoustic decay. Its growth as the inverse cube of the relaxation rate is not a uniform nonlinear gain. [Characteristic crossing](AST-CUBIC-STEEPEN.md), [independently reviewed](AST-CUBIC-STEEPEN-REVIEW.md), interrupts smooth planar evolution at sufficiently weak loss on the inverse-amplitude time scale with only a small scalar energy fraction.
 
 [At a fixed law](AST-CUBIC-FIXED-SHOCK.md), shortening the launch wavelength gives a candidate obstruction to smooth continuation even with vanishing total work and bounded initial first derivatives. The derivative bound need not be small. These short waves are not resonant with the original fixed field mass.
 
