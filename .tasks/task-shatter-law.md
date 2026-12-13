@@ -15,6 +15,8 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 Test a constrained common state against an independent field with gradient feedback. Require either to reproduce its uncoupled mechanical limit where claimed. The [analytic acoustic bound](../proto/amtflow/SC1-CONE.md) is a check on that limit only.
 
-The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mode. The [G1 coupled certificate](../proto/amtflow/LAW-G1-CONE.md) covers an explicit domain for the frozen symbol. Test constrained evolution inside it, including the change in electric field during relaxation at fixed displacement. Require independent evolution and reconstruction before admission.
+The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mode. The [G1 coupled certificate](../proto/amtflow/LAW-G1-CONE.md) covers an explicit domain for the frozen symbol. [Exact relaxation paths](../proto/amtflow/LAW-G1-PATH.md) disprove forward invariance even for homogeneous states. An initial check alone fails. Separate lost certification from actual cone exit and challenge pointwise input limits with nonuniform flux concentration. Require independent evolution and reconstruction before admission.
 
 [G1](../proto/amtflow/LAW-GRADIENT.md) has a local escape but fails at finite electric load. [Zero-field invariance](../proto/amtflow/LAW-G1-REST.md) makes all ratios indistinguishable under purely mechanical driving from field-free rest. Require a justified field probe or a material source with nonzero excitation divergence before attributing new predictions to that sector. Preserve the mechanical limit as a control.
+
+[Source tests C0–C3](../proto/amtflow/LAW-SOURCE.md) found no independent healthy source without new inputs at unloaded rest. Check whether removing higher-time-derivative modes on loaded backgrounds still permits a genuine source rather than a change of variables.

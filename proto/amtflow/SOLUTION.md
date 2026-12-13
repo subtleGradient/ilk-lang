@@ -78,9 +78,11 @@ In the [quadratic two-form test](LAW-SLOPE.md), a luminal field at rest must hav
 
 [PROPOSED G1](LAW-GRADIENT.md) lets electric and magnetic disturbances respond differently to deformation. Equal coefficients fail near rest. Unequal coefficients can pass locally, but an electric load of `137/400` defeats the tested family near nonzero compression. G1 replaces the PP load map and introduces a coefficient ratio r.
 
-The [G1 cone certificate](LAW-G1-CONE.md) now gives explicit sufficient conditions for causal propagation in every direction, including the interaction. It passes nonzero crossed fields for both masses. A failed bound means unresolved. We have yet to establish which trajectories stay inside it.
+The [G1 cone certificate](LAW-G1-CONE.md) gives sufficient conditions for causal propagation in every direction, including the interaction. **Passing initially does not guarantee continued causality.** In [three exact homogeneous controls](LAW-G1-PATH.md), relaxing strain lowers the dielectric coefficient. Conserved electric displacement then amplifies the field by more than 26 times in the formal relaxed limit. The weakest path stays certified. The middle path loses the certificate but remains causal by a sharper proof. The strongest develops a superluminal mixed mode despite exact energy balance. These prepared states do not demonstrate formation from rest.
 
 There is a simpler experimental limit: [reversing the field leaves the mechanical equations unchanged](LAW-G1-REST.md). From zero field, mechanical driving alone gives exactly SC-1 + R1 wherever the smooth solution is unique. To distinguish r, send an independently justified weak field probe through strained material. A compression-only run cannot measure it.
+
+[Four attempts to source the field](LAW-SOURCE.md) sharpen that limit. R1’s algebraic tensors share principal axes when arbitrary volume-preserving label changes are respected. The tested exact boundary terms give no bulk source. Charging every label needs a new charge and a compensating background. At unloaded rest the tested velocity-derivative coupling introduces a negative-energy mode or exponential growth unless a change of variables removes the coupling. In that last case the apparent field tracks material motion. The loaded case remains open.
 
 ### U4 · What we learned by holding more of the state fixed
 
