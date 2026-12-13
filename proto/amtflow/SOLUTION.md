@@ -787,6 +787,9 @@ test spatially thin singularities with no tail hypothesis.
 [Curvature review](AMT-CONE-CURVATURE-REVIEW.md) confirms
 the graph argument. [Moving sheets](AMT-CONE-SHEETS.md)
 tests pressure concentrated on causal surfaces.
+[Sheet review](AMT-CONE-SHEETS-REVIEW.md) confirms
+the causal case. [Arrival test](AMT-CONE-ARRIVAL.md)
+tests spacelike support sheets with one-sided thickness.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

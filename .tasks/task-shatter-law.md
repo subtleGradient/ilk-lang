@@ -1475,6 +1475,11 @@ sheets moving causally, where projection can fill volume.
 confirms the projected-null criterion. [AT264](../proto/amtflow/AMT-CONE-SHEETS.md)
 tests causal sheets. Test spacelike contact by varying
 the exposing normal and using integrated layer thickness.
+
+[AT264 review](../proto/amtflow/AMT-CONE-SHEETS-REVIEW.md)
+verifies causal sheets. [AT265](../proto/amtflow/AMT-CONE-ARRIVAL.md)
+tests spacelike sheets. Remove differentiability of
+the earliest arrival by varying the support function.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
