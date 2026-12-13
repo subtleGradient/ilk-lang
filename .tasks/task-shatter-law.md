@@ -41,6 +41,8 @@ For a [periodic field return](../proto/amtflow/AST-WEDGE-RETURN.md) distinguish 
 
 [Scalar orbital stability](../proto/amtflow/AST-CHARGE-REVIEW.md) applies only on the invariant branch. The [large-charge minimizing family](../proto/amtflow/AST-CHARGE-GAIN.md#does-this-also-affect-the-scalar-minimizers) still has unbounded acoustic gain across charges. A full stability test needs a topology controlling the material cone as well as scalar energy.
 
+[Weak scalar focusing](../proto/amtflow/AST-CHARGE-FOCUS.md) defeats the original unit-density material cone. [Cubic and quartic interaction](../proto/amtflow/AST-CUBIC.md) removes that failure at unit density; only the tested bounded variant gives a common neighbourhood for unrestricted field values. Verify the signed pressure and charge coefficients independently, then bound nonlinear charge drift. Do not equate absence of linear gain with stability.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
