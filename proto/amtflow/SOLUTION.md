@@ -1199,6 +1199,12 @@ confirms that the optical movie can miss common sound.
 one signed scalar observation instead of the axis.
 [Optical reassignment](AMT-NULL-TWO-READOUT.md) separates
 cone shape from an independent conformal scale.
+[Energy review](AMT-NULL-TWO-ENERGY-INVERSE-REVIEW.md)
+and [readout review](AMT-NULL-TWO-READOUT-REVIEW.md)
+confirm the conditional encoding and cone obstruction.
+[Light endpoint](AMT-NULL-TWO-LIGHT.md) tests the
+remaining rigid speed range by keeping the moving
+Maxwell energy rather than dividing by its speed gap.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

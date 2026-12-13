@@ -1359,6 +1359,12 @@ the optical factor without changing the principal law?
 [AT242](../proto/amtflow/AMT-NULL-TWO-READOUT.md)
 tests optical observability. Close the near-light gap
 in rigid binding without dividing by the speed margin.
+
+[AT241 review](../proto/amtflow/AMT-NULL-TWO-ENERGY-INVERSE-REVIEW.md)
+and [AT242 review](../proto/amtflow/AMT-NULL-TWO-READOUT-REVIEW.md)
+confirm the conditional encoding. [AT243](../proto/amtflow/AMT-NULL-TWO-LIGHT.md)
+tests the light endpoint. Remove rigidity at sonic
+drift using the full time-dependent currents.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
