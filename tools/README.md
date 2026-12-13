@@ -32,9 +32,9 @@ launcher (exit 143), the receipt is lost and the remote process can keep running
 than a few minutes detached:
 
 ```sh
-tools/ilk-remote tosh --lane my-lane --detach -- ilk-python nuclear/x.py   # sync, start, print the JOB id, return
+tools/ilk-remote tosh --lane my-lane --detach -- ilk-python proto/amtflow/shatter/x.py   # sync, start, print the JOB id, return
 tools/ilk-remote status tosh JOB                    # running (with PIDs) / exited rc=N / died, and the log's tail
-tools/ilk-remote fetch tosh JOB --fetch nuclear/out.json   # full log, ledger merge, outputs; exits with CMD's rc
+tools/ilk-remote fetch tosh JOB --fetch proto/amtflow/out.json   # full log, ledger merge, outputs; exits with CMD's rc
 tools/ilk-remote kill tosh JOB                      # end the job's whole process group, then fetch it
 tools/ilk-remote ps tosh [LANE]                     # every process working in a lane dir, orphans included
 ```
@@ -93,8 +93,7 @@ GOLD_SLOT_GPU=1 GOLD_SLOT_ETA="~2 min" tools/gold-slot ...   # GPU-heavy (agx, v
   scope with `CPUWeight=20`. Desktop apps run at weight 100, so they win the CPU.
 - **GPU.** Neither the wrapper nor the kernel can throttle the GPU. Keep gold GPU runs short and focused, such as
   `--col` checks and the final evidence pass. Run exhaustive GPU sweeps and benchmarks on tosh or cake. If a gold
-  GPU job is expected to take more than about 10 minutes while the user is active, ask first in the day's
-  `.tasks/blocked-by-user/needs-attention-*.md`.
+  GPU job is expected to take more than about 10 minutes while the user is active, ask Tom first.
 - **Interim copy.** `/tmp/claude-1000/gold-slot.sh` was the interim copy. The repo wrapper has the same CLI and
   uses the same lock files, so jobs under either wrapper count against the same slots.
 
@@ -103,26 +102,16 @@ GOLD_SLOT_GPU=1 GOLD_SLOT_ETA="~2 min" tools/gold-slot ...   # GPU-heavy (agx, v
 - **Desktop notices** come from the wrapper and are chosen. Nothing needs to be installed, and the notice stays up
   while the job runs.
 - **A status-bar widget** (an Omarchy shell plugin) would show live agent load. It is user config under
-  `~/.config/omarchy/plugins`, so it is proposed in needs-attention and not installed.
+  `~/.config/omarchy/plugins`, so it is not installed without asking Tom.
 - **System-wide cgroup or GPU limits** and **quiet hours** need system configuration or the user's schedule, so
   they are not used. The per-job user scope gives most of the benefit without them.
-
-## Hard decisions: `tools/gan`
-
-`tools/gan QUESTION.md [--context FILE ...] [--effort high] [--rounds 3]` runs an adversarial planning debate:
-Claude Opus 5.5 (`claude-agent/opus`) and GPT-6.2 Astra (`openai/gpt-6.2-astra`) answer blind, attack each other's
-plans, revise until neither has a blocking objection, then one synthesizes and the other audits. Results go to
-`log/YYYY/MM/...-gan-SLUG/` (`FINAL.md`, `DISSENT.md` if disagreement remains, `run.json`). Debaters run as the
-read-only `gan-debater` agent (`.opencode/agent/`). Override the sides with `GAN_A`/`GAN_B`. If one model is unavailable,
-its side switches to the other model for the rest of the run. The sides still use separate sessions and turn files,
-and `run.json` records the switch. It calls hosted models only, so it doesn't load any machine. See `tools/gan --help`.
 
 ## Markdown navigation
 
 ```sh
 tools/markdown-links                 # fix tracked Markdown across the worktree
 tools/markdown-links --check         # preview fixes without writing
-tools/markdown-links .tasks README.md  # limit fixes to files or directories
+tools/markdown-links proto README.md   # limit fixes to files or directories
 git config --local core.hooksPath .githooks  # enable the repo hook once per clone
 ```
 

@@ -2,7 +2,7 @@
 
 Binyamin starts with a finite pressure budget. Background, translation, slip and rotational motion draw on it. In the [comoving frame](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L139-L184) the remaining fraction fixes one negative time entry and three identical reciprocal spatial entries. The [skew pairs](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L187-L218) encode slip and **frequency** differently. Converting the latter into a rotational speed requires the [orthogonal Clebsch construction and its length](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L109-L125).
 
-[Open on Tosh](https://tosh.tailb4944b.ts.net/public/tensor-grid.html) · [Standalone HTML](public/tensor-grid.html) · [Source guide](sources/wiki/tensor.md)
+[Open on Tosh](https://tosh.tailb4944b.ts.net/public/tensor-grid.html) · [Standalone HTML](public/tensor-grid.html) · [Source guide, archived](../../TOMBSTONES.md#cell-7-our-writing-off-the-path)
 
 The controls specify illustrative tensor entries. Each view isolates one sector, with other skew pairs zero. The readouts are algebraic checks of that sample. There is no evolution, stability test or comparison to observations. The graph markers replace the upload’s object placements with numerical examples.
 

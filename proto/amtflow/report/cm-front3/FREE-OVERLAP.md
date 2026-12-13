@@ -9,7 +9,7 @@ for solenoidal slip. Reading that backwards could miss a sign reversal:
 conditions and [total first-index divergence][balance] independently.
 [PP §§2–3][load] charge squared slip against the same reserve that fixes
 the reciprocal comoving diagonals. Common wave speed alone does not
-establish that accounting. See the [tensor reading guide](../../sources/wiki/tensor.md).
+establish that accounting. See the [tensor reading guide, archived](../../../../TOMBSTONES.md#cell-7-our-writing-off-the-path).
 
 **Synthetic question.** Given only two lower tensor slices, derive future
 entries and read their constraints. The shifted profiles and predicted
@@ -18,7 +18,7 @@ or vacuum admission is attempted.
 
 ## Frozen test
 
-[635635b](../../sources/TENSOR-FREE-DIAGONALS.md#exact-failure-of-the-slip-bound-under-free-continuation)
+[635635b, archived](../../../../TOMBSTONES.md#cell-7-our-writing-off-the-path)
 specifies 16 periodic sites, unit `Δx=Δs` (`s=ct`), inward peaks at
 3 and 13 on slice −1, then 4 and 12 on slice 0. Choose dyadic
 `q=1/2, α=1/4, a=1/16`, so `2a²=α³(1−q)`. Each slice expands to

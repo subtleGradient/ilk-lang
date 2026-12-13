@@ -7,7 +7,7 @@ uses raised first-index divergence; cyclic closure uses lower indices.
 Thus for lower triples E = (01,02,03), B = (23,31,12), in ct units we use
 B′ = curl E and E′ = −curl B. Combining the equations gives the transverse
 wave limit, which alone would miss reversal of both signs
-([tensor wiki](../sources/wiki/tensor.md)). Periodic centered differences
+([tensor wiki, archived](../../../TOMBSTONES.md#cell-7-our-writing-off-the-path)). Periodic centered differences
 and the half/full/half split come from our [NumPy control](amt_transverse.py).
 Only tensor samples feed the [kernel](amt_gpu.cu); this tests numerical
 equivalence, not physics.
