@@ -248,6 +248,10 @@ can also leave just retained heat. Equal net work and identical
 tensor records throughout an arbitrarily long quiet interval then
 permit unequal acceleration under the same new force, if heat
 contributes inertia but no pressure or tensor load.
+[Review](AMT-MEMORY-HEAT-REVIEW.md) verifies this preparation.
+[Assigning pressure to heat](AMT-MEMORY-PRESSURE.md) instead makes
+the same return accelerate immediately wherever its thermal pressure
+has a gradient. The cold modulus alone does not choose between them.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
