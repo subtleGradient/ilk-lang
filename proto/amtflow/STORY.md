@@ -61,6 +61,8 @@ This changes what a large search could teach us. [G1 from a field-free start](LA
 
 Tom asked whether work that seems to demand faster-than-light motion might instead increase strain in the asymmetric tensor. Treat this as a hypothesis. The existing material models already use relativistic motion; most rejections involved the propagation of small disturbances. We need to derive the work partition, the physical cone and the effect of strain on that cone together. [The onset test](AST-ONSET.md) distinguishes a failure already present at rest from one that induced strain might prevent. Do not redirect energy by hand or infer the physical metric from the numerical grid.
 
+Tom clarified that the motivating case is **swirling**, not just straight motion. Compare the circumference and radius measured by local observers, spin-up history, torque work and pressure support. [Circulation constrains the PP load](AST-LOOP.md) only after a physical velocity identification. Do not assume that a material orbit, proper velocity, slip and Clebsch rotation are interchangeable.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

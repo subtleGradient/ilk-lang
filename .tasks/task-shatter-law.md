@@ -13,7 +13,7 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 ## Active comparison
 
-Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. Compare a uniform boost with genuine loading. Require evidence for any proposed barrier at zero load reserve.
+Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 For any proposed source of persistent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence](../proto/amtflow/SC1-RECURRENCE.md) or [nonperiodic limit](../proto/amtflow/SC1-LIMIT.md) argument changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls. Numerical loss of regularity alone does not demonstrate a physical escape.
 
