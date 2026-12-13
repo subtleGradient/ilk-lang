@@ -74,3 +74,13 @@ from neutral rest. It identifies what an alternative must change:
 the allowed probes, field contractions, independent dynamical state,
 or the identification of the causal cone. A larger nonlinear coefficient
 inside this same L cannot do it.
+
+## Independent challenge
+
+[Direct differentiation in baseline coordinates](AST-NONLINEAR-REVIEW.md)
+reproduced these rows on 16 exact anisotropic cases. The coefficient
+is the **loaded** `−L_X`, not its vacuum value. The scalar constraint
+changed, including an axion response, but its elimination left the selected
+rows unchanged. Tilting the background or reversing wave propagation
+exposed corrections elsewhere. Those controls matter: dropping all
+nonlinear terms throughout the symbol would give a false generalization.

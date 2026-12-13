@@ -112,6 +112,8 @@ Across [an interval of compression](AST-INTERVAL.md), canceling the leading elec
 
 [That narrowing cannot switch on smoothly](AST-UNLOADED.md) in the tested metric family starting from a flat unloaded cone. This holds even with arbitrary directional strain dependence if weak co-propagating waves and parallel electric fields are independently allowed throughout the strain neighbourhood. [The same two probes](AST-NONLINEAR.md) also remove the corrections from nonlinear functions of the two usual field invariants. The argument constrains this metric coupling, not the existence of relativistic swirl.
 
+[Independent differentiation](AST-NONLINEAR-REVIEW.md) confirmed the cancellation in 16 exact anisotropic cases. It fails for other orientations, as expected. A metric responding to **stored heat** instead of instantaneous strain would make a different prediction: parcels at the same deformation could transmit light differently after different loading histories. That hypothesis still needs a consistent energy and clock law.
+
 ### U3 · Can strain generate a field?
 
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
