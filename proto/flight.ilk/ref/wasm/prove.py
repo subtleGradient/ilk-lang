@@ -444,7 +444,7 @@ def wrong_reset(original):
         if rows != [[chunk, sizes, f'0:"${ref}"\n'] for chunk, sizes in cuts]:
             raise ValueError(f"wrong ID reset observation: {rows}")
     return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "model ID reset 0 -> 1",
-                    "node": [good, bad], "rejected": "Quote.switchModel"}
+                    "node": [good, bad], "rejected": "Quote.switchRoute"}
 
 
 def growth_boundary(original):
@@ -1343,11 +1343,11 @@ def main():
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected Quote.refPrefix rejection: " + p.stdout[:1200])
         elif data == reset:
-            switch = src.index("    have switch : Steps M 17", src.index("theorem switchModel "))
+            switch = src.index("    have switch : Clean M 17", src.index("theorem switchRoute "))
             line = src[:src.index("      refine rfl", switch)].count("\n") + 1
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError("expected Quote.switchModel rejection: " + p.stdout[:1200])
+                raise RuntimeError("expected Quote.switchRoute rejection: " + p.stdout[:1200])
         elif data == growth:
             line = src[:src.index("  refine rfl", src.index("theorem rounding "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
@@ -1380,7 +1380,7 @@ def main():
                          "growth and preservation outside logged writes; Quote.regionalEncoder adds the region whitelist "
                          "for inspectStream-certified runs only, not universally; "
                          "Quote.bySegments derives the same whitelist without replay given two open local rules "
-                         "(StringRule from scan PC 36 and DispatchRule from model PC 154); "
+                         "(StringRule from scan PC 36 for strings >= 1024 bytes and DispatchRule from model PC 154); "
                          "fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
                          "well-formed one-node string roots with aligned output base + text row bytes "
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "

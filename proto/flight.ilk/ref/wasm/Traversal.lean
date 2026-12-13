@@ -50,7 +50,46 @@ def StringRule (a : Row) (mx : Nat) := ∀ (l : Layout) (mem : Mem) (saved pos i
     (pre : Row), (base l).toNat = alignedBase a → ∀ (_ok : Arena l a mx) (_data : DataAt mem a) (_more : i.toNat < Flight.nodeCount a)
     (_str : StringNode a i.toNat)
     (_acc : Flat.Acc l mem pos pre) (_here : pos.toNat ≤ l.1*65536) (_fit : pos.toNat+6*mx+120 ≤ 2^32),
-    StringLeg l a mx mem saved pos i t pre
+    1024 ≤ Flight.fieldA a i.toNat → StringLeg l a mx mem saved pos i t pre
+
+-- Below 1024 bytes the classifier returns before its first heap read.
+theorem shortScan (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Word) (t : Tail) (pre : Row)
+    (ok : Arena l a mx) (data : DataAt mem a) (more : i.toNat < Flight.nodeCount a) (str : StringNode a i.toNat)
+    (acc : Flat.Acc l mem pos pre) (here : pos.toNat ≤ l.1*65536) (short : Flight.fieldA a i.toNat < 1024) :
+    StringLeg l a mx mem saved pos i t pre :=
+  let id := byte (prior a i.toNat)
+  let s := textWorld l mem saved 0 id 0
+  let src := source l mem (ptr i)
+  let len := field mem i
+  let u : Tail := (ptr i,t.2.1,len,src,t.2.2.2.2)
+  let caller := rowAt s pos (i+1) src len (ptr i,t.2) 39 stringLabels
+  by
+    have ⟨dom,count,size,gap,_⟩ := ok
+    have ⟨_,lengthField,sz,_⟩ := slice l mem a i data.1 dom count size gap more str.2.1
+    have small : len.toNat < 1024 := Nat.lt_of_le_of_lt (Nat.le_of_eq lengthField) short
+    have upper := unitsBound _ str.2.2
+    have text : Flight.isTextRow (Flight.strOf a i.toNat) = false := by
+      have no : decide (1024 ≤ Flight.units (Flight.strOf a i.toNat)) = false :=
+        decide_eq_false (by omega : ¬ 1024 ≤ Flight.units (Flight.strOf a i.toNat))
+      refine congr (congrArg Bool.and no) (Eq.refl (Flight.wellFormed (Flight.strOf a i.toNat)))
+    have no : countedText a i.toNat = false := by simp only [countedText,text,Bool.and_false]
+    have eq := skipId a _ no
+    have test : Clean classifier 6 (rowAt s pos (i+1) src len (ptr i,t.2) 36 stringLabels)
+        (ts caller src len 0 0 0 0 0 0 3 [] [.i32 (boolI32 (decide (len.toNat < 1024)))]) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_; refine fun _ _ => ?_; refine rfl
+    simp only [decide_eq_true small] at test
+    have skip : Clean classifier 5 (ts caller src len 0 0 0 0 0 0 3 [] [.i32 1])
+        (scanCursor l mem saved id pos (i+1) u 80) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_; refine fun _ _ => ?_; refine rfl
+    have path := cleanChain test skip
+    simp only [← textBinding,encoder,Resume.binding] at path
+    simp only [StringLeg,eq.1,eq.2,List.append_nil]
+    refine ⟨l,_,_,mem,pos,u,⟨path.1,by refine fun n _ => ?_; refine path.2 a n⟩,ok,rfl,rfl,here,data,acc⟩
+
+theorem shortStrings (a : Row) (mx : Nat) (short : mx < 1024) : StringRule a mx := by
+  refine fun l mem saved pos i t pre addr ok data more str acc here fit long => ?_
+  have bound := ok.2.2.2.2 _ more str.1
+  refine False.elim (Nat.not_le_of_gt short (Nat.le_trans long bound))
 
 theorem firstPass (a : Row) (mx : Nat) (strings : StringRule a mx) : ScanRule a mx :=
   fun l mem saved pos i t pre baseEq ok data more valid acc here fit =>
@@ -92,7 +131,11 @@ theorem firstPass (a : Row) (mx : Nat) (strings : StringRule a mx) : ScanRule a 
       have fields := scanStringPath l mem saved id pos i t room
       simp only [encoder,Resume.binding] at fields
       simp only [tagEq] at enter
-      have ⟨v,f,log,out,q,u,path,post⟩ := strings l mem saved pos i t pre baseEq ok data more (valid str) acc here fit
+      have body : StringLeg l a mx mem saved pos i t pre := by
+        cases Nat.lt_or_ge (Flight.fieldA a i.toNat) 1024 with
+        | inl short => refine shortScan l a mx mem saved pos i t pre ok data more (valid str) acc here short
+        | inr long => refine strings l mem saved pos i t pre baseEq ok data more (valid str) acc here fit long
+      have ⟨v,f,log,out,q,u,path,post⟩ := body
       refine ⟨v,_,log,out,q,u,nodeLeg (nodeJoin enter fields) span path,post⟩
 
 -- The post-reservation layout, with the old buffer and node unchanged.
