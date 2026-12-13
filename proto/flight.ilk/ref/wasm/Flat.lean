@@ -425,10 +425,13 @@ def item (p : Word) (k : Key) (u : Word) (t : Tail) : Tail :=
 def nextPages (l : Layout) (goal : Nat) :=
   if goal ≤ l.1*65536 then l.1 else pageCount goal
 
-def updated (l : Layout) (pos : Word) : Layout :=
-  let goal := pos.toNat + 120
+-- Keep all non-capacity fields definitionally unchanged across a reservation.
+def resizeTo (l : Layout) (goal : Nat) : Layout :=
   let pages := nextPages l goal
-  (pages,total l,base l,if goal ≤ (cap l).toNat then cap l else cached pages,chunk l,arenaSize l,modelId l)
+  (pages,total l,base l,if goal ≤ (cap l).toNat then cap l else cached pages,
+    chunk l,arenaSize l,modelId l)
+
+def updated (l : Layout) (pos : Word) := resizeTo l (pos.toNat+120)
 
 def reserveCost (l : Layout) (pos : Word) := ensureCost l.1 (cap l) (pos.toNat+120) + 28
 
@@ -437,10 +440,10 @@ theorem updateWorld (l : Layout) (mem : Mem) (saved pos : Word) (valid : (cap l)
   have pages : (world l mem saved 1).pages = l.1 := rfl
   cases Decidable.em (pos.toNat+120 ≤ (cap l).toNat) with
   | inl hit =>
-    simp only [ensured,updated,nextPages,ite_eq_left hit,ite_eq_left (Nat.le_trans hit valid)]
+    simp only [ensured,updated,resizeTo,nextPages,ite_eq_left hit,ite_eq_left (Nat.le_trans hit valid)]
     refine rfl
   | inr miss =>
-    simp only [ensured,updated,nextPages,ite_eq_right miss,pages]
+    simp only [ensured,updated,resizeTo,nextPages,ite_eq_right miss,pages]
     refine rfl
 
 theorem reserve (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i p u : Word)
@@ -670,32 +673,30 @@ def Domain (l : Layout) : Prop :=
   65552 + 16 * (total l).toNat ≤ (base l).toNat ∧
   (cap l).toNat ≤ l.1 * 65536 ∧ 0 < (chunk l).toNat
 
+theorem resizeBounds (l : Layout) (goal : Nat) (dom : Domain l) (fit : goal ≤ 2^32) :
+    let v := resizeTo l goal
+    Domain v ∧ goal ≤ v.1*65536 ∧ l.1 ≤ v.1 ∧
+      ((cap l).toNat+16 = l.1*65536 → (cap v).toNat+16 = v.1*65536) := by
+  have ⟨lo,max,small,start,cache,positive⟩ := dom
+  have ⟨lower,_,upper⟩ := rounded goal fit
+  have h : l.1 ≤ nextPages l goal ∧ nextPages l goal ≤ 65536 ∧ goal ≤ nextPages l goal*65536 := by
+    cases Decidable.em (goal ≤ l.1*65536) with
+    | inl yes => simp only [nextPages,ite_eq_left yes]; refine ⟨Nat.le_refl _,max,yes⟩
+    | inr no => simp only [nextPages,ite_eq_right no]; refine ⟨by omega,upper,lower⟩
+  have c := cachedNat (nextPages l goal) (by omega) h.2.1
+  cases Decidable.em (goal ≤ (cap l).toNat) with
+  | inl hit =>
+    simp only [resizeTo,nextPages,ite_eq_left hit,ite_eq_left (Nat.le_trans hit cache)]
+    refine ⟨dom,Nat.le_trans hit cache,Nat.le_refl _,by refine fun e => ?_; refine e⟩
+  | inr miss =>
+    simp only [resizeTo,ite_eq_right miss]
+    refine ⟨⟨Nat.le_trans lo h.1,h.2.1,small,start,Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq c),positive⟩,
+      h.2.2,h.1,by refine fun _ => ?_; refine c⟩
+
 theorem updateBounds (l : Layout) (pos : Word) (domain : Domain l) (fits : pos.toNat+120 ≤ 2^32) :
     Domain (updated l pos) ∧ pos.toNat+120 ≤ (updated l pos).1*65536 ∧ l.1 ≤ (updated l pos).1 := by
-  have ⟨pages,limit,small,gap,valid,positive⟩ := domain
-  have ⟨lo,_,hi⟩ := rounded (pos.toNat+120) fits
-  have grow : pos.toNat+120 ≤ nextPages l (pos.toNat+120)*65536 ∧
-      l.1 ≤ nextPages l (pos.toNat+120) ∧ nextPages l (pos.toNat+120) ≤ 65536 := by
-    cases Decidable.em (pos.toNat+120 ≤ l.1*65536) with
-    | inl ok => simp only [nextPages,ite_eq_left ok]; refine ⟨ok,Nat.le_refl _,limit⟩
-    | inr no => simp only [nextPages,ite_eq_right no]; refine ⟨lo,by omega,hi⟩
-  have ⟨space,mono,max⟩ := grow
-  have cache : (cap (updated l pos)).toNat ≤ nextPages l (pos.toNat+120)*65536 := by
-    cases Decidable.em (pos.toNat+120 ≤ (cap l).toNat) with
-    | inl ok =>
-      have eq : cap (updated l pos) = cap l := by
-        simp only [updated,ite_eq_left ok]
-        refine rfl
-      simp only [eq]
-      refine Nat.le_trans valid (Nat.mul_le_mul_right _ mono)
-    | inr no =>
-      have eq : cap (updated l pos) = cached (nextPages l (pos.toNat+120)) := by
-        simp only [updated,ite_eq_right no]
-        refine rfl
-      have h := cachedNat _ (by omega) max
-      simp only [eq]
-      omega
-  refine ⟨⟨Nat.le_trans pages mono,max,small,gap,cache,positive⟩,space,mono⟩
+  have ⟨post,room,mono,_⟩ := resizeBounds l (pos.toNat+120) domain fits
+  refine ⟨post,room,mono⟩
 
 def Room (l : Layout) (pos : Word) (n : Nat) :=
   (base l).toNat ≤ pos.toNat ∧ pos.toNat + 14 * n + 120 ≤ 2^32

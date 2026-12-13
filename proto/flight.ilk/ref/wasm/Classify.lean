@@ -724,7 +724,7 @@ theorem inlineWtf (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
       simp only [activeQuote,test]
       refine rfl
     have call := quoteWtf u pos src len bs (bs.head? == some 36) (List.cons_ne_nil _ _)
-      table base input size valid before space bound
+      table base input size valid before (Nat.le_trans (Nat.le_succ _) space) bound
     have ⟨fuel,log,out,q,path,span,keep,covers⟩ := call
     have law := inlineLaw a 0 tag inlineRow
     have composed := chain enter (active.symm ▸ path : Steps encoder fuel (activeQuote s pos i p len src t)

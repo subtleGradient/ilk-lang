@@ -94,26 +94,22 @@ def readyRoot (l : Layout) (a : Row) :=
   Domain l ∧ total l = 1 ∧ modelId l = 0 ∧ 65536+a.length ≤ (base l).toNat ∧
   (cap l).toNat+16 = l.1*65536
 
+theorem resizeEq (l : Layout) (goal : Nat) (valid : (cap l).toNat ≤ l.1*65536) :
+    layoutAfter l goal = resizeTo l goal := by
+  cases Decidable.em (goal ≤ (cap l).toNat) with
+  | inl h =>
+    simp only [layoutAfter,resizeTo,nextPages,ite_eq_left h,ite_eq_left (Nat.le_trans h valid)]
+    refine rfl
+  | inr h => simp only [layoutAfter,resizeTo,ite_eq_right h]
+
 theorem afterRoot (l : Layout) (a : Row) (goal : Nat) (ok : readyRoot l a)
     (fit : goal ≤ 2^32) :
     let v := layoutAfter l goal
     readyRoot v a ∧ base v = base l ∧ goal ≤ v.1*65536 := by
   have ⟨dom,n,id,gap,limit⟩ := ok
-  have ⟨lo,max,small,start,cache,positive⟩ := dom
-  cases Decidable.em (goal ≤ (cap l).toNat) with
-  | inl hit =>
-    simp only [layoutAfter,ite_eq_left hit]
-    refine ⟨ok,True.intro,by omega⟩
-  | inr miss =>
-    have ⟨lower,_,upper⟩ := rounded goal fit
-    have h : 2 ≤ nextPages l goal ∧ nextPages l goal ≤ 65536 ∧ goal ≤ nextPages l goal*65536 := by
-      cases Decidable.em (goal ≤ l.1*65536) with
-      | inl yes => simp only [nextPages,ite_eq_left yes]; refine ⟨lo,max,yes⟩
-      | inr no => simp only [nextPages,ite_eq_right no]; refine ⟨by omega,upper,lower⟩
-    have c := cachedNat (nextPages l goal) (Nat.lt_of_lt_of_le (by decide : 0 < 2) h.1) h.2.1
-    simp only [layoutAfter,ite_eq_right miss]
-    refine ⟨⟨⟨h.1,h.2.1,small,start,Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq c),positive⟩,
-      n,id,gap,c⟩,rfl,h.2.2⟩
+  have ⟨post,space,_,cache⟩ := resizeBounds l goal dom fit
+  simp only [resizeEq l goal dom.2.2.2.2.1]
+  refine ⟨⟨post,n,id,gap,cache limit⟩,rfl,space⟩
 
 theorem rootSlice (l : Layout) (a : Row) (mem : Mem) (ok : Root a) (ready : readyRoot l a)
     (upload : holds mem 65536 a) :
@@ -267,9 +263,11 @@ theorem preserveUpload (a : Row) (mem out : Mem) (p n : Nat) (upload : holds mem
 -- PC 94 reserves the model prefix. The text-row reservation leaves
 -- enough cached room even if the first piece was not returned.
 theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
-    (dom : Domain l) (reset : modelId l = 0) (hit : pos.toNat+18 ≤ (cap l).toNat) :
-    Steps encoder 40 (scanCursor l mem saved id pos (total l) t 9)
-      (again l (writeBytes mem pos.toNat 2 14896) saved 0 (pos+2) 0 t) [⟨pos.toNat,2⟩] :=
+    (dom : Domain l) (reset : modelId l = 0) (fit : pos.toNat+18 ≤ 2^32) :
+    ∃ fuel, Steps encoder fuel (scanCursor l mem saved id pos (total l) t 9)
+      (again (resizeTo l (pos.toNat+18)) (writeBytes mem pos.toNat 2 14896) saved 0 (pos+2) 0 t) [⟨pos.toNat,2⟩] :=
+  let v := resizeTo l (pos.toNat+18)
+  let post := textWorld v mem saved 0 id 0
   let s := textWorld l mem saved 0 id 0
   let fr : Frame := ⟨5,97,.i32 pos :: .i32 (total l) :: locals t,[⟨111,0,0⟩],0,1⟩
   let M := Resume.code rest unused
@@ -289,29 +287,31 @@ theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
-    have h : pos.toNat+(2 : Wide).toNat+16 ≤ (cap l).toNat := hit
-    have plan := (ensurePlan rest unused s fr pos (cap l) 0 2 max valid
-      (Nat.le_trans h (Nat.le_of_lt (cap l).isLt))).1
-    simp only [ensureCost,ensured,ite_eq_left h] at plan
-    have a3 : Steps M 2 { env s (cap l) 0 with frames := [fr] }
-        (atPC s pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) := by
+    have plan := (ensurePlan rest unused s fr pos (cap l) 0 2 max valid fit).1
+    have goal : pos.toNat+(2 : Wide).toNat+16 = pos.toNat+18 := rfl
+    have eq := (streamAfter l mem saved 0 id 0 (pos.toNat+18)).1
+    simp only [resizeEq l _ valid] at eq
+    simp only [goal,s,eq] at plan
+    have space : pos.toNat+18 ≤ v.1*65536 := (resizeBounds l _ dom fit).2.1
+    have a3 : Steps M 2 { post with frames := [fr] }
+        (atPC post pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) := by
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
-    have store : step M (atPC s pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) =
-        if inBounds s pos.toNat 2 then Outcome.next
-          (atPC { s with mem := out } pos (total l) t 100 [⟨111,0,0⟩]) [⟨pos.toNat,2⟩]
+    have store : step M (atPC post pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) =
+        if inBounds post pos.toNat 2 then Outcome.next
+          (atPC { post with mem := out } pos (total l) t 100 [⟨111,0,0⟩]) [⟨pos.toNat,2⟩]
         else .trap "out of bounds store" := rfl
-    have safe : inBounds s pos.toNat 2 = true := decide_eq_true (by omega : pos.toNat+2 ≤ l.1*65536)
-    have switch : Steps M 17 (atPC { s with mem := out } pos (total l) t 100 [⟨111,0,0⟩])
-        (again l out saved 0 (pos+2) 0 t) := by
-      simp only [again,world,reset]
+    have safe : inBounds post pos.toNat 2 = true := decide_eq_true (by omega : pos.toNat+2 ≤ v.1*65536)
+    have switch : Steps M 17 (atPC { post with mem := out } pos (total l) t 100 [⟨111,0,0⟩])
+        (again v out saved 0 (pos+2) 0 t) := by
+      simp only [again,world,show modelId v = 0 from reset]
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
     have path := chain (chain (chain a1 a2) plan) (chain a3 (chain (single (Eq.trans store (ite_eq_left safe))) switch))
     simp only [encoder,Resume.binding]
-    refine path
+    refine ⟨_,path⟩
 
 theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre : Row)
     (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
@@ -321,7 +321,10 @@ theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre
   let out := writeBytes mem pos.toNat 2 14896
   by
     have ⟨dom,n,reset,gap,_⟩ := ready
-    have path := switchModel l mem saved id pos t dom reset hit
+    have ⟨_,path⟩ := switchModel l mem saved id pos t dom reset (by omega)
+    have same : resizeTo l (pos.toNat+18) = l := by
+      simp only [← resizeEq l _ dom.2.2.2.2.1,layoutAfter,ite_eq_left hit]
+    simp only [same] at path
     simp only [n,encoder,Resume.binding] at path
     have prefixPiece := pairPiece mem pos.toNat 14896 48 58 rfl rfl
     have low := acc.1
