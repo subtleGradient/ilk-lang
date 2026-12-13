@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, fixed/string roots, flat literal and mixed arrays, quoting and controls."""
+"""Replay $lit, roots, mixed array/object streams, quoting and controls."""
 import argparse
 import json
 from pathlib import Path
@@ -677,6 +677,69 @@ def quote_controls(original, quoting, subset):
     return results
 
 
+def wrong_key(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(local.get $a) (i32.const 0)))\n                  (i32.store8 (local.get $pos) (i32.const 58))"
+    if source.count(old) != 1:
+        raise ValueError("expected one key quote followed by a colon")
+    mutant = wat(source.replace(old, old.replace("const 0", "const 1")))
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    start, code = callers(original)["next"]
+    if not start <= off < start + len(code) or (original[off], mutant[off]) != (0, 1):
+        raise ValueError("expected one changed key flag in next")
+    # Reuse identical heap slices as key and value. Only the value can
+    # acquire a dollar or an ID. A nested empty object closes two parents.
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const runs = [];
+      for (const chunk of [0, 9, 1031, 0xffffffff]) {
+        const {prepare,start,next,out,memory} = new WebAssembly.Instance(m).exports;
+        const short = '$"\n', long = 'x'.repeat(1024);
+        const nodes = [[6,3],[8,3],[4,3],[8,1024,3],[5,2],[4,1024,3],
+                       [6,1],[8,0],[6,0],[8,1,3],[4,1024,3]];
+        const header = 16*(nodes.length+1);
+        const addr = prepare(header+1027);
+        const v = new DataView(memory.buffer,addr);
+        v.setUint32(0,0x31544c46,true);
+        v.setUint32(4,nodes.length,true);
+        v.setUint32(8,1027,true);
+        nodes.forEach(([tag,n,b=0],j)=>{
+          v.setUint8(16+16*j,tag);
+          v.setUint32(20+16*j,n,true);
+          v.setUint32(24+16*j,b,true);
+        });
+        new Uint8Array(memory.buffer,addr+header,1027).set(Buffer.from(short+long));
+        if (start(chunk)) throw Error('start');
+        const lengths = [];
+        let bytes = '';
+        for (;;) {
+          const n = next();
+          lengths.push(n);
+          if (!n) break;
+          if (lengths.length > 12) throw Error('restart');
+          bytes += Buffer.from(memory.buffer,out(),n).toString('latin1');
+        }
+        const rows = [1,2].map(i=>`${i}:T400,${long}`).join('');
+        if (!bytes.startsWith(rows)) throw Error('key changed text rows');
+        runs.push([chunk,lengths,bytes.slice(rows.length)]);
+      }
+      console.log(JSON.stringify(runs));
+    """
+    traces = []
+    for data, extra in ((original, ""), (mutant, "$")):
+        runs = json.loads(subprocess.check_output(["node", "-e", probe], input=data))
+        model = "0:" + json.dumps({extra+'$"\n': '$$"\n', extra+"x"*1024: ["$1", {extra: {}}],
+                                   extra+"x": "$2"}, separators=(",", ":")) + "\n"
+        if [r[0] for r in runs] != [0, 9, 1031, 2**32-1] or any(r[2] != model for r in runs):
+            raise ValueError(f"unexpected object model: {runs}")
+        lengths = runs[0][1]
+        if lengths[:2] != [1031, 1031] or len(lengths) != 8 or lengths[-2:] != [1, 0]:
+            raise ValueError(f"unexpected key yield: {lengths}")
+        traces.append({"pieces": [row[:2] for row in runs], "model": model.replace("x"*1024, "<1024 x>")})
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "key dollar flag 0 -> 1",
+                    "node": traces, "rejected": "Quote.keyFlag"}
+
+
 def wrong_pop(original):
     source = LISTING.with_name("encode.wat").read_text()
     old = "(i32.sub (global.get $sp) (i32.const 1))"
@@ -799,6 +862,7 @@ def main():
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
     nested, pop_control = wrong_pop(module)
+    object_bytes, key_control = wrong_key(module)
     reset, reset_control = wrong_reset(module)
     third, third_control = mixed_ids(module)
     growth, growth_control = growth_boundary(module)
@@ -825,7 +889,7 @@ def main():
                           "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean", "Nested.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
-    for data in (module, mutant, wrong, cursor, count, nested, growth, reset, third):
+    for data in (module, mutant, wrong, cursor, count, nested, growth, reset, third, object_bytes):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
@@ -842,16 +906,19 @@ def main():
                 # depth on a wrong bias. Check the exact PC 26 step instead.
                 src = src[:src.index("theorem request ")] + "end Next\n"
                 audited = names + caller_names[:caller_names.index("Next.rounding")+1]
-            if data in (module, cursor, count, nested, reset, third):
+            if data in (module, cursor, count, nested, reset, third, object_bytes):
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
-                if data in (module, count, nested, reset, third):
+                if data in (module, count, nested, reset, third, object_bytes):
                     src += "\n" + flat
                     audited += flat_names
-                if data in (module, reset, third):
+                if data in (module, reset, third, object_bytes):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                     src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
                     audited += quote_names
+                    if data == object_bytes:
+                        src = src[:src.index("theorem enterKey ")] + "end Quote\n"
+                        audited = audited[:audited.index("Quote.keyFlag")+1]
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
@@ -875,6 +942,11 @@ def main():
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{witness}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected witness rejection: " + p.stdout[:1000])
+        elif data == object_bytes:
+            line = src[:src.index("  refine rfl", src.index("theorem keyFlag "))].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Quote.keyFlag rejection: " + p.stdout[:1200])
         elif data == third:
             site = src.index("    have c : Steps formatter 5", src.index("theorem refPrefix "))
             line = src[:src.index("      refine rfl", site)].count("\n") + 1
@@ -919,9 +991,9 @@ def main():
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
                          "literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max "
                          "string bytes+14*n+122 <= 2^32 (B = aligned output base); "
-                         "well-formed nested arrays, strings and fixed literals with < 2^27 total nodes, "
-                         "at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max string bytes"
-                         "+120 <= 2^32, including empty arrays and multi-level closes; "
+                         "well-formed mixed arrays, objects, strings and fixed literals with < 2^27 total nodes, "
+                         "at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes"
+                         "+120 <= 2^32, including empty containers, quoted keys and multi-level closes; "
                          "both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
@@ -944,6 +1016,7 @@ def main():
                "array_node_cases": arrays,
                "array_mutant": count_control,
                "pop_mutant": pop_control,
+               "key_mutant": key_control,
                "resume_mutant": cursor_control,
                "reset_mutant": reset_control,
                "third_reference_mutant": third_control,
@@ -956,7 +1029,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":

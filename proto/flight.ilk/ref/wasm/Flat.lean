@@ -516,14 +516,15 @@ def punct (mem : Mem) (pos : Word) (fst : Bool) :=
 def sepLog (pos : Word) (fst : Bool) : List Store :=
   [⟨if fst then 11269 else pos.toNat,1⟩]
 
-theorem chooseAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
-    (t : Tail) (nz : sp ≠ 0) (notKey : tagWord ≠ 8) (fst : Bool) (pages : (slot sp).toNat+6 ≤ l.1*65536)
-    (kind : readBytes mem ((slot sp).toNat+4) 1 = 5) (firstByte : readBytes mem ((slot sp).toNat+5) 1 = flag fst) :
-    Steps (Resume.code m d) 19 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
-      (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))]) := by
+theorem inspectAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
+    (t : Tail) (nz : sp ≠ 0) (k : Nat) (pages : (slot sp).toNat+6 ≤ l.1*65536)
+    (kind : readBytes mem ((slot sp).toNat+4) 1 = k) :
+    Steps (Resume.code m d) 13 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
+      (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 167 depthIf
+        [.i32 (BitVec.ofNat 32 k),.i32 (boolI32 (decide (tagWord = 8)))]) := by
   have a : ∀ s : State, s = world l mem saved sp →
       Steps (Resume.code m d) 12 (atPC s pos i (stringLocals p tagWord u t) 154)
-        (atPC s pos i (onTop sp (stringLocals p tagWord u t)) 166 depthIf [.i32 (slot sp),.i32 0]) := by
+        (atPC s pos i (onTop sp (stringLocals p tagWord u t)) 166 depthIf [.i32 (slot sp),.i32 (boolI32 (decide (tagWord = 8)))]) := by
     refine fun s h => ?_
     cases h
     have enter : Steps (Resume.code m d) 1
@@ -539,39 +540,62 @@ theorem chooseAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos 
       refine quiet _ _ _ _ ?_
       refine fun _ _ => ?_
       refine rfl
-    simp only [decide_eq_false notKey] at path
     refine chain (chain enter (single (Eq.trans branch (ite_eq_left nz)))) path
   have b : ∀ r : Tail, step (Resume.code m d)
-      (atPC (world l mem saved sp) pos i r 166 depthIf [.i32 (slot sp),.i32 0]) =
+      (atPC (world l mem saved sp) pos i r 166 depthIf [.i32 (slot sp),.i32 (boolI32 (decide (tagWord = 8)))]) =
       if inBounds (world l mem saved sp) ((slot sp).toNat+4) 1 then Outcome.next
-        (atPC (world l mem saved sp) pos i r 167 depthIf [.i32 (BitVec.ofNat 32 (readBytes mem ((slot sp).toNat+4) 1)),.i32 0]) []
+        (atPC (world l mem saved sp) pos i r 167 depthIf
+          [.i32 (BitVec.ofNat 32 (readBytes mem ((slot sp).toNat+4) 1)),.i32 (boolI32 (decide (tagWord = 8)))]) []
       else .trap "out of bounds load" := fun _ => rfl
+  have ok : inBounds (world l mem saved sp) ((slot sp).toNat+4) 1 = true :=
+    decide_eq_true (by omega : ((slot sp).toNat+4) + 1 ≤ l.1 * 65536)
+  have h := Eq.trans (b (onTop sp (stringLocals p tagWord u t))) (ite_eq_left ok)
+  simp only [kind] at h
+  refine chain (a _ rfl) (single h)
+
+theorem skipAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
+    (t : Tail) (nz : sp ≠ 0) (no : tagWord ≠ 8) (pages : (slot sp).toNat+6 ≤ l.1*65536)
+    (kind : readBytes mem ((slot sp).toNat+4) 1 = 6) :
+    Steps (Resume.code m d) 18 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
+      (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 188) := by
+  have a := inspectAt m d l mem saved sp pos i p u tagWord t nz 6 pages kind
+  simp only [decide_eq_false no] at a
+  refine chain a ?_
+  refine quiet _ 5 _ _ ?_
+  refine fun f log => ?_; refine rfl
+
+theorem chooseAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
+    (t : Tail) (nz : sp ≠ 0) (k : Nat)
+    (test : k = 5 ∨ (k = 6 ∧ tagWord = 8)) (fst : Bool) (pages : (slot sp).toNat+6 ≤ l.1*65536)
+    (kind : readBytes mem ((slot sp).toNat+4) 1 = k) (firstByte : readBytes mem ((slot sp).toNat+5) 1 = flag fst) :
+    Steps (Resume.code m d) 19 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
+      (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))]) := by
+  have a := inspectAt m d l mem saved sp pos i p u tagWord t nz k pages kind
   have c : ∀ r : Tail, ∀ s : State, Steps (Resume.code m d) 5
-      (atPC s pos i (onTop sp r) 167 depthIf [.i32 5,.i32 0])
+      (atPC s pos i (onTop sp r) 167 depthIf [.i32 (BitVec.ofNat 32 k),.i32 (boolI32 (decide (tagWord = 8)))])
       (atPC s pos i (onTop sp r) 172 sepIf [.i32 (slot sp)]) := by
     refine fun r s => ?_
     refine quiet _ _ _ _ ?_
-    refine fun _ _ => ?_ <;> refine rfl
+    refine fun _ _ => ?_
+    cases test with
+    | inl arr => cases arr; cases decide (tagWord = 8) <;> refine rfl
+    | inr obj => simp only [obj.1,decide_eq_true obj.2]; refine rfl
   have e : ∀ r : Tail, step (Resume.code m d) (atPC (world l mem saved sp) pos i r 172 sepIf [.i32 (slot sp)]) =
       if inBounds (world l mem saved sp) ((slot sp).toNat+5) 1 then Outcome.next
         (atPC (world l mem saved sp) pos i r 173 sepIf [.i32 (BitVec.ofNat 32 (readBytes mem ((slot sp).toNat+5) 1))]) []
       else .trap "out of bounds load" := fun _ => rfl
-  have ok : inBounds (world l mem saved sp) ((slot sp).toNat+4) 1 = true :=
-    decide_eq_true (by omega : ((slot sp).toNat+4) + 1 ≤ l.1 * 65536)
   have yes : inBounds (world l mem saved sp) ((slot sp).toNat+5) 1 = true :=
     decide_eq_true (by omega : ((slot sp).toNat+5) + 1 ≤ l.1 * 65536)
-  have h := Eq.trans (b (onTop sp (stringLocals p tagWord u t))) (ite_eq_left ok)
   have j := Eq.trans (e (onTop sp (stringLocals p tagWord u t))) (ite_eq_left yes)
-  simp only [kind] at h
   simp only [firstByte] at j
-  refine chain (chain (a _ rfl) (single h)) (chain (c (stringLocals p tagWord u t) _) (single j))
+  refine chain a (chain (c (stringLocals p tagWord u t) _) (single j))
 
 theorem chooseSep (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i p u tagWord : Word)
-    (t : Tail) (notKey : tagWord ≠ 8) (fst : Bool) (pages : 2 ≤ l.1)
+    (t : Tail) (fst : Bool) (pages : 2 ≤ l.1)
     (kind : readBytes mem 11268 1 = 5) (firstByte : readBytes mem 11269 1 = flag fst) :
     Steps (Resume.code m d) 19 (atPC (world l mem saved 1) pos i (stringLocals p tagWord u t) 154)
       (atPC (world l mem saved 1) pos i (top (stringLocals p tagWord u t)) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))]) := by
-  refine chooseAt m d l mem saved 1 pos i p u tagWord t (by decide) notKey fst
+  refine chooseAt m d l mem saved 1 pos i p u tagWord t (by decide) 5 (Or.inl rfl) fst
     (by omega : 11264+6 ≤ l.1*65536) kind firstByte
 
 def sepCost (fst : Bool) : Nat := if fst then 7 else 11
@@ -628,11 +652,15 @@ def closeMem (mem : Mem) (pos r : Word) := if r = 0 then writeBytes mem pos.toNa
 def closeLog (pos r : Word) : List Store := if r = 0 then [⟨pos.toNat,1⟩] else []
 def closeCost (r : Word) : Nat := if r = 0 then 24 else 2
 
+def Container (k : Nat) := k = 5 ∨ k = 6
+def opener (k : Nat) : UInt8 := if k == Flight.tArray then 91 else 123
+def emptyWord (k : Nat) := if k == Flight.tArray then 23899 else 32123
+
 theorem popAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i : Word)
     (t : Tail) (pages : (slot sp).toNat+6 ≤ l.1*65536) (space : pos.toNat + 1 ≤ l.1 * 65536)
-    (kind : readBytes mem ((slot sp).toNat+4) 1 = 5) :
+    (k : Nat) (box : Container k) (kind : readBytes mem ((slot sp).toNat+4) 1 = k) :
     Steps (Resume.code m d) 21 (atPC (world l mem saved sp) pos i (withRem sp t 0) 367 closing)
-      (atPC (world l (writeBytes mem pos.toNat 1 93) saved (sp-1)) (pos+1) i (withRem sp t 0) 350 closing) [⟨pos.toNat,1⟩] := by
+      (atPC (world l (writeBytes mem pos.toNat 1 (Flight.closer k).toNat) saved (sp-1)) (pos+1) i (withRem sp t 0) 350 closing) [⟨pos.toNat,1⟩] := by
   have a : ∀ s : State, Steps (Resume.code m d) 6 (atPC s pos i (withRem sp t 0) 367 closing)
       (atPC s pos i (withRem sp t 0) 373 closing [.i32 (slot sp),.i32 125,.i32 93,.i32 pos]) := by
     refine fun s => ?_
@@ -650,16 +678,22 @@ theorem popAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i :
   have h := Eq.trans b (ite_eq_left ok)
   simp only [kind] at h
   have c : ∀ s : State, Steps (Resume.code m d) 3
-      (atPC s pos i (withRem sp t 0) 374 closing [.i32 5,.i32 125,.i32 93,.i32 pos])
-      (atPC s pos i (withRem sp t 0) 377 closing [.i32 93,.i32 pos]) := by
+      (atPC s pos i (withRem sp t 0) 374 closing [.i32 (BitVec.ofNat 32 k),.i32 125,.i32 93,.i32 pos])
+      (atPC s pos i (withRem sp t 0) 377 closing [.i32 (BitVec.ofNat 32 (Flight.closer k).toNat),.i32 pos]) := by
     refine fun s => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
-    refine rfl
-  have store : step (Resume.code m d) (atPC (world l mem saved sp) pos i (withRem sp t 0) 377 closing [.i32 93,.i32 pos]) =
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
+  have store : step (Resume.code m d) (atPC (world l mem saved sp) pos i (withRem sp t 0) 377 closing
+    [.i32 (BitVec.ofNat 32 (Flight.closer k).toNat),.i32 pos]) =
       if inBounds (world l mem saved sp) pos.toNat 1 then Outcome.next
-        (atPC (world l (writeBytes mem pos.toNat 1 93) saved sp) pos i (withRem sp t 0) 378 closing)
-          [⟨pos.toNat,1⟩] else .trap "out of bounds store" := rfl
+        (atPC (world l (writeBytes mem pos.toNat 1 (Flight.closer k).toNat) saved sp) pos i (withRem sp t 0) 378 closing)
+          [⟨pos.toNat,1⟩] else .trap "out of bounds store" := by
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
   have fit : inBounds (world l mem saved sp) pos.toNat 1 = true := decide_eq_true space
   have e : ∀ x : Mem, Steps (Resume.code m d) 10 (atPC (world l x saved sp) pos i (withRem sp t 0) 378 closing)
       (atPC (world l x saved (sp-1)) (pos+1) i (withRem sp t 0) 350 closing) := by
@@ -683,7 +717,7 @@ theorem bracket (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : 
     (kind : readBytes mem 11268 1 = 5) :
     Steps (Resume.code m d) 24 (atPC (world l mem saved 1) pos i (left t 0) 367 closing)
       (check l (writeBytes mem pos.toNat 1 93) saved 0 (pos+1) i (left t 0)) [⟨pos.toNat,1⟩] := by
-  have step := popAt m d l mem saved 1 pos i t (by omega : 11264+6 ≤ l.1*65536) space kind
+  have step := popAt m d l mem saved 1 pos i t (by omega : 11264+6 ≤ l.1*65536) space 5 (Or.inl rfl) kind
   refine chain step ?_
   refine quiet _ 3 _ _ ?_
   refine fun f log => ?_
@@ -727,10 +761,7 @@ theorem emitReady (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i 
       (atPC (world l mem saved 1) pos (i+1) (fetched mem i t k) 154)
       (atPC (world l (emitMem mem pos fst k) saved 1) (nextPos pos fst k) (i+1)
         (top (fetched mem i t k)) 348) (emitLog pos fst k) := by
-  have no : (pick k).1 ≠ 8 := by
-    cases k with
-    | mk x y => cases x <;> cases y <;> decide +kernel
-  have c := chooseSep m d l mem saved pos (i+1) (ptr i) (field mem i) (pick k).1 t no fst pages kind firstByte
+  have c := chooseSep m d l mem saved pos (i+1) (ptr i) (field mem i) (pick k).1 t fst pages kind firstByte
   have e := separator m d l mem saved pos (i+1) (fetched mem i t k) fst pages (by omega)
   have dst : 65536 ≤ (dest pos fst).toNat ∧ (dest pos fst).toNat + 104 ≤ l.1 * 65536 := by
     have one : (1 : Word).toNat = 1 := rfl
@@ -1229,84 +1260,119 @@ def arrayAt (r : Word) (t : Tail) : Tail := (65552,5,r,t.2.2.2)
 def openingAt (l : Layout) (mem : Mem) (saved pos r : Word) (t : Tail) :=
   atPC (world l mem saved 0) pos 1 (arrayAt r t) 188
 
-def pushedAt (mem : Mem) (pos sp r : Word) :=
-  writeBytes (setCount (writeBytes mem pos.toNat 1 91) sp r) ((slot sp).toNat+4) 2 261
+def pushedAt (mem : Mem) (pos sp r : Word) (k : Nat) :=
+  writeBytes (setCount (writeBytes mem pos.toNat 1 (opener k).toNat) sp r) ((slot sp).toNat+4) 2 (k+256)
 def pushStores (pos sp : Word) : List Store :=
   [⟨pos.toNat,1⟩,⟨(slot sp).toNat,4⟩,⟨(slot sp).toNat+4,2⟩]
 
-theorem pushAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p r : Word) (t : Tail)
-    (pages : (slot (sp+1)).toNat+6 ≤ l.1*65536) (space : pos.toNat + 1 ≤ l.1 * 65536) (nz : r ≠ 0) :
-    Steps (Resume.code m d) 46 (atPC (world l mem saved sp) pos i (stringLocals p 5 r t) 188)
-      (again l (pushedAt mem pos (sp+1) r) saved (sp+1) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t))) (pushStores pos (sp+1)) := by
-  have a : Steps (Resume.code m d) 13 (atPC (world l mem saved sp) pos i (stringLocals p 5 r t) 188)
-      (atPC (world l mem saved sp) pos i (stringLocals p 5 r t) 301 valueLabel [.i32 (boolI32 (decide (r = 0)))]) := by
+theorem writeOpener (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p r : Word) (t : Tail)
+    (k : Nat) (box : Container k) (space : pos.toNat + 1 ≤ l.1 * 65536) (nz : r ≠ 0) :
+    Steps (Resume.code m d) 22 (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 188)
+      (atPC (world l (writeBytes mem pos.toNat 1 (opener k).toNat) saved sp) pos i
+        (stringLocals p (BitVec.ofNat 32 k) r t) 324 valueLabel) [⟨pos.toNat,1⟩] := by
+  have a : Steps (Resume.code m d) 13 (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 188)
+      (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 301 valueLabel [.i32 (boolI32 (decide (r = 0)))]) := by
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
-    refine rfl
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
   simp only [decide_eq_false nz] at a
-  have b : ∀ s : State, Steps (Resume.code m d) 8 (atPC s pos i (stringLocals p 5 r t) 301 valueLabel [.i32 0])
-      (atPC s pos i (stringLocals p 5 r t) 323 valueLabel [.i32 91,.i32 pos]) := by
+  have b : ∀ s : State, Steps (Resume.code m d) 8 (atPC s pos i (stringLocals p (BitVec.ofNat 32 k) r t) 301 valueLabel [.i32 0])
+      (atPC s pos i (stringLocals p (BitVec.ofNat 32 k) r t) 323 valueLabel [.i32 (BitVec.ofNat 32 (opener k).toNat),.i32 pos]) := by
     refine fun s => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
-    refine rfl
-  have c : step (Resume.code m d) (atPC (world l mem saved sp) pos i (stringLocals p 5 r t) 323 valueLabel [.i32 91,.i32 pos]) =
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
+  have c : step (Resume.code m d) (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 323 valueLabel
+    [.i32 (BitVec.ofNat 32 (opener k).toNat),.i32 pos]) =
       if inBounds (world l mem saved sp) pos.toNat 1 then Outcome.next
-        (atPC (world l (writeBytes mem pos.toNat 1 91) saved sp) pos i (stringLocals p 5 r t) 324 valueLabel)
-          [⟨pos.toNat,1⟩] else .trap "out of bounds store" := rfl
+        (atPC (world l (writeBytes mem pos.toNat 1 (opener k).toNat) saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 324 valueLabel)
+          [⟨pos.toNat,1⟩] else .trap "out of bounds store" := by
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
   have ok : inBounds (world l mem saved sp) pos.toNat 1 = true := decide_eq_true space
-  have e : ∀ x : Mem, Steps (Resume.code m d) 16 (atPC (world l x saved sp) pos i (stringLocals p 5 r t) 324 valueLabel)
-      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 340 valueLabel [.i32 r,.i32 (slot (sp+1))]) := by
+  refine chain (chain a (b _)) (single (Eq.trans c (ite_eq_left ok)))
+
+theorem pushAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p r : Word) (t : Tail)
+    (k : Nat) (box : Container k) (pages : (slot (sp+1)).toNat+6 ≤ l.1*65536) (space : pos.toNat + 1 ≤ l.1 * 65536) (nz : r ≠ 0) :
+    Steps (Resume.code m d) 46 (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 188)
+      (again l (pushedAt mem pos (sp+1) r k) saved (sp+1) (pos+1) i
+        (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t))) (pushStores pos (sp+1)) := by
+  have start := writeOpener m d l mem saved sp pos i p r t k box space nz
+  have e : ∀ x : Mem, Steps (Resume.code m d) 16 (atPC (world l x saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) r t) 324 valueLabel)
+      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 340 valueLabel
+        [.i32 r,.i32 (slot (sp+1))]) := by
     refine fun x => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
   have num : ∀ x : Mem, Steps (Resume.code m d) 1
-      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 340 valueLabel [.i32 r,.i32 (slot (sp+1))])
-      (atPC (world l (setCount x (sp+1) r) saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 341 valueLabel) [⟨(slot (sp+1)).toNat,4⟩] := by
+      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 340 valueLabel
+        [.i32 r,.i32 (slot (sp+1))])
+      (atPC (world l (setCount x (sp+1) r) saved (sp+1)) (pos+1) i
+        (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 341 valueLabel) [⟨(slot (sp+1)).toNat,4⟩] := by
     refine fun x => ?_
     have h : step (Resume.code m d)
-        (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 340 valueLabel [.i32 r,.i32 (slot (sp+1))]) =
+        (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 340 valueLabel
+          [.i32 r,.i32 (slot (sp+1))]) =
         if inBounds (world l x saved (sp+1)) (slot (sp+1)).toNat 4 then Outcome.next
-          (atPC (world l (setCount x (sp+1) r) saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 341 valueLabel) [⟨(slot (sp+1)).toNat,4⟩]
+          (atPC (world l (setCount x (sp+1) r) saved (sp+1)) (pos+1) i
+            (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 341 valueLabel) [⟨(slot (sp+1)).toNat,4⟩]
         else .trap "out of bounds store" := rfl
-    have fit : inBounds (world l x saved (sp+1)) (slot (sp+1)).toNat 4 = true := decide_eq_true (by omega : (slot (sp+1)).toNat+4 ≤ l.1 * 65536)
+    have fit : inBounds (world l x saved (sp+1)) (slot (sp+1)).toNat 4 = true
+      := decide_eq_true (by omega : (slot (sp+1)).toNat+4 ≤ l.1 * 65536)
     refine single (Eq.trans h (ite_eq_left fit))
-  have g : ∀ s : State, Steps (Resume.code m d) 4 (atPC s (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 341 valueLabel)
-      (atPC s (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 345 valueLabel [.i32 (5 ||| 256),.i32 (slot (sp+1))]) := by
+  have g : ∀ s : State, Steps (Resume.code m d) 4 (atPC s (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 341 valueLabel)
+      (atPC s (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 345 valueLabel
+        [.i32 (BitVec.ofNat 32 k ||| 256),.i32 (slot (sp+1))]) := by
     refine fun s => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  have packed : (5 ||| 256 : Word) = 261 := by decide +kernel
+  have packed : (BitVec.ofNat 32 k ||| 256 : Word) = BitVec.ofNat 32 (k+256) := by
+    cases box with
+    | inl h => cases h; decide +kernel
+    | inr h => cases h; decide +kernel
   simp only [packed] at g
   have mark : ∀ x : Mem, Steps (Resume.code m d) 1
-      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 345 valueLabel [.i32 261,.i32 (slot (sp+1))])
-      (atPC (world l (writeBytes x ((slot (sp+1)).toNat+4) 2 261) saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 346 valueLabel)
+      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 345 valueLabel
+        [.i32 (BitVec.ofNat 32 (k+256)),.i32 (slot (sp+1))])
+      (atPC (world l (writeBytes x ((slot (sp+1)).toNat+4) 2 (k+256)) saved (sp+1)) (pos+1) i
+        (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 346 valueLabel)
         [⟨((slot (sp+1)).toNat+4),2⟩] := by
     refine fun x => ?_
     have h : step (Resume.code m d)
-        (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 345 valueLabel [.i32 261,.i32 (slot (sp+1))]) =
+        (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 345 valueLabel
+          [.i32 (BitVec.ofNat 32 (k+256)),.i32 (slot (sp+1))]) =
         if inBounds (world l x saved (sp+1)) ((slot (sp+1)).toNat+4) 2 then Outcome.next
-          (atPC (world l (writeBytes x ((slot (sp+1)).toNat+4) 2 261) saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 346 valueLabel)
-            [⟨((slot (sp+1)).toNat+4),2⟩] else .trap "out of bounds store" := rfl
-    have fit : inBounds (world l x saved (sp+1)) ((slot (sp+1)).toNat+4) 2 = true := decide_eq_true (by omega : ((slot (sp+1)).toNat+4)+2 ≤ l.1 * 65536)
+          (atPC (world l (writeBytes x ((slot (sp+1)).toNat+4) 2 (k+256)) saved (sp+1)) (pos+1) i
+            (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 346 valueLabel)
+            [⟨((slot (sp+1)).toNat+4),2⟩] else .trap "out of bounds store" := by
+      cases box with
+      | inl h => cases h; refine rfl
+      | inr h => cases h; refine rfl
+    have fit : inBounds (world l x saved (sp+1)) ((slot (sp+1)).toNat+4) 2 = true
+      := decide_eq_true (by omega : ((slot (sp+1)).toNat+4)+2 ≤ l.1 * 65536)
     refine single (Eq.trans h (ite_eq_left fit))
   have jump : ∀ x : Mem, Steps (Resume.code m d) 2
-      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t)) 346 valueLabel)
-      (again l x saved (sp+1) (pos+1) i (onTop (sp+1) (stringLocals p 5 r t))) := by
+      (atPC (world l x saved (sp+1)) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t)) 346 valueLabel)
+      (again l x saved (sp+1) (pos+1) i (onTop (sp+1) (stringLocals p (BitVec.ofNat 32 k) r t))) := by
     refine fun x => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  refine chain (chain (chain (chain a (b _)) (single (Eq.trans c (ite_eq_left ok)))) (e _))
+  refine chain (chain start (e _))
     (chain (chain (num _) (g _)) (chain (mark _) (jump _)))
 
 theorem openArrayAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : Word) (t : Tail)
     (pages : 2 ≤ l.1) (space : pos.toNat + 1 ≤ l.1 * 65536) (nz : r ≠ 0) :
     Steps (Resume.code m d) 46 (openingAt l mem saved pos r t)
       (again l (pushed mem pos r) saved 1 (pos+1) 1 (top (arrayAt r t))) (pushLog pos) := by
-  refine pushAt m d l mem saved 0 pos 1 65552 r t (by omega : 11264+6 ≤ l.1*65536) space nz
+  refine pushAt m d l mem saved 0 pos 1 65552 r t 5 (Or.inl rfl) (by omega : 11264+6 ≤ l.1*65536) space nz
 
 theorem openArray (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
     (pages : 2 ≤ l.1) (space : pos.toNat + 1 ≤ l.1 * 65536) (nz : r ≠ 0) :
@@ -1373,25 +1439,32 @@ theorem nonempty (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
 def pairMem (mem : Mem) (pos : Word) := writeBytes mem pos.toNat 2 23899
 
 theorem pairAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p : Word) (t : Tail)
-    (space : pos.toNat + 2 ≤ l.1 * 65536) :
-    Steps (Resume.code m d) 27 (atPC (world l mem saved sp) pos i (stringLocals p 5 0 t) 188)
-      (atPC (world l (pairMem mem pos) saved sp) (pos+2) i (stringLocals p 5 0 t) 348) [⟨pos.toNat,2⟩] := by
-  have a : Steps (Resume.code m d) 21 (atPC (world l mem saved sp) pos i (stringLocals p 5 0 t) 188)
-      (atPC (world l mem saved sp) pos i (stringLocals p 5 0 t) 309 (⟨316,0,0⟩ :: valueLabel)
-        [.i32 23899,.i32 pos]) := by
+    (k : Nat) (box : Container k) (space : pos.toNat + 2 ≤ l.1 * 65536) :
+    Steps (Resume.code m d) 27 (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) 0 t) 188)
+      (atPC (world l (writeBytes mem pos.toNat 2 (emptyWord k)) saved sp) (pos+2) i
+        (stringLocals p (BitVec.ofNat 32 k) 0 t) 348) [⟨pos.toNat,2⟩] := by
+  have a : Steps (Resume.code m d) 21 (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) 0 t) 188)
+      (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) 0 t) 309 (⟨316,0,0⟩ :: valueLabel)
+        [.i32 (BitVec.ofNat 32 (emptyWord k)),.i32 pos]) := by
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
-    refine rfl
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
   have b : step (Resume.code m d)
-      (atPC (world l mem saved sp) pos i (stringLocals p 5 0 t) 309 (⟨316,0,0⟩ :: valueLabel)
-        [.i32 23899,.i32 pos]) =
+      (atPC (world l mem saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) 0 t) 309 (⟨316,0,0⟩ :: valueLabel)
+        [.i32 (BitVec.ofNat 32 (emptyWord k)),.i32 pos]) =
       if inBounds (world l mem saved sp) pos.toNat 2 then Outcome.next
-        (atPC (world l (pairMem mem pos) saved sp) pos i (stringLocals p 5 0 t) 310 (⟨316,0,0⟩ :: valueLabel))
-        [⟨pos.toNat,2⟩] else .trap "out of bounds store" := rfl
+        (atPC (world l (writeBytes mem pos.toNat 2 (emptyWord k)) saved sp) pos i
+          (stringLocals p (BitVec.ofNat 32 k) 0 t) 310 (⟨316,0,0⟩ :: valueLabel))
+        [⟨pos.toNat,2⟩] else .trap "out of bounds store" := by
+    cases box with
+    | inl h => cases h; refine rfl
+    | inr h => cases h; refine rfl
   have ok : inBounds (world l mem saved sp) pos.toNat 2 = true := decide_eq_true space
   have c : ∀ x : Mem, Steps (Resume.code m d) 5
-      (atPC (world l x saved sp) pos i (stringLocals p 5 0 t) 310 (⟨316,0,0⟩ :: valueLabel))
-      (atPC (world l x saved sp) (pos+2) i (stringLocals p 5 0 t) 348) := by
+      (atPC (world l x saved sp) pos i (stringLocals p (BitVec.ofNat 32 k) 0 t) 310 (⟨316,0,0⟩ :: valueLabel))
+      (atPC (world l x saved sp) (pos+2) i (stringLocals p (BitVec.ofNat 32 k) 0 t) 348) := by
     refine fun x => ?_
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
@@ -1402,7 +1475,7 @@ theorem pair (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos : Word)
     (space : pos.toNat + 2 ≤ l.1 * 65536) :
     Steps (Resume.code m d) 32 (opening l mem pos 0)
       (check l (pairMem mem pos) 0 0 (pos+2) 1 (arrayLocals 0)) [⟨pos.toNat,2⟩] := by
-  have path := pairAt m d l mem 0 0 pos 1 65552 zeroes space
+  have path := pairAt m d l mem 0 0 pos 1 65552 zeroes 5 (Or.inl rfl) space
   refine chain path ?_
   refine quiet _ 5 _ _ ?_
   refine fun f log => ?_
