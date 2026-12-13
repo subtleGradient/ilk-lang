@@ -71,9 +71,6 @@ theorem residual (s u : State) (dst src stop d p : Word) (a : Row) (k width : Na
     simp only [Flight.byteAt,List.getD,List.getElem?_drop]
     refine valid (k+j) (by omega)
 
-def Covers (dst width : Nat) (writes : List Store) :=
-  ∀ w, w ∈ writes → dst ≤ w.addr ∧ w.addr+w.len ≤ dst+width
-
 -- The loop ends immediately before the closing quote. The stronger lower bound
 -- on the emitted length absorbs even the last speculative block into the row.
 def Run (s : State) (dst stop : Word) (a : Row) (start : State) :=

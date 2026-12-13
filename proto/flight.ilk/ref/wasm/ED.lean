@@ -242,4 +242,117 @@ theorem digitLaw (y z : UInt8) (hy : cont y) (hz : cont z) (high : y.toNat ≥ 1
   simp only [eq y 160 high,eq z 128 c] at h
   refine h
 
+theorem writtenAt (mem : Mem) (a n data j : Nat) (h : j < n) :
+    (writeBytes mem a n data (a+j)).toNat = data / 2^(8*j) % 256 := by
+  have inside : a ≤ a+j ∧ a+j < a+n := ⟨Nat.le_add_right _ _,Nat.add_lt_add_left h _⟩
+  have val : writeBytes mem a n data (a+j) = BitVec.ofNat 8 (data / 2^(8*(a+j-a))) :=
+    ite_eq_left inside
+  simp only [val,Nat.add_sub_cancel_left]
+  refine rfl
+
+theorem rawBytes (mem : Mem) (a : Nat) (y z : UInt8) :
+    Span (rawED mem a y z) a (a+3) [237,y,z] ∧ FrameOK mem (rawED mem a y z) a 3 := by
+  have h := storeFrame mem a 1 237
+  have k := storeFrame (writeBytes mem a 1 237) (a+1) 2 (rawTail y z).toNat
+  have pre : Span (writeBytes mem a 1 237) a (a+1) [237] :=
+    singleton 237 (writtenAt mem a 1 237 0 (by decide))
+  have start : Span (rawED mem a y z) a (a+1) [237] := by
+    refine transfer pre ?_
+    refine fun i _ lt => ?_
+    refine k i (Or.inl lt)
+  have ly : y.toNat < 256 := y.toBitVec.isLt
+  have lz : z.toNat < 256 := z.toBitVec.isLt
+  have val : (rawTail y z).toNat = y.toNat + 256*z.toNat :=
+    Nat.mod_eq_of_lt (by omega : y.toNat+256*z.toNat < 2^32)
+  have left : (rawED mem a y z (a+1)).toNat = y.toNat := by
+    have eq := writtenAt (writeBytes mem a 1 237) (a+1) 2 (rawTail y z).toNat 0 (by decide)
+    refine Eq.trans eq ?_
+    simp only [val,Nat.mul_zero,Nat.pow_zero,Nat.div_one]
+    omega
+  have right : (rawED mem a y z (a+2)).toNat = z.toNat := by
+    have eq := writtenAt (writeBytes mem a 1 237) (a+1) 2 (rawTail y z).toNat 1 (by decide)
+    refine Eq.trans eq ?_
+    simp only [val]
+    omega
+  refine ⟨joinSpan (joinSpan start (singleton y left)) (singleton z right),?_⟩
+  refine fun i outside => ?_
+  refine Eq.trans (k i (by omega)) (h i (by omega))
+
+theorem appendDigit (mem : Mem) (a p : Nat) (xs : Row) (idx : Word) (pre : Span mem a p xs) :
+    Span (digitStore mem p idx) a (p+1) (xs ++ [digitByte idx]) := by
+  have h := storeFrame mem p 1 (digit idx).toNat
+  have keep : Span (digitStore mem p idx) a p xs := by
+    refine transfer pre ?_
+    refine fun i _ lt => ?_
+    refine h i (Or.inl lt)
+  have val : (digitStore mem p idx p).toNat = (digitByte idx).toNat := by
+    have eq := writtenAt mem p 1 (digit idx).toNat 0 (by decide)
+    simp only [Nat.mul_zero,Nat.pow_zero,Nat.div_one,Nat.add_zero] at eq
+    refine eq
+  refine joinSpan keep (singleton _ val)
+
+theorem escapedBytes (mem : Mem) (a : Nat) (cp : Word) :
+    Span (escapedED mem a cp) a (a+6) (surrogateBytes cp) ∧
+    FrameOK mem (escapedED mem a cp) a 6 := by
+  have prefixSpan : Span (slashD mem a) a (a+3) [92,117,100] := by
+    have x : (slashD mem a a).toNat = 92 := writtenAt mem a 4 6583644 0 (by decide)
+    have y : (slashD mem a (a+1)).toNat = 117 := writtenAt mem a 4 6583644 1 (by decide)
+    have z : (slashD mem a (a+2)).toNat = 100 := writtenAt mem a 4 6583644 2 (by decide)
+    refine joinSpan (joinSpan (singleton 92 x) (singleton 117 y)) (singleton 100 z)
+  have x := appendDigit _ _ _ _ (upper cp) prefixSpan
+  have y := appendDigit _ _ _ _ (middle cp) x
+  have z := appendDigit _ _ _ _ (loNibble cp) y
+  refine ⟨z,fun i outside => ?_⟩
+  have firstStore := storeFrame mem a 4 6583644
+  have d := storeFrame (slashD mem a) (a+3) 1 (digit (upper cp)).toNat
+  have e := storeFrame (digit1 mem a cp) (a+4) 1 (digit (middle cp)).toNat
+  have f := storeFrame (digit2 mem a cp) (a+5) 1 (digit (loNibble cp)).toNat
+  refine Eq.trans (f i (by omega)) (Eq.trans (e i (by omega))
+    (Eq.trans (d i (by omega)) (firstStore i (by omega))))
+
+theorem logBounds (a : Nat) : Covers a 3 (rawLog a) ∧ Covers a 6 (edLog a) := by
+  refine ⟨fun w h => ?_,fun w h => ?_⟩
+  · simp only [rawLog,List.mem_cons,List.not_mem_nil,or_false] at h
+    cases h with
+    | inl e => cases e; and_intros <;> simp <;> omega
+    | inr e => cases e; and_intros <;> simp <;> omega
+  · simp only [edLog,List.mem_cons,List.not_mem_nil,or_false] at h
+    cases h with
+    | inl e => cases e; and_intros <;> simp <;> omega
+    | inr e =>
+      cases e with
+      | inl e => cases e; and_intros <;> simp <;> omega
+      | inr e =>
+        cases e with
+        | inl e => cases e; and_intros <;> simp <;> omega
+        | inr e => cases e; and_intros <;> simp <;> omega
+
+theorem emitED (s : State) (dst src stop : Word) (t : Tail) (v : Vec) (y z : UInt8)
+    (more : src.toNat+3 ≤ stop.toNat) (before : stop.toNat ≤ dst.toNat)
+    (base : 512 ≤ dst.toNat) (table : tables s.mem) (room : dst.toNat+6 ≤ s.pages*65536)
+    (lead : (s.mem src.toNat).toNat = 237) (second : (s.mem (src.toNat+1)).toNat = y.toNat)
+    (third : (s.mem (src.toNat+2)).toNat = z.toNat) (hy : cont y) (hz : cont z) :
+    ∃ (f : Nat) (mem : Mem) (w : Word) (u : Tail) (log : List Store),
+      Steps encoder f (loopState s dst src stop t v 69)
+        (loopState { s with mem := mem } (dst+w) (src+3) stop u v 15) log ∧
+      3 ≤ w.toNat ∧ w.toNat ≤ 6 ∧ Span mem dst.toNat (dst.toNat+w.toNat) (triple y z) ∧
+      FrameOK s.mem mem dst.toNat w.toNat ∧ Covers dst.toNat w.toNat log := by
+  have a := edBranch s dst src stop t v y more (by omega) (by omega) table lead second
+  simp only [scanBinding] at a ⊢
+  cases Decidable.em (y.toNat ≥ 160) with
+  | inr low =>
+    simp only [ite_eq_right low] at a
+    have path := chain a (ordinaryPath s dst src stop t v y z (by omega) (by omega) second third)
+    have ⟨span,keep⟩ := rawBytes s.mem dst.toNat y z
+    simp only [triple,ite_eq_right low]
+    refine ⟨_,_,3,_,_,path,by decide,by decide,span,keep,(logBounds _).1⟩
+  | inl high =>
+    simp only [ite_eq_left high] at a
+    have ⟨hi,mid,lo,law⟩ := digitLaw y z hy hz high
+    have load := getCP s dst src stop t v y z (by omega) second third
+    have path := chain (chain a load) (surrogatePath s dst src stop t v _ hi mid lo base table room)
+    have ⟨span,keep⟩ := escapedBytes s.mem dst.toNat (lowTwelve y z)
+    simp only [triple,ite_eq_left high,← law]
+    refine ⟨_,_,6,_,_,path,by decide,by decide,span,keep,(logBounds _).2⟩
+
 end Quote

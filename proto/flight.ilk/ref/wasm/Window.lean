@@ -129,4 +129,7 @@ theorem blockProgress (s : State) (dst src stop : Word) (n : Nat)
           refine h
         refine use
 
+def Covers (dst width : Nat) (writes : List Store) :=
+  ∀ w, w ∈ writes → dst ≤ w.addr ∧ w.addr+w.len ≤ dst+width
+
 end Quote
