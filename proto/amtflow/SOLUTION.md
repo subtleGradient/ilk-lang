@@ -48,6 +48,11 @@ current in the tested algebraic class for all free lifts. An unrestricted
 skew correction permits unequal energy and momentum weights but still
 cannot keep the scale load. A transverse correction restores equality.
 The surviving stress carries waves without supplying a scale equation.
+[A local rate audit](AMT-LIFT-RATE-REVIEW.md) finds that even two
+orthogonality requirements leave a rotational rate undetermined on
+regular patches. [The finite-derivative test](AMT-PACKET-JETS.md)
+uses that freedom to exclude an algebraic load term even when regular
+derivative stresses are allowed. A law fixing that rate changes the test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
