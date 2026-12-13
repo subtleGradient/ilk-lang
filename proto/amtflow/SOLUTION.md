@@ -962,6 +962,9 @@ on the prepared periodic profile.
 the logarithmic interval. [Compact tilt packet](AMT-NULL-TILT-PACKET.md)
 tests frequency selection by a fixed smooth localized
 seed with no carrier wave.
+[Staged preparation](AMT-NULL-TILT-PREP.md) uses a broad
+rate contrast to make the tilt and a later smooth clock
+pulse to seed growth. It is not a one-shot discovery.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
