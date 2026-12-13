@@ -14,4 +14,6 @@ In the next step **two offset fronts** slide past each other in opposite directi
 
 A launch can contain the sliding couple without containing a closed vortex. [G5 prescribes the opposing streams](../../shatter/ensemble2d.py#L63-L66). Check [launch provenance](../FRONT-LAUNCHES.md) and [trace both curl derivatives and the density–pressure cross product](../FRONT-SLIP.md) before attributing rotation to overlap.
 
+**Does a transverse momentum change prove first slip?** Even [shear-free translation carries symmetric momentum](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L449). Our [first-slip test](../TENSOR-FIRST-SLIP.md) checks the temporal conservation equation alongside [spatial momentum balance](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L452-L478) on an initially skew-free patch. A residual can rule out a proposed symmetric continuation without establishing how the [offset streams](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L182-L188) arise.
+
 Next: [which speed?](observer.md) · [rotation after roll-up](rotation.md) · [what holds the wall open?](wall.md) · [collider cascades](accelerator.md)
