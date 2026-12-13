@@ -42,6 +42,13 @@ a measured pulse lifetime or a purely second-order skew correction.
 still gives a contradiction within seven radii for every nonnegative
 constant coefficient under the same packet assumptions.
 
+[Classifying the stress instead](AMT-PACKET-STRESS.md) leaves a
+Maxwell multiple as the only separately conserved symmetric quadratic
+current in the tested algebraic class for all free lifts. An unrestricted
+skew correction permits unequal energy and momentum weights but still
+cannot keep the scale load. A transverse correction restores equality.
+The surviving stress carries waves without supplying a scale equation.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
