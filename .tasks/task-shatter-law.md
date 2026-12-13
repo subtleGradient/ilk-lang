@@ -47,6 +47,8 @@ The original failure is [mechanically reachable for some potentials](../proto/am
 
 [Compensated shear loss](../proto/amtflow/AST-CUBIC-LOSS.md) bounds resting charge drift conditionally. The [moving-set estimate](../proto/amtflow/AST-CUBIC-TRAVEL.md) uses bounded response to remove extra density regularity for orbital control, retaining it for absolute work. Challenge continuation of the material neighbourhood; orbital closeness is not a proof of smooth evolution or formation.
 
+Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) from [conditional retention of a prepared moving energy core](../proto/amtflow/AST-CUBIC-TRACK.md). Independently challenge the compensator, tracking and smooth continuation before relying on the latter. Neither theorem supplies capture from neutral rest.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

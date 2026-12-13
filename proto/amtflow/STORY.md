@@ -81,6 +81,10 @@ The preprint's exterior work integral gives a radius-dependent energy. Testing t
 
 The [massless rotor](AST-WEDGE-ROTOR.md) cannot keep its oscillatory tail localized in the tested class. We changed the tail equation deliberately. A [constructed charged cycle](AST-CHARGE.md) now moves through a medium whose parcels remain exactly at rest. It changes the sound response as it passes. This shows what a positive reverse control can look like and what it costs: extra field content, a frequency scale and an attractive interaction. None of these is established by the printed tensor. The hard question is whether ordinary mechanical work can leave a stable localized cycle rather than just radiation. Do not count a choice of internal frequency as a predicted species.
 
+## Generating a cycle and keeping it are different tests · 2026-12-12
+
+The first charged cycle could pump sound, and [pure mechanical loading](AST-CHARGE-MECH-EXIT.md) could drive the material cone past light. Moving the interaction to [higher order in compression](AST-CUBIC.md) preserves signed charging but changes the acoustic prediction: the field first affects the quadratic pressure response. The bounded version now has two distinct conditional outcomes. [Small total releases disperse](AST-CUBIC-SCATTER.md), whereas [small errors around a prepared cycle](AST-CUBIC-TRACK.md) leave a moving energy core. Both depend on material regularity. We still need to explain how the medium gets from a neutral drive to the second regime, and why it would have this extra field content at all.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
