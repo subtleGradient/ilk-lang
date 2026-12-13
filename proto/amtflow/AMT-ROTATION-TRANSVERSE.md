@@ -80,8 +80,10 @@ added to `r_t` does not change these curl rows.
 
 Suppose instead the d equation projects F onto divergence-free
 vectors by the all-space Helmholtz projector Π. This would
-generally change local work by a pressure flux and introduce
-an elliptic solve. Do not assume it always violates causality:
+introduce an elliptic solve and can even change integrated energy,
+as the [independent review](AMT-ROTATION-TRANSVERSE-REVIEW.md)
+shows, correcting the pressure-flux description at `da783ce`.
+Do not assume it always violates causality:
 test the necessary support condition. For two compact starts
 agreeing outside a ball, finite dependence requires the difference
 of their initial d rates to vanish outside that ball. The
