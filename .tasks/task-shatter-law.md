@@ -1628,6 +1628,9 @@ checks the turning detector bound. The pure magnetic
 branch loses a complete characteristic basis before
 trace reversal. Check mixed loads against constrained
 stiffness before inferring a general obstruction.
+[AT291 review](../proto/amtflow/AMT-FILLED-MAGNETIC-REVIEW.md)
+confirms the ordering. [AT292](../proto/amtflow/AMT-FILLED-MIXED.md)
+tests the mixed dilation trace under local work convexity.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)

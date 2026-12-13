@@ -899,7 +899,9 @@ confirms the estimate without an acceleration bound.
 The [strong magnetic test](AMT-FILLED-MAGNETIC.md)
 finds a loss of predictivity before the magnetic
 stress can reverse the dilation trace on the pure
-magnetic branch. Independent check pending.
+magnetic branch. [Magnetic review](AMT-FILLED-MAGNETIC-REVIEW.md)
+confirms breakdown at `B²=1/24` before the trace
+vanishes at `1/20`.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
