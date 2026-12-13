@@ -88,7 +88,9 @@ In the [quadratic two-form test](LAW-SLOPE.md), a luminal field at rest must hav
 
 [PROPOSED G1](LAW-GRADIENT.md) lets electric and magnetic disturbances respond differently to deformation. Equal coefficients fail near rest. Unequal coefficients can pass locally, but an electric load of `137/400` defeats the tested family near nonzero compression. G1 replaces the PP load map and introduces a coefficient ratio r.
 
-[Electric, magnetic and crossed backgrounds](LAW-NONLINEAR.md) impose compatible leading-order bounds on a nonlinear field energy. This changes the field law even at zero strain, unlike G1. The added coefficients have no independent determination here. Passing the weak-field test leaves finite-field stability open.
+[Electric, magnetic and crossed backgrounds](LAW-NONLINEAR.md) impose compatible leading-order bounds on a nonlinear field energy. This changes the field law even at zero strain, unlike G1. The added coefficients have no independent determination here.
+
+At the minimum tested correction, [both light polarizations propagate at exactly c](LAW-FINITE.md) on the stable, uniform, unstrained backgrounds. A sufficiently strong magnetic background still destabilizes the coupled material. One null plane wave leaves the material at rest, but overlapping waves can exert a force. The next test is whether strain breaks the exact speed equality. This action is also even under reversal of the field, so a purely mechanical drive still cannot create a field from zero in a unique evolution.
 
 The [G1 cone certificate](LAW-G1-CONE.md) gives sufficient conditions for causal propagation in every direction, including the interaction. **Passing initially does not guarantee continued causality.** In [three exact homogeneous controls](LAW-G1-PATH.md), relaxing strain lowers the dielectric coefficient. Conserved electric displacement then amplifies the field by more than 26 times in the formal relaxed limit. The weakest path stays certified. The middle path loses the certificate but remains causal by a sharper proof. The strongest develops a superluminal mixed mode despite exact energy balance. These prepared states do not demonstrate formation from rest.
 
@@ -104,9 +106,11 @@ There is a simpler experimental limit: [reversing the field leaves the mechanica
 
 On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel the extra acceleration mode exactly. Tuning that cancellation at rest alone leaves a growing mode under strain. A state-dependent change of variables leaves a possible nonlinear source. The unmatched magnetic term passes a plane-wave speed test but [fails finite propagation even with localized original data](LAW-SOURCE-SUPPORT.md). The material acceleration starts at zero in the coupled example, yet its time derivative is immediately nonzero arbitrarily far away. A bounded high-frequency wave speed did not guarantee causal signals.
 
-For the [state-dependent shift](LAW-SOURCE-SHIFT.md), a homogeneous background gives no new linear source. In contrast, at an unloaded static heat spot a nonzero spatial gradient of the shift coefficient can mix a mechanical mode with a luminal wave and push a speed above c. Extending that test to density gradients requires accounting for the accompanying material acceleration.
+For the [state-dependent shift](LAW-SOURCE-SHIFT.md) with the material velocity, homogeneous field-free backgrounds give no new linear source. Nonzero first sensitivity to heat or density at relaxed rest allows superluminal modes on explicit heat spots or compression data, even including the material acceleration. Dependence on shape alone or a vanishing first derivative at rest escapes these tests.
 
 ### U7 · Can the same motion come back?
+
+[The source's linear Maxwell law](AMT-LOSS.md) gives positive loss per driven cycle at every positive finite frequency. It does not supply R1's finite-strain law. A high storage fraction alone does not imply permanent locking. One discriminating test is to hold a fixed shear for different durations, unload, and measure signed residual stress and net work. Linear Maxwell relaxation depends on hold duration; the tested rate-independent yield rule does not.
 
 For smooth, unforced SC-1 + R1 in full space with the stated decay, [a localized state that repeats up to translation](SC1-RECURRENCE.md) has **no mechanical motion**. Heat production cannot be positive cycle after cycle if the heat distribution returns. With production zero, the relaxed memory follows the deformation without shear. A separate integral identity then rules out localized expansion and rotation. This works even if the region has a net material deficit.
 
