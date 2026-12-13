@@ -20,7 +20,7 @@ Done with matched-history or exact witnesses, a reconstruction/ambiguity table b
 - **W3 (exact):** same U, same split (`|L|`, `|R|`) and orthogonal pairs with `|Dλ| > 0` on both lifts, plus Faraday-consistent data.
   - The proposed face powers, `S_a` couple and `T_c` differ between the lifts.
   - `P_c(U−η)`, κM and PP 155's radius agree.
-  - It exists only on a special profile (`Λ′P = κ₀Λ²`) and as a discrete branch.
+   - This construction uses a special profile (`Λ′P = κ₀Λ²`); global isolation is unproved.
 - **Uniqueness conditions:**
   - First-order variations are β-remaps.
   - The Hamilton–Jacobi boundary argument: the same R on a surface transverse to R fixes R on its R-line tube.

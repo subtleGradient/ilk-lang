@@ -17,8 +17,8 @@ Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [Ho
 
 Parallel investigations (see individual tasks for current status):
 
-1. [State sufficiency](task-shatter-state.md) and [reciprocal response](task-shatter-response.md): the latter [excludes a family of load-only interactions](../proto/amtflow/SC1-RESPONSE.md). Any [closed law](task-shatter-law.md) must show which assumption it changes and check the consequences.
-2. [Localization without a hole](task-shatter-localize.md): identify what could select a finite size and protect identity, including the possibility that nothing does.
+1. **Next: [one closed intact law](task-shatter-law.md).** [State sufficiency](task-shatter-state.md) found a fixed-split ambiguity; [reciprocal response](task-shatter-response.md) excluded a family of load-only interactions. Both audits are complete. The law must resolve the ambiguity for physical observables and show which coupling assumptions it changes.
+2. [Localization without a hole](task-shatter-localize.md) supplies a moving-frame test and a heat-only control. A static energy peak alone cannot establish self-binding.
 3. [Blind field detection](task-shatter-fields.md) passed for manufactured compact profiles. [Material enclosure detection](task-shatter-detect.md) remains pending after D3. Require motion bounds from replay and independent event checks. Neither supplies physical evidence.
 4. [Noise benchmark](task-shatter-noise.md) passed its synthetic dry run. [Replay viewer](task-shatter-replay-tool.md): make diagnostic histories inspectable without waiting for new physics.
 

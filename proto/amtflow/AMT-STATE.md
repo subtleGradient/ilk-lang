@@ -104,13 +104,14 @@ liftable variation `δR = dχ` needs three conditions:
 * `b·dχ = 0`, to keep `R∧dR = 0`, since Ω is fixed;
 * `dχ` exact.
 
-For an orthogonal pair, `R × b = λ|∇β|²∇λ`. That identity is checked,
+On a regular patch with `R × b ≠ 0`, for an orthogonal pair, `R × b = λ|∇β|²∇λ`. That identity is checked,
 together with a non-orthogonal control. So `dχ ∥ ∇λ`, which gives
 `χ = F(λ)`: the β-remap `(λ, β + G(λ))`. That remap changes `|R|²` at
 second order by `F′²|∇λ|²` ([AMT-TOPOLOGY](AMT-TOPOLOGY.md#the-gauge-of-u-is-β-reparametrization)).
 A same-U deformation must cancel this at higher order. W3 does so only
-through a square-root branch: `P ∝ √|k|`. So W3 is a discrete alternative,
-not a member of a smooth family.
+through a square-root branch: `P ∝ √|k|`. This supplies distinct lifts.
+First-order constraints alone do not prove isolation in the full solution
+space: higher-order corrections to a remap could preserve the norm.
 
 **Boundary uniqueness (paper, standard).** `χ` obeys the Hamilton–Jacobi
 equation `2R·∇χ + |∇χ|² = 0`. The surface Σ is non-characteristic iff
