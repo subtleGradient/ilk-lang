@@ -905,6 +905,10 @@ the estimate. [Acoustic emission](AMT-NULL-SOUND.md)
 predicts a signed sixth-order compression pulse from
 asymmetric collisions, in a detector region already free
 of skew.
+[Clock breakdown](AMT-NULL-BREAK.md) predicts finite-time
+gradient failure of this plane history and excludes a
+two-state clock shock preserving compatibility, shift
+flux and stress.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
