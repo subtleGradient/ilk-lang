@@ -1,9 +1,0 @@
-#!/bin/bash
-set -eu
-for mode in 4 3; do
-    for u in .12 .20 .30; do
-        if [ "$mode" = 3 ] && [ "$u" = .12 ]; then continue; fi
-        bash memvoid_run 36 "$mode" "$1" "$u" 0 1 48
-        python memvoid_score.py "36-$mode-$1-$u-0-1-48"
-    done
-done

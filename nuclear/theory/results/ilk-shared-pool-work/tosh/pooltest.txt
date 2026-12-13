@@ -1,2 +1,0 @@
-threads before and after load/unload: 8 8
-pooltest: ok
