@@ -89,12 +89,12 @@ boosts of u,b and the measurement domain.
 
 Use inertial coordinates t,x,y,z, with `b=B ∂z`, B positive,
 and `θ=Γ(dt−z dx−z² dy)` in a small patch about zero,
-`Γ=(1−z²−z⁴)^(−1/2)`. Then `J=1/B` for transverse
+`Γ=(1−z²−z⁴)^(−1/2)`. Then `J=B` for transverse
 coordinates t,x,y. The transport requirement becomes
 
-    vᵗ−z vˣ−z² vʸ=1/(B Γ).
+    vᵗ−z vˣ−z² vʸ=B/Γ.
 
-The first three rows are independent. For `B=1/Γ` the
+The first three rows are independent. For `B=Γ` the
 unique result is `v=(1,0,0)`, giving `F=dx∧dy`. Replacing
 the right side by `1+z³` fails the third derivative row
 at zero. Replacing it instead by `1+t` passes the entire
@@ -121,7 +121,7 @@ second s jets of θ within this surface can therefore make
 in that order. Chart metric derivatives give fixed lower terms
 at each step. Next replace b by `f b`, f positive, equal to
 one through order two at the point. In the same transverse
-coordinates the transport right side becomes `J/f`, with
+coordinates the transport right side becomes `f J`, with
 θ unchanged. Arbitrarily changing `∂s³ f` changes the third
 equation while leaving v at the point fixed. Thus full rank
 with failed third row is itself open dense. Local smooth
@@ -136,3 +136,8 @@ keeps F fixed while changing that velocity. The test uses
 spacetime jets, not necessarily available from one stored
 slice, and reconstructs a derived quantity rather than adding
 a history channel. Analytic deduction after `86245f1`.
+
+Correction to `fbcf865`: `∂s=b=B∂z` gives `dz/ds=B`,
+so the volume density multiplies by B, not its reciprocal.
+This corrects the example amplitudes and rescaling in §4;
+the row test and the rank conclusions use the same J as §2.
