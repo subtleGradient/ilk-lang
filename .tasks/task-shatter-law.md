@@ -1282,6 +1282,12 @@ tests general cold optics. Bridge the gap to the
 three-label pump with two first-gradient clocks.
 [AT226 review](../proto/amtflow/AMT-NULL-HESSIAN-RELEASE-REVIEW.md)
 confirms the flat-release obstruction.
+
+[AT228](../proto/amtflow/AMT-NULL-TWO-CLOCK.md) tests
+the saturated cone. Keep the constant wedge in the
+Maxwell square and test the original F in the overlap.
+[AT227 review](../proto/amtflow/AMT-NULL-HESSIAN-OPTICS-REVIEW.md)
+confirms the constitutive normalization.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

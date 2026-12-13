@@ -1136,6 +1136,11 @@ from a compatible flat launch in that sector.
 [Cold optics](AMT-NULL-HESSIAN-OPTICS.md) tests the
 same obstruction with arbitrary positive isotropic
 electric and magnetic stiffness and an axion pairing.
+[Optics review](AMT-NULL-HESSIAN-OPTICS-REVIEW.md) confirms
+the obstruction at all positive isotropic cold speeds.
+[Two-clock null test](AMT-NULL-TWO-CLOCK.md) permits
+only constant linear wedge coefficients when the
+Maxwell block saturates light at every cold pair.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
