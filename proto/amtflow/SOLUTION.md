@@ -1145,6 +1145,9 @@ Maxwell block saturates light at every cold pair.
 verifies necessity. [Loaded two-clock cone](AMT-NULL-TWO-CONE.md)
 keeps the constant wedge inside the Maxwell square
 but uses the unshifted field in nonlinear feedback.
+[Two-clock emission](AMT-NULL-TWO-EMISSION.md) tests a
+signed cubic field and sixth-order outgoing flux beyond
+the primary sound cone from one compact rate disturbance.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

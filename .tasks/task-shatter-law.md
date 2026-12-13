@@ -1293,6 +1293,10 @@ confirms the constitutive normalization.
 confirms the cold test. [AT229](../proto/amtflow/AMT-NULL-TWO-CONE.md)
 tests the loaded law. Determine if a single clock-rate
 profile launches an independent outgoing field.
+
+[AT230](../proto/amtflow/AMT-NULL-TWO-EMISSION.md)
+tests finite emission. Resolve permanent escape in
+the canonical G variables and the distinct F readout.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
