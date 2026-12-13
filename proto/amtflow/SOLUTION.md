@@ -774,6 +774,9 @@ initial patch inside its inner light cone when q stays
 locally away from zero, without a rapidity bound.
 [Vacuum review](AMT-CONE-HOLE-REVIEW.md) also proves a
 weaker speed bound from relative pressure alone.
+[Concentration test](AMT-CONE-CONCENTRATION.md)
+recovers light speed under a local exponential
+pressure moment even when q approaches zero.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the
@@ -1279,6 +1282,8 @@ single quarter-cycle from a time interval. [Locked
 inverse](AMT-NULL-TWO-LOCK-INVERSE.md) tests recovery
 using the longitudinal electric value and rate in
 the homogeneous inverse-derivative norm.
+[Locked inverse review](AMT-NULL-TWO-LOCK-INVERSE-REVIEW.md)
+confirms the two-sided estimate on compatible slices.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

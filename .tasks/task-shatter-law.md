@@ -1455,6 +1455,11 @@ inverse norm without storing an extra recovered field.
 confirms the movie obstruction. [AT260](../proto/amtflow/AMT-NULL-TWO-LOCK-INVERSE.md)
 tests a sufficient inverse. Return to the open
 flat PP cold-domain question with no q margin.
+
+[AT260 review](../proto/amtflow/AMT-NULL-TWO-LOCK-INVERSE-REVIEW.md)
+verifies the inverse norm. [AT261](../proto/amtflow/AMT-CONE-CONCENTRATION.md)
+tests the singular pressure tail. Remove the relative
+pressure bound and test a distributional tail criterion.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
