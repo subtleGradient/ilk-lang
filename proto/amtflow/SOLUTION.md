@@ -28,6 +28,8 @@ C  interaction    ▆▁▅▁▇▁▁▂▄▄▄▇▂▇█▅▄▂▂▇�
 
 **A–B · What stayed put?** In [manufactured fully occupied fields](FIELDS-F2.md), a compact pattern stayed in place while all the material inside it passed through. The trackers distinguished compact profiles from dispersal, but removing one observation made continuous motion, splitting and replacement look identical. Both trackers then withheld every verdict. Physical use still needs a verified energy balance and enough spatial and temporal resolution to detect interruptions.
 
+[Replaying every saved state exactly](DETECT3-D4.md) can still miss a closure between observations. For one historical MEET opening, specifying straight motion between **each regenerated step** certified continuous enclosure across 31 steps. That result concerns the discrete geometry; it cannot repair the failed physics.
+
 The strips are placeholders, not a statistical score or physical initial condition. For a real comparison, freeze the observable, units, noise distribution, simpler competing predictor, loss, uncertainty and independent test seeds **before** seeing outcomes. Compare at equal information and search cost. Report improvement over both baselines, including misses and abstentions. An honest null result can replace noise. A picture selected because it looks familiar cannot.
 
 The [synthetic dry run](SHATTER-NOISE.md) separated useful forecasts from chance and flagged panels with no eligible observations. It also caught a forecaster reading hidden answers. In panel B, a forecast beat both baselines on probability error yet missed 48% of planted replacements at a 50% decision threshold. Better forecasts alone cannot certify identity.

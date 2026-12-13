@@ -7,6 +7,8 @@ blocked_by: ["task-shatter-prereg", "task-shatter-ensemble", "task-shatter-field
 
 # Freeze a new 3D protocol before evidence
 
+For continuity claims freeze how the solver determines or bounds motion between observations. Reconstruct from the recipe where possible. [Matching frame hashes](../proto/amtflow/DETECT3-D4.md) cannot distinguish paths that close and reopen between samples. Censor unresolved intervals; display interpolation is not a motion certificate.
+
 Do not amend an exposed score in place. Hash the law, genericity checks, seed custody, external work, negative controls, independent unit, refinement axes, stop rules, attempt accounting, lineage, localization, calm interval, lifetime, perturbation recovery and error bands. Freeze loss/flux accounting (at most 1% residual), false-discovery and power limits, and matches against withheld reverse predictions. Keep held-out physical targets sealed.
 
 First version: intact domain only. Predeclare boundary-of-validity diagnostics and censoring. Continuing through a surface event requires a new freeze explicitly blocked by [surface verification](task-shatter-surfaces.md), including minimum resolved empty volume and recontact. Verify [trusted launch custody](../proto/amtflow/ZOO3.md) end to end with the actual evidence consumer before any admission.
