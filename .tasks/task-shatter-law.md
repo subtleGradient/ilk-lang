@@ -840,6 +840,11 @@ verifies the symmetric stress limit. [AT143](../proto/amtflow/AMT-CONE-PLANES.md
 uses null planes. Test spacelike normals to constrain
 angular support and finite-time anisotropy.
 
+[AT143 review](../proto/amtflow/AMT-CONE-PLANES-REVIEW.md)
+confirms the null sum rule. [AT144](../proto/amtflow/AMT-CONE-ANGULAR-SUPPORT.md)
+uses moving planes. Test the minimum singularity needed
+at an exposed edge of a compact pulse.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

@@ -761,6 +761,10 @@ integrable initial momentum modulo a solenoidal part.
 law on interior energy traces. [Null plane flux](AMT-CONE-PLANES.md)
 recovers a finite-time outer energy cone from compact launch
 traces, as a necessary condition on a global solution.
+[Plane review](AMT-CONE-PLANES-REVIEW.md) verifies the
+cutoff at angular atoms. [Directional support](AMT-CONE-ANGULAR-SUPPORT.md)
+relates earlier spreading to the convex hull of the final
+ray directions and bounds pressure integrated across slabs.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
