@@ -163,6 +163,17 @@ confirmed this local ambiguity. [One scale rate](AMT-SCALE-RATE.md)
 appears to restore local prediction in the axial example. The next
 question is what survives when the polarization is unrestricted.
 
+## What has to stay perpendicular? · 2026-12-13
+
+The [axial rate reduction](AMT-SCALE-RATE-REVIEW.md) passed, but
+[general planar polarization](AMT-NONAXIAL-RATE-REVIEW.md) broke
+it. The [compatibility test](AMT-PLANAR-GRADIENT.md) points back
+to the source: requiring perpendicular Clebsch gradients throughout
+the evolution could change which states are distinguishable.
+Initial geometry and a law preserving that geometry are separate
+claims. We still need to know which disturbances the source permits
+and how the medium could enforce the restriction.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

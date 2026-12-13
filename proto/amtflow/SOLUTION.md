@@ -105,12 +105,19 @@ scale nor its rate needs redundant storage in this zero-other-load test.
 prediction within that class. For general spatial Clebsch lifts,
 even perpendicular slip and wedge admit identical local entries
 and first rates with different scale accelerations. The planar
-counterexample does not cover orthogonal Clebsch gradients.
+counterexample [passed review](AMT-NONAXIAL-RATE-REVIEW.md) but
+does not cover orthogonal Clebsch gradients. [A separate calculation](AMT-PLANAR-GRADIENT.md)
+finds that enforcing gradient orthogonality through second time
+order restores agreement of the predicted loads on regular planar
+patches with nonzero wedge. Initial orthogonality alone does not.
 
 [A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
 local recovery of signed rotational velocity from the wedge alone,
 even for a nonaxisymmetric example. The formula needs a supplied
-center and spectral restriction. It does not explain their origin.
+center and spectral restriction. [Independent review](AMT-ANGULAR-RECOVERY-REVIEW.md)
+confirms the inversion but shows that even degree one need not
+preserve perpendicularity. The formula does not explain the
+origin of a center or spectral restriction.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

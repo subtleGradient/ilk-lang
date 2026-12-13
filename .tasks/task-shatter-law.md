@@ -168,6 +168,12 @@ with [AT12 angular recovery](../proto/amtflow/AMT-ANGULAR-RECOVERY.md).
 Test whether gradient orthogonality removes the planar ambiguity
 throughout evolution rather than only on the starting slice.
 
+[Planar counterexample review](../proto/amtflow/AMT-NONAXIAL-RATE-REVIEW.md)
+and [AT12 review](../proto/amtflow/AMT-ANGULAR-RECOVERY-REVIEW.md)
+confirm the contrasting scopes. [AT13](../proto/amtflow/AMT-PLANAR-GRADIENT.md)
+tests second-order compatibility of the gradient restriction.
+Separate conditional agreement from the existence of such an evolution.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
