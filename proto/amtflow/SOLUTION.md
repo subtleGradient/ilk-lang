@@ -238,6 +238,10 @@ confirm both inverse estimates. [Removing support](AMT-MEMORY-RELEASE.md)
 after a controlled return can produce opposite free accelerations
 despite identical terminal tensor values and first rates under the
 specified reader.
+[AT32 review](AMT-MEMORY-RELEASE-REVIEW.md) confirms the free
+acceleration. [A radial construction](AMT-MEMORY-RADIAL.md)
+matches even the second rates across the whole slice with opposite
+accelerations in one shell on a purely longitudinal branch.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
