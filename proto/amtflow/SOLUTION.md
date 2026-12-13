@@ -778,6 +778,10 @@ weaker speed bound from relative pressure alone.
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the
 free Maxwell stress.
+[Recoil review](AMT-RECOIL-SLAB-REVIEW.md) confirms this
+test. [The critical coefficient](AMT-RECOIL-CRITICAL.md)
+still fails immediately. Above it the reduced balances
+allow a superlight compact control.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -860,6 +860,12 @@ confirms the vacuum result. [AT147](../proto/amtflow/AMT-RECOIL-SLAB.md)
 sharpens the recoil test. Check the exceptional hyperelastic
 coefficient and distinguish loss of sign from an actual escape.
 
+[AT147 review](../proto/amtflow/AMT-RECOIL-SLAB-REVIEW.md)
+verifies the short-slab exclusion. [AT148](../proto/amtflow/AMT-RECOIL-CRITICAL.md)
+reaches the critical value. Above it, test whether every
+compact support must move faster than light in at least
+one time direction.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
