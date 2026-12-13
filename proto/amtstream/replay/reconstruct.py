@@ -190,32 +190,45 @@ def run_id_for(spec, mode, lo, hi):
 
 
 def archive_info(directory):
-    """Cheap description of one compact input; never raises for a foreign build, it reports why."""
+    """Description of one compact input; never raises for a foreign or untrusted input, it reports why.
+
+    Only the verified snapshot feeds the fields that claim custody; the unverified labels are shown as labels."""
     directory = Path(directory)
-    raw = json.loads((directory/"run.json").read_bytes())
-    info = dict(name=directory.name, case=raw["case"], recipe=raw["sha256"], build=raw["build"],
-                bytes={p.name: p.stat().st_size for p in directory.iterdir() if p.is_file()},
-                control=CONTROL[raw["case"]], variant=raw.get("variant"))
+    info = dict(name=directory.name, readable=False)
     try:
-        spec = record3.read_recipe(directory)
-        info["custody"] = custody3.verify(directory)
-        with np.load(directory/"epoch.npz", allow_pickle=False) as d:
-            info["steps"] = d["steps"].tolist()
-        info.update(readable=True, dt=spec["dt"], end=spec["end"], units=spec["units"])
-    except Exception as e:  # build or source mismatch, as RECORD3 intends
-        info.update(readable=False, why=f"{type(e).__name__}: {e}")
+        raw = json.loads((directory/"run.json").read_bytes())
+        info.update(case=raw["case"], recipe=raw["sha256"], build=raw["build"], control=CONTROL[raw["case"]],
+                    variant=raw.get("variant"),
+                    bytes={p.name: p.stat().st_size for p in directory.iterdir() if p.is_file()})
+    except Exception as e:
+        info.update(why=f"{type(e).__name__}: {e}")
+        return info
+    try:
+        with custody3.snapshot(directory) as snap:
+            spec = record3.read_recipe(snap.dir)
+            info.update(readable=True, custody=snap.custody, steps=sorted(snap.frames), dt=spec["dt"],
+                        end=spec["end"], units=spec["units"])
+    except Exception as e:  # missing custody, build or source mismatch, as RECORD3 intends
+        info.update(why=f"{type(e).__name__}: {e}")
     return info
 
 
 def reconstruct(directory, out_root, mode="stored", lo=None, hi=None):
-    """Write (or reuse) an amtstream run. Returns {run, status, ...}."""
+    """Write (or reuse) an amtstream run. Returns {run, status, ...}.
+
+    The input is snapshotted and verified once (custody3); everything below reads only that snapshot, so the
+    custody record in the run describes exactly the bytes reconstructed."""
     directory, out_root = Path(directory), Path(out_root)
-    custody = custody3.verify(directory)   # first: refuses missing, relabelled or inconsistent inputs
+    with custody3.snapshot(directory) as snap:
+        return _reconstruct(snap, directory.name, out_root, mode, lo, hi)
+
+
+def _reconstruct(snap, name, out_root, mode, lo, hi):
+    directory, custody, saved = snap.dir, snap.custody, snap.frames
     spec = record3.read_recipe(directory)
     case = spec["case"]
     if mode not in MODES or (mode == "lost-seams" and case != "faces"):
         raise ValueError(f"mode {mode} not available for {case}")
-    saved = record3.load(directory)
     steps = sorted(saved)
     lo = steps[0] if lo is None else int(lo)
     hi = steps[-1] if hi is None else int(hi)
@@ -226,7 +239,7 @@ def reconstruct(directory, out_root, mode="stored", lo=None, hi=None):
             return dict(run=rid, status=r.end["data"]["status"], reused=True)
         raise FileExistsError(f"{rid} exists without an end record (a crashed or running job)")
     # a start-up of an unfinished run of the same id is stale: refuse rather than overwrite
-    em = Emitter(out_root, spec, mode, (lo, hi), f"{mode} from {directory.name}", rid, custody)
+    em = Emitter(out_root, spec, mode, (lo, hi), f"{mode} from {name}", rid, custody)
     status, extra = "ok", {}
     try:
         em.w.event("input", dict(stored_steps=steps, bytes={p.name: p.stat().st_size for p in directory.iterdir()},

@@ -143,18 +143,21 @@ class Store:
         claims = evidence.block == "holdout" or (evidence.block == "fresh" and evidence.judgement)
         if claims and not evidence.labelled_copy:
             raise ValueError("custody C4: RECORD3 control data cannot be fresh or holdout evidence")
-        spec = record3.read_recipe(source)
-        frames = record3.load(source)
-        custody = custody3.verify(source, frames)
-        with TemporaryDirectory(dir=self.root) as tmp:
+        # Everything below consumes one private, verified snapshot; the caller's path is never read again.
+        with custody3.snapshot(source) as snap, TemporaryDirectory(dir=self.root) as tmp:
+            spec, frames, custody = record3.read_recipe(snap.dir), snap.frames, snap.custody
             archive, payload = Path(tmp)/"archive", Path(tmp)/"payload"
             archive.mkdir()
-            shutil.copyfile(source/"run.json", archive/"run.json")
+            shutil.copyfile(snap.dir/"run.json", archive/"run.json")
             if tier == 2:
                 payload.mkdir()
-                shutil.copyfile(source/"epoch.npz", payload/"epoch.npz")
+                shutil.copyfile(snap.dir/"epoch.npz", payload/"epoch.npz")
             else:
                 preview(payload, spec, frames)
+            kept = {"run.json": archive/"run.json", "epoch.npz": payload/"epoch.npz"}
+            for name, path in kept.items():
+                if path.exists() and record3.digest(path.read_bytes()) != custody["files"][name]:
+                    raise OSError(f"staged {name} differs from the verified snapshot")
             receipt = dict(evidence=asdict(evidence), custody=custody, flag=reason, state=state_digest(frames),
                            recipe=spec["sha256"])
             (archive/"receipt.json").write_bytes(record3.canonical(receipt))

@@ -39,3 +39,20 @@ Prerequisite named by [the freeze](task-shatter-freeze.md): the [ZOO3 launch tru
 * Still passing: ZOO3 custody tests (5), STORE3 check, viewer `check.sh` and `store_check.sh` (both viewport sizes).
 
 **Not done, precisely.** No physical consumer exists: no detector, scheduler or run reads `build_input_map`, `_TRUSTED_LEDGERS` is empty and E3 has issued only development seeds, so nothing here admits evidence. The pins share a custodian with the code (this repo); they are independent of data and labels, not of us. Remaining for [the freeze](task-shatter-freeze.md): an independent custodian that issues fresh E3 seeds and pins the finalized `e3-custody/1` ledger, an evidence payload format, and the detector/scheduler call to `build_input_map` with the actual run bytes. Other builds (gold, other hosts) have no pin and are refused until pinned from a RECORD3 receipt.
+
+## Review — consumed-data consistency, 2026-12-12
+
+Question: does a pinned receipt describe the bytes the consumer actually used? `custody3_race_check.py` injects changes deterministically (a hook that mutates the source right after a read, no timing) on tosh, nice, one thread, lane `amt-custody`, scratch data, under normal, `-O`, `-OO`.
+
+**Reproduced on the first version** (`-O`): 
+* S1 store: the source `epoch.npz` replaced after `Store.add` loaded it and before it copied it. The receipt said `state == pin` while the **stored epoch was the altered one**.
+* S2 viewer: replaced between `custody3.verify` and `reconstruct`'s own load. The run recorded `custody.state == pin` while the **reconstructed state differed**.
+* S3 `verify(directory, frames)` accepted an altered directory as `control` when given the good frames.
+
+**Not reproduced:** renumbering. Shifted step keys, swapped sample payloads, a reversed step list and a renamed last step were all refused, but only because each frame's time (`step*dt`) is part of its hashed state. I made that explicit anyway: each pin now carries its exact step list.
+
+**Fix (minimal).** `custody3.snapshot(dir)` reads each of the two files once into a private temporary directory, rejects symlinks and any other file, verifies that copy, loads the frames from it (never caller-supplied) and records the sha256 of both files in the custody record. `verify(dir)` no longer takes frames. `Store.add` and `reconstruct` consume only the snapshot, and `Store.add` also checks that the staged `run.json`/`epoch.npz` hash equals the verified one before publishing. `archive_info` reports custody fields from a snapshot. Cost: one extra copy of a 3.8 MB file and no extra load for the store.
+
+**After the fix:** S1–S5 all HELD in all three modes (S5: a symlinked input is refused). `custody3_check.py` passes in all three modes; its negative control now disables `_check`, since `verify` is no longer the gate. ZOO3 custody tests, STORE3, viewer `check.sh` and `store_check.sh` still pass.
+
+**Limits.** The snapshot closes the gap between verifying and consuming; it is not a concurrency system. A source changed before the single read is judged on the changed bytes (and refused if it no longer matches a pin). `store_resolve` links store files into the viewer archive, and the viewer snapshots those again; nothing guards the store directories against an external writer, as in STORE3.

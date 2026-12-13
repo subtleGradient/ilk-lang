@@ -87,7 +87,7 @@ def bad_inputs(root, good):
     def drop(f): f = dict(f); del f[4]; return f
     def extra(f): f = dict(f); f[5] = dict(f[4], time=np.asarray(5.)); return f
     for label, mut in (("altered sample", alter), ("dropped sample", drop), ("extra sample", extra)):
-        out[label] = (make(root, label.replace(" ", "-"), "faces", mut), "C3: state digest")
+        out[label] = (make(root, label.replace(" ", "-"), "faces", mut), "custody C3")
     return out, meet
 
 
@@ -151,10 +151,10 @@ def main(work):
     for f in ("custody3.py", "zoo3_map.py", "ensemble3.py", "store3.py", "record3.py", "../../amtstream/replay/reconstruct.py"):
         tree = ast.parse((HERE/f).read_text())
         ok(not any(isinstance(n, ast.Assert) for n in ast.walk(tree)), f"no assert statements in {Path(f).name}")
-    stub = lambda directory, frames=None: dict(klass="control", evidence=False, case="faces", recipe="0"*64, state="0"*64, pin="stub")
+    stub = lambda snap, hashes: dict(klass="control", evidence=False, case="faces", recipe="0"*64, state="0"*64, pin="stub", files=hashes)
     (work/"neg").mkdir()
     only_custody = {k: v for k, v in bad.items() if k in ("altered sample", "dropped sample", "extra sample")}
-    with patch.object(custody3, "verify", stub):   # these load fine; only the pinned digest can refuse them
+    with patch.object(custody3, "_check", stub):   # these load fine; only the pinned digest can refuse them
         leaked = consumers(work, only_custody, work/"neg")
     ok(len(leaked) == 2*len(only_custody), "negative control: with the gate disabled both consumers accept every digest-only input", str(leaked)[:100])
     print("optimized" if not __debug__ else "normal", "mode;", "RESULT", "FAIL %d" % len(FAILS) if FAILS else "ALL PASS")
