@@ -334,6 +334,11 @@ packets. A restoring square controls it at the cost of a frequency gap.
 inertia conflict. [Slow radial creep](AMT-REFERENCE-CREEP.md)
 can expose the two-shape cone failure on an annulus, but extending
 that drive to a filled center forces large compression.
+[A compact slow deformation](AMT-REFERENCE-PREPARE.md) instead
+accumulates large reference distortion at small net work while
+the other fields stay small. [A periodic helical test](AMT-REFERENCE-HELIX.md)
+finds an outside-light mode after creep and heating. Both use
+controlled motion, not spontaneous formation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
