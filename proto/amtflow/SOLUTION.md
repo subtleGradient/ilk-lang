@@ -887,7 +887,8 @@ broad disturbances, if the state stays sufficiently
 weak and smooth, a ball translating at fixed sublight
 speed v retains at most `C_v √(R/T)` of the work
 on average over time T in bath units. The weakness
-threshold depends on v. This bound awaits review.
+threshold depends on v. [Independent review](AMT-FILLED-RESIDENCE-REVIEW.md)
+confirms the bound without an initial spatial moment.
 [Turning tracks](AMT-FILLED-TRACK.md) gives a slower
 decay estimate for trajectories chosen after observation,
 provided speed stays uniformly below light and the state

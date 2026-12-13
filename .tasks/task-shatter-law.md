@@ -1619,6 +1619,11 @@ now needs a discriminating test beyond perturbatively
 weak binding: locate where the radial estimate loses
 positivity relative to the actual hyperbolic domain.
 
+[AT289 review](../proto/amtflow/AMT-FILLED-RESIDENCE-REVIEW.md)
+confirms the broad straight-track bound.
+[AT291](../proto/amtflow/AMT-FILLED-MAGNETIC.md)
+tests the first strong magnetic branch.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to
