@@ -103,10 +103,13 @@ finishes the proof.
   absolute integrand is bounded by `2k d^(k−2) e L R³`.
   Increasing k absorbs it. A bounded connection acting only on
   S, or a bounded torsion-free covariant conservation law for
-  the **same deviation** with smooth positive volume density
-  (absorb that density into J), therefore need not rescue the
+  the **same deviation** with a smooth positive volume density
+  ω **preserved by the connection** (`Γ^μ_{μλ}=∂λ log ω`,
+  absorb ω into J), therefore need not rescue the
   pulse. In the latter case the connection on the free index
-  contracts only S. This does **not** cover general PP torsion:
+  contracts only S. [Independent review](AMT-EMPTY-BALL-REVIEW.md#connection-stress-test)
+  shows why torsion freedom alone does not suffice. This does
+  **not** cover general PP torsion:
   a connection acting on skew can exceed this relative bound.
   Nor does it cover a change of raising rule or recoil from
   a nonconserved background without checking the resulting terms.
