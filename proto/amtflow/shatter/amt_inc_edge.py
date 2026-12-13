@@ -9,18 +9,21 @@ import numpy as np
 from amt_inc import _EPS, _ETA
 
 
-def inc_edge(u, spacing, axis):
-    """Return 4×4 upper Inc at the midpoint between edge samples 1 and 2.
+def inc_edge(u, spacing, axis, *, start=1):
+    """Return 4×4 upper Inc at the midpoint of edge start → start+1.
 
     Float64 lower u[γ,δ,ct,x,y,z], spacing in (ct,x,y,z) order. Supply
     four nodes along axis (1=x, 2=y, 3=z), three along each other axis.
-    Relative to the left endpoint, edge offsets are -1,0,1,2; transverse
+    Default edge offsets are -1,0,1,2; for start=0 or 2 use the first or
+    last interval of the four nodes without extending the box. Transverse
     offsets (including time) are -1,0,1. Only the axial line needs the
     two outer nodes. Each endpoint plane uses its center, six face and
     twelve two-axis neighbors: 40 sites total. No boundary extension.
     """
     if axis not in (1, 2, 3):
         raise ValueError("expected spatial axis 1, 2 or 3")
+    if start not in (0, 1, 2):
+        raise ValueError("edge must lie within the four samples")
     shape = (4, 4) + tuple(4 if a == axis else 3 for a in range(4))
     u = np.asarray(u)
     if u.shape != shape or u.dtype != np.float64:
@@ -38,17 +41,21 @@ def inc_edge(u, spacing, axis):
         index = [1]*3
         for a, step in offsets:
             index[transverse.index(a)] += step
-        return planes[(..., *index, slice(1, 3))]
+        return planes[(..., *index, slice(start, start+2))]
 
     def midpoint(values):
         return (values[..., 0] + values[..., 1]) / 2
 
     with np.errstate(all="raise"):
         d2 = np.empty((4,)*4)
-        # Symmetric four-point curvature at offsets ±1/2, ±3/2.
+        # Linearly interpolate (or extrapolate for a face interval) the
+        # two centered curvatures to the target half step. Exact on cubics.
         v = planes[..., 1, 1, 1, :]
-        curvature = (v[..., 3] - v[..., 2]) - (v[..., 1] - v[..., 0])
-        d2[axis, axis] = curvature / 2 / h[axis] / h[axis]
+        mid = v[..., 2] - v[..., 1]
+        left = mid - (v[..., 1] - v[..., 0])
+        right = (v[..., 3] - v[..., 2]) - mid
+        curvature = (1.5-start)*left + (start-.5)*right
+        d2[axis, axis] = curvature / h[axis] / h[axis]
         v = endpoints()
         for a in transverse:
             plus, minus = endpoints((a, 1)), endpoints((a, -1))

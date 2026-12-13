@@ -21,6 +21,19 @@ def field(b, profile):
 
 
 class EdgeInc(unittest.TestCase):
+    def test_face_curvature(self):
+        for axis in (1, 2, 3):
+            x = coordinates(axis, H)[axis]
+            for start in (0, 1, 2):
+                for g, d in PAIRS:
+                    u = np.zeros((4, 4, *x.shape))
+                    u[g, d] = x**3
+                    expected = np.zeros((4, 4))
+                    for m, n in PAIRS:
+                        expected[m, n] = (6*(start-1)*H[axis]/4
+                                          * minor((m, axis, g), (n, axis, d)))
+                    np.testing.assert_array_equal(inc_edge(u, H, axis, start=start), expected)
+
     def test_quadratics(self):
         for a, b in combinations_with_replacement(range(4), 2):
             for g, d in PAIRS:

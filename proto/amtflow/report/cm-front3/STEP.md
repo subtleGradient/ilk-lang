@@ -48,3 +48,16 @@ nice -n 10 ilk-python proto/amtflow/shatter/amt_inc_full_check.py
 nice -n 10 ilk-python proto/amtflow/shatter/amt_candidate_check.py
 nice -n 10 env OPENBLAS_NUM_THREADS=1 ilk-python proto/amtflow/shatter/amt_mixed_check.py
 ```
+
+## Edge check
+
+[The indexed contraction](../../sources/TENSOR-EDGE.md) predicts that, for differences only in the future lower `i0` column, the measured spatial block `Z` gives `M = 4 Z − 2 I tr Z` at each edge midpoint. The row along that edge must equal the adjacent difference of the changed column divided by `2 h₀ hᵢ`. Every free node must connect by checked edges to a fixed face for a zero result to imply a zero difference. This argument does not apply when the other tensor entries can change too.
+
+The [edge implementation](../../shatter/amt_inc_edge.py) evaluates all second derivatives at the same point. It uses the two endpoint time slopes directly. For the first and last interval, extrapolate the two interior axial curvatures to the half step; no outside samples or extra physical fields. Transverse coordinates need a neighbor on either side, so lines lying entirely on a fixed face are excluded. The outermost intervals of every interior line are included.
+
+[Polynomial checks](../../shatter/amt_inc_edge_check.py) on both hosts passed 480 quadratic cases and 144 axial cubic cases including face intervals. Smooth compatible and nonzero cosine errors fell by factors 3.974–3.998 per halving. The [volume check](../../shatter/amt_edge_volume_check.py) used all three column components and constant, alternating and seeded random sign patterns. Edges per pattern per component: 108 on 5³, 240 on 6³, 227 on 5×6×7. The recovered row matched exactly everywhere. Constant tensors gave zero. The alternating pattern that escaped the centered 5³ check gave peak absolute edge incompatibility `2.422031164834542e−7`. This is an instrument control, not a cavity.
+
+```sh
+nice -n 10 ilk-python proto/amtflow/shatter/amt_inc_edge_check.py
+nice -n 10 ilk-python proto/amtflow/shatter/amt_edge_volume_check.py
+```
