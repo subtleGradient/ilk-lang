@@ -1276,6 +1276,12 @@ mixing and return to the actual mechanical release.
 checks smooth uniqueness. [AT226](../proto/amtflow/AMT-NULL-HESSIAN-RELEASE.md)
 tests the complete flat launch. Change the cold
 constitutive Hessian rather than assume Maxwell.
+
+[AT227](../proto/amtflow/AMT-NULL-HESSIAN-OPTICS.md)
+tests general cold optics. Bridge the gap to the
+three-label pump with two first-gradient clocks.
+[AT226 review](../proto/amtflow/AMT-NULL-HESSIAN-RELEASE-REVIEW.md)
+confirms the flat-release obstruction.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

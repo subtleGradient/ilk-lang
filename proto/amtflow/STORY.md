@@ -513,6 +513,18 @@ on a gradient patch may be a change of variables;
 require detached radiation, compatible zero-field
 launch and the physical cone of the same readout.
 
+## Between one clock and three · 2026-12-13
+
+The [smooth source obstruction](AMT-NULL-HESSIAN-SMOOTH-REVIEW.md)
+closes the postponed-order loophole in the one-clock
+Hessian route under its open-domain assumptions. A
+[three-clock emitter](AMT-NULL-PHASE-RELEASE-REVIEW.md)
+does work but spends independent labels. Test the
+intermediate case: two scalar gradients already make
+a two-form, but its coefficient and electromagnetic
+reaction must respect the same measured light cone.
+Count a second clock explicitly; this remains OURS.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

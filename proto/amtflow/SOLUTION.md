@@ -1130,6 +1130,12 @@ flat remainders after the linear source is removed.
 verifies that exclusion. [General rate launch](AMT-NULL-HESSIAN-RELEASE.md)
 combines it with an exact field shift, the initial Gauss
 test and homogeneous propagation on the actual clock history.
+[Launch review](AMT-NULL-HESSIAN-RELEASE-REVIEW.md)
+confirms that no independent light pulse is emitted
+from a compatible flat launch in that sector.
+[Cold optics](AMT-NULL-HESSIAN-OPTICS.md) tests the
+same obstruction with arbitrary positive isotropic
+electric and magnetic stiffness and an axion pairing.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
