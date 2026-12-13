@@ -798,6 +798,10 @@ contact volume and the lower limit of the average.
 [Fiber test](AMT-CONE-FIBERS.md) finds that a fast
 incursion would require q to swing arbitrarily close
 to both zero and one on individual bath lines.
+[Fiber review](AMT-CONE-FIBERS-REVIEW.md) confirms
+that both extremes are required on the same lines.
+[Pressure impulse](AMT-CONE-DUTY.md) bounds the
+cumulative pressure needed for brief excursions.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the
