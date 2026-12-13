@@ -113,6 +113,10 @@ distinct compatible lifts on a regular planar patch with nonzero
 wedge into a common light-speed traveling family. The load is
 unique even though the lift is not. Initial orthogonality alone
 does not suffice.
+[The zero-wedge extension](AMT-PLANAR-ZERO.md) under review uses
+fourth-order compatibility to cover a whole initial disk including
+zeros. This is agreement given two compatible solutions, not
+existence for arbitrary disturbances.
 
 [A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
 local recovery of signed rotational velocity from the wedge alone,
