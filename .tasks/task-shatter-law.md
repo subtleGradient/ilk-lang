@@ -933,6 +933,11 @@ checks the short-time obstruction. [AT161](../proto/amtflow/AMT-REACTION-HYBRID.
 tests a reciprocal two-branch comparison. Determine whether
 the speed cost extends to general causal linear completions.
 
+[AT161 review](../proto/amtflow/AMT-REACTION-HYBRID-REVIEW.md)
+checks the spectrum. [AT162](../proto/amtflow/AMT-REACTION-LIGHT.md) separates
+principal and constrained rates. Test an isotropic escape
+with both branches and local reconstruction from tensor jets.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

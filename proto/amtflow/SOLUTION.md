@@ -836,6 +836,11 @@ signed local skew corrections without waiting a wavelength.
 [Launch review](AMT-REACTION-INFRARED-REVIEW.md) also rejects
 diagonal equality at fourth order. [Two coupled branches](AMT-REACTION-HYBRID.md)
 pay rotation but require extra data and slow the gapless mode.
+[Hybrid review](AMT-REACTION-HYBRID-REVIEW.md) confirms the
+state count and inverse-square launch suppression.
+[Light-slope rigidity](AMT-REACTION-LIGHT.md) forces a passive
+completion's limiting light branch into exact transport,
+but constrained primitive rates leave an escape.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
