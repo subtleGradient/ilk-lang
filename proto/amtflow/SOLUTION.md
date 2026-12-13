@@ -408,6 +408,10 @@ conflict with the printed transverse system.
 the sharp speed. [Allowing material recoil](AMT-ROTATION-RECOIL.md)
 breaks that sharp bound. Stronger slowing passes locally, but
 the zero-field state is still invariant.
+[The leading recoil cost](AMT-ROTATION-THRESHOLD.md) is sixth
+order in field amplitude at the sharp quadratic coefficient.
+The worst surviving coupling is transverse. This only bounds
+speeds; it does not ensure the rotational wedge stays liftable.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

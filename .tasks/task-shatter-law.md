@@ -439,6 +439,10 @@ confirms the bath result. [AT65](../proto/amtflow/AMT-ROTATION-RECOIL.md)
 finds a recoil cost. Determine its sharp leading size rather
 than fitting a larger quadratic slowdown.
 
+[AT66](../proto/amtflow/AMT-ROTATION-THRESHOLD.md) gives the sharp
+leading recoil cost. Return to the single-pair wedge requirement:
+test loss of liftability from disjoint, initially nonhelical slips.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
