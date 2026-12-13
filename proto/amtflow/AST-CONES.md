@@ -58,3 +58,58 @@ Speeds are in η-units, measured in the rest frame of u.
 * **Under load** an S-causal law is **stricter** than our η tests, so earlier "causal" domains need `c ≤ q` rechecked once q is fixed.
 * **The velocity-strain reading** (Tom's question, PP 10.2) is consistent with experiment only in an absolute frame **and** with anisotropic, longitudinal-only strain. The covariant isotropic S and η-covariant laws both fail X4/X5.
 * **No reading** turns an acausal evolution into a causal one by changing coordinates.
+
+## Results · 2026-12-12
+
+**Answer to Tom.** The sources do say that approaching c strains the
+tensor (PP 10.2), and they put light, rods and clocks on S, not on η.
+Our η-cone tests are therefore not the source's causal cone under load.
+The correction runs in only one direction, though: every
+source-consistent cone with speed ≤ 1 is **narrower** than η. An
+S-causal law must pass **stricter** tests. No candidate cone rescues an
+η-acausal result. At unloaded rest every candidate equals η, so the
+earlier at-rest failures stand. The velocity-strain mechanism itself
+matches experiment only as an absolute-frame, longitudinal-only strain.
+The covariant isotropic S of PP 162 does not provide that.
+
+All nine countertests held as frozen. One threshold (X8) is corrected below.
+
+| # | Exact result |
+|---|---|
+| X1 | `U(X,X) = S(X,X)`: skew data are invisible to U's own cone. `sym((S+A)⁻¹)⁻¹ = S − AS⁻¹A` (checked with generic e, b). Speeds² of G: pure e gives `q²` along e and `q²(1−e²)` across; pure b gives `q²` along b and `q²/(1+q²b²)` across. Skew data only **slow** propagation. |
+| X2 | At `q=1, A=0`: `S = S⁻¹ = G = U^opt = η`. Unloaded-rest results do not depend on the cone choice. |
+| X3 | With q a comoving scalar, the boosted S equals `S(Λu, q)` exactly. PP 10.2's `q = 1 − v²` gives `S ≠ η` for a uniformly moving rest-equivalent medium: an absolute-motion-dependent cone. |
+| X4 | η-covariant kinematics with S-clocks gives `dτ/dt = 1/γ²` (`16/25` against `4/5` at `v=3/5`). At `v=0.338c` that is a 5.9% deviation; observation agrees with `1/γ` to `2.3·10⁻⁹`. **Excluded.** The absolute-frame reading (`√q = 1/γ`) is consistent. |
+| X5 | Isotropic S rods: `t_∥/t_⊥ = γ`, an anisotropy above `4.9·10⁻⁹` at Earth's orbital speed against bounds near `10⁻¹⁷`. **Excluded.** Longitudinal-only contraction gives a null result but requires an anisotropic S. The Lean MM theorem uses a light speed `c√q` in one arm, contradicting PP 2151's isotropic `cq`. |
+| X6 | The printed `U^opt = U + (1−q²)uu` gives speed² `q(q+q²−1)`, not `q²`. u stops being timelike for `q ≤ 0.618`. Gordon applied to η reproduces PP 2151. **Source defect: double-counted refraction.** |
+| X7 | If S is causal, SC-1's rest `c_L² ≈ 0.673` exceeds `q²` once `q < c_L`. Under PP 10.2 that happens for `v > ≈0.424c` (sampled: no violation at `v=2/5`, violation at `1/2` and `9/10`). |
+| X8 | A wider S⁻¹ cone in two regions with relative speed v gives a two-leg causal loop iff `v > 2q/(1+q²)`. That is always possible for `q<1`. At `q→0` the loop returns `vL` early. *Correction to the freeze:* "loops whenever `q < v`" was too generous; for example `q=½, v=3/5` does not loop in this construction. The conclusion, that S⁻¹ cannot be the causal order, stands. |
+| X9 | As `q→0`: the S speed `q→0` and proper rate `√q→0` (frozen); the S⁻¹ speed `1/q→∞`. |
+
+### Source and proposal, kept apart
+
+* **Source (PP/Lean):** S as the light, rod and clock metric; velocity strain `q = 1 − v_rel²`; Gordon on U; longitudinal MM contraction.
+  * The isotropic covariant S and the longitudinal MM claim are mutually inconsistent (X5).
+  * The Gordon formula double counts refraction (X6).
+  * The Lean MM theorem is a one-way identity with a light speed inconsistent with PP 2151.
+* **Ours:** the cone candidates, the countertests, and the reading that a consistent velocity strain needs an absolute frame plus anisotropic (`∥ v_rel`) strain. That reading is a proposal, with the predicted costs of LAW-COMMON K4: an absolute-motion signal unless every rod, clock and field shares S.
+
+### Consequences for the continuum work
+
+1. Earlier "causal" verdicts were η-causal. Under an S-causal reading with known `q(state)`, an intact domain must also satisfy `c_char ≤ q·c` in the material frame. SC1-CONE and G1 domains need this recheck once U2 fixes q.
+2. Acausal results at rest (MEET) stay acausal: all cones agree there.
+3. Tom's mechanism is quantitatively right **only** as Lorentz–Poincaré-style active strain in an absolute frame. If our laws stay η-covariant, adding velocity strain double counts dilation (X4).
+
+### Receipt
+
+```sh
+tools/ilk-remote --lane amt-cones --no-merge cake -- nice -n 10 env \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  ilk-python -B proto/amtflow/shatter/ast_cones_check.py
+```
+
+2026-12-12, cake (Apple M4), one BLAS thread: **10/10 OK, first run**,
+including source pin hashes. The experimental bounds in X4 and X5 are
+cited figures (Botermann et al., PRL 113, 120405 (2014); modern
+Michelson–Morley-type cavity bounds around `10⁻¹⁷`). They are not
+recomputed here.
