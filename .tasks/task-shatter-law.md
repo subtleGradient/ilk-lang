@@ -1401,6 +1401,11 @@ term for the already independent second clock.
 confirms the scale obstruction. [AT250](../proto/amtflow/AMT-NULL-TWO-LOCK.md)
 tests one new scale. Check mean adjustment and the
 actual sideband spectrum of the uniform oscillator.
+
+[AT250 review](../proto/amtflow/AMT-NULL-TWO-LOCK-REVIEW.md)
+confirms the oscillator. [AT251](../proto/amtflow/AMT-NULL-TWO-SIDEBAND.md)
+tests the long-wave band. Check simultaneous compact
+flat preparation, actual E and invariant response.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

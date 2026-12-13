@@ -1236,6 +1236,10 @@ a discrete mass on an open launch basin.
 the obstruction. [Relative phase law](AMT-NULL-TWO-LOCK.md)
 adds one universal restoring scale and tests the
 uniform oscillator at fixed common charge.
+[Lock review](AMT-NULL-TWO-LOCK-REVIEW.md) confirms
+uniform hardening. [Sideband calculation](AMT-NULL-TWO-SIDEBAND.md)
+finds a long-wave instability when the common
+acoustic momentum responds dynamically.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
