@@ -1,0 +1,17 @@
+---
+id: task-tensor-frame-load
+level: low
+status: in-progress
+blocked_by: ["task-front3-state", "task-tensor-wave-load"]
+---
+
+# What load can a full sample resolve in its own frame?
+
+[Tensor guide](../proto/amtflow/sources/wiki/tensor.md) · [Batch rules](task-shatter-accelerator.md#active-tensor-diagnostics)
+
+[PP §§2–3](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L145-L203) ties the reciprocal diagonals to comoving reserve and mixed skew to slip. In the [moving shear-free example](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435), symmetric mixed entries carry signed momentum. Dropping them before recovering the frame can erase information.
+
+- `cm-frame-load` (cake) → `amt_frame_load.py` in [shatter](../proto/amtflow/shatter/): derive identifiable frame, reserve and slip cost from full common-frame samples. Check boosted round trips, opposite motions, flat degeneracy and invalid matrices. Keep generating frames solely for comparison.
+- `cm-frame-precision` (tosh) → `FRAME-PRECISION.md` in [cm-front3](../proto/amtflow/report/cm-front3/): independently compare near-rest samples against higher precision or exact references; record loss of distinguishability and consequences for recovered loads.
+
+Separate mathematical ambiguity from rounding. Report unresolved cases without frame defaults, floors or assigned rotation cost.
