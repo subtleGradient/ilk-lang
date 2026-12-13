@@ -108,6 +108,8 @@ Two proposed alternatives keep a luminal longitudinal front. **I-A** keeps the m
 
 Across [an interval of compression](AST-INTERVAL.md), canceling the leading electric and magnetic mixing in that moving-frame model requires constant field normalization and `r²=1/(1+C s²)`, where r is the light speed in baseline units and s is label density. Starting at `r(1)=1` forces `C=0`. Keeping the preprint's full metric volume factor does not restore a varying common speed. This excludes the tested coupling, not all ways for strain to affect light.
 
+[Directional strain changes the result](AST-DRIFT.md). A field parallel to propagation still exposes a failure after enforcing Gauss's law if the light cone stays isotropic and differs from the baseline. Letting the physical cone itself respond to shear can cancel the mixing. One explicit metric built from material label gradients does so at the level of wave propagation, but its narrowing is already present at unloaded rest. This is a proposed change to the preprint, not an admitted rest-start law.
+
 ### U3 · Can strain generate a field?
 
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
