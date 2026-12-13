@@ -28,11 +28,11 @@ def certificate(*, m, alpha, r, s, trace, chi, electric2, magnetic2):
     Mhi = s*s*((m+chi)/s+1-3*alpha+4*alpha*T/3)
     Mlo = Mhi-alpha*s*s*T
 
-    # Half the pure field diagonal is retained in each coercivity bound.
+    # Half-reserve for time. For space use the bounding pair's det/trace.
     time_loss = 4*d*d*D**2*R/(alpha**2*eps)
     space_loss = 4*r*r*D*L2*R/(alpha**2*nu)
     time_min = min(eps/2, a*Mlo+q*W-2*time_loss)
-    space_min = min(nu/2, a*Klo-2*space_loss)
+    space_min = nu*(a*Klo-space_loss)/(a*Klo+nu) if a > 0 and Klo > 0 else None
     time_max = max(2*eps, a*Mhi+q*W+2*d*D*R/alpha+time_loss)
     space_max = max(2*nu, a*Khi+4*D*L2*R/(alpha**2*eps)+space_loss)
 
@@ -40,7 +40,7 @@ def certificate(*, m, alpha, r, s, trace, chi, electric2, magnetic2):
     null = (a*(Mlo-Khi)+q*W-d*(3*D+L2)*R/alpha
             -8*(L2+d*d*D)*R/(alpha*d))
     margins = dict(elastic=a, shape=Klo, time=time_min, space=space_min, light=null)
-    ok = all(x > 0 for x in margins.values())
+    ok = all(x is not None and x > 0 for x in margins.values())
     return dict(certified=ok, margins=margins,
                 condition_bound=max(time_max, space_max)/min(time_min, space_min)
                 if ok else None)

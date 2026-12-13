@@ -1,4 +1,4 @@
-"""Independent 3D metric/action derivatives and exact Gauss reduction for C1."""
+"""Independent 3D metric/action derivatives and exact Gauss reduction for C1/C2."""
 from fractions import Fraction as F
 import unittest
 
@@ -126,6 +126,17 @@ class Cone(unittest.TestCase):
         with self.assertRaises(ValueError):
             certificate(**data(half, 1, r=1))
 
+    def test_c1_miss(self):
+        T = 3+F(1, 12)**2+F(1, 8)**2
+        s = F(101, 100)
+        D = ((s-1)**2+alpha*s*s*(T-3))/2
+        nu = alpha/2+D/alpha
+        L2 = s*s*(2+4*alpha*(5*T/3-1))
+        c = certificate(**dict(data(half, s, chi=F(1, 7)), trace=T))
+        old = c["margins"]["elastic"]*c["margins"]["shape"]-2*D*L2*F(5, 10**6)/(alpha**2*nu)
+        self.assertEqual(old, F(-38542489334298084074379624017, 227299899447219324314160000000000))
+        self.assertTrue(c["certified"])
+
     def test_three_dimensional(self):
         # Rational orthonormal oblique frame and non-coaxial inverse memory.
         n = [F(2, 3), F(-2, 3), F(1, 3)]
@@ -133,9 +144,12 @@ class Cone(unittest.TestCase):
         frame = [n, y, cross(n, y)]
         self.assertEqual(gram(frame), axes)
         shape = gram([[1, F(1, 12), 0], [0, 1, F(-1, 8)], [0, 0, 1]])
+        fresh = gram([[1, F(-1, 10), 0], [0, 1, F(1, 7)], [0, 0, 1]])
+        v = F(1, 1000)
         for m in masses:
-            for r in (F(0), half):
-                state = (m, F(101, 100), shape, E, B, F(1, 7), r)
+            for state in ((m, F(101, 100), shape, E, B, F(1, 7), F(0)),
+                          (m, F(101, 100), shape, E, B, F(1, 7), half),
+                          (m, F(99, 100), fresh, [v, v, 0], [0, -v, v], F(1, 9), half)):
                 proof = certificate(**data(*state))
                 self.assertTrue(proof["certified"], proof)
                 for t in (0, 1, -1):
@@ -145,8 +159,14 @@ class Cone(unittest.TestCase):
                     h, p = reduced(state, frame, t)
                     self.assertEqual(h[5][3:5], [0, 0])
                     self.assertGreater(h[5][5], 0)
-                    self.assertTrue(any(h[5][:3]))
-                    self.assertTrue(any(p[i][i] < h[i][i] for i in range(3)))
+                    # A static label variation cannot tilt u. Only dD * (n.E)
+                    # then couples to the auxiliary; the fresh jet has n.E=0.
+                    coupled = t != 0 or dot(n, state[3]) != 0
+                    self.assertEqual(any(h[5][:3]), coupled)
+                    self.assertEqual(any(p[i][i] < h[i][i] for i in range(3)), coupled)
+                    if not coupled:
+                        rotated, _ = reduced(state, [y, frame[2], n], t)
+                        self.assertTrue(any(rotated[5][:3]))
                     self.assertTrue(positive(shifted(p, 1 if t else -1, 0)))
                     if t == 0:
                         self.assertTrue(positive(shifted(p, -1, proof["margins"]["space"])))
