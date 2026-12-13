@@ -239,6 +239,19 @@ velocity and relaxing strain is inadequate. A law using the
 orientation of the initial shape must explain whether the magnitude
 of the accumulated stretch also multiplies the response.
 
+## A controlled outgoing signal · 2026-12-13
+
+Replacing stretch weight by the [mean direction dyad](AMT-REFERENCE-DIRECTION.md)
+keeps the generated curl and avoids the tested large-stretch failure.
+The [local equations](AMT-DIRECTION-LOCAL-REVIEW.md) now permit
+a force-only start. [Two time profiles](AMT-DIRECTION-EMISSION.md)
+can return the linear mechanical state to rest while an outgoing
+field travels beyond the mechanical front. This turns a question
+about a formal curl into a question about a measurable propagated
+signal. The remaining test is whether the signal can actually be
+read as the source tensor, and whether unstructured drives can
+produce it.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
