@@ -78,6 +78,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 ### U2–U3 · Could extra work become strain instead of excess speed?
 
+[Source correction](AST-ISOCHORIC.md): the preprint also asserts zero divergence for the continuous velocity in its spherical exterior calculation. That is stronger than the core condition. Neither skew conservation nor the Lean boundary calculation derives it as universal dynamics. The same conserved tensor admits opposite velocity divergences. A candidate must say which velocity is constrained, where, and how longitudinal waves survive.
+
 [The source distinguishes compressible bulk from an incompressible core limit](RELATIVITY.md). Binyamin explicitly proposes that contraction accelerates internal circulation. Lean theorem 132 proves a volume relation given contraction and fixed transverse area. That same relation is compatible with unchanged proper density, so it cannot by itself predict faster internal motion. Derive the transfer and compare like clocks. [In a common homogeneous metric](AST-CONES.md), rods, clocks and light can agree locally; layering an additional clock slowdown onto ordinary relativistic Doppler kinematics gives a different, excluded prediction.
 
 [Which trace would force circulation to increase?](AST-TRACE.md) A linear trace cannot see the skew components. Holding the stated quadratic contraction fixed while loading from unit q would require the internal vorticity magnitude to **decrease**. Holding the full determinant at its unloaded zero-vorticity value instead forbids positive load. Neither conservation rule is established by the source. A separate mechanism could increase vorticity per area while keeping loop circulation constant: actual shortening of one axis does that for a transverse component if material flux is conserved.
@@ -151,6 +153,8 @@ For the [state-dependent shift](LAW-SOURCE-SHIFT.md) with the material velocity,
 With a nonzero field, [a tilted reduction](LAW-SHIFT-CONSTRAINTS.md) found an extra oscillation. The [material-frame check](LAW-SHIFT-POLE.md) withdraws the negative-energy interpretation. In the tested electric block the coefficient of time evolution becomes singular at a finite wavenumber and modes grow beyond it. The magnetic example has unbounded wave speeds. The shape-only result requires frozen anisotropic memory; it does not apply to relaxed isotropic states.
 
 ### U7 · Can the same motion come back?
+
+[Finite-speed heat conduction](AST-HEAT-FLUX.md) with strictly positive resistance cannot deliver heat on an isolated exact return: the entropy balance forces the current to vanish. A sublight thermal speed in isolation does not certify the coupled longitudinal waves. A proposed reversible current can carry angular momentum without dissipation, but its formation from rest is a separate test. The pinned shear relaxation law does not establish such a thermal channel.
 
 For [heat-dependent geometry](AST-HEAT-RETURN.md), a localized return without drift cannot confine a nonzero field under the stated stiffness and decay assumptions if total label excess is nonnegative. A separate [transport argument](AST-TRANSPORT.md) excludes a heated return with nonzero drift for either sign of label excess when the full material metric returns, stays uniformly regular and the exterior is at rest. The field then disperses. A repeating shape alone does not establish this kind of return.
 

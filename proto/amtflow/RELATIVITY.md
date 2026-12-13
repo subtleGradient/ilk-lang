@@ -13,6 +13,8 @@
 
 ## Two ways a solver can answer the wrong question
 
+[PP 1973 explicitly asserts zero divergence of the continuous velocity](AST-ISOCHORIC.md), not just of slip or a core. It uses this assertion for spherical exterior flow. Restricting it to that calculation is our reconciliation with longitudinal sound, not an explicit restriction in that sentence. The skew equations do not imply it. Even the inverse-square radial example changes proper density along trajectories. A universal constraint on the same velocity would conflict with the compressive mode and still would not derive instantaneous pressure projection.
+
 For positive conserved proper label density n, `∂_μ(n u^μ)=0` gives `u·∂ log n=−∂_μ u^μ`. In flat baseline coordinates `u=γ(1,v)` this expansion is `γ div v + (∂t+v·∇)γ`. A three-dimensional divergence-free projection does not generally preserve proper density. Conversely, steady circular motion with speed constant along each orbit has zero expansion even in a compressible material. Its pressure can still vary between orbits. For a physical curved metric use covariant divergence and its volume measure.
 
 For a uniform translating parcel the conserved label count on a lab slice is `N=γ n V`. With the stated volume contraction this is exactly `n V₀` without changing proper density at all. A material clock of unchanged proper frequency completes **fewer** cycles per lab time by `1/γ`. A higher internal rate cannot be inferred from the smaller coordinate volume. Predict the rate in a specified frame, what provides the work, and the response when the drive stops. A rotating body has no single global rest frame; [ring timing](AST-RING.md) and [hoop support](AST-SWIRL.md) test different consequences.
