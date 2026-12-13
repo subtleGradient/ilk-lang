@@ -49,3 +49,24 @@ Since all axes can approach the maximum together, require strictly
   error ≤1e−11, reject ±101%. The [coarse D2 miss](ORDER4.md#cake-receipt--overall-fail-d4-passed)
   at `29c1a76` remains a failure. These tests do not repeat the recording
   search or certify its 96³ exact-time budget for finite steps.
+
+## Cake receipt — D6 passed
+
+Frozen `cd98934`; `MAX_SYMBOL = 1.5859783962656393`,
+`CFL = 0.7280682644215842`. On the noncubic grid the largest relative
+error across six signed basis tests was 1.222e−15 or less for rates
+and 1.137e−15 or less for either step direction.
+
+| m | Relative L2 / phase (rad), 16³ | 32³ | 64³ | Orders 16→32 | Orders 32→64 |
+|---|---|---|---|---|---|
+| 1,2,1 | .0154123 / .0153825 | .000263435 / .000262920 | 4.20929e−6 / 4.20105e−6 | 5.87049 / 5.87052 | 5.96773 / 5.96773 |
+| 2,−1,−2 | .0249629 / .0249636 | .000426795 / .000426795 | 6.82019e−6 / 6.82019e−6 | 5.87010 / 5.87014 | 5.96759 / 5.96759 |
+
+All eight corners stayed exact. Mixed motion was .217319, gradient
+drift 8.615e−16, peak gain 1.102919 and reversal error 3.642e−15.
+Both signs were rejected at equality and at 101%.
+
+Ran `proto/amtflow/shatter/amt_skew_order6.py` from a frozen Git archive
+with its three imports on cake in `~/ilk-lanes/cm-order6`, Nix Python
+3.14.10, NumPy 2.5.4, nice 15, one OpenBLAS/OMP/Accelerate thread,
+90 s CPU limit, 1 GiB RSS watchdog (0.2 s sampling, peak 138672 KiB).
