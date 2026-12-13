@@ -13,4 +13,6 @@
 
 If the question concerns **a moving body slowing down**, compare [Master §219](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=263) with [condensed §27](../../../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3060-L3116). First name the invariant volume and the two contributions exchanging strain. The spherical integral alone does not describe that exchange.
 
+**Before counting pair energy:** [§49, p. 96](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=96) splits `V_τ = 2V_wave` into equal inertial and static shares. [§199, p. 245](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=245) instead writes `m = ρ_τ V_τ` for the pair threshold. Does each product’s `V_τ` there name the entrained share? Keep that translation open. [Box and proof comparison](../PAIR-049-090.md#displacement-loading-and-yield) · [Accelerator](accelerator.md)
+
 Next: [which volume feels a force?](attraction.md) · [radius selection](wall.md) · [which proton radius?](nuclear.md)

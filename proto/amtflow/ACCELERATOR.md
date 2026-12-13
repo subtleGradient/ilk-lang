@@ -16,6 +16,8 @@ In [CM 169–201](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitatio
 
 ### Checks before writing the first update
 
+**Keep two rest references.** The [critical pinch-off ratio and the internally loaded defect](sources/wiki/accelerator.md#before-choosing-a-resting-reference) need separate labels. Do not require all recovered projectiles to have `Re_q = 2` to qualify for flight. For a pair threshold, first reconcile the [volume convention](sources/wiki/volume.md) with the incident energy.
+
 | Decision | Source record |
 |---|---|
 | What enters from outside? | [Intact wave](sources/FRONT-WAVE.md): specify the boundary quantity, spatial profile, timing and release. Keep the source’s bulk and P-wave conventions distinct. |
