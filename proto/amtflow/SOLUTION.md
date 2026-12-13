@@ -1197,6 +1197,8 @@ recovery. [Collision review](AMT-NULL-TWO-INVISIBLE-REVIEW.md)
 confirms that the optical movie can miss common sound.
 [Energy inverse](AMT-NULL-TWO-ENERGY-INVERSE.md) tests
 one signed scalar observation instead of the axis.
+[Optical reassignment](AMT-NULL-TWO-READOUT.md) separates
+cone shape from an independent conformal scale.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
