@@ -698,6 +698,11 @@ speed of any smooth global longitudinal potential.
 confirms this obstruction. [Exact pure-slip matching](AMT-OPTICAL-RESIDUAL-TUNED.md)
 can defer the failure to fourth order in time for the
 canonical lift.
+[Matching review](AMT-OPTICAL-RESIDUAL-TUNED-REVIEW.md) verifies
+the fourth order. [A symmetry-fixed node](AMT-OPTICAL-RESIDUAL-FIXED.md)
+tests the full four-norm family without selecting a rotation:
+the scalar deficit propagates to a point where symmetry
+annihilates every uniquely predicted vector velocity.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
