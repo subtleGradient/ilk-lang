@@ -1183,6 +1183,11 @@ assuming small total work.
 confirm these distinct restrictions. [Sonic translator](AMT-NULL-TWO-SONIC.md)
 tests rigid profiles at and above sound in the original
 emitter, away from the light endpoint.
+[Sonic review](AMT-NULL-TWO-SONIC-REVIEW.md) confirms
+the weak rigid exclusion. [Slice inverse](AMT-NULL-TWO-INVERSE.md)
+tests clock reconstruction with the first axis supplied:
+whole-slice uniqueness can coexist with locally different
+next field accelerations.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

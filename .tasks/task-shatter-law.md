@@ -1340,6 +1340,11 @@ and [AT237 review](../proto/amtflow/AMT-NULL-TWO-RESIDENCE-REVIEW.md)
 confirm moving-work bounds. [AT238](../proto/amtflow/AMT-NULL-TWO-SONIC.md)
 tests sonic translation. Check irreducible state cost
 on one tensor slice with rates.
+
+[AT238 review](../proto/amtflow/AMT-NULL-TWO-SONIC-REVIEW.md)
+confirms the rigid exclusion. [AT239](../proto/amtflow/AMT-NULL-TWO-INVERSE.md)
+tests the axis-assisted inverse. Remove the separate
+axis observation and compare actual optical histories.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
