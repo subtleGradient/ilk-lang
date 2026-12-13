@@ -457,6 +457,17 @@ positive ground work, then check whether mechanical
 data excite it. A prescribed moving phase is a reverse
 control, not evidence that the medium makes one.
 
+## From a periodic drive to a free sound pulse · 2026-12-13
+
+The [sonic threshold](AMT-NULL-PHASE-SONIC-REVIEW.md)
+matters because the exceptional clock carries arbitrary
+smooth planar profiles at exactly that speed. A
+[returning pulse](AMT-NULL-PHASE-PULSE.md) can therefore
+test growth without a periodic drive or unequal phases
+at opposite ends. Require a measured field in the pulse,
+finite transverse preparation and a distinction between
+amplification and a persistent object.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

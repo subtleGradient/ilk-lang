@@ -1006,6 +1006,11 @@ the sonic growth proof through `a=1/4`.
 finite gain. [One sound front](AMT-NULL-PHASE-FRONT.md)
 replaces the periodic train by a single phase step
 and tests a mode bound along propagation.
+[Front review](AMT-NULL-PHASE-FRONT-REVIEW.md) verifies
+the growth slope independently by matching tails.
+[Returning pulse](AMT-NULL-PHASE-PULSE.md) predicts
+slower `k^(3/2)` growth with no phase jump. Transverse
+extent and nonlinear persistence remain unresolved.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
