@@ -75,6 +75,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CS2](../proto/amtflow/AST-CUBIC-BEAT.md) finds no leading net midpoint transfer over one fixed beat. The signal depends on where the gap is divided. Test core absorption independently of midpoint transfer before inferring coarsening.
 
+[CS3](../proto/amtflow/AST-CUBIC-ABSORB.md) excludes leading retained charge on the incident scale at the larger core in ordered limits. The smaller core's full-beat result requires `κ_R≤3κ_L`. Many-beat accumulation and actual mass selection remain open.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
