@@ -891,6 +891,11 @@ confirms that restricted result. [Null-wave overlap](AMT-NULL-OVERLAP.md)
 changes the ledger: null pulses leave static pressure
 intact, overlap can lower q and both polarizations slow.
 The fixed bath leaves momentum unequal to energy flux.
+[Overlap review](AMT-NULL-OVERLAP-REVIEW.md) confirms the
+fixed-axis result. [A reciprocal scalar clock](AMT-NULL-CLOCK.md)
+supplies the missing momentum. Mixing defeats the original
+cone, but the weaker invariant cone survives in the tested
+domain. Zero skew is still invariant.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
