@@ -302,7 +302,7 @@ abbrev nestedCode := Resume.code rest unused
 theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len : Word)
     (t : Tail) (pre : Row) (st : Frames) (dom : Domain l) (gap : 65536+a.length ≤ (base l).toNat)
     (buf : Buffer l a m pos pre st) (room : pos.toNat+2 ≤ l.1*65536) (key : Bool) (keyEq : decide (tagWord = 8) = key) :
-    ∃ f log o q u, Steps nestedCode f
+    ∃ f log o q u, Trip nestedCode (OutSpan pos.toNat q.toNat) f
       (atPC (world l m saved (level st)) pos i (stringLocals p tagWord len t) 154)
       (atPC (world l o saved (level (marked key st))) q i (stringLocals p tagWord len u) 188) log ∧
       Buffer l a o q (pre ++ comma key st) (marked key st) ∧ q.toNat ≤ pos.toNat+1 := by
@@ -310,7 +310,7 @@ theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len
   | nil =>
     simp only [comma,marked,List.append_nil]
     refine ⟨2,[],m,pos,t,?_,buf,Nat.le_succ _⟩
-    refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
+    refine plain (cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_); refine fun f log => ?_; refine rfl
   | cons x xs =>
     cases x with
     | mk k pair =>
@@ -322,6 +322,9 @@ theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len
         have pages := dom.1
         have max := dom.2.1
         have fit : (slot (level xs+1)).toNat+6 ≤ l.1*65536 := by omega
+        have slots : SlotOK (level xs+1) := by
+          simp only [SlotOK,frameBytes,addr,edge,Bool.and_eq_true_iff,inside,decide_eq_true_eq]
+          and_intros <;> omega
         cases test : (key || k == Flight.tArray) with
         | false =>
           have obj : k = 6 := by
@@ -332,10 +335,10 @@ theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len
             refine fun h => ?_
             have eq := Eq.trans keyEq.symm (decide_eq_true h)
             simp only [eq,Bool.true_or] at test; cases test
-          have enter := skipAt rest unused l m saved (level xs+1) pos i p len tagWord t nz no fit
+          have enter := skipAt rest unused l m saved (level xs+1) pos i p len tagWord t slots nz no fit
             (by simp only [addr]; refine Eq.trans cell.2.1 obj)
           simp only [marked,comma,test,Bool.false_eq_true,ite_false,List.append_nil,levelCons]
-          refine ⟨_,_,_,_,onTop (level xs+1) t,enter,buf,Nat.le_succ _⟩
+          refine ⟨_,_,_,_,onTop (level xs+1) t,plain enter,buf,Nat.le_succ _⟩
         | true =>
           have choice : k = 5 ∨ (k = 6 ∧ tagWord = 8) := by
             cases kind with
@@ -344,12 +347,17 @@ theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len
               refine Or.inr ⟨obj,of_decide_eq_true (Eq.trans keyEq ?_)⟩
               simp only [obj,show ((6 : Nat) == Flight.tArray) = false from rfl,Bool.or_false] at test
               refine test
-          have enter := chooseAt rest unused l m saved (level xs+1) pos i p len tagWord t nz k choice fst fit
+          have enter := chooseAt rest unused l m saved (level xs+1) pos i p len tagWord t slots nz k choice fst fit
             (by simp only [addr]; refine cell.2.1) (by simp only [addr]; refine cell.2.2)
-          have path := separateAt rest unused l m saved (level xs+1) pos i (stringLocals p tagWord len t) fst fit (by omega)
+          have path := separateAt rest unused l m saved (level xs+1) pos i (stringLocals p tagWord len t) fst slots fit (by omega)
           have post := markBuffer l a m pos pre xs k r fst gap buf (by omega)
           simp only [marked,comma,test,ite_true,levelCons]
-          refine ⟨_,_,_,_,onTop (level xs+1) t,chain enter path,post⟩
+          have endAt : (dest pos fst).toNat = pos.toNat+(if fst then 0 else 1) := by
+            cases fst with
+            | true => refine rfl
+            | false => refine Nat.mod_eq_of_lt (by omega : pos.toNat+1 < 2^32)
+          simp only [← endAt] at path
+          refine ⟨_,_,_,_,onTop (level xs+1) t,link (plain enter) path,post⟩
 
 -- A key calls quote directly with zero extra dollars, even if the same
 -- heap slice would be escaped or outlined in a value position.
@@ -531,7 +539,7 @@ theorem valueNotKey (a : Row) (j : Nat) (val : ValueNode a j) : isKey a j = fals
 
 def Entry (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
     (pre : Row) (st : Frames) :=
-  ∃ v f log o q u, Steps nestedCode f (again (atIndex l a i.toNat) m saved (level st) pos i t)
+  ∃ v f log o q u, Trip nestedCode (fun arena n => NodeRange arena (ptr i).toNat ∧ OutSpan pos.toNat q.toNat arena n) f (again (atIndex l a i.toNat) m saved (level st) pos i t)
     (atPC (world (atIndex v a i.toNat) o saved (level (marked (isKey a i.toNat) st))) q (i+1)
       (stringLocals (ptr i) (byte (Flight.tagOf a i.toNat)) (field o i) u) 188) log ∧
     Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ comma (isKey a i.toNat) st) (marked (isKey a i.toNat) st) ∧
@@ -608,7 +616,7 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
     have fits : g ≤ 2^32 := by simp only [g,k]; have h := tags.2.2; omega
     have ⟨post,space,_⟩ := resizeBounds l g dom fits
     have good : Arena v a mx := ⟨post,ok.2⟩
-    have load := Flat.fetch rest unused w m saved pos i t (level st) k
+    have load := Flat.fetchPath rest unused w m saved pos i t (level st) k
       (by omega : i.toNat < (total l).toNat) (by omega : (ptr i).toNat+8 ≤ l.1*65536) kind
     have ⟨planCost,plan⟩ := reserveNode w m saved (level st) pos (i+1) (ptr i) k (field m i) t dom tags.1 fits
     have room : pos.toNat+need k (field m i)+120 ≤ v.1*65536 := space
@@ -616,7 +624,13 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
       (field m i) t pre st post gap buf (by omega : pos.toNat+2 ≤ v.1*65536) (isKey a i.toNat) tags.2.1
     have same : field o i = field m i := by
       simp only [field,(nodeFacts v a mx o i good after.1 more).2.2.2,len]
-    have joined := chain (chain load plan.1) path
+    have joined : Trip nestedCode (fun arena n => NodeRange arena (ptr i).toNat ∧ OutSpan pos.toNat q.toNat arena n)
+        (steps+(planCost+20)) (again w m saved (level st) pos i t)
+        (atPC (world (atIndex v a i.toNat) o saved (level (marked (isKey a i.toNat) st))) q (i+1)
+          (stringLocals (ptr i) k (field m i) u) 188) log := by
+      refine link (link ⟨load.1,?_⟩ (plain plan)) (reframe path ?_)
+      · refine fun arena n h => ?_; refine load.2 arena n h.1
+      · refine fun arena n h => ?_; refine h.2
     refine ⟨v,steps+(planCost+20),log,o,q,u,?_,good,rfl,after,?_⟩
     · simp only [same]; refine joined
     · simp only [same]; refine (by omega : q.toNat+need k (field m i)+119 ≤ v.1*65536)
@@ -806,7 +820,8 @@ theorem nestedStep (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wo
       (nextHead (atIndex v a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (bypassCut a i.toNat)) log ∧
       Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ segment a i.toNat st) (advance a i.toNat st) ∧
       q.toNat+1 ≤ v.1*65536 := by
-  have ⟨v,_,_,b,p,d,enter,good,same,after,room⟩ := enterNode l a mx m saved pos i t pre st ok buf more node keys here fit
+  have ⟨v,_,_,b,p,d,entryPath,good,same,after,room⟩ := enterNode l a mx m saved pos i t pre st ok buf more node keys here fit
+  have enter := entryPath.1
   have ⟨dom,_,_,gap,_⟩ := good
   have low := after.2.1.1
   have max := dom.2.1

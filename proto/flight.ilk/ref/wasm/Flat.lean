@@ -534,31 +534,34 @@ def punct (mem : Mem) (pos : Word) (fst : Bool) :=
 def sepLog (pos : Word) (fst : Bool) : List Store :=
   [⟨if fst then 11269 else pos.toNat,1⟩]
 
+def SlotOK (sp : Word) :=
+  Quote.frameBytes ((slot sp).toNat+4) 1 = true ∧ Quote.frameBytes ((slot sp).toNat+5) 1 = true
+
 theorem inspectAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
-    (t : Tail) (nz : sp ≠ 0) (k : Nat) (pages : (slot sp).toNat+6 ≤ l.1*65536)
+    (t : Tail) (slotOk : SlotOK sp) (nz : sp ≠ 0) (k : Nat) (pages : (slot sp).toNat+6 ≤ l.1*65536)
     (kind : readBytes mem ((slot sp).toNat+4) 1 = k) :
-    Steps (Resume.code m d) 13 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
+    Quote.Clean (Resume.code m d) 13 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
       (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 167 depthIf
         [.i32 (BitVec.ofNat 32 k),.i32 (boolI32 (decide (tagWord = 8)))]) := by
   have a : ∀ s : State, s = world l mem saved sp →
-      Steps (Resume.code m d) 12 (atPC s pos i (stringLocals p tagWord u t) 154)
+      Quote.Clean (Resume.code m d) 12 (atPC s pos i (stringLocals p tagWord u t) 154)
         (atPC s pos i (onTop sp (stringLocals p tagWord u t)) 166 depthIf [.i32 (slot sp),.i32 (boolI32 (decide (tagWord = 8)))]) := by
     refine fun s h => ?_
     cases h
-    have enter : Steps (Resume.code m d) 1
+    have enter : Quote.Clean (Resume.code m d) 1
         (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
-        (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 155 outer [.i32 sp]) := single rfl
+        (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 155 outer [.i32 sp]) := Quote.cleanOne rfl (by refine fun _ _ => ?_; refine rfl)
     have branch : step (Resume.code m d)
         (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 155 outer [.i32 sp]) =
         if sp ≠ 0 then Outcome.next (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 156 depthIf) []
         else Outcome.next (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 188) [] := rfl
-    have path : Steps (Resume.code m d) 10 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 156 depthIf)
+    have path : Quote.Clean (Resume.code m d) 10 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 156 depthIf)
         (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 166 depthIf
           [.i32 (slot sp),.i32 (boolI32 (decide (tagWord = 8)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun _ _ => ?_
       refine rfl
-    refine chain (chain enter (single (Eq.trans branch (ite_eq_left nz)))) path
+    refine Quote.cleanChain (Quote.cleanChain enter (Quote.cleanOne (Eq.trans branch (ite_eq_left nz)) (by refine fun _ _ => ?_; refine rfl))) path
   have b : ∀ r : Tail, step (Resume.code m d)
       (atPC (world l mem saved sp) pos i r 166 depthIf [.i32 (slot sp),.i32 (boolI32 (decide (tagWord = 8)))]) =
       if inBounds (world l mem saved sp) ((slot sp).toNat+4) 1 then Outcome.next
@@ -569,33 +572,33 @@ theorem inspectAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos
     decide_eq_true (by omega : ((slot sp).toNat+4) + 1 ≤ l.1 * 65536)
   have h := Eq.trans (b (onTop sp (stringLocals p tagWord u t))) (ite_eq_left ok)
   simp only [kind] at h
-  refine chain (a _ rfl) (single h)
+  refine Quote.cleanChain (a _ rfl) (Quote.cleanOne h ?_)
+  refine fun arena n => ?_
+  refine Bool.or_eq_true_iff.mpr (Or.inl slotOk.1)
 
 theorem skipAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
-    (t : Tail) (nz : sp ≠ 0) (no : tagWord ≠ 8) (pages : (slot sp).toNat+6 ≤ l.1*65536)
+    (t : Tail) (slotOk : SlotOK sp) (nz : sp ≠ 0) (no : tagWord ≠ 8) (pages : (slot sp).toNat+6 ≤ l.1*65536)
     (kind : readBytes mem ((slot sp).toNat+4) 1 = 6) :
-    Steps (Resume.code m d) 18 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
+    Quote.Clean (Resume.code m d) 18 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
       (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 188) := by
-  have a := inspectAt m d l mem saved sp pos i p u tagWord t nz 6 pages kind
+  have a := inspectAt m d l mem saved sp pos i p u tagWord t slotOk nz 6 pages kind
   simp only [decide_eq_false no] at a
-  refine chain a ?_
-  refine quiet _ 5 _ _ ?_
+  refine Quote.cleanChain a ?_
+  refine Quote.cleanQuiet _ 5 _ _ (by refine fun _ _ => ?_; refine rfl) ?_
   refine fun f log => ?_; refine rfl
 
 theorem chooseAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i p u tagWord : Word)
-    (t : Tail) (nz : sp ≠ 0) (k : Nat)
+    (t : Tail) (slotOk : SlotOK sp) (nz : sp ≠ 0) (k : Nat)
     (test : k = 5 ∨ (k = 6 ∧ tagWord = 8)) (fst : Bool) (pages : (slot sp).toNat+6 ≤ l.1*65536)
     (kind : readBytes mem ((slot sp).toNat+4) 1 = k) (firstByte : readBytes mem ((slot sp).toNat+5) 1 = flag fst) :
-    Steps (Resume.code m d) 19 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
+    Quote.Clean (Resume.code m d) 19 (atPC (world l mem saved sp) pos i (stringLocals p tagWord u t) 154)
       (atPC (world l mem saved sp) pos i (onTop sp (stringLocals p tagWord u t)) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))]) := by
-  have a := inspectAt m d l mem saved sp pos i p u tagWord t nz k pages kind
-  have c : ∀ r : Tail, ∀ s : State, Steps (Resume.code m d) 5
+  have a := inspectAt m d l mem saved sp pos i p u tagWord t slotOk nz k pages kind
+  have c : ∀ r : Tail, ∀ s : State, Quote.Clean (Resume.code m d) 5
       (atPC s pos i (onTop sp r) 167 depthIf [.i32 (BitVec.ofNat 32 k),.i32 (boolI32 (decide (tagWord = 8)))])
       (atPC s pos i (onTop sp r) 172 sepIf [.i32 (slot sp)]) := by
     refine fun r s => ?_
-    refine quiet _ _ _ _ ?_
-    refine fun _ _ => ?_
-    cases test with
+    refine Quote.cleanQuiet _ _ _ _ ?_ ?_ <;> refine fun _ _ => ?_ <;> cases test with
     | inl arr => cases arr; cases decide (tagWord = 8) <;> refine rfl
     | inr obj => simp only [obj.1,decide_eq_true obj.2]; refine rfl
   have e : ∀ r : Tail, step (Resume.code m d) (atPC (world l mem saved sp) pos i r 172 sepIf [.i32 (slot sp)]) =
@@ -606,63 +609,69 @@ theorem chooseAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos 
     decide_eq_true (by omega : ((slot sp).toNat+5) + 1 ≤ l.1 * 65536)
   have j := Eq.trans (e (onTop sp (stringLocals p tagWord u t))) (ite_eq_left yes)
   simp only [firstByte] at j
-  refine chain a (chain (c (stringLocals p tagWord u t) _) (single j))
+  refine Quote.cleanChain a (Quote.cleanChain (c (stringLocals p tagWord u t) _) (Quote.cleanOne j ?_))
+  refine fun arena n => ?_
+  refine Bool.or_eq_true_iff.mpr (Or.inl slotOk.2)
 
 theorem chooseSep (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i p u tagWord : Word)
     (t : Tail) (fst : Bool) (pages : 2 ≤ l.1)
     (kind : readBytes mem 11268 1 = 5) (firstByte : readBytes mem 11269 1 = flag fst) :
     Steps (Resume.code m d) 19 (atPC (world l mem saved 1) pos i (stringLocals p tagWord u t) 154)
       (atPC (world l mem saved 1) pos i (top (stringLocals p tagWord u t)) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))]) := by
-  refine chooseAt m d l mem saved 1 pos i p u tagWord t (by decide) 5 (Or.inl rfl) fst
-    (by omega : 11264+6 ≤ l.1*65536) kind firstByte
+  refine (chooseAt m d l mem saved 1 pos i p u tagWord t ⟨rfl,rfl⟩ (by decide) 5 (Or.inl rfl) fst
+    (by omega : 11264+6 ≤ l.1*65536) kind firstByte).1
 
 def sepCost (fst : Bool) : Nat := if fst then 7 else 11
 theorem separateAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved sp pos i : Word)
-    (t : Tail) (fst : Bool) (pages : (slot sp).toNat+6 ≤ l.1*65536) (space : pos.toNat + 1 ≤ l.1 * 65536) :
-    Steps (Resume.code m d) (sepCost fst)
+    (t : Tail) (fst : Bool) (slotOk : SlotOK sp) (pages : (slot sp).toNat+6 ≤ l.1*65536) (space : pos.toNat + 1 ≤ l.1 * 65536) :
+    Quote.Trip (Resume.code m d) (Quote.OutSpan pos.toNat (pos.toNat+(if fst then 0 else 1))) (sepCost fst)
       (atPC (world l mem saved sp) pos i (onTop sp t) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))])
       (atPC (world l (markItem mem pos sp fst) saved sp) (dest pos fst) i (onTop sp t) 188) (itemLog pos sp fst) := by
   cases fst with
   | true =>
-    have a : Steps (Resume.code m d) 3 (atPC (world l mem saved sp) pos i (onTop sp t) 173 sepIf [.i32 1])
+    have a : Quote.Clean (Resume.code m d) 3 (atPC (world l mem saved sp) pos i (onTop sp t) 173 sepIf [.i32 1])
         (atPC (world l mem saved sp) pos i (onTop sp t) 176 firstIf [.i32 0,.i32 (slot sp)]) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun _ _ => ?_ <;> refine rfl
     have b : step (Resume.code m d) (atPC (world l mem saved sp) pos i (onTop sp t) 176 firstIf [.i32 0,.i32 (slot sp)]) =
         if inBounds (world l mem saved sp) ((slot sp).toNat+5) 1 then Outcome.next
           (atPC (world l (markItem mem pos sp true) saved sp) pos i (onTop sp t) 177 firstIf) (itemLog pos sp true)
         else .trap "out of bounds store" := rfl
-    have c : ∀ s : State, Steps (Resume.code m d) 3 (atPC s pos i (onTop sp t) 177 firstIf)
+    have c : ∀ s : State, Quote.Clean (Resume.code m d) 3 (atPC s pos i (onTop sp t) 177 firstIf)
         (atPC s pos i (onTop sp t) 188) := by
       refine fun s => ?_
-      refine quiet _ _ _ _ ?_
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun _ _ => ?_ <;> refine rfl
     have ok : inBounds (world l mem saved sp) ((slot sp).toNat+5) 1 = true :=
       decide_eq_true (by omega : ((slot sp).toNat+5) + 1 ≤ l.1 * 65536)
-    refine chain (chain a (single (Eq.trans b (ite_eq_left ok)))) (c _)
+    refine Quote.link (Quote.link (Quote.plain a) (Quote.site (Eq.trans b (ite_eq_left ok)) ?_)) (Quote.plain (c _))
+    refine fun arena n range => ?_
+    refine Bool.or_eq_true_iff.mpr (Or.inl slotOk.2)
   | false =>
-    have a : Steps (Resume.code m d) 3 (atPC (world l mem saved sp) pos i (onTop sp t) 173 sepIf [.i32 0])
+    have a : Quote.Clean (Resume.code m d) 3 (atPC (world l mem saved sp) pos i (onTop sp t) 173 sepIf [.i32 0])
         (atPC (world l mem saved sp) pos i (onTop sp t) 180 firstIf [.i32 44,.i32 pos]) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun _ _ => ?_ <;> refine rfl
     have b : step (Resume.code m d) (atPC (world l mem saved sp) pos i (onTop sp t) 180 firstIf [.i32 44,.i32 pos]) =
         if inBounds (world l mem saved sp) pos.toNat 1 then Outcome.next
           (atPC (world l (markItem mem pos sp false) saved sp) pos i (onTop sp t) 181 firstIf) (itemLog pos sp false)
         else .trap "out of bounds store" := rfl
-    have c : ∀ s : State, Steps (Resume.code m d) 7 (atPC s pos i (onTop sp t) 181 firstIf)
+    have c : ∀ s : State, Quote.Clean (Resume.code m d) 7 (atPC s pos i (onTop sp t) 181 firstIf)
         (atPC s (pos + 1) i (onTop sp t) 188) := by
       refine fun s => ?_
-      refine quiet _ _ _ _ ?_
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
       refine fun _ _ => ?_ <;> refine rfl
     have ok : inBounds (world l mem saved sp) pos.toNat 1 = true := decide_eq_true space
-    refine chain (chain a (single (Eq.trans b (ite_eq_left ok)))) (c _)
+    refine Quote.link (Quote.link (Quote.plain a) (Quote.site (Eq.trans b (ite_eq_left ok)) ?_)) (Quote.plain (c _))
+    refine fun arena n range => ?_
+    refine Bool.or_eq_true_iff.mpr (Or.inr (decide_eq_true range))
 
 theorem separator (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
     (t : Tail) (fst : Bool) (pages : 2 ≤ l.1) (space : pos.toNat + 1 ≤ l.1 * 65536) :
     Steps (Resume.code m d) (sepCost fst)
       (atPC (world l mem saved 1) pos i (top t) 173 sepIf [.i32 (BitVec.ofNat 32 (flag fst))])
       (atPC (world l (punct mem pos fst) saved 1) (dest pos fst) i (top t) 188) (sepLog pos fst) := by
-  refine separateAt m d l mem saved 1 pos i t fst (by omega : 11264+6 ≤ l.1*65536) space
+  refine (separateAt m d l mem saved 1 pos i t fst ⟨rfl,rfl⟩ (by omega : 11264+6 ≤ l.1*65536) space).1
 
 def depth (r : Word) : Word := if r = 0 then 0 else 1
 def endPos (pos r : Word) := if r = 0 then pos + 1 else pos

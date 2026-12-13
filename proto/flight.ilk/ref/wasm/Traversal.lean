@@ -148,35 +148,37 @@ theorem firstPass (a : Row) (mx : Nat) : ScanRule a mx :=
       have ⟨v,f,log,out,q,u,path,post⟩ := body
       refine ⟨v,_,log,out,q,u,nodeLeg (nodeJoin enter fields) span path,post⟩
 
--- The post-reservation layout, with the old buffer and node unchanged.
-def reservedLayout (l : Layout) (a : Row) (m : Mem) (pos i : Word) :=
-  resizeTo l (pos.toNat+need (byte (Flight.tagOf a i.toNat)) (field m i)+120)
-
+-- PC 188 has the marked stack and any separator already buffered. The
+-- remaining rule must account for all stores up to the next node or cut.
 def DispatchRule (a : Row) (mx : Nat) := ∀ (l : Layout) (m : Mem) (saved pos i : Word) (t : Tail)
-    (pre : Row) (st : Frames), (base l).toNat = alignedBase a → ∀ (_ok : Arena l a mx) (_buf : Buffer l a m pos pre st)
-    (_more : i.toNat < Flight.nodeCount a) (_node : WalkNode a i.toNat) (_keys : KeyWidths a mx)
-    (_depthOk : opens a i.toNat = true → st.length < 64)
-    (_here : pos.toNat+1 ≤ l.1*65536) (_fit : pos.toNat+6*mx+120 ≤ 2^32),
-    ∃ v f log o q u, Leg nestedCode a (pre ++ segment a i.toNat st).length f
-      (atPC (world (atIndex (reservedLayout l a m pos i) a i.toNat) m saved (level st)) pos (i+1)
-        (ptr i,byte (Flight.tagOf a i.toNat),field m i,t.2.2.2) 154)
-      (nextHead (atIndex v a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (bypassCut a i.toNat)) log ∧
-      Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ segment a i.toNat st) (advance a i.toNat st) ∧
-      q.toNat+1 ≤ v.1*65536
+    (pre : Row) (st : Frames), (base l).toNat = alignedBase a → Arena l a mx →
+    Buffer l a m pos (pre ++ comma (isKey a i.toNat) st) (marked (isKey a i.toNat) st) →
+    i.toNat < Flight.nodeCount a → WalkNode a i.toNat → KeyWidths a mx →
+    (opens a i.toNat = true → st.length < 64) →
+    pos.toNat+need (byte (Flight.tagOf a i.toNat)) (field m i)+119 ≤ l.1*65536 →
+    ∃ f log o q u, Leg nestedCode a (pre ++ segment a i.toNat st).length f
+      (atPC (world (atIndex l a i.toNat) m saved (level (marked (isKey a i.toNat) st))) pos (i+1)
+        (stringLocals (ptr i) (byte (Flight.tagOf a i.toNat)) (field m i) t) 188)
+      (nextHead (atIndex l a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (bypassCut a i.toNat)) log ∧
+      Buffer l a o q (pre ++ segment a i.toNat st) (advance a i.toNat st) ∧ q.toNat+1 ≤ l.1*65536
+
+theorem commaBound (a : Row) (j : Nat) (st : Frames) : (comma (isKey a j) st).length ≤ (segment a j st).length := by
+  cases h : isKey a j <;> simp only [segment,h,ite_true,Bool.false_eq_true,ite_false,List.length_append] <;> omega
 
 theorem secondPass (a : Row) (mx : Nat) (dispatch : DispatchRule a mx) : ModelRule a mx := by
   refine fun l m saved pos i t pre st baseEq ok buf more node keys depthOk here fit => ?_
-  have count := ok.2.1
+  have ⟨v,k,ws,b,p,d,enter,good,same,after,room⟩ := enterNode l a mx m saved pos i t pre st ok buf more node keys here fit
+  have ⟨f,log,o,q,u,path,post⟩ := dispatch v b saved p i d pre st (Eq.trans (congrArg BitVec.toNat same) baseEq)
+    good after more node keys depthOk room
+  refine ⟨v,_,_,o,q,u,⟨chain enter.1 path.1,?_⟩,good,same,post⟩
+  refine fun n enough => ?_
   have low := buf.2.1.1
-  have ⟨ptrEnd,_,kind,_⟩ := nodeFacts l a mx m i ok buf.1 more
-  have load := Flat.fetchPath rest unused (atIndex l a i.toNat) m saved pos i t (level st) _
-    (by omega : i.toNat < (total l).toNat) (by omega : (ptr i).toNat+8 ≤ l.1*65536) kind
-  have facts := reserveFacts l a mx m i ok buf.1 more node keys
-  have needBound := facts.2.2
-  have ⟨_,plan⟩ := reserveNode (atIndex l a i.toNat) m saved (level st) pos (i+1) (ptr i) _ (field m i) t
-    ok.1 facts.1 (by omega)
-  have ⟨v,f,log,o,q,u,path,post⟩ := dispatch l m saved pos i t pre st baseEq ok buf more node keys depthOk here fit
-  refine ⟨v,_,log,o,q,u,nodeLeg (nodeJoin load (nodeClean plan)) (nodeRange l a i mx ok more) path,post⟩
+  have endAt := after.2.1.1
+  have le := commaBound a i.toNat st
+  have suffixPath := path.2 n enough
+  simp only [List.length_append,same] at endAt enough
+  have prefixPath := enter.2 a n ⟨nodeRange l a i mx ok more,by omega,by omega⟩
+  refine (joinRoute (a := a) (len := n) ⟨enter.1,prefixPath⟩ ⟨path.1,suffixPath⟩).2
 
 def ModelFlow (l : Layout) (a : Row) (mx n : Nat) :=
   ∀ (m : Mem) (saved pos i : Word) (t : Tail) (pre : Row) (st : Frames),
