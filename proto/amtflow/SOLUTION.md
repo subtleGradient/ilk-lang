@@ -536,6 +536,9 @@ under the stated far-field hypotheses.
 winding obstruction. [The forced tail](AMT-ROTATION-YUKAWA.md)
 then leaves only an exact gap-edge highest frequency for a
 nonzero periodic return with AT89 regularity.
+[Threshold polarization](AMT-ROTATION-EDGE.md) excludes even
+that endpoint if the highest mode has a nonzero leading
+harmonic multipole.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
