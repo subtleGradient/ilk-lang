@@ -372,6 +372,11 @@ symbol after a second short load.
 two-load exit for the raw commutator. Reblock that family. Test
 whether the failure is mandatory for orientation-only couplings.
 
+[AT52 review](../proto/amtflow/AMT-REFERENCE-EXIT-REVIEW.md) confirms
+the exit. [AT53](../proto/amtflow/AMT-REFERENCE-DIRECTION.md) changes
+the constitutive observable to a directional moment. Check nonlinear
+local existence including the stationary parameters and gauge constraints.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

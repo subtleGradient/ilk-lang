@@ -347,6 +347,11 @@ determined by the material velocity.
 mode after slow preparation. This rejects the raw commutator coupling
 as a uniform weak-state law without a restriction on reference
 distortion. Its first failed event blocks physical continuation.
+[Independent review](AMT-REFERENCE-EXIT-REVIEW.md) confirms the
+negative margin for the actual prepared profile. [Weighting original
+directions equally](AMT-REFERENCE-DIRECTION.md) instead of by squared
+stretch retains the first curl with one fifth its coefficient and
+removes that dependence on accumulated distortion in the frozen test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
