@@ -886,6 +886,11 @@ resonant scalar source leaves a distinct unresolved term.
 the higher-order exclusion. [One resonant scalar](AMT-REACTION-RESONANCE.md)
 cannot pay that missing term on a closed two-amplitude
 branch without accelerating the scalar beyond light.
+[Resonance review](AMT-REACTION-RESONANCE-REVIEW.md)
+confirms that restricted result. [Null-wave overlap](AMT-NULL-OVERLAP.md)
+changes the ledger: null pulses leave static pressure
+intact, overlap can lower q and both polarizations slow.
+The fixed bath leaves momentum unequal to energy flux.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
