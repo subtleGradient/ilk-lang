@@ -11,6 +11,9 @@ We test signed lower planes in the [indexed convention](../../sources/wiki/tenso
 Keeping the longitudinal mismatch stationary is our numerical extension.
 This is a synthetic regression, not evidence for a physical peak.
 
+**D6 at 96³ passed both gates** with 0.248493% worst common-grid relative
+L² and 0.135841% site error. [Signed prediction check and receipt](#d6-result-and-receipt).
+
 **D4 passed both frozen gates.** Across 61 times the worst common-grid
 relative L² was 0.496485% at ct=48. Site concentration at ct=33.6 was
 3.145994650× versus 3.152275171× in the Fourier limit (0.199238% error).
@@ -86,3 +89,59 @@ From that lane, exclusive lock, 3 GiB host memory ceiling and one CPU quota:
 ```sh
 nice -n 15 timeout 300 flock -x -w 60 ../amtflow-env/gpu.lock systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 -p CPUQuota=100% env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../amtflow-env/.venv/bin/python -u proto/amtflow/shatter/amt_peak_gpu.py ../cm-front3/random02/41-transverse.amt > d4.log
 ```
+
+## D6 result and receipt
+
+After [D6 verification](GPU-ORDER6.md) at `80e50a4`, ran the frozen
+`9478715` driver with `--order 6`: 96³, dx=1/2, every second node per
+axis. Same unprojected start, Δct=.05, 960 steps, stride 16, 61 times,
+site and strict 1% gates. Initial round trip 5.6504e−16. Relative L²
+fractions below; all maxima at step 960 as predicted. Δ is measured
+maximum minus [split prediction](PEAK-SPLIT.md#prediction-and-receipt)
+`4d2860c`, using its SHA-256-verified full-precision receipt.
+
+| Comparison | ct=33.6 | Maximum (ct=48) | Δ maximum |
+|---|---:|---:|---:|
+| GPU / Fourier limit | 0.001742578 | 0.002484925 | +1.91e−15 |
+| GPU / exact-time D6 | 0.001833778 | 0.002616177 | +4.15e−15 |
+| Exact-time D6 / Fourier limit | 0.001954775 | 0.002791134 | +5.49e−16 |
+
+At (42,20,37), ct=33.6, GPU concentration was 3.147993080850330×,
+versus 3.152275171106662× Fourier and 3.149368895435983× exact-time D6.
+Signed GPU / Fourier shift −0.001358412582626256. As predicted, space
+and time shifts reinforced at the site but partially cancelled in the
+endpoint field. GPU concentration minus prediction was −5.77e−15.
+Across the three comparisons, absolute discrepancies from predicted
+mark L² and signed concentration shifts were ≤2.28e−15 and ≤2.00e−15.
+Signed GPU minus predicted site samples in `(01,02,03,23,31,12)` order:
+`(−1.85, −6.35, −2.65, −8.81, −5.76, +5.16) × 10⁻²²`.
+
+On tosh GTX 1080, NumPy 2.5.5: GPU stream 2.6395 s, input 0.6134 s,
+lift/expansion/check 0.2141 s, common-node copies 0.0831 s, oracle/scoring
+4.2585 s, total 7.8119 s. Peak RSS 445,368 KiB; device state 42,467,328
+bytes plus CUDA overhead. Single instrumented replay, not a kernel benchmark.
+
+Fresh `~/ilk-lanes/cm-peak-gpu-d6`, same archive paths as D4 plus
+`amt_skew_order6.py`, all dependencies from `80e50a4`. Remote replay blob
+unchanged; verified `amt_gpu.py` `f95af3d9ee6bd25f002dbc2a6ea1017f2cd5c32e`
+and `amt_gpu.cu` `c612d506e47e5f5702b68c4a4c58596129736aa2`.
+Same nice, timeout, exclusive lock, memory and CPU limits as D4. To read
+the six signed values without editing the driver, replace the command
+starting at the Python executable with:
+
+```sh
+../amtflow-env/.venv/bin/python -u - proto/amtflow/shatter/amt_peak_gpu.py ../cm-front3/random02/41-transverse.amt --order 6 > d6.log <<'PY'
+import sys, runpy, os
+sys.argv = sys.argv[1:]
+sys.path.insert(0, os.path.dirname(sys.argv[0]))
+def observe(frame, event, arg):
+    if event == 'call' and frame.f_code.co_name == 'concentration' and frame.f_code.co_filename == sys.argv[0]:
+        sys.setprofile(None)
+        print('signed', *frame.f_locals['a'][:, 42, 20, 37])
+sys.setprofile(observe)
+runpy.run_path(sys.argv[0], run_name='__main__')
+PY
+```
+
+Full `d6.log` SHA-256:
+`319960eaafcd4b06ae8e30bc6b9a2e38222571de48fdc06e7fa5450c52dcab66`.
