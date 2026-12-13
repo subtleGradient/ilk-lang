@@ -909,6 +909,12 @@ of skew.
 gradient failure of this plane history and excludes a
 two-state clock shock preserving compatibility, shift
 flux and stress.
+[Breakdown review](AMT-NULL-BREAK-REVIEW.md) confirms
+the planar timing and jump obstruction.
+[Emission review](AMT-NULL-SOUND-REVIEW.md) checks both
+sound directions. [A matched square-root clock](AMT-NULL-EXCEPTIONAL.md)
+keeps the same leading emission but gives global smooth
+separation in the weak planar test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
