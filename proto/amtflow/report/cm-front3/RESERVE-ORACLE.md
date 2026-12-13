@@ -26,6 +26,13 @@ Both imported blobs matched the pins below. Maximum absolute error over
 All 30 expected zeros were exact. **0/70 attainment mismatches**: 60 attained
 (including 20 zero minima), 10 limiting. This tests only the frozen controls.
 
+The implementation at `6650e32` had a reversed **docstring** boost direction.
+For a time column `γ(1,β)` and lower `A₀ᵢ`, the shrinking direction is
+`−e×b`, as in the [explicit sign check](../../sources/TENSOR-RESERVE.md#attainment-and-sign-check)
+and [oracle sequence](../../shatter/amt_reserve_oracle.py#L107-L115).
+The reader evaluates invariants without constructing a boost. The pins
+below identify the tested files before the comment correction.
+
 ## Frozen comparison
 
 Git blobs, in command order:

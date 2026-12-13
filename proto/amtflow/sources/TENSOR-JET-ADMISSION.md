@@ -40,9 +40,9 @@ all their spatial pieces separately to zero is not required by a slice.
 
 Use the [shear-free chart](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L425-L444)
 through **second spatial order**: `w = ∇φ = dh/c`, `s = |w|²`,
-`q = (1−s)⁻¹`, `b = q²−1`, `P = q I + b w⊗w`. At the origin
+`q = 1−s`, `r = 1/q`, `b = r²−1`, `P = r I + b w⊗w`. At the origin
 `w = g e_z`, `0 < |g| ≪ 1`, `Hᵢⱼ = ∂ⱼwᵢ = p δᵢₓδⱼₓ`, `p < 0`.
-These are fixture coordinates recoverable as `q = Pᵧᵧ`, `g = S⁰ᶻ/b`,
+These are fixture coordinates recoverable as `r = Pᵧᵧ`, `g = S⁰ᶻ/b`,
 `p = ∂ₓS⁰ˣ/b`, not additional medium state. Let `Tᵢⱼₖ = ∂ⱼ∂ₖwᵢ`
 be arbitrary fully symmetric third derivatives of `φ`. Every such `T`
 is locally realizable by a cubic Taylor polynomial.
@@ -50,7 +50,7 @@ is locally realizable by a cubic Taylor polynomial.
 Here `∇s = 0`. With `Dᵢⱼ = p² δᵢₓδⱼₓ + g T_zij` the Hessians are
 
 ```text
-∂ᵢ∂ⱼ s = 2 Dᵢⱼ,     ∂ᵢ∂ⱼ q = 2 q² Dᵢⱼ,     ∂ᵢ∂ⱼ b = 4 q³ Dᵢⱼ.
+∂ᵢ∂ⱼ s = 2 Dᵢⱼ,     ∂ᵢ∂ⱼ r = 2 r² Dᵢⱼ,     ∂ᵢ∂ⱼ b = 4 r³ Dᵢⱼ.
 ```
 
 The constant-coefficient part of the directional term cancels:
@@ -59,12 +59,12 @@ contain `2 w·∇ div w` by potential symmetry, and `H` has rank one.
 Since `∇b = 0`, only derivatives of the coefficient remain there:
 
 ```text
-C = 2 Δq + g² (∂ₓ² + ∂ᵧ²)b
-  = 4 q³ [p² + g(T_zxx + T_zyy) + g(1−g²) T_zzz].
+C = 2 Δr + g² (∂ₓ² + ∂ᵧ²)b
+  = 4 r³ [p² + g(T_zxx + T_zyy) + g(1−g²) T_zzz].
 ```
 
 Thus one scalar condition cuts the ten potential coefficients to nine
-at the point. For **affine** `w = (px,0,g)`, `Inc⁰⁰ = q³ p² > 0`.
+at the point. For **affine** `w = (px,0,g)`, `Inc⁰⁰ = r³ p² > 0`.
 Even replacing `px` by `f(x)` with the same value and slope cannot
 help: `T_xxx` drops out. Holding `w_z` constant throughout the patch
 already precludes cancellation. But taking **`T_zxx = −p²/g`** with
@@ -82,9 +82,9 @@ For nonzero `g,p` a smooth local completion of that Taylor choice is
 
 Near the origin it has the stated gradient and Hessian, `|∇φ|² = g²`
 identically, and rank-one Hessian (a radial distance in the `xz` plane,
-away from its center). Thus `q,b` are constant and `C = 0` on the patch.
+away from its center). Thus `r,b` are constant and `C = 0` on the patch.
 Even the full **linear Inc alone** vanishes for the time-independent
-extension: `S₀₀ = b−q` is constant, `S₀ᵢ = −b ∂ᵢφ` is a gradient,
+extension: `S₀₀ = b−r` is constant, `S₀ᵢ = −b ∂ᵢφ` is a gradient,
 and the spatial double curl of `b ∂ᵢφ ∂ⱼφ` vanishes. In the latter
 contraction the third derivatives die by symmetry and the remaining
 products are two-by-two Hessian minors, all zero. This is local; the

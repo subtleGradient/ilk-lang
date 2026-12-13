@@ -7,9 +7,10 @@ term at 2298, d=b²-e² and p²=(e·b)² are invariant (the Pfaffian transforms
 by det of the basis change). Thus x(x+d) >= p² by Cauchy-Schwarz.
 
 Sharpness: put s=e²+b², r=hypot(d,2p). For e cross b nonzero take a basis
-boost with time column gamma*(1,beta), beta=2(e cross b)/(s+r). Then
+boost with time column gamma*(1,beta), beta=-2(e cross b)/(s+r). Then
 |beta|²=(s-r)/(s+r); the transformed triples gamma*(e-beta cross b)
-and gamma*(b+beta cross e) are parallel for r>0. For nonzero null data
+and gamma*(b+beta cross e) are parallel for r>0. For e=x and b=y the
+shrinking boost points along -z, as in amt_reserve_oracle. For nonzero null data
 the same direction at speed t<1 scales x by (1-t)/(1+t); x=0 would
 force both triples zero, impossible under an invertible boost.
 """
