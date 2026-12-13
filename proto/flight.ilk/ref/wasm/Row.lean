@@ -157,8 +157,8 @@ theorem rowLaw (a : Row) (index id fuel : Nat)
     Bool.true_and,ite_true,rowHeader,List.append_assoc]
   refine rfl
 
--- Starting at the return from the second hex call. The header is a
--- precondition, not an assertion about the still-unproved formatter.
+-- Start at the return from the second hex call. emitRow supplies this
+-- header from the two checked formatter calls and the intervening store.
 theorem completeRow (s : State) (old dst i src len : Word) (t : Tail)
     (a : Row) (index id fuel start : Nat)
     (more : index < Flight.nodeCount a) (tag : Flight.tagOf a index = Flight.tString)

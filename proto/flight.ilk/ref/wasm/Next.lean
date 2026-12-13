@@ -40,6 +40,7 @@ def same : (x y : Instr) → Option (PLift (x = y))
   | .iRel .w32 .gtU, .iRel .w32 .gtU => some ⟨rfl⟩
   | .vOr, .vOr => some ⟨rfl⟩
   | .vBitmask, .vBitmask => some ⟨rfl⟩
+  | .iUn .w32 .clz, .iUn .w32 .clz => some ⟨rfl⟩
   | .iUn .w32 .ctz, .iUn .w32 .ctz => some ⟨rfl⟩
   | .store .i32 x, .store .i32 y => if h : x = y then some ⟨h ▸ rfl⟩ else none
   | .store .i32_8 x, .store .i32_8 y => if h : x = y then some ⟨h ▸ rfl⟩ else none

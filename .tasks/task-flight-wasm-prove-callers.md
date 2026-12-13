@@ -148,3 +148,23 @@ then composes these against the package laws and checks freshness and rejection 
   The mutant returns zero at 1024 bytes instead of entering the scan. No trusted-base change.
 - Next: pass-zero PCs 40–61 (ensure, ID, hex, `:T`), pass-one reference, arena
   mapping and streaming across yields. Keys, nesting and numbers remain open.
+
+### Text rows and references — 2026-12-12
+
+- From `71c5555`, `e1dbaef` and `b7061f4` bind function 7 and prove
+  [Quote.formatHex](../proto/flight.ilk/ref/wasm/Hex.lean) for every nonzero
+  unsigned i32. The byte-1334 mutant changes 35 to 34: Lean verifies it writes
+  before the destination at input 16 and rejects the original boundary witness.
+- `88c3b61` and `b995884` compose [Quote.emitRow and the reference proofs](../proto/flight.ilk/ref/wasm/Emit.lean).
+  Pass zero PC 36–80 now includes `len+48` total reservation, ID increment,
+  hex fields, `:T`, comma and raw payload against `Flight.textRowsGo`. Pass one
+  PC 253–348 matches `Flight.scalar` after separators, or from PC 137 including
+  reservation at depth zero. See [domains and bounds](../proto/flight.ilk/impl/wasm/README.md#checked-string-segments-and-examples).
+- `15814f4` adds six exported text-array streams spanning digit-width changes
+  and yields. [Tosh receipt](../proto/flight.ilk/ref/results/wasm-lit.json) for
+  `wasm:ede65051cdc2c112`: 319 audited theorems, only `propext` and `Quot.sound`,
+  ten Lean mutant rejections, 268 string and 58 flat-array streams in addition
+  to the six text arrays. No trusted-base change or general encoder verdict.
+- Next: derive local slice correspondence from upload and node loads, link
+  pass-zero IDs through reset to pass-one preorder across yields, and compose
+  nested separators, keys and numbers. The caller task remains in progress.
