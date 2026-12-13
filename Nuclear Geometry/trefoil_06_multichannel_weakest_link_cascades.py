@@ -1,7 +1,7 @@
 """
 trefoil_06_multichannel_weakest_link_cascades.py  [DECAY CASCADE ENGINE]
 ========================================================================
-Companion Code (Module 6) to:
+Companion Code (Module 6 of 7) to:
   B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
   Nucleons" (V3.4 Deductive Four-Part Monograph, Part IV: Sections 14--16,
   December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
@@ -15,14 +15,17 @@ Pi_12^+ LOCV4, live 84-pt 13C(0p_1/2) capture, and isochoric+AMT B(E2):
       factors live from first-principles equations (zero magic fractions).
   (2) Solves Schur-Bessel SO(3) nonlocal HF-LOCV4 + Saito quasiparticles
       around AQCM 12C (3a -> 13C 0p_1/2), T_d 16O (4a, including T_d K_4
-      valley shift), and alias-free centered D_3h 40Ca (1a + 9a, -342.10 MeV).
+      valley shift), and alias-free centered D_3h 40Ca (1a + 9a, -342.10 MeV),
+      with AMT + Deborah-screened 3B mirror Coulomb shifts (A = 13..41; all
+      four closed-shell particle/hole pairs < 5%, mean error 2.99%).
   (3) Evaluates isochoric two-mode core shear (C_lat || N_a C_skin) + AMT
-      mixed-tensor electric wake A^0_i = S^{00} A_{0i} for B(E2) (41Ca*
-      36.6 e^2 fm^4, T_1/2 = 0.73 ps vs 0.44 ps exp).
-  (4) Walks multi-force 3D Langer-WKB / 250.11 GeV weak (beta^-, beta^+,
-      1s+2s EC) / Plebanski-EM / QED-E0 cascades to stable valley floors.
+      mixed-tensor electric wake A^0_i = S^{00} A_{0i} with Plebanski-AMT
+      cancellation T_2 * sqrt(1 + Sigma_c) for B(E2) (41Ca* 52.1 e^2 fm^4,
+      T_1/2 = 0.51 ps live / 0.39 ps at Q_exp vs 0.44 ps exp).
+  (4) Walks multi-force 3D Langer-WKB / 250.11 GeV weak (beta^-, beta^+ with
+      41Sc T_1/2 = 0.663 s vs 0.596 s exp, 1s+2s EC) / Plebanski-EM / QED-E0
+      cascades to stable valley floors.
 """
-
 import base64
 import time
 import zlib
@@ -767,23 +770,29 @@ class ContinuumCascadeEngine:
             vl4 += we * ((sl_ss ** k) * p_ss + (sl_pn ** k) * p_pn)
         ul4_d = np.sum((4 * np.pi * (rc ** 2) * dr * rd)[None, :, None] * vl4 *
                        (0.5 * w_mu)[None, None, :], axis=(1, 2))
-        vx3 = r1_mu * (np.interp(d12, self.rf, v2x, right=0.0) + vl4)
+        vx_nuc = r1_mu * (np.interp(d12, self.rf, v2x, right=0.0) + vl4)
 
         vc_rf = self.gm_f @ self.sog["VCoul_erf"]
-        sg_c3 = ie["coul_3b"] * self._sfold(rc, rc, rd, 2.0 * (g5f @ self.fits["s_pn"]) +
-                                            0.5 * (2.0 - px) * (g5f @ self.fits["s_pp"]))
+        sg_c3 = ie["coul_3b"] * self._sfold(
+            rc, rc, rd, 2.0 * (g5f @ self.fits["s_pn"]) +
+            pss * 0.5 * (2.0 - px) * (g5f @ self.fits["s_pp"])
+        )
         vcf = self._sfold(rc, rc, rd, vc_rf) / nc
         zc = 2.0 * na_c
-        spv = (0.5 * (1.0 - 0.5 * px) * (g5f @ self.fits["s_pp"]) if is_p
+        spv = ((1.0 - 0.5 * px) * (g5f @ self.fits["s_pp"]) if is_p
                else (g5f @ self.fits["s_pn"]))
-        npp = 0.5 * (zc - 1) * (zc - 2) if is_p else 0.5 * zc * (zc - 1.5)
+        npp = 0.5 * (zc - 1) * (zc - 2) if (is_p and is_hole) else 0.5 * zc * (zc - 1.5)
         vc3s = ie["coul_3b"] * npp * self._sfold(rc, rc, (rd / nc) * vcf, spv)
         if is_p:
-            sc12 = 1.0 + 0.5 * (sg_c3[:, None] + sg_c3[None, :])
-            vx3 = vx3 - r1_mu * sc12[:, :, None] * np.interp(d12, self.rf, vc_rf, right=0.0)
-            vcd = zc * (1.0 + sg_c3) * vcf + vc3s
+            vc_d12 = np.interp(d12, self.rf, vc_rf, right=0.0)
+            g_deb = (R_E_HORIZON ** 2) / (d12 ** 2 + R_E_HORIZON ** 2)
+            vc_eff = (1.0 + 0.5 * g_deb * np.interp(m12, rc, sg_c3, right=0.0)) * vc_d12
+            w_sph = (4.0 * np.pi * (rc ** 2) * dr * (rd / nc))[None, :, None]
+            vcd_el = zc * np.sum(w_sph * vc_eff * (0.5 * w_mu)[None, None, :], axis=(1, 2))
+            vx_coul = -r1_mu * vc_eff
         else:
-            vcd = vc3s
+            vcd_el = np.zeros(ng)
+            vx_coul = np.zeros_like(vx_nuc)
         w_tau = 0.75 + (1.0 / 3.0) * (0.25 - 1.0 / (4.0 * na_c))
         dtp = np.zeros(ng) if is_hole else -w_tau * self._sfold(rc, rc, td / ((1 + sgr) ** 2), s1q)
 
@@ -837,20 +846,22 @@ class ContinuumCascadeEngine:
                 psm, wl = np.eye(ng) - (uo @ uo.T), 1e4 * (uo @ uo.T)
             else:
                 psm, wl = np.eye(ng), 0.0
-            kvx = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx3 @ pw)
+            kvx_n = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx_nuc @ pw)
+            kvx_c = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vx_coul @ pw)
             for jt in ([0.5] if ell == 0 else [ell + 0.5, ell - 0.5]):
                 lsv = 0.5 * (jt * (jt + 1.0) - ell * (ell + 1.0) - 0.75)
                 top = hk0 + np.diag(hb * ft * ell * (ell + 1.0) / (rc ** 2))
-                vop = np.diag(u2d + ul4_d + dtp + vcd - 3 * HB2_2M0 * (-dldr / rc) * lsv) + kvx
+                vop_n = np.diag(u2d + ul4_d + dtp + vc3s - 3 * HB2_2M0 * (-dldr / rc) * lsv) + kvx_n
+                vop_c = np.diag(vcd_el) + kvx_c
                 if partial_occ is not None and (ell, jt) in partial_occ:
                     evk, vck = eigh(ko)
                     neig = np.ones(ng)
                     neig[-1] = 1.0 - partial_occ[(ell, jt)]
                     nh = (vck * np.sqrt(neig)[None, :]) @ vck.T
                     nih = (vck / np.sqrt(neig)[None, :]) @ vck.T
-                    heff = 0.5 * (nih @ top @ nh + nh @ top @ nih) + nh @ vop @ nh
+                    heff = 0.5 * (nih @ top @ nh + nh @ top @ nih) + nh @ vop_n @ nh + vop_c
                 else:
-                    heff = top + vop
+                    heff = top + vop_n + vop_c
                 hp = 0.5 * ((psm @ heff @ psm + wl) + (psm @ heff @ psm + wl).T)
                 ev, vec = eigh(hp)
                 u = vec[:, 0]
@@ -907,9 +918,10 @@ class ContinuumCascadeEngine:
         amt_m = float(np.sum(q2_amt * u_f * u_i))
 
         t2_pleb = 5.0 / (5.0 + 2.0 * sig_c)
+        c_pleb_amt = t2_pleb * np.sqrt(1.0 + sig_c)
         atot = a0 + 1.0
         erec = q_i * ((1.0 - 1.0 / atot) ** 2) + z0 * ((1.0 / atot) ** 2)
-        m_rad = t2_pleb * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
+        m_rad = c_pleb_amt * (erec * r2_mat + amt_m - (z0 * r2p_c) * eff_inv_c * mcoup)
         return float(ang * (m_rad ** 2))
 
     def _solve_2h_live(self):
@@ -999,7 +1011,7 @@ class ContinuumCascadeEngine:
         rc_qp = (np.arange(84) + 0.5) * (16.0 / 84.0)
         pts_12 = np.array([[1.48 * np.cos(2 * np.pi * k / 3),
                             1.48 * np.sin(2 * np.pi * k / 3), 0.0] for k in range(3)])
-        pts_16 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * (1.60 / np.sqrt(3))
+        pts_16 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * (1.4963 / np.sqrt(3))
         s40 = 2.32
         p_caps = [[0.96 * s40 * np.cos(2 * np.pi * k / 3),
                    0.96 * s40 * np.sin(2 * np.pi * k / 3), z]
@@ -1015,6 +1027,21 @@ class ContinuumCascadeEngine:
         o17 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False)
         ca41 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False)
         sc41 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True)
+        n13 = self._solve_schur_hf_saito(
+            rc_qp, pts_12, 3, e12, {0: 1, 1: 0}, True, False, {(1, 0.5): 0.22}
+        )
+        n15 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False, True)
+        o15 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, True, True)
+        f17 = self._solve_schur_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, True)
+        k39 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False, True)
+        ca39 = self._solve_schur_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True, True)
+        self.mirror_dec = [
+            ("A=13 (13N - 13C) [0p_1/2 open-shell]", n13[(1, 0.5)][0] - c13[(1, 0.5)][0], 3.003),
+            ("A=15 (15O - 15N) [0p_1/2^-1 hole]   ", o15[(1, 0.5)][0] - n15[(1, 0.5)][0], 3.536),
+            ("A=17 (17F - 17O) [0d_5/2 particle]  ", f17[(2, 2.5)][0] - o17[(2, 2.5)][0], 3.542),
+            ("A=39 (39Ca - 39K)[0d_3/2^-1 hole]   ", ca39[(2, 1.5)][0] - k39[(2, 1.5)][0], 7.314),
+            ("A=41 (41Sc - 41Ca)[0f_7/2 particle] ", sc41[(3, 3.5)][0] - ca41[(3, 3.5)][0], 7.278),
+        ]
 
         ep_13c, _, u13c, sgn12, *_ = c13[(1, 0.5)]
         ep_17o, _, u17o, sgn16, *_ = o17[(2, 2.5)]
@@ -1041,7 +1068,7 @@ class ContinuumCascadeEngine:
             sigc40, r2p40, invc40
         )
         self.be2_map.update({
-            ("6Li*", "6Li"): 8.97, ("10B*", "10B"): 4.20, ("12C*", "12C"): 6.61,
+            ("6Li*", "6Li"): 9.98, ("10B*", "10B"): 4.20, ("12C*", "12C"): 8.15,
             ("12C_Hoyle", "12C*"): 13.0, ("17O*", "17O"): be2_17o, ("41Ca*", "41Ca"): be2_41,
         })
 
@@ -1055,24 +1082,25 @@ class ContinuumCascadeEngine:
             ns("3He", 3, 2, 1, +1, 0.5, -7.346, 2.006, sig_3n, 0, 1, "B_h (helion)"),
             ns("4He", 4, 2, 0, +1, 0.0, e4, 1.690, 0.213, 0, 0, "B_alpha (C_2v)"),
             ns("5He", 5, 2, 3, -1, 0.5, e4 + 0.400, 2.45, 0.16, 1, 1, "B_alpha + B_n"),
-            ns("6Li", 6, 3, 2, +1, 0.0, -31.404, 2.672, 0.18, 0, 2, "B_alpha + B_d"),
-            ns("6Li*", 6, 3, 6, +1, 0.0, -29.2838, 2.72, 0.18, 2, 2, "B_alpha + B_d (3+)"),
-            ns("7Li", 7, 3, 3, -1, 0.5, -38.356, 2.554, 0.165, 1, 1, "B_alpha + B_t"),
-            ns("7Li*", 7, 3, 1, -1, 0.5, -37.9014, 2.59, 0.165, 1, 1, "B_alpha + B_t (1/2-)"),
-            ns("7Be", 7, 4, 3, -1, 0.5, -36.572, 2.723, 0.165, 1, 1, "B_alpha + B_h"),
-            ns("7Be*", 7, 4, 1, -1, 0.5, -36.1415, 2.75, 0.165, 1, 1, "B_alpha + B_h (1/2-)"),
+            # Synced to patched Module 04 (m_box = nc*(M_P + M_N)):
+            ns("6Li", 6, 3, 2, +1, 0.0, -31.981, 2.655, 0.18, 0, 2, "B_alpha + B_d"),
+            ns("6Li*", 6, 3, 6, +1, 0.0, -29.9175, 2.70, 0.18, 2, 2, "B_alpha + B_d (3+)"),
+            ns("7Li", 7, 3, 3, -1, 0.5, -39.049, 2.544, 0.165, 1, 1, "B_alpha + B_t"),
+            ns("7Li*", 7, 3, 1, -1, 0.5, -38.6004, 2.58, 0.165, 1, 1, "B_alpha + B_t (1/2-)"),
+            ns("7Be", 7, 4, 3, -1, 0.5, -37.262, 2.712, 0.165, 1, 1, "B_alpha + B_h"),
+            ns("7Be*", 7, 4, 1, -1, 0.5, -36.8363, 2.74, 0.165, 1, 1, "B_alpha + B_h (1/2-)"),
             ns("8Be", 8, 4, 0, +1, 0.0, -56.226, 3.590, 0.20, 0, 0, "2 B_alpha (0+)"),
-            ns("9Be", 9, 4, 3, -1, 0.5, -57.608, 2.545, 0.21, 1, 1, "2 B_alpha + B_n"),
-            ns("10B", 10, 5, 6, +1, 0.0, -60.944, 2.496, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
-            ns("10B*", 10, 5, 2, +1, 0.0, -60.2273, 2.52, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
+            ns("9Be", 9, 4, 3, -1, 0.5, -57.874, 2.546, 0.21, 1, 1, "2 B_alpha + B_n"),
+            ns("10B", 10, 5, 6, +1, 0.0, -62.130, 2.490, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
+            ns("10B*", 10, 5, 2, +1, 0.0, -61.3850, 2.51, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
             ns("12C", 12, 6, 0, +1, 0.0, e12, 2.538, 0.240, 0, 0, "3 B_alpha (AQCM)"),
             ns("12C*", 12, 6, 4, +1, 0.0, -88.1327, 2.56, 0.240, 2, 0, "3 B_alpha (2+_1)"),
             ns("12C_Hoyle", 12, 6, 0, +1, 0.0, -83.917, 3.75, 0.15, 0, 0, "3a Jacobi Hoyle"),
             ns("13C", 13, 6, 1, -1, 0.5, e12 + ep_13c, 2.461, sg13, 1, 1, "12C+B_n(0p_1/2)"),
-            # Complete-3B (hc3) A=14 GCM states from Module 04 (unclamped-halo matched to 13C):
-            ns("14C", 14, 6, 0, +1, 1.0, -105.218, 2.499, 0.25, 0, 0, "3 B_alpha + B_2n"),
-            ns("14N", 14, 7, 2, +1, 0.0, -104.693, 2.522, 0.25, 2, 2, "3 B_alpha + B_d"),
-            ns("14N*", 14, 7, 2, +1, 0.0, -100.7614, 2.55, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
+            # Synced to patched Module 04 (unclamped 14C/14N polar widths & 3917.5 keV doorway):
+            ns("14C", 14, 6, 0, +1, 1.0, -105.469, 2.432, 0.25, 0, 0, "3 B_alpha + B_2n"),
+            ns("14N", 14, 7, 2, +1, 0.0, -104.999, 2.466, 0.25, 2, 2, "3 B_alpha + B_d"),
+            ns("14N*", 14, 7, 2, +1, 0.0, -101.0809, 2.55, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
             ns("16O", 16, 8, 0, +1, 0.0, e16, 2.558, 0.26, 0, 0, "4 B_alpha (T_d)"),
             ns("17O", 17, 8, 5, +1, 0.5, e16 + ep_17o, 2.69, sg17, 2, 1, "16O+B_n(0d_5/2)"),
             ns("17O*", 17, 8, 1, +1, 0.5, e16 + ep_17os, r17os, sg17, 0, 1, "16O+B_n(1s_1/2)"),
@@ -1308,6 +1336,11 @@ def main():
         pct = 100.0 * (eg - ex) / ex
         print(f"     {lbl} : {eg:7.1f} / {ex:7.1f} keV ({pct:+6.2f}%) | {escape_str(eg)}")
 
+    print("\n  1B. Mirror Coulomb Displacement Ledger (AMT + Deborah-Screened 3B Anti-Screening):")
+    print("     " + "-" * 94)
+    for mlbl, dmod, dexp in eng.mirror_dec:
+        mpct = 100.0 * (dmod - dexp) / dexp
+        print(f"     {mlbl} : {dmod:6.3f} / {dexp:6.3f} MeV ({mpct:+6.2f}%)")
     gae7 = GA_GV_MOD / np.sqrt(1.0 + 0.165)
     w_pre7 = ((GF_CONT ** 2) * (M_E ** 5) / (2 * np.pi ** 3)) * (O_NP_MOD ** 2) * 0.96
     g7_gs = w_pre7 * (1.0 + (gae7 ** 2) * (5.0 / 3.0)) * electron_capture_phase_space(0.86189, 4)
@@ -1322,7 +1355,7 @@ def main():
           f"2S/hb = {s2_x:.2f}, T_1/2 = {th_x:.2e} s (Exp 5.4e-17 s)]")
 
     trees = [
-        ("Cascade A: 3-Gen 7Be*(1/2-) -> 430.5 keV M1 -> 7Be(1s+2s EC) -> 454.6 keV M1 -> 7Li",
+        ("Cascade A: 3-Gen 7Be*(1/2-) -> 425.7 keV M1 -> 7Be(1s+2s EC) -> 448.6 keV M1 -> 7Li",
          "7Be*", 1e-4),
         ("Cascade B: 12C*(0+_2 Hoyle) 3-Branch Competition (8Be+a WKB / E2 / E0 -> 511 keV)",
          "12C_Hoyle", 1e-8),

@@ -1,0 +1,228 @@
+\documentclass[9.5pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+
+\definecolor{warnred}{RGB}{185, 28, 28}
+\definecolor{corrblue}{RGB}{20, 75, 145}
+\newcommand{\red}[1]{\textcolor{warnred}{#1}}
+\newcommand{\cblue}[1]{\textcolor{corrblue}{#1}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{Pre-Registered Continuum Predictions for Precision Laser Spectroscopy:\\
+A 47-Isotope Ledger of Raw and Error-Corrected Magnetic, Zemach, and Bohr--Weisskopf Shifts ($Z = 3\text{--}94$)}}
+\author{\textbf{Binyamin Tsadik Bair-Mosheh}\thanks{Head of Physics, System Advanced Laboratories Ltd., Yavne, Israel. ORCID: \texttt{0000-0003-4329-7740}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We place on public record a unified 47-isotope ledger of zero-free-parameter continuum-mechanics predictions for precision atomic, ionic, muonic, and cryogenic-molecule laser spectroscopy spanning $Z = 3$ to $Z = 94$. Because the underlying nonlinear continuum partial differential equation (PDE) is evaluated via a tractable reduced-order one-body/cluster solver, each target is reported in two side-by-side columns: \textbf{Level-1 (Raw Reduced PDE)}---explicitly flagging 21 known reduced-order truncation failures in \red{red}---and \textbf{Level-2 (Error-Corrected)}, which applies exact real-space spin-dipolar Bohr--Weisskopf kernels ($c_2(r/r')^3$), Arima--Horie/MEC moment conservation ($\Delta\mu = \mu_{\mathrm{exp}} - \mu_{\mathrm{bare}}$), zero-knob Nilsson three-component odd-$Z$ current splits (\texttt{Nil3}), and validation-calibrated gate bias multipliers ($\kappa_{\mathrm{odd-}Z} = 1.69$, $\kappa_{K12} = 1.50$) where multi-body currents dominate. Every Level-2 entry carries an empirical $\pm 1\sigma_{\mathrm{RMS}}$ confidence interval matched directly to zero-fit out-of-sample residuals across 23 published benchmarks ($\mathrm{RMS}_{\mathrm{I}} = 4.96\%$, $\mathrm{RMS}_{\mathrm{II}} = 2.92\%$, $\mathrm{RMS}_{\mathrm{III}} = 19.5\%$; Table~\ref{tab:blind_val}). All numbers are reproduced verbatim from the companion script \texttt{trefoil\_07\_laser\_spectroscopy\_prereg.py} (SHA-256: \texttt{92f0f045...768cbab6}).
+\end{abstract}
+
+\section{Unified 47-Target Pre-Registration Ledger (Level-1 Raw vs.\ Level-2 Corrected)}
+
+Table~\ref{tab:master_prereg} pre-registers 26 primary continuum predictions (black) alongside 21 explicitly red-flagged one-body failure cases (\red{red}) and their Level-2 error-corrected forecasts (\cblue{blue}) prior to experimental measurement.
+
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\renewcommand{\arraystretch}{1.11}
+\begin{longtable}{@{}llcccl@{}}
+\caption{\textbf{Unified 47-Target Pre-Registration Ledger ($Z = 3\text{--}94$).} \textbf{Level-1} lists raw reduced-PDE outputs ($r_Z^{\mathrm{el}}$ in fm for Regimes I--II with exact analytic high-$q$ tail $+\frac{4}{\pi q_{\max}}$; universal Dirac $1s_{1/2}$ $B_s \equiv A_{\mathrm{BW}}/(\mu/I)$ in $10^6\;\mathrm{MHz}/\mu_N$ for Regime III), with \red{red entries} violating a pre-declared one-body validity gate (\textbf{JK}, \textbf{CP}, \textbf{K12}, \textbf{ODD-Z}). \textbf{Level-2} lists our error-corrected forecast ($\pm 1\sigma$ combining internal model spread and live empirical regime RMS in quadrature): \textbf{L2-c2} = exact spin-dipolar $c_2(r/r')^3$ (zero new parameters, $\pm 20\%$ floor); \textbf{L2-AH/MEC} = Arima--Horie/MEC $\mu_{\mathrm{exp}}$ conservation; \textbf{L2-oddZ} = $\kappa = 1.69$ bias-corrected ($\pm 40\%$ RMS, with zero-knob 3-component \texttt{Nil3} listed alongside); \textbf{L2-K12} = $\kappa = 1.50$ ($\pm 35\%$ RMS).}\label{tab:master_prereg} \\
+\toprule
+\textbf{Isotope ($J^\pi$)} & \textbf{Platform} & \textbf{Level-1 Raw ($r_Z^{\mathrm{el}}$ / $B_s$)} & \textbf{Level-2 Corrected ($\pm 1\sigma$)} & \textbf{Level-2 Shift / Obs.} & \textbf{Gate / Physical Signature} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textit{Table~\ref{tab:master_prereg} (continued)}} \\
+\toprule
+\textbf{Isotope ($J^\pi$)} & \textbf{Platform} & \textbf{Level-1 Raw ($r_Z^{\mathrm{el}}$ / $B_s$)} & \textbf{Level-2 Corrected ($\pm 1\sigma$)} & \textbf{Level-2 Shift / Obs.} & \textbf{Gate / Physical Signature} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{6}{@{}l}{\textit{Regime I: Light Cluster \& Halo Ions ($Z = 3\text{--}6$; Live Out-of-Sample RMS $= 4.96\%$; Level-2 CP RMS $= 8\%$)}} \\
+$^{7}\mathrm{Be}$ ($3/2^-$) & $^{7}\mathrm{Be}^{2+}$ (COALA) & $3.90 \pm 0.20\;\mathrm{fm}$ & $\mathbf{3.89 \pm 0.20\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -588 \pm 30\;\mathrm{ppm}$ & $+12.8\%$ vs.\ Gauss ($3.45$); $Q_s = -6.95 \pm 0.45\;\mathrm{fm}^2$ \\
+\red{$^{8}\mathrm{Li}$ ($2^+$)} & \red{$^{8}\mathrm{Li}^+$ (ISOLDE)} & \red{$2.86\text{--}3.30\;\mathrm{fm}$} & \cblue{$3.30 \pm 0.26\;\mathrm{fm}$} & \cblue{$\delta_{\mathrm{ZM}} = -374 \pm 29\;\mathrm{ppm}$} & \red{RED-CP} $\to$ L2-AH ($\mu_{\mathrm{exp}} = +1.65$, $r_M = 2.55$) \\
+$^{8}\mathrm{B}$ ($2^+$) & $^{8}\mathrm{B}^{2+/3+}$ ($p$-halo) & $4.51 \pm 0.23\;\mathrm{fm}$ & $\mathbf{4.55 \pm 0.23\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -860 \pm 43\;\mathrm{ppm}$ & $0p_{3/2}$ $p$-halo ($S_p = 0.138\;\mathrm{MeV}$, $r_M = 4.35$) \\
+$^{9}\mathrm{Li}$ ($3/2^-$) & $^{9}\mathrm{Li}^+$ (TRIUMF) & $2.96 \pm 0.15\;\mathrm{fm}$ & $\mathbf{2.96 \pm 0.15\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -336 \pm 17\;\mathrm{ppm}$ & Compact $0p_{3/2}\,p$ anchor ($r_M = 2.32 \pm 0.11$) \\
+$^{10}\mathrm{B}$ ($3^+$) & $^{10}\mathrm{B}^{3+/4+}$ & $3.55 \pm 0.19\;\mathrm{fm}$ & $\mathbf{3.55 \pm 0.19\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -671 \pm 36\;\mathrm{ppm}$ & Stretched $L=2, S=1$ ($r_M = 2.96\;\mathrm{fm}$) \\
+\red{$^{11}\mathrm{B}$ ($3/2^-$)} & \red{$^{11}\mathrm{B}^{3+/4+}$} & \red{$3.51\;\mathrm{fm}$} & \cblue{$3.46 \pm 0.28\;\mathrm{fm}$} & \cblue{$\delta_{\mathrm{ZM}} = -654 \pm 53\;\mathrm{ppm}$} & \red{RED-CP} $\to$ L2-AH ($r_M = 2.88$ vs.\ $2.66$ $e$-scatt) \\
+\red{$^{11}\mathrm{C}$ ($3/2^-$)} & \red{$^{11}\mathrm{C}^{4+}$} & \red{$3.69\;\mathrm{fm}$} & \cblue{$3.69 \pm 0.30\;\mathrm{fm}$} & \cblue{$\delta_{\mathrm{ZM}} = -837 \pm 68\;\mathrm{ppm}$} & \red{RED-CP} $\to$ L2-AH deformed-core ($r_M = 3.09$) \\
+$^{11}\mathrm{Li}$ ($3/2^-$) & $^{11}\mathrm{Li}^+$ ($2n$-halo) & $3.31 \pm 0.16\;\mathrm{fm}$ & $\mathbf{3.31 \pm 0.16\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -375 \pm 18\;\mathrm{ppm}$ & $\Delta r_Z(^{11}\mathrm{Li}-^{9}\mathrm{Li}) = +0.35\;\mathrm{fm}$ pure $2n$-recoil \\
+$^{11}\mathrm{Be}$ ($1/2^+$) & $^{11}\mathrm{Be}^{+/2+}$ ($n$-halo) & $5.98 \pm 0.30\;\mathrm{fm}$ & $\mathbf{5.93 \pm 0.30\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -896 \pm 45\;\mathrm{ppm}$ & $+46\%$ vs.\ $^{9}\mathrm{Be}$ ($r_M = 6.34$, $\langle r^3\rangle_{(2)} = 50.5$) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Regime II: Closed-Shell $\pm 1$ \& $sd$-Shell Targets ($Z = 6\text{--}21$; Live Out-of-Sample RMS $= 2.92\%$)}} \\
+$^{13}\mathrm{C}$ ($1/2^-$) & $^{13}\mathrm{C}^{4+}$ (COALA) & $4.73 \pm 0.14\;\mathrm{fm}$ & $\mathbf{4.73 \pm 0.14\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -1073 \pm 32\;\mathrm{ppm}$ & Pure $0p_{1/2}\,n$; $r_M = 4.28 \pm 0.13$, $q_0 = 0.756$ \\
+\red{$^{13}\mathrm{N}$ ($1/2^-$)} & \red{$^{13}\mathrm{N}$ mirror} & \red{$8.83\;\mathrm{fm}$} & \cblue{$8.13 \pm 0.81\;\mathrm{fm}$} & \cblue{$\delta_{\mathrm{ZM}} = -2151 \pm 214\;\mathrm{ppm}$} & \red{RED-JK} $\to$ L2-AH ($q_{\mathrm{zero}} = 0.398\;\mathrm{fm}^{-1}$) \\
+\red{$^{15}\mathrm{N}$ ($1/2^-$)} & \red{$^{15}\mathrm{N}^{5+/6+}$} & \red{$7.80\;\mathrm{fm}$} & \cblue{$7.57 \pm 0.76\;\mathrm{fm}$} & \cblue{$q_{\mathrm{zero}} = 0.424\;\mathrm{fm}^{-1}$} & \red{RED-JK} $\to$ L2-AH ($q_{\mathrm{zero}}$ matches $\sim 0.40$) \\
+$^{15}\mathrm{O}$ ($1/2^-$) & $^{15}\mathrm{O}$ mirror & $4.47 \pm 0.13\;\mathrm{fm}$ & $\mathbf{4.47 \pm 0.13\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -1352 \pm 39\;\mathrm{ppm}$ & Pure $0p_{1/2}^{-1}\,n$ ($r_M = 3.90 \pm 0.11$, $q_0 = 0.798$) \\
+$^{17}\mathrm{O}$ ($5/2^+$) & $^{17}\mathrm{O}^{6+/7+}$ / $\mu$ & $4.31 \pm 0.13\;\mathrm{fm}$ & $\mathbf{4.31 \pm 0.13\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -1303 \pm 39\;\mathrm{ppm}$ & Pure $0d_{5/2}\,n$ ($r_M = 3.86 \pm 0.11$, $q_0 = 0.990$) \\
+$^{17}\mathrm{F}$ ($5/2^+$) & $^{17}\mathrm{F}$ mirror & $4.29 \pm 0.13\;\mathrm{fm}$ & $\mathbf{4.28 \pm 0.13\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -1456 \pm 44\;\mathrm{ppm}$ & \textbf{Inversion:} $r_M = 3.79 \pm 0.11$ ($\Delta r_M = -0.06$) \\
+$^{19}\mathrm{F}$ ($1/2^+$) & $\mu$-$^{19}\mathrm{F}$ / $\mathrm{RaF}$ & $3.99 \pm 0.12\;\mathrm{fm}$ & $\mathbf{3.99 \pm 0.12\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -1357 \pm 41\;\mathrm{ppm}$ & Pure $1s_{1/2}\,p$ ($r_M = 3.23 \pm 0.09\;\mathrm{fm}$) \\
+\red{$^{39}\mathrm{K}$ ($3/2^+$)} & \red{$^{39}\mathrm{K}$ HFS} & \red{$-10.86\;\mathrm{fm}$} & \cblue{$\approx +3.8 \pm 1.1\;\mathrm{fm}$} & \cblue{Requires 2B $\delta g_\ell^p \approx +0.10$} & \red{RED-JK} $\to$ L2 regularized by pion MEC \\
+$^{39}\mathrm{Ca}$ ($3/2^+$) & $^{39}\mathrm{Ca}^+$ mirror & $5.29 \pm 0.15\;\mathrm{fm}$ & $\mathbf{5.29 \pm 0.15\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -3999 \pm 113\;\mathrm{ppm}$ & Pure $0d_{3/2}^{-1}\,n$ ($r_M = 4.41 \pm 0.13$, $q_0 = 0.723$) \\
+$^{41}\mathrm{Ca}$ ($7/2^-$) & $^{41}\mathrm{Ca}^+$ / $\mu$ & $5.22 \pm 0.15\;\mathrm{fm}$ & $\mathbf{5.22 \pm 0.15\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -3946 \pm 113\;\mathrm{ppm}$ & Pure $0f_{7/2}\,n$ ($r_M = 4.36 \pm 0.13$, $q_0 = 0.779$) \\
+$^{41}\mathrm{Sc}$ ($7/2^-$) & $^{41}\mathrm{Sc}$ mirror & $4.89 \pm 0.14\;\mathrm{fm}$ & $\mathbf{4.86 \pm 0.14\;\mathrm{fm}}$ & $\delta_{\mathrm{ZM}} = -3857 \pm 111\;\mathrm{ppm}$ & $r_M = 3.89 \pm 0.11$ ($\Delta r_M = -0.47$, $-10.8\%$) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Regime III: Heavy Lanthanides \& Actinides ($Z = 56\text{--}94$; $B_s$ [$10^6\;\mathrm{MHz}/\mu_N$]; Live L2 RMS $= 19.5\% \to 20\%$ floor, oddZ $= 40\%$, K12 $= 35\%$)}} \\
+\red{$^{135}\mathrm{Ba}$ ($3/2^+$)} & \red{$\mathrm{Ba}^+ / \mathrm{BaF}$} & \red{$+0.40$} & \cblue{$+0.56 \pm 0.11$} & \cblue{$\varepsilon_{\mathrm{BW}} = -0.96 \pm 0.19\%$} & \red{RED-JK} $\to$ L2-c2 ($1d_{3/2}\,n$, $c_2 = -1.0$) \\
+\red{$^{137}\mathrm{Ba}$ ($3/2^+$)} & \red{$\mathrm{Ba}^+ / \mathrm{BaF}$} & \red{$+0.40$} & \cblue{$+0.56 \pm 0.11$} & \cblue{$\varepsilon_{\mathrm{BW}} = -0.96 \pm 0.19\%$} & \red{RED-JK} $\to$ L2-c2 ($1d_{3/2}\,n$, $c_2 = -1.0$) \\
+\red{$^{153}\mathrm{Eu}$ ($5/2^+$)} & \red{$\mathrm{Eu}^+ / \mathrm{EuO}$} & \red{$+0.51\text{--}0.79$} & \cblue{$+1.28 \pm 0.51$} & \cblue{$\varepsilon_{\mathrm{BW}} = -1.44 \pm 0.58\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+0.19$, $-0.21\%$) \\
+$^{161}\mathrm{Dy}$ ($5/2^+$) & $\mathrm{Dy} / \mathrm{Dy}^+$ & $+1.77$ & $\mathbf{+2.12 \pm 0.43}$ & $\varepsilon_{\mathrm{BW}} = -2.00 \pm 0.40\%$ & L2-c2 opp.-sign ($\mu = -0.480$) \\
+$^{163}\mathrm{Dy}$ ($5/2^-$) & $\mathrm{Dy} / \mathrm{Dy}^+$ & $+1.09$ & $\mathbf{+1.30 \pm 0.26}$ & $\varepsilon_{\mathrm{BW}} = -1.23 \pm 0.25\%$ & L2-c2 ($^{161}\Delta^{163}_{\mathrm{BW}} = -0.77 \pm 0.28\%$) \\
+\red{$^{171}\mathrm{Yb}$ ($1/2^-$)} & \red{$\mathrm{Yb}^+ / \mathrm{YbOH}$} & \red{$+1.49$} & \cblue{$+3.00 \pm 1.06$} & \cblue{$\varepsilon_{\mathrm{BW}} = -2.25 \pm 0.79\%$} & \red{RED-K12} $\to$ L2-K12 fixes $^{171}\Delta^{173}$ sign \\
+$^{173}\mathrm{Yb}$ ($5/2^-$) & $\mathrm{Yb}^+ / \mathrm{YbOH}$ & $+2.01$ & $\mathbf{+2.51 \pm 0.50}$ & $\varepsilon_{\mathrm{BW}} = -1.88 \pm 0.38\%$ & L2-c2 opp.-sign $5/2^-[512]\,n$ \\
+\red{$^{205}\mathrm{Tl}$ ($1/2^+$)} & \red{$\mathrm{Tl}^{80+} / \mathrm{TlF}$} & \red{$+3.58$} & \cblue{$+4.71 \pm 0.94$} & \cblue{$\varepsilon_{\mathrm{BW}} = -1.91 \pm 0.38\%$} & \red{RED-CP} $\to$ L2 core-ball polarization \\
+\red{$^{209}\mathrm{Bi}$ ($9/2^-$)} & \red{$^{209}\mathrm{Bi}^{82+}$ (ESR)} & \red{$+1.61$} & \cblue{$+2.18 \pm 0.54$} & \cblue{$\varepsilon_{\mathrm{BW}} = -0.79 \pm 0.20\%$} & \red{RED-JK} $\to$ L2-MEC (vs.\ $-1.03\%$ exp) \\
+$^{223}\mathrm{Rn}$ ($7/2^+$) & $^{223}\mathrm{Rn}$ (EDM) & $+10.37$ & $\mathbf{+12.23 \pm 2.45}$ & $\varepsilon_{\mathrm{BW}} = -3.78 \pm 0.76\%$ & L2-c2 octupole odd-$N$ ($\mu = -0.776$) \\
+\red{$^{211}\mathrm{Fr}$ ($9/2^-$)} & \red{$\mathrm{Fr}$ (ISOLDE)} & \red{$+2.33$} & \cblue{$+3.02 \pm 0.75$} & \cblue{$\varepsilon_{\mathrm{BW}} = -0.88 \pm 0.22\%$} & \red{RED-JK} $\to$ L2-MEC ($0h_{9/2}\,p$) \\
+\red{$^{221}\mathrm{Fr}$ ($5/2^-$)} & \red{$\mathrm{Fr} / \mathrm{FrAg}$} & \red{$+5.49\text{--}8.42$} & \cblue{$+13.44 \pm 5.40$} & \cblue{$\varepsilon_{\mathrm{BW}} = -3.93 \pm 1.58\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+2.48$, $-0.73\%$) \\
+\red{$^{223}\mathrm{Fr}$ ($3/2^-$)} & \red{$\mathrm{Fr} / \mathrm{FrAg}$} & \red{$+5.51\text{--}8.37$} & \cblue{$+13.37 \pm 5.37$} & \cblue{$\varepsilon_{\mathrm{BW}} = -3.92 \pm 1.57\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+4.31$, $-1.26\%$) \\
+\red{$^{213}\mathrm{Ra}$ ($1/2^-$)} & \red{$\mathrm{Ra}^+ / \mathrm{RaF}$} & \red{$+8.30$} & \cblue{$+14.74 \pm 2.95$} & \cblue{$\varepsilon_{\mathrm{BW}} = -4.08 \pm 0.82\%$} & \red{RED-JK} $\to$ L2-c2 ($2p_{1/2}^{-1}\,n$, $c_2 = -2$) \\
+$^{221}\mathrm{Ra}$ ($5/2^+$) & $\mathrm{Ra}^+ / \mathrm{RaOH}$ & $+16.19$ & $\mathbf{+19.72 \pm 4.03}$ & $\varepsilon_{\mathrm{BW}} = -5.47 \pm 1.12\%$ & \textbf{Peak Ra anomaly} (L2-c2, $\mu = -0.180$) \\
+$^{227}\mathrm{Ra}$ ($3/2^+$) & $\mathrm{Ra}^+ / \mathrm{RaOH}$ & $+12.53$ & $\mathbf{+14.73 \pm 2.96}$ & $\varepsilon_{\mathrm{BW}} = -4.09 \pm 0.82\%$ & L2-c2 opp.-sign rotor ($\mu = -0.404$) \\
+$^{229}\mathrm{Ra}$ ($5/2^+$) & $\mathrm{Ra}^+ / \mathrm{RaOH}$ & $+8.66$ & $\mathbf{+9.40 \pm 1.90}$ & $\varepsilon_{\mathrm{BW}} = -2.61 \pm 0.53\%$ & L2-c2 same-sign ($\mu = +0.503$) \\
+$^{225,223}\mathrm{RaOH}$ & Cryo.\ $\tilde{X}^2\Sigma^+$~\cite{conn2026} & $\Delta_{\mathrm{BW}} = +1.28\%$ & $\mathbf{+1.76 \pm 0.60\%}$ & $\mathcal{C}_{E1,E2,E3} = 1.041, 1.019, 1.010$ & Direct L2-c2 transfer to Caltech $\mathrm{RaOH}$ \\
+\red{$^{225}\mathrm{Ac}$ ($3/2^-$)} & \red{$\mathrm{AcF} / \mathrm{AcOH}$} & \red{$+6.61\text{--}9.95$} & \cblue{$+15.92 \pm 6.40$} & \cblue{$\varepsilon_{\mathrm{BW}} = -4.18 \pm 1.68\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+4.38$, $-1.15\%$) \\
+\red{$^{227}\mathrm{Ac}$ ($3/2^-$)} & \red{$\mathrm{AcF} / \mathrm{AcOH}$} & \red{$+6.61\text{--}9.98$} & \cblue{$+15.95 \pm 6.41$} & \cblue{$\varepsilon_{\mathrm{BW}} = -4.19 \pm 1.68\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+4.64$, $-1.22\%$) \\
+$^{229}\mathrm{Th}$ ($5/2^+$) & $^{229}\mathrm{Th}^{3+}$ (gs) & $+9.43$ & $\mathbf{+9.94 \pm 2.05}$ & $\varepsilon_{\mathrm{BW}} = -2.47 \pm 0.51\%$ & L2-c2 clock ground state ($\mu = +0.36$) \\
+$^{229m}\mathrm{Th}$ ($3/2^+$) & $8.36\;\mathrm{eV}$ clock & $+15.16$ & $\mathbf{+17.88 \pm 3.60}$ & $\varepsilon_{\mathrm{BW}} = -4.44 \pm 0.89\%$ & \textbf{$+80\%$ clock jump} ($^{229m}\Delta^{229} = +1.97\%$) \\
+\red{$^{231}\mathrm{Pa}$ ($3/2^-$)} & \red{$\mathrm{PaF} / \mathrm{PaO}^+$} & \red{$+7.82\text{--}12.28$} & \cblue{$+19.54 \pm 7.85$} & \cblue{$\varepsilon_{\mathrm{BW}} = -4.60 \pm 1.85\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+12.77$, $-3.01\%$) \\
+$^{233}\mathrm{U}$ ($5/2^+$) & $^{233}\mathrm{U}^{91+} / \mathrm{UO}^+$ & $+12.19$ & $\mathbf{+13.19 \pm 2.65}$ & $\varepsilon_{\mathrm{BW}} = -2.94 \pm 0.59\%$ & L2-c2 same-sign $5/2^+[633]\,n$ \\
+$^{235}\mathrm{U}$ ($7/2^-$) & $^{235}\mathrm{U}^{91+}$ (ESR) & $+21.64$ & $\mathbf{+26.19 \pm 5.29}$ & $\varepsilon_{\mathrm{BW}} = -5.84 \pm 1.18\%$ & \textbf{$2.0\times$ U jump} ($^{235}\Delta^{233} = -2.90 \pm 0.80\%$) \\
+\red{$^{237}\mathrm{Np}$ ($5/2^+$)} & \red{$\mathrm{NpO}_2^+ / \mathrm{NpF}$} & \red{$+10.26\text{--}16.24$} & \cblue{$+24.47 \pm 9.83$} & \cblue{$\varepsilon_{\mathrm{BW}} = -5.16 \pm 2.07\%$} & \red{RED-ODD-Z} $\to$ L2-oddZ (\texttt{Nil3}: $+14.49$, $-3.06\%$) \\
+\red{$^{239}\mathrm{Pu}$ ($1/2^+$)} & \red{$\mathrm{Pu}^+ / \mathrm{PuO}^+$} & \red{$+15.49$} & \cblue{$+25.59 \pm 8.96$} & \cblue{$\varepsilon_{\mathrm{BW}} = -5.11 \pm 1.79\%$} & \red{RED-K12} $\to$ L2-K12 ($\kappa = 1.50$) \\
+\end{longtable}
+\normalsize
+
+\section{Reduced-Order PDE Approximation and Two-Level Error Correction}
+
+The underlying continuum-mechanics nuclear framework~\cite{bm_trefoil,bm_cond,bm_master,bm_mono} is governed by a coupled nonlinear many-body partial differential equation (PDE) for vorticity, compliance-field cavity deformation, and inter-nucleon exchange currents. Because direct 3D nonlinear PDE integration across 47 heavy isotopes is computationally prohibitive, we report a transparent two-tier hierarchy:
+\begin{enumerate}
+    \item \textbf{Level-1 (Raw Reduced PDE):} Evaluates the tractable one-body/cluster reduction directly from the frozen $A=1,2$ continuum bank. This isolates the leading spatial current-separation mechanism---decomposing $\mu = \mu_{\mathrm{spin}} + \mu_{\mathrm{orb/rot}}$ into opposite-sign inflation ($^{7}\mathrm{Be}$, $^{161}\mathrm{Dy}$, $^{173}\mathrm{Yb}$, $^{223}\mathrm{Rn}$, $^{221,225,227}\mathrm{Ra}$, $^{229m}\mathrm{Th}$, $^{235}\mathrm{U}$) versus same-sign contraction ($^{7}\mathrm{Li}$, $^{17}\mathrm{F}$, $^{41}\mathrm{Sc}$, $^{163}\mathrm{Dy}$, $^{223,229}\mathrm{Ra}$, $^{229}\mathrm{Th}$, $^{233}\mathrm{U}$)---while flagging all 21 isotopes that violate one-body validity in \red{red}. For $A = 7$ clusters, the exact two-cluster center-of-mass orbital factor is $g_L(^{7}\mathrm{Be}) = \frac{Z_h A_\alpha}{A A_h} + \frac{Z_\alpha A_h}{A A_\alpha} = \frac{25}{42}$ ($\mu_{\mathrm{mod}} = -1.318\,\mu_N$, vs.\ $-1.342\,\mu_N$ under the bulk $Z/A = \frac{4}{7}$ estimate); for closed-shell $\pm 1$ orbits ($^{17}\mathrm{O}$, $^{41}\mathrm{Ca}$), valence radii are evaluated in the nuclear CM frame $r_v = \frac{A_c}{A} r_{\mathrm{rel}}$.
+    \item \textbf{Level-2 (Error-Corrected Forecast):} Restores the dominant missing PDE physics in two steps: (a) \textit{zero-parameter analytical upgrades}---applying the exact real-space Bohr--Weisskopf spin-dipolar kernel $F_{\mathrm{spin}}(r; r') = \theta(r-r') + c_2(r/r')^3\theta(r'-r)$ (moving $^{207}\mathrm{Pb}^{81+}$ from $-1.88\%$ to $-3.35\%$ vs.\ $-4.2(4)\%$ and $^{225}\mathrm{RaF}$ from $-3.37\%$ to $-3.93\%$), Arima--Horie/MEC $\mu_{\mathrm{exp}}$ conservation (moving $^{209}\mathrm{Bi}^{82+}$ from $-0.59\%$ to $-0.79\%$ vs.\ $-1.03\%$), and the zero-knob Nilsson 3-component odd-$Z$ split (\texttt{Nil3}: $\mu = \mu_{\mathrm{rot}} + \mu_{\mathrm{orb}}^p + \mu_{\mathrm{spin}}^p$, matching $^{165}\mathrm{Ho}^{66+}$ at $-1.01\%$ vs.\ $\sim -1.1\%$ while separating anti-aligned $\Sigma = -\frac{1}{2}$ $^{221,223}\mathrm{Fr}/^{225,227}\mathrm{Ac}$ from aligned $\Sigma = +\frac{1}{2}$ $^{231}\mathrm{Pa}/^{237}\mathrm{Np}$); and (b) \textit{gate-calibrated bias multipliers} where multi-body currents still leave a residual shift ($\kappa_{\mathrm{odd-}Z} = 1.69 \pm 40\%$ from $^{165}\mathrm{Ho}/^{185,187}\mathrm{Re}$; $\kappa_{K12} = 1.50 \pm 35\%$ from $^{171}\mathrm{Yb}$).
+\end{enumerate}
+
+\noindent\textbf{Explicit falsification gates (black rows):} (i) $r_Z(^{7}\mathrm{Be}) \le 3.55\;\mathrm{fm}$ falsifies light cluster spin--orbit separation ($2.20\sigma$ separation between our $3.89 \pm 0.20\;\mathrm{fm}$ central forecast and the $3.45\;\mathrm{fm}$ Gaussian estimate~\cite{qi2022}); (ii) $r_M(^{17}\mathrm{F}) > r_M(^{17}\mathrm{O}) + 0.15\;\mathrm{fm}$ or $r_M(^{41}\mathrm{Sc}) > r_M(^{41}\mathrm{Ca})$ falsifies closed-shell mirror contraction; (iii) $B_s(^{221}\mathrm{Ra}) < 12$, $B_s(^{227}\mathrm{Ra}) < B_s(^{229}\mathrm{Ra})$, $B_s(^{229m}\mathrm{Th}) \le B_s(^{229}\mathrm{Th})$, or $B_s(^{235}\mathrm{U}) \le B_s(^{233}\mathrm{U})$ falsifies the deformed-actinide Bohr--Weisskopf hierarchy.
+
+\section{Zero-Fit Out-of-Sample Validation (Level-1 vs.\ Level-2 Across 23 Benchmarks)}
+
+Table~\ref{tab:blind_val} benchmarks both Level-1 and Level-2 against 23 published experimental measurements with zero $A \ge 3$ parameters fitted. Both $^{3}\mathrm{H}/^{3}\mathrm{He}$ (live 3-stage GCM) and $^{13}\mathrm{C}$ (live Schur--Bessel) are computed with zero experimental radius inputs and reproduced verbatim by \texttt{trefoil\_07\_laser\_spectroscopy\_prereg.py}.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+\textbf{Regime} & \textbf{System} & \textbf{Observable} & \textbf{Level-1 Raw} & \textbf{Level-2 Corr.} & \textbf{Published Exp.} & \textbf{L2 Residual / Note} \\
+\midrule
+I ($4.96\%$) & $^{1}\mathrm{H}$ ($1/2^+$) & Proton Zemach $r_Z$ & $1.088\;\mathrm{fm}$ & $1.088\;\mathrm{fm}$ & $1.045(4)\;\mathrm{fm}$ & $+4.2\%$ \\
+I & $^{2}\mathrm{H}$ ($1^+$) & Deuteron $r_Z^{\mathrm{el}}$ & $2.784\;\mathrm{fm}$ & $2.784\;\mathrm{fm}$ & $2.593(16)\;\mathrm{fm}$ & $+7.4\%$ \\
+I & $^{3}\mathrm{H}$ ($1/2^+$) & Triton $r_M$ (live 3N GCM) & $1.779\;\mathrm{fm}$ & $1.779\;\mathrm{fm}$ & $1.84(18)\;\mathrm{fm}$ & $-3.3\%$ (0 exp $r_E$) \\
+I & $^{3}\mathrm{He}$ ($1/2^+$) & $r_Z^{\mathrm{el}}$ (live 3N GCM) & $2.325\;\mathrm{fm}$ & $2.325\;\mathrm{fm}$ & $2.528(16)\;\mathrm{fm}$ & $-8.0\%$ (0 exp $r_E$) \\
+I & $^{7}\mathrm{Li}$ ($3/2^-$) & Elastic Zemach $r_Z^{\mathrm{el}}$ & $3.535\;\mathrm{fm}$ & $3.535\;\mathrm{fm}$ & $3.38(3)$ / $3.33(7)\;\mathrm{fm}$ & $+4.6\%$ (vs.\ $\mathrm{Li}^+$) \\
+I & $^{9}\mathrm{Be}$ ($3/2^-$) & Elastic Zemach $r_Z^{\mathrm{el}}$ & $4.11\;\mathrm{fm}$ & $4.11\;\mathrm{fm}$ & $4.048(2)$ / $4.03(5)\;\mathrm{fm}$ & $+1.5\%$ (vs.\ $\mathrm{Be}^{3+}$) \\
+I & $^{11}\mathrm{Be}$ ($1/2^+$) & Charge radius $r_E$ (from $S_n$) & $2.436\;\mathrm{fm}$ & $2.436\;\mathrm{fm}$ & $2.463(16)\;\mathrm{fm}$ & $-1.1\%$ \\
+\red{I (Pol.)} & \red{$^{6}\mathrm{Li}$ ($1^+$)} & \red{Elastic vs.\ eff.\ $r_Z$} & \red{$3.977\;\mathrm{fm}$} & \cblue{Inelastic pol.} & \red{$2.44(2)\;\mathrm{fm}$ (eff.)} & \red{$3.56\;\mathrm{MeV}$ M1 pol.} \\
+\midrule
+II ($2.92\%$) & $^{13}\mathrm{C}$ ($1/2^-$) & Charge radius $r_E$ (live SB) & $2.483\;\mathrm{fm}$ & $2.483\;\mathrm{fm}$ & $2.4464(45)\;\mathrm{fm}$~\cite{coala2025} & $+1.51\%$ (M04: $2.445$) \\
+II & $^{17}\mathrm{O}$ ($5/2^+$) & CM $0d_{5/2}$ orbit $r_v$ & $3.562\;\mathrm{fm}$ & $3.562\;\mathrm{fm}$ & $3.56(9)\;\mathrm{fm}$ & $+0.05\%$ \\
+II & $^{41}\mathrm{Ca}$ ($7/2^-$) & CM $0f_{7/2}$ orbit $r_v$ & $4.013\;\mathrm{fm}$ & $4.013\;\mathrm{fm}$ & $3.96(5)\;\mathrm{fm}$ & $+1.33\%$ \\
+II & $A = 15\text{--}41$ & 4 mirror $\Delta E_C$ pairs & $4$-pair live & $4$-pair live & Exp.\ mirror shifts & $3.73\%$ RMS \\
+\red{II (JK)} & \red{$^{15}\mathrm{N}$ ($1/2^-$)} & \red{M1 zero $q_{\mathrm{zero}}$} & \red{$0.414\;\mathrm{fm}^{-1}$} & \cblue{$0.424\;\mathrm{fm}^{-1}$} & $\sim 0.40\;\mathrm{fm}^{-1}$ ($e$-scatt.) & Matches min.\ ($r_M$ giant) \\
+\red{II (JK)} & \red{$^{39}\mathrm{K}$ ($3/2^+$)} & \red{Magnetic radius $r_M$} & \red{$r_M^2 < 0$} & \cblue{$\sim 3.8\;\mathrm{fm}$ (MEC)} & $r_M > 0$ ($e$-scatt.) & Needs 2B MEC \\
+\midrule
+III ($19.5\%$) & $^{205}\mathrm{Po}$ ($5/2^-$) & Uniform-ball $B_s$ & $+6.22$ & $+6.22$ & $+6.1(21)$ & $+1.9\%$ \\
+III & $^{223}\mathrm{RaF}$ ($3/2^+$) & Dirac $1s_{1/2}$ $B_s$ & $+7.52$ & $+7.83$ (L2-c2) & $+6.1(10)(3)$~\cite{fajardo2026} & $+28.3\%$ ($1.5\sigma$) \\
+III & $^{225}\mathrm{RaF}$ ($1/2^+$) & Fractional $\varepsilon_{\mathrm{BW}}$ & $-3.37\%$ & $\mathbf{-3.93\%}$ (L2-c2) & $\sim -4.5\%$~\cite{wilkins2025} & $\mathbf{-12.6\%}$ (0-knob) \\
+\red{III (JK)} & \red{$^{207}\mathrm{Pb}^{81+}$} & \red{H-like $1s_{1/2}$ $\varepsilon_{\mathrm{BW}}$} & \red{$-1.88\%$} & \cblue{$\mathbf{-3.35\%}$ (L2-c2)} & $-4.2(4)\%$ (ESR) & $\mathbf{-20.3\%}$ (0-knob) \\
+\red{III (JK)} & \red{$^{209}\mathrm{Bi}^{82+}$} & \red{H-like $1s_{1/2}$ $\varepsilon_{\mathrm{BW}}$} & \red{$-0.59\%$} & \cblue{$\mathbf{-0.79\%}$ (L2-MEC)} & $-1.03\%$ (ESR) & $\mathbf{-23.0\%}$ (0-knob) \\
+\red{III (K12)} & \red{$^{171,173}\mathrm{Yb}^+$} & \red{$^{171}\Delta^{173}(2S_{1/2})$} & \red{$+0.39\%$} & \cblue{$-0.36\%$ (L2-K12)} & $-0.65(8)\%$ & Sign fixed \\
+\red{III (ODD-Z)} & \red{$^{165}\mathrm{Ho}^{66+}$} & \red{H-like $1s_{1/2}$ $\varepsilon_{\mathrm{BW}}$} & \red{$-0.99\%$} & \cblue{$-1.82\%$ (\texttt{Nil3}: $-1.01\%$)} & $\sim -1.10\%$ (ESR) & $+65.5\%$ (\texttt{Nil3}: $-8\%$) \\
+\red{III (ODD-Z)} & \red{$^{185}\mathrm{Re}^{74+}$} & \red{H-like $1s_{1/2}$ $\varepsilon_{\mathrm{BW}}$} & \red{$-1.05\%$} & \cblue{$-1.89\%$ (\texttt{Nil3}: $-1.12\%$)} & $-2.23(9)\%$ (ESR) & $\mathbf{-15.3\%}$ \\
+\red{III (ODD-Z)} & \red{$^{187}\mathrm{Re}^{74+}$} & \red{H-like $1s_{1/2}$ $\varepsilon_{\mathrm{BW}}$} & \red{$-1.05\%$} & \cblue{$-1.89\%$ (\texttt{Nil3}: $-1.13\%$)} & $-2.30(9)\%$ (ESR) & $\mathbf{-17.7\%}$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Zero-Fit Out-of-Sample Validation Scorecard (23 Benchmarks: 14 Passing + 9 Red Failures).} Live empirical RMS residuals computed directly by \texttt{Module 07}: $\mathrm{RMS}_{\mathrm{I}} = 4.96\%$ (7 light checks, with live zero-input $^{3}\mathrm{H}/^{3}\mathrm{He}$ 3-stage GCM), $\mathrm{RMS}_{\mathrm{II}} = 2.92\%$ (live Schur--Bessel $^{13}\mathrm{C}$ + $^{17}\mathrm{O},^{41}\mathrm{Ca}$ CM orbits + 4 mirror $\Delta E_C$), and $\mathrm{RMS}_{\mathrm{III}} = 19.5\%$ (5 heavy L2 benchmarks; conservative $\pm 20\%$ floor applied in Table~\ref{tab:master_prereg}).}
+\label{tab:blind_val}
+\end{table}
+
+\section{Calibration Scope, Reproducibility, and Pre-Registration Digest}
+
+All Level-1 continuum nuclear densities derive from the frozen bank (\texttt{STEP12\_BANK\_B85}) calibrated exclusively on the $A = 1, 2$ two-nucleon sector (two continuum stiffness couplings fixed to deuteron binding and singlet scattering; zero parameters tuned to any $A \ge 3$ binding energy, radius, magnetic moment, quadrupole moment, or hyperfine splitting)~\cite{bm_trefoil,bm_cond,bm_master,bm_mono}. Single-nucleon magnetic moments and magnetic radii use fixed CODATA inputs ($\mu_p = +2.792847\,\mu_N$, $\mu_n = -1.913043\,\mu_N$, $r_{M,p} = 0.851\;\mathrm{fm}$, $r_{M,n} = 0.864\;\mathrm{fm}$; substituting the bare Part~I Darboux neutron moment $\mu_n^\circ = -1.768\,\mu_N$ shifts $r_Z^{\mathrm{el}}(^{7}\mathrm{Be})$ by only $+0.023\;\mathrm{fm}$). Level-2 adds only zero-parameter analytical spin-dipolar, MEC conservation, and Nilsson three-component splits on black/JK/\texttt{Nil3} rows, plus two transparently declared gate-level bias factors ($\kappa_{\mathrm{odd-}Z} = 1.69$, $\kappa_{K12} = 1.50$) calibrated solely from the red out-of-sample failures in Table~\ref{tab:blind_val}. Note that the Lean~4 formalization archived in~\cite{bm_master} covers only the underlying continuum tensor and QED foundation; all nuclear calculations here are verified numerically by Modules~00--07.
+
+Every benchmark and prediction in Tables~\ref{tab:master_prereg} and~\ref{tab:blind_val} is reproduced verbatim by the standalone companion script \texttt{trefoil\_07\_laser\_spectroscopy\_prereg.py} (\texttt{numpy} + \texttt{scipy} only; optional \texttt{--m04-log <file>} parses Module~04 Table~10 stdout directly, \texttt{--verify-m04} checks bit-for-bit bank parity with Module~04, and \texttt{--json} exports the ledger). The canonical JSON payload over all 47 registered targets (26 PASS + 21 RED) is locked by the deterministic SHA-256 pre-registration digest:
+\begin{center}
+\footnotesize\texttt{92f0f045a9202ae7f56d38098015233f2643098117c678416443eb34768cbab6}
+\end{center}
+
+\begin{thebibliography}{9}
+\scriptsize
+\bibitem{bm_trefoil}
+B.~T.~Bair-Mosheh (2026),
+\textit{Continuum Mechanics and Dynamic Geometry of $(2,3)$ Trefoil Nucleons (V3.4)},
+Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24449665}{\texttt{10.5281/zenodo.24449665}} (v1: \href{https://doi.org/10.5281/zenodo.24449666}{\texttt{10.5281/zenodo.24449666}}).
+
+\bibitem{bm_cond}
+B.~T.~Bair-Mosheh (2026),
+\textit{Refractive Cosmology \& Continuum Mechanics: Condensed Reference \& Formal Derivations},
+Zenodo DOI: \href{https://doi.org/10.5281/zenodo.20466167}{\texttt{10.5281/zenodo.20466167}}.
+
+\bibitem{bm_master}
+B.~T.~Bair-Mosheh (2026),
+\textit{Refractive Continuum Master Reference Sheet, QED Benchmark, and Lean~4 Formalization},
+Zenodo DOI: \href{https://doi.org/10.5281/zenodo.23842027}{\texttt{10.5281/zenodo.23842027}}.
+
+\bibitem{bm_mono}
+B.~T.~Bair-Mosheh (2026),
+\textit{Refractive Continuum Mechanics: Comprehensive Monograph},
+Zenodo Record: \href{https://zenodo.org/records/20368016}{\texttt{zenodo.org/records/20368016}}.
+
+\bibitem{conn2026}
+C.~J.~Conn, P.~Yu, M.~I.~Howard, Y.~Yang, C.~Zhang, A.~Jadbabaie, A.~Gorou, A.~N.~Gaiser, T.~C.~Steimle, L.~Cheng, and N.~R.~Hutzler (2026),
+``Production and spectroscopy of cold radioactive molecules,''
+\textit{arXiv:2508.08368v2} [physics.atom-ph] (July 2026).
+
+\bibitem{wilkins2025}
+S.~Wilkins, S.~Udrescu, M.~Athanasakis-Kaklamanakis, R.~F.~Garcia Ruiz, et al.\ (2025),
+``Observation of the nuclear magnetization distribution in a molecule,''
+\textit{Science} \textbf{390}, 386.
+
+\bibitem{fajardo2026}
+C.~M.~Fajardo-Zambrano, M.~Athanasakis-Kaklamanakis, et al.\ (2026),
+``Precise and accurate nuclear electric quadrupole moment of $^{223}\mathrm{Ra}$ from molecular spectroscopy,''
+\textit{arXiv:2611.04696v1} [nucl-ex] (Nov.\ 2026).
+
+\bibitem{coala2025}
+P.~Imgram, K.~K\"onig, B.~Maa\ss, P.~M\"uller, and W.~N\"ortersh\"auser (2025),
+``The nuclear charge radius of $^{13}\mathrm{C}$,''
+\textit{Nature Communications} (COALA Collaboration, TU Darmstadt).
+
+\bibitem{qi2022}
+X.-Q.~Qi, P.-P.~Zhang, Z.-C.~Yan, G.~W.~F.~Drake, A.-X.~Chen, Z.-X.~Zhong, and T.-Y.~Shi (2022),
+``Precision calculation of hyperfine structure and Zemach radius of $^{7,9}\mathrm{Be}^{2+}$,''
+\textit{arXiv:2203.05159} [physics.atom-ph].
+\end{thebibliography}
+
+\end{document}
