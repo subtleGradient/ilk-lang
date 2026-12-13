@@ -775,6 +775,12 @@ confirms the fourth-order result. [AT130](../proto/amtflow/AMT-OPTICAL-RESIDUAL-
 uses a shared symmetry node. Test general derivative sources
 on a stationary affine Maxwell jet without a fixed Hamiltonian.
 
+[AT130 review](../proto/amtflow/AMT-OPTICAL-RESIDUAL-FIXED-REVIEW.md)
+confirms the symmetry node. [AT131](../proto/amtflow/AMT-OPTICAL-RESIDUAL-JET.md)
+tests finite jets. Promote the primitive to a gapless
+canonical coordinate and compare full-gradient work with
+curl and divergence work, including long-wave exhaustion.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

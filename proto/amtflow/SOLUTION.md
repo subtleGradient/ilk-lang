@@ -703,6 +703,11 @@ the fourth order. [A symmetry-fixed node](AMT-OPTICAL-RESIDUAL-FIXED.md)
 tests the full four-norm family without selecting a rotation:
 the scalar deficit propagates to a point where symmetry
 annihilates every uniquely predicted vector velocity.
+[Fixed-point review](AMT-OPTICAL-RESIDUAL-FIXED-REVIEW.md)
+confirms the coefficient. [Finite-jet forcing](AMT-OPTICAL-RESIDUAL-JET.md)
+cannot repair this class of scalar waves: on the affine
+probe the missing cancellation tracks accumulated shear,
+even though every local free skew derivative is stationary.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

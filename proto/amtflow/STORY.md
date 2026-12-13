@@ -346,6 +346,18 @@ chart locally. Keep the original velocity budget as a test
 in its own right. Unknown contributions are nonnegative:
 do even the observable slots fit inside the available load?
 
+## A budget is weaker than a velocity law · 2026-12-13
+
+The [split response](AMT-OPTICAL-RESIDUAL-SPLIT.md) can slow
+the waves and [cover the load](AMT-OPTICAL-RESIDUAL-RING.md)
+on a short interval. But at a [symmetry-fixed point](AMT-OPTICAL-RESIDUAL-FIXED.md)
+there can be no vector to carry the surplus. The missing
+term in a direct velocity calculation involves accumulated
+spatial shear, not just curl. Test a gapless primitive with
+reciprocal work before treating an independent scalar wave
+as the missing motion. The cost of long wavelengths and
+the transverse slip condition still have to be paid.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
