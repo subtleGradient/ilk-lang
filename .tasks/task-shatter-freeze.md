@@ -7,7 +7,7 @@ blocked_by: ["task-shatter-prereg", "task-shatter-ensemble", "task-shatter-custo
 
 # Freeze a new 3D protocol before evidence
 
-[Diagnostic custody](task-shatter-custody.md) verifies only controls. Before physical scoring require an independent issuer of fresh E3 seeds, a pinned finalized ledger, and a defined payload whose actual run bytes the scoring consumer passes to `build_input_map`. Demonstrate rejection of a substituted run at that boundary.
+[Diagnostic custody](task-shatter-custody.md) verifies only controls. Before physical scoring require an independent issuer of fresh E3 seeds, a pinned finalized ledger, and a defined payload whose actual run bytes the scoring consumer passes to `build_input_map`. Score the verified snapshot itself. Repeat the [source-swap controls](../proto/amtflow/shatter/custody3_race_check.py) at this boundary: replacing the source after verification must not change the scored data.
 
 For continuity claims freeze how the solver determines or bounds motion between observations. Reconstruct from the recipe where possible. [Matching frame hashes](../proto/amtflow/DETECT3-D4.md) cannot distinguish paths that close and reopen between samples. Censor unresolved intervals; display interpolation is not a motion certificate.
 

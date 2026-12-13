@@ -44,7 +44,7 @@ Prerequisite named by [the freeze](task-shatter-freeze.md): the [ZOO3 launch tru
 
 Question: does a pinned receipt describe the bytes the consumer actually used? `custody3_race_check.py` injects changes deterministically (a hook that mutates the source right after a read, no timing) on tosh, nice, one thread, lane `amt-custody`, scratch data, under normal, `-O`, `-OO`.
 
-**Reproduced on the first version** (`-O`): 
+**Reproduced on the first version** (`-O`):
 * S1 store: the source `epoch.npz` replaced after `Store.add` loaded it and before it copied it. The receipt said `state == pin` while the **stored epoch was the altered one**.
 * S2 viewer: replaced between `custody3.verify` and `reconstruct`'s own load. The run recorded `custody.state == pin` while the **reconstructed state differed**.
 * S3 `verify(directory, frames)` accepted an altered directory as `control` when given the good frames.
