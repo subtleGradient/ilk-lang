@@ -43,8 +43,9 @@ its `N` per area is positive.)
 
 **Lemma C (label compatibility, conditional).** (i) Interior: for smooth `Ω`, `s>0` Hölder, and boundary data `g:∂Ω→∂Ω′`,
 the Jacobian equation `det∇ψ=s`, `ψ|∂Ω=g` has a solution if and only if `∫_Ω s dV=|Ω′|` (Dacorogna–Moser). (ii) Exterior: with
-`N<0` the exterior must be a **volume-preserving** displacement decaying like the sink flow `ψ≈x(1+b/r³)^{1/3}`, `b=3N/(4π)` (far
-field for any shape, to leading order), displacement `≈ b/(3r²)`; it exists for a given image `Ω′` of volume `|Ω|+N` by the same
+`N<0` the exterior must be a **volume-preserving static label displacement** decaying like `ψ≈x(1+b/r³)^{1/3}`, `b=3N/(4π)` (far
+field for any shape, to leading order), displacement `≈ b/(3r²)`. This is a difference between current position and reference label
+position in a state with `u=U`; **it is not a velocity and nothing flows in the static state**; it exists for a given image `Ω′` of volume `|Ω|+N` by the same
 theorem on the shell between `Ω` and a large sphere. Both (i) and (ii) are cited theorems, **not** re-proved or constructed
 here. Tangential continuity of `ψ` on `∂Ω` makes `[∇ψ]=a⊗ν`; `s` may jump across `∂Ω`. For a boundary with edges the
 Dacorogna–Moser regularity is not available (the solving field is only `W^{1,p}` near an edge in general), so compatibility is
@@ -74,15 +75,17 @@ differs from `h`.
 ## 4. Entropy and energy
 
 In the core `Q=0` by the closure; the interface is a material surface across which the transported memory jumps and there is no
-memory diffusion, so no production there. The state stores `E_el=α∫s²Φ>0` of shear energy and is therefore **metastable, not an
-equilibrium**: if the closure allowed relaxation the amount `E_el` would be released as heat, increasing entropy, so freezing
-is admissible but not stable against a change of closure. Lemma B shows the labels pay for it: `|N|≥E_el`. No temperature is
-assigned (`χ=0`); R1 has no thermal pressure.
+memory diffusion, so no production there. The state stores `E_el=α∫s²Φ>0` of shear energy. **This does not establish metastability.** A static solution of the equations is
+an equilibrium of the dynamics only if it is stable, which needs a perturbation analysis (linearized dynamics, or a second variation of
+the energy at fixed labels and frozen memory) that was **not done**; the frozen state could be unstable to perturbations that grow
+without leaving `n≥y_b`, and any perturbation that took part of the core below `y_b` would start relaxing. `E_el` is only the heat that
+*would* be available if the closure were changed to let the core relax, an accounting statement about a hypothetical closure, with
+`|N|≥E_el` showing the label deficit is at least that large. No temperature is assigned (`χ=0`); R1 has no thermal pressure.
 
 ## 5. Formation
 
 The unstrained start has `Y=I`, `N=0` in every region. A final state with core deficit `N<0` and a displaced exterior requires a
-transient with net outward label flux `N`, finite-time front motion in an infinite medium, and either a smooth path through
+transient with a net outward label **flux** (an actual flow with velocity, unlike the static displacement of §2) through large spheres totalling `|N|`, finite-time front motion in an infinite medium, and either a smooth path through
 `0<n<y_b` (lossy: AMT-LOSS-CORE Prop. 4 gives a positive power bound in the smooth class) or a transformation front with
 unconstrained production. Neither is supplied by R1. So a static core is a legitimate stationary solution of a hypothetical
 closure; reaching it from the unstrained start is **not** shown and the recurrence theorem forbids a smooth lossless route.
@@ -97,7 +100,7 @@ named parameter grid for B). `α=1/137.035999084`, `τ=1`.
 2. **M2 inversion, virial and budget on A**, `ε/α∈{0.25,0.5,1,2}`, `L=1`. Pointwise inversion of `S=½I+εT` on 400 Gauss nodes in `R`: forward
    residual below 1e-12; `B` positive definite, `det B=1` to 1e-12; `n_min` and `n_max` reported; `∫(b−½)dV` below 1e-12;
    `N` equals `−α∫s²Φ−½∫δ²` to 1e-10 relative and is negative; `N/(−ε²/(4α)·∫|dev T|²dV)→1` as `ε→0` with error `O(ε)` (error at `ε/α=0.25` below
-   0.05); `E_el>0`, `E_el≤|N|`. Exterior sink amplitude `b=3N/(4π)` and `N/|Ω|` reported.
+   0.05); `E_el>0`, `E_el≤|N|`. Exterior static-displacement amplitude `b=3N/(4π)` and `N/|Ω|` reported.
 3. **M3 torus B.** `R₀=2`, `a=1`, deterministic grid over `(κ₀,g₁,g₂,g₃,m₀)` (named in the code) for a set with `min|dev T|>0.05`
    on a 200×200 polar grid; if none is found the check **reports failure** (no tuning after the fact). For the chosen set:
    polynomial-exact equations 1 and 2 hold (finite-difference residual below 1e-6 relative); boundary traction on 720 points
@@ -107,7 +110,7 @@ named parameter grid for B). `α=1/137.035999084`, `τ=1`.
    residual and `N` fails the exact identity.
 5. **M5 edges.** Report the edge angle (90°) and that `dev T` and `s` are continuous up to the edge in A; state that Lemma C(i) is
    unavailable there. For B the boundary is smooth.
-6. **M6 limits.** Report that no `ψ` is constructed, that the exterior flux requirement is `b<0`, and the maximum `s−1` and `|s−1|` in A and B.
+6. **M6 limits.** Report that no `ψ` is constructed, that the exterior static label displacement has `b<0`, and the maximum `s−1` and `|s−1|` in A and B.
 
 Any change after seeing results is a new version.
 
@@ -124,7 +127,7 @@ with the cubic `det D` term dropped from `s²≈…`). The estimate is not used 
 * **M2 SC1 inversion and budget on A.** The stress inverts at all 400 nodes for `ε/α=0.25…2` (residual `<10⁻¹²`, `B` positive
   definite, `det B=1`), with strain `n∈[0.13,0.41]` to `[1.07,3.39]`. The virial integral of `b−½` is `10⁻¹⁶`.
   **`N=−α∫s²Φ−½∫(s−1)²` to 1e-10 and `N<0`:** `N/|Ω|=−3.6×10⁻⁴` at `ε/α=0.5`; `E_el=0.001125≤|N|=0.001130`.
-  `s` ranges over `[0.99659, 1.00216]`. Exterior sink `b=3N/4π=−2.7×10⁻⁴` (L=1).
+  `s` ranges over `[0.99659, 1.00216]`. Exterior static-displacement amplitude `b=3N/4π=−2.7×10⁻⁴` (L=1).
 * **M3 smooth torus (B).** `R₀=2`, `a=1`, deterministic grid; chosen `(g₁,g₂,g₃,m₀,m₁)=(0.5,0.3,0,−0.5,−0.2)`, `κ₀=1`, `min|dev T|=0.754`
   on a 61×120 polar grid. Both axisymmetric equilibrium equations hold (`4×10⁻¹³`), the boundary traction is `8×10⁻¹⁵` on 720
   points with tangential stress `≥0.5` there (so `dev T≠0` at the surface). SC1 inversion at 2 304 nodes, virial `10⁻¹⁶`, exact
@@ -141,14 +144,28 @@ with the cubic `det D` term dropped from `s²≈…`). The estimate is not used 
   **everywhere in the core, at the surface included**. Two examples: a finite cylinder of any length (sharp edges) and a torus of
   revolution (smooth). This closes AMT-LOSS-CORE's open item 1 **at the level of stress, inversion and budgets**.
 * **Exact consequence:** `N=−α∫s²Φ−½∫(s−1)²<0`. Integral compensation never holds; the core carries a label deficit of at least its
-  stored shear energy and the exterior must carry the matching sink displacement. This was the part that could have killed the
+  stored shear energy and the exterior must carry the matching static label displacement (no velocity involved). This was the part that could have killed the
   construction; it does not, because a label deficit is allowed by a decaying exterior displacement (conditional on Lemma C).
 * **Label compatibility is conditional.** For the smooth torus the Jacobian equation and the exterior volume-preserving extension
   follow from cited theorems (Dacorogna–Moser) which I have not re-proved or constructed. For the cylinder it is unavailable at the edges.
 * **Not shown:** formation from the unstrained start (§5: needs net label flux, a lossy smooth path or a transformation front);
   dynamic stability; that any physically motivated closure has `λ=0` for `n≥n_min`, or that the source supplies one (it does not;
-  see [AMT-LOSS](AMT-LOSS.md)); that the rest of AMT survives with such a branch; anything about nature or wave speeds. Metastability:
-  the stored energy `E_el` would be released as heat if the closure allowed relaxation.
+  see [AMT-LOSS](AMT-LOSS.md)); that the rest of AMT survives with such a branch; anything about nature or wave speeds. Stability: not analysed (§4); `E_el` is accounting for a hypothetical relaxing closure, not a metastability statement.
 * **Consequence for the recurrence result.** SC1-RECURRENCE's exclusion does not extend to a closure with a zero-loss branch: a
   static bounded core is a stationary solution there. The surviving question is formation and the existence of such a closure, not
   the existence of the state.
+
+## Certification status (added after review)
+
+* **Cylinder A: certified by hand.** All statements are elementary identities: `∂_RT_RR+(T_RR−T_θθ)/R=−2R+2R=0`, `T_RR(1)=0`,
+  `T_zz=T_Rz=0` on the end faces, and `|dev T|²=2/3−(8/3)R²+(14/3)R⁴`, minimized at `R²=2/7` with exact value `2/7` (`|dev T|_min=√(2/7)=0.5345`,
+  matching the run). The finite-difference and quadrature checks only confirm the algebra; the inversion existence for the
+  tested amplitudes is numerical (root bracketing), not proved, and Lemma C is unavailable at the edges.
+* **Torus B: numerical, not certified.** The potentials make both equilibrium equations and the traction condition polynomial
+  identities (exact in exact arithmetic), but the parameter set was chosen by a deterministic grid, `min|dev T|=0.754` is a
+  minimum over a 61×120 polar grid in floating point, the equilibrium and traction checks are finite-difference and floating-point
+  residuals, the SC1 inversion was solved by bracketing at quadrature nodes and the budgets by Gauss quadrature. Nothing was done with
+  interval or exact rational arithmetic, no Lipschitz bound closes the gaps between grid points, and the implicit-function radius for
+  the inversion was not bounded. A certified version would need exact rational coefficients, an interval or Sturm-type proof that
+  `|dev T|>0` on the closed section, a bound on the amplitude for which the inversion exists uniformly, and the smoothness hypotheses of
+  Dacorogna–Moser (Hölder `s` on a smooth domain).
