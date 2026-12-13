@@ -341,6 +341,13 @@ the homogeneous gauge sector. [AT46](../proto/amtflow/AMT-ENTROPY-ONSET.md)
 needs an external bath for its example. Test a reference deformation
 reconstructed from material history instead.
 
+[AT45 review](../proto/amtflow/AMT-ENTROPY-EXCHANGE-REVIEW.md),
+[margin audit](../proto/amtflow/AMT-ENTROPY-MARGIN-REVIEW.md) and
+[AT46 review](../proto/amtflow/AMT-ENTROPY-ONSET-REVIEW.md) qualify
+the earlier controls. [AT47](../proto/amtflow/AMT-ENTROPY-COMMUTATOR.md)
+tests an internal second shape. Check whether the mechanical velocity
+can equal the PP velocity sum.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
