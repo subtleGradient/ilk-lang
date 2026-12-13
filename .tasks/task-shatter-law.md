@@ -568,6 +568,11 @@ confirms the finite band. [AT90](../proto/amtflow/AMT-ROTATION-DILATION.md)
 tests canonical spin. Check fixed total physical momentum and
 angular momentum by allowing remote material motion.
 
+[AT90 review](../proto/amtflow/AMT-ROTATION-DILATION-REVIEW.md)
+confirms the energy direction. [AT91](../proto/amtflow/AMT-ROTATION-COMPENSATE.md)
+tests physical compensation. Seek a quantitative lower bound
+on the energy of any surviving weak periodic branch.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

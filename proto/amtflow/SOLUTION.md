@@ -517,6 +517,10 @@ also excludes a fixed real polarization at the top. [A dilation
 test](AMT-ROTATION-DILATION.md) rules out a three-dimensional
 fixed-bath energy minimum at fixed canonical spin. The material
 angular momentum uses a different weight.
+[Dilation review](AMT-ROTATION-DILATION-REVIEW.md) confirms
+the negative direction. [Remote material variations](AMT-ROTATION-COMPENSATE.md)
+can also fix the six physical momenta and spatial angular momenta
+at arbitrarily small quadratic cost. This is not a growth theorem.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
