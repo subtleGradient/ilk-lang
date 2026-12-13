@@ -1000,6 +1000,12 @@ field, without a seed-independent final amplitude.
 the resonance. [Sonic test](AMT-NULL-PHASE-SONIC.md)
 places the subsonic growth boundary at `1−3v²=a²`
 and finds growth at sound itself for small a.
+[Sonic review](AMT-NULL-PHASE-SONIC-REVIEW.md) extends
+the sonic growth proof through `a=1/4`.
+[Seed review](AMT-NULL-PHASE-SEED-REVIEW.md) confirms
+finite gain. [One sound front](AMT-NULL-PHASE-FRONT.md)
+replaces the periodic train by a single phase step
+and tests a mode bound along propagation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
