@@ -1,7 +1,7 @@
 ---
 id: task-shatter-fields
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-shatter-zoo", "task-shatter-collider-plan"]
 ---
 
@@ -16,4 +16,7 @@ Done only with blind receipts meeting frozen coverage and false-decision bounds,
 ## Evidence
 
 [F1 failed](../proto/amtflow/FIELDS-F1.md): spatial aliasing hid five splits.
-Preserve the scores. Require a fresh freeze and blocks for a competing-peak veto.
+[F2 passed](../proto/amtflow/FIELDS-F2.md) on fresh blocks after freeze
+`5a8623c`. Both trackers per grid: 64/64 links, 16/16 interruptions, zero
+false decisions, complete abstention with missing knots. Manufactured
+compact profiles only. No physical gate passed.
