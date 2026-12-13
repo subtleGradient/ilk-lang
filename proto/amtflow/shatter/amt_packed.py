@@ -1,7 +1,4 @@
-"""Seven float64 values per supplied comoving sample (PP §§1–3).
-
-This is a lower-tensor view, not an inverse for the primitive fields.
-"""
+"""Seven float64 tensor coordinates in a known comoving frame (PP §3)."""
 from numbers import Integral
 from typing import NamedTuple
 
@@ -9,7 +6,7 @@ import numpy as np
 
 
 # Signed channel indices for U_ij. Diagonals handled separately.
-_SKEW = ((0, -1, -2, -3), (1, 0, -6, 5), (2, 6, 0, -4), (3, -5, 4, 0))
+_SKEW = ((0, 1, 2, 3), (-1, 0, 6, -5), (-2, -6, 0, 4), (-3, 5, -4, 0))
 
 
 class Packed(NamedTuple):
@@ -40,44 +37,50 @@ def _real(value):
         raise ValueError("real samples required")
     a = np.asarray(value, dtype=np.float64)
     if not np.isfinite(a).all():
-        raise ValueError("nonfinite rest input")
+        raise ValueError("nonfinite tensor input")
     return a
 
 
-def _norm2(v):
-    return np.einsum("...i,...i->...", v, v)
+def pack(q, u01, u02, u03, u23, u31, u12, *, layout="soa"):
+    """Pack q = -U00 and six signed covariant entries on broadcastable grids.
 
-
-def pack(m, f, layout="soa"):
-    """Accept amt_channels Medium and Fields with broadcastable sample axes.
-
-    Vectors end in xyz. C-order output is (7, *grid) for soa or (*grid, 7)
-    for aos. Channels: q, α slip/c, α tp Ω in yz,zx,xy order.
+    C-order output is (7, *grid) for soa or (*grid, 7) for aos.
+    The caller supplies the rest frame; there is no frame inference.
     """
     if layout not in ("soa", "aos"):
         raise ValueError("layout must be soa or aos")
-    c, alpha, tp = _real((m.c, m.alpha, m.tp))
-    if min(c, alpha, tp) <= 0:
-        raise ValueError("positive c, alpha and tp required")
-    v0, lam = _real(f.v0), _real(f.lam)
-    dh, slip, dl, db = map(_real, (f.longitudinal, f.slip, f.dl, f.db))
-    vectors = (dh, slip, dl, db)
-    if any(v.shape[-1:] != (3,) for v in vectors):
-        raise ValueError("rest vectors must end in three components")
-    shape = np.broadcast_shapes(v0.shape, lam.shape, *(v.shape[:-1] for v in vectors))
-    with np.errstate(over="raise", invalid="raise", divide="raise", under="raise"):
-        # PP 149–155: use |λ dβ| directly, even when dλ vanishes.
-        bulk = v0**2 + _norm2(dh)
-        shear = _norm2(slip) + _norm2(lam[..., None] * db)
-        q = 1 - bulk/c**2 - shear/(alpha*c**2)
-        bad = ~((q > 0) & (q <= 1))
-        if np.any(bad):
-            index = np.unravel_index(np.argmax(bad), q.shape)
-            raise ValueError(f"outside subcritical domain: q={q[index]} at {index}")
-        data = np.empty((7, *shape) if layout == "soa" else (*shape, 7))
-        channels = np.moveaxis(data, 0, -1) if layout == "soa" else data
-        channels[..., 0] = q
-        channels[..., 1:4] = alpha * slip / c
-        channels[..., 4:] = alpha * tp * np.cross(dl, db)
+    q = _real(q)
+    bad = (q <= 0) | (q > 1)
+    if np.any(bad):
+        index = np.unravel_index(np.argmax(bad), q.shape)
+        raise ValueError(f"outside subcritical domain: q={q[index]} at {index}")
+    with np.errstate(over="raise"):
+        try:
+            np.reciprocal(q)
+        except FloatingPointError as exc:
+            raise ValueError(f"unrepresentable reciprocal for q={q.min()}") from exc
+    samples = np.broadcast_arrays(q, *map(_real, (u01, u02, u03, u23, u31, u12)))
+    data = np.empty((7, *samples[0].shape) if layout == "soa" else (*samples[0].shape, 7))
+    np.stack(samples, axis=0 if layout == "soa" else -1, out=data)
     data.flags.writeable = False
     return Packed(data, layout)
+
+
+def pack_matrix(u, layout="soa"):
+    """Require exact skew and reciprocal identities after float64 conversion.
+
+    For independently rounded diagonals, supply the seven coordinates explicitly.
+    """
+    u = _real(u)
+    if u.shape[-2:] != (4, 4):
+        raise ValueError("expected (..., 4, 4) rest matrices")
+    pairs = ((0, 1), (0, 2), (0, 3), (2, 3), (3, 1), (1, 2))
+    for i, j in pairs:
+        if not np.array_equal(u[..., i, j], -u[..., j, i]):
+            raise ValueError(f"non-skew pair {i},{j}")
+    view = pack(-u[..., 0, 0], *(u[..., i, j] for i, j in pairs), layout=layout)
+    spatial = view.component(1, 1)
+    for i in range(1, 4):
+        if not np.array_equal(u[..., i, i], spatial):
+            raise ValueError(f"non-reciprocal diagonal {i}")
+    return view
