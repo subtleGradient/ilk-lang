@@ -96,6 +96,10 @@ slip and wedge entries. Its sign ambiguity never needs a square
 root. On a full compatible slice the rate can instead be reconstructed
 from circulation. This is a one-way leading-order reduction, not a
 reciprocal tensor law.
+[Independent review](AMT-SCALE-RATE-REVIEW.md) confirms the axial
+reduction and exhibits locally admissible rates that cannot belong
+to one global lift. On complete compatible axial slices neither
+scale nor its rate needs redundant storage in this zero-other-load test.
 
 [Withholding the axis](AMT-NONAXIAL-RATE.md) still permits local
 prediction within that class. For general spatial Clebsch lifts,
