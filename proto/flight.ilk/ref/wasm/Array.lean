@@ -236,7 +236,7 @@ theorem collectWalk (m : Module) (d : Func) (l : Layout) (ks : List Key) (fst : 
     refine result
 
 theorem openBytes (l : Layout) (mem : Mem) (pos r : Word) (a : Row)
-    (domain : Domain l) (pre : Acc l mem pos a) (room : pos.toNat+1 ≤ (cap l).toNat)
+    (domain : Domain l) (pre : Acc l mem pos a) (room : pos.toNat+1 < 2^32)
     (byte : (pushed mem pos r pos.toNat).toNat = 91) :
     Acc l (pushed mem pos r) (pos+1) (a ++ [91]) := by
   have gap := domain.2.2.2.1
@@ -428,10 +428,12 @@ theorem prefixStore (m : Module) (d : Func) (l : Layout) (reset : modelId l = 0)
     refine rfl
   refine chain (chain b (single (Eq.trans c (ite_eq_left ok)))) e
 
-theorem rootAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : Word) (t : Tail)
-    (domain : Domain l) (more : 0 < (total l).toNat) (room : pos.toNat+120 ≤ (cap l).toNat)
+theorem rootCheck (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : Word) (t : Tail)
+    (domain : Domain l) (more : 0 < (total l).toNat)
     (root : tag mem 0 = 5) (size : field mem 0 = r) :
-    Steps (Resume.code m d) 52 (again l mem saved 0 pos 0 t) (openingAt l mem saved pos r t) := by
+    Steps (Resume.code m d) 48 (again l mem saved 0 pos 0 t)
+      (checking (world l mem saved 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayAt r t),outer,0,1⟩
+        pos 11 0 [.i32 (testCap pos (cap l))] []) := by
   have pages := domain.1
   have space : (ptr 0).toNat + 8 ≤ l.1 * 65536 := by
     have ptr0 : (ptr 0).toNat = 65552 := rfl
@@ -453,6 +455,13 @@ theorem rootAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : W
     refine quiet _ 15 _ _ ?_
     refine fun f log => ?_
     refine rfl
+  refine chain a b
+
+theorem rootAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : Word) (t : Tail)
+    (domain : Domain l) (more : 0 < (total l).toNat) (room : pos.toNat+120 ≤ (cap l).toNat)
+    (root : tag mem 0 = 5) (size : field mem 0 = r) :
+    Steps (Resume.code m d) 52 (again l mem saved 0 pos 0 t) (openingAt l mem saved pos r t) := by
+  have b := rootCheck m d l mem saved pos r t domain more root size
   have wide : ((cap l).setWidth 64).toNat = (cap l).toNat := by
     simp only [BitVec.toNat_setWidth]
     omega
@@ -466,7 +475,7 @@ theorem rootAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : W
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  refine chain a (chain b c)
+  refine chain b c
 
 theorem rootStep (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos p r : Word)
     (domain : Domain l) (more : 0 < (total l).toNat) (room : pos.toNat+120 ≤ (cap l).toNat)

@@ -241,6 +241,15 @@ theorem growthSize (pos : Word) (pages : Nat) (max : pages ≤ 65536)
 def growing (s : State) (fr : Frame) (pos : Word) (pc : Nat) (v : Word) :=
   checking s fr pos pc (capacity s.pages) [.i32 v] [⟨38,0,0⟩]
 
+-- Isolate the rounding bias before reducing the shift and wrap. A wrong
+-- constant then fails here without normalizing a symbolic page request.
+theorem rounding (m : Module) (a b c d : Func) (s : State) (fr : Frame)
+    (args : List Val) (deficit : Wide) :
+    step (program m a b c d)
+      { s with frames := [⟨4,26,args,[⟨38,0,0⟩],0,0⟩,fr], stack := [.i64 deficit] } =
+      .next { s with frames := [⟨4,27,args,[⟨38,0,0⟩],0,0⟩,fr], stack := [.i64 65535,.i64 deficit] } [] := by
+  refine rfl
+
 theorem request (m : Module) (a b c d : Func) (s : State) (fr : Frame)
     (pos : Word) (fuel : Nat) (log : List Store) :
     runGo (program m a b c d) (fuel + 9)

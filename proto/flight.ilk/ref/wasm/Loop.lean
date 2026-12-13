@@ -560,7 +560,7 @@ theorem quoteWtf (s : State) (dst src len : Word) (a : Row) (b : Bool)
     (caller : s.frames ≠ []) (table : tables s.mem) (base : 512 ≤ dst.toNat)
     (input : holds s.mem src.toNat a) (size : len.toNat = a.length) (valid : Flight.wtf8Ok a = true)
     (before : src.toNat+len.toNat ≤ dst.toNat)
-    (reserved : dst.toNat+len.toNat*6+120 ≤ s.pages*65536) (max : s.pages ≤ 65536) :
+    (reserved : dst.toNat+len.toNat*6+119 ≤ s.pages*65536) (max : s.pages ≤ 65536) :
     Quoted s dst (Flight.quote (if b then 36::a else a))
       (entry s dst src len (dollarWord b) 0) :=
   let d := startPos dst b

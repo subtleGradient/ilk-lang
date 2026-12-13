@@ -71,9 +71,10 @@ def Window (pages : Nat) (dst src stop : Word) (n : Nat) :=
   src.toNat+n = stop.toNat ∧ stop.toNat ≤ dst.toNat ∧ n < 2^31 ∧
   dst.toNat + 6*n + 2 ≤ pages*65536 ∧ pages ≤ 65536
 
+-- The reservation precedes the optional array comma, which uses one byte.
 theorem initialWindow (pages : Nat) (pos src len dollar : Word)
     (before : src.toNat+len.toNat ≤ pos.toNat) (flag : dollar.toNat ≤ 1)
-    (reserved : pos.toNat+len.toNat*6+120 ≤ pages*65536) (max : pages ≤ 65536) :
+    (reserved : pos.toNat+len.toNat*6+119 ≤ pages*65536) (max : pages ≤ 65536) :
     Window pages (pos+1+dollar) src (src+len) len.toNat ∧ src.toNat+1 ≤ pages*65536 := by
   have one : (1 : Word).toNat = 1 := rfl
   simp only [Window,BitVec.toNat_add,one]
