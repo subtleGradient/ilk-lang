@@ -233,6 +233,11 @@ uses the same material-axis assumption as the spatial test. With
 bounded second spatial derivatives of velocity, continuous tensor
 values on a past light cone determine R1 stress with a sharp
 sixth-root error bound in the tested class.
+[The spatial audit](AMT-MEMORY-JETS-REVIEW.md) and [moving-path audit](AMT-MEMORY-PATH-REVIEW.md)
+confirm both inverse estimates. [Removing support](AMT-MEMORY-RELEASE.md)
+after a controlled return can produce opposite free accelerations
+despite identical terminal tensor values and first rates under the
+specified reader.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
