@@ -92,7 +92,7 @@ There is a simpler experimental limit: [reversing the field leaves the mechanica
 
 [Four attempts to source the field](LAW-SOURCE.md) sharpen that limit. R1’s algebraic tensors share principal axes when arbitrary volume-preserving label changes are respected. The tested exact boundary terms give no bulk source. Charging every label needs a new charge and a compensating background. At unloaded rest the tested velocity-derivative coupling introduces a negative-energy mode or exponential growth unless a change of variables removes the coupling. In that last case the apparent field tracks material motion. The loaded case remains open.
 
-On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel the extra acceleration mode exactly. Tuning that cancellation at rest alone leaves a growing mode under strain. A state-dependent change of variables leaves a possible nonlinear source. An unmatched magnetic term passes a narrower plane-wave test at the cost of extra material response functions. Its bounded high-frequency speed does not yet establish that a localized disturbance stays inside the light cone.
+On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel the extra acceleration mode exactly. Tuning that cancellation at rest alone leaves a growing mode under strain. A state-dependent change of variables leaves a possible nonlinear source. The unmatched magnetic term passes a plane-wave speed test but [fails finite propagation in the shifted variables](LAW-SOURCE-SUPPORT.md): recovering acceleration requires a spatial inverse that spreads a compact disturbance arbitrarily far. The original field and shifted field need separate initial-data checks.
 
 ### U4 · What we learned by holding more of the state fixed
 
