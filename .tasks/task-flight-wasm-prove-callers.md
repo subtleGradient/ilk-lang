@@ -189,3 +189,27 @@ then composes these against the package laws and checks freshness and rejection 
   relate IDs to the count of preceding text values, including separators,
   keys and nested containers. Number formatting and general exported
   composition remain open. No general encoder verdict.
+
+### Multi-node IDs and flat mixed streams — 2026-12-13
+
+- From `8837773`, `18af37a` indexes both draft walks by the number of
+  preceding text nodes. Changing only the third reference from `$3` to `$4`
+  leaves all three rows, both earlier references and every piece length
+  intact at six chunk sizes. Lean rejects the changed call at `Quote.refPrefix`.
+- `6790495`: [Quote.scanAllIds and Quote.modelAllIds](../proto/flight.ilk/ref/wasm/Mixed.lean)
+  carry that count through both chunk branches at each node. The checked
+  [switchModel](../proto/flight.ilk/ref/wasm/Root.lean) resets the ID with
+  arbitrary saved cursor, live locals and buffered output.
+- `2d2ffe7`: [Quote.mixedStream](../proto/flight.ilk/ref/wasm/Mixed.lean) composes fresh
+  `prepare`, upload, `start`, `next` and `out` through terminal zero against
+  draft `Flight.encode` for every i32 chunk. Nonempty flat arrays may mix
+  fixed literals and valid WTF-8 slices, including repeated offsets. Require
+  `n+1 < 2^27` nodes, initialized tables, successful preparation and the
+  [prepared cache budget](../proto/flight.ilk/impl/wasm/README.md#checked-mixed-flat-arrays).
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) against
+  `wasm:ede65051cdc2c112`: 377 distinct audited theorems, only `propext`
+  and `Quot.sound`, twelve targeted Lean mutant rejections. Receipt inputs
+  match locally. No trusted-base change.
+- Still in progress: allow cache refresh and growth during mixed traversal,
+  then cover nesting, object keys, number formatting and general exported
+  composition. No general encoder verdict.

@@ -240,7 +240,71 @@ single piece of `undefined` literals, the last reservation at 6,772 children rea
 15 bytes below the four-page end (cache refresh); at 6,773 it exceeds the end by 14 bytes
 (growth). Node observes page counts, not the cache itself. The four earlier controls require
 specific Lean rejections. No model or trusted byte-extraction change. Reused instances,
-nesting, string children and numbers remain outside the flat-array theorem. No general encoder verdict.
+nesting, string children and numbers remain outside this literal-only theorem.
+
+## Checked mixed flat arrays
+
+[Quote.mixedStream](../../ref/wasm/Mixed.lean) proves the exported stream for
+nonempty flat arrays mixing strings, null, false, true and undefined in any
+order. A fresh `prepare`, upload at 65536 and `start` lead to a finite
+[Flat.Trace](../../ref/wasm/Array.lean) of `next` calls, with an in-bounds read
+at `out` after every positive return and a final zero. The concatenation is
+the [draft `Flight.encode`](../../laws/_flight.ilk.lean) for **every i32 chunk**,
+including zero (normalized to one). This does not prescribe the piece sizes.
+
+**Why the IDs match.** `prior a i` counts tag-4 nodes before index `i` for
+which `Flight.isTextRow` is true. It is at most `i`. Both walks reach node
+`i` with global 6 equal to this count. `idPair` identifies the ID in the
+text header and the quoted reference as `prior a (i+1)`. A shared heap
+slice counts once per text node. Inline strings (including escaped leading
+dollars and lone surrogates) and fixed literals leave the count alone.
+`rowsLaw` and `valuesLaw` reduce the two draft walks independently.
+
+- `scanAllIds` inducts over remaining nodes from PC 9, using the checked
+  tag, length and offset loads, classifier, row emission and PC 80 chunk
+  test. `scanResume` retains the count both on fall-through and through a
+  host read and restart. [Quote.switchModel](../../ref/wasm/Root.lean)
+  takes the final count, writes `0:` and resets the count and local index.
+- `beginModel` fetches and opens the array even when the last scan yield
+  left a nonzero saved index. `modelAllIds` inducts over remaining children,
+  carrying the first-item flag, array counter, ID and buffered bytes.
+  `stringChild` checks the separator and either quote or reference path;
+  `fixedChild` uses the [literal path](../../ref/wasm/Flat.lean) at the
+  current ID. Each path decrements the array counter and closes `]` on the
+  last child. A yield at PC 389 resumes at PC 117 with the advanced index
+  and ID, even if only the newline remains. Both chunk branches consume
+  one node; the pass changes only once.
+
+**Sufficient domain.** `Mixed a n` requires `Flight.WellFormed`, the FLT1
+magic and exact declared size, a tag-5 root with field A equal to `n`, and
+exactly `n` scalar children as above, with bounded valid WTF-8 slices.
+Offsets may be nonzero or repeated. Require `n ≥ 1`, `n+1 < 2^27`, the
+checked tables at `[256,512)`, successful growth in `prepare`, and enough
+engine stack. Let `M` bound each string's **byte** length, `E` be the byte
+length of `Flight.encode a`, and `B = floor((65536+a.length+79)/16)*16`.
+
+```text
+B + 65552 ≤ 2^32
+C = ceil((B + 65552)/65536)*65536 - 16
+B + E + 6*M + 14*n + 122 ≤ C
+```
+
+`C` is the prepared cache limit. Budgeting the entire output permits no
+yield until the end; the additional terms cover the sixfold string
+reservation, the existing fixed-child bound and prefix slack. This proof
+requires cache hits in `next`. A small heap alone is insufficient because
+many rows can use the same slice. Larger mixed streams needing refresh or
+growth, nested containers, keys and numbers remain outside this theorem.
+The separate literal-array proof covers `[]` and dynamic growth.
+
+**Changed-ID control.** The [driver](../../ref/wasm/prove.py) alters only
+the pass-one `$hex` argument for ID 3. Three 1024-byte text nodes share one
+slice, interleaved with all four fixed literals and inline `$ok`. All three
+rows, the first two references and the piece lengths still match; the last
+reference changes from `$3` to `$4`. Lean rejects the call at `Quote.refPrefix`.
+The [receipt](../../ref/results/wasm-lit.json) records the original and
+changed model bytes and lengths at chunks 0, 6, 1031, 2062, 3094 and
+`0xffffffff`, including yields in each pass and an uncut stream.
 
 ## Checked exported string roots
 
@@ -272,16 +336,16 @@ and `Flat.fetch` connect these facts to the instructions in both passes.
 
 **IDs and progress.** A text root emits row 1. `Quote.scanResume` preserves
 global 6 at any scan index, whether the scan continues or saves its cursor,
-returns a piece, and restarts at PC 9. `Quote.toModel` checks the reset to zero
+returns a piece, and restarts at PC 9. `Quote.switchModel` checks the reset to zero
 before the second traversal; the reference increments back to 1. An inline
 root skips the text row and keeps ID zero. The model cut preserves the ID and
 cursor through the newline. Each yield consumes a stage: scan, model value,
 then newline, with no return to an earlier stage. `Flat.Trace` decreases its
-remaining positive-piece count at every resumption. The general multi-node
-correspondence between scan IDs and preorder references remains open.
+remaining positive-piece count at every resumption. See also the
+[multi-node ID proof](#checked-mixed-flat-arrays).
 
 **Rejection control.** Changing byte 705 from 0 to 1 fails the reset step in
-`Quote.toModel`. On a 1024-byte slice at heap offset 6, Node still emits
+`Quote.switchModel`. On a 1024-byte slice at heap offset 6, Node still emits
 row 1 but refers to `$2` instead of `$1`. The [receipt](../../ref/results/wasm-lit.json)
 checks chunks 0, 1031, 1032 and `0xffffffff`, covering both cuts, only the
 scan cut, only the model cut and neither. Piece lengths alone would miss it.
@@ -354,8 +418,9 @@ higher than current memory and successful growth when needed.
   reservation `pos+6*len+120 ≤ 2^32`, with the source ending by `pos`.
   This bound implies both the classifier length and reference output bounds.
 
-The incoming ID is a parameter in each segment. The [string-root proof](#checked-exported-string-roots)
-supplies it across both passes, including reset and resumptions.
+The incoming ID is a parameter in each segment. The [string-root](#checked-exported-string-roots)
+and [mixed-array](#checked-mixed-flat-arrays) proofs supply it across both passes,
+including reset and resumptions.
 
 **Symbolic segments.** `Quote.enterQuote` starts in `next` at PC 137, tag 4, depth zero,
 with a valid cached limit, at most 65,536 pages and `pos + 6*len + 120 ≤ 2^32`.
