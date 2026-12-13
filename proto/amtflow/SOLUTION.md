@@ -412,6 +412,10 @@ the zero-field state is still invariant.
 order in field amplitude at the sharp quadratic coefficient.
 The worst surviving coupling is transverse. This only bounds
 speeds; it does not ensure the rotational wedge stays liftable.
+[Moving-axis review](AMT-ROTATION-RECOIL-REVIEW.md) confirms the
+recoil conflict. [Two disjoint slip packets](AMT-ROTATION-HELICITY.md)
+can generate nonzero integrated wedge helicity for either free
+dispersion. No smooth single-pair velocity can then supply that curl.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
