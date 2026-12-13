@@ -107,9 +107,12 @@ even perpendicular slip and wedge admit identical local entries
 and first rates with different scale accelerations. The planar
 counterexample [passed review](AMT-NONAXIAL-RATE-REVIEW.md) but
 does not cover orthogonal Clebsch gradients. [A separate calculation](AMT-PLANAR-GRADIENT.md)
-finds that enforcing gradient orthogonality through second time
-order restores agreement of the predicted loads on regular planar
-patches with nonzero wedge. Initial orthogonality alone does not.
+and [independent review](AMT-PLANAR-GRADIENT-REVIEW.md) show that
+enforcing gradient orthogonality through second time order forces
+distinct compatible lifts on a regular planar patch with nonzero
+wedge into a common light-speed traveling family. The load is
+unique even though the lift is not. Initial orthogonality alone
+does not suffice.
 
 [A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
 local recovery of signed rotational velocity from the wedge alone,
