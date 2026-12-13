@@ -271,3 +271,30 @@ then composes these against the package laws and checks freshness and rejection 
   reached five pages in the scan and twelve in the model.
 - Still in progress: objects and keys, number formatting, inputs fitting
   only with early yields, and general exported composition.
+
+## Evidence — mixed arrays and objects from `b7ccca9`
+
+- `ee8c19d`: [Quote.nestedStream](../proto/flight.ilk/ref/wasm/Nested.lean)
+  now composes keys, empty objects and mixed nesting with the two passes,
+  growth and resumptions through zero. The memory invariant tracks the
+  frame kind, count and first flag. `shapeStep` carries the law's key
+  histories and pending-key state; `shapeClose` relates the remaining
+  counts to `Flight.complete`. Each step consumes one node. Keys skip
+  the chunk test; only completed values decrement the parent count.
+- [Bounds and assumptions](../proto/flight.ilk/impl/wasm/README.md#mixed-arrays-and-objects):
+  `Flight.WellFormed`, non-number nodes, `1 ≤ N < 2^27` total nodes,
+  at most 64 live frames, `B + 65552 ≤ 2^32` and
+  `B + E + 6*M + 120 ≤ 2^32`. `M` now bounds key and value byte lengths.
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) on
+  `wasm:ede65051cdc2c112`: 428 distinct audited theorems, only `propext`
+  and `Quot.sound`, fifteen targeted rejections. Changing byte 970 adds
+  a dollar to every key without changing value escaping, text rows or
+  IDs. Lean rejected the PC 241 step at `Quote.keyFlag`. Receipt inputs
+  matched locally. No trusted-base change.
+- Supplemental Node probes on tosh (outside the receipt) matched expected
+  bytes at chunks 0, 1, 63, 98009 and `0xffffffff`. Cases included `{}`,
+  shared key/value slices, a lone surrogate and a 113-node mixed tree
+  with 64 live frames. That tree emitted 490,443 bytes; at chunk 1 the
+  scan reached five pages and the model thirteen.
+- Still in progress: number formatting, streams fitting only with early
+  yields and general exported composition. No general encoder verdict.

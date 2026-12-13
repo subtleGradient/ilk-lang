@@ -515,7 +515,7 @@ theorem stringStart (l : Layout) (mem : Mem) (saved pos i : Word) (t : Tail) (fs
     have ⟨post,_,mono,_⟩ := resizeBounds l goal dom fit
     simp only [Resume.binding,show pos.toNat+(field mem i).toNat*6+120 = goal from rfl,eq] at plan
     have choose := chooseSep rest unused v mem saved pos (i+1) (ptr i) (field mem i) 4 t
-      (by decide) fst post.1 array flagEq
+      fst post.1 array flagEq
     have punctuate := separator rest unused v mem saved pos (i+1) localVals fst post.1
       (Nat.le_trans here (Nat.mul_le_mul_right 65536 mono))
     have jump : Steps M 11

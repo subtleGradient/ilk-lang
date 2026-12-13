@@ -7,12 +7,12 @@ abbrev Frames := List (Nat × Nat × Bool)
 def level (st : Frames) := byte st.length
 def edge (st : Frames) := 11264+8*st.length
 
-def Cell (mem : Mem) (b r : Nat) (fst : Bool) :=
-  readBytes mem b 4 = r ∧ readBytes mem (b+4) 1 = 5 ∧ readBytes mem (b+5) 1 = flag fst
+def Cell (mem : Mem) (b k r : Nat) (fst : Bool) :=
+  readBytes mem b 4 = r ∧ readBytes mem (b+4) 1 = k ∧ readBytes mem (b+5) 1 = flag fst
 
 def Live (mem : Mem) : Frames → Prop
   | [] => True
-  | (k,r,f)::st => k = 5 ∧ 0 < r ∧ r < 2^32 ∧ Cell mem (edge st) r f ∧ Live mem st
+  | (k,r,f)::st => Container k ∧ 0 < r ∧ r < 2^32 ∧ Cell mem (edge st) k r f ∧ Live mem st
 
 def Buffer (l : Layout) (a : Row) (mem : Mem) (pos : Word) (pre : Row) (st : Frames) :=
   DataAt mem a ∧ Flat.Acc l mem pos pre ∧ st.length ≤ 64 ∧ Live mem st
@@ -33,8 +33,8 @@ theorem levelCons (x : Nat × Nat × Bool) (st : Frames) : level (x::st) = level
   have one : (1 : Word).toNat = 1 := rfl
   simp only [level,byte,List.length_cons,BitVec.toNat_add,BitVec.toNat_ofNat,one]; omega
 
-theorem cellKeep (m o : Mem) (b r : Nat) (f : Bool) (cell : Cell m b r f)
-    (keep : ∀ x, b ≤ x → x < b+6 → o x = m x) : Cell o b r f := by
+theorem cellKeep (m o : Mem) (b k r : Nat) (f : Bool) (cell : Cell m b k r f)
+    (keep : ∀ x, b ≤ x → x < b+6 → o x = m x) : Cell o b k r f := by
   simp only [Cell,readBytes,Nat.add_assoc,Nat.reduceAdd,keep b (by omega) (by omega),
     keep (b+1) (by omega) (by omega),keep (b+2) (by omega) (by omega),
     keep (b+3) (by omega) (by omega),keep (b+4) (by omega) (by omega),keep (b+5) (by omega) (by omega)]
@@ -51,7 +51,7 @@ theorem liveKeep (m o : Mem) (st : Frames) (live : Live m st)
     | mk r f =>
       have ⟨kind,lo,hi,cell,tail⟩ := h
       have endEq : edge ((k,r,f)::xs) = edge xs+8 := by simp only [edge,List.length_cons]; omega
-      refine ⟨kind,lo,hi,cellKeep m o _ _ _ cell ?_,ih tail ?_⟩
+      refine ⟨kind,lo,hi,cellKeep m o _ _ _ _ cell ?_,ih tail ?_⟩
       · refine fun j _ lt => ?_; refine eq j (by omega)
       · refine fun j lt => ?_; refine eq j (by omega)
 
@@ -92,10 +92,10 @@ theorem countWritten (mem : Mem) (b : Nat) (r : Word) :
   omega
 
 theorem changeCount (l : Layout) (a : Row) (m : Mem) (pos : Word) (pre : Row) (st : Frames)
-    (r : Nat) (f : Bool) (v : Word) (gap : 65536+a.length ≤ (base l).toNat)
-    (buf : Buffer l a m pos pre ((5,r,f)::st)) :
+    (k r : Nat) (f : Bool) (v : Word) (gap : 65536+a.length ≤ (base l).toNat)
+    (buf : Buffer l a m pos pre ((k,r,f)::st)) :
     let o := setCount m (level st+1) v
-    Buffer l a o pos pre st ∧ Cell o (edge st) v.toNat f :=
+    Buffer l a o pos pre st ∧ Cell o (edge st) k v.toNat f :=
   let o := setCount m (level st+1) v
   by
     have ⟨data,acc,small,_,_,_,cell,live⟩ := buf
@@ -137,7 +137,6 @@ theorem unwindAll (l : Layout) (a : Row) (st : Frames) (dom : Domain l)
       cases pair with
       | mk r fst =>
         have ⟨_,_,small,kind,positive,limit,cell,_⟩ := buf
-        cases kind
         simp only [List.length_cons] at small space
         have ⟨addr,nz,high⟩ := slotFacts xs small
         have pages := dom.1
@@ -153,17 +152,20 @@ theorem unwindAll (l : Layout) (a : Row) (st : Frames) (dom : Domain l)
         | inl last =>
           have zero : byte r-1 = 0 := BitVec.eq_of_toNat_eq (by omega : (byte r-1).toNat = 0)
           simp only [zero] at dec
-          have ⟨parents,newCell⟩ := changeCount l a m pos pre xs r fst 0 gap buf
-          have tagEq : readBytes (setCount m (level xs+1) 0) ((slot (level xs+1)).toNat+4) 1 = 5 := by
+          have ⟨parents,newCell⟩ := changeCount l a m pos pre xs k r fst 0 gap buf
+          have tagEq : readBytes (setCount m (level xs+1) 0) ((slot (level xs+1)).toNat+4) 1 = k := by
             simp only [addr]; refine newCell.2.1
-          have pop := popAt rest unused l _ saved (level xs+1) pos i t fits (by omega) tagEq
+          have pop := popAt rest unused l _ saved (level xs+1) pos i t fits (by omega) k kind tagEq
           have sub : level xs+1-1 = level xs := by
             refine BitVec.eq_of_toNat_eq ?_
             simp only [BitVec.toNat_add,BitVec.toNat_sub,one]; omega
           simp only [sub] at pop
           have add : (pos+1).toNat = pos.toNat+1 := Nat.mod_eq_of_lt (by omega : pos.toNat+1 < 2^32)
-          have span : Span (writeBytes (setCount m (level xs+1) 0) pos.toNat 1 93) pos.toNat (pos+1).toNat [93] := by
-            simp only [add]; refine singleton 93 (writtenAt _ _ _ _ 0 (by decide))
+          have span : Span (writeBytes (setCount m (level xs+1) 0) pos.toNat 1 (Flight.closer k).toNat) pos.toNat (pos+1).toNat [Flight.closer k] := by
+            simp only [add]; refine singleton (Flight.closer k) ?_
+            cases kind with
+            | inl h => cases h; refine writtenAt _ _ _ _ 0 (by decide)
+            | inr h => cases h; refine writtenAt _ _ _ _ 0 (by decide)
           have after := outputBuffer l a _ _ _ _ _ _ _ gap parents
             (by refine fun j h => ?_; refine storeFrame _ _ _ _ j (Or.inl h)) span
           have ⟨_,_,o,q,u,path,out,room⟩ := ih _ saved _ i (withRem (level xs+1) t 0) _ after (by omega)
@@ -175,7 +177,7 @@ theorem unwindAll (l : Layout) (a : Row) (st : Frames) (dom : Domain l)
             refine fun h => ?_
             have z : (byte r-1).toNat = 0 := congrArg BitVec.toNat h
             omega
-          have ⟨parents,newCell⟩ := changeCount l a m pos pre xs r fst (byte r-1) gap buf
+          have ⟨parents,newCell⟩ := changeCount l a m pos pre xs k r fst (byte r-1) gap buf
           simp only [leftEq] at newCell
           have stop : ∀ s : State, ∀ u : Tail, Steps (Resume.code rest unused) 2 (atPC s pos i (withRem (level xs+1) u (byte r-1)) 367 closing)
               (atPC s pos i (withRem (level xs+1) u (byte r-1)) 389) := by
@@ -186,32 +188,34 @@ theorem unwindAll (l : Layout) (a : Row) (st : Frames) (dom : Domain l)
             refine chain (n := 1) (a := []) ?_ (single (Eq.trans branch (ite_eq_right ne)))
             refine single rfl
           simp only [Flight.complete,ite_eq_right more,List.append_nil,levelCons]
-          refine ⟨_,_,_,pos,_,chain dec (stop _ t),⟨parents.1,parents.2.1,small,rfl,by omega,by omega,newCell,
+          refine ⟨_,_,_,pos,_,chain dec (stop _ t),⟨parents.1,parents.2.1,small,kind,by omega,by omega,newCell,
             parents.2.2.2⟩,by omega⟩
 
--- One slot is initialized only after the '[' write. Its packed 0x105
--- records array kind 5 and the first-item flag in adjacent bytes.
+-- A push initializes the count and packs the kind and first-item flag.
 theorem pushBuffer (l : Layout) (a : Row) (m : Mem) (pos : Word) (pre : Row) (st : Frames)
-    (r : Word) (gap : 65536+a.length ≤ (base l).toNat) (buf : Buffer l a m pos pre st)
+    (r : Word) (k : Nat) (box : Container k) (gap : 65536+a.length ≤ (base l).toNat) (buf : Buffer l a m pos pre st)
     (small : st.length < 64) (nz : r ≠ 0) (fit : pos.toNat+1 < 2^32) :
-    Buffer l a (pushedAt m pos (level st+1) r) (pos+1) (pre ++ [91]) ((5,r.toNat,true)::st) :=
+    Buffer l a (pushedAt m pos (level st+1) r k) (pos+1) (pre ++ [opener k]) ((k,r.toNat,true)::st) :=
   let b := edge st
-  let mid := writeBytes m pos.toNat 1 91
+  let mid := writeBytes m pos.toNat 1 (opener k).toNat
   let num := writeBytes mid b 4 r.toNat
-  let o := writeBytes num (b+4) 2 261
+  let o := writeBytes num (b+4) 2 (k+256)
   by
     have ⟨addr,_,high⟩ := slotFacts st small
     have lo : 11264 ≤ b := Nat.le_add_right _ _
     have hi : b+8 ≤ 11776 := high
     have low := buf.2.1.1
     have add : (pos+1).toNat = pos.toNat+1 := Nat.mod_eq_of_lt fit
-    have span : Span mid pos.toNat (pos+1).toNat [91] := by
-      simp only [add]; refine singleton 91 (writtenAt _ _ _ _ 0 (by decide))
+    have span : Span mid pos.toNat (pos+1).toNat [opener k] := by
+      simp only [add]; refine singleton (opener k) ?_
+      have h := writtenAt m pos.toNat 1 (opener k).toNat 0 (by decide)
+      simp only [Nat.add_zero,Nat.mul_zero,Nat.pow_zero,Nat.div_one] at h
+      refine Eq.trans h (Nat.mod_eq_of_lt (opener k).toBitVec.isLt)
     have post := outputBuffer l a m mid _ _ _ _ _ gap buf
       (by refine fun x h => ?_; refine storeFrame _ _ _ _ x (Or.inl h)) span
     have keep : ∀ x, x < b ∨ b+6 ≤ x → o x = mid x := by
       refine fun x h => ?_
-      refine Eq.trans (storeFrame num (b+4) 2 261 x (by omega)) (storeFrame mid b 4 r.toNat x (by omega))
+      refine Eq.trans (storeFrame num (b+4) 2 (k+256) x (by omega)) (storeFrame mid b 4 r.toNat x (by omega))
     have ⟨data,acc⟩ := keepBuffer l a mid o _ _ gap post.1 post.2.1
       (by refine fun x _ h => ?_; refine keep x (by omega))
     have live := liveKeep mid o st post.2.2.2 (by refine fun x h => ?_; refine keep x (Or.inl h))
@@ -221,32 +225,44 @@ theorem pushBuffer (l : Layout) (a : Row) (m : Mem) (pos : Word) (pre : Row) (st
       simp only [readBytes,Nat.add_assoc,Nat.reduceAdd,same b (by omega),same (b+1) (by omega),
         same (b+2) (by omega),same (b+3) (by omega)]
       refine countWritten mid b r
-    have kind : readBytes o (b+4) 1 = 5 := by
-      have h : (o (b+4)).toNat = 5 := writtenAt num (b+4) 2 261 0 (by decide)
-      simp only [readBytes,h]
+    have kind : readBytes o (b+4) 1 = k := by
+      have h : (o (b+4)).toNat = k := by
+        have h := writtenAt num (b+4) 2 (k+256) 0 (by decide)
+        have eq : (k+256)/2^(8*0)%256 = k := by
+          cases box with
+          | inl a => cases a; decide
+          | inr a => cases a; decide
+        refine Eq.trans h eq
+      simp only [readBytes,h,Nat.mul_zero,Nat.add_zero]
     have fst : readBytes o (b+5) 1 = 1 := by
-      have h : (o (b+5)).toNat = 1 := writtenAt num (b+4) 2 261 1 (by decide)
+      have h : (o (b+5)).toNat = 1 := by
+        have h := writtenAt num (b+4) 2 (k+256) 1 (by decide)
+        have eq : (k+256)/2^(8*1)%256 = 1 := by
+          cases box with
+          | inl a => cases a; decide
+          | inr a => cases a; decide
+        refine Eq.trans h eq
       simp only [readBytes,h]
-    have eq : pushedAt m pos (level st+1) r = o := by simp only [pushedAt,setCount,addr]; refine rfl
+    have eq : pushedAt m pos (level st+1) r k = o := by simp only [pushedAt,setCount,addr]; refine rfl
     simp only [eq]
-    refine ⟨data,acc,small,rfl,?_,r.isLt,⟨cnt,kind,fst⟩,live⟩
+    refine ⟨data,acc,small,box,?_,r.isLt,⟨cnt,kind,fst⟩,live⟩
     refine Nat.pos_of_ne_zero ?_
     refine fun h => ?_; refine nz (BitVec.eq_of_toNat_eq h)
 
-def marked : Frames → Frames
+def marked (key : Bool) : Frames → Frames
   | [] => []
-  | (k,r,_)::st => (k,r,false)::st
+  | (k,r,f)::st => if key || k == Flight.tArray then (k,r,false)::st else (k,r,f)::st
 
-def comma : Frames → Row
+def comma (key : Bool) : Frames → Row
   | [] => []
-  | (_,_,f)::_ => sep f
+  | (k,_,f)::_ => if key || k == Flight.tArray then sep f else []
 
 theorem markBuffer (l : Layout) (a : Row) (m : Mem) (pos : Word) (pre : Row) (st : Frames)
-    (r : Nat) (fst : Bool) (gap : 65536+a.length ≤ (base l).toNat)
-    (buf : Buffer l a m pos pre ((5,r,fst)::st)) (fit : pos.toNat+1 < 2^32) :
-    Buffer l a (markItem m pos (level st+1) fst) (dest pos fst) (pre ++ sep fst) ((5,r,false)::st) ∧
+    (k r : Nat) (fst : Bool) (gap : 65536+a.length ≤ (base l).toNat)
+    (buf : Buffer l a m pos pre ((k,r,fst)::st)) (fit : pos.toNat+1 < 2^32) :
+    Buffer l a (markItem m pos (level st+1) fst) (dest pos fst) (pre ++ sep fst) ((k,r,false)::st) ∧
     (dest pos fst).toNat ≤ pos.toNat+1 := by
-  have ⟨data,acc,small,_,lo,hi,cell,parents⟩ := buf
+  have ⟨data,acc,small,box,lo,hi,cell,parents⟩ := buf
   simp only [List.length_cons] at small
   have ⟨addr,_,high⟩ := slotFacts st small
   have low : 11264 ≤ edge st := Nat.le_add_right _ _
@@ -267,23 +283,23 @@ theorem markBuffer (l : Layout) (a : Row) (m : Mem) (pos : Word) (pre : Row) (st
       simp only [readBytes,Nat.add_assoc,Nat.reduceAdd,keep (edge st) (by omega),keep (edge st+1) (by omega),
         keep (edge st+2) (by omega),keep (edge st+3) (by omega)]
       refine cell.1
-    have kind : readBytes (writeBytes m (edge st+5) 1 0) (edge st+4) 1 = 5 := by
+    have kind : readBytes (writeBytes m (edge st+5) 1 0) (edge st+4) 1 = k := by
       simp only [readBytes,keep (edge st+4) (by omega)]; refine cell.2.1
     have bit := writtenAt m (edge st+5) 1 0 0 (by decide)
     simp only [Nat.add_zero] at bit
     simp only [markItem,ite_true,addr,sep,List.append_nil]
-    refine ⟨⟨new,old,small,rfl,lo,hi,⟨cnt,kind,?_⟩,live⟩,Nat.le_succ _⟩
+    refine ⟨⟨new,old,small,box,lo,hi,⟨cnt,kind,?_⟩,live⟩,Nat.le_succ _⟩
     simp only [readBytes,bit]; refine rfl
 
 abbrev nestedCode := Resume.code rest unused
 
 theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len : Word)
     (t : Tail) (pre : Row) (st : Frames) (dom : Domain l) (gap : 65536+a.length ≤ (base l).toNat)
-    (buf : Buffer l a m pos pre st) (room : pos.toNat+2 ≤ l.1*65536) (no : tagWord ≠ 8) :
+    (buf : Buffer l a m pos pre st) (room : pos.toNat+2 ≤ l.1*65536) (key : Bool) (keyEq : decide (tagWord = 8) = key) :
     ∃ f log o q u, Steps nestedCode f
       (atPC (world l m saved (level st)) pos i (stringLocals p tagWord len t) 154)
-      (atPC (world l o saved (level (marked st))) q i (stringLocals p tagWord len u) 188) log ∧
-      Buffer l a o q (pre ++ comma st) (marked st) ∧ q.toNat ≤ pos.toNat+1 := by
+      (atPC (world l o saved (level (marked key st))) q i (stringLocals p tagWord len u) 188) log ∧
+      Buffer l a o q (pre ++ comma key st) (marked key st) ∧ q.toNat ≤ pos.toNat+1 := by
   cases st with
   | nil =>
     simp only [comma,marked,List.append_nil]
@@ -295,24 +311,136 @@ theorem separateNode (l : Layout) (a : Row) (m : Mem) (saved pos i p tagWord len
       cases pair with
       | mk r fst =>
         have ⟨_,_,small,kind,_,_,cell,_⟩ := buf
-        cases kind
         simp only [List.length_cons] at small
         have ⟨addr,nz,high⟩ := slotFacts xs small
         have pages := dom.1
         have max := dom.2.1
         have fit : (slot (level xs+1)).toNat+6 ≤ l.1*65536 := by omega
-        have enter := chooseAt rest unused l m saved (level xs+1) pos i p len tagWord t nz no fst fit
-          (by simp only [addr]; refine cell.2.1) (by simp only [addr]; refine cell.2.2)
-        have path := separateAt rest unused l m saved (level xs+1) pos i (stringLocals p tagWord len t) fst fit (by omega)
-        have post := markBuffer l a m pos pre xs r fst gap buf (by omega)
-        simp only [marked,comma,levelCons]
-        refine ⟨_,_,_,_,onTop (level xs+1) t,chain enter path,post⟩
+        cases test : (key || k == Flight.tArray) with
+        | false =>
+          have obj : k = 6 := by
+            cases kind with
+            | inl arr => cases arr; cases key <;> cases test
+            | inr obj => refine obj
+          have no : tagWord ≠ 8 := by
+            refine fun h => ?_
+            have eq := Eq.trans keyEq.symm (decide_eq_true h)
+            simp only [eq,Bool.true_or] at test; cases test
+          have enter := skipAt rest unused l m saved (level xs+1) pos i p len tagWord t nz no fit
+            (by simp only [addr]; refine Eq.trans cell.2.1 obj)
+          simp only [marked,comma,test,Bool.false_eq_true,ite_false,List.append_nil,levelCons]
+          refine ⟨_,_,_,_,onTop (level xs+1) t,enter,buf,Nat.le_succ _⟩
+        | true =>
+          have choice : k = 5 ∨ (k = 6 ∧ tagWord = 8) := by
+            cases kind with
+            | inl arr => refine Or.inl arr
+            | inr obj =>
+              refine Or.inr ⟨obj,of_decide_eq_true (Eq.trans keyEq ?_)⟩
+              simp only [obj,show ((6 : Nat) == Flight.tArray) = false from rfl,Bool.or_false] at test
+              refine test
+          have enter := chooseAt rest unused l m saved (level xs+1) pos i p len tagWord t nz k choice fst fit
+            (by simp only [addr]; refine cell.2.1) (by simp only [addr]; refine cell.2.2)
+          have path := separateAt rest unused l m saved (level xs+1) pos i (stringLocals p tagWord len t) fst fit (by omega)
+          have post := markBuffer l a m pos pre xs k r fst gap buf (by omega)
+          simp only [marked,comma,test,ite_true,levelCons]
+          refine ⟨_,_,_,_,onTop (level xs+1) t,chain enter path,post⟩
 
+-- A key calls quote directly with zero extra dollars, even if the same
+-- heap slice would be escaped or outlined in a value position.
+def keyCaller (s : State) (pos i p len : Word) (t : Tail) :=
+  atPC s pos i (stringLocals p 8 len t) 243 (arms.drop 5)
 
-def need (tagWord len : Word) := if tagWord = 4 then len.toNat*6 else 0
+theorem keyFlag (s : State) (pos i p len src : Word) (t : Tail) :
+    step nestedCode (atPC s pos i (stringLocals p 8 len t) 241 (arms.drop 5) [.i32 len,.i32 src,.i32 pos]) =
+      Outcome.next (atPC s pos i (stringLocals p 8 len t) 242 (arms.drop 5)
+        [.i32 0,.i32 len,.i32 src,.i32 pos]) [] := by
+  refine rfl
+
+theorem enterKey (l : Layout) (mem : Mem) (saved sp pos i p len : Word) (t : Tail)
+    (node : p.toNat+12 ≤ l.1*65536) :
+    let s := world l mem saved sp
+    Steps nestedCode 19 (atPC s pos i (stringLocals p 8 len t) 188)
+      (entry (keyCaller s pos i p len t) pos (source l mem p) len 0 0) :=
+  let s := world l mem saved sp
+  let src := source l mem p
+  let r := stringLocals p 8 len t
+  let labels := arms.drop 5
+  let args := [Val.i32 (65552 + 16 * total l),.i32 pos]
+  by
+    have a : Steps nestedCode 14 (atPC s pos i r 188) (atPC s pos i r 238 labels (.i32 p :: args)) := by
+      refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
+    have b : step nestedCode (atPC s pos i r 238 labels (.i32 p :: args)) =
+        if inBounds s (p.toNat+8) 4 then Outcome.next (atPC s pos i r 239 labels
+          (.i32 (byte (readBytes mem (p.toNat+8) 4)) :: args)) [] else .trap "out of bounds load" := rfl
+    have c : Steps nestedCode 2 (atPC s pos i r 239 labels (.i32 (byte (readBytes mem (p.toNat+8) 4)) :: args))
+        (atPC s pos i r 241 labels [.i32 len,.i32 src,.i32 pos]) := by
+      refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
+    have call : Steps nestedCode 1 (atPC s pos i r 242 labels [.i32 0,.i32 len,.i32 src,.i32 pos])
+        (entry (keyCaller s pos i p len t) pos src len 0 0) := single rfl
+    have nb : inBounds s (p.toNat+8) 4 = true := decide_eq_true node
+    refine chain (chain (chain a (single (Eq.trans b (ite_eq_left nb)))) c)
+      (chain (single (keyFlag s pos i p len src t)) call)
+
+theorem keyColon (l : Layout) (mem : Mem) (saved sp pos i p len q : Word) (t : Tail)
+    (room : q.toNat+1 ≤ l.1*65536) :
+    Steps nestedCode 10 { keyCaller (world l mem saved sp) pos i p len t with stack := [.i32 q] }
+      (again l (writeBytes mem q.toNat 1 58) saved sp (q+1) i (stringLocals p 8 len t)) [⟨q.toNat,1⟩] :=
+  let s := world l mem saved sp
+  let r := stringLocals p 8 len t
+  let labels := arms.drop 5
+  by
+    have a : Steps nestedCode 3 { keyCaller s pos i p len t with stack := [.i32 q] }
+        (atPC s q i r 246 labels [.i32 58,.i32 q]) := by
+      refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
+    have b : step nestedCode (atPC s q i r 246 labels [.i32 58,.i32 q]) =
+        if inBounds s q.toNat 1 then Outcome.next (atPC (world l (writeBytes mem q.toNat 1 58) saved sp)
+          q i r 247 labels) [⟨q.toNat,1⟩] else .trap "out of bounds store" := rfl
+    have nb : inBounds s q.toNat 1 = true := decide_eq_true room
+    refine chain (chain a (single (Eq.trans b (ite_eq_left nb)))) ?_
+    refine quiet _ 6 _ _ ?_; refine fun f log => ?_; refine rfl
+
+def KeyNode (a : Row) (j : Nat) := Flight.tagOf a j = 8 ∧
+  Flight.fieldB a j + Flight.fieldA a j ≤ Flight.heapBytes a ∧ Flight.wtf8Ok (Flight.strOf a j) = true
+
+theorem emitKey (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (saved pos i : Word) (t : Tail)
+    (st : Frames) (pre : Row) (ok : Arena l a mx) (buf : Buffer l a mem pos pre st)
+    (more : i.toNat < Flight.nodeCount a) (key : KeyNode a i.toNat)
+    (room : pos.toNat+(field mem i).toNat*6+119 ≤ l.1*65536) :
+    ∃ f log o q u, Steps nestedCode f (atPC (world l mem saved (level st)) pos (i+1)
+      (stringLocals (ptr i) 8 (field mem i) t) 188) (again l o saved (level st) q (i+1) u) log ∧
+      Buffer l a o q (pre ++ (Flight.quote (Flight.strOf a i.toNat) ++ [58])) st ∧ q.toNat+1 ≤ l.1*65536 :=
+  let p := ptr i
+  let len := field mem i
+  let src := source l mem p
+  let bs := Flight.strOf a i.toNat
+  let sp := level st
+  let caller := keyCaller (world l mem saved sp) pos (i+1) p len t
+  by
+    have ⟨dom,count,size,gap,_⟩ := ok
+    have ⟨_,_,sz,_,before,read⟩ := slice l mem a i buf.1.1 dom count size gap more key.2.1
+    have low := buf.2.1.1
+    have max := dom.2.1
+    have node := (nodeFacts l a mx mem i ok buf.1 more).1
+    have enter := enterKey l mem saved sp pos (i+1) p len t (by omega : (ptr i).toNat+12 ≤ l.1*65536)
+    have ⟨_,_,out,q,path,span,high,keep,_⟩ := quoteWtf caller pos src len bs false (List.cons_ne_nil _ _)
+      buf.1.2.1 (by omega) read sz key.2.2 (Nat.le_trans before (by omega)) room max
+    have space : q.toNat+65 ≤ l.1*65536 := high
+    have tail := keyColon l out saved sp pos (i+1) p len q t (by omega)
+    have post := outputBuffer l a mem out pos q pre (Flight.quote bs) st gap buf
+      (by refine fun x h => ?_; refine keep x (Or.inl h)) span
+    have add : (q+1).toNat = q.toNat+1 := Nat.mod_eq_of_lt (by omega : q.toNat+1 < 2^32)
+    have colon : Span (writeBytes out q.toNat 1 58) q.toNat (q+1).toNat [58] := by
+      simp only [add]; refine singleton 58 (writtenAt _ _ _ _ 0 (by decide))
+    have done := outputBuffer l a _ _ _ _ _ _ _ gap post
+      (by refine fun x h => ?_; refine storeFrame _ _ _ _ x (Or.inl h)) colon
+    simp only [List.append_assoc] at done
+    simp only [encoder,Resume.binding] at path
+    refine ⟨_,_,_,_,_,chain (chain enter path) tail,done,by omega⟩
+
+def need (tagWord len : Word) := if tagWord = 4 ∨ tagWord = 8 then len.toNat*6 else 0
 
 theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : Tail)
-    (dom : Domain l) (kind : k = 4 ∨ k = 5 ∨ ∃ key : Key, k = (pick key).1)
+    (dom : Domain l) (kind : (k = 4 ∨ k = 8) ∨ (k = 5 ∨ k = 6) ∨ ∃ key : Key, k = (pick key).1)
     (fit : pos.toNat+need k len+120 ≤ 2^32) :
     ∃ f, Steps nestedCode f (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
       (atPC (world (resizeTo l (pos.toNat+need k len+120)) m saved sp) pos i (stringLocals p k len t) 154) := by
@@ -324,16 +452,17 @@ theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : 
     refine h
   cases kind with
   | inl str =>
-    cases str
-    simp only [need,ite_true] at fit ⊢
-    have plan := (stringReserve rest unused (world l m saved sp) pos (cap l) sp i p 4 len t
-      (Or.inl rfl) dom.2.1 cache fit).1
+    simp only [need,ite_eq_left str] at fit ⊢
+    have plan := (stringReserve rest unused (world l m saved sp) pos (cap l) sp i p k len t
+      str dom.2.1 cache fit).1
     simp only [Resume.binding,eq] at plan
     refine ⟨_,plan⟩
   | inr fixed =>
-    have ne : k ≠ 4 := by
+    have ne : ¬ (k = 4 ∨ k = 8) := by
       cases fixed with
-      | inl arr => cases arr; decide
+      | inl arr => cases arr with
+        | inl h => cases h; decide
+        | inr h => cases h; decide
       | inr lit =>
         have ⟨key,h⟩ := lit
         cases h
@@ -345,11 +474,13 @@ theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : 
           pos 11 0 [.i32 (testCap pos (cap l))] []) := by
       cases fixed with
       | inl arr =>
-        cases arr
-        have sel : Steps nestedCode 13 (atPC (world l m saved sp) pos i (stringLocals p 5 len t) 137)
-            (atPC (world l m saved sp) pos i (stringLocals p 5 len t) 150 outer
+        have sel : Steps nestedCode 13 (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
+            (atPC (world l m saved sp) pos i (stringLocals p k len t) 150 outer
               [.i32 (0 ||| 0),.i64 0,.i64 (len.setWidth 64 * 6),.i32 pos]) := by
-          refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
+          refine quiet _ _ _ _ ?_; refine fun f log => ?_
+          cases arr with
+          | inl h => cases h; refine rfl
+          | inr h => cases h; refine rfl
         simp only [show (0 ||| 0 : Word) = 0 from by decide +kernel] at sel
         refine chain sel ?_
         refine quiet _ 15 _ _ ?_; refine fun f log => ?_; refine rfl
@@ -365,19 +496,38 @@ theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : 
     simp only [goal,eq] at plan
     refine ⟨_,chain start plan⟩
 
-def ArrayNode (a : Row) (j : Nat) := Flight.tagOf a j = 5 ∧ Flight.fieldA a j < 2^32
+def BoxNode (a : Row) (j : Nat) := Container (Flight.tagOf a j) ∧ Flight.fieldA a j < 2^32
+def ValueNode (a : Row) (j : Nat) := BoxNode a j ∨ Member a j
+def WalkNode (a : Row) (j : Nat) := KeyNode a j ∨ ValueNode a j
+def isKey (a : Row) (j : Nat) := Flight.tagOf a j == Flight.tKey
+def KeyWidths (a : Row) (mx : Nat) := ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 8 → Flight.fieldA a j ≤ mx
+
+def opens (a : Row) (j : Nat) :=
+  (Flight.tagOf a j == Flight.tArray || Flight.tagOf a j == Flight.tObject) && decide (0 < Flight.fieldA a j)
+
+theorem boxTests (k : Nat) (box : Container k) :
+    (k == Flight.tArray || k == Flight.tObject) = true ∧ (k == Flight.tKey) = false ∧
+    (k == Flight.tString) = false := by
+  cases box with
+  | inl h => cases h; refine ⟨rfl,rfl,rfl⟩
+  | inr h => cases h; refine ⟨rfl,rfl,rfl⟩
+
+theorem valueNotKey (a : Row) (j : Nat) (val : ValueNode a j) : isKey a j = false := by
+  cases val with
+  | inl box => refine (boxTests _ box.1).2.1
+  | inr member => refine (memberStep a j member).2.1
 
 def Entry (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
     (pre : Row) (st : Frames) :=
   ∃ v f log o q u, Steps nestedCode f (again (atIndex l a i.toNat) m saved (level st) pos i t)
-    (atPC (world (atIndex v a i.toNat) o saved (level (marked st))) q (i+1)
+    (atPC (world (atIndex v a i.toNat) o saved (level (marked (isKey a i.toNat) st))) q (i+1)
       (stringLocals (ptr i) (byte (Flight.tagOf a i.toNat)) (field o i) u) 188) log ∧
-    Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ comma st) (marked st) ∧
+    Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ comma (isKey a i.toNat) st) (marked (isKey a i.toNat) st) ∧
     q.toNat+need (byte (Flight.tagOf a i.toNat)) (field o i)+119 ≤ v.1*65536
 
 theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
     (pre : Row) (st : Frames) (ok : Arena l a mx) (buf : Buffer l a m pos pre st)
-    (more : i.toNat < Flight.nodeCount a) (node : ArrayNode a i.toNat ∨ Member a i.toNat)
+    (more : i.toNat < Flight.nodeCount a) (node : WalkNode a i.toNat) (keys : KeyWidths a mx)
     (here : pos.toNat+1 ≤ l.1*65536) (fit : pos.toNat+6*mx+120 ≤ 2^32) :
     Entry l a mx m saved pos i t pre st :=
   let k := byte (Flight.tagOf a i.toNat)
@@ -388,27 +538,43 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
     have ⟨dom,count,size,gap,width⟩ := ok
     have ⟨ptrEnd,_,kind,len⟩ := nodeFacts l a mx m i ok buf.1 more
     have low := buf.2.1.1
-    have tags : (k = 4 ∨ k = 5 ∨ ∃ key : Key, k = (pick key).1) ∧ k ≠ 8 ∧ need k (field m i) ≤ 6*mx := by
+    have tags : ((k = 4 ∨ k = 8) ∨ (k = 5 ∨ k = 6) ∨ ∃ key : Key, k = (pick key).1) ∧
+        decide (k = 8) = isKey a i.toNat ∧ need k (field m i) ≤ 6*mx := by
       cases node with
-      | inl arr =>
-        have e : k = 5 := congrArg byte arr.1
-        simp only [e,need,ite_eq_right (by decide : (5 : Word) ≠ 4)]
-        refine ⟨Or.inr (Or.inl True.intro),by decide,Nat.zero_le _⟩
+      | inl key =>
+        have e : k = 8 := congrArg byte key.1
+        have bound := keys _ more key.1
+        have str : k = 4 ∨ k = 8 := Or.inr e
+        refine ⟨Or.inl str,?_,?_⟩
+        · simp only [isKey,key.1,e]; refine rfl
+        · simp only [need,ite_eq_left str,field,len,BitVec.toNat_ofNat]; omega
       | inr val =>
+        simp only [valueNotKey a _ val]
         cases val with
-        | inl str =>
-          have e : k = 4 := congrArg byte str.1
-          have bound := width _ more str.1
-          simp only [e,need,ite_true,field,len,BitVec.toNat_ofNat]
-          refine ⟨Or.inl True.intro,by decide,by omega⟩
-        | inr lit =>
-          have ⟨key,eq⟩ := lit
-          have e : k = (pick key).1 := by simp only [k,eq,byte,BitVec.ofNat_toNat,BitVec.setWidth_eq]
-          have no : k ≠ 8 ∧ k ≠ 4 := by
-            simp only [e]; cases key with
-            | mk x y => cases x <;> cases y <;> decide +kernel
-          simp only [need,ite_eq_right no.2]
-          refine ⟨Or.inr (Or.inr ⟨key,e⟩),no.1,Nat.zero_le _⟩
+        | inl box =>
+          have test : (k = 5 ∨ k = 6) ∧ ¬ (k = 4 ∨ k = 8) := by
+            cases box.1 with
+            | inl h => simp only [k,h]; decide +kernel
+            | inr h => simp only [k,h]; decide +kernel
+          have no : k ≠ 8 := by refine fun h => ?_; refine test.2 (Or.inr h)
+          refine ⟨Or.inr (Or.inl test.1),decide_eq_false no,?_⟩
+          simp only [need,ite_eq_right test.2]; refine Nat.zero_le _
+        | inr member =>
+          cases member with
+          | inl str =>
+            have e : k = 4 := congrArg byte str.1
+            have bound := width _ more str.1
+            have test : k = 4 ∨ k = 8 := Or.inl e
+            refine ⟨Or.inl test,by simp only [e]; decide,?_⟩
+            simp only [need,ite_eq_left test,field,len,BitVec.toNat_ofNat]; omega
+          | inr lit =>
+            have ⟨key,eq⟩ := lit
+            have e : k = (pick key).1 := by simp only [k,eq,byte,BitVec.ofNat_toNat,BitVec.setWidth_eq]
+            have no : ¬ (k = 4 ∨ k = 8) := by
+              simp only [e]; cases key with
+              | mk x y => cases x <;> cases y <;> decide +kernel
+            refine ⟨Or.inr (Or.inr ⟨key,e⟩),decide_eq_false (by refine fun h => ?_; refine no (Or.inr h)),?_⟩
+            simp only [need,ite_eq_right no]; refine Nat.zero_le _
     have fits : g ≤ 2^32 := by simp only [g]; have h := tags.2.2; omega
     have ⟨post,space,_⟩ := resizeBounds l g dom fits
     have good : Arena v a mx := ⟨post,ok.2⟩
@@ -417,16 +583,13 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
     have ⟨planCost,plan⟩ := reserveNode w m saved (level st) pos (i+1) (ptr i) k (field m i) t dom tags.1 fits
     have room : pos.toNat+need k (field m i)+120 ≤ v.1*65536 := space
     have ⟨steps,log,o,q,u,path,after,high⟩ := separateNode (atIndex v a i.toNat) a m saved pos (i+1) (ptr i) k
-      (field m i) t pre st post gap buf (by omega : pos.toNat+2 ≤ v.1*65536) tags.2.1
+      (field m i) t pre st post gap buf (by omega : pos.toNat+2 ≤ v.1*65536) (isKey a i.toNat) tags.2.1
     have same : field o i = field m i := by
       simp only [field,(nodeFacts v a mx o i good after.1 more).2.2.2,len]
     have joined := chain (chain load plan) path
     refine ⟨v,steps+(planCost+20),log,o,q,u,?_,good,rfl,after,?_⟩
     · simp only [same]; refine joined
     · simp only [same]; refine (by omega : q.toNat+need k (field m i)+119 ≤ v.1*65536)
-
-
-def opens (a : Row) (j : Nat) := Flight.tagOf a j == Flight.tArray && decide (0 < Flight.fieldA a j)
 
 def Value (l : Layout) (a : Row) (m : Mem) (saved pos i : Word) (t : Tail) (st : Frames) :=
   ∃ f log o q u, Steps nestedCode f (atPC (world (atIndex l a i.toNat) m saved (level st)) pos (i+1)
@@ -437,7 +600,7 @@ def Value (l : Layout) (a : Row) (m : Mem) (saved pos i : Word) (t : Tail) (st :
 
 theorem closedValue (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
     (st : Frames) (ok : Arena l a mx) (data : DataAt m a) (more : i.toNat < Flight.nodeCount a)
-    (node : ArrayNode a i.toNat ∨ Member a i.toNat) (closed : opens a i.toNat = false)
+    (node : ValueNode a i.toNat) (closed : opens a i.toNat = false)
     (low : (base l).toNat ≤ pos.toNat)
     (room : pos.toNat+need (byte (Flight.tagOf a i.toNat)) (field m i)+119 ≤ l.1*65536) :
     Value l a m saved pos i t st :=
@@ -451,23 +614,26 @@ theorem closedValue (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : W
     cases node with
     | inl arr =>
       have zero : Flight.fieldA a i.toNat = 0 := by
-        simp only [opens,arr.1,show ((5 : Nat) == Flight.tArray) = true from rfl,Bool.true_and,decide_eq_false_iff_not] at closed
+        simp only [opens,(boxTests _ arr.1).1,Bool.true_and,decide_eq_false_iff_not] at closed
         omega
       have len : field m i = 0 := by simp only [field,(nodeFacts l a mx m i ok data more).2.2.2,zero]; refine rfl
-      have same : prior a (i.toNat+1) = prior a i.toNat := by simp only [prior,countedText,arr.1]; refine rfl
-      have token : tokenAt a i.toNat = [91,93] := by simp only [tokenAt,Flight.scalar,arr.1]; refine rfl
+      have same : prior a (i.toNat+1) = prior a i.toNat := by
+        simp only [prior,countedText,(boxTests _ arr.1).2.2,Bool.false_and]; refine rfl
       have add : (pos+2).toNat = pos.toNat+2 := Nat.mod_eq_of_lt (by omega : pos.toNat+2 < 2^32)
-      have piece := pairPiece m pos.toNat 23899 91 93 rfl rfl
-      simp only [Value,atIndex,same,arr.1,len,token]
-      refine ⟨_,_,_,_,_,pairAt rest unused v m saved sp pos (i+1) (ptr i) t
-        (by omega : pos.toNat+2 ≤ l.1*65536),?_,by omega,?_⟩
-      · simp only [add]; refine piece.1
-      · refine fun x h => ?_; refine piece.2.1 x (Or.inl h)
+      have path := pairAt rest unused v m saved sp pos (i+1) (ptr i) t _ arr.1
+        (by omega : pos.toNat+2 ≤ l.1*65536)
+      simp only [Value,atIndex,same,len]
+      refine ⟨_,_,_,_,_,path,?_,by omega,?_⟩
+      · simp only [add,tokenAt,Flight.scalar]
+        cases arr.1 with
+        | inl h => simp only [h]; refine (pairPiece m pos.toNat 23899 91 93 rfl rfl).1
+        | inr h => simp only [h]; refine (pairPiece m pos.toNat 32123 123 125 rfl rfl).1
+      · refine fun x h => ?_; refine storeFrame _ _ _ _ x (Or.inl h)
     | inr val =>
       cases val with
       | inl str =>
         have tagEq : byte (Flight.tagOf a i.toNat) = 4 := congrArg byte str.1
-        simp only [tagEq,need,ite_true] at room
+        simp only [tagEq,need,true_or,ite_true] at room
         have jump : Steps nestedCode 11
             (atPC (world v m saved sp) pos (i+1) (stringLocals (ptr i) 4 (field m i) t) 188)
             (atPC (world v m saved sp) pos (i+1) (stringLocals (ptr i) 4 (field m i) t) 253 (arms.drop 6)) := by
@@ -497,194 +663,281 @@ theorem closedValue (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : W
             (.i32 (i+1)) (.i32 (ptr i)) (.i32 (field m i)) (.i32 t.2.2.2.1) (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2)
             k f log lo (by omega : pos.toNat+104 ≤ l.1*65536) max).1
 
+-- Keys and newly opened containers return straight to the node loop.
+-- Only a completed value can unwind parents and reach the chunk test.
+def bypassCut (a : Row) (j : Nat) := isKey a j || opens a j
 
 def advance (a : Row) (j : Nat) (st : Frames) : Frames :=
-  if opens a j then (5,Flight.fieldA a j,true)::marked st else (Flight.complete (marked st)).2
+  if isKey a j then marked true st
+  else if opens a j then (Flight.tagOf a j,Flight.fieldA a j,true)::marked false st
+  else (Flight.complete (marked false st)).2
 
 def segment (a : Row) (j : Nat) (st : Frames) : Row :=
-  comma st ++ (if opens a j then [91] else tokenAt a j ++ (Flight.complete (marked st)).1)
+  if isKey a j then comma true st ++ (Flight.quote (Flight.strOf a j) ++ [58])
+  else comma false st ++ (if opens a j then [opener (Flight.tagOf a j)]
+    else tokenAt a j ++ (Flight.complete (marked false st)).1)
 
 def nextHead (l : Layout) (m : Mem) (saved sp q i : Word) (u : Tail) (push : Bool) :=
   if push then again l m saved sp q i u else Flat.check l m saved sp q i u
 
-theorem openFacts (a : Row) (j : Nat) (node : ArrayNode a j ∨ Member a j)
-    (push : opens a j = true) : Flight.tagOf a j = 5 ∧ 0 < Flight.fieldA a j ∧ Flight.fieldA a j < 2^32 := by
-  have h := Bool.and_eq_true_iff.mp push
-  have k : Flight.tagOf a j = 5 := eq_of_beq h.1
-  refine ⟨k,of_decide_eq_true h.2,?_⟩
+theorem openFacts (a : Row) (j : Nat) (node : ValueNode a j)
+    (push : opens a j = true) : Container (Flight.tagOf a j) ∧ 0 < Flight.fieldA a j ∧ Flight.fieldA a j < 2^32 := by
   cases node with
-  | inl arr => refine arr.2
-  | inr val => refine False.elim (Bool.false_ne_true (Eq.trans (memberStep a j val).2.2.1.symm h.1))
+  | inl box => refine ⟨box.1,of_decide_eq_true (Bool.and_eq_true_iff.mp push).2,box.2⟩
+  | inr val =>
+    have tests := (memberStep a j val).2.2
+    simp only [opens,tests.1,tests.2,Bool.false_or,Bool.false_and] at push
+    cases push
 
-theorem markedLength (st : Frames) : (marked st).length = st.length := by
+theorem markedLength (key : Bool) (st : Frames) : (marked key st).length = st.length := by
   cases st with
   | nil => refine rfl
-  | cons x xs => refine rfl
+  | cons x xs =>
+    cases x with
+    | mk k pair =>
+      cases pair with
+      | mk r f => cases h : (key || k == Flight.tArray) <;> simp only [marked,h,Bool.false_eq_true,ite_false,ite_true,List.length_cons]
 
 theorem nestedStep (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
     (pre : Row) (st : Frames) (ok : Arena l a mx) (buf : Buffer l a m pos pre st)
-    (more : i.toNat < Flight.nodeCount a) (node : ArrayNode a i.toNat ∨ Member a i.toNat)
+    (more : i.toNat < Flight.nodeCount a) (node : WalkNode a i.toNat) (keys : KeyWidths a mx)
     (depthOk : opens a i.toNat = true → st.length < 64)
     (here : pos.toNat+1 ≤ l.1*65536) (fit : pos.toNat+6*mx+120 ≤ 2^32) :
     ∃ v f log o q u, Steps nestedCode f (again (atIndex l a i.toNat) m saved (level st) pos i t)
-      (nextHead (atIndex v a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (opens a i.toNat)) log ∧
+      (nextHead (atIndex v a (i.toNat+1)) o saved (level (advance a i.toNat st)) q (i+1) u (bypassCut a i.toNat)) log ∧
       Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ segment a i.toNat st) (advance a i.toNat st) ∧
       q.toNat+1 ≤ v.1*65536 := by
-  have ⟨v,_,_,b,p,d,enter,good,same,after,room⟩ := enterNode l a mx m saved pos i t pre st ok buf more node here fit
+  have ⟨v,_,_,b,p,d,enter,good,same,after,room⟩ := enterNode l a mx m saved pos i t pre st ok buf more node keys here fit
   have ⟨dom,_,_,gap,_⟩ := good
   have low := after.2.1.1
   have max := dom.2.1
   have pages := dom.1
-  cases push : opens a i.toNat with
-  | true =>
-    have ⟨kind,positive,limit⟩ := openFacts a _ node push
-    have small : (marked st).length < 64 := by simp only [markedLength]; refine depthOk push
-    have ⟨addr,_,hi⟩ := slotFacts (marked st) small
-    have rn : (field b i).toNat = Flight.fieldA a i.toNat := by
-      simp only [field,(nodeFacts v a mx b i good after.1 more).2.2.2,BitVec.toNat_ofNat,Nat.mod_eq_of_lt limit]
-    have nz : field b i ≠ 0 := by
-      refine fun h => ?_
-      have z : (field b i).toNat = 0 := congrArg BitVec.toNat h
-      omega
-    have path := pushAt rest unused (atIndex v a i.toNat) b saved (level (marked st)) p (i+1) (ptr i) (field b i) d
-      (by omega : (slot (level (marked st)+1)).toNat+6 ≤ v.1*65536) (by omega : p.toNat+1 ≤ v.1*65536) nz
-    have post := pushBuffer v a b p _ _ _ gap after small nz (by omega)
-    have idEq : prior a (i.toNat+1) = prior a i.toNat := by simp only [prior,countedText,kind]; refine rfl
-    have tagEq : byte (Flight.tagOf a i.toNat) = 5 := congrArg byte kind
-    have add : (p+1).toNat = p.toNat+1 := Nat.mod_eq_of_lt (by omega : p.toNat+1 < 2^32)
-    simp only [rn,List.append_assoc] at post
-    simp only [tagEq] at enter
-    simp only [nextHead,advance,segment,push,ite_true,levelCons,atIndex,idEq]
-    refine ⟨v,_,_,_,_,_,chain enter path,good,same,post,by omega⟩
-  | false =>
-    have ⟨_,_,o,q,u,path,span,high,keep⟩ := closedValue v a mx b saved p i d (marked st) good after.1 more node push
-      (by omega) room
-    have post := outputBuffer v a b o p q _ _ _ gap after keep span
-    have small := post.2.2.1
-    have start : Steps nestedCode 2 (atPC (world (atIndex v a (i.toNat+1)) o saved (level (marked st))) q (i+1) u 348)
-        (atPC (world (atIndex v a (i.toNat+1)) o saved (level (marked st))) q (i+1) u 350 closing) := by
-      refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
-    have ⟨_,_,out,z,w,closePath,result,space⟩ := unwindAll (atIndex v a (i.toNat+1)) a (marked st) dom gap
-      o saved q (i+1) u _ post (by omega : q.toNat+(marked st).length+1 ≤ v.1*65536)
-    simp only [List.append_assoc] at result
-    simp only [nextHead,advance,segment,push,Bool.false_eq_true,ite_false]
-    refine ⟨v,_,_,out,z,w,chain (chain enter path) (chain start closePath),good,same,result,space⟩
-
-
--- Forget only the output flag; array frames have no object keys.
-def shape (st : Frames) := st.map (fun x => (5,x.2.1,([] : List Row)))
-
-theorem shapeMarked (st : Frames) : shape (marked st) = shape st := by
-  cases st <;> refine rfl
-
-theorem shapeClose (st : Frames) (fuel : Nat) (enough : st.length < fuel) :
-    Flight.closeShape fuel (shape st) = some (shape (Flight.complete st).2,false) := by
-  refine List.rec (motive := fun xs => ∀ f, xs.length < f →
-    Flight.closeShape f (shape xs) = some (shape (Flight.complete xs).2,false)) ?_ ?_ st fuel enough
-  · refine fun f h => ?_
-    cases f with
-    | zero => refine False.elim (Nat.not_lt_zero _ h)
-    | succ n => refine rfl
-  · refine fun x xs ih f h => ?_
-    cases f with
-    | zero => refine False.elim (Nat.not_lt_zero _ h)
-    | succ n =>
-      cases x with
-      | mk k pair =>
-        cases pair with
-        | mk r fst =>
-          simp only [List.length_cons] at h
-          have eq : shape ((k,r,fst)::xs) = (5,r,[])::shape xs := rfl
-          cases Decidable.em (r ≤ 1) with
-          | inl last =>
-            simp only [eq,Flight.closeShape,Flight.complete,ite_eq_left last]
-            refine ih n (Nat.lt_of_succ_lt_succ h)
-          | inr more => simp only [eq,Flight.closeShape,Flight.complete,ite_eq_right more]; refine rfl
-
-theorem nodeTests (a : Row) (j : Nat) (node : ArrayNode a j ∨ Member a j) :
-    (Flight.tagOf a j == Flight.tKey) = false ∧ (Flight.tagOf a j == Flight.tObject) = false ∧
-    (Flight.scalar a j (prior a j)).2 = prior a (j+1) := by
   cases node with
-  | inl arr => simp only [Flight.scalar,prior,countedText,arr.1]; refine ⟨rfl,rfl,rfl⟩
-  | inr val =>
-    have h := memberStep a j val
-    refine ⟨h.2.1,h.2.2.2,h.1⟩
+  | inl key =>
+    have test : isKey a i.toNat = true := by simp only [isKey,key.1]; refine rfl
+    have idEq : prior a (i.toNat+1) = prior a i.toNat := by simp only [prior,countedText,key.1]; refine rfl
+    have tagEq : byte (Flight.tagOf a i.toNat) = 8 := congrArg byte key.1
+    simp only [test,tagEq] at enter
+    simp only [test] at after
+    simp only [tagEq,need,or_true,ite_true] at room
+    have ⟨_,_,o,q,u,path,post,space⟩ := emitKey (atIndex v a i.toNat) a mx b saved p i d _ _ good after more key room
+    simp only [List.append_assoc] at post
+    simp only [advance,segment,bypassCut,test,ite_true,Bool.true_or,nextHead,atIndex,idEq]
+    refine ⟨v,_,_,o,q,u,chain enter path,good,same,post,space⟩
+  | inr node =>
+    have test := valueNotKey a _ node
+    simp only [test] at enter after
+    simp only [advance,segment,bypassCut,test,Bool.false_eq_true,ite_false,Bool.false_or]
+    cases push : opens a i.toNat with
+    | true =>
+      have ⟨kind,positive,limit⟩ := openFacts a _ node push
+      have small : (marked false st).length < 64 := by simp only [markedLength]; refine depthOk push
+      have ⟨addr,_,hi⟩ := slotFacts (marked false st) small
+      have rn : (field b i).toNat = Flight.fieldA a i.toNat := by
+        simp only [field,(nodeFacts v a mx b i good after.1 more).2.2.2,BitVec.toNat_ofNat,Nat.mod_eq_of_lt limit]
+      have nz : field b i ≠ 0 := by
+        refine fun h => ?_
+        have z : (field b i).toNat = 0 := congrArg BitVec.toNat h
+        omega
+      have path := pushAt rest unused (atIndex v a i.toNat) b saved (level (marked false st)) p (i+1) (ptr i) (field b i) d _ kind
+        (by omega : (slot (level (marked false st)+1)).toNat+6 ≤ v.1*65536) (by omega : p.toNat+1 ≤ v.1*65536) nz
+      have post := pushBuffer v a b p _ _ _ _ kind gap after small nz (by omega)
+      have idEq : prior a (i.toNat+1) = prior a i.toNat := by
+        simp only [prior,countedText,(boxTests _ kind).2.2,Bool.false_and]; refine rfl
+      have add : (p+1).toNat = p.toNat+1 := Nat.mod_eq_of_lt (by omega : p.toNat+1 < 2^32)
+      simp only [rn,List.append_assoc] at post
+      simp only [nextHead,ite_true,levelCons,atIndex,idEq]
+      refine ⟨v,_,_,_,_,_,chain enter path,good,same,post,by omega⟩
+    | false =>
+      have ⟨_,_,o,q,u,path,span,high,keep⟩ := closedValue v a mx b saved p i d (marked false st) good after.1 more node push
+        (by omega) room
+      have post := outputBuffer v a b o p q _ _ _ gap after keep span
+      have small := post.2.2.1
+      have start : Steps nestedCode 2 (atPC (world (atIndex v a (i.toNat+1)) o saved (level (marked false st))) q (i+1) u 348)
+          (atPC (world (atIndex v a (i.toNat+1)) o saved (level (marked false st))) q (i+1) u 350 closing) := by
+        refine quiet _ _ _ _ ?_; refine fun f log => ?_; refine rfl
+      have ⟨_,_,out,z,w,closePath,result,space⟩ := unwindAll (atIndex v a (i.toNat+1)) a (marked false st) dom gap
+        o saved q (i+1) u _ post (by omega : q.toNat+(marked false st).length+1 ≤ v.1*65536)
+      simp only [List.append_assoc] at result
+      simp only [nextHead,Bool.false_eq_true,ite_false]
+      refine ⟨v,_,_,out,z,w,chain (chain enter path) (chain start closePath),good,same,result,space⟩
 
-def Shaped (a : Row) (j n : Nat) (st : Frames) := Flight.shapeGo a (n+1) j (shape st) false = true
+-- Keep shapeGo's actual stack, including the keys it checks at close.
+-- The runtime needs only the remaining counts to follow the same pops.
+abbrev Shapes := List (Nat × Nat × List Row)
+def counts {α : Type} (st : List (Nat × Nat × α)) := st.map (fun x => x.2.1)
 
-theorem shapeStep (a : Row) (j n : Nat) (st : Frames) (small : st.length ≤ 64)
-    (more : j < Flight.nodeCount a) (node : ArrayNode a j ∨ Member a j) (ok : Shaped a j (n+1) st) :
+theorem markedCounts (key : Bool) (st : Frames) : counts (marked key st) = counts st := by
+  cases st with
+  | nil => refine rfl
+  | cons x xs =>
+    cases x with
+    | mk k pair =>
+      cases pair with
+      | mk r f =>
+        cases h : (key || k == Flight.tArray) <;> simp only [marked,h,Bool.false_eq_true,ite_false,ite_true] <;> refine rfl
+
+theorem shapeClose (fuel : Nat) (st : Frames) (xs ys : Shapes) (ek : Bool)
+    (matchSt : counts xs = counts st) (ok : Flight.closeShape fuel xs = some (ys,ek)) :
+    counts ys = counts (Flight.complete st).2 := by
+  refine Nat.rec (motive := fun n => ∀ frames : Frames, ∀ shapes : Shapes, counts shapes = counts frames →
+    Flight.closeShape n shapes = some (ys,ek) → counts ys = counts (Flight.complete frames).2) ?_ ?_
+    fuel st xs matchSt ok
+  · refine fun _ _ _ bad => ?_; cases bad
+  · refine fun n ih frames shapes eq good => ?_
+    cases shapes with
+    | nil =>
+      cases frames with
+      | nil => cases good; refine rfl
+      | cons x tail => cases eq
+    | cons x tail =>
+      cases frames with
+      | nil => cases eq
+      | cons y restSt =>
+        cases x with
+        | mk k pair =>
+          cases pair with
+          | mk r keys =>
+            cases y with
+            | mk tagN p =>
+              cases p with
+              | mk leftN flagN =>
+                have ⟨same,parents⟩ := List.cons.inj eq
+                cases same
+                cases Decidable.em (r ≤ 1) with
+                | inl last =>
+                  simp only [Flight.closeShape,ite_eq_left last] at good
+                  simp only [Flight.complete,ite_eq_left last]
+                  cases h : (k == Flight.tObject && !(Flight.distinct keys && Flight.jsOrdered keys)) with
+                  | true => simp only [h,ite_true] at good; cases good
+                  | false =>
+                    simp only [h,Bool.false_eq_true,ite_false] at good
+                    refine ih restSt tail parents good
+                | inr more =>
+                  simp only [Flight.closeShape,ite_eq_right more] at good
+                  simp only [Flight.complete,ite_eq_right more]
+                  cases good
+                  refine congrArg (List.cons (r-1)) parents
+
+def Shaped (a : Row) (j n : Nat) (st : Frames) :=
+  ∃ xs : Shapes, ∃ ek, counts xs = counts st ∧ Flight.shapeGo a (n+1) j xs ek = true
+
+theorem shapeStep (a : Row) (j n : Nat) (st : Frames) (more : j < Flight.nodeCount a)
+    (ok : Shaped a j (n+1) st) :
     (opens a j = true → st.length < 64) ∧ Shaped a (j+1) n (advance a j st) := by
-  have tests := nodeTests a j node
+  have ⟨xs,ek,eq,valid⟩ := ok
   have no : ¬ j ≥ Flight.nodeCount a := Nat.not_le_of_lt more
-  have stepEq : ((Flight.tagOf a j == Flight.tArray || Flight.tagOf a j == Flight.tObject) &&
-      decide (Flight.fieldA a j > 0)) = opens a j := by simp only [tests.2.1,Bool.or_false]; refine rfl
-  simp only [Shaped,Flight.shapeGo,ite_eq_right no,tests.1,stepEq,Bool.false_eq_true,ite_false] at ok
-  cases early : (decide (j > 0) && (shape st).isEmpty) <;>
-    cases bad : (!Flight.nodeOk a j) <;>
-    simp only [early,bad,Bool.false_eq_true,ite_false,ite_true] at ok
-  cases h : opens a j with
+  have len := congrArg List.length eq
+  simp only [counts,List.length_map] at len
+  simp only [Flight.shapeGo,ite_eq_right no] at valid
+  cases early : (decide (j > 0) && xs.isEmpty) <;> cases bad : (!Flight.nodeOk a j) <;>
+    simp only [early,bad,Bool.false_eq_true,ite_false,ite_true] at valid
+  cases ek with
   | true =>
-    have k := (openFacts a j node h).1
-    have len : (shape st).length = st.length := List.length_map _
-    simp only [h,ite_true,tests.2.1,len,Flight.maxDepth] at ok
-    cases Decidable.em (st.length ≥ 64) with
-    | inl full => simp only [ite_eq_left full] at ok; cases ok
-    | inr free =>
-      simp only [ite_eq_right free,k] at ok
-      have eq : shape (advance a j st) = (5,Flight.fieldA a j,[])::shape st := by
-        have consEq : shape ((5,Flight.fieldA a j,true)::marked st) = (5,Flight.fieldA a j,[])::shape (marked st) := rfl
-        simp only [advance,h,ite_true,consEq,shapeMarked]
-      simp only [Shaped,eq]
-      refine ⟨?_,ok⟩; refine fun _ => ?_; omega
+    simp only [ite_true] at valid
+    cases key : (Flight.tagOf a j == Flight.tKey) with
+    | false => simp only [bne,key,Bool.not_false,ite_true] at valid; cases valid
+    | true =>
+      have tagEq : Flight.tagOf a j = 8 := eq_of_beq key
+      have notOpen : opens a j = false := by simp only [opens,tagEq]; refine rfl
+      simp only [advance,isKey,key,notOpen,ite_true]
+      cases xs with
+      | nil => simp only [bne,key,Bool.not_true,Bool.false_eq_true,ite_false] at valid
+      | cons x tail =>
+        cases x with
+        | mk k p =>
+          cases p with
+          | mk r ks =>
+            simp only [bne,key,Bool.not_true,Bool.false_eq_true,ite_false] at valid
+            refine ⟨?_,⟨(k,r,ks ++ [Flight.strOf a j])::tail,false,?_,valid⟩⟩
+            · refine fun impossible => ?_; cases impossible
+            · simp only [markedCounts]; refine eq
   | false =>
-    have closeEq := shapeClose (marked st) (Flight.maxDepth+1) (by simp only [markedLength,Flight.maxDepth]; omega)
-    simp only [shapeMarked] at closeEq
-    simp only [h,Bool.false_eq_true,ite_false,closeEq] at ok
-    simp only [advance,h,Bool.false_eq_true,ite_false]
-    refine ⟨?_,ok⟩; refine fun impossible => ?_; cases impossible
+    cases key : (Flight.tagOf a j == Flight.tKey) with
+    | true => simp only [key,Bool.false_eq_true,ite_false,ite_true] at valid
+    | false =>
+      simp only [key,Bool.false_eq_true,ite_false] at valid
+      simp only [advance,isKey,key,Bool.false_eq_true,ite_false]
+      cases push : opens a j with
+      | true =>
+        simp only [opens] at push
+        simp only [push,ite_true,len,Flight.maxDepth] at valid
+        cases Decidable.em (st.length ≥ 64) with
+        | inl full => simp only [ite_eq_left full] at valid; cases valid
+        | inr free =>
+          simp only [ite_eq_right free] at valid
+          simp only [ite_true]
+          refine ⟨?_,⟨(Flight.tagOf a j,Flight.fieldA a j,[])::xs,_,?_,valid⟩⟩
+          · refine fun _ => ?_; refine Nat.lt_of_not_ge free
+          · refine congrArg (List.cons (Flight.fieldA a j)) (Eq.trans eq (markedCounts false st).symm)
+      | false =>
+        simp only [opens] at push
+        simp only [push,Bool.false_eq_true,ite_false] at valid
+        simp only [Bool.false_eq_true,ite_false]
+        cases h : Flight.closeShape (Flight.maxDepth+1) xs with
+        | none => simp only [h] at valid; cases valid
+        | some pair =>
+          cases pair with
+          | mk ys nextKey =>
+            simp only [h] at valid
+            refine ⟨?_,⟨ys,nextKey,shapeClose _ _ _ _ _ (Eq.trans eq (markedCounts false st).symm) h,valid⟩⟩
+            refine fun impossible => ?_; cases impossible
+
+theorem scalarId (a : Row) (j : Nat) (val : ValueNode a j) :
+    (Flight.scalar a j (prior a j)).2 = prior a (j+1) := by
+  cases val with
+  | inl box =>
+    cases box.1 with
+    | inl arr => simp only [Flight.scalar,prior,countedText,arr]; refine rfl
+    | inr obj => simp only [Flight.scalar,prior,countedText,obj]; refine rfl
+  | inr member => refine (memberStep a j member).1
 
 def remaining (a : Row) (j n : Nat) (st : Frames) := Flight.modelGo a n j st (prior a j)
 
-theorem segmentLaw (a : Row) (j n : Nat) (st : Frames) (m : Mem) (live : Live m st)
-    (more : j < Flight.nodeCount a) (node : ArrayNode a j ∨ Member a j) :
-    remaining a j (n+1) st = segment a j st ++ remaining a (j+1) n (advance a j st) := by
-  have tests := nodeTests a j node
-  have no : ¬ j ≥ Flight.nodeCount a := Nat.not_le_of_lt more
-  have stepEq : ((Flight.tagOf a j == Flight.tArray || Flight.tagOf a j == Flight.tObject) &&
-      decide (Flight.fieldA a j > 0)) = opens a j := by simp only [tests.2.1,Bool.or_false]; refine rfl
-  have result : ∀ xs : Frames, Live m xs → remaining a j (n+1) xs =
-      segment a j xs ++ remaining a (j+1) n (advance a j xs) := by
-    refine fun xs h => ?_
+theorem modelSeparator (a : Row) (j : Nat) : ∀ xs : Frames, (match xs with
+      | (k,r,f)::tail =>
+        (if (Flight.tagOf a j == Flight.tKey || k == Flight.tArray) then
+          ((if f then [] else [44] : Row),(k,r,false)::tail) else ([],xs))
+      | [] => ([],[])) = (comma (isKey a j) xs,marked (isKey a j) xs) := by
+    refine fun xs => ?_
     cases xs with
-    | nil =>
-      simp only [remaining,Flight.modelGo,ite_eq_right no,stepEq,tests.1,Bool.false_eq_true,ite_false,
-        advance,segment,tokenAt,tests.2.2,List.append_assoc,comma,marked]
-      cases push : opens a j with
-      | false => simp only [Bool.false_eq_true,ite_false,List.append_assoc]
-      | true =>
-        have kind := (openFacts a j node push).1
-        have idEq : prior a (j+1) = prior a j := by simp only [prior,countedText,kind]; refine rfl
-        simp only [kind,idEq]; refine rfl
+    | nil => refine rfl
     | cons x tail =>
       cases x with
-      | mk k pair =>
-        cases pair with
-        | mk r fst =>
-          have kind := h.1
-          cases kind
-          have yes : (false || (5 : Nat) == Flight.tArray) = true := rfl
-          simp only [remaining,Flight.modelGo,ite_eq_right no,stepEq,tests.1,Bool.false_eq_true,ite_false,
-            advance,segment,tokenAt,tests.2.2,List.append_assoc,comma,marked,yes,ite_true]
-          cases push : opens a j with
-          | false => simp only [Bool.false_eq_true,ite_false,List.append_assoc]; refine rfl
-          | true =>
-            have arr := (openFacts a j node push).1
-            have idEq : prior a (j+1) = prior a j := by simp only [prior,countedText,arr]; refine rfl
-            simp only [arr,idEq]; refine rfl
-  refine result st live
+      | mk k p =>
+        cases p with
+        | mk r f =>
+          cases test : (Flight.tagOf a j == Flight.tKey || k == Flight.tArray) <;>
+            simp only [comma,marked,isKey,test,ite_true,Bool.false_eq_true,ite_false] <;> refine rfl
 
-def Nodes (a : Row) := ∀ j, j < Flight.nodeCount a → ArrayNode a j ∨ Member a j
+theorem segmentLaw (a : Row) (j n : Nat) (st : Frames) (more : j < Flight.nodeCount a) (node : WalkNode a j) :
+    remaining a j (n+1) st = segment a j st ++ remaining a (j+1) n (advance a j st) := by
+  have no : ¬ j ≥ Flight.nodeCount a := Nat.not_le_of_lt more
+  simp only [remaining,Flight.modelGo,ite_eq_right no]
+  refine Eq.trans (congrArg (fun z : Row × Frames =>
+    if isKey a j then z.1 ++ Flight.quote (Flight.strOf a j) ++ [58] ++ Flight.modelGo a n (j+1) z.2 (prior a j)
+    else if opens a j then z.1 ++ [opener (Flight.tagOf a j)] ++
+      Flight.modelGo a n (j+1) ((Flight.tagOf a j,Flight.fieldA a j,true)::z.2) (prior a j)
+    else z.1 ++ (Flight.scalar a j (prior a j)).1 ++ (Flight.complete z.2).1 ++
+      Flight.modelGo a n (j+1) (Flight.complete z.2).2 (Flight.scalar a j (prior a j)).2)
+      (modelSeparator a j st)) ?_
+  cases node with
+  | inl key =>
+    have yes : isKey a j = true := by simp only [isKey,key.1]; refine rfl
+    have idEq : prior a (j+1) = prior a j := by simp only [prior,countedText,key.1]; refine rfl
+    simp only [segment,advance,yes,idEq,ite_true,List.append_assoc]
+  | inr val =>
+    have test := valueNotKey a j val
+    simp only [segment,advance,test,Bool.false_eq_true,ite_false,tokenAt,scalarId a j val]
+    cases push : opens a j with
+    | false => simp only [Bool.false_eq_true,ite_false,List.append_assoc]
+    | true =>
+      have box := (openFacts a _ val push).1
+      have idEq : prior a (j+1) = prior a j := by
+        simp only [prior,countedText,(boxTests _ box).2.2,Bool.false_and]; refine rfl
+      simp only [ite_true,idEq,List.append_assoc]
+
+def Nodes (a : Row) := ∀ j, j < Flight.nodeCount a → WalkNode a j
 
 def Walk (l : Layout) (a : Row) (mx n : Nat) :=
   ∀ (m : Mem) (saved pos i : Word) (t : Tail) (pre : Row) (st : Frames),
@@ -730,13 +983,20 @@ theorem resumeWalk (l : Layout) (a : Row) (mx n : Nat) (m : Mem) (saved q i : Wo
       simp only [encoder,Resume.binding]
       refine collectCut rest unused v m saved (level st) q i u s pre bs acc link tail
 
-theorem walkAll (l : Layout) (a : Row) (mx n : Nat) (nodes : Nodes a) (ok : Arena l a mx) : Walk l a mx n := by
+theorem walkAll (l : Layout) (a : Row) (mx n : Nat) (nodes : Nodes a) (keys : KeyWidths a mx) (ok : Arena l a mx) : Walk l a mx n := by
   refine Nat.rec (motive := fun k => ∀ v, Arena v a mx → Walk v a mx k) ?_ ?_ n l ok
   · refine fun v good m saved pos i t pre st count valid buf here fit => ?_
     have endAt : i.toNat ≥ Flight.nodeCount a := Nat.le_of_eq count.symm
-    simp only [Shaped,Flight.shapeGo,ite_eq_left endAt] at valid
+    have ⟨xs,ek,eq,done⟩ := valid
+    simp only [Flight.shapeGo,ite_eq_left endAt] at done
+    have empty := (Bool.and_eq_true_iff.mp done).1
+    have nil : xs = [] := by
+      cases xs with
+      | nil => refine rfl
+      | cons x ys => cases empty
+    cases nil
     cases st with
-    | cons x xs => have bad := (Bool.and_eq_true_iff.mp valid).1; cases bad
+    | cons x xs => cases eq
     | nil =>
       have low := buf.2.1.1
       have eq : i = total v := BitVec.eq_of_toNat_eq (Eq.trans count good.2.1)
@@ -749,20 +1009,19 @@ theorem walkAll (l : Layout) (a : Row) (mx n : Nat) (nodes : Nodes a) (ok : Aren
     have more : i.toNat < Flight.nodeCount a := by omega
     have node := nodes _ more
     have inc := (nodeFacts w a mx m i good buf.1 more).2.1
-    have ⟨depthOk,validNext⟩ := shapeStep a _ k st buf.2.2.1 more node valid
-    have law := segmentLaw a _ k st m buf.2.2.2 more node
-    have ⟨v,_,_,o,q,u,path,arena,same,after,space⟩ := nestedStep w a mx m saved pos i t pre st good buf more node
+    have ⟨depthOk,validNext⟩ := shapeStep a _ k st more valid
+    have law := segmentLaw a _ k st more node
+    have ⟨v,_,_,o,q,u,path,arena,same,after,space⟩ := nestedStep w a mx m saved pos i t pre st good buf more node keys
       depthOk here (by omega)
     have before := buf.2.1.1
     have post := after.2.1.1
     simp only [law,List.length_append] at fit
     simp only [same,List.length_append] at post
-    have tail := resumeWalk v a mx k o saved q (i+1) u _ _ (opens a i.toNat) arena (ih v arena)
+    have tail := resumeWalk v a mx k o saved q (i+1) u _ _ (bypassCut a i.toNat) arena (ih v arena)
       (by omega) (by simp only [inc]; refine validNext) after space (by simp only [inc]; omega)
     simp only [inc,List.append_assoc,Pending,Streams,same,encoder,Resume.binding] at tail
     simp only [law,List.append_assoc,encoder,Resume.binding]
     refine precede path tail
-
 
 -- The exported domain uses the package's shapeGo (via WellFormed),
 -- not an assumed trace, a host stack or a supplied sequence of pops.
@@ -773,7 +1032,7 @@ theorem nestedLaw (a : Row) : Flight.encode a = rowsFrom a 0 (Flight.nodeCount a
   have rows : Flight.textRows a = rowsFrom a 0 (Flight.nodeCount a) := rowsLaw a 0 _ (Nat.zero_add _)
   simp only [Flight.encode,rows,nestedRow,List.append_assoc]; refine rfl
 
-theorem nestedModel (l : Layout) (a : Row) (mx : Nat) (nodes : Nodes a) (ok : Flight.WellFormed a)
+theorem nestedModel (l : Layout) (a : Row) (mx : Nat) (nodes : Nodes a) (keys : KeyWidths a mx) (ok : Flight.WellFormed a)
     (arena : Arena l a mx) (reset : modelId l = 0) : AfterScan l a (nestedSpace a mx) (nestedRow a) := by
   refine fun mem saved pos t pre data acc fit =>
     let m := writeBytes mem pos.toNat 2 14896
@@ -791,29 +1050,34 @@ theorem nestedModel (l : Layout) (a : Row) (mx : Nat) (nodes : Nodes a) (ok : Fl
       have ⟨_,prefixPath⟩ := switchModel l mem saved (byte (prior a (Flight.nodeCount a))) pos t dom reset (by omega)
       have ⟨vd,space,_⟩ := resizeBounds l (pos.toNat+18) dom (by omega)
       have grown : Arena v a mx := ⟨vd,arena.2⟩
-      have valid : Shaped a 0 (Flight.nodeCount a) [] := (Bool.and_eq_true_iff.mp ok).2
+      have valid : Shaped a 0 (Flight.nodeCount a) [] := ⟨[],false,rfl,(Bool.and_eq_true_iff.mp ok).2⟩
       have z : (0 : Word).toNat = 0 := rfl
       have start : atIndex v a 0 = v := by
         have eq : byte (prior a 0) = modelId v := reset.symm
         simp only [atIndex,eq,counted]; refine rfl
-      have body := walkAll v a mx (Flight.nodeCount a) nodes grown m saved p 0 t _ [] (Nat.zero_add _) valid post
+      have body := walkAll v a mx (Flight.nodeCount a) nodes keys grown m saved p 0 t _ [] (Nat.zero_add _) valid post
         (by omega : p.toNat+1 ≤ (resizeTo l (pos.toNat+18)).1*65536) (by simp only [z]; omega)
       simp only [z,start,List.append_assoc] at body
       simp only [nestedRow]
       refine precede prefixPath body
 
-theorem nestedNext (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (nodes : Nodes a) (ok : Flight.WellFormed a)
+theorem nestedNext (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (nodes : Nodes a) (keys : KeyWidths a mx) (ok : Flight.WellFormed a)
     (arena : Arena l a mx) (reset : modelId l = 0) (data : DataAt mem a)
     (budget : (base l).toNat+(Flight.encode a).length+6*mx+120 ≤ 2^32) (here : (base l).toNat ≤ l.1*65536) :
     Streams encoder l (call encoder (Resume.returned (passZero l mem) 0)) (Flight.encode a) := by
   have valid : ValidSlices a := by
     refine fun j more str => ?_
     cases nodes j more with
-    | inl arr => refine False.elim ((by decide : (5 : Nat) ≠ 4) (Eq.trans arr.1.symm str))
-    | inr val => refine memberSlices a j 1 ⟨val,True.intro⟩ j (Nat.le_refl _) (Nat.lt_succ_self _) str
+    | inl key => refine False.elim ((by decide : (8 : Nat) ≠ 4) (Eq.trans key.1.symm str))
+    | inr val =>
+      cases val with
+      | inl box =>
+        have h := (boxTests _ box.1).2.2
+        simp only [str] at h; cases h
+      | inr member => refine memberSlices a j 1 ⟨member,True.intro⟩ j (Nat.le_refl _) (Nat.lt_succ_self _) str
   have tail : ∀ v, Arena v a mx → modelId v = modelId l → AfterScan v a (nestedSpace a mx) (nestedRow a) := by
     refine fun v good eq => ?_
-    refine nestedModel v a mx nodes ok good (Eq.trans eq reset)
+    refine nestedModel v a mx nodes keys ok good (Eq.trans eq reset)
   have room : 6*mx+120 ≤ nestedSpace a mx := by simp only [nestedSpace]; omega
   have blank : Flat.Acc l mem (base l) [] := by
     refine ⟨rfl,fun j h => ?_⟩; refine False.elim (Nat.not_lt_zero j h)
@@ -829,7 +1093,7 @@ theorem nestedNext (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (nodes : Nodes 
   refine earlier 9 enter (path [])
 
 theorem nestedStream (mem : Mem) (arg : Word) (a : Row) (mx n : Nat) (ok : Flight.WellFormed a)
-    (nodes : Nodes a) (count : Flight.nodeCount a = n+1) (small : n+1 < 2^27)
+    (nodes : Nodes a) (keys : KeyWidths a mx) (count : Flight.nodeCount a = n+1) (small : n+1 < 2^27)
     (fit : alignedBase a+65552 ≤ 2^32)
     (width : ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx)
     (budget : alignedBase a+(Flight.encode a).length+6*mx+120 ≤ 2^32) (tab : tables mem) :
@@ -854,7 +1118,7 @@ theorem nestedStream (mem : Mem) (arg : Word) (a : Row) (mx n : Nat) (ok : Fligh
   have data : DataAt (writeArena mem a) a := ⟨upload,table,literalTable _ table⟩
   refine ⟨prepareArray rest unused mem _ (by omega) (by omega),
     startHeap _ arg a _ (eq_of_beq magic) count size (by omega) (by omega) small upload,
-    nestedNext _ a mx _ nodes ok arena rfl data (by simp only [addr]; refine budget) ?_⟩
+    nestedNext _ a mx _ nodes keys ok arena rfl data (by simp only [addr]; refine budget) ?_⟩
   have lower := (rounded _ fit).1
   have pages : (heapLayout a arg (n+1)).1 = pageCount (alignedBase a+65552) := by
     simp only [← addr]; refine rfl
