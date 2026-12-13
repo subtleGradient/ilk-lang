@@ -16,7 +16,7 @@ def _call(fn, *args):
         raise RuntimeError(f"{fn.__name__} failed: {rc}")
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def _ptx(order):
     try:
         rtc = C.CDLL("libnvrtc.so.12")
@@ -54,7 +54,7 @@ def _advance(cu, out, dct, dx, steps, stride, order):
     _call(cu.cuMemcpyHtoD_v2, base, host, size)
     spatial = C.c_void_p(base.value + out.nbytes//2)
     grid = [C.c_int(n) for n in out.shape[1:]]
-    width = C.c_double((12 if order == 4 else 2)*dx)
+    width = C.c_double({2: 2, 4: 12, 6: 60}[order]*dx)
     half, full = C.c_double(.5*dct), C.c_double(-dct)
 
     def args(src, dst, scale):
@@ -82,15 +82,15 @@ def evolve(skew, dct, dx, steps, *, order=2):
 def samples(skew, dct, dx, steps, *, stride, order=2):
     """Download independent snapshots after each stride and the final step.
 
-    Spatial order 2 or 4; both use second-order symmetric time splitting.
+    Spatial order 2, 4 or 6; all use second-order symmetric time splitting.
     Zero steps returns a single copy. Consume or close on the calling thread
     so the generator's private context is destroyed on that same thread.
     """
     steps = index(steps)
     stride = index(stride)
     order = index(order)
-    if order not in (2, 4):
-        raise ValueError("spatial order must be 2 or 4")
+    if order not in (2, 4, 6):
+        raise ValueError("spatial order must be 2, 4 or 6")
     if stride < 1:
         raise ValueError("stride must be positive")
     if steps < 0:
@@ -102,11 +102,14 @@ def samples(skew, dct, dx, steps, *, stride, order=2):
         raise ValueError(f"expected six finite float64 planes with each axis >= {order+1}")
     if not (np.isfinite(dx) and dx > 0 and np.isfinite(dct)):
         raise ValueError("expected positive finite spacing and finite time step")
-    if order == 4:
-        from amt_skew_order4 import CFL
-        stable = abs(dct) < CFL*dx
-    else:
+    if order == 2:
         stable = abs(dct)*np.sqrt(3) < 2*dx
+    else:
+        if order == 4:
+            from amt_skew_order4 import CFL
+        else:
+            from amt_skew_order6 import CFL
+        stable = abs(dct) < CFL*dx
     if not stable:
         raise ValueError("outside the periodic centered curl stability interval")
     out = skew.copy(order="C")

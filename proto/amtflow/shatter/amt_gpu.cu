@@ -5,12 +5,19 @@ __device__ inline double diff(const double *v, int i, int x, int size,
     int p = i + stride - (x == size-1 ? span : 0);
     int m = i - stride + (x == 0 ? span : 0);
     double near_diff = v[p] - v[m];
-#if SPATIAL_ORDER == 4
+#if SPATIAL_ORDER == 2
+    return near_diff/width;
+#else
     int pp = i + 2*stride - (x >= size-2 ? span : 0);
     int mm = i - 2*stride + (x < 2 ? span : 0);
-    return (8*near_diff - (v[pp] - v[mm]))/width;
+    double second = v[pp] - v[mm];
+#if SPATIAL_ORDER == 4
+    return (8*near_diff - second)/width;
 #else
-    return near_diff/width;
+    int ppp = i + 3*stride - (x >= size-3 ? span : 0);
+    int mmm = i - 3*stride + (x < 3 ? span : 0);
+    return (45*near_diff - 9*second + (v[ppp] - v[mmm]))/width;
+#endif
 #endif
 }
 
