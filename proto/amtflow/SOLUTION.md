@@ -1081,6 +1081,11 @@ known exterior phase.
 confirms the reconstruction. [Single-clock derivative
 shift](AMT-NULL-DERIVATIVE.md) tests whether a local
 skew readout actually supplies an independent light pulse.
+[Shift review](AMT-NULL-DERIVATIVE-REVIEW.md) confirms
+the equivalence and the unshifted cone failure.
+[Cold residual](AMT-NULL-DERIVATIVE-RESIDUAL.md) forces
+completion of the Maxwell square in the tested sector:
+one sign gives immediate tails, the other singular growth.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

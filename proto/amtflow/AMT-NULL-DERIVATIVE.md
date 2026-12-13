@@ -102,7 +102,7 @@ slice. Use a spherical shell away from the origin,
 radius r, `φ(0,r)=ε ψ(r)` for smooth compact shell
 profile ψ, `h=εψ′`, `s=φ_t(0,r)`. Set F̃ zero.
 The exact exceptional clock equation determines
-`φ_tt=B(r,s,h,h′)` by
+`φ_tt=B(r,s,h,h′,s′)` by
 
     ∂t [s m(Y)] = r⁻² ∂r [r² h m(Y)],
     m(Y)=(3−2Y)^(−1/2),    Y=s²−h².

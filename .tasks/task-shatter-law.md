@@ -1214,6 +1214,14 @@ test derivative mixing against a field redefinition.
 checks the inverse. [AT215](../proto/amtflow/AMT-NULL-DERIVATIVE.md)
 tests a completed shift. Classify the incomplete
 quadratic mixing and its constrained cold propagation.
+
+[AT216](../proto/amtflow/AMT-NULL-DERIVATIVE-RESIDUAL.md)
+tests the cold residual. Check whether independent
+shifts of the nonlinear and Maxwell terms can differ
+on a loaded longitudinal background.
+[AT215 review](../proto/amtflow/AMT-NULL-DERIVATIVE-REVIEW.md)
+confirms the readout failure; the acceleration argument
+list now explicitly includes the rate gradient.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 
