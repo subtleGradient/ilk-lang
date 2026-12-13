@@ -8,6 +8,8 @@ discrepancies first as a missed definition or regime in our reading.
 Each agent and subagent must [restate the relevant argument](../../AGENTS.md#restate-binyamins-argument-before-building-on-it)
 in its own words at the start of each task. Check the original before
 relying on the reading companions or any earlier result.
+Every delegation requires [task-specific LaTeX or Lean citations](../../AGENTS.md#concrete-sources-required-for-every-subagent)
+before dispatch and in the returned work.
 
 Before proposing or running any physics, apply [relativistic admission](../../.tasks/task-shatter-relativity.md). Start with the [source distinctions](RELATIVITY.md). No incompressible bulk default, instantaneous pressure projection as physical evolution, or passive tensor diagnostic presented as feedback. Map each required source effect to its evolution term, conserved exchange and falsifier; mark gaps before launch. Stop incompatible work. The old unattended campaign remains retired.
 

@@ -37,11 +37,31 @@ on what he means; our summaries, models and prior verdicts are not.
    open; do not fill them with our own mechanism.
 
 Put the restatement first in the task’s evidence or opening update, before
-dependent work. Repeat when the premise changes. When delegating, include
-this rule and source pointers; each worker must produce its own account.
-The parent checks it against the original before using the result. Correct
+dependent work. Repeat when the premise changes. Correct
 drift at the premise and revisit dependent work. This rule survives the
 source hold; satisfying it neither lifts the hold nor verifies a physical claim.
+
+### Concrete sources required for every subagent
+
+Before delegating any Binyamin-related task, including a follow-up or
+nested assignment, give the subagent this rule and at least one directly
+relevant reference to Binyamin’s own LaTeX or Lean, or both:
+
+- **LaTeX:** link the `.tex` file at the exact line range and identify the
+  passage or equation, e.g. [Lecture 5, compression and wake shedding](repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L571-L576).
+- **Lean:** link the `.lean` file at the declaration, name it, and identify
+  the version or module. Read its hypotheses as well as its conclusion.
+
+Say which premise each reference supports. A document title, directory,
+PDF, reading companion or parent summary alone does not qualify. If no
+relevant passage is in hand, locate one before delegating.
+
+The subagent must read the cited sources, cite them in its opening
+restatement and link each substantive attribution in its result to the
+supporting passage or declaration. If the references do not support the
+assigned premise, report the mismatch and pause dependent work. The
+parent must check the citations against the originals before using the
+result. Return unsupported work for a fresh reading.
 
 For project history consult the [project story](proto/amtflow/STORY.md), [living solution](proto/amtflow/SOLUTION.md) and [task graph](.tasks/task-shatter.md). Keep the story current when the objective, assumptions or direction change. Update the living solution when evidence changes what we can claim; link the detailed record.
 

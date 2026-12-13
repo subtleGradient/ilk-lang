@@ -9,6 +9,8 @@ Every Binyamin-related work order begins with the agent’s own
 [source restatement](../AGENTS.md#restate-binyamins-argument-before-building-on-it).
 Require it separately from each subagent. If the explanation cannot be
 checked against the original, only the reading question is ready.
+Apply the [concrete source requirement](../AGENTS.md#concrete-sources-required-for-every-subagent)
+to both the assignment and the subagent’s response.
 
 Tom, 2026-12-12: for **every physical claim** require explicit relativistic treatment or a derived controlled limit with a quantitative error bound for the observable. Stop incompatible runs and reblock claims; `stale` orders cannot be resumed. [Continuum admission](task-shatter-relativity.md) and [nuclear assessment](task-nuclear-relativity.md) apply across task families, including replay, comparisons and reports. Historical `done` records establish only their stated scope. Source audits, mathematical falsifiers, nonphysical tools and synthetic controls do not authorize a physical claim.
 
