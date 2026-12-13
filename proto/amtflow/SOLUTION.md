@@ -374,6 +374,10 @@ post-force signal. [A profile-space test](AMT-DIRECTION-GENERIC.md)
 finds that the leading outgoing response and a failure of the
 material velocity sum occur together on an open dense set of
 smooth potential drives in the stated cylinder.
+[Emission review](AMT-DIRECTION-EMISSION-REVIEW.md) confirms the
+outgoing wave. [Crossing two emitted waves](AMT-DIRECTION-CROSSING.md)
+can give either sign of the invariant electric–magnetic product.
+The orthogonal determinant calculation does not cover these events.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
