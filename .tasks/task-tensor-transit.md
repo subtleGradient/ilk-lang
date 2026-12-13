@@ -1,7 +1,7 @@
 ---
 id: task-tensor-transit
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-spatial"]
 ---
 
@@ -23,3 +23,5 @@ Outputs in [reports](../proto/amtflow/report/cm-front3/) and [shatter](../proto/
 The [D4 kernel](../proto/amtflow/report/cm-front3/GPU-ORDER4.md) `fb77e53`, [D6 reference](../proto/amtflow/report/cm-front3/ORDER6.md) `92feb0f` and [D6 kernel](../proto/amtflow/report/cm-front3/GPU-ORDER6.md) `80e50a4` passed their separate tests. [Split powers](../proto/amtflow/report/cm-front3/PEAK-SPLIT.md) `4d2860c` predicted marked concentrations of 3.145994650 and 3.147993081. [Resident runs](../proto/amtflow/report/cm-front3/PEAK-GPU.md) `4134fff` and `daac80f` reproduced both and passed the frozen gates. [Independent peak selection](../proto/amtflow/report/cm-front3/PEAK-RESERVE.md) `1e36d85` found three distinct events across the 61 saves, each at the same step and site in both split predictions and the Fourier limit.
 
 `cm-peak-parity` (tosh GPU): compare signed resident fields directly with split powers on every common node and save, rather than inferring parity from similar scores. Require relative L2 < 1e−12 and maximum absolute discrepancy divided by the reference frame's largest absolute entry < 1e−11. The [fresh-start test](task-tensor-holdout.md) has separate acceptance criteria.
+
+**Verified `e7c64bb2`.** [All 122 comparisons](../proto/amtflow/report/cm-front3/PEAK-PARITY.md#results) passed. Largest relative L2 was `6.005e−15`; largest normalized entry difference was `7.572e−15`. The [timings and state sizes](../proto/amtflow/ACCELERATOR.md#which-gpu-grid-for-the-transverse-control) favor 96³ on this workload.

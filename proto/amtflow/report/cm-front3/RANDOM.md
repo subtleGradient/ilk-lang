@@ -76,4 +76,4 @@ b39747de743891b22fe38191493425dede3fd1bd05acbf8e09581854119d0009  amt-random.htm
 7b0c3075c2b6f98e5f4c080ef0661fd6223696c684a8367ac79c4684f256dc11  random02/41-transverse.amt
 ```
 
-Only the viewer pages are served. [Next question: minimum slip cost without the symmetric frame](../../../../.tasks/task-tensor-reserve.md).
+Only the viewer pages are served. Compare [minimum slip cost in the original recordings](RESERVE.md) and [how the maxima moved after spatial refinement](PEAK-RESERVE.md).

@@ -4,7 +4,22 @@
 
 **What blocks the first coupled step?** The [linear calculation](sources/TENSOR-SYMBOL.md) and [120 loaded checks](report/cm-front3/SYMBOL.md) leave two propagating skew polarizations. Total conservation still allows offsetting changes in the spatial mean at loaded rest. At cold rest, the [quadratic pressure cost](sources/TENSOR-SECOND-VARIATION.md) tests where the linear argument ends. Check a proposed response against [covariant stress](sources/TENSOR-MIXED-ORDER.md) and distinguish [spatial from spacetime compatibility](sources/TENSOR-OPERATOR-BRIDGE.md).
 
-**[Numerical control](report/cm-front3/PEAK-SPACE.md).** At `ct=33.6`, seed 41’s marked site gave 7.126× on the original stencil and 3.152× in the chosen Fourier limit. The [independent check](shatter/amt_peak_oracle.py) reproduced 3.152× and gave 3.175× after transverse projection. These scores establish no trajectory or [pressure response](SOLUTION.md).
+**Stop at the first unsupported sample.** In the [free overlap control](report/cm-front3/FREE-OVERLAP.md), the last passing slip margin was at step 3. At step 4, site 8, the margin was −½ despite exact divergence and closure. Keep that failure as a regression test. The [full-frame diagnostic](report/cm-front3/FRAME-CHARGE.md) needs ten coordinates and a resolved frame. A [skew-only floor](sources/TENSOR-RESERVE.md) cannot certify an intact state. Check any proposed continuation against [both crossing polarizations](sources/TENSOR-CURVATURE-CROSS.md) and the [transient compression test](../../.tasks/task-tensor-transport.md).
+
+### Which GPU grid for the transverse control?
+
+The [exact-time budget](report/cm-front3/PEAK-BUDGET.md) first passed at D2 816³, D4 144³ and D6 96³ among integer refinements of 48. The [resident trials](report/cm-front3/PEAK-GPU.md) used the same seed-41 start, period 48 and 960 steps of Δct=.05. Errors compare all six entries on the 48³ common nodes at 61 saves and concentration at `(42,20,37)`, `ct=33.6`, against one Fourier extension.
+
+| GTX 1080 | Worst relative L2 | Marked site error | Device state | GPU stream | Total with scoring |
+|---|---:|---:|---:|---:|---:|
+| D4 144³ | 0.496485% | 0.199238% | 136.69 MiB | 7.087 s | 12.361 s |
+| D6 96³ | 0.248493% | 0.135841% | 40.50 MiB | 2.639 s | 7.812 s |
+
+Both grids passed the [direct signed comparison](report/cm-front3/PEAK-PARITY.md) against split powers at all 61 times. The smaller D6 grid streamed the transit about 2.69× faster in these single trials. At [equal 96³ resolution](report/cm-front3/GPU-ORDER6.md), D6 was slower per cell and slightly less accurate on two smooth modes at fixed time step. Keep the [separate space and time scores](report/cm-front3/PEAK-SPLIT.md): endpoint errors partly cancel.
+
+[Phone replay](https://tosh.tailb4944b.ts.net/amtflow/amt-peak-space.html) · [Spatial audit](report/cm-front3/PEAK-SPACE.md). The original split recording reached 7.127× versus 3.152× in the Fourier limit at the marked event. The [brightest and highest slip-floor samples](report/cm-front3/PEAK-RESERVE.md) differ. Neither identifies a projectile.
+
+### Starting conditions
 
 **State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control. At rest the [shear-free dynamic density](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435) vanishes, so the [momentum balance](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L504-L507) alone cannot select the first acceleration.
 

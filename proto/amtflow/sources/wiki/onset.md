@@ -18,4 +18,6 @@ A launch can contain the sliding couple without containing a closed vortex. [G5 
 
 **Can the density term be dropped during a transient?** [PP §5.1](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L466-L478) groups the product-rule terms and assumes envelope continuity. Lean v6.1 [`eulerian_momentum_pde_eq46`](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L1592-L1606) takes continuity and conservation separately. Compare the [three rates](../TENSOR-CONTINUITY.md) and [connection correction](../TENSOR-COVARIANT-JET.md) before transferring the simplification to a compressing patch.
 
+**Does spatial compatibility admit the launch?** [PP’s linear double dual](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L371-L380) includes a purely spatial constraint in its time-time slot. Our [local profile](../TENSOR-JET-ADMISSION.md) passes even the full linear test when held static, but then fails [stress conservation](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435). Keep both checks.
+
 Next: [which speed?](observer.md) · [rotation after roll-up](rotation.md) · [what holds the wall open?](wall.md) · [collider cascades](accelerator.md)

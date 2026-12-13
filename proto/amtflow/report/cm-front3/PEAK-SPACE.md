@@ -2,6 +2,8 @@
 
 [Phone replay](https://tosh.tailb4944b.ts.net/amtflow/amt-peak-space.html) · [Offline copy](amt-peak-space.html) · [Replay recipe](#replay-receipt)
 
+Follow-up: [spatial budget](PEAK-BUDGET.md) → [finite-step prediction](PEAK-SPLIT.md) → [resident GPU trials](PEAK-GPU.md) → [signed comparison](PEAK-PARITY.md). See [all three peak locations](PEAK-RESERVE.md#results) before interpreting brightness.
+
 **Source and scope.** In [PP §13.1](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1874)
 Binyamin leaves compression in the symmetric diagonals. In defect-free
 vacuum with macro plus dynamic load small against Pc, raised skew divergence
