@@ -610,6 +610,12 @@ blocks cold onset even without a temporal pair if slip is
 solenoidal and perpendicular to rotational velocity on the
 specified rest slices. Perpendicularity to vorticity instead
 does not imply this result.
+[Induction review](AMT-WEDGE-START-REVIEW.md) confirms the
+slice test. [Directly varying the pair](AMT-WEDGE-ACTION.md)
+enforces slip perpendicular to vorticity, but the quadratic
+actions tested admit nonreal front frequencies at arbitrarily
+weak fields. The spatial-only rotation cost also gives a
+superluminal mode.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
