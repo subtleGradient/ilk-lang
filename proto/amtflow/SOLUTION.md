@@ -1273,6 +1273,12 @@ verify the conditional error and exit; radial symmetry
 excludes independent Maxwell radiation in that test.
 [Hidden work](AMT-NULL-TWO-LOCK-HIDDEN.md) tests the
 recording cost of a physical relative phase.
+[Movie review](AMT-NULL-TWO-LOCK-HIDDEN-REVIEW.md)
+verifies the fixed-order loss and distinguishes a
+single quarter-cycle from a time interval. [Locked
+inverse](AMT-NULL-TWO-LOCK-INVERSE.md) tests recovery
+using the longitudinal electric value and rate in
+the homogeneous inverse-derivative norm.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

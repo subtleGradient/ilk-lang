@@ -1450,6 +1450,11 @@ and [AT258 review](../proto/amtflow/AMT-NULL-TWO-LOCK-BASIN-REVIEW.md)
 confirm tracking and broad exit. [AT259](../proto/amtflow/AMT-NULL-TWO-LOCK-HIDDEN.md)
 tests the hidden phase. Derive a sufficient locked
 inverse norm without storing an extra recovered field.
+
+[AT259 review](../proto/amtflow/AMT-NULL-TWO-LOCK-HIDDEN-REVIEW.md)
+confirms the movie obstruction. [AT260](../proto/amtflow/AMT-NULL-TWO-LOCK-INVERSE.md)
+tests a sufficient inverse. Return to the open
+flat PP cold-domain question with no q margin.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

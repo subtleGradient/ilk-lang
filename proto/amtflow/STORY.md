@@ -589,6 +589,18 @@ concentration, but the pump is extended. Test an
 isolated near-gap object with a quiet exterior and
 let the equations decide the shape and its costs.
 
+## Back to the cold edge · 2026-12-13
+
+The locked comparison now has [compact amplification](AMT-NULL-TWO-LOCK-COMPACT-REVIEW.md)
+and a [broad stability obstruction](AMT-NULL-TWO-LOCK-BASIN-REVIEW.md),
+not a qualified species or a PP lift. Return to the
+source current. The [cold-domain audit](AMT-CONE-HOLE-REVIEW.md)
+left a specific gap: an unbounded lab density can
+defeat the normal estimate even when pressure is
+bounded relative to it. Determine what a putative
+fast incursion would have to concentrate, rather
+than giving the model a density cap.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
