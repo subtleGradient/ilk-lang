@@ -57,6 +57,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [Fixed-law retention](../proto/amtflow/AST-CUBIC-HOLD.md) follows conditionally after a finite zero-work hold. Test whether a manufactured drive can approach a minimizing profile rather than just beat the free threshold. Preserve heat and actuator costs, continuity at switch-off and the distinction from discovery.
 
+[CP2 audit](../proto/amtflow/AST-CUBIC-RELEASE-REVIEW.md) distinguishes net from gross work. [CP4](../proto/amtflow/AST-CUBIC-TARGET.md) approaches a chosen standing minimizer before holding and its minimizing set at release. Challenge the preparation independently and test post-release tracking with transported heat retained. No positive admission follows.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

@@ -89,6 +89,10 @@ The first charged cycle could pump sound, and [pure mechanical loading](AST-CHAR
 
 The [engineered preparation](AST-CUBIC-PREP.md) begins at neutral rest and controls only material motion. Two harmonics let us control the relative field phase. The result beats the free-radiation energy at the charge on the release slice. Even [paying for heat and memory](AST-CUBIC-RELEASE.md) is possible over a chosen finite horizon if the law permits long enough relaxation. The price is a large coherent drive and an observation-time-dependent sufficient bound on a constitutive parameter. The next distinction is between avoiding complete dispersal and forming a single reproducible moving object. This remains a reverse test of an added sector, not an AMT discovery.
 
+## Targeting a cycle is not selecting one · 2026-12-12
+
+[Inverse mechanical control](AST-CUBIC-TARGET.md) uses a known profile to specify the loading. It connects a cold start to the neighbourhood of the standing minimizing set in the proposed doublet law. The drive supplies the missing information about shape and frequency. A discovery mechanism would have to supply that information dynamically, and explain why the extra fields and their scale belong in the continuum.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
