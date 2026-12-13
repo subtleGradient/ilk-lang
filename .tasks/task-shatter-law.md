@@ -1623,6 +1623,11 @@ positivity relative to the actual hyperbolic domain.
 confirms the broad straight-track bound.
 [AT291](../proto/amtflow/AMT-FILLED-MAGNETIC.md)
 tests the first strong magnetic branch.
+[AT290 review](../proto/amtflow/AMT-FILLED-TRACK-REVIEW.md)
+checks the turning detector bound. The pure magnetic
+branch loses a complete characteristic basis before
+trace reversal. Check mixed loads against constrained
+stiffness before inferring a general obstruction.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
