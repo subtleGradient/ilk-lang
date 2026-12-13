@@ -561,6 +561,11 @@ slip is not perpendicular to rotational velocity.
 continuous family of entropy records. Each nonzero equilibrium
 has a net material deficit, so a compact drive would need a
 compensating exterior.
+[Onset review](AMT-ROTATION-DEPOSIT-REVIEW.md) and
+[screening review](AMT-ROTATION-SCREEN-REVIEW.md) confirm both
+tests. [The work identity](AMT-ROTATION-POWER.md) shows that
+enforcing slip perpendicular to rotation prevents this entire
+comoving-current mechanism from generating the two-form.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
