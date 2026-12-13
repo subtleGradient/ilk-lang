@@ -1222,6 +1222,12 @@ on a loaded longitudinal background.
 [AT215 review](../proto/amtflow/AMT-NULL-DERIVATIVE-REVIEW.md)
 confirms the readout failure; the acceleration argument
 list now explicitly includes the rate gradient.
+
+[AT216 review](../proto/amtflow/AMT-NULL-DERIVATIVE-RESIDUAL-REVIEW.md)
+checks the cold test. [AT217](../proto/amtflow/AMT-NULL-DERIVATIVE-LOADED.md)
+tests distinct shifts. Allow the shift to depend on
+electric displacement in the Legendre dual and test
+whether longitudinal degeneracy suffices obliquely.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 
