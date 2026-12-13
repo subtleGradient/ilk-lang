@@ -139,3 +139,22 @@ Checker `shatter/ast_rotation_check.py` (nice, one thread, tosh, lane `amt-rotat
 8. **T8 controls.** An instantly relaxing memory gives `Y=I` and zero strain at every `v`; swapping the sign of `σ_{r̂φ̂}` flips `B_xy` and not `N1`.
 
 Any change after seeing results is a new version. No claim about nature, wave speeds, or that AMT's tensor reading is right or wrong.
+
+## Recovery R2 · supplementary freeze
+
+Keep `e3eb496` above and the inherited checker blob
+`4a2923eade9746a026afc506cd7ada5a9caeea33` intact, including failures.
+The following is a separate audit after inspecting that implementation,
+not replacement scores. Use isolated `amt-rotation-recovery` on tosh,
+one thread, nice 15. Re-evaluate T2 curvature and T3 derivatives at
+two finer steps (`0.0002,0.0001` for curvature, `0.00005,0.000025`
+for pressure), original absolute tolerances. Retain the literal T3
+Newtonian comparison. Check T4 at all speeds. Repeat T5 with a scalar
+log memory, proper heat per label, both proper and lab ramp clocks,
+split at drive joins, require successful integration and original
+signs, bounds and ratios. Check T6 by independent steady algebra and
+both signs. Score T7 at the rim and separately derive the relativistic
+small-speed coefficient with finite bulk modulus; check its traction
+and radial residual to 1e-12. Test the source's volume premises
+against the local volume Jacobian. Only prescribed local identities
+and ODEs. No physical evolution.
