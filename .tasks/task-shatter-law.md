@@ -67,6 +67,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CI3](../proto/amtflow/AST-CUBIC-PAIR-WORK.md) rejects raw fixed-frequency energy differentiation and an exact two-body potential inferred from the preparation family. Fixed charge recovers the leading harmonic only. Keep charge transfer separate from force.
 
+[Independent CI3 review](../proto/amtflow/AST-CUBIC-PAIR-WORK-REVIEW.md) rules out an exact joint gradient of pressure and charge flux for both tested families. Test a zero-total-momentum preparation separately from the invariant mass of the original data.
+
 [CI1–2 review](../proto/amtflow/AST-CUBIC-PAIR-REVIEW.md) confirms the ordered limits. [CI4](../proto/amtflow/AST-CUBIC-PAIR-DRIVE.md) targets the pair by sequential mechanical loading for a finite comparison, allowing the common relaxation time to depend on separation. Challenge the cross-source sign and finite-accuracy argument. No generic assembly gate has passed.
 
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
