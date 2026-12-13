@@ -1141,6 +1141,10 @@ the obstruction at all positive isotropic cold speeds.
 [Two-clock null test](AMT-NULL-TWO-CLOCK.md) permits
 only constant linear wedge coefficients when the
 Maxwell block saturates light at every cold pair.
+[Two-clock review](AMT-NULL-TWO-CLOCK-REVIEW.md)
+verifies necessity. [Loaded two-clock cone](AMT-NULL-TWO-CONE.md)
+keeps the constant wedge inside the Maxwell square
+but uses the unshifted field in nonlinear feedback.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

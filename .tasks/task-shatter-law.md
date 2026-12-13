@@ -1288,6 +1288,11 @@ the saturated cone. Keep the constant wedge in the
 Maxwell square and test the original F in the overlap.
 [AT227 review](../proto/amtflow/AMT-NULL-HESSIAN-OPTICS-REVIEW.md)
 confirms the constitutive normalization.
+
+[AT228 review](../proto/amtflow/AMT-NULL-TWO-CLOCK-REVIEW.md)
+confirms the cold test. [AT229](../proto/amtflow/AMT-NULL-TWO-CONE.md)
+tests the loaded law. Determine if a single clock-rate
+profile launches an independent outgoing field.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
