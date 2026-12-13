@@ -57,9 +57,26 @@ tools/ilk-remote --lane amt-viewer --no-merge tosh -- bash proto/amtstream/repla
 regeneration against numbers computed straight from the compact input. `check.sh` then runs `selftest.js` in headless
 Chromium (SwiftShader WebGL) at a 390 CSS px phone frame and a 1280 px desktop, and writes screenshots.
 
+## Store to viewer
+
+`store_resolve.py` turns a [STORE3](../../amtflow/STORE3.md) key into a viewer archive: a T2 entry links its epoch beside the
+T0 recipe; a T1 or T0-only entry is regenerated from the recipe alone and must reproduce the receipt's state digest first.
+`store_check.sh` ingests a flagged MEET diagnostic (failure + control, pre-run probability .5) with replicas into a scaled
+store, settles it, resolves the flagged key and both evicted keys, reconstructs each in `stored`, `checkpoint` and `recipe`
+modes, and compares recipe hash, state digest and the sha256 of every chunk with the original run. Then the viewer, driven in
+headless Chromium (390 px and 1280 px), regenerates the store-resolved archive and checks its identity against the receipt.
+
+```sh
+tools/ilk-remote --lane amt-viewer --no-merge tosh -- bash proto/amtstream/replay/store_check.sh
+```
+
 ## Limits
 
 No GPU or real-device touch test; the phone check is a 390 px iframe, so overflow, layout, drawing and pick are tested but not
 finger gestures. Compact inputs are build-bound: another host's epoch is listed as unreadable, as RECORD3 intends. The
 renderer is its own small WebGL2 triangle/point drawer: the wallchart's `trefoilgl.client.js` draws instanced trefoil
 tubes and offers nothing for meshes. Element dots hide the interior; there is no clipping plane yet.
+
+Store path limits are STORE3's: scaled caps (124 kB per scaled GB, so 31 MB T2), replicas of one run (ranking, not independent
+evidence), a single-writer batch, a fresh disposable store, no live archive, same host and build only, no cross-build exactness,
+no concurrent intake. Production caps (tosh 20/130/250 GB, cake 0/5/5 GB) remain unexercised.

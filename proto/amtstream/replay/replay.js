@@ -349,7 +349,7 @@ async function regenerate() {
   $("rGo").disabled = true; $("rStatus").textContent = "queued…";
   try {
     let job = await api("api/regenerate", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
-    while (job.state === "queued" || job.state === "running") { await new Promise((r) => setTimeout(r, 700)); job = await api(`api/job/${job.id}`); $("rStatus").textContent = `${job.state}…`; }
+    while (job.state === "queued" || job.state === "running") { job = await api(`api/job/${job.id}?wait=20`); $("rStatus").textContent = `${job.state}…`; }
     if (job.state !== "done") { $("rStatus").textContent = `FAILED rc=${job.rc}: ${job.stderr ?? ""}`; return; }
     $("rStatus").textContent = `${job.result.status}${job.result.reused ? " (cached run reused)" : ""}: ${job.result.run}`;
     await refreshRuns(job.result.run); await open(job.result.run);

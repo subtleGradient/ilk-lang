@@ -1,6 +1,7 @@
 // In-browser checks, run with ?selftest against a real replay server. Output goes to <pre id="out"> (read by check.sh).
 // expect.json (optional, written by check.py from the compact inputs alone) gives independent numbers per step.
 export async function run(app, { open, seek, refreshRuns }) {
+  if (new URLSearchParams(location.search).get("selftest") === "store") return storeRun(app, { open, seek, refreshRuns });
   const out = document.createElement("pre"); out.id = "out"; document.body.append(out);
   let fails = 0;
   const log = (s) => { out.textContent += s + "\n"; };
@@ -92,6 +93,35 @@ export async function run(app, { open, seek, refreshRuns }) {
       ok(/faces-.*-recipe-/.test(app.runId ?? ""), "regenerate from recipe opened the new run", String(app.runId));
       const ver = app.events.filter((e) => e.name === "verify"); ok(ver.length === 5 && ver.every((e) => e.data.exact_match), "regenerated states match the stored compact input exactly", `${ver.length} checks`);
     }
+  } catch (e) { fails++; log(`ERROR ${e.stack ?? e}`); }
+  document.title = fails ? `FAIL ${fails}` : "ALL PASS"; log(`RESULT ${document.title}`);
+}
+
+// Store path: the server's archive holds a key resolved from a STORE3 store; regenerate it and compare identity.
+async function storeRun(app, { open, seek, refreshRuns }) {
+  const out = document.createElement("pre"); out.id = "out"; document.body.append(out);
+  let fails = 0; const log = (s) => { out.textContent += s + "\n"; };
+  const ok = (c, name, extra = "") => { if (!c) fails++; log(`${c ? "PASS" : "FAIL"} ${name} ${extra}`); };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  try {
+    const ex = (await fetch("expect.json").then((r) => r.json())).store;
+    const a = await fetch("api/archive").then((r) => r.json());
+    const row = a.archive.find((x) => x.name === ex.archive);
+    ok(row && row.readable && row.recipe === ex.recipe, "store-resolved archive is listed with the store's recipe hash", row?.recipe?.slice(0, 12));
+    ok(JSON.stringify(row?.steps) === JSON.stringify(ex.steps), "its stored steps equal the original run's", `${row?.steps?.length} steps`);
+    const sel = document.getElementById("rArchive"); sel.value = ex.archive;
+    document.getElementById("rMode").value = "checkpoint"; document.getElementById("rGo").click();
+    for (let i = 0; i < 4000 && !(/-checkpoint-/.test(app.runId ?? "") && app.end && app.samples.length); i++) await sleep(50);
+    ok(/^meet-.*-checkpoint-/.test(app.runId ?? ""), "viewer regenerated and opened the run", String(app.runId));
+    const inp = app.events.find((e) => e.name === "input")?.data;
+    ok(app.meta.params.recipe === ex.recipe && inp?.state_digest === ex.state, "opened run identity equals the store receipt (recipe and state digest)");
+    const ver = app.events.filter((e) => e.name === "verify");
+    ok(ver.length > 0 && ver.every((e) => e.data.exact_match), "regenerated states match the stored ones exactly", `${ver.length} checks`);
+    ok(app.end?.data.status === "ok" && /Not physical evidence/.test(document.getElementById("banner").textContent), "run ended ok and carries the control banner");
+    const stored = app.samples.filter((s) => s.origin === "stored").map((s) => s.step);
+    const want = ex.steps.filter((s) => s <= 250); ok(JSON.stringify(stored) === JSON.stringify(want), "stored states shown (up to the step-250 checkpoint) are exactly the original run's steps", stored.join(","));
+    const wide = [...document.querySelectorAll("body *")].filter((n) => n.getBoundingClientRect().right > innerWidth + 1).slice(0, 5).map((n) => `${n.tagName.toLowerCase()}#${n.id}:${Math.round(n.getBoundingClientRect().right)}`);
+    ok(document.documentElement.scrollWidth <= innerWidth + 1, "no horizontal overflow", `${innerWidth}px sw=${document.documentElement.scrollWidth} ${wide.join(" ")} ${[...document.querySelectorAll("body *")].filter((n) => n.scrollWidth > n.clientWidth + 1 && n.clientWidth > 0).slice(0, 4).map((n) => `${n.tagName.toLowerCase()}#${n.id}.${n.className}:${n.scrollWidth}>${n.clientWidth}`).join(" ")}`);
   } catch (e) { fails++; log(`ERROR ${e.stack ?? e}`); }
   document.title = fails ? `FAIL ${fails}` : "ALL PASS"; log(`RESULT ${document.title}`);
 }

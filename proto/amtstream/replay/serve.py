@@ -90,6 +90,10 @@ class H(SimpleHTTPRequestHandler):
             return self.send_json(dict(jobs=list(JOBS.values())))
         if p.startswith("/api/job/"):
             j = JOBS.get(p.rsplit("/", 1)[1])
+            wait = float(dict(q.split("=") for q in urlparse(self.path).query.split("&") if "=" in q).get("wait", 0))
+            end = time.time()+min(wait, 60)
+            while j and j["state"] in ("queued", "running") and time.time() < end:
+                time.sleep(0.2)   # long poll: one request per job instead of a timer loop
             return self.send_json(j or {"error": "no such job"}, 200 if j else 404)
         if p.startswith("/api/"):
             return self.send_json({"error": "unknown endpoint"}, 404)

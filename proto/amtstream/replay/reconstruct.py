@@ -227,7 +227,9 @@ def reconstruct(directory, out_root, mode="stored", lo=None, hi=None):
     status, extra = "ok", {}
     try:
         em.w.event("input", dict(stored_steps=steps, bytes={p.name: p.stat().st_size for p in directory.iterdir()},
-                                 recipe=spec["sha256"]), t=None, step=None)
+                                 recipe=spec["sha256"],
+                                 state_digest=record3.digest("".join(record3.state_hash(saved[k]) for k in steps).encode())),
+                   t=None, step=None)
         stored = {s: f for s, f in saved.items() if lo <= s <= hi}
         if mode == "stored":
             for s, f in stored.items():
