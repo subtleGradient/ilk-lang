@@ -244,10 +244,11 @@ nesting, strings and numbers remain outside the stream theorem. No general encod
 
 ## Checked string segments and examples
 
-[Quote.lean](../../ref/wasm/Quote.lean) uses function 8 (`$textrow`) and function 9
+[Quote.lean](../../ref/wasm/Quote.lean) uses function 7 (`$hex`, 56 bytes at offset
+1331), function 8 (`$textrow`) and function 9
 (`$quote`, 500 bytes at offset 1723). The [driver](../../ref/wasm/prove.py) checks signatures
 and locals, extracts active data at `[256,512)` in segment order and records the body hashes.
-Lean checks both complete decoded bodies against generated instruction lists. The
+Lean checks all three complete decoded bodies against generated instruction lists. The
 standalone examples invoke the decoded bodies directly.
 
 **Text classification.** [Quote.classify](../../ref/wasm/Classify.lean) proves the
@@ -272,16 +273,46 @@ checked against the whole slice even in lane 15. `Safe` supplies the lookahead.
 `Quote.textLaw` identifies the absence of those surrogate triples with
 `Flight.wellFormed`, including when an earlier block ended mid-character.
 
-**Pass 0.** [Quote.routeRow](../../ref/wasm/Row.lean) takes `next` PC 36 with the
-source and length in locals through `call 8` to PC 40 (reserve a text row) or
-PC 80 (skip). Separately, `Quote.completeRow` starts at PC 62 with the second hex
-result on the stack. It **assumes** the header `hex(id+1):Thex(byteLength)` already
-occupies `[start,dst)`, the source ends at or before `start`, and
-`dst+1+len < pages*65536 ≤ 2^32`. In 18 steps it writes the comma and copies the
-raw bytes through PC 80, preserving the header and everything outside the suffix.
-For an in-range text string node the combined span is precisely the next fragment
-of `Flight.textRowsGo`. The gap at PCs 40–61 includes the reservation, row ID
-increment, both hex calls and `:T` store. The pass-1 text reference is also open.
+**Hexadecimal fields.** [Quote.formatHex](../../ref/wasm/Hex.lean) proves the
+internal call through return for `1 ≤ x ≤ 0xffffffff` (unsigned). The checked
+`(35 - clz(x)) >> 2` equals the length of `Flight.hex x`, from one to eight
+digits. The loop stores low nibbles first at decreasing addresses; induction
+against `Flight.hexAux` gives the forward lowercase bytes and non-wrapping end
+pointer. The caller is nonempty at operand height zero, the tables match
+`[256,512)`, `512 ≤ pos` and `pos+8 < pages*65536 ≤ 2^32`. Zero is excluded:
+the width calculation would reserve no digits although the loop stores one.
+Text lengths are positive by classification; IDs are incremented before formatting.
+
+**Text emission.** [Emit.lean](../../ref/wasm/Emit.lean) proves the following
+segments of `next` on the checked module. Each supplies finite fuel, the returned
+cursor, exact bytes, a log with every store inside the emitted interval, and
+unchanged memory outside that interval. Both passes require a valid WTF-8 tag-4
+slice classified as text, the checked tables, `pos ≥ 512`, at most 65536 pages
+and `id+1 < 2^32` in natural arithmetic. Reservations require a cached limit no
+higher than current memory and successful growth when needed.
+
+- `Quote.emitRow` starts at pass-zero PC 36 with source and byte length in locals.
+  For an in-range node, those bytes must match `strOf`, `len` must equal both
+  `fieldA` and the slice length, `len < 2^31`, and the source must be readable
+  and end at or before `pos`. The call requests `len+32` bytes; `$ensure` adds
+  16, so `pos+len+48 ≤ 2^32` is required. The proof covers cache hit, refresh
+  and growth, increments global 6, formats the ID, stores `:T`, formats the
+  byte length, then uses the [comma and payload proof](../../ref/wasm/Row.lean).
+  At PC 80 the bytes are exactly the next `Flight.textRowsGo` fragment, with
+  at least 16 bytes of headroom remaining. No pre-existing header is assumed.
+- `Quote.emitReference` starts at pass-one PC 253 **after** separator handling,
+  with arbitrary stack-depth global. The offset field must be readable, the
+  computed i32 source must hold the matching readable slice, `len < 2^31`
+  and `pos+11 < pages*65536`. It reclassifies the string, increments global 6
+  and writes `"$` followed by the lowercase ID and closing quote. It reaches
+  PC 348 with the bytes and updated ID of `Flight.scalar`. At depth zero,
+  `Quote.reserveReference` starts at PC 137, including the larger string
+  reservation `pos+6*len+120 ≤ 2^32`, with the source ending by `pos`.
+  This bound implies both the classifier length and reference output bounds.
+
+The incoming ID is a parameter in each segment. Linking the two counters across
+the complete scan, reset, nested traversal and resumptions is still open, as is
+deriving the matching local values and slices from arena upload.
 
 **Symbolic segments.** `Quote.enterQuote` starts in `next` at PC 137, tag 4, depth zero,
 with a valid cached limit, at most 65,536 pages and `pos + 6*len + 120 ≤ 2^32`.
@@ -378,8 +409,15 @@ correct bytes but replaces the block store with scalar stores; both changed obse
 are checked separately. Changing `ctz` to `clz` at byte 1901 skips a last-lane quote;
 the mutant emits the unescaped byte and fails `Quote.lastLane`. Raising the surrogate
 threshold from `A0` to `A1` at byte 2083 fails `Quote.surrogate`: Lean checks the
-mutant emits raw `ED A0 80` between quotes instead of `\ud800`. Header emission,
-object traversal and exported string resumption are still open.
+mutant emits raw `ED A0 80` between quotes instead of `\ud800`.
+
+Changing byte 1334 from 35 to 34 fails `Quote.hexBoundary`. For input 16 at
+position 512, Lean checks the mutant writes `10` starting at 511 and returns
+513 instead of writing at 512 and returning 514. Six additional Node streams
+use arrays of 256 text strings sharing one 4095- or 4096-byte slice. They check
+IDs across `f`/`10` and `ff`/`100`, lengths across `fff`/`1000`, and exact
+concatenation through zero at chunks 1, 65536 and `0xffffffff` (513, 17 and 1
+nonempty pieces respectively). These are finite exported-stream checks.
 
 ## Design
 

@@ -115,7 +115,7 @@ def callers(module):
             "out": function(module, 2, (), ("i32",), ()),
             "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
             "next": function(module, 5, (), ("i32",), ("i32",) * 8),
-            "hex": function(module, 7, ("i32",)*2, ("i32",), ("i32",)),
+            "hex": function(module, 7, ("i32",) * 2, ("i32",), ("i32",)),
             "textrow": function(module, 8, ("i32",) * 2, ("i32",), ("i32",) * 4 + ("v128", "i32")),
             "quote": function(module, 9, ("i32",) * 4, ("i32",), ("i32",) * 4 + ("v128", "i32"))}
 
@@ -648,7 +648,7 @@ def main():
                            "internal valid WTF-8 quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
                            "and confined stores; internal textrow through return equals draft Flight.isTextRow "
-                           "for readable valid WTF-8 below 2^31 bytes; positive i32 hex; pass-zero PC 36-80 "
+                           "for readable valid WTF-8 below 2^31 bytes; nonzero unsigned i32 hex; pass-zero PC 36-80 "
                            "text row against textRowsGo and pass-one PC 253-348 reference against scalar "
                            "(from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; "
                            "finite exported string/key/text-array stream witnesses; "
