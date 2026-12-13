@@ -932,6 +932,10 @@ with a signed second-order amplitude for compact rate data.
 the detector. [Pump dispersion](AMT-NULL-PUMP-DECAY.md)
 extends the constrained small-data argument to mechanical
 emission and identifies the finite common shift work.
+[Pump decay review](AMT-NULL-PUMP-DECAY-REVIEW.md) confirms
+the estimate. [Permanent radiation](AMT-NULL-ESCAPE.md)
+tests whether the emitted energy escapes even at infinite
+time for the three-clock comparison.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
