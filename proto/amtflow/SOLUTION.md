@@ -1056,6 +1056,11 @@ profiles without any support assumption.
 the necessary bound to `Λ≥√(1−V²)/4`.
 [Phase residence](AMT-NULL-PHASE-RESIDENCE.md) tests
 deforming slow cores via the excursion from exterior X.
+[Residence review](AMT-NULL-PHASE-RESIDENCE-REVIEW.md)
+confirms the bound and `∫Z≤2𝓔`.
+[Phase occupation](AMT-NULL-PHASE-OCCUPATION.md) tests
+the signed work required on each phase arc, without
+assuming excursions stay within one period.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
