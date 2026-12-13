@@ -113,6 +113,10 @@ The [threshold audit](AST-CUBIC-SPECIES-REVIEW.md) identified a gradient-energy 
 
 The inverse controls specified a motion throughout preparation. [Acoustic ringdown](AST-CUBIC-RINGDOWN.md) instead asks what happens when only a brief velocity launch is supplied. [The single-mode test](AST-CUBIC-SELF-HARMONIC.md) lets the nonlinear medium generate the second harmonic itself. The resulting charge signal is weak and the wavelength is chosen in advance. The next question is whether nonlinear steepening interrupts the conversion before it can matter for capture.
 
+## A compression front needs its own energy accounting · 2026-12-12
+
+[Smooth acoustic evolution can fail](AST-CUBIC-STEEPEN.md) with little energy in the doublet. At a [weak compression front](AST-CUBIC-SHOCK.md) bounded Maxwell relaxation alone cannot account for the heat required by conserved momentum and energy. Continuing would require a new weak law. This is an intact-material problem even before asking about fracture, cavities or contact.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
