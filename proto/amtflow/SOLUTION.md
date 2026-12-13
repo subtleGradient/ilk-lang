@@ -822,6 +822,10 @@ the lifetime of its scalar causal-gradient branch.
 [Inverse review](AMT-INVERSE-STRESS-REVIEW.md)
 verifies the finite bound. [Outer edge](AMT-INVERSE-EDGE.md)
 tests immediate scalar departure for compact rates.
+[Edge review](AMT-INVERSE-EDGE-REVIEW.md) confirms
+immediate exit. [Kelvin transport](AMT-INVERSE-KELVIN.md)
+tests whether freeing the material axis at vacuum
+can avoid it for the symmetric inverse stress.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

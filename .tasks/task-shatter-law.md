@@ -1578,6 +1578,11 @@ even briefly.
 verifies the inverse-stress control. [AT283](../proto/amtflow/AMT-INVERSE-EDGE.md)
 tests the scalar edge. Drop the scalar assumption
 and test creation of canonical vorticity at vacuum.
+
+[AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
+confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
+tests the free axis. Use both null directions to
+test nonflat launches and general cold sound laws.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
