@@ -123,3 +123,28 @@ This is an exact coefficient conditional on smooth dependence and
 integrable variations, not a finite-amplitude depletion estimate.
 Nonlinear saturation, exact capture and single-profile stability
 remain unresolved. Analytic result after `ef00811`.
+
+## Does this also affect the scalar minimizers?
+
+**Yes across large charges**, not necessarily at the specific witness
+charge. This deduction uses the [independent fixed-charge result](AST-CHARGE-REVIEW.md)
+after Q2. Write `I(q)` for minimum scalar energy at positive charge q
+(here q is not the acoustic density increment), `ω₀=√(M²−a_c)`.
+For profiles u with `N=∫|u|²` the reduced energy satisfies
+
+    J_q(u) ≥ ω₀² N/2 + q²/(2N) ≥ ω₀ q.
+
+Conversely take amplitude F₀ on a ball of volume `q/(ω₀F₀²)` with a
+smooth fixed-width fall to zero outside. Since `V(F₀)=ω₀²F₀²/2`,
+the excess over `ω₀ q` is at most `O(q^(2/3))` from the surface layer,
+including the change in N. Hence `I(q)/q→ω₀`. All sufficiently large
+charges bind and have a radial minimizer by the review. For any such
+minimizer put `ω=q/N`. Then
+
+    0 ≤ (ω−ω₀)²/(2ω) ≤ I(q)/q−ω₀ → 0.
+
+Thus `ω→ω₀`, so `a→a_c`. The Q2 center estimate and transfer used only
+the radial equation, bounds and this limit. They apply also to these
+radial minimizing profiles. Scalar orbital stability and large acoustic
+gain can occur for the very same background without identifying Q1's
+original constrained-gradient profile with a minimizer.
