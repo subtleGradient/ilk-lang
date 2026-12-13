@@ -1417,6 +1417,12 @@ departure can reach a seed-independent field.
 tests nonlinear exit. Transfer the threshold to an
 everywhere smooth compact experiment with explicit
 preparation cost.
+
+[AT252 review](../proto/amtflow/AMT-NULL-TWO-LOCK-RELEASE-REVIEW.md)
+and [AT253 review](../proto/amtflow/AMT-NULL-TWO-LOCK-EXIT-REVIEW.md)
+verify finite gain and periodic exit. [AT254](../proto/amtflow/AMT-NULL-TWO-LOCK-COMPACT.md)
+tests the compact threshold. Test actual localization
+near the new gap rather than equating gain with binding.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

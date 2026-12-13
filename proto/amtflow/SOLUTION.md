@@ -1247,6 +1247,12 @@ tests arbitrary finite gain with compact rate data.
 [Nonlinear exit](AMT-NULL-TWO-LOCK-EXIT.md) tests
 whether vanishing periodic modulations can reach a
 fixed nonzero optical load before gradient failure.
+[Flat release review](AMT-NULL-TWO-LOCK-RELEASE-REVIEW.md)
+and [nonlinear exit review](AMT-NULL-TWO-LOCK-EXIT-REVIEW.md)
+verify the finite compact gain and fixed periodic
+threshold respectively. [Compact nonlinear test](AMT-NULL-TWO-LOCK-COMPACT.md)
+tests transfer with a globally vanishing seed and
+an expanding, increasingly expensive pump.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

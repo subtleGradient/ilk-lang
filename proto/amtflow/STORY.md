@@ -577,6 +577,18 @@ justify its own work. It is OURS, not evidence that
 AMT needs another field. A linear gap alone does not
 imply localization; test the actual nonlinear sign.
 
+## Growth versus binding · 2026-12-13
+
+The [instability review](AMT-NULL-TWO-SIDEBAND-REVIEW.md)
+shows why holding the common charge fixed pointwise
+would mislead us. Allowing it to move destabilizes
+long waves despite uniform hardening. [Nonlinear
+departure](AMT-NULL-TWO-LOCK-EXIT-REVIEW.md) is possible
+on a prepared periodic pump. This gives a route to
+concentration, but the pump is extended. Test an
+isolated near-gap object with a quiet exterior and
+let the equations decide the shape and its costs.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
