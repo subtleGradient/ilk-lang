@@ -507,7 +507,7 @@ theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : 
     refine ⟨_,chain start plan⟩
 
 def BoxNode (a : Row) (j : Nat) := Container (Flight.tagOf a j) ∧ Flight.fieldA a j < 2^32
-def ValueNode (a : Row) (j : Nat) := NumberNode a j ∨ BoxNode a j ∨ Member a j
+def ValueNode (a : Row) (j : Nat) := Flight.tagOf a j = 3 ∨ BoxNode a j ∨ Member a j
 def WalkNode (a : Row) (j : Nat) := KeyNode a j ∨ ValueNode a j
 def isKey (a : Row) (j : Nat) := Flight.tagOf a j == Flight.tKey
 def KeyWidths (a : Row) (mx : Nat) := ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 8 → Flight.fieldA a j ≤ mx
@@ -524,7 +524,7 @@ theorem boxTests (k : Nat) (box : Container k) :
 
 theorem valueNotKey (a : Row) (j : Nat) (val : ValueNode a j) : isKey a j = false := by
   cases val with
-  | inl num => simp only [isKey,num.1]; refine rfl
+  | inl num => simp only [isKey,num]; refine rfl
   | inr val =>
     cases val with
     | inl box => refine (boxTests _ box.1).2.1
@@ -565,7 +565,7 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
         simp only [valueNotKey a _ val]
         cases val with
         | inl num =>
-          have e : k = 3 := congrArg byte num.1
+          have e : k = 3 := congrArg byte num
           simp only [e]; refine ⟨Or.inr (Or.inl (Or.inl True.intro)),rfl,Nat.zero_le _⟩
         | inr val =>
           cases val with
@@ -640,7 +640,7 @@ theorem numberCall (l : Layout) (mem : Mem) (saved sp pos i p len : Word) (t : T
 
 theorem numericValue (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
     (st : Frames) (ok : Arena l a mx) (data : DataAt m a) (more : i.toNat < Flight.nodeCount a)
-    (node : NumberNode a i.toNat) (low : (base l).toNat ≤ pos.toNat) (room : pos.toNat+119 ≤ l.1*65536) :
+    (node : Flight.tagOf a i.toNat = 3) (low : (base l).toNat ≤ pos.toNat) (room : pos.toNat+119 ≤ l.1*65536) :
     Value l a m saved pos i t st :=
   let v := atIndex l a i.toNat
   let r := stringLocals (ptr i) 3 (field m i) t
@@ -666,17 +666,17 @@ theorem numericValue (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : 
       (by omega : (ptr i).toNat+16 ≤ l.1*65536)
     simp only [read] at enter
     have valid : NumberRoom s pos := by
-      refine ⟨?_,by omega,(by omega : pos.toNat+18 ≤ l.1*65536),by omega⟩
+      refine ⟨?_,by omega,(by omega : pos.toNat+25 ≤ l.1*65536),by omega⟩
       refine fun bad => ?_; cases bad
-    have ⟨⟨f,o,q,log,path,span,keep,_⟩,sizeOut⟩ := formatNumber s pos b valid data.2.2.1 (data.2.2.2 _ more node.1) node.2
+    have ⟨⟨f,o,q,log,path,span,keep,_⟩,sizeOut⟩ := formatNumber s pos b valid data.2.2.1 (data.2.2.2 _ more node)
     have len := span.1
     have ret : Steps nestedCode 2 { s with mem := o,stack := [.i32 q] }
         (atPC (world v o saved (level st)) q (i+1) r 348) := by
       refine quiet _ _ _ _ ?_; refine fun fuel priorLog => ?_; refine rfl
-    have same : prior a (i.toNat+1) = prior a i.toNat := by simp only [prior,countedText,node.1]; refine rfl
+    have same : prior a (i.toNat+1) = prior a i.toNat := by simp only [prior,countedText,node]; refine rfl
     have law : tokenAt a i.toNat = Flight.numberText b.toNat := by
-      simp only [tokenAt,Flight.scalar,node.1,bits]; refine rfl
-    simp only [Value,atIndex,same,law,node.1]
+      simp only [tokenAt,Flight.scalar,node,bits]; refine rfl
+    simp only [Value,atIndex,same,law,node]
     refine ⟨_,_,o,q,r,chain (chain enter path) ret,span,by omega,?_⟩
     refine fun x lt safe => ?_; refine keep x safe (Or.inl lt)
 
@@ -768,7 +768,7 @@ def nextHead (l : Layout) (m : Mem) (saved sp q i : Word) (u : Tail) (push : Boo
 theorem openFacts (a : Row) (j : Nat) (node : ValueNode a j)
     (push : opens a j = true) : Container (Flight.tagOf a j) ∧ 0 < Flight.fieldA a j ∧ Flight.fieldA a j < 2^32 := by
   cases node with
-  | inl num => simp only [opens,num.1] at push; cases push
+  | inl num => simp only [opens,num] at push; cases push
   | inr node =>
     cases node with
     | inl box => refine ⟨box.1,of_decide_eq_true (Bool.and_eq_true_iff.mp push).2,box.2⟩
@@ -974,7 +974,7 @@ theorem shapeStep (a : Row) (j n : Nat) (st : Frames) (more : j < Flight.nodeCou
 theorem scalarId (a : Row) (j : Nat) (val : ValueNode a j) :
     (Flight.scalar a j (prior a j)).2 = prior a (j+1) := by
   cases val with
-  | inl num => simp only [Flight.scalar,prior,countedText,num.1]; refine rfl
+  | inl num => simp only [Flight.scalar,prior,countedText,num]; refine rfl
   | inr val =>
     cases val with
     | inl box =>
@@ -1162,7 +1162,7 @@ theorem nestedNext (l : Layout) (a : Row) (mx : Nat) (mem : Mem) (nodes : Nodes 
     | inl key => refine False.elim ((by decide : (8 : Nat) ≠ 4) (Eq.trans key.1.symm str))
     | inr val =>
       cases val with
-      | inl num => refine False.elim ((by decide : (3 : Nat) ≠ 4) (Eq.trans num.1.symm str))
+      | inl num => refine False.elim ((by decide : (3 : Nat) ≠ 4) (Eq.trans num.symm str))
       | inr val =>
         cases val with
         | inl box =>

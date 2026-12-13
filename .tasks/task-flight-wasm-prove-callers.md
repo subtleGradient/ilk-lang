@@ -1,7 +1,7 @@
 ---
 id: task-flight-wasm-prove-callers
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-flight-wasm-model", "task-flight-wasm", "task-flight-wasm-prove-resume"]
 ---
 
@@ -391,3 +391,30 @@ then composes these against the package laws and checks freshness and rejection 
   fixed/scientific layout against `Flight.toStringPos`, then return and
   extend the stream theorem. Early-yield-only fits and the general
   encoder verdict remain open.
+
+## Evidence — layout and all binary64 nodes from `ecc5b46`
+
+- `ceeff21`: [digit write and actual trimming](../proto/flight.ilk/ref/wasm/Trim.lean)
+  from PC 322 through dispatch. The threshold control changes byte 3421
+  from −6 to −5 at PC 407. Node printed `±1e-6` instead of `±0.000001`;
+  `1e-7`, `1e-5`, `1e20` and `1e21` agreed. Lean rejected `Decimal.layoutLimit`.
+- `af9cf2d`: [layout and return](../proto/flight.ilk/impl/wasm/README.md#layout-and-return)
+  against draft `Flight.toStringPos`, including exponent scratch reuse.
+  `Quote.formatNumber` covers every binary64 word, with a caller and
+  initialized tables, `65536 ≤ p`, `p+25 ≤ pages*65536`, `p+25 < 2^32`.
+  At most 25 bytes including sign; every store confined to scratch
+  `[11776,11808)` or the returned output span.
+- [Nested stream](../proto/flight.ilk/ref/wasm/Nested.lean): no numeric
+  payload restriction. Fresh well-formed arenas with `Nodes`, bounded
+  key/string lengths `M`, `1 ≤ N < 2^27`, at most 64 live frames,
+  `B+65552 ≤ 2^32`, `B+E+6*M+120 ≤ 2^32`, initialized tables,
+  successful required grows and sufficient stack. Every i32 chunk;
+  remaining nodes decrease through yields, and the finite trace through
+  zero concatenates to draft `Flight.encode`. See [domain](../proto/flight.ilk/impl/wasm/README.md#mixed-arrays-and-objects).
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) for
+  `wasm:ede65051cdc2c112`: 687 distinct theorems, only `propext` and
+  `Quot.sound`, 20 targeted rejections. Receipt inputs matched locally.
+  No trusted-base change or counterexample to the original layout.
+- The caller work is complete on this sufficient domain. Separate work:
+  [early-yield-only fits](task-flight-wasm-yield-fits.md) and the
+  [whole-cell footprint and encoder verdict](task-flight-wasm-prove.md).

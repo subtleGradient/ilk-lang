@@ -348,9 +348,8 @@ changed model bytes and lengths at chunks 0, 6, 1031, 2062, 3094 and
 arena upload, `start` and the exported stream through zero, for every i32
 chunk. The concatenated pieces equal [draft `Flight.encode`](../../laws/_flight.ilk.lean).
 `Nodes` admits arrays and objects (including `[]` and `{}`), keys,
-strings, the four fixed literals and [covered numbers](../../ref/wasm/NumberNode.lean):
-both zeros, both infinities, every NaN and exact integers of magnitude
-below `2^53`. `Flight.WellFormed` requires a
+strings, the four fixed literals and [all binary64 numbers](../../ref/wasm/NumberNode.lean).
+Tag 3 has no predicate on field B. `Flight.WellFormed` requires a
 single root, keys in member positions, distinct keys within each object
 and JavaScript index-key ordering. The encoder does not sort or validate
 the input. Key and string slices must be in the heap and valid WTF-8;
@@ -430,9 +429,12 @@ full byte comparison. Lean must reject the constant at `Quote.keyFlag`.
 eight-byte field B load at PC 230 and call 13. `numericValue` uses
 [the formatter proof](#checked-number-paths) to return to PC 348 with
 the draft scalar bytes and unchanged text ID. `Pairs` requires the packed
-digit table at bytes 0–199 when the arena contains a number. `scratchBuffer`
-preserves that table, the live frames below 11776, the arena and the
+digit table at bytes 0–199 and the [powers](../../ref/wasm/Tables.lean)
+at `[1024,10896)` when the arena contains a number. `scratchBuffer`
+preserves both tables, the live frames below 11776, the arena and the
 buffered prefix across writes to `[11776,11808)` and the new output.
+The existing 119 bytes after the optional comma cover a number of at
+most 25 bytes and the 65 bytes needed for closers and newline.
 
 The [receipt](../../ref/results/wasm-lit.json) includes a Node comparison
 with `-9007199254740991` under 64 live frames, a second array of boundary
@@ -494,7 +496,8 @@ binding. The exported `number` test wrapper is exercised separately in Node.
   reaches PC 115 with `Flight.mantOf` and `Flight.exp2Of`, including
   subnormals. [Scaling and candidate bounds](#schubfach-arithmetic)
   reach PC 217; [shortest selection](#shortest-selection) reaches
-  PC 322. Full kernel executions compare the
+  PC 322. [Layout and return](#layout-and-return) complete the path.
+  Separate full kernel executions compare the
   returned pointer, bytes and store confinement to scratch/output at
   destination 65536 in two pages. They cover the specials, `1`, `-10`,
   `99999999`, `100000000`, `2^53-1`, `0.1`, `2^53`, the smallest positive
@@ -608,8 +611,7 @@ starts at PC 67 after sign handling for finite nonzero bits with a failed
 integer gate. Both require at least one page and initialized powers.
 The equality uses the **draft** normalization: `1.5` has coefficient
 `15000000000000000` at power `−16`, while the law returns `(15,1)`.
-The actual `$utoa` call from PC 322, trailing-zero loop, fixed/scientific
-layout, return and general finite-number streams still need composition.
+The next stage proves the corresponding operations on scratch bytes.
 
 **Tie control.** Byte 3249 changes the PC 309 parity mask from 1 to 0.
 For magnitude `2^50 + 0.75` the mutant prints `1125899906842624.7`
@@ -617,6 +619,49 @@ instead of `1125899906842624.8` for both signs. `2^50 + 0.25` still
 rounds to the lower even candidate and `2^50 + 0.5` is exact. The
 [receipt](../../ref/results/wasm-lit.json) requires rejection at
 `Decimal.tieMask`.
+
+### Layout and return
+
+[Trim.lean](../../ref/wasm/Trim.lean) composes the call at PC 324 with
+the checked `$utoa` proof. Each iteration at PC 332 loads the actual
+last digit. ASCII `0` shortens the retained prefix by one and increments
+the power; the positive coefficient has at most 17 digits, so the
+draft's `stripZeros 20` suffices. At PC 356, the retained length `L`
+is in `1..17`, the adjusted power `k` in `−324..311`, and `n = k+L`
+in `−323..328`. These are sufficient bounds, not claimed extrema.
+
+The dispatch uses signed comparisons. In order, the paths are:
+
+| PC | Condition after earlier tests fail | Output |
+|---|---|---|
+| 364 | `L ≤ n ≤ 21` | digits followed by `k` zeros |
+| 386 | `0 < n ≤ 21` | decimal point after digit `n` |
+| 414 | `−6 < n ≤ 0` | `0.`, then `−n` zeros, then digits |
+| 435 | otherwise | first digit, optional point and tail, `e`, sign and digits of `abs(n−1)` |
+
+[Fixed.lean](../../ref/wasm/Fixed.lean) covers the copies, stores and
+fills. [Scientific.lean](../../ref/wasm/Scientific.lean) copies the
+significand before reusing scratch for the exponent (at most three
+digits), then returns through the end of function 13. The late PC
+lemmas index a suffix of the same checked body to bound kernel reduction
+depth. [Pieces.lean](../../ref/wasm/Pieces.lean) joins adjacent spans
+and their store logs across both uses of scratch.
+
+[Layout.lean](../../ref/wasm/Layout.lean) proves the unsigned bytes
+equal [draft `Flight.toStringPos`](../../laws/_flight.ilk.lean) and
+have length at most 24. `gateCases` proves every finite nonzero input
+either misses the gate or satisfies `Exact`. With the sign and special
+paths, [Quote.formatNumber](../../ref/wasm/NumberNode.lean) proves
+`Flight.numberText` for every 64-bit word. It requires a caller, the
+literal, pair and power tables, `p ≥ 65536`, `p+25 ≤ pages*65536` and
+`p+25 < 2^32`. It returns the end pointer `q` with `q−p ≤ 25`. Every
+store lies in `[11776,11808)` or `[p,q)`; all other memory is unchanged.
+
+**Layout control.** Byte 3421 changes the PC 407 constant from −6 to −5.
+The mutant prints `1e-6` and `-1e-6` in place of `0.000001` and
+`-0.000001`. The controls `1e-7`, `1e-5`, `1e20` and `1e21` agree.
+The [driver](../../ref/wasm/prove.py) requires both these Node traces
+and rejection at `Decimal.layoutLimit`.
 
 ## Checked exported string roots
 
