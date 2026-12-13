@@ -1047,6 +1047,11 @@ compact and faster-than-Gaussian ends away from exact sound.
 the exclusions up to uniform clock offsets.
 [Sonic edge](AMT-NULL-PHASE-EDGE.md) tests a transverse
 quiet half-space using the exact exceptional cancellation.
+[Edge review](AMT-NULL-PHASE-EDGE-REVIEW.md) confirms
+the missing sonic case. Together the edge tests exclude
+smooth compact rigid profiles at all sublight speeds.
+[Contrast cost](AMT-NULL-PHASE-SIZE.md) tests weak
+profiles without any support assumption.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

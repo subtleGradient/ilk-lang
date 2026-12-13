@@ -479,6 +479,17 @@ does not resolve saturation. Return to localization:
 the old stationary exclusion used amplitude homogeneity
 that the periodic phase law no longer has.
 
+## A compact rigid object is not the next search · 2026-12-13
+
+The [longitudinal](AMT-NULL-PHASE-TAIL-REVIEW.md) and
+[transverse](AMT-NULL-PHASE-EDGE-REVIEW.md) edge tests
+together exclude a smooth compact rigid remnant at every
+strictly sublight speed in the periodic comparison.
+Finite work does not imply a quiet exterior. Keep
+long-tailed profiles distinct, and turn to deforming
+or oscillating cores, where the response to a finite
+phase excursion can differ from a stationary balance.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
