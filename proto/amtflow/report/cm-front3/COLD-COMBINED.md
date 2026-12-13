@@ -78,3 +78,53 @@ Since `I=2g²`, the symmetrized correction adds
 divided by `g⁴` equals `βa(1−βa)` exactly. Expect positive definiteness
 through `32` and a negative second minor at `64` and `128` for both
 `k`. Stop and retain any mismatch; do not retune.
+
+## Results
+
+**All 64 leading minors were positive** across the 16 bounded cases
+(Sylvester's criterion). This includes `d=0` and `|b|²/d=2⁶²` on the
+tiny-deficit row. The [checker](../../shatter/amt_cold_combined_check.py)
+formed the raised deviation directly from `U`, split it by transposition,
+then formed `P₀` and `P₁` separately. No rest parameters entered the
+flux calculation. Both mixed-row checks distinguished the wrong slot.
+The half-deficit slip fixture tests an algebraic inequality; it does
+not assert that such a slip satisfies the full source load relation.
+
+All eight pure-rotation negative controls failed strict positivity as
+predicted. At rest `β=0` leaves time and the rotation axis in the
+kernel; reversing the sign makes both negative. This persists as a
+failure of positivity after the oblique boost: for `M=0`, take any
+nonzero covector `n` in the kernel of `Q`. The `Q L` term then drops
+out of its quadratic form and `η L=−Id` leaves `β I |n|²/4`, with
+`I=2f²>0`. The positive sign lifts those directions.
+
+**A fixed positive β does not cover unbounded boosts.** All eight
+growing-boost ratios matched the frozen formula at both `k`. Around
+the sign change:
+
+| r | Second leading minor / `g⁴` | Positive definite? |
+|---:|---:|:---|
+| 32 | `3298536980479/17592186044416` | yes |
+| 64 | `−16777217/281474976710656` | no |
+| 128 | `−54043195998208001/4503599627370496` | no |
+
+Indeed `(s²+βa)(c²−βa)−s²c²=βa(1−βa)` since `c²−s²=1`.
+For any fixed `β>0`, eventually `βa>1` while the only independent
+chart skew entries have magnitudes `sg,cg=O(f/r)`. Thus a smaller
+chart neighborhood alone cannot fix this family. The finite bounded
+controls check signs and slots, not a uniform lower bound.
+
+## Receipt
+
+Preregistration `a3a74a0`; checker blob
+`eec431fcf52bed9aa7a0ac1b9ee75a52bc05b18f`; preprint blob
+`03763aebdefad695680bbf4619936bdbfe4d0572`. One isolated tosh run,
+nice +15 total, 30 CPU seconds and 256 MiB virtual memory limits.
+The lane was removed after the run.
+
+```sh
+tools/ilk-remote --lane cm-cold-combined --no-merge --rm tosh -- \
+  nice -n 10 bash -ec 'ulimit -t 30
+ulimit -v 262144
+exec python3 -B proto/amtflow/shatter/amt_cold_combined_check.py'
+```
