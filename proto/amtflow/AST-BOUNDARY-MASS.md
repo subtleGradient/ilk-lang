@@ -106,3 +106,14 @@ exchanges momentum with a metric, spin current or another field, include
 that exchange before using the static balance. A time-dependent through-
 flow or a different physical geometry requires its own slice calculation.
 These analytic controls follow freeze `220fe76`; no evolution was run.
+
+## Freeze B2 · can the printed current supply the exterior?
+
+Use the [PP current and positive load ledger](AMT-SCALE.md#L196) with
+flat partial conservation on the exterior **only**. Test an annulus
+outside any unknown core. Predict even arbitrary inner stresses cannot
+maintain a stationary loaded exterior. Test nonperiodic mean occupancy
+using an outward radial multiplier and a large outer cutoff, allowing
+skew momentum that need not be spatially integrable. Require a bound
+on the cost of the cutoff, identify where it fails and check against
+the signed tangential stress from B1. Analytic only.
