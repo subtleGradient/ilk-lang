@@ -1,7 +1,7 @@
 ---
 id: task-shatter-detect
 level: low
-status: in-progress
+status: pending
 blocked_by: ["task-shatter-collider-plan", "task-shatter-zoo"]
 ---
 
@@ -22,3 +22,5 @@ Done when known answers, random fields, adversarial replacements and two indepen
 2026-12-12: [D4 freeze](../proto/amtflow/DETECT3-D4-FREEZE.md) and [replay certificate](../proto/amtflow/DETECT3-D4.md). Independent Boolean reduction matched all D3 answers on both grids. One MEET fan stays enclosed across 31 regenerated drift chords by exact oriented completion; prescribed octahedron samples permit an unseen closure. Conditional discrete geometry only. Next: adjacent fans sharing a moving rim through touch; general contact, strand clearance and flow attribution remain open.
 
 2026-12-12: [D5 freeze](../proto/amtflow/DETECT3-D5-FREEZE.md) and [shared-rim certificate](../proto/amtflow/DETECT3-D5.md). Both settings matched 144 isolated pair contacts, 96 events and 176 pair verdicts in 88 histories; all 48 unsupported controls censored. Half-tick inspection missed 8/8 instantaneous pinches. Pivot from supplied completions to a withheld filling and nonmatching vertex–face contact; physical collision, strand clearance and fracture/flow attribution remain open.
+
+2026-12-12: [D6 freeze](../proto/amtflow/DETECT3-D6-FREEZE.md) and [unpaired reconstruction](../proto/amtflow/DETECT3-D6.md). Exact projected overlay recovered 96/96 supported histories, 16/16 penetrations and 48/48 required abstentions per triangulation. Vertex-only checks missed all eight edge-crossing penetrations. Fixed-projection graphs only; rounded inputs can erase contact. Next discriminator: moving projected edge crossing with certified replay motion and uncertainty. General contact, strand clearance and flow attribution remain open.
