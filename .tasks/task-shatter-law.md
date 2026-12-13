@@ -19,7 +19,7 @@ Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
 
-[Adaptive metric tests](../proto/amtflow/AST-SPLIT.md) distinguish a fixed external frame from one derived from material motion. Check whether cancellation of both electric and magnetic mixing at a single density can persist on an interval while retaining the longitudinal speed and a compressible equilibrium. Distinguish reflection from bulk delay.
+[Adaptive metric tests](../proto/amtflow/AST-SPLIT.md) distinguish a fixed external frame from one derived from material motion. [Interval cancellation](../proto/amtflow/AST-INTERVAL.md) forces a flat cone from unloaded rest in the tested family. Recheck the additional transverse obstruction after eliminating Gauss constraints and test whether shear-sensitive response is compatible with both signs of strain. Distinguish reflection from bulk delay.
 
 For any proposed source of persistent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence](../proto/amtflow/SC1-RECURRENCE.md) or [nonperiodic limit](../proto/amtflow/SC1-LIMIT.md) argument changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls. Numerical loss of regularity alone does not demonstrate a physical escape.
 

@@ -106,6 +106,8 @@ Two proposed alternatives keep a luminal longitudinal front. **I-A** keeps the m
 
 [Putting a metric into both equations](AST-SPLIT.md#s2--metric-inside-the-action) does not guarantee a common speed. One proposed metric gives equal fronts with an externally fixed frame, but speeds `1` and `5/4` in baseline units when the frame follows the material. The example tests the equations, not a measured speed of light. In a separate [interface test](AST-SPLIT.md#s3--normalization-versus-speed), changing the field normalization alone reflects part of a weak pulse without slowing propagation in either uniform region.
 
+Across [an interval of compression](AST-INTERVAL.md), canceling the leading electric and magnetic mixing in that moving-frame model requires constant field normalization and `r²=1/(1+C s²)`, where r is the light speed in baseline units and s is label density. Starting at `r(1)=1` forces `C=0`. Keeping the preprint's full metric volume factor does not restore a varying common speed. This excludes the tested coupling, not all ways for strain to affect light.
+
 ### U3 · Can strain generate a field?
 
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
