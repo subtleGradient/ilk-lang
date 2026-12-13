@@ -845,24 +845,36 @@ def number_bodies(module):
                             ("i64",) * 2 + ("i32",) * 4 + ("i64",) * 9 + ("i32",) * 5 + ("f64",))}
 
 
-def num_source(module):
-    bodies = {"lit": leaf(module), "ensure": callers(module)["ensure"], **number_bodies(module)}
-    src = "import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
+def body_defs(bodies):
+    src = ""
     for name, (_, body) in bodies.items():
         chunks = [str(list(body[i:i+64])) for i in range(0, len(body), 64)]
         src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
-    src += f"def litTable : IlkLean.Linux.Bytes := {list(literals(module))}\n"
+    return src
+
+
+def numeric_source(module):
+    src = body_defs(number_bodies(module))
     src += f"def pairsTable : IlkLean.Linux.Bytes := {list(literals(module, 0, 200))}\n"
     # Keep the kernel term shallow: 32 little-endian 128-bit entries per row.
     table = literals(module, 1024, 1024 + 617 * 16)
     words = [int.from_bytes(table[i:i+16], "little") for i in range(0, len(table), 16)]
     rows = [words[i:i+32] for i in range(0, len(words), 32)]
     src += f"def powersTable : List (List Nat) := {rows}\n"
-    src += (HERE / "Lit.lean").read_text()
-    src += (HERE / "Next.lean").read_text().split("def checked :=")[0] + "end Next\n"
-    src += (HERE / "Steps.lean").read_text()
     src += candidate(module, 13, "numBody") + candidate(module, 10, "digitBody")
     return src + (HERE / "Number.lean").read_text() + (HERE / "Digits.lean").read_text()
+
+
+def num_source(module):
+    src = "import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
+    src += body_defs({"lit": leaf(module), **callers(module)})
+    src += f"def litTable : IlkLean.Linux.Bytes := {list(literals(module))}\n"
+    src += f"def quoteTable : IlkLean.Linux.Bytes := {list(literals(module, 256, 512))}\n"
+    src += candidate(module, 5, "fastBody") + candidate(module, 1, "startBody")
+    src += (HERE / "Lit.lean").read_text() + (HERE / "Steps.lean").read_text()
+    src += (HERE / "Next.lean").read_text().split("def outer :")[0] + "end Next\n"
+    src += (HERE / "Resume.lean").read_text().split("abbrev Key")[0] + "end Resume\n"
+    return src + (HERE / "QuoteBase.lean").read_text() + numeric_source(module)
 
 
 def number_control(original):
@@ -892,6 +904,51 @@ def number_control(original):
         raise ValueError(f"unexpected integer gate traces: {runs}")
     return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "integer gate and -> or",
                     "node": runs, "rejected": "Decimal.testGate"}
+
+
+def number_stream(module):
+    # The deepest live frame ends at byte 11776, immediately before the
+    # formatter scratch. Reuse a text slice on either side of that walk.
+    probe = r"""
+      const mod = new WebAssembly.Module(require('fs').readFileSync(0));
+      const text = 'x'.repeat(98000);
+      const nodes = [[5,4],[4,text.length]];
+      for (let i=0; i<63; ++i) nodes.push([5,1]);
+      const samples = [0,-0,10,-10,99999999,100000000,100000001,9007199254740991,
+                       -9007199254740991,Infinity,-Infinity,NaN];
+      nodes.push([3,0,-9007199254740991], [5,samples.length]);
+      for (const x of samples) nodes.push([3,0,x]);
+      nodes.push([4,text.length]);
+      const size = 16*(nodes.length+1), a = Buffer.alloc(size+text.length);
+      a.writeUInt32LE(0x31544c46); a.writeUInt32LE(nodes.length,4); a.writeUInt32LE(text.length,8);
+      nodes.forEach(([tag,n,x],i)=>{
+        const p = 16*(i+1); a[p]=tag; a.writeUInt32LE(n,p+4);
+        if (Number.isNaN(x)) a.writeBigUInt64LE(0xfff0000000000001n,p+8);
+        else if (tag===3) a.writeDoubleLE(x,p+8);
+      });
+      a.write(text,size);
+      const rows = [1,2].map(i=>`${i}:T${text.length.toString(16)},${text}`).join('');
+      const deep = '['.repeat(63)+'-9007199254740991'+']'.repeat(63);
+      const values = samples.map(x=>Object.is(x,-0)?'$-0':Number.isFinite(x)?x:'$'+x);
+      const model = `0:["$1",${deep},${JSON.stringify(values)},"$2"]\n`;
+      const expected = Buffer.from(rows+model);
+      const traces = [];
+      for (const chunk of [0,1,17,98009,0xffffffff]) {
+        const {prepare, memory, start, out, next} = new WebAssembly.Instance(mod).exports;
+        const p = prepare(a.length); new Uint8Array(memory.buffer,p,a.length).set(a);
+        if (start(chunk)) throw Error('start');
+        const parts = [], lengths = [];
+        for (let j=0; j<=2*nodes.length+2; ++j) {
+          const n = next(); lengths.push(n);
+          if (!n) break;
+          parts.push(Buffer.from(new Uint8Array(memory.buffer,out(),n)));
+        }
+        if (lengths.at(-1)!==0 || !Buffer.concat(parts).equals(expected)) throw Error('number stream');
+        traces.push([chunk,lengths,memory.buffer.byteLength/65536]);
+      }
+      console.log(JSON.stringify({model,bytes:expected.length,traces}));
+    """
+    return json.loads(subprocess.check_output(["node", "-e", probe], input=module))
 
 
 def split_control(original):
@@ -924,10 +981,10 @@ def split_control(original):
                     "node": runs, "rejected": "Decimal.divisor"}
 
 
-def replay_numbers(module, subset):
+def number_controls(module, subset):
     mutant, control = number_control(module)
     split, split_mutant = split_control(module)
-    for data in (module, mutant, split):
+    for data in (mutant, split):
         src = num_source(data)
         if data == mutant:
             src = src[:src.index("theorem conversion ")] + "end Decimal\n"
@@ -942,32 +999,23 @@ def replay_numbers(module, subset):
             path.write_text(src + "\n" + subset_gate.audit_text(names))
             p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        if data == module:
-            if p.returncode or "warning:" in p.stdout:
-                raise RuntimeError(p.stdout[:5000])
-            findings = subset_gate.audit_axioms(p.stdout, names, subset)
-            if findings:
-                raise RuntimeError(str(findings))
-            audit = [line for line in p.stdout.splitlines() if line.startswith("'Decimal.")]
-            print(p.stdout.strip())
-        else:
-            target = control if data == mutant else split_mutant
-            name = target["rejected"].split(".")[1]
-            marker = ":= rfl" if data == mutant else "refine rfl"
-            line = src[:src.index(marker, src.index(f"theorem {name} "))].count("\n") + 1
-            if p.returncode != 1 or not re.search(
-                    rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError(f"expected Decimal.{name} rejection: " + p.stdout[:1500])
-    return audit, control, split_mutant
+        target = control if data == mutant else split_mutant
+        name = target["rejected"].split(".")[1]
+        marker = ":= rfl" if data == mutant else "refine rfl"
+        line = src[:src.index(marker, src.index(f"theorem {name} "))].count("\n") + 1
+        if p.returncode != 1 or not re.search(
+                rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+            raise RuntimeError(f"expected Decimal.{name} rejection: " + p.stdout[:1500])
+    return control, split_mutant
 
 
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
-             HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
+             HERE / "Flat.lean", HERE / "Array.lean", HERE / "QuoteBase.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
              HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean", HERE / "Number.lean",
-             HERE / "Steps.lean", HERE / "Digits.lean",
+             HERE / "Steps.lean", HERE / "Digits.lean", HERE / "NumberNode.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -996,6 +1044,7 @@ def main():
     reset, reset_control = wrong_reset(module)
     third, third_control = mixed_ids(module)
     growth, growth_control = growth_boundary(module)
+    numeric_stream = number_stream(module)
     arrays = array_cases(module)
     strings = string_cases(module)
     text_arrays = text_array_cases(module)
@@ -1004,7 +1053,7 @@ def main():
     if findings:
         raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
-    number_audit, number_mutant, split_mutant = replay_numbers(module, subset)
+    number_mutant, split_mutant = number_controls(module, subset)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
@@ -1016,11 +1065,13 @@ def main():
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", steps.split("namespace Flat")[1] + flat, re.M)]
+    quote_base = (HERE / "QuoteBase.lean").read_text()
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
-                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean", "Nested.lean"))
-    quote_mutants = quote_controls(module, quoting, subset)
-    quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
+                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean",
+                          "NumberNode.lean", "Nested.lean"))
+    quote_mutants = quote_controls(module, quote_base + quoting, subset)
+    quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quote_base + quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count, nested, growth, reset, third, object_bytes):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
@@ -1028,9 +1079,7 @@ def main():
                f"def litBytes : IlkLean.Wasm.Bytes := {list(body)}\n" + proof)
         audited = names
         if data != mutant:
-            for name, (_, code) in callers(data).items():
-                chunks = [str(list(code[i:i + 64])) for i in range(0, len(code), 64)]
-                src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
+            src += body_defs(callers(data))
             src += candidate(data, 5, "fastBody") + extra
             audited = names + caller_names
             if data == growth:
@@ -1046,7 +1095,10 @@ def main():
                     audited += flat_names
                 if data in (module, reset, third, object_bytes):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
-                    src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
+                    src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody")
+                    numbers = numeric_source(data)
+                    src += quote_base + numbers + quoting
+                    audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
                     audited += quote_names
                     if data == object_bytes:
                         src = src[:src.index("theorem enterKey ")] + "end Quote\n"
@@ -1065,7 +1117,7 @@ def main():
             findings = subset_gate.audit_axioms(p.stdout, audited, subset)
             if findings:
                 raise RuntimeError(str(findings))
-            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat.", "'Quote."))]
+            audit = [line for line in p.stdout.splitlines() if line.startswith(("'Lit.", "'Next.", "'Resume.", "'Flat.", "'Quote.", "'Decimal."))]
             print(p.stdout.strip())
         elif data == mutant:
             # Reject compiler failures, timeouts and unrelated proof errors as evidence.
@@ -1123,7 +1175,8 @@ def main():
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
                          "literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max "
                          "string bytes+14*n+122 <= 2^32 (B = aligned output base); "
-                         "well-formed mixed arrays, objects, strings and fixed literals with < 2^27 total nodes, "
+                         "well-formed mixed arrays, objects, strings, fixed literals, signed zero, infinities, NaNs and exact integers "
+                         "of magnitude below 2^53 with < 2^27 total nodes, "
                          "at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes"
                          "+120 <= 2^32, including empty containers, quoted keys and multi-level closes; "
                          "both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, "
@@ -1140,13 +1193,14 @@ def main():
                          "internal num special paths through return, finite sign and integer gate, exact integers "
                          "below 2^53 through utoa, scratch, copy and return against draft numberText, "
                          "Schubfach unpack to PC 115, utoa below 10^17, Schubfach output witnesses only; "
-                         "no number stream composition or general encoder proof"),
+                         "no general finite-double or encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in {**callers(module), **number_bodies(module)}.items()},
                "offset": offset, "body": body.hex(),
-                "audit": audit + number_audit,
+                "audit": audit,
                 "number_mutant": number_mutant,
                 "split_mutant": split_mutant,
+                "number_stream": numeric_stream,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,
                "text_array_cases": text_arrays,

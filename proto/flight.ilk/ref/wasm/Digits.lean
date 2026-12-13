@@ -414,7 +414,7 @@ theorem copyReturn (s : State) (p : Word) (b : Bits) (d : Word) (frames : s.fram
     have copy : Steps code 8 (active base frame p d (11808-d) 0) (resume base frame p d (11808-d))
         (writes p (11808-d)) := by
       refine fun f log => ?_
-      refine internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+      refine internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
         base frame p d (11808-d) f log room
     have ret : Steps code 1 (resume base frame p d (11808-d))
         { s with stack := [.i32 (p+(11808-d))],mem := moved s.mem p d (11808-d) } := by

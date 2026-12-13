@@ -12,11 +12,12 @@ def num : Func := ⟨[.i32,.i64],[.i32], [.i64,.i64,.i32,.i32,.i32,.i32,.i64,.i6
 def utoa : Func := ⟨[.i64,.i32],[.i32],[.i32,.i32,.i32,.i64],digitBody⟩
 def umulh : Func := ⟨[.i64,.i64],[.i64],List.replicate 6 .i64,(decodeBody umulhBytes).getD []⟩
 def rop : Func := ⟨[.i64,.i64,.i64],[.i64],[.i64],(decodeBody ropBytes).getD []⟩
-def stub : Func := ⟨[],[],[],[]⟩
-def code := install ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+def numeric := [utoa,umulh,rop,num]
+def suffix : Module := ⟨[],[Quote.hexFn,Quote.text,Quote.fn] ++ numeric,65536⟩
+def code := install suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
 
-theorem binding : install ⟨[],[stub,stub,stub,{ utoa with body := (decodeBody utoaBytes).getD [] },umulh,rop,{ num with body := (decodeBody numBytes).getD [] }],65536⟩
-    stub stub stub stub stub stub = code := by
+theorem binding : install ⟨[],[Quote.hexFn,Quote.text,Quote.fn,{ utoa with body := (decodeBody utoaBytes).getD [] },umulh,rop,{ num with body := (decodeBody numBytes).getD [] }],65536⟩
+    Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn = code := by
   simp only [numDecoded,digitsDecoded]; refine rfl
 
 def mem : Mem := fun x =>
@@ -84,7 +85,7 @@ theorem nanRun (s : State) (p : Word) (b : Bits) (e : Flight.expOf b.toNat = 204
     simp only [a,ge]; refine rfl
   have z : runGo code 14 t [] = finish s p 313 6 := by
     simp only [t,ne]
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 313 6 1 [] bounds
     refine Eq.trans (b := runGo code 9 (active base frame p 313 6 0) []) rfl ?_
     refine Eq.trans copy rfl
@@ -95,7 +96,7 @@ theorem nanText (s : State) (p : Word) (b : Bits) (e : Flight.expOf b.toNat = 20
     (table : holds s.mem 313 (IlkLean.Linux.ascii "\"$NaN\"")) :
     emitted p (Flight.numberText b.toNat) (invoke code 13 [.i32 p,.i64 b] s 25) := by
   simp only [nanRun s p b e h bounds,Flight.numberText,ite_eq_left e,ite_eq_left h]
-  have out := emit ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+  have out := emit suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
     s p 313 6 _ rfl bounds table
   simp only [Lit.run,bounds,ite_true] at out
   refine out
@@ -558,7 +559,7 @@ theorem minusZero (s : State) (p : Word) (room : fits s p 342 5 = true) :
   let base : State := { s with stack := [],frames := [] }
   let frame := retFrame p 0x8000000000000000 45 [⟨47,0,0⟩,⟨55,0,0⟩]
   by
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 342 5 1 [] room
     refine Eq.trans (b := runGo code 9 (active base frame p 342 5 0) []) rfl ?_
     refine Eq.trans copy rfl
@@ -568,7 +569,7 @@ theorem minusInfinity (s : State) (p : Word) (room : fits s p 330 12 = true) :
   let base : State := { s with stack := [],frames := [] }
   let frame := retFrame p 0xfff0000000000000 26 [⟨28,0,0⟩,⟨34,0,0⟩]
   by
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 330 12 1 [] room
     refine Eq.trans (b := runGo code 9 (active base frame p 330 12 0) []) rfl ?_
     refine Eq.trans copy rfl
@@ -578,7 +579,7 @@ theorem plusInfinity (s : State) (p : Word) (room : fits s p 319 11 = true) :
   let base : State := { s with stack := [],frames := [] }
   let frame := retFrame p 0x7ff0000000000000 32 [⟨34,0,0⟩]
   by
-    have copy := internal ⟨[],[stub,stub,stub,utoa,umulh,rop,num],65536⟩ stub stub stub stub stub stub
+    have copy := internal suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
       base frame p 319 11 1 [] room
     refine Eq.trans (b := runGo code 9 (active base frame p 319 11 0) []) rfl ?_
     refine Eq.trans copy rfl
