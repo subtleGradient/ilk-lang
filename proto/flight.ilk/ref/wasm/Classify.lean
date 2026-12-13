@@ -588,16 +588,16 @@ theorem classifyValue (l : Layout) (mem : Mem) (saved id sp pos i p len : Word) 
 
 -- The empty string also executes the load at 290. Require an accessible byte,
 -- but no particular value there: the length guard masks it out.
-theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
+theorem dispatchAt (l : Layout) (mem : Mem) (saved sp pos i p len : Word) (t : Tail)
     (bs : Row) (valid : Flight.wtf8Ok bs = true) (input : holds mem (source l mem p).toNat bs)
     (size : len.toNat = bs.length) (inlineRow : Flight.isTextRow bs = false)
     (node : p.toNat+8+4 ≤ l.1*65536)
     (head : (source l mem p).toNat+1 ≤ l.1*65536)
     (small : len.toNat < 2^31) (room : (source l mem p).toNat+len.toNat ≤ l.1*65536) (max : l.1 ≤ 65536) :
-    let s := world l mem saved 0
-    ∃ fuel, Steps encoder fuel (atPC s pos i (stringLocals p 4 len t) 154)
+    let s := world l mem saved sp
+    ∃ fuel, Steps encoder fuel (atPC s pos i (stringLocals p 4 len t) 253 (arms.drop 6))
       (activeQuote s pos i p len (source l mem p) t) :=
-  let s := world l mem saved 0
+  let s := world l mem saved sp
   let src := source l mem p
   let after : Tail := (p,4,len,src,t.2.2.2.2)
   let labels := arms.drop 6
@@ -606,8 +606,7 @@ theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
   let caller := atPC s pos i after 261 labels
   let args := [Val.i32 (boolI32 (irel .ne len 0)),.i32 len,.i32 src,.i32 pos]
   by
-    have ⟨_,check⟩ := classifyValue l mem saved (modelId l) 0 pos i p len t bs valid input size node small room max
-    have test := chain (selectString l mem saved (modelId l) pos i p len t) check
+    have ⟨_,test⟩ := classifyValue l mem saved (modelId l) sp pos i p len t bs valid input size node small room max
     simp only [textBinding,inlineRow] at test
     have d : Steps M 8 (result caller false)
         (atPC s pos i after 290 branch (.i32 src :: args)) := by
@@ -627,6 +626,18 @@ theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
     simp only [textBinding]
     refine ⟨_,chain test
       (chain (chain d (single (Eq.trans e (ite_eq_left hb)))) f)⟩
+
+theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
+    (bs : Row) (valid : Flight.wtf8Ok bs = true) (input : holds mem (source l mem p).toNat bs)
+    (size : len.toNat = bs.length) (inlineRow : Flight.isTextRow bs = false)
+    (node : p.toNat+8+4 ≤ l.1*65536)
+    (head : (source l mem p).toNat+1 ≤ l.1*65536)
+    (small : len.toNat < 2^31) (room : (source l mem p).toNat+len.toNat ≤ l.1*65536) (max : l.1 ≤ 65536) :
+    let s := world l mem saved 0
+    ∃ fuel, Steps encoder fuel (atPC s pos i (stringLocals p 4 len t) 154)
+      (activeQuote s pos i p len (source l mem p) t) := by
+    have ⟨_,test⟩ := dispatchAt l mem saved 0 pos i p len t bs valid input size inlineRow node head small room max
+    refine ⟨_,chain (selectString l mem saved (modelId l) pos i p len t) test⟩
 
 def layoutAfter (l : Layout) (goal : Nat) : Layout :=
   if goal ≤ (cap l).toNat then l else

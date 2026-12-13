@@ -251,26 +251,24 @@ theorem preserveUpload (a : Row) (mem out : Mem) (p n : Nat) (upload : holds mem
 
 -- PC 94 reserves the model prefix. The text-row reservation leaves
 -- enough cached room even if the first piece was not returned.
-theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre : Row)
-    (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
-    (acc : Acc l mem pos pre) (hit : pos.toNat+18 ≤ (cap l).toNat)
-    (fit : pos.toNat+Flight.fieldA a 0*6+122 ≤ 2^32) :
-    Pending encoder l (scanRoot l mem saved id pos t 9) (pre ++ modelBytes a) :=
+theorem switchModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail)
+    (dom : Domain l) (reset : modelId l = 0) (hit : pos.toNat+18 ≤ (cap l).toNat) :
+    Steps encoder 40 (scanCursor l mem saved id pos (total l) t 9)
+      (again l (writeBytes mem pos.toNat 2 14896) saved 0 (pos+2) 0 t) [⟨pos.toNat,2⟩] :=
   let s := textWorld l mem saved 0 id 0
-  let fr : Frame := ⟨5,97,.i32 pos :: .i32 1 :: locals t,[⟨111,0,0⟩],0,1⟩
+  let fr : Frame := ⟨5,97,.i32 pos :: .i32 (total l) :: locals t,[⟨111,0,0⟩],0,1⟩
   let M := Resume.code rest unused
   let out := writeBytes mem pos.toNat 2 14896
   by
-    have ⟨dom,n,reset,gap,_⟩ := ready
     have max := dom.2.1
     have valid := dom.2.2.2.2.1
-    have a1 : Steps M 3 (scanRoot l mem saved id pos t 9)
-        (scanRoot l mem saved id pos t 12 [.i32 (boolI32 (decide ((1 : Word).toNat ≥ (total l).toNat)))]) := by
+    have a1 : Steps M 3 (scanCursor l mem saved id pos (total l) t 9)
+        (scanCursor l mem saved id pos (total l) t 12 [.i32 (boolI32 (decide ((total l).toNat ≥ (total l).toNat)))]) := by
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
-    simp only [n] at a1
-    have a2 : Steps M 15 (scanRoot l mem saved id pos t 12 [.i32 1])
+    simp only [decide_eq_true (Nat.le_refl (total l).toNat)] at a1
+    have a2 : Steps M 15 (scanCursor l mem saved id pos (total l) t 12 [.i32 1])
         (ensuring (env s (cap l) 0) fr pos 2 11 0
           [.i32 (boolI32 (irel .leU (wanted pos 2) ((cap l).setWidth 64)))]) := by
       refine quiet _ _ _ _ ?_
@@ -281,22 +279,35 @@ theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre
       (Nat.le_trans h (Nat.le_of_lt (cap l).isLt))).1
     simp only [ensureCost,ensured,ite_eq_left h] at plan
     have a3 : Steps M 2 { env s (cap l) 0 with frames := [fr] }
-        (atPC s pos 1 t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) := by
+        (atPC s pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) := by
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
-    have store : step M (atPC s pos 1 t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) =
+    have store : step M (atPC s pos (total l) t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) =
         if inBounds s pos.toNat 2 then Outcome.next
-          (atPC { s with mem := out } pos 1 t 100 [⟨111,0,0⟩]) [⟨pos.toNat,2⟩]
+          (atPC { s with mem := out } pos (total l) t 100 [⟨111,0,0⟩]) [⟨pos.toNat,2⟩]
         else .trap "out of bounds store" := rfl
     have safe : inBounds s pos.toNat 2 = true := decide_eq_true (by omega : pos.toNat+2 ≤ l.1*65536)
-    have switch : Steps M 17 (atPC { s with mem := out } pos 1 t 100 [⟨111,0,0⟩])
+    have switch : Steps M 17 (atPC { s with mem := out } pos (total l) t 100 [⟨111,0,0⟩])
         (again l out saved 0 (pos+2) 0 t) := by
       simp only [again,world,reset]
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
     have path := chain (chain (chain a1 a2) plan) (chain a3 (chain (single (Eq.trans store (ite_eq_left safe))) switch))
+    simp only [encoder,Resume.binding]
+    refine path
+
+theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre : Row)
+    (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
+    (acc : Acc l mem pos pre) (hit : pos.toNat+18 ≤ (cap l).toNat)
+    (fit : pos.toNat+Flight.fieldA a 0*6+122 ≤ 2^32) :
+    Pending encoder l (scanRoot l mem saved id pos t 9) (pre ++ modelBytes a) :=
+  let out := writeBytes mem pos.toNat 2 14896
+  by
+    have ⟨dom,n,reset,gap,_⟩ := ready
+    have path := switchModel l mem saved id pos t dom reset hit
+    simp only [n,encoder,Resume.binding] at path
     have prefixPiece := pairPiece mem pos.toNat 14896 48 58 rfl rfl
     have low := acc.1
     have old := transfer acc (new := out)
@@ -377,55 +388,81 @@ theorem scanCut (l : Layout) (mem : Mem) (id pos : Word) (t : Tail) (a pre : Row
 
 def rootTail : Tail := (65552,0,0,0,0,0)
 
+def inspecting (s : State) (pos i : Word) (t : Tail) (pc : Nat) (st : List Val := []) :=
+  atPC s pos (i+1) (ptr i,t.2) pc Resume.scanLabels st
+
+theorem inspectNode (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
+    (more : i.toNat < (total l).toNat) (room : (ptr i).toNat+12 ≤ l.1*65536) :
+    Steps encoder 16 (scanCursor l mem saved id pos i t 9)
+      (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 (tag mem i)]) :=
+  let M := Resume.code rest unused
+  let s := textWorld l mem saved 0 id 0
+  let u := fun pc st => inspecting s pos i t pc st
+  by
+    have a : Steps M 3 (scanCursor l mem saved id pos i t 9)
+        (scanCursor l mem saved id pos i t 12 [.i32 (boolI32 (decide (i.toNat ≥ (total l).toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [decide_eq_false (Nat.not_le_of_gt more)] at a
+    have b : Steps M 12 (scanCursor l mem saved id pos i t 12 [.i32 0]) (u 24 [.i32 (ptr i)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have c : step M (u 24 [.i32 (ptr i)]) =
+        if inBounds (s) (ptr i).toNat 1 then Outcome.next (u 25 [.i32 (tag mem i)]) []
+        else .trap "out of bounds load" := rfl
+    have r1 : inBounds s (ptr i).toNat 1 = true := decide_eq_true (by omega : (ptr i).toNat+1 ≤ l.1*65536)
+    simp only [encoder,Resume.binding]
+    refine chain (chain a b) (single (Eq.trans c (ite_eq_left r1)))
+
+theorem scanString (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
+    (room : (ptr i).toNat+12 ≤ l.1*65536) :
+    Steps encoder 11 (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 4])
+      (rowAt (textWorld l mem saved 0 id 0) pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) :=
+  let M := Resume.code rest unused
+  let s := textWorld l mem saved 0 id 0
+  let u := fun pc st => inspecting s pos i t pc st
+  let v := fun pc st => atPC s pos (i+1) (ptr i,t.2) pc stringLabels st
+  let w := fun pc st => atPC s pos (i+1) (ptr i,t.2.1,field mem i,t.2.2.2) pc stringLabels st
+  by
+    have d : Steps M 4 (u 25 [.i32 4]) (v 29 [.i32 (ptr i)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have e : step M (v 29 [.i32 (ptr i)]) =
+        if inBounds (s) ((ptr i).toNat+4) 4 then Outcome.next (v 30 [.i32 (field mem i)]) []
+        else .trap "out of bounds load" := rfl
+    have f : Steps M 3 (v 30 [.i32 (field mem i)]) (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun x log => ?_
+      refine rfl
+    have g : step M (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) =
+        if inBounds (s) ((ptr i).toNat+8) 4 then Outcome.next
+          (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)]) []
+        else .trap "out of bounds load" := rfl
+    have h : Steps M 2 (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)])
+        (rowAt (s) pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) := by
+      refine quiet _ _ _ _ ?_
+      refine fun x log => ?_
+      refine rfl
+    have r2 : inBounds s ((ptr i).toNat+4) 4 = true := decide_eq_true (by omega : (ptr i).toNat+4+4 ≤ l.1*65536)
+    have r3 : inBounds s ((ptr i).toNat+8) 4 = true := decide_eq_true room
+    simp only [encoder,Resume.binding]
+    refine chain (chain d (single (Eq.trans e (ite_eq_left r2)))) (chain f (chain (single (Eq.trans g (ite_eq_left r3))) h))
+
 theorem scanLoad (l : Layout) (mem : Mem) (n : total l = 1) (pages : 2 ≤ l.1)
     (kind : tag mem 0 = 4) :
     Steps encoder 27 (scanAt l mem 0 0 9)
       (rowAt (passZero l mem) (base l) 1 (source l mem 65552) (field mem 0) rootTail 36 stringLabels) :=
-  let M := Resume.code rest unused
-  let u := fun pc st => scanAt l mem 1 65552 pc st
-  let v := fun pc st => scanAt l mem 1 65552 pc st stringLabels
-  let w := fun pc st => atPC (passZero l mem) (base l) 1 (65552,0,field mem 0,0,0,0) pc stringLabels st
   by
-    have a : Steps M 3 (scanAt l mem 0 0 9)
-        (scanAt l mem 0 0 12 [.i32 (boolI32 (decide ((0 : Word).toNat ≥ (total l).toNat)))]) := by
-      refine quiet _ _ _ _ ?_
-      refine fun f log => ?_
-      refine rfl
-    simp only [n] at a
-    have b : Steps M 12 (scanAt l mem 0 0 12 [.i32 0]) (u 24 [.i32 65552]) := by
-      refine quiet _ _ _ _ ?_
-      refine fun f log => ?_
-      refine rfl
-    have c : step M (u 24 [.i32 65552]) =
-        if inBounds (passZero l mem) 65552 1 then Outcome.next (u 25 [.i32 (tag mem 0)]) []
-        else .trap "out of bounds load" := rfl
-    simp only [kind] at c
-    have d : Steps M 4 (u 25 [.i32 4]) (v 29 [.i32 65552]) := by
-      refine quiet _ _ _ _ ?_
-      refine fun f log => ?_
-      refine rfl
-    have e : step M (v 29 [.i32 65552]) =
-        if inBounds (passZero l mem) 65556 4 then Outcome.next (v 30 [.i32 (field mem 0)]) []
-        else .trap "out of bounds load" := rfl
-    have f : Steps M 3 (v 30 [.i32 (field mem 0)]) (w 33 [.i32 65552,.i32 (65552+16*total l)]) := by
-      refine quiet _ _ _ _ ?_
-      refine fun x log => ?_
-      refine rfl
-    have g : step M (w 33 [.i32 65552,.i32 (65552+16*total l)]) =
-        if inBounds (passZero l mem) 65560 4 then Outcome.next
-          (w 34 [.i32 (byte (readBytes mem 65560 4)),.i32 (65552+16*total l)]) []
-        else .trap "out of bounds load" := rfl
-    have h : Steps M 2 (w 34 [.i32 (byte (readBytes mem 65560 4)),.i32 (65552+16*total l)])
-        (rowAt (passZero l mem) (base l) 1 (source l mem 65552) (field mem 0) rootTail 36 stringLabels) := by
-      refine quiet _ _ _ _ ?_
-      refine fun x log => ?_
-      refine rfl
-    have r1 : inBounds (passZero l mem) 65552 1 = true := decide_eq_true (by omega : 65552+1 ≤ l.1*65536)
-    have r2 : inBounds (passZero l mem) 65556 4 = true := decide_eq_true (by omega : 65556+4 ≤ l.1*65536)
-    have r3 : inBounds (passZero l mem) 65560 4 = true := decide_eq_true (by omega : 65560+4 ≤ l.1*65536)
-    simp only [encoder,Resume.binding]
-    refine chain (chain (chain a b) (single (Eq.trans c (ite_eq_left r1))))
-      (chain (chain d (single (Eq.trans e (ite_eq_left r2)))) (chain f (chain (single (Eq.trans g (ite_eq_left r3))) h)))
+    have addr : (ptr 0).toNat = 65552 := rfl
+    have room : (ptr 0).toNat+12 ≤ l.1*65536 := by omega
+    have path := inspectNode l mem 0 0 (base l) 0 zeroes (by simp only [n]; decide) room
+    simp only [kind] at path
+    have run := chain path (scanString l mem 0 0 (base l) 0 zeroes room)
+    simp only [scanCursor,scanAt,textWorld,passZero,zeroes,rootTail] at run ⊢
+    refine run
 
 def rootBudget (l : Layout) (a : Row) :=
   (base l).toNat + (Flight.textRows a).length + Flight.fieldA a 0*6+122 ≤ 2^32

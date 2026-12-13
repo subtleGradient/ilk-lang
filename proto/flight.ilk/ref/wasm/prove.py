@@ -434,7 +434,7 @@ def wrong_reset(original):
         if rows != [[chunk, sizes, f'0:"${ref}"\n'] for chunk, sizes in cuts]:
             raise ValueError(f"wrong ID reset observation: {rows}")
     return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "model ID reset 0 -> 1",
-                    "node": [good, bad], "rejected": "Quote.toModel"}
+                    "node": [good, bad], "rejected": "Quote.switchModel"}
 
 
 def mixed_ids(original):
@@ -747,11 +747,11 @@ def main():
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected Quote.refPrefix rejection: " + p.stdout[:1200])
         elif data == reset:
-            switch = src.index("    have switch : Steps M 17", src.index("theorem toModel "))
+            switch = src.index("    have switch : Steps M 17", src.index("theorem switchModel "))
             line = src[:src.index("      refine rfl", switch)].count("\n") + 1
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError("expected Quote.toModel rejection: " + p.stdout[:1200])
+                raise RuntimeError("expected Quote.switchModel rejection: " + p.stdout[:1200])
         elif data == count:
             line = src[:src.index("  refine rfl", src.index("theorem subtract "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
