@@ -855,6 +855,11 @@ confirms the growth test. [AT146](../proto/amtflow/AMT-CONE-HOLE.md)
 tests cold patches. Return to the source connection: can
 the signed recoil be tested on an arbitrarily short slab?
 
+[AT146 review](../proto/amtflow/AMT-CONE-HOLE-REVIEW.md)
+confirms the vacuum result. [AT147](../proto/amtflow/AMT-RECOIL-SLAB.md)
+sharpens the recoil test. Check the exceptional hyperelastic
+coefficient and distinguish loss of sign from an actual escape.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

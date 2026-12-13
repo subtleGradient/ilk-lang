@@ -772,6 +772,12 @@ edge, even on a finite slab without assuming global evolution.
 test. [A timelike cap](AMT-CONE-HOLE.md) propagates a cold
 initial patch inside its inner light cone when q stays
 locally away from zero, without a rapidity bound.
+[Vacuum review](AMT-CONE-HOLE-REVIEW.md) also proves a
+weaker speed bound from relative pressure alone.
+[Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
+every positive-duration compact slab under AT4's coefficient
+assumptions, by adding a zero double divergence from the
+free Maxwell stress.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
