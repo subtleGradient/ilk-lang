@@ -745,6 +745,11 @@ verifies the leading response. [AT124](../proto/amtflow/AMT-OPTICAL-RESIDUAL-SIG
 finds the nonlinear failure. Test the whole common radial
 response rather than tuning the polynomial.
 
+[AT124 review](../proto/amtflow/AMT-OPTICAL-RESIDUAL-SIGN-REVIEW.md)
+confirms the circle failure. [AT125](../proto/amtflow/AMT-OPTICAL-RESIDUAL-RADIAL.md)
+tests radial clocks. Separate the four quadratic entries
+and vary the direction of concurrent slip.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

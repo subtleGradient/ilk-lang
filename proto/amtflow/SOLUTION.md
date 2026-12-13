@@ -677,6 +677,10 @@ the weak estimate. [The nonlinear sign test](AMT-OPTICAL-RESIDUAL-SIGN.md)
 proves exact coverage in planar symmetry, but a smooth
 three-dimensional release with a steep clock gradient
 defeats every regular lift by circulation.
+[Sign review](AMT-OPTICAL-RESIDUAL-SIGN-REVIEW.md) confirms
+the filled-disk obstruction. [Common radial clocks](AMT-OPTICAL-RESIDUAL-RADIAL.md)
+require incompatible cold slopes for circulation coverage
+and pure-slip slowing.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
