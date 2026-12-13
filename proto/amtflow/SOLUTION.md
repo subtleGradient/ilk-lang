@@ -936,6 +936,10 @@ emission and identifies the finite common shift work.
 the estimate. [Permanent radiation](AMT-NULL-ESCAPE.md)
 tests whether the emitted energy escapes even at infinite
 time for the three-clock comparison.
+[Escape review](AMT-NULL-ESCAPE-REVIEW.md) confirms nonzero
+asymptotic field energy. [Stationary pump test](AMT-NULL-STATIC.md)
+uses the full coupling and all three clock gradients to
+test static localization without a small total norm.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
