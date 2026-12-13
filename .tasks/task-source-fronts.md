@@ -1,11 +1,13 @@
 ---
 id: task-source-fronts
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-source-cavitation"]
 ---
 
 # Trace one incoming front from rest to first slip
+
+**Source trace complete.** [Wave](../proto/amtflow/sources/FRONT-WAVE.md) → [momentum](../proto/amtflow/sources/FRONT-MOMENTUM.md) → [launch history](../proto/amtflow/sources/FRONT-LAUNCHES.md) → [slip](../proto/amtflow/sources/FRONT-SLIP.md) → [defect](../proto/amtflow/sources/FRONT-DEFECT.md). The first undecided input is the finite drive and its transverse content. [Law admission](task-shatter-law.md) stays blocked.
 
 Start with [onset](../proto/amtflow/sources/wiki/onset.md). In [CM 141–188](../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L188) elastic displacement gives strain; the later couple describes velocities on opposite sides of a slip plane. Which data produce those velocities?
 

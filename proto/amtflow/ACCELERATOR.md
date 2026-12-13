@@ -14,6 +14,18 @@ In [CM 169–201](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitatio
 | Inception and beyond | [Preprint 516–575](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L516-L575), [CM 217–235](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L217-L235) and [558–576](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L558-L576) | Locate the transition from compatible flow to defect inertia and the conditions for the moving boundary. Neither the pre-existing sphere nor a standing-wave root supplies initial wall data by itself. |
 | Impact | [CM 945–967](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L945-L967), [1027–1064](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1064) and [condensed 2390–2428](../../repos/asymmetric-tensor/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2390-L2428) | Identify the mass, length and probe behind each coefficient. Flag electron-referenced times as conditioned. Never choose the desired particle mass to set the viscosity of the intact medium. |
 
+### Checks before writing the first update
+
+| Decision | Source record |
+|---|---|
+| What enters from outside? | [Intact wave](sources/FRONT-WAVE.md): specify the boundary quantity, spatial profile, timing and release. Keep the source’s bulk and P-wave conventions distinct. |
+| What drives motion from rest? | [Compatible momentum](sources/FRONT-MOMENTUM.md): the dynamic density weighting vanishes at rest. Do not divide by it to initialize acceleration. |
+| Did the launch supply the couple? | [Launch provenance](sources/FRONT-LAUNCHES.md): G5 supplies the velocity gradient. RANDOM-LOAD already records a kick at step zero. |
+| What changes during contact? | [Slip trace](sources/FRONT-SLIP.md): follow both velocity derivatives, incoming vorticity and pressure–density alignment. The step from imposed compression to first slip remains open. |
+| What initializes a new boundary? | [Inception to moving wall](sources/FRONT-DEFECT.md): identify the first surface, normal speed and transfers before continuing through yield. |
+| Which coefficients are available? | [Transport scales](sources/IMPACT-TRANSPORT.md): distinguish a known core’s viscosity from an intact-medium input. Resolve the mixing length before lock and the bulk response. |
+| Which observation counts as rupture? | [Impact and yield](sources/IMPACT-YIELD.md): identify the impact clock and strength, then track actual changes of connectivity and outgoing flux. A specified electron collision is a separate conditioned case. |
+
 ## First replay after admission
 
 Our diagnostic design, separate from the random discovery sample:

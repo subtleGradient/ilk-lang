@@ -14,4 +14,6 @@ Start by identifying the boundary. Binyamin changes the question several times w
 
 **Common wrong turn:** assigning the stream’s zero normal component at a turning point to the radius for the entire history. Reread the moving-wall equation before making that substitution.
 
+For a **new** wall, [trace the change of inertia](../FRONT-DEFECT.md). What selects the first closed surface and its normal velocity from the incident fields? Keep both as questions before applying the moving-wall equation.
+
 Next: [how the opening begins](onset.md) · [what volume moves](volume.md) · [when shedding ends](loss.md)

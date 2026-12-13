@@ -9,6 +9,8 @@ blocked_by: ["task-source-release", "task-shatter-state", "task-shatter-response
 
 Require the [front trace](task-source-fronts.md) and [impact input classification](task-source-impact.md). Resolve every unknown needed in the proposed intact domain before admission. Keep later transitions outside it until independently supported.
 
+**Open at the first step:** specify the drive and incoming transverse content, identify the acceleration law at uniform rest without dividing by vanishing dynamic density, and trace the stress history through overlap. Follow the [seven decisions](../proto/amtflow/ACCELERATOR.md#checks-before-writing-the-first-update). A prescribed sliding layer cannot discharge these requirements.
+
 **Stopped.** The [source reset](task-source-reset.md) supersedes every
 next step below. The AT series is historical; start any future
 replacement with the source's own sequence, not the last comparison.

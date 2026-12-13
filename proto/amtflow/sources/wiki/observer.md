@@ -12,4 +12,6 @@ For “does light slow down?” read [CM 1142–1167](../../../../repos/asymmetr
 
 For a change of frame, use [PP §10](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1400-L1540). For a received astronomical signal use [CLE Appendix D](../../../../repos/asymmetric-tensor/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L520-L571). Keep source and observer labels on the clocks.
 
+**Which longitudinal speed?** [CM 152–166](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L152-L166) uses `c² = K_bulk/ρ_τ` for the bulk speed. [Nuclear Geometry 405–410](../../../../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L405-L410) uses `c² = (K_bulk + 4μ_s/3)/ρ_τ` for the P-wave. Keep each passage’s Poisson ratio with its definition. See [intact waves](../FRONT-WAVE.md).
+
 Next: [which pressure reserve?](tensor.md) · [why fronts bend inward](attraction.md) · [wall motion](wall.md)
