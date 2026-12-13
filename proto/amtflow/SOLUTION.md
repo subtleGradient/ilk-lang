@@ -765,6 +765,9 @@ traces, as a necessary condition on a global solution.
 cutoff at angular atoms. [Directional support](AMT-CONE-ANGULAR-SUPPORT.md)
 relates earlier spreading to the convex hull of the final
 ray directions and bounds pressure integrated across slabs.
+[An exposed-cap test](AMT-CONE-EDGE.md) requires a
+nonintegrable loss of normal stiffness near a compact pulse
+edge, even on a finite slab without assuming global evolution.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
