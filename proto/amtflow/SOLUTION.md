@@ -192,6 +192,10 @@ Independent audits confirm the [dilution estimate](AST-CUBIC-DILUTE-REVIEW.md) a
 
 [Acoustic ringdown](AST-CUBIC-RINGDOWN.md) produces signed charge after a brief two-harmonic mechanical launch. Oppositely traveling sound components supply frequency without net wave vector. The computed charge survives acoustic decay at leading perturbative order; the nonlinear result is for finite observation times and does not meet the binding comparison.
 
+[Independent review](AST-CUBIC-RINGDOWN-REVIEW.md) confirms the resonance coefficients and corrects edge curl by cutting off the forcing potential before taking its gradient.
+
+[One acoustic harmonic can supply its own second harmonic](AST-CUBIC-SELF-HARMONIC.md). Relativistic inertia and nonlinear stress generate the missing mode. In the tuned standing-wave control the resulting bulk charge is eighth order and keeps its sign when the launch is reversed. A compact edge can mask this effect at seventh order, so the test uses an interior measurement or a paired reversal.
+
 [The clock comparison](AST-FREQUENCY.md) leaves one conditional interpretation of the proposed frequency increase. A carrier with spatially uniform rest phase oscillates γ times faster at a fixed lab detector after a boost. The moving center completes only `1/γ` as many cycles per lab second. The first rate can track energy without spinning anything up. The rest energy–frequency relation is an input.
 
 [The source distinguishes compressible bulk from an incompressible core limit](RELATIVITY.md). Binyamin explicitly proposes that contraction accelerates internal circulation. Lean theorem 132 proves a volume relation given contraction and fixed transverse area. That same relation is compatible with unchanged proper density, so it cannot by itself predict faster internal motion. Derive the transfer and compare like clocks. [In a common homogeneous metric](AST-CONES.md), rods, clocks and light can agree locally; layering an additional clock slowdown onto ordinary relativistic Doppler kinematics gives a different, excluded prediction.

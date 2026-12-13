@@ -142,8 +142,11 @@ this pulse tend to zero by their forced wave equations. Continuous
 dependence at fixed ν,T therefore preserves both signs for a
 sufficiently short **finite** pulse. No impulsive force is needed.
 
-Multiply the spatial forcing by a smooth cube cutoff, constant
-inside and tapering over unit width. By finite propagation the
+The original componentwise cube cutoff creates edge curl. For
+longitudinal forcing use the [reviewed correction](AST-CUBIC-RINGDOWN-REVIEW.md#L97):
+take the gradient **after** multiplying the potential
+`ε w(c/k)[A cos(kx₁)+(B/2)cos(2kx₁)]` by the smooth cube cutoff,
+constant inside and tapering over unit width. By finite propagation the
 interior beyond distance `T+h` has the periodic coefficients.
 Choose its length an integer number of wavelengths. The remaining
 disturbed layer costs `O_{T,h,ν}(L²)` in coefficient integrals for

@@ -87,6 +87,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CS6 audit](../proto/amtflow/AST-CUBIC-DILUTE-REVIEW.md) and [CS7 audit](../proto/amtflow/AST-CUBIC-APERTURE-REVIEW.md) confirm the conditional exclusions. [CR1](../proto/amtflow/AST-CUBIC-RINGDOWN.md) tests undriven sound conversion after a velocity launch. Challenge the phase matching and test whether the material generates its own second harmonic.
 
+[CR2](../proto/amtflow/AST-CUBIC-SELF-HARMONIC.md) predicts an even eighth-order charge response for one sound harmonic. Check the nonlinear time scale before extrapolating coherent gain. These are manufactured controls, not discovery orders.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

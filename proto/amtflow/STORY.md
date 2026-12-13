@@ -109,6 +109,10 @@ For two prepared profiles the [momentum flux at the midpoint](AST-CUBIC-PAIR.md)
 
 The [threshold audit](AST-CUBIC-SPECIES-REVIEW.md) identified a gradient-energy barrier. Following that barrier [below the binding edge](AST-CUBIC-SUBEDGE.md) gives stable localized scalar sets even where spreading costs less. This changes how to interpret a failed energy comparison: it can disprove strict binding without disproving persistence. Whether mechanical exchange preserves that barrier is a separate question.
 
+## Can the medium supply the timing? · 2026-12-12
+
+The inverse controls specified a motion throughout preparation. [Acoustic ringdown](AST-CUBIC-RINGDOWN.md) instead asks what happens when only a brief velocity launch is supplied. [The single-mode test](AST-CUBIC-SELF-HARMONIC.md) lets the nonlinear medium generate the second harmonic itself. The resulting charge signal is weak and the wavelength is chosen in advance. The next question is whether nonlinear steepening interrupts the conversion before it can matter for capture.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
