@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, fixed roots, flat arrays, quoting and controls. See impl/wasm/README.md."""
+"""Replay $lit, fixed/string roots, flat literal and mixed arrays, quoting and controls."""
 import argparse
 import json
 from pathlib import Path
@@ -434,7 +434,65 @@ def wrong_reset(original):
         if rows != [[chunk, sizes, f'0:"${ref}"\n'] for chunk, sizes in cuts]:
             raise ValueError(f"wrong ID reset observation: {rows}")
     return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "model ID reset 0 -> 1",
-                    "node": [good, bad], "rejected": "Quote.toModel"}
+                    "node": [good, bad], "rejected": "Quote.switchModel"}
+
+
+def mixed_ids(original):
+    # Only change the model's third hex argument. Rows 1, 2 and 3, the
+    # counter, and both earlier references still agree with the original.
+    source = LISTING.with_name("encode.wat").read_text()
+    call = "(call $hex (i32.add (local.get $pos) (i32.const 2)) (global.get $tid))"
+    if source.count(call) != 1:
+        raise ValueError(call)
+    changed = call.replace("(global.get $tid)",
+                           "(i32.add (global.get $tid) (i32.eq (global.get $tid) (i32.const 3)))")
+    mutant = wat(source.replace(call, changed))
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const results = [];
+      const text = 'x'.repeat(1024), heap = Buffer.from('$ok' + text);
+      const nodes = [[4,1024,3],[0],[4,3,0],[4,1024,3],[2],[7],[1],[4,1024,3]];
+      const base = 32 + 16*nodes.length;
+      for (const chunk of [0, 6, 1031, 2062, 3094, 0xffffffff]) {
+        const {prepare,start,next,out,memory} = new WebAssembly.Instance(m).exports;
+        const arena = prepare(base + heap.length);
+        const v = new DataView(memory.buffer, arena);
+        v.setUint32(0,0x31544c46,true);
+        v.setUint32(4,nodes.length+1,true);
+        v.setUint32(8,heap.length,true);
+        v.setUint8(16,5);
+        v.setUint32(20,nodes.length,true);
+        nodes.forEach(([tag,len=0,off=0],j) => {
+          v.setUint8(32+16*j,tag);
+          v.setUint32(36+16*j,len,true);
+          v.setUint32(40+16*j,off,true);
+        });
+        new Uint8Array(memory.buffer,arena+base,heap.length).set(heap);
+        if (start(chunk)) throw Error('start');
+        const pieces = [];
+        for (;;) {
+          const n = next();
+          if (!n) break;
+          if (pieces.length >= 12) throw Error('no zero');
+          pieces.push(Buffer.from(memory.buffer,out(),n).toString('utf8'));
+        }
+        const rows = [1,2,3].map(i => `${i}:T400,${text}`).join('');
+        if (!pieces.join('').startsWith(rows)) throw Error('changed text rows');
+        results.push([chunk,pieces.map(p=>p.length),pieces.join('').slice(rows.length)]);
+      }
+      console.log(JSON.stringify(results));
+    """
+    def run(data):
+        return json.loads(subprocess.check_output(["node", "-e", probe], input=data))
+
+    good, bad = run(original), run(mutant)
+    model = '0:["$1",null,"$$ok","$2",true,"$undefined",false,"$3"]\n'
+    if ([c for c, _, _ in good] != [0, 6, 1031, 2062, 3094, 2**32-1]
+            or any(out != model for _, _, out in good)
+            or bad != [[c, sizes, model.replace("$3", "$4")] for c, sizes, _ in good]):
+        raise ValueError(f"mixed ID observation: {good}, {bad}")
+    return mutant, {"sha256": labels.sha(mutant), "edit": "third reference ID 3 -> 4",
+                    "node": [good, bad], "rejected": "Quote.refPrefix"}
 
 
 def text_array_cases(original):
@@ -588,7 +646,7 @@ def inputs(module):
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
-             HERE / "Root.lean",
+             HERE / "Root.lean", HERE / "Mixed.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -613,6 +671,7 @@ def main():
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
     reset, reset_control = wrong_reset(module)
+    third, third_control = mixed_ids(module)
     arrays = array_cases(module)
     strings = string_cases(module)
     text_arrays = text_array_cases(module)
@@ -633,10 +692,10 @@ def main():
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
-                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean"))
+                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
-    for data in (module, mutant, wrong, cursor, count, reset):
+    for data in (module, mutant, wrong, cursor, count, reset, third):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
@@ -648,13 +707,13 @@ def main():
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
             src += candidate(data, 5, "fastBody") + extra
             audited = names + caller_names
-            if data in (module, cursor, count, reset):
+            if data in (module, cursor, count, reset, third):
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
-                if data in (module, count, reset):
+                if data in (module, count, reset, third):
                     src += "\n" + flat
                     audited += flat_names
-                if data in (module, reset):
+                if data in (module, reset, third):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                     src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
                     audited += quote_names
@@ -681,12 +740,18 @@ def main():
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{witness}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected witness rejection: " + p.stdout[:1000])
+        elif data == third:
+            site = src.index("    have c : Steps formatter 5", src.index("theorem refPrefix "))
+            line = src[:src.index("      refine rfl", site)].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Quote.refPrefix rejection: " + p.stdout[:1200])
         elif data == reset:
-            switch = src.index("    have switch : Steps M 17", src.index("theorem toModel "))
+            switch = src.index("    have switch : Steps M 17", src.index("theorem switchModel "))
             line = src[:src.index("      refine rfl", switch)].count("\n") + 1
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError("expected Quote.toModel rejection: " + p.stdout[:1200])
+                raise RuntimeError("expected Quote.switchModel rejection: " + p.stdout[:1200])
         elif data == count:
             line = src[:src.index("  refine rfl", src.index("theorem subtract "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
@@ -703,9 +768,12 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": ("fresh canonical fixed roots, canonical flat arrays with n+1 < 2^27 nodes, "
-                         "and well-formed one-node string roots with aligned output base + text row bytes "
-                         "+ 6*fieldA + 122 <= 2^32, initialized tables, "
+               "scope": ("fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
+                         "well-formed one-node string roots with aligned output base + text row bytes "
+                         "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
+                         "literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max "
+                         "string bytes+14*n+122 <= prepared cache limit (B = aligned output base); "
+                         "both passes indexed by preceding text count across yields; initialized tables, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
                            "uploaded in-bounds heap slices for every addressable node; "
@@ -728,6 +796,7 @@ def main():
                "array_mutant": count_control,
                "resume_mutant": cursor_control,
                "reset_mutant": reset_control,
+               "third_reference_mutant": third_control,
                "caller_mutant": {"sha256": labels.sha(wrong), "offset": changed_byte,
                                  "edit": "null source 288 -> 292", "node": ["0:null\n", "0:true\n"],
                                  "rejected": "Next.enter"},
@@ -736,7 +805,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, ID reset, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":

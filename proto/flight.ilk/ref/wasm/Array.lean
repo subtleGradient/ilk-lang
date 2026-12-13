@@ -428,21 +428,21 @@ theorem prefixStore (m : Module) (d : Func) (l : Layout) (reset : modelId l = 0)
     refine rfl
   refine chain (chain b (single (Eq.trans c (ite_eq_left ok)))) e
 
-theorem rootStep (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos p r : Word)
+theorem rootAt (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos r : Word) (t : Tail)
     (domain : Domain l) (more : 0 < (total l).toNat) (room : pos.toNat+120 ≤ (cap l).toNat)
     (root : tag mem 0 = 5) (size : field mem 0 = r) :
-    Steps (Resume.code m d) 52 (again l mem 0 0 pos 0 (p,0,0,0,0,0)) (opening l mem pos r) := by
+    Steps (Resume.code m d) 52 (again l mem saved 0 pos 0 t) (openingAt l mem saved pos r t) := by
   have pages := domain.1
   have space : (ptr 0).toNat + 8 ≤ l.1 * 65536 := by
     have ptr0 : (ptr 0).toNat = 65552 := rfl
     omega
-  have a := fetch m d l mem 0 pos 0 (p,0,0,0,0,0) 0 5 more space root
+  have a := fetch m d l mem saved pos 0 t 0 5 more space root
   simp only [size] at a
-  have b : Steps (Resume.code m d) 28 (atPC (world l mem 0 0) pos 1 (arrayLocals r) 137)
-      (checking (world l mem 0 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayLocals r),outer,0,1⟩
+  have b : Steps (Resume.code m d) 28 (atPC (world l mem saved 0) pos 1 (arrayAt r t) 137)
+      (checking (world l mem saved 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayAt r t),outer,0,1⟩
         pos 11 0 [.i32 (testCap pos (cap l))] []) := by
-    have selectAt : Steps (Resume.code m d) 13 (atPC (world l mem 0 0) pos 1 (arrayLocals r) 137)
-        (atPC (world l mem 0 0) pos 1 (arrayLocals r) 150 outer
+    have selectAt : Steps (Resume.code m d) 13 (atPC (world l mem saved 0) pos 1 (arrayAt r t) 137)
+        (atPC (world l mem saved 0) pos 1 (arrayAt r t) 150 outer
           [.i32 (0 ||| 0),.i64 0,.i64 (r.setWidth 64 * 6),.i32 pos]) := by
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
@@ -461,12 +461,18 @@ theorem rootStep (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos p r : Wor
     refine rfl
   simp only [hit] at b
   have c : Steps (Resume.code m d) 4
-      (checking (world l mem 0 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayLocals r),outer,0,1⟩
-        pos 11 0 [.i32 1] []) (opening l mem pos r) := by
+      (checking (world l mem saved 0) ⟨5,154,.i32 pos :: .i32 1 :: locals (arrayAt r t),outer,0,1⟩
+        pos 11 0 [.i32 1] []) (openingAt l mem saved pos r t) := by
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
   refine chain a (chain b c)
+
+theorem rootStep (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos p r : Word)
+    (domain : Domain l) (more : 0 < (total l).toNat) (room : pos.toNat+120 ≤ (cap l).toNat)
+    (root : tag mem 0 = 5) (size : field mem 0 = r) :
+    Steps (Resume.code m d) 52 (again l mem 0 0 pos 0 (p,0,0,0,0,0)) (opening l mem pos r) :=
+  rootAt m d l mem 0 pos r (p,0,0,0,0,0) domain more room root size
 
 theorem readLe (mem : Mem) (a : Row) (upload : holds mem 65536 a) (j n : Nat)
     (room : j+n ≤ a.length) : readBytes mem (65536+j) n = Flight.le a j n := by
