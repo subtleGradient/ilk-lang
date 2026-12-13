@@ -928,6 +928,10 @@ and the unchanged principal cone.
 [A finite radiation detector](AMT-NULL-RADIATION.md) sees
 outgoing field energy beyond the primary acoustic cone,
 with a signed second-order amplitude for compact rate data.
+[Radiation review](AMT-NULL-RADIATION-REVIEW.md) confirms
+the detector. [Pump dispersion](AMT-NULL-PUMP-DECAY.md)
+extends the constrained small-data argument to mechanical
+emission and identifies the finite common shift work.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
