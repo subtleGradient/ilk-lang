@@ -646,6 +646,11 @@ that obstruction. [The two rate equations](AMT-WEDGE-RATES.md)
 exclude compact electric response inside a regular real chart
 for a common pair with orthogonal gradients and solenoidal
 slip in a fixed bath.
+[Rate review](AMT-WEDGE-RATES-REVIEW.md) confirms the
+regular-chart restriction. [A spatial pulse](AMT-WEDGE-SPATIAL.md)
+can destroy every local orthogonal chart at a receiver even
+with the weaker slip–vorticity condition and an ordinary
+wedge available throughout.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
