@@ -811,6 +811,9 @@ verifies the moving-line test. [Normal-flow
 regularity](AMT-CONE-STEKLOV.md) derives continuous
 parcel histories from weak conservation for a smooth
 normal flow with locally square-integrable pressure.
+[Rotating flow](AMT-CONE-ROTATING.md) derives local
+square-integrability of all first scale derivatives
+without assuming the rest planes form a foliation.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

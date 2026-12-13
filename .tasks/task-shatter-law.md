@@ -1505,6 +1505,11 @@ the weak conservation law itself in a normal foliation.
 confirms moving contacts. [AT270](../proto/amtflow/AMT-CONE-STEKLOV.md)
 tests normal-flow regularity. Remove integrability
 of the rest planes; control the time flux commutator.
+
+[AT271](../proto/amtflow/AMT-CONE-ROTATING.md)
+tests regularity for a rotating axis. Test whether
+even a positive-measure cold set forces zero on
+the whole connected regular domain.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
