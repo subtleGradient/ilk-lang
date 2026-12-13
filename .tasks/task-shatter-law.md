@@ -61,6 +61,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CP5](../proto/amtflow/AST-CUBIC-HEAT-TRACK.md) removes the deposited-heat error from conditional core tracking by accounting for thermal advection and production. The unresolved question is whether the released material remains regular for a useful duration at fixed parameters.
 
+[CP4 audit](../proto/amtflow/AST-CUBIC-TARGET-REVIEW.md) confirms positive retained heat. Independently challenge [CP6](../proto/amtflow/AST-CUBIC-DWELL.md) for the standing and [moving](../proto/amtflow/AST-CUBIC-CONTROL.md) controls. Distinguish fixed-law finite-horizon reachability from an infinite trajectory or a natural survivor.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

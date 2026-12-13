@@ -93,6 +93,10 @@ The [engineered preparation](AST-CUBIC-PREP.md) begins at neutral rest and contr
 
 [Inverse mechanical control](AST-CUBIC-TARGET.md) uses a known profile to specify the loading. It connects a cold start to the neighbourhood of the standing minimizing set in the proposed doublet law. The drive supplies the missing information about shape and frequency. A discovery mechanism would have to supply that information dynamically, and explain why the extra fields and their scale belong in the continuum.
 
+## A moving reverse control at fixed law · 2026-12-12
+
+[Tilted timing](AST-CUBIC-CONTROL.md) can supply the phase gradient of a moving cycle without moving the whole bath. The [longer-hold argument](AST-CUBIC-DWELL.md) trades preparation time for a chosen finite interval of unforced motion. Its quantifiers matter: preparing for a longer observation is different from following one release forever. A second discriminating question is whether two such cycles exert measurable forces and exchange charge.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
