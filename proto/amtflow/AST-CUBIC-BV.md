@@ -137,7 +137,10 @@ small fans of strengths α,β the outgoing strengths differ from
 componentwise sums by at most
 
     C D(α,β),    D=Σ_{i>j}|α_i||β_j|
-                   + Σ_{i acoustic, one shock} |α_i||β_i|.
+                   + Σ_{i acoustic, at least one shock} |α_i||β_i|.
+
+This includes shock–shock interactions as required by the
+[independent review](AST-CUBIC-BV-REVIEW.md).
 
 Indeed reorder the curves into increasing speed order. Interchanging
 two out-of-order curves costs their strength product by bounded

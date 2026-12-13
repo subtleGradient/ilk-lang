@@ -117,6 +117,10 @@ The inverse controls specified a motion throughout preparation. [Acoustic ringdo
 
 [Smooth acoustic evolution can fail](AST-CUBIC-STEEPEN.md) with little energy in the doublet. At a [weak compression front](AST-CUBIC-SHOCK.md) bounded Maxwell relaxation alone cannot account for the heat required by conserved momentum and energy. Continuing would require a new weak law. This is an intact-material problem even before asking about fracture, cavities or contact.
 
+## Following the same pulse past smooth breakdown · 2026-12-12
+
+The [proposed planar continuation](AST-CUBIC-BV.md) conserves stress and allows the missing energy to appear as heat. A [narrow launch](AST-CUBIC-THROUGH.md) tests both descriptions on the same data: they must agree while smooth, and the weak interval can extend further. This is a preliminary intact-material result in one spatial dimension. It does not settle which continuation nature selects, how oblique fronts interact, or what happens when material separates.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
