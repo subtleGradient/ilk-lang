@@ -101,6 +101,10 @@ The [engineered preparation](AST-CUBIC-PREP.md) begins at neutral rest and contr
 
 For two prepared profiles the [momentum flux at the midpoint](AST-CUBIC-PAIR.md) could have measured only interference in the tails. [The local center calculation](AST-CUBIC-PAIR-CORE.md) recovers the same leading force at each core. Equal phases pull inward, opposite phases push outward, and a quarter turn maximizes initial charge exchange instead. The force falls exponentially with separation. These are reverse controls for the proposed fields, not a fit to a known force or evidence that the medium selects these states.
 
+## A mass edge is not a species rule · 2026-12-12
+
+[Charge sharing](AST-CUBIC-SPECIES.md) changes the interpretation of the positive control. The proposed sector admits a continuous range of minimizing masses. At the lower edge an actual localized cycle ties the cost of spreading. A trial that transfers charge between equal copies lowers their combined energy. We need an independent dynamical reason for reproducible masses; minimizing the energy of the pair at fixed total charge does not supply it.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

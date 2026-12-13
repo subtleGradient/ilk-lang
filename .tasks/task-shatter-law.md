@@ -71,6 +71,8 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CI1–2 review](../proto/amtflow/AST-CUBIC-PAIR-REVIEW.md) confirms the ordered limits. [CI4](../proto/amtflow/AST-CUBIC-PAIR-DRIVE.md) targets the pair by sequential mechanical loading for a finite comparison, allowing the common relaxation time to depend on separation. [CI4 review](../proto/amtflow/AST-CUBIC-PAIR-DRIVE-REVIEW.md) confirms the cross-source sign and finite-accuracy argument. [CI5](../proto/amtflow/AST-CUBIC-PAIR-REST.md) finds the potential mismatch survives a different zero-momentum preparation. No generic assembly gate has passed.
 
+[CS1](../proto/amtflow/AST-CUBIC-SPECIES.md) finds threshold coexistence and a downhill unequal-sharing direction at zero total momentum. Challenge onset compactness and distinguish actual charge-transfer dynamics from the trial energy. Reproducible species remain unexplained.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
