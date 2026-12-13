@@ -23,27 +23,6 @@ def atPC (s : State) (pos i : Word) (t : Tail) (pc : Nat) (ls : List Label := ou
     (st : List Val := []) : State :=
   { s with frames := [⟨5,pc,.i32 pos :: .i32 i :: locals t,ls,0,1⟩], stack := st }
 
--- A segment is valid with any remaining fuel and prior store history.
-def Steps (M : Module) (n : Nat) (s t : State) (writes : List Store := []) : Prop :=
-  ∀ f log, runGo M (f + n) s log = runGo M f t (log ++ writes)
-
-theorem quiet (M : Module) (n : Nat) (s t : State)
-    (h : ∀ f log, runGo M (f + n) s log = runGo M f t (pad log n)) : Steps M n s t := by
-  refine fun f log => ?_
-  simp only [h, unpad, List.append_nil]
-
-theorem chain {M : Module} {n r : Nat} {s t u : State} {a b : List Store}
-    (x : Steps M n s t a) (y : Steps M r t u b) : Steps M (r + n) s u (a ++ b) := by
-  refine fun f log => ?_
-  simp only [← Nat.add_assoc]
-  refine Eq.trans (x (f+r) log) (Eq.trans (y f (log ++ a)) ?_)
-  simp only [List.append_assoc]
-
-theorem single {M : Module} {s t : State} {a : List Store}
-    (h : step M s = .next t a) : Steps M 1 s t a := by
-  refine fun f log => ?_
-  simp only [runGo, h]
-
 -- The very same cursor is used at PC 117 whether or not testing the chunk
 -- limit just returned to the host. A fresh invocation resets pos and locals.
 def again (l : Layout) (mem : Mem) (saved sp pos i : Word) (t : Tail) :=

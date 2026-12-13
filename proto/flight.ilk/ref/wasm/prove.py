@@ -860,8 +860,9 @@ def num_source(module):
     src += f"def powersTable : List (List Nat) := {rows}\n"
     src += (HERE / "Lit.lean").read_text()
     src += (HERE / "Next.lean").read_text().split("def checked :=")[0] + "end Next\n"
-    src += candidate(module, 13, "numBody")
-    return src + (HERE / "Number.lean").read_text()
+    src += (HERE / "Steps.lean").read_text()
+    src += candidate(module, 13, "numBody") + candidate(module, 10, "digitBody")
+    return src + (HERE / "Number.lean").read_text() + (HERE / "Digits.lean").read_text()
 
 
 def number_control(original):
@@ -893,13 +894,46 @@ def number_control(original):
                     "node": runs, "rejected": "Decimal.testGate"}
 
 
+def split_control(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i64.div_u (local.get $v) (i64.const 100000000))"
+    if source.count(old) != 1:
+        raise ValueError("expected one eight-digit split")
+    mutant = wat(source.replace(old, old.replace("100000000", "100000001")))
+    off, = (i for i, (a, b) in enumerate(zip(original, mutant, strict=True)) if a != b)
+    start, body = number_bodies(original)["utoa"]
+    if not start <= off < start + len(body) or mutant[off] != original[off] + 1:
+        raise ValueError("expected a one-byte divisor increment in utoa")
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const {prepare, number, memory, out} = new WebAssembly.Instance(m).exports;
+      prepare(32);
+      const bits = new DataView(new ArrayBuffer(8));
+      const samples = [99999999, 100000000, 100000001, -100000000];
+      console.log(JSON.stringify(samples.map(x => {
+        bits.setFloat64(0,x);
+        const n = number(bits.getBigInt64(0));
+        return Buffer.from(memory.buffer,out(),n).toString();
+      })));
+    """
+    runs = [json.loads(subprocess.check_output(["node", "-e", probe], input=m)) for m in (original, mutant)]
+    if runs != [['99999999', '100000000', '100000001', '-100000000'],
+                ['99999999', '000000000', '100000001', '-000000000']]:
+        raise ValueError(f"unexpected utoa split traces: {runs}")
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "utoa divisor 100000000 -> 100000001",
+                    "node": runs, "rejected": "Decimal.divisor"}
+
+
 def replay_numbers(module, subset):
     mutant, control = number_control(module)
-    for data in (module, mutant):
+    split, split_mutant = split_control(module)
+    for data in (module, mutant, split):
         src = num_source(data)
         if data == mutant:
             src = src[:src.index("theorem conversion ")] + "end Decimal\n"
-        names = ["Decimal." + name for name in re.findall(r"^theorem (\w+)", src.split("namespace Decimal\n")[1], re.M)]
+        elif data == split:
+            src = src[:src.index("theorem splitEight ")] + "end Decimal\n"
+        names = ["Decimal." + name for name in re.findall(r"^theorem (\w+)", src.split("namespace Decimal\n", 1)[1], re.M)]
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
             raise ValueError(str(findings))
@@ -917,11 +951,14 @@ def replay_numbers(module, subset):
             audit = [line for line in p.stdout.splitlines() if line.startswith("'Decimal.")]
             print(p.stdout.strip())
         else:
-            line = src[:src.index(":= rfl", src.index("theorem testGate "))].count("\n") + 1
+            target = control if data == mutant else split_mutant
+            name = target["rejected"].split(".")[1]
+            marker = ":= rfl" if data == mutant else "refine rfl"
+            line = src[:src.index(marker, src.index(f"theorem {name} "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
                     rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError("expected Decimal.testGate rejection: " + p.stdout[:1500])
-    return audit, control
+                raise RuntimeError(f"expected Decimal.{name} rejection: " + p.stdout[:1500])
+    return audit, control, split_mutant
 
 
 def inputs(module):
@@ -930,6 +967,7 @@ def inputs(module):
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
              HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean", HERE / "Number.lean",
+             HERE / "Steps.lean", HERE / "Digits.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -966,17 +1004,18 @@ def main():
     if findings:
         raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
-    number_audit, number_mutant = replay_numbers(module, subset)
+    number_audit, number_mutant, split_mutant = replay_numbers(module, subset)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
              "Lit.pop", "Lit.returning", "Lit.internal"]
-    extra = (HERE / "Next.lean").read_text()
-    caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", extra, re.M)]
+    steps = (HERE / "Steps.lean").read_text()
+    extra = steps + (HERE / "Next.lean").read_text()
+    caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", steps.split("end Next")[0] + (HERE / "Next.lean").read_text(), re.M)]
     resume = (HERE / "Resume.lean").read_text()
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
-    flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
+    flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", steps.split("namespace Flat")[1] + flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
                           "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean", "Nested.lean"))
@@ -1099,14 +1138,15 @@ def main():
                            "(from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; "
                            "finite exported string/key/text-array stream witnesses; "
                          "internal num special paths through return, finite sign and integer gate, exact integers "
-                         "below 2^53 through call 10 at PC 82 and independent draft numberText = signed dec, "
-                         "Schubfach unpack to PC 115, finite integer and Schubfach output witnesses only; "
+                         "below 2^53 through utoa, scratch, copy and return against draft numberText, "
+                         "Schubfach unpack to PC 115, utoa below 10^17, Schubfach output witnesses only; "
                          "no number stream composition or general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in {**callers(module), **number_bodies(module)}.items()},
                "offset": offset, "body": body.hex(),
                 "audit": audit + number_audit,
                 "number_mutant": number_mutant,
+                "split_mutant": split_mutant,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,
                "text_array_cases": text_arrays,
@@ -1126,7 +1166,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, utoa divisor, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":
