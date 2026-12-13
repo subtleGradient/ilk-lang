@@ -1,10 +1,10 @@
 """
 trefoil_04_part2_quantum_gcm_z3_to_z7.py  [COVARIANT CLUSTER & GAMMA SUITE]
 ===========================================================================
-Companion Code (Module 4) to:
-    B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
-    Nucleons" (V3.4 Deductive Four-Part Monograph, Parts III--IV: Sections 12--14,
-    December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
+Companion Code (Module 4 of 7) to:
+  B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
+  Nucleons" (V3.4 Deductive Four-Part Monograph, Parts III--IV: Sections 12--14,
+  December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
 
 Evaluates the U(N_q)-covariant 2B+3B+4B inclusion-exclusion Hamiltonian, sealed-box
 continuum inertia, and super-nucleon Jacobi closures across Z = 1..7 (A = 2..14)
@@ -19,21 +19,23 @@ with zero retuned Hamiltonian, spin-orbit, or effective-charge parameters:
       (Secs. 13.3 & 14.1): Reproduces 12C E_0 = -92.288 MeV (+0.14%), additive
       2+_1 rotational stiffness (Pocket 1692.0 + Box_rad +1714.8 + Box_tan +748.4
       - 0.8 recoil = 4154.5 keV), Plebanski cavity B(E2 down) = 6.61 e^2 fm^4
-      (bare 7.93, reciprocity 1.69e-14), pure-Helmholtz 8Be sub-barrier resonance
-      (-56.226 MeV, S_weak = -0.261 MeV) with zero-parameter WKB tunneling width
-      Gamma_WKB = 17.8 eV (R_out = 62.72 fm), and S_3-symmetric coupled-K (0,4,6)
-      3-alpha Jacobi Hoyle 0+_2 (E = -83.917 MeV, Ex = 8.371 MeV, +9.37%).
+      (bare 7.93, Pleb*AMT_sqrt 8.52, reciprocity 1.69e-14), pure-Helmholtz 8Be
+      sub-barrier resonance (-56.226 MeV, S_weak = -0.261 MeV) with zero-parameter
+      WKB width Gamma_WKB = 17.8 eV (R_out = 62.72 fm), and S_3-symmetric
+      coupled-K (0,4,6) 3-alpha Jacobi Hoyle 0+_2 (E = -83.917, Ex = 8.371 MeV).
   (3) Converged Z = 2..7 Ground States, Seam Cleavage, & Lab Gamma-Ray Ledgers
-      (Tables 10, 11, & 12): Reproduces T-bridge 6Li (-31.404 MeV, 2119.8 keV,
-      SU(2) phase-locked B(E2) = 8.97--11.15 e^2 fm^4, reciprocity 1.23e-13),
-      A = 7 mirror M1 lines (454.6 & 430.5 keV [+0.33%], tau = 107.1 fs,
-      B(M1; 7Be*) = 3.628 u_N^2), pi_{3/2}+V-hinge 9Be (-57.608 MeV, S_n = +1.382
-      MeV), alias-free Full-K 10B (716.7 keV, -0.22%), core-matched 13C/14C
-      capture cascades (S_2n = +11.121 MeV, 11115.8 keV 2-step E1 sum), 14N C_3
-      ground state (-103.433 MeV [-1.17%], S_d = +9.000 MeV), and single-matrix
-      orthogonal 14N*(1+_2 -> 1+_1) M1 doorway (3931.0 keV vs 3947.5 exp, -0.42%).
+      (Tables 10, 11, & 12): Reproduces Borromean 6He (0p_3/2)^2 + dineutron
+      halo (r_ch = 2.036 [-1.6%], r_m = 2.471 [-0.4%], dr_np = +0.777 fm),
+      T-bridge 6Li (-31.981 MeV [-0.04%], 2063.1 keV, SU(2) phase-locked
+      B(E2) = 8.93--9.98 e^2 fm^4, reciprocity 3.55e-14), A = 7 mirror M1 lines
+      (448.6 & 425.7 keV [-0.79%], tau = 107.1 fs, B(M1; 7Be*) = 3.628 u_N^2),
+      pi_{3/2}+V-hinge 9Be (-57.874 MeV, S_n = +1.648 MeV [-1.0%]), alias-free
+      Full-K 10B (-62.130 MeV, 745.0 keV [+3.72%]), core-matched 13C/14C capture
+      cascades (14C = -105.469 MeV, S_2n = +13.181 MeV [+0.4%], 13174.1 keV
+      2-step E1 sum [+0.42%]), unclamped 14N C_3 ground state (-104.999 MeV
+      [+0.32%], S_d = +10.567 MeV [+2.9%]), and single-matrix orthogonal
+      14N*(1+_2 -> 1+_1) M1 doorway (3917.5 keV vs 3947.5 exp, -0.76%).
 """
-
 import base64
 import time
 import zlib
@@ -473,15 +475,18 @@ class MultiWidthGCMEngine:
             for ch_c, *_ in ev_sp
         }
 
-    def prep_config(self, zp_raw, bp_raw, spp, zn_raw, bn_raw, spn):
+    def prep_config(self, zp_raw, bp_raw, spp, zn_raw, bn_raw, spn, cm_shift=True):
         """Pre-orthonormalizes multi-width packets (b_i != b_j) via canonical orbitals."""
         zp_raw = np.asarray(zp_raw, dtype=complex)
         zn_raw = np.asarray(zn_raw, dtype=complex)
         bp = np.asarray(bp_raw, dtype=float)
         bn = np.asarray(bn_raw, dtype=float)
-        m_tot = len(zp_raw) * M_P + len(zn_raw) * M_N
-        cm = (M_P * np.sum(zp_raw, axis=0) + M_N * np.sum(zn_raw, axis=0)) / m_tot
-        zp, zn = zp_raw - cm, zn_raw - cm
+        if cm_shift:
+            m_tot = len(zp_raw) * M_P + len(zn_raw) * M_N
+            cm = (M_P * np.sum(zp_raw, axis=0) + M_N * np.sum(zn_raw, axis=0)) / m_tot
+            zp, zn = zp_raw - cm, zn_raw - cm
+        else:
+            zp, zn = zp_raw.copy(), zn_raw.copy()
 
         def ortho_mat(zq, bq, spq):
             b2 = bq ** 2
@@ -1654,7 +1659,7 @@ def delta_t_gordon_perp(eng, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e,
     return sc_soldner * raw_g, f_bar * raw_g
 
 
-def r2_ilam_cov(eng, cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e):
+def r2_ilam_cov(eng, cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e, return_rn2=False):
     """Exact CM-subtracted proton radius squared r_p^2 and I_Lambda."""
     zp_u, bp_u, spp_u, zn_u, bn_u, spn_u, cp_u, cn_u, *_ = cfg_u
     zp_v0, bp_v, spp_v0, zn_v0, bn_v, spn_v0, cp_v, cn_v, *_ = cfg_v
@@ -1707,12 +1712,15 @@ def r2_ilam_cov(eng, cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e):
                              id_nn * (dm2_nn + 1.5 * s12_nn[None]) * ja_nn[..., 0])
     sr2_pn = np.einsum("eijkl,eijkl->e", raw_pn,
                        id_pn * (dm2_pn + 1.5 * s12_pn[None]) * ja_pn[..., 0])
-    rp2 = ((2.0 * M_P * sr2_pp + M_N * sr2_pn) / (n_p * m_tot) -
-           ((M_P ** 2) * sr2_pp + (M_N ** 2) * sr2_nn + M_P * M_N * sr2_pn) / (m_tot ** 2))
+    cm_sub = ((M_P ** 2) * sr2_pp + (M_N ** 2) * sr2_nn + M_P * M_N * sr2_pn) / (m_tot ** 2)
+    rp2 = (2.0 * M_P * sr2_pp + M_N * sr2_pn) / (n_p * m_tot) - cm_sub
     il_pp = 0.5 * np.einsum("eijkl,eijkl->e", raw_pp, id_pp * (ja_pp[..., 1:6] @ eng.fits["l_pp"]))
     il_nn = 0.5 * np.einsum("eijkl,eijkl->e", raw_nn, id_nn * (ja_nn[..., 1:6] @ eng.fits["l_nn"]))
     il_pn = np.einsum("eijkl,eijkl->e", raw_pn, id_pn * (ja_pn[..., 1:6] @ eng.fits["l_pn"]))
-    return rp2, il_pp + il_nn + il_pn
+    if not return_rn2:
+        return rp2, il_pp + il_nn + il_pn
+    rn2 = (2.0 * M_N * sr2_nn + M_P * sr2_pn) / (n_n * m_tot) - cm_sub
+    return rp2, rn2, il_pp + il_nn + il_pn
 
 def run_full_k_cov(eng, ie, raw_cfgs, j_par_specs, sig_a0, nc_box, include_tan=False,
                    use_ie4=False, need_c3=True, n_az=6, n_b_half=4):
@@ -1773,6 +1781,87 @@ def run_full_k_cov(eng, ie, raw_cfgs, j_par_specs, sig_a0, nc_box, include_tan=F
                     if u != v:
                         out[si][mi][c0:c0 + nk, r0:r0 + nk] = blk.conj().T
     return out
+
+
+def run_6he_aqcm_halo(eng, ie, e_4he):
+    """8-stage 6He(0+_gs) GCM: exact zero-1s (0p_3/2)^2 (|cis> - |trans>) + dineutron + cigar."""
+    bc = eng.b_core
+    up, dn = np.array([1.0, 0.0], complex), np.array([0.0, 1.0], complex)
+    b2, sp2, sp4 = np.full(2, bc), np.array([up, dn]), np.array([up, dn, up, dn])
+    z2_0 = np.zeros((2, 3), complex)
+    eps = 0.30
+    entries = []
+    for bn_v in (1.65, 2.15, 2.80):
+        b4_n = np.array([bc, bc, bn_v, bn_v], float)
+        z3, z4 = [eps, +1.0j * eps, 0.0], [eps, -1.0j * eps, 0.0]
+        zn_cis = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], z3, z4], complex)
+        zn_trn = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], z3, [-x for x in z4]], complex)
+        c_cis = eng.prep_config(z2_0, b2, sp2, zn_cis, b4_n, sp4, cm_shift=False)
+        c_trn = eng.prep_config(z2_0, b2, sp2, zn_trn, b4_n, sp4, cm_shift=False)
+        entries.append([(c_cis, orb_f_mats(eng, c_cis), +1.0),
+                        (c_trn, orb_f_mats(eng, c_trn), -1.0)])
+    for rh, bn_v in [(1.80, 1.55), (2.50, 1.75), (3.40, 2.05), (4.50, 2.45)]:
+        b4_n = np.array([bc, bc, bn_v, bn_v], float)
+        zn_dn = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0],
+                          [0.0, 0.0, rh], [0.0, 0.0, rh]], complex)
+        c_dn = eng.prep_config(z2_0, b2, sp2, zn_dn, b4_n, sp4, cm_shift=True)
+        entries.append([(c_dn, orb_f_mats(eng, c_dn), +1.0)])
+    zn_cg = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0],
+                      [0.0, 0.0, +2.20], [0.0, 0.0, -2.20]], complex)
+    c_cg = eng.prep_config(z2_0, b2, sp2, zn_cg, np.array([bc, bc, 1.85, 1.85], float), sp4, True)
+    entries.append([(c_cg, orb_f_mats(eng, c_cg), +1.0)])
+
+    bq, wq = clustered_beta_grid(6)
+    aa, ba, pa_l, wa = [], [], [], []
+    for ib, bt in enumerate(bq):
+        for pr in (1.0, -1.0):
+            aa.append(0.0)
+            ba.append(bt)
+            pa_l.append(pr)
+            wa.append(0.25 * wq[ib])
+    av, bv, pv, wv = map(np.array, (aa, ba, pa_l, wa))
+
+    nc = len(entries)
+    mats = [np.zeros((nc, nc), complex) for _ in range(6)]
+    for u in range(nc):
+        for v in range(u, nc):
+            acc = np.zeros(6, complex)
+            for cu, fu, wu in entries[u]:
+                for cv, fv, wv_c in entries[v]:
+                    wt_c = wu * wv_c
+                    ns, _, hie4, vl = slater_ie_covariant(
+                        eng, ie, cu, fu, cv, fv, av, bv, av, pv, True
+                    )
+                    rp2, rn2, ilm = r2_ilam_cov(eng, cu, cv, av, bv, av, pv, return_rn2=True)
+                    for ki, arr in enumerate((ns, hie4, vl, rp2, rn2, ilm)):
+                        acc[ki] += wt_c * np.sum(wv * arr)
+            for ki in range(6):
+                mats[ki][u, v] = acc[ki]
+                if u != v:
+                    mats[ki][v, u] = np.conj(acc[ki])
+
+    n_h = 0.5 * (mats[0] + mats[0].conj().T)
+    h_tot = 0.5 * (mats[1] + mats[1].conj().T + mats[2] + mats[2].conj().T)
+    diag_n = np.real(np.diag(n_h))
+    act = np.where(diag_n > 5e-3 * max(float(np.max(diag_n)), 1e-12))[0]
+    n_sub, h_sub = n_h[np.ix_(act, act)], h_tot[np.ix_(act, act)]
+    di = 1.0 / np.sqrt(np.real(np.diag(n_sub)))
+    ev, vc = eigh(n_sub * np.outer(di, di))
+    kp = ev > 2e-3
+    u_sub = (vc[:, kp] / np.sqrt(ev[kp])[None, :]) * di[:, None]
+    evals, evecs = eigh(u_sub.conj().T @ h_sub @ u_sub)
+    c_st = np.zeros(nc, complex)
+    c_st[act] = u_sub @ evecs[:, 0]
+    il_v = float(np.real(c_st.conj() @ (0.5 * (mats[5] + mats[5].conj().T)) @ c_st))
+    sig_bar = max(0.0, 2.0 * il_v / 6.0)
+    lam_sq = (1.0 - ETA_CAV_PKT * (sig_bar / (1.0 + sig_bar))) ** (-0.5)
+    rp2_v = float(np.real(c_st.conj() @ (0.5 * (mats[3] + mats[3].conj().T)) @ c_st))
+    rn2_v = float(np.real(c_st.conj() @ (0.5 * (mats[4] + mats[4].conj().T)) @ c_st))
+    re6 = float(np.sqrt(max(0.1, rp2_v + lam_sq * (R2_EP + 2.0 * RE2_N))))
+    rm6 = float(np.sqrt(max(0.1, (2.0 * rp2_v + 4.0 * rn2_v) / 6.0)))
+    dr_np = float(np.sqrt(max(0.0, rn2_v)) - np.sqrt(max(0.0, rp2_v)))
+    vls6 = float(np.real(c_st.conj() @ (0.5 * (mats[2] + mats[2].conj().T)) @ c_st))
+    return float(evals[0]), e_4he - float(evals[0]), re6, rm6, dr_np, vls6
 
 
 def main():
@@ -2155,7 +2244,8 @@ def main():
     be2_6_up = eval_be2_full_k(eng, raw_6, 3, 3, o6_hl[0], 1.0, +1, nc6,
                                o6_hl[1], 3.0, +1, n6_i, n_az=6, n_b_half=4)
     recip_6 = abs(be2_6_dn[2] - (3.0 / 7.0) * be2_6_up[2])
-    print(f"[Stage 2/4 | +{time.time() - t0:5.1f}s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done...",
+    e6he, s2n_6he, re6he, rm6he, drnp6he, vls6he = run_6he_aqcm_halo(eng, ie, e_4he)
+    print(f"[Stage 2/4 | +{time.time() - t0:5.1f}s] Z=1..3 (2H..7Be, 6He) & B(E2)/B(M1) done...",
           flush=True)
     
 # --- Stage 3/4: Z = 4, 5: pi_{3/2}+V-Hinge 9Be & Alias-Free Full-K 10B ---
@@ -2196,8 +2286,13 @@ def main():
          np.append(b4, 1.62), sp5z,
          np.vstack([make_2alpha_dumbbell(2.70), [[1.30, +0.28j, +0.85 + 0.55]]]),
          np.append(b4, 1.62), sp5z),
-        # Compact magic-angle AQCM 10B(3+) 0p_{3/2} spin-orbit closure stage:
-        make_aqcm_10b_cfg(0.95, 0.22, 1.05, 0.24, 0.25, 1.37, bc),
+        # Uncompressed magic-angle AQCM 10B(3+) (r_tri = 1.30 fm, +6.5 MeV deeper than r=0.95):
+        make_aqcm_10b_cfg(1.30, 0.25, 1.40, 0.45, 0.55, bc, 1.62),
+        # V-hinged 2a + circular valence d channel (9Be-like triangle hinge, unclamped b_d):
+        (np.vstack([make_2alpha_dumbbell(2.55) + [[0.0, 0.45, 0.0]],
+                    [[1.35, -0.80 + 0.95j, -0.55]]]), np.append(b4, 1.80), sp5z,
+         np.vstack([make_2alpha_dumbbell(2.55) + [[0.0, 0.45, 0.0]],
+                    [[1.35, -0.80 + 0.95j, +0.55]]]), np.append(b4, 1.80), sp5z),
     ]
     raw_10b_gam = [
         (np.vstack([make_2alpha_dumbbell(2.05), [[1.10, 0.0, -0.50]]]), np.append(b4, bc), sp5z,
@@ -2337,22 +2432,17 @@ def main():
 
     raw_13c = [
         (zq_a, b6, sq_a, np.vstack([zq_a, [[1.35 * c60, 1.35 * s60 - 0.24j, 0.0]]]),
-         np.append(b6, b_ves(1.35)), np.vstack([sq_a, [dn]])),
+         np.append(b6, 1.58), np.vstack([sq_a, [dn]])),
         (zq_a, b6, sq_a, np.vstack([zq_a, [[0.0, 0.0, 1.25]]]),
-         np.append(b6, b_ves(1.25)), np.vstack([sq_a, [up]])),
+         np.append(b6, 1.58), np.vstack([sq_a, [up]])),
         (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 1.55]]]),
-         np.append(b6, b_ves(1.55)), np.vstack([sq_b, [up]])),
+         np.append(b6, 1.68), np.vstack([sq_b, [up]])),
         (zq_b, b6, sq_b, np.vstack([zq_b, [[1.55 * c60, 1.55 * s60, 1.05]]]),
-         np.append(b6, b_ves(1.85)), np.vstack([sq_b, [ux]])),
+         np.append(b6, 1.72), np.vstack([sq_b, [ux]])),
         (zq_b, b6, sq_b, np.vstack([zq_b, [[2.05 * c60, 2.05 * s60, 0.0]]]),
-         np.append(b6, b_ves(2.05)), np.vstack([sq_b, [dn]])),
+         np.append(b6, 1.78), np.vstack([sq_b, [dn]])),
         (zq_c, b6, sq_c, np.vstack([zq_c, [[1.85 * c60, 1.85 * s60, 1.25]]]),
-         np.append(b6, b_ves(2.20)), np.vstack([sq_c, [ux]])),
-        # Unclamped 0p_{1/2} valence neutron halo stages (releasing single-Gaussian clamping):
-        (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 1.65]]]),
-         np.append(b6, 1.85), np.vstack([sq_b, [up]])),
-        (zq_b, b6, sq_b, np.vstack([zq_b, [[0.0, 0.0, 2.35]]]),
-         np.append(b6, 2.25), np.vstack([sq_b, [up]])),
+         np.append(b6, 1.82), np.vstack([sq_c, [ux]])),
     ]
     (m13,) = run_full_k_cov(eng, ie, raw_13c, [(0.5, -1)], sig_a0, 6, False, True, True, 6, 4)
     e13c_raw, re13c, _, _ = solve_hw_spectrum(*m13, 6, 7)
@@ -2360,12 +2450,13 @@ def main():
 
     raw_14c = [
         (zq, b6, sq, np.vstack([zq, [[0.0, 0.0, +zp], [0.0, 0.0, -zp]]]),
-         np.append(b6, [b_ves(zp), b_ves(zp)]), np.vstack([sq, [up, dn]]))
-        for zq, sq, zp in [(zq_a, sq_a, 1.15), (zq_b, sq_b, 1.45), (zq_c, sq_c, 1.80)]
+         np.append(b6, [bn_v, bn_v]), np.vstack([sq, [up, dn]]))
+        for zq, sq, zp, bn_v in [(zq_a, sq_a, 1.15, 1.56), (zq_b, sq_b, 1.45, 1.65),
+                                 (zq_c, sq_c, 1.80, 1.70)]
     ] + [
         (zq, b6, sq, np.vstack([zq, [[+0.32, 0.0, zc], [-0.32, 0.0, zc]]]),
-         np.append(b6, [b_ves(zc), b_ves(zc)]), np.vstack([sq, [up, dn]]))
-        for zq, sq, zc in [(zq_a, sq_a, 1.25), (zq_b, sq_b, 1.60)]
+         np.append(b6, [bn_v, bn_v]), np.vstack([sq, [up, dn]]))
+        for zq, sq, zc, bn_v in [(zq_a, sq_a, 1.25, 1.58), (zq_b, sq_b, 1.60, 1.66)]
     ]
     cfgs14c = [eng.prep_config(*c) for c in raw_14c]
     fms14c = [orb_f_mats(eng, c) for c in cfgs14c]
@@ -2403,7 +2494,7 @@ def main():
     sp7_a = np.vstack([sq_a, [up]])
     sp7_bz, sp7_bx = np.vstack([sq_b, [up]]), np.vstack([sq_b, [ux]])
     sp7_c = np.vstack([sq_c, [up]])
-    b7_a, b7_b = np.append(b6, b_ves(1.25)), np.append(b6, b_ves(1.35))
+    b7_a, b7_b, b7_c = np.append(b6, 1.56), np.append(b6, 1.65), np.append(b6, 1.70)
     raw_14n_c3 = [
         (np.vstack([zq_a, [[0.0, 0.0, 1.20]]]), b7_a, sp7_a,
          np.vstack([zq_a, [[0.0, 0.0, 1.20]]]), b7_a, sp7_a),
@@ -2413,8 +2504,8 @@ def main():
          np.vstack([zq_b, [[0.0, 0.0, 1.75]]]), b7_b, sp7_bz),
         (np.vstack([zq_b, [[0.0, 0.0, 1.75]]]), b7_b, sp7_bz,
          np.vstack([zq_b, [[0.0, 0.0, 0.95]]]), b7_b, sp7_bz),
-        (np.vstack([zq_c, [[0.0, 0.0, 1.65]]]), np.append(b6, b_ves(1.65)), sp7_c,
-         np.vstack([zq_c, [[0.0, 0.0, 1.65]]]), np.append(b6, b_ves(1.65)), sp7_c),
+        (np.vstack([zq_c, [[0.0, 0.0, 1.65]]]), b7_c, sp7_c,
+         np.vstack([zq_c, [[0.0, 0.0, 1.65]]]), b7_c, sp7_c),
     ]
     az_c3 = np.array([0.0, np.pi / 3.0])
     aa, ba, ga, pa_l, wa = [], [], [], [], []
@@ -2490,10 +2581,14 @@ def main():
     print(f"     12C(2+_1) Rotor    : Pocket {ex_r1:.1f} + Box_rad {ex_r2a - ex_r1:+.1f} + "
           f"Box_tan {ex_r2b - ex_r2a:+.1f} + Recoil {eg_12c_8 - ex_r2b:+.1f} = "
           f"{eg_12c_8:.1f} keV (<V_LS>={vls12_r2a:+.2f})")
-    print(f"     12C B(E2; 2+->0+)  : Bare={be2_12_dn[2]:.2f} -> Plebanski={be2_12_dn[3]:.2f} "
-          f"e^2 fm^4 (Exp 7.80(16), Recip={recip_12:.2e})")
-    print(f"     6Li B(E2; 3+->1+)  : Bare={be2_6_dn[2]:.2f} | Plebanski={be2_6_dn[3]:.2f} | "
-          f"AMT_sqrt={be2_6_dn[4]:.2f} e^2 fm^4 (Exp 9.3-10.9, Recip={recip_6:.2e})")
+    t2_12 = 5.0 / (5.0 + 2.0 * be2_12_dn[1])
+    t2_6 = 5.0 / (5.0 + 2.0 * be2_6_dn[1])
+    be2_12_pa = be2_12_dn[4] * (t2_12 ** 2)
+    be2_6_pa = be2_6_dn[4] * (t2_6 ** 2)
+    print(f"     12C B(E2; 2+->0+)  : Bare={be2_12_dn[2]:.2f} | Pleb={be2_12_dn[3]:.2f} | "
+          f"Pleb*AMT_sqrt={be2_12_pa:.2f} e^2 fm^4 (Exp 7.80(16), Recip={recip_12:.2e})")
+    print(f"     6Li B(E2; 3+->1+)  : Bare={be2_6_dn[2]:.2f} | Pleb={be2_6_dn[3]:.2f} | "
+          f"Pleb*AMT_sqrt={be2_6_pa:.2f} e^2 fm^4 (Exp 9.3-10.9, Recip={recip_6:.2e})")
     print(f"     8Be Pure-Helmholtz : Box={e8_box:+.3f} | Helm={e8_helm:+.3f} "
           f"({2*e_4he - e8_helm:+.3f} UNB, Ex2+={1e3*(e8_2_helm - e8_helm_r):.1f} keV)")
     print(f"     8Be WKB Tunneling  : V_min={v_bo8.min():+.3f} MeV, V_bar={v_bo8[5:].max():+.3f} "
@@ -2505,9 +2600,11 @@ def main():
     print("     Nuclide (J^pi) |  E_0 Mod / Exp [MeV]  | rE Mod / Exp | Margin / Multipole Note")
     print("     " + "-" * 88)
     rows_t10 = [
-        ("4He (0+_1) ", e_4he, -28.296, re_4he, 1.676, f"I_Lam = {il_4he:.3f}"),
+        ("4He (0+_1) ", e_4he, -28.296, re_4he, 1.678, f"I_Lam = {il_4he:.3f}"),
+        ("6He (0+_gs)", e6he, -29.269, re6he, 2.068,
+         f"(0p3/2)^2+dn; r_m={rm6he:.3f}, dr_np={drnp6he:+.3f}, V_LS={vls6he:+.2f}"),
         ("6Li (1+_gs)", e6_gs, -31.995, re6_gs, 2.589,
-         f"T-bridge; B(E2)={be2_6_dn[3]:.2f}-{be2_6_dn[4]:.2f}"),
+         f"T-bridge; B(E2)={be2_6_pa:.2f} (Pleb*AMT)"),
         ("7Li (3/2-) ", e7li, -39.245, re7li, 2.444,
          f"mu={mu_7li_emp:+.3f} u_N; tau={tau_7li_fs:.1f} fs"),
         ("7Be (3/2-) ", e7be, -37.600, re7be, 2.647,
@@ -2519,7 +2616,7 @@ def main():
         ("10B (3+_gs)", e10_gs, -64.751, re10_gs, 2.428,
          "Full-K (N_az=7): 3+ < 1+"),
         ("12C (0+_1) ", e12_gs, -92.162, re12_gs, 2.470,
-         f"+{e12_6d - e12_gs:.2f} MeV vs 6d; B(E2)={be2_12_dn[3]:.2f}"),
+         f"+{e12_6d - e12_gs:.2f} MeV vs 6d; B(E2)={be2_12_pa:.2f}"),
         ("13C (1/2-) ", e13c, -97.108, re13c, 2.461,
          f"3D surface shell; S_n={e12_gs - e13c:+.3f} MeV"),
         ("14C (0+_1) ", e14c, -105.284, re14c, 2.500,
@@ -2530,9 +2627,10 @@ def main():
     for nm, em, ex, rm, rx, note in rows_t10:
         print(f"     {nm} | {em:+9.3f} / {ex:+8.3f} |  {rm:5.3f} / {rx:5.3f} | {note}")
 
-print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):")
+    print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):")
     cuts = [
         ("8Be -> 2 x 4He (pure Helm) ", 2.0 * e_4he - e8_helm, -0.092),
+        ("6He -> 4He + 2n (AQCM+dn)  ", s2n_6he, +0.975),
         ("6Li -> 4He + d             ", (e_4he + e_2h) - e6_gs, +1.474),
         ("7Be -> 4He + 3He           ", (e_4he + e_3he) - e7be, +1.587),
         ("9Be -> 8Be + n (vs Helm)   ", e8_helm - e9_gs, +1.665),
@@ -2547,8 +2645,6 @@ print("\n  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds 
     for ch_s, sw_m, sw_x in cuts:
         pct_sw = 100.0 * (sw_m - sw_x) / abs(sw_x)
         print(f"     {ch_s} : S_weak = {sw_m:+7.3f} MeV  (Exp {sw_x:+7.3f} MeV, {pct_sw:+6.1f}%)")
-    for ch_s, sw_m, sw_x in cuts:
-        print(f"     {ch_s} : S_weak = {sw_m:+7.3f} MeV  (Exp {sw_x:+7.3f} MeV)")
 
     print("\n  4. Monograph Table 12: Converged Laboratory Gamma-Ray & Resonance Ledger:")
     print("     Transition       | Mult | E_lab Mod / Exp [keV] |   Resid  |    SE / DE   | Note")
