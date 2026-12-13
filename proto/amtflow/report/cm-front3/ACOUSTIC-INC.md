@@ -49,3 +49,28 @@ Predictions for the full cubic matrices:
 Uniform control W = ε(−1,0,0): both operators zero at every tested order.
 These predictions include the supplied spot checks; none enters the tensor
 or derivative calculation.
+
+## Receipt
+
+Frozen at `80b00c9`. The [exact checker](../../shatter/amt_acoustic_inc_check.py)
+expanded the normalized projector, differentiated the ordered coefficients
+before point substitution and summed both upper permutation symbols
+(ε⁰¹²³ = +1) with η between their last indices. No Hessian shortcut.
+Cake CPU, isolated `cm-acoustic-inc.eLR4TXDL`, SymPy 1.14.0,
+`ulimit -S -t 90` then `nice -n 15 python3 -u amt_acoustic_inc_check.py`.
+Two earlier resource-limit setups returned `setrlimit: invalid argument`
+before Python started. Both completed runs agreed; the second prints
+fixture residuals at the points instead of unsimplified expressions.
+
+```text
+fixture residuals (div, cross) (0, 1, 0) Matrix([[0, 0]])
+fixture residuals (div, cross) (3, 5, 0) Matrix([[0, 0]])
+PASS 16 coefficient samples (4 divergence + 16 double-dual each)
+```
+
+Both cubic matrices matched every entry above, including 3/16 = 12/64.
+Every raised divergence, lower-order contraction and uniform contraction
+was zero. Thus the acoustic fixture **fails background compatibility** at
+both points despite flat stress balance through cubic order. Checking only
+00 at the first point misses that failure. This tests the linear operators
+on a synthetic family, not nonlinear evolution or a physical defect.
