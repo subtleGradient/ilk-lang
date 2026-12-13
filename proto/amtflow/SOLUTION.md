@@ -176,11 +176,16 @@ need its own work and signal-speed tests.
 [Completing the scale gradient square](AMT-OPTICAL-GRADIENT.md)
 passes that center test, but the reciprocal term with the unchanged
 canonical variables fails a finite-signal test on a loaded background.
-Dropping the reaction is not an energy-conserving fix.
+[Review](AMT-OPTICAL-GRADIENT-REVIEW.md) confirms the support
+failure with compact 3D data. Dropping the reaction is not an
+energy-conserving fix.
 [Independent center review](AMT-OPTICAL-CENTER-REVIEW.md) shows
 two half-turns suffice. [Shifting the conjugate variables together](AMT-OPTICAL-TRANSFORM.md)
 restores finite support in a comparison model, but its speed
 follows the shifted scale, not the measured tensor entry.
+[The common-cone test](AMT-OPTICAL-COMMON.md) finds that smooth
+canonical mixing with a scalar cannot repair that discrepancy
+on an open set under the stated symmetries.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -225,6 +225,12 @@ the mismatch at three radii. [AT23](../proto/amtflow/AMT-OPTICAL-GRADIENT.md)
 rejects the direct gradient square via kernel support, even on the
 initial ledger tangent. Test changes of conjugate variables separately.
 
+[AT22 review](../proto/amtflow/AMT-OPTICAL-CENTER-REVIEW.md) and
+[AT23 review](../proto/amtflow/AMT-OPTICAL-GRADIENT-REVIEW.md) confirm
+the center and signal tests. [The canonical shift](../proto/amtflow/AMT-OPTICAL-TRANSFORM.md)
+changes the cone identification. [AT24](../proto/amtflow/AMT-OPTICAL-COMMON.md)
+tests a general common cone on open sets. Check weaker optical probes.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
