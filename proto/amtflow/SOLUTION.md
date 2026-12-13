@@ -620,6 +620,10 @@ superluminal mode.
 quadratic failures. [The scaled pencil](AMT-WEDGE-PENCIL.md)
 retains the nonreal mode under smooth constitutive changes
 with the stated isotropic cold block and regular recoil.
+[A regular-value argument](AMT-WEDGE-BIRTH.md) shows why
+restricting the pair to magnetic dominance is not enough:
+a compact birth from zero wedge must encounter nonzero electric
+field with zero magnetic field in the launch frame.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
