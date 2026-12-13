@@ -1345,6 +1345,10 @@ on one tensor slice with rates.
 confirms the rigid exclusion. [AT239](../proto/amtflow/AMT-NULL-TWO-INVERSE.md)
 tests the axis-assisted inverse. Remove the separate
 axis observation and compare actual optical histories.
+
+[AT240](../proto/amtflow/AMT-NULL-TWO-INVISIBLE.md)
+tests invisible common motion. Replace the independent
+axis by a scalar energy reading and its rate.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
