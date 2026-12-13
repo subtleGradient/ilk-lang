@@ -16,6 +16,20 @@ no smooth isotropic reflection-symmetric local law using only scale
 and its first spatial gradient can start the skew sector. This
 includes oblique scalar collisions. A moving tensor frame changes
 the inputs; resolving stress on an inclined plane alone does not.
+The [independent check](AMT-FIRST-TURN-REVIEW.md) also gives a cubic
+exception to the quadratic equal-wavelength cancellation.
+
+[Frame recovery](AMT-FRAME-RECOVERY.md) works from the full tensor at
+positive load. At zero load a nonzero wedge can still fix the frame
+through curvature of the symmetric entries, but an open unloaded region
+does not select a frame. [A different ambiguity](AMT-TANGENT-CLOSURE.md)
+survives even with the frame fixed: identical tensor slices can require
+different scale rates if all tested rotational lifts and nonzero induction
+are retained. Restricting the lifts or allowing independent initial
+rates changes this test.
+
+A [compact causal release bound](AMT-CONE-TRACE.md) under review
+also limits nonperiodic trapping with the unmodified flat PP current.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
