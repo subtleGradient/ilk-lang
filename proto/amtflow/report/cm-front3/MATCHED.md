@@ -42,3 +42,67 @@ orders at every N in [1.9,2.1] using final errors; at N=384 require final
 spatial <1%, fine temporal <0.01%, both worst map errors <1% and identical
 global peak events to continuous. Finish all eight even on score failures,
 report each miss, no tuning or extra seeds. No physical inference.
+
+## Results
+
+All eight [seed records](matched.jsonl) passed the frozen scores. Spatial
+error dominated throughout. The last two spatial orders were 1.9989 and
+1.9997 (rounded); temporal orders across all grids were 2.00000–2.00071.
+Dense cross-check errors were below 1.73e−15. The largest sampled spatial
+error occurred at transit for every grid and seed.
+
+| N | Final spatial L2 | Final fine time L2 | Worst fine map L2 | Fine brightest-site matches / 61 |
+|---:|---:|---:|---:|---:|
+| 24 | 56.48–62.10% | .0720–.0815% | 38.91–42.31% | 15–21 |
+| 48 | 14.58–16.06% | .0198–.0224% | 10.43–11.36% | 37–50 |
+| 96 | 3.66–4.03% | .00506–.00573% | 2.62–2.85% | 51–58 |
+| 192 | .916–1.009% | .00127–.00144% | .656–.714% | 58–61 |
+| 384 | .229–.252% | .000319–.000361% | .164–.179% | 59–61 |
+
+Seed 62002 still exceeded 1% spatial error at 192. At 384 both exact
+stencil and fine split matched all eight continuous global events with
+worst map errors below .179%. Yet each missed one frame maximum for
+62003 and 62008 and two for 62004. Even a final fine map correlation
+above .999993 in every run does not guarantee identical site selections.
+These numbers apply to this smooth spectrum and sampled events only;
+they do not bound grid-scale noise, unsampled peaks or object persistence.
+
+## Reproduction
+
+Freeze `acff45a`. The [driver](../../shatter/amt_random_matched.py) uses the
+62 conjugate pairs directly, so even at 384³ it only materializes grids for
+the common samples. For either symbol `s`, each triple's parallel part is
+constant. The remainder rotates at `|s|` with initial derivative from the
+two signed curls (`i s ×` for curl). The split instead iterates half b,
+full e, half b steps. The Fourier L2 ratios equal grid ratios because the
+modes are distinct and below Nyquist even at N=24. A side-length transit
+does not imply a recurrence for oblique modes.
+
+CPU on `lila@cake`, NumPy 2.5.4. The first launch stopped before Python:
+Darwin rejected `ulimit -d`. Instead the run used a 1 GiB RSS guard
+sampled every 0.1 s (peak observed 77,776 KiB). From an unused lane:
+
+```sh
+tools/ilk-remote cake --lane cm-matched -- true
+ssh lila@cake 'cd ~/ilk-lanes/cm-matched && OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 nice -n 10 .ilk-remote/bin/ilk-python -' <<'PY'
+import subprocess as sp, sys
+with open('matched.jsonl','x') as out:
+    p = sp.Popen([sys.executable,'proto/amtflow/shatter/amt_random_matched.py'],stdout=out)
+    while True:
+        try:
+            sys.exit(p.wait(timeout=.1))
+        except sp.TimeoutExpired:
+            rss = sp.run(['ps','-o','rss=','-p',str(p.pid)],capture_output=True).stdout.strip()
+            if rss and int(rss) > 1048576:
+                p.kill()
+                p.wait()
+                sys.exit('RSS limit exceeded')
+PY
+scp lila@cake:ilk-lanes/cm-matched/matched.jsonl /tmp/opencode/matched.jsonl
+```
+
+Each seed row includes SHA-256 of its initial complex128 coefficients
+(little endian, positive representatives in C order), `dense_checks`,
+continuous `reference_peak`, five `grids` and a `failures` list. `event`
+is `[j,x,y,z]`; `matching_frames` includes the initial sample. `stationary_l2`
+is a norm ratio, not its square. Orders use log₂(coarser error/finer error).
