@@ -8,7 +8,7 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "b37c8f5607293a95f9a1e9e9b88efeef3a4861e787854f8afb55d9f89e90df00",
+    "proto/flight.ilk/ref/wasm/prove.py": "aebf55a9ce34063b4cbd00cefc382df7c320fb177516a86e05e86c2a53d63227",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "e7cc1055693703977a5757a34c3ce425e0e79294e986a5438ee27e3808e42fe6",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
@@ -22,6 +22,7 @@
     "proto/flight.ilk/ref/wasm/ED.lean": "e89e3189fd5816f31c265e0cd1e75481526cc36d06dc710a656bdb540d136d21",
     "proto/flight.ilk/ref/wasm/Loop.lean": "b30a2bf6683b88c004bdc51cd265b3f087675ffd11797356a53b6c58226b9a98",
     "proto/flight.ilk/ref/wasm/Text.lean": "84fdb45b6995fe7ebd39d9ae0918891547fd92771a5809aa906b0e7f3396b5fe",
+    "proto/flight.ilk/ref/wasm/Classify.lean": "3825190e342d07a48b94a6da977c427dc7c6e00d5835dd30c99c434788a7587b",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -343,7 +344,14 @@
     "'Quote.textLaw' depends on axioms: [propext, Quot.sound]",
     "'Quote.compareMask' depends on axioms: [propext, Quot.sound]",
     "'Quote.popTally' depends on axioms: [propext, Quot.sound]",
-    "'Quote.vectorTally' depends on axioms: [propext, Quot.sound]"
+    "'Quote.vectorTally' depends on axioms: [propext, Quot.sound]",
+    "'Quote.via' depends on axioms: [propext, Quot.sound]",
+    "'Quote.shiftSlice' depends on axioms: [propext, Quot.sound]",
+    "'Quote.sliceLoad' depends on axioms: [propext, Quot.sound]",
+    "'Quote.probePath' depends on axioms: [propext, Quot.sound]",
+    "'Quote.tailEnd' depends on axioms: [propext, Quot.sound]",
+    "'Quote.tailRun' depends on axioms: [propext, Quot.sound]",
+    "'Quote.inspectRun' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {

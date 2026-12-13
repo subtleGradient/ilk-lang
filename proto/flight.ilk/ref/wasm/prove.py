@@ -477,7 +477,7 @@ def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
-             HERE / "Text.lean",
+             HERE / "Text.lean", HERE / "Classify.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -520,7 +520,7 @@ def main():
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
-                          "Text.lean"))
+                          "Text.lean", "Classify.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
