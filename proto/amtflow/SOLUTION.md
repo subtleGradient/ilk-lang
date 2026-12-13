@@ -633,6 +633,10 @@ matrix or nonreal frequency even with finite rotation inertia.
 that alternative. [The nonlinear birth pencil](AMT-WEDGE-FAST.md)
 extends it to bounded constitutive responses with a uniformly
 positive temporal block, including material recoil.
+[Nonlinear review](AMT-WEDGE-FAST-REVIEW.md) verifies the
+scaled roots. [Local chart birth](AMT-WEDGE-ATLAS.md) shows
+that a regular chart through a first onset suffices for the
+obstruction, even without global potentials.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
