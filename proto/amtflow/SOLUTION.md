@@ -388,6 +388,11 @@ general determinant term in the preprint. [Intrinsic nonlinear
 response](AMT-DIRECTION-NULL.md) leaves a direction where both
 polarizations escape the required narrowing. An explicit rest-axis
 response can change that particular test.
+[The loaded-cone audit](AMT-DIRECTION-CONE-REVIEW.md) finds both
+forward field modes too fast. [Dilated emissions](AMT-DIRECTION-LONG.md)
+also defeat smooth local quartic material responses when rotation
+is charged by velocity and its curl supplies the wedge. The curl
+of a projected potential requires a separate temporal check.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
