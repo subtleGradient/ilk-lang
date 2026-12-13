@@ -369,6 +369,11 @@ zero net spatial impulse and torque. [A separated radiation test](AMT-DIRECTION-
 finds an outgoing field of fourth amplitude order and energy of
 eighth order after a linear mechanical return. This is a controlled
 wave in the proposed law, not a localized survivor.
+[AT56 review](AMT-DIRECTION-FORCE-REVIEW.md) verifies the signed
+post-force signal. [A profile-space test](AMT-DIRECTION-GENERIC.md)
+finds that the leading outgoing response and a failure of the
+material velocity sum occur together on an open dense set of
+smooth potential drives in the stated cylinder.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
