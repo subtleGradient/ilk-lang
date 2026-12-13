@@ -197,6 +197,17 @@ restore that information if the metric axis is the material velocity.
 Before adding memory to the record, test whether that identification
 works along moving paths and what precision it requires.
 
+## Heat changes what a restart must know · 2026-12-13
+
+[Two controlled motions](AMT-MEMORY-HEAT.md) left equal net work
+and identical quiet tensor records but different responses to a new
+force in R1. That distinction depended on how retained heat enters
+pressure. We went back to the sheet and Lean: the [vacuum Euler
+relation](AMT-ENTROPY-CURRENT.md) is a hypothesis there. Applying
+it to the material as well gives a third, smaller mechanical state
+and a different force response. Test its loaded signal cone before
+treating the reduction as viable.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

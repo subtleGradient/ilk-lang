@@ -252,6 +252,12 @@ contributes inertia but no pressure or tensor load.
 [Assigning pressure to heat](AMT-MEMORY-PRESSURE.md) instead makes
 the same return accelerate immediately wherever its thermal pressure
 has a gradient. The cold modulus alone does not choose between them.
+[The vacuum Euler test](AMT-ENTROPY-CURRENT.md) gives a third
+prediction if extended to a material equation of state: at equal
+relaxed pressure the inertial contrast vanishes. A proposed
+reciprocal law then evolves entropy density, material velocity and
+elastic shape without separately advancing label density and heat.
+It still lacks a derivation of the PP skew dynamics.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
