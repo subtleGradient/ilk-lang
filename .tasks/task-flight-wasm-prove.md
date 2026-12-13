@@ -58,13 +58,49 @@ valid arenas, proof reuse tracks the module and model, and the proof rejects a b
   In-memory changes to module bytes, the proof files, driver and model
   each changed the freshness key. No model, axiom, gate or ledger change.
 
+## Evidence — region checks from `f7ced22`
+
+- `3bf34ca`: [Quote.regionalEncoder](../proto/flight.ilk/ref/wasm/Regions.lean)
+  ties a successful `inspectStream` replay to every reached instruction
+  of the same exported trace as `wholeEncoder`. The check takes only a
+  fuel ceiling and proposed return lengths in addition to arena and chunk.
+  It executes `step`, checks all returns and follows the actual state
+  through growth and yields. See the [whitelist and exact scope](../proto/flight.ilk/impl/wasm/README.md#region-confinement-for-checked-traces).
+- `5dc0fd2`: [prefixReads and streamFrame](../proto/flight.ilk/ref/wasm/RegionFrame.lean)
+  give the load/copy spans, every actual store's membership and preservation
+  through terminal zero. Each piece protects its own tail, even for
+  overwritten speculative stores. The whole stream preserves the arena,
+  tables, stack padding and all bytes outside the three writable regions.
+- Kernel examples cover the empty end read, integer scratch, a mixed
+  SIMD/string/decimal stream across yields and a 64-frame monitor run.
+  `lookupRegion` covers all 256 possible lookup indices. The larger
+  [growth run](../proto/flight.ilk/ref/wasm/RegionGrowth.lean) is sampled
+  evidence, not an axiom or a kernel evaluation.
+- `6e07eee`: [tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json)
+  for `wasm:ede65051cdc2c112`: 750 distinct audited theorems, only
+  `propext` and `Quot.sound`, 21 targeted mutant rejections. The
+  [scratch control](../proto/flight.ilk/ref/wasm/RegionControl.lean)
+  independently rejects the existing output-preserving mutant at the
+  first forbidden in-page store, function 10 writing `[11807,11809)`.
+  The growth sample returned `12008,6,1,0`, pages 3 to 4 across resumption.
+  The intermediate receipt went stale on the frame proof and driver;
+  the final inputs matched locally. No model, gate, axiom or ledger change.
+- Extra tosh sample (outside the receipt): the checker accepted Node's
+  lengths for a well-formed 196-byte output at chunks `0,1,2,10,50,100,200`
+  and `0xffffffff`. The object had a dollar key, array, lone surrogate,
+  escapes, empty end slice, fixed literals, number layout boundaries,
+  negative zero, a subnormal and NaN. At chunk zero it rejected an empty
+  list, an oversized singleton, a missing last piece and an extra piece.
+
 ## Remaining for a cell verdict
 
-1. Specify and check the Wasm region policy over the same trace. Live page
-   bounds plus a frame outside actual writes do not enforce a write
-   whitelist. Carry the helper bounds through all yields, including stack,
-   scratch and speculative output. Account for eager reads at empty slice
-   ends and through byte 639; do not assert arena-only reads.
+1. Discharge the per-run region check on the entire `wholeEncoder` domain.
+   The generic implication and concrete certificates do not prove that
+   all such traces satisfy it. Carry `permitted` at reached prefixes
+   alongside segment execution, through both traversal passes, and bind
+   the output upper bound to the eventual positive return. `Steps` alone
+   identifies the segment's final state and log but forgets internal reads.
+   Do not infer permissions from page safety or unchanged final bytes.
 2. Admit a checked multi-export statement and its extraction boundary.
    The [draft shapes](../proto/flight.ilk/laws/encode.ilk.lean) leave
    machine safety as a hook, and their fixed-size `StreamLaw` is not this

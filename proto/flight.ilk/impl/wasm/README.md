@@ -69,27 +69,87 @@ Host scheduling, duplex transport, malformed inputs, reused instances
 and [early-yield-only fits](../../../../.tasks/task-flight-wasm-yield-fits.md)
 are outside this claim.
 
-**What the footprint does not say.** The whole-trace bound is the live
-linear memory, not a per-region permission proof. The [formatter](#layout-and-return)
-separately confines stores to `[11776,11808)` and its output. A stronger
-stream policy must account for the traversal stack `[11264,11776)`,
-tables, scratch, output and reads of padding: PC 290 reads even at an
-empty slice's end, and the eager escape lookup can read through byte
-639. A literal “reads only arena bytes” policy would be false.
-
-**Control.** Moving both integer scratch endpoints from 11808 to 11809
-preserves the exported rows for `42` and `1.5`. On `42`, byte 11808
-changes from zero to ASCII `2`; on `1.5` it stays zero. Replay requires
-rejection at the PC 81 step of `Decimal.toDigits`. This detects an
-in-bounds scratch overrun via the checked caller, not the page bound.
+The live-memory guarantee holds on the whole domain above. The stronger
+[region guarantee](#region-confinement-for-checked-traces) currently
+requires a per-run check.
 
 **Verdict boundary.** [A-0014 through A-0016](../../../../ilk/lean/ADMISSIONS.md)
-cover the instruction model. The extended Python extraction of the
+cover the instruction model. The Python extraction of the
 module and initial image is trusted, not verified by the Lean decoder
 for instruction bodies. The [proof gate](../../../../ilk/labels.py)
 has no admitted binding from this multi-export trace to a Wasm cell's
 footprint and functional laws. The package receipt is evidence for this
 theorem, not an `@proof` record or a `proved (draft law)` verdict.
+
+### Region confinement for checked traces
+
+[Quote.regionalEncoder](../../ref/wasm/Regions.lean) adds one premise to
+`wholeEncoder`: `inspectStream checked a arg fuel lens = true`. The inputs
+to this check are the arena, chunk, fuel ceiling per positive `next` and
+a proposed list of positive return lengths. The check runs the decoded
+module from its fresh image. It verifies the lengths, `out` address,
+upload and call sequence through zero. A wrong length, missing or extra
+piece, trap or exhausted fuel cannot certify a trace. `inspectSound` and
+`inspectCall` relate the check to **every prefix of the actual invocation**,
+even when the stream theorem and the checker use different fuel. No address
+list or caller-supplied memory is accepted.
+
+Let `H = 65536 + Flight.heapBase a`, `A = 65536 + a.length` and `L` be
+the current returned length. All intervals below are half open. Effective
+address, offset and length are added in natural numbers. The policy uses
+the executing function, decoded instruction and pre-step operands.
+
+| Region | Readers | Writers |
+|---|---|---|
+| Digit pairs `[0,200)` | `$utoa` | none |
+| Hex `[256,272)` | `$hex`, `$quote` | none |
+| Literals `[288,347)` | `$lit` | none |
+| Eager escape lookup `[384,640)` | `$quote` PC 77 | none |
+| Powers `[1024,10896)` | `$num` | none |
+| Frames `[11264,11776)` | `next` | `next` |
+| Digit scratch `[11776,11808)` | `$num`, `$lit` | `$utoa` |
+| Header `[65536,65548)` | `start` | host upload only |
+| Nodes `[65552,H)` | `next` | host upload only |
+| Heap `[H,A)` | `next`, `$quote`, `$textrow` | host upload only |
+| End padding `[A,A+1)` | `next` PC 290 with length local zero | none |
+| Output `[B,B+L)` | host before reuse | `next`, `$lit`, `$hex`, `$quote`, `$num` |
+
+Only the first six bytes of any eight-byte frame are accessible. The
+policy does not distinguish live from inactive slots or individual heap
+slices. The host uploads the entire arena once, including reserved bytes.
+An empty slice at the heap end needs one eager read; `lookupRegion` proves
+the lookup permission for **all** byte values, including `384+255 = 639`,
+even though the non-ASCII result is discarded. `memory.copy` checks both
+ranges, and `memory.fill` checks the destination. The output bound uses
+the returned piece, never the chunk, reserved space or grown capacity.
+
+[RegionFrame.lean](../../ref/wasm/RegionFrame.lean) derives `prefixReads`
+for loads and copy sources. `regionLogStep` connects the policy to the
+machine's actual stores, including speculative SIMD writes that another
+store overwrites. `streamFrame` proves each `next` preserves bytes outside
+the permitted frame fields, scratch and **that piece**. At every yield
+and terminal zero, bytes outside the frame fields, scratch and `[B,B+E)`
+still equal the original uploaded memory. Growth does not widen permissions.
+
+**Evidence and limit.** Lean checks `Regional` for `42` at chunk 64, an
+empty string at chunk 0, and a mixed array at chunk 1 (a 16-byte string
+with an escape in the last lane followed by `1.5`, pieces `22,5,1`).
+`deepRegions` checks the monitor with 64 nested arrays around `42`,
+pieces `132,1`. The separate [growth sample](../../ref/wasm/RegionGrowth.lean)
+runs the Lean checker on a 12,000-byte text slice. With `B = 131040`,
+the text piece fits on three pages; after yielding, the string reservation
+grows to four. Returns: `12008,6,1,0`. This execution is not a kernel
+proof. Proving the region premise for **all** arenas and chunks of the
+nested theorem remains open.
+
+**Control.** Moving both integer scratch endpoints from 11808 to 11809
+preserves the exported rows for `42` and `1.5`. On `42`, byte 11808
+changes from zero to ASCII `2`; on `1.5` it stays zero. Replay requires
+rejection at the PC 81 step of `Decimal.toDigits`. Independently,
+[denyShift and shiftSite](../../ref/wasm/RegionControl.lean) check that
+the shifted trace fails the policy and its first forbidden step is a
+successful in-page store by function 10 to `[11807,11809)`. The store
+crosses the upper scratch boundary by one byte.
 
 ## Checked leaf: `$lit` (function 6)
 
