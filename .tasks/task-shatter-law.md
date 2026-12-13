@@ -603,6 +603,13 @@ second direction or a faster longitudinal front?
 obstruction with the reduced state. Check whether the specific
 entropy exception permits causal mechanical onset.
 
+[AT96 review](../proto/amtflow/AMT-ROTATION-MOMENTS-REVIEW.md)
+closes the periodic test for the original comparison.
+[AT97 review](../proto/amtflow/AMT-ROTATION-SOURCE-REVIEW.md)
+confirms the source obstruction. [AT98](../proto/amtflow/AMT-ROTATION-DEPOSIT.md)
+tests an entropy deposit. Check its static memory and the
+global label account from a compact launch.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

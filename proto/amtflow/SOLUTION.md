@@ -549,6 +549,14 @@ exclude a core that radiates into an exterior that never repeats.
 [A neutral temporal source](AMT-ROTATION-SOURCE.md) depending
 only on entropy density and one shape fails the longitudinal
 light test with the unchanged zero-field quadratic block.
+[Threshold decay review](AMT-ROTATION-MOMENTS-REVIEW.md)
+confirms the periodic exclusion for the original law.
+[Source review](AMT-ROTATION-SOURCE-REVIEW.md) confirms the
+reduced-state obstruction. [A deposited entropy current](AMT-ROTATION-DEPOSIT.md)
+changes the law: distinguishing label density from entropy
+density permits shear heating to generate both electric and
+magnetic entries within the weak two-load cone. The resulting
+slip is not perpendicular to rotational velocity.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
