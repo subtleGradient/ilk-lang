@@ -1,7 +1,7 @@
 ---
 id: task-tensor-frame-load
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-front3-state", "task-tensor-wave-load"]
 ---
 
@@ -25,3 +25,5 @@ Separate mathematical ambiguity from rounding. Report unresolved cases without f
 The [pressure reader](../proto/amtflow/shatter/amt_frame_load.py) `b93b2a6` passed its original four checks on cake. The [alternate chart](../proto/amtflow/report/cm-front3/FRAME-CHART.md) `1cc3113` resolved the frame and its timelike margin on 83 synthetic inputs on tosh. But [boosted charge controls](../proto/amtflow/report/cm-front3/FRAME-CHARGE.md) `f91b8d4` then found **both directions of sign error** on the original reader. Replacing the timelike margin alone did not fix the projected numerator.
 
 `cm-frame-load` (cake): recompute from the represented tensor coordinates. Require the correct sign and the frozen tolerance for all four adversarial cases, including the near cancellation. Recheck the original fixtures and [free overlap](../proto/amtflow/report/cm-front3/FREE-OVERLAP.md); retain the original failure.
+
+**Verified `ac57791`.** The [corrected reader](../proto/amtflow/shatter/amt_frame_load.py) evaluates the charge and margin separately using exact rational coefficients and bounded square roots. [Cake receipt](../proto/amtflow/report/cm-front3/FRAME-CHARGE.md#corrected-cake-cpu-receipt--2026-12-13): eight checks and four adversarial signs passed. The overlap still stops at step 4, site 8. This reference operates on the represented q chart; a flat symmetric sector still supplies no unique time axis.

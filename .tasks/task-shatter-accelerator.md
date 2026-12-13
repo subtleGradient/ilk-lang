@@ -2,7 +2,7 @@
 id: task-shatter-accelerator
 level: medium
 status: pending
-blocked_by: ["task-front3-control", "task-front3-backend", "task-front3-state", "task-tensor-step", "task-tensor-mixed", "task-tensor-edge", "task-tensor-wave-load", "task-tensor-random", "task-tensor-reserve", "task-tensor-spatial", "task-tensor-symbol", "task-tensor-response", "task-tensor-frame-load", "task-tensor-transit", "task-tensor-overlap", "task-shatter-fronts", "task-shatter-beams", "task-shatter-impact"]
+blocked_by: ["task-front3-control", "task-front3-backend", "task-front3-state", "task-tensor-step", "task-tensor-mixed", "task-tensor-edge", "task-tensor-wave-load", "task-tensor-random", "task-tensor-reserve", "task-tensor-spatial", "task-tensor-symbol", "task-tensor-response", "task-tensor-frame-load", "task-tensor-transit", "task-tensor-overlap", "task-tensor-transport", "task-tensor-holdout", "task-shatter-fronts", "task-shatter-beams", "task-shatter-impact"]
 ---
 
 # From compression to a controlled particle encounter
@@ -15,7 +15,7 @@ The [comoving load ledger](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetri
 
 For each owner: follow the [source restatement rule](AGENTS.md), starting with the [tensor guide](../proto/amtflow/sources/wiki/tensor.md) and cited originals. Record assumptions, independent checks, discrepancies and unresolved quantities in the assigned output. Only tensor samples carry state. Fixtures and archived comparisons are diagnostics; no physical launch. Freeze predictions before any comparison with reality.
 
-Next: test the [resident transit](task-tensor-transit.md) against the exact-time spatial budget and [overlap](task-tensor-overlap.md) against the pressure and curvature constraints. The earlier operator and convergence orders close on the measured outcomes, including failed controls.
+Next: check [which rates can separate](task-tensor-transport.md) after the [overlap tests](task-tensor-overlap.md). For the [resident transit](task-tensor-transit.md), compare every signed sample and test [fresh starts](task-tensor-holdout.md). These orders close on measured outcomes, including failed controls.
 
 ## Encounter acceptance
 

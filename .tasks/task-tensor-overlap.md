@@ -1,7 +1,7 @@
 ---
 id: task-tensor-overlap
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-symbol", "task-tensor-response"]
 ---
 
@@ -21,4 +21,7 @@ Record each test and its assumptions in [sources](../proto/amtflow/sources/) or 
 
 - [Exact shift](../proto/amtflow/report/cm-front3/FREE-OVERLAP.md) `8fc71fc`: all 96 tensors matched, both divergences and closure vanished on 80 cells, yet the normalized margin was −1 at step 4, site 8. No continuation. [One moving plane](../proto/amtflow/sources/TENSOR-FREE-MOVING.md) `71aadc7` permits changing compliance with unrestricted compensating skew, but not with separate skew conservation.
 - [Covariant compression](../proto/amtflow/sources/TENSOR-COVARIANT-JET.md) `fc9fb39`: Levi-Civita does not remove the leading discrepancy on the shear-free spacetime jet. The stress extension is a sensitivity test.
-- [Single null profile](../proto/amtflow/sources/TENSOR-CURVATURE-QUADRATIC.md) `e4cb6d3` and [exact jets](../proto/amtflow/report/cm-front3/CURVATURE-JET.md) `b8cea14`: under the metric completion, all 256 purely skew quadratic curvature entries vanish for the tested null jet. The crossed pair gives a nonzero transverse correction. Compare independent polarized crossing calculations next; distinguish impossibility of this continuation from a physical failure.
+- [Single null profile](../proto/amtflow/sources/TENSOR-CURVATURE-QUADRATIC.md) `e4cb6d3` and [exact jets](../proto/amtflow/report/cm-front3/CURVATURE-JET.md) `b8cea14`: under the metric completion, all 256 purely skew quadratic curvature entries vanish for the tested null jet.
+- [Crossing calculation](../proto/amtflow/sources/TENSOR-CURVATURE-CROSS.md) `1d76971` and [independent basis](../proto/amtflow/report/cm-front3/CURVATURE-JET.md#independent-counterpropagating-basis) `b5349de` agree. Of 36 mixed pairs, eight produce curvature and two survive contraction. Nonorthogonal slopes leave a directional term no scalar deficit or second skew can cancel under this continuation. A vanishing contraction can hide curvature for orthogonal polarizations.
+
+Next discriminator: [split the frame and load rates](task-tensor-transport.md) on the same initial compression jet. The crossing obstruction tests a choice of nonlinear contraction, not a general impossibility of overlap.
