@@ -713,6 +713,10 @@ conditional exclusion. [A gapless primitive](AMT-ROTATION-GAPLESS.md)
 supplies the missing history, but its two tested gradient
 energies leak transverse slip and lose characteristic
 stiffness at positive q on a uniform release.
+[Restoring work](AMT-ROTATION-RESTORING.md) separates that
+failure from the absence of a linear frequency gap. A quartic
+potential permits exact weak uniform returns with frequency
+tending to zero, without restoring general transversality.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
