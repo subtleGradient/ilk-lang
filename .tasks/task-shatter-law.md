@@ -1631,6 +1631,9 @@ stiffness before inferring a general obstruction.
 [AT291 review](../proto/amtflow/AMT-FILLED-MAGNETIC-REVIEW.md)
 confirms the ordering. [AT292](../proto/amtflow/AMT-FILLED-MIXED.md)
 tests the mixed dilation trace under local work convexity.
+The aligned estimate uses a spatial variation that
+need not be a constrained plane wave. Test tilted
+filled axes with the actual bath subtraction next.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)

@@ -902,6 +902,11 @@ stress can reverse the dilation trace on the pure
 magnetic branch. [Magnetic review](AMT-FILLED-MAGNETIC-REVIEW.md)
 confirms breakdown at `B²=1/24` before the trace
 vanishes at `1/20`.
+[Mixed loads](AMT-FILLED-MIXED.md) give a positive
+trace bound for arbitrary field orientations under
+full work convexity when the filled axis is at bath
+rest. This is a local inequality pending review,
+not a bound for drifting material.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
