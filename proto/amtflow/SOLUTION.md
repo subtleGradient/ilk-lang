@@ -604,6 +604,12 @@ sign still needs independent information.
 integrability test. [A common spacetime pair](AMT-WEDGE-POWER.md)
 would force localized solenoidal slip to vanish under the
 stated global chart and flux conditions.
+[Common-pair review](AMT-WEDGE-POWER-REVIEW.md) confirms
+the scope. [The spatial induction test](AMT-WEDGE-START.md)
+blocks cold onset even without a temporal pair if slip is
+solenoidal and perpendicular to rotational velocity on the
+specified rest slices. Perpendicularity to vorticity instead
+does not imply this result.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

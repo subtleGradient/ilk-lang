@@ -662,6 +662,11 @@ confirms the split. [AT108](../proto/amtflow/AMT-WEDGE-POWER.md)
 tests a shared spacetime pair. Remove that assumption for
 the printed spatial reading and test cold generation.
 
+[AT108 review](../proto/amtflow/AMT-WEDGE-POWER-REVIEW.md)
+confirms the gradient obstruction. [AT109](../proto/amtflow/AMT-WEDGE-START.md)
+tests exact induction. Pivot to perpendicularity to vorticity
+and vary the two potentials directly, including the load cost.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
