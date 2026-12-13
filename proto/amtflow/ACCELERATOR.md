@@ -39,6 +39,8 @@ Our diagnostic design, separate from the random discovery sample:
 
 ## From a replay to beams
 
+Keep the flight clock, encounter frame and applied probe interval separately identified. The [clock translation](sources/TRANSLATE-CLOCKS.md) traces a free-fall correspondence with explicit hypotheses. A driven encounter needs its own supported mapping before interpreting a measured interval as `t_obs` in `De = t_r/t_obs`.
+
 Use the [frozen discovery campaign](../../.tasks/task-shatter-collide-3d.md) to find independent survivors. Recover **two complete histories**, including their surrounding strain and outgoing wakes. First check each alone through the planned flight time. Prefer a natural encounter; for controlled acceleration require a sourced preparation with accounted work, frame, constraints and boundary flux. Reject a join that launches its own disturbance.
 
 Compare each single flight, a miss and an encounter. Record incoming and outgoing energy–momentum, angular momentum, radiation and every surviving track. Measure convective and damping terms independently where resolved; compare with `2/α_s` only under the source’s scale assumptions. Computing that expression twice cannot show a cascade. Look for actual stretching, splits, cooling and unforced survival. Keep anonymous trajectories until [independent species tests](../../.tasks/task-shatter-species.md).
