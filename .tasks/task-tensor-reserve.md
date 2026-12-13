@@ -1,7 +1,7 @@
 ---
 id: task-tensor-reserve
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-wave-load", "task-tensor-random"]
 ---
 
@@ -20,6 +20,8 @@ blocked_by: ["task-tensor-wave-load", "task-tensor-random"]
 
 [Observer-independent bound and null exception](../proto/amtflow/sources/TENSOR-RESERVE.md) `69d16f0` · [conditional rapidity bound](../proto/amtflow/sources/TENSOR-RESERVE-RAPIDITY.md) `5e866e9` · [exact synthetic witnesses](../proto/amtflow/shatter/amt_reserve_oracle.py) `169cc75` · [frozen comparison plan](../proto/amtflow/report/cm-front3/RESERVE.md) and [history reader](../proto/amtflow/shatter/amt_reserve_history.py) `2548ddf`. The plan is not an archive result.
 
-## Additional assignment beyond frozen acceptance
+## Verification
 
-`cm-loop-reserve` (cake) → `amt_loop_reserve.py` and `amt_loop_reserve_check.py` in [shatter](../proto/amtflow/shatter/). Compare signed spatial skew flux with the [rim reserve bound](../proto/amtflow/sources/TENSOR-ROTATION-BOUND.md) on enclosed fixtures. State frame and interpolation assumptions; distinguish a violated bound from inconclusive intervals.
+The [reader tests](../proto/amtflow/shatter/amt_reserve_check.py) `6650e32` passed 5/5 on cake; the [independent comparison](../proto/amtflow/report/cm-front3/RESERVE-ORACLE.md) `3dd8175` matched all 70 values and attainment flags on tosh. The checked implementation blob `db3e92b590a6f6c10e68fadae4f3a7648aa65787` was then used on the [three hash-verified histories](../proto/amtflow/report/cm-front3/RESERVE.md#archive-comparison--2026-12-13) `cba7c78`. All published brightness peaks matched, none at its maximum slip floor. The [spatial comparison](task-tensor-transit.md) tests sensitivity to the numerical method separately.
+
+The additional [rim reserve checks](../proto/amtflow/shatter/amt_loop_reserve_check.py) `5790120` passed 9/9 on cake, including rejection of 3 versus 2. The [loop bound](../proto/amtflow/sources/TENSOR-ROTATION-BOUND.md) requires whole-region enclosures in one simultaneous comoving frame, not isolated recording nodes.

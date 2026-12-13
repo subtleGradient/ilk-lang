@@ -19,7 +19,7 @@ cost or total pressure from this test.
 
 ## Frozen before archive analysis
 
-**Pending controls.** Run the [reader](../../shatter/amt_reserve_history.py)
+**Prerequisite.** Run the [reader](../../shatter/amt_reserve_history.py)
 only after the [boost and special-case controls](../../../../.tasks/task-tensor-reserve.md)
 pass. These are synthetic skew histories; no evolution or physical claim.
 

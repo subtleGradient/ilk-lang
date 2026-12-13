@@ -20,6 +20,8 @@ Separate mathematical ambiguity from rounding. Report unresolved cases without f
 
 [Common-frame precision audit](../proto/amtflow/report/cm-front3/FRAME-PRECISION.md) and [Decimal control](../proto/amtflow/shatter/amt_frame_precision.py) `28f6261`.
 
-## Additional assignment beyond frozen acceptance
+## Follow-up: signed margin
 
-`cm-frame-precision` (tosh) → `FRAME-CHART.md` in [cm-front3](../proto/amtflow/report/cm-front3/). Compare an alternate tensor coordinate chart against the same independent near-rest references. Separate precision preserved at encoding from information already lost in rounded samples.
+The [pressure reader](../proto/amtflow/shatter/amt_frame_load.py) `b93b2a6` passed its original four checks on cake. The [alternate chart](../proto/amtflow/report/cm-front3/FRAME-CHART.md) `1cc3113` resolved the frame and its timelike margin on 83 synthetic inputs on tosh. But [boosted charge controls](../proto/amtflow/report/cm-front3/FRAME-CHARGE.md) `f91b8d4` then found **both directions of sign error** on the original reader. Replacing the timelike margin alone did not fix the projected numerator.
+
+`cm-frame-load` (cake): recompute from the represented tensor coordinates. Require the correct sign and the frozen tolerance for all four adversarial cases, including the near cancellation. Recheck the original fixtures and [free overlap](../proto/amtflow/report/cm-front3/FREE-OVERLAP.md); retain the original failure.

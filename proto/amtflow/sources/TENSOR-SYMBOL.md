@@ -128,7 +128,7 @@ skew entries plus a scalar only if independent compliance variation is
 allowed; [fixed ambient and smooth initially zero loads](../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L149-L156)
 give six. This counts tensor directions, not invisible parameter changes.
 
-**Proposed algebraic test (not run).** Assemble the four divergence,
+**Frozen algebraic test** ([results on cake](../report/cm-front3/SYMBOL.md#signed-oblique-and-fixed-ambient-follow-up)). Assemble the four divergence,
 four cycle and sixteen ordered epsilon rows directly for `a = 1/2`,
 `k = (2,3,6)` and `w = 7, −7, 0, 5`. Expect ranks `8,8,9,10`;
 at `k = 0`, `w = 1,0` expect `7,0`. Check signed null vectors too:

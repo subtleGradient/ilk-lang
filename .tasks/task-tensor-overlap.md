@@ -16,3 +16,9 @@ The [source-free wave equation](../repos/asymmetric-tensor/AsymmetricTensor/Asym
 - `covariant-jet`: repeat the [compression rate checks](../proto/amtflow/sources/TENSOR-CONTINUITY.md) including the connection and [two stress branches](../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L226-L246). Identify the first differing order and exceptional coefficients without fitting them.
 
 Record each test and its assumptions in [sources](../proto/amtflow/sources/) or [reports](../proto/amtflow/report/cm-front3/). Close on independently checked outcomes and a concrete next discriminator, not on a presumed physical answer.
+
+## Reviewed controls
+
+- [Exact shift](../proto/amtflow/report/cm-front3/FREE-OVERLAP.md) `8fc71fc`: all 96 tensors matched, both divergences and closure vanished on 80 cells, yet the normalized margin was −1 at step 4, site 8. No continuation. [One moving plane](../proto/amtflow/sources/TENSOR-FREE-MOVING.md) `71aadc7` permits changing compliance with unrestricted compensating skew, but not with separate skew conservation.
+- [Covariant compression](../proto/amtflow/sources/TENSOR-COVARIANT-JET.md) `fc9fb39`: Levi-Civita does not remove the leading discrepancy on the shear-free spacetime jet. The stress extension is a sensitivity test.
+- [Single null profile](../proto/amtflow/sources/TENSOR-CURVATURE-QUADRATIC.md) `e4cb6d3` and [exact jets](../proto/amtflow/report/cm-front3/CURVATURE-JET.md) `b8cea14`: under the metric completion, all 256 purely skew quadratic curvature entries vanish for the tested null jet. The crossed pair gives a nonzero transverse correction. Compare independent polarized crossing calculations next; distinguish impossibility of this continuation from a physical failure.

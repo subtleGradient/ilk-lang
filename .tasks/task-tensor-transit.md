@@ -18,3 +18,6 @@ Outputs in [reports](../proto/amtflow/report/cm-front3/) and [shatter](../proto/
 - `cm-peak-split` (tosh CPU): predict both split results in the sparse basis; verify one step and report discrepancies.
 - `cm-order6` (cake CPU) and `cm-gpu-space` (tosh GPU): check signed reference derivatives, stability, reversal, parity and throughput. Require a verified kernel before its full transit.
 - `cm-peak-gpu` (tosh GPU): measure resident D4 first, then D6 when cleared; compare all 61 samples and the marked event with the independent calculation. Record memory and timing boundaries separately. No physical admission.
+- `cm-peak-reserve` (tosh CPU): compare the transverse [archive maxima](task-tensor-reserve.md) with each refined series and the limit on the same sites and times. Do not presume unchanged winners.
+
+The [D4 kernel](../proto/amtflow/report/cm-front3/GPU-ORDER4.md) `fb77e53` and [D6 reference](../proto/amtflow/report/cm-front3/ORDER6.md) `92feb0f` passed their separate tests. [Split powers](../proto/amtflow/report/cm-front3/PEAK-SPLIT.md) `4d2860c` predict marked concentrations of 3.145994650 and 3.147993081, respectively. Compare with the [resident protocol](../proto/amtflow/report/cm-front3/PEAK-GPU.md) `9478715`.
