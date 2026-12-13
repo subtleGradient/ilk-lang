@@ -799,6 +799,10 @@ cost. [Smooth null front](AMT-CONE-NULL-BIRTH.md)
 constructs a local smooth tensor with a singular
 axis and conserved current. Its projected slip
 divergence fails despite a passing pointwise budget.
+[Front review](AMT-CONE-NULL-BIRTH-REVIEW.md) verifies
+both results. [Parcel balance](AMT-CONE-PARCEL.md)
+tests the source required for charged drift when
+the projected slip divergence does vanish.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

@@ -1551,6 +1551,12 @@ verifies the drift cost. [AT278](../proto/amtflow/AMT-CONE-NULL-BIRTH.md)
 tests an explicit front. Derive the material current
 forced by projected solenoidal slip and test it
 against sublight energy evacuation.
+
+[AT278 review](../proto/amtflow/AMT-CONE-NULL-BIRTH-REVIEW.md)
+verifies the smooth control and slip failure.
+[AT279](../proto/amtflow/AMT-CONE-PARCEL.md) tests
+parcel loss. Try an independent-axis planar front
+obeying the projected slip condition exactly.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
