@@ -923,6 +923,11 @@ not only the special plane polarization.
 scattering estimate. [Three-gradient onset](AMT-NULL-PUMP.md)
 starts the closed skew from distinct mechanical rates
 at the cost of two extra clocks and modified Gauss.
+[Pump review](AMT-NULL-PUMP-REVIEW.md) verifies onset
+and the unchanged principal cone.
+[A finite radiation detector](AMT-NULL-RADIATION.md) sees
+outgoing field energy beyond the primary acoustic cone,
+with a signed second-order amplitude for compact rate data.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
