@@ -1602,6 +1602,9 @@ cold speeds, and bound what can stay localized.
 confirms local magnetic onset, work and cone.
 [AT288](../proto/amtflow/AMT-FILLED-ESCAPE.md)
 tests permanent transverse work and weak localization.
+For broad or fine-scale data beyond scattering smallness,
+[AT289](../proto/amtflow/AMT-FILLED-RESIDENCE.md)
+tests partial trapping by a sublinear radial moment.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
