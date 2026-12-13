@@ -1090,6 +1090,10 @@ one sign gives immediate tails, the other singular growth.
 confirms both signs. [Loaded test](AMT-NULL-DERIVATIVE-LOADED.md)
 tests separate Maxwell and nonlinear shifts in an exact
 electric sector.
+[Loaded review](AMT-NULL-DERIVATIVE-LOADED-REVIEW.md)
+confirms equal shifts are necessary. [Oblique dual test](AMT-NULL-DERIVATIVE-DUAL.md)
+tests the apparent freedom to vary the shift with
+electric displacement.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

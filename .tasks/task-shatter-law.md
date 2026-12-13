@@ -1228,6 +1228,11 @@ checks the cold test. [AT217](../proto/amtflow/AMT-NULL-DERIVATIVE-LOADED.md)
 tests distinct shifts. Allow the shift to depend on
 electric displacement in the Legendre dual and test
 whether longitudinal degeneracy suffices obliquely.
+
+[AT217 review](../proto/amtflow/AMT-NULL-DERIVATIVE-LOADED-REVIEW.md)
+confirms the loaded obstruction. [AT218](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL.md)
+tests electric dependence. Broaden to all isotropic
+effort vectors, including magnetic dependence.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 
