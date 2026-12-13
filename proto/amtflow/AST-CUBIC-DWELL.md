@@ -115,6 +115,13 @@ They hold on a bootstrap where `K^p ‖X‖_{Hʳ}` is sufficiently small.
 Here are details of the derivative count, which matters because the
 scalar may have high frequencies. Use [the compatible label reduction](AST-CUBIC-REGULARITY.md#L105)
 with the spatial minor correction and transported memory and heat.
+**Correction after [independent review](AST-CUBIC-DWELL-REVIEW.md):**
+the cold correction alone fails on a trace-free diagonal variation
+when `χ≥α`. Also subtract `χ Hess_P(det P)` from the expanded
+principal spatial coefficient. This multiplies the identically
+zero Piola divergence of a compatible gradient by χ; do not move χ
+inside that divergence. Use the review's triangular energy for the
+transport columns. No change to physical stress or heat evolution.
 In solved form its material matrices A multiply spatial derivatives
 of material variables only. Field derivatives are separate first-order
 wave variables. The added stress is

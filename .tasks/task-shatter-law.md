@@ -61,7 +61,7 @@ Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) fr
 
 [CP5](../proto/amtflow/AST-CUBIC-HEAT-TRACK.md) removes the deposited-heat error from conditional core tracking by accounting for thermal advection and production. The unresolved question is whether the released material remains regular for a useful duration at fixed parameters.
 
-[CP4 audit](../proto/amtflow/AST-CUBIC-TARGET-REVIEW.md) confirms positive retained heat. Independently challenge [CP6](../proto/amtflow/AST-CUBIC-DWELL.md) for the standing and [moving](../proto/amtflow/AST-CUBIC-CONTROL.md) controls. Distinguish fixed-law finite-horizon reachability from an infinite trajectory or a natural survivor.
+[CP4 audit](../proto/amtflow/AST-CUBIC-TARGET-REVIEW.md) confirms positive retained heat. [CP6](../proto/amtflow/AST-CUBIC-DWELL.md) survives [review with a hot-material correction](../proto/amtflow/AST-CUBIC-DWELL-REVIEW.md) for the standing and [moving](../proto/amtflow/AST-CUBIC-CONTROL.md) controls. Distinguish fixed-law finite-horizon reachability from an infinite trajectory or a natural survivor.
 
 [CI1](../proto/amtflow/AST-CUBIC-PAIR.md) predicts phase-dependent half-space transfers for constructed pairs. Test whether the momentum change is localized at a core and actually changes its measured position. No pair birth or collision claimed.
 
