@@ -378,6 +378,11 @@ smooth potential drives in the stated cylinder.
 outgoing wave. [Crossing two emitted waves](AMT-DIRECTION-CROSSING.md)
 can give either sign of the invariant electric–magnetic product.
 The orthogonal determinant calculation does not cover these events.
+[The profile audit](AMT-DIRECTION-GENERIC-REVIEW.md) confirms the
+velocity conflict. Even without that identification, [the loaded
+cone test](AMT-DIRECTION-CONE.md) fails: the proposed law lets
+signals outrun the symmetric metric if its electric entry pays
+the instantaneous slip load. The baseline light bound still holds.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
