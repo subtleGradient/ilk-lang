@@ -28,8 +28,14 @@ different scale rates if all tested rotational lifts and nonzero induction
 are retained. Restricting the lifts or allowing independent initial
 rates changes this test.
 
-A [compact causal release bound](AMT-CONE-TRACE.md) under review
-also limits nonperiodic trapping with the unmodified flat PP current.
+A [compact causal release bound](AMT-CONE-TRACE.md),
+[independently checked](AMT-CONE-TRACE-REVIEW.md), limits nonperiodic
+trapping with the unmodified flat PP current. Even with unbounded
+frame boosts, the energy in any strictly sublight expanding ball must
+decay for a global compact causal release. With torsion included,
+[a separate calculation](AMT-RECOIL-PULSE.md) under review finds
+that four specific connection choices still fail a compact weak-wave
+test. It tests the leading coefficients, not a measured pulse lifetime.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

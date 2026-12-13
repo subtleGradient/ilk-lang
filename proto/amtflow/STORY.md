@@ -130,6 +130,16 @@ and reconstruct everything possible from the tensor. Test whether scale
 can [initiate rotation](AMT-FIRST-TURN.md), and distinguish a missing
 evolution equation from evidence for a missing physical variable.
 
+## Can the current carry a pulse at all? · 2026-12-13
+
+The [moving-frame trace budget](AMT-CONE-TRACE.md) rules out retaining
+positive energy in a sublight core for global compact causal releases
+with the flat PP current. The [local test](AMT-EMPTY-BALL.md) asks an
+earlier question: can a loaded patch even coexist with a cold exterior?
+The [connection calculation](AMT-RECOIL-PULSE.md) checks whether the
+first torsion reaction changes the answer for a weak transverse packet.
+The stress assigned to the tensor matters as much as its component count.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
