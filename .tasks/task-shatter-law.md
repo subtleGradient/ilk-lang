@@ -1611,6 +1611,14 @@ under observer-dependent pointwise smallness.
 Check accelerated tracking before extending that
 claim to detectors following an unknown trajectory.
 
+[AT288 review](../proto/amtflow/AMT-FILLED-ESCAPE-REVIEW.md)
+confirms permanent sixth-order field work and dispersion.
+[AT290](../proto/amtflow/AMT-FILLED-TRACK.md) derives
+a uniform mean bound for turning tracks. The comparison
+now needs a discriminating test beyond perturbatively
+weak binding: locate where the radial estimate loses
+positivity relative to the actual hyperbolic domain.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to

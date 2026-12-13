@@ -43,7 +43,7 @@ Now send a small compression **through already loaded material**. Along the rota
 
 It also makes a [testable prediction](AMT-FILLED-OVERLAP-REVIEW.md#4-magnetic-jet-from-compatible-data): start with zero field and disturb one mechanical rate. For the specified asymmetric profile, doubling a sufficiently small disturbance gives **eight times the leading magnetic amplitude** at a fixed early time. Reversing the disturbance reverses that response. A radial control gives zero at this order. This comparison uses two scalar gradients and a changed load rule.
 
-The [escape calculation](AMT-FILLED-ESCAPE.md), awaiting independent review, predicts that for generic small smooth profiles the outgoing field carries work proportional at leading order to the **sixth power** of the launch amplitude. The mechanical wave travels just as fast in the cold limit. The calculation separates them by field components, not arrival time. In this regime every fixed-radius detector eventually empties, even if it moves.
+**The field carries energy away permanently.** The [escape calculation](AMT-FILLED-ESCAPE.md) and [independent review](AMT-FILLED-ESCAPE-REVIEW.md) predict that doubling a sufficiently small launch gives **64 times the leading outgoing field energy** for generic smooth profiles of fixed support. A radial launch gives none. The mechanical wave travels just as fast in the cold limit, so the calculation separates them by field components, not arrival time. In this regime every fixed-radius detector eventually empties, even if it moves. We have a mechanism for emission, but this same result rules out weak particle formation from those launches.
 
 <details>
 <summary>Detailed derivations and independent checks, from the tensor channels to the latest comparisons</summary>
@@ -888,6 +888,10 @@ weak and smooth, a ball translating at fixed sublight
 speed v retains at most `C_v √(R/T)` of the work
 on average over time T in bath units. The weakness
 threshold depends on v. This bound awaits review.
+[Turning tracks](AMT-FILLED-TRACK.md) gives a slower
+decay estimate for trajectories chosen after observation,
+provided speed stays uniformly below light and the state
+stays sufficiently weak. Independent check pending.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
