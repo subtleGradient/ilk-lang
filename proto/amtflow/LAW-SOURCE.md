@@ -67,3 +67,126 @@ So the field **is** read from medium kinematics.
 * C3: fails criterion 4 unless `gβ=κ²`. In that case it fails criterion 1 in the independent sector (a reading, not generation), and κ is a knob unless PP's identification fixes it.
 
 Outcome if all hold: extend the theorem to "no healthy local mechanical source of an independent G1 field at unloaded rest within C0–C3." That outcome is not a theorem about every possible law. Any exact disagreement reopens the affected candidate.
+
+## Results · 2026-12-12
+
+**All four frozen verdicts hold. The no-source result extends within C0–C3.**
+At unloaded rest, no local, healthy, knob-free coupling sources an
+**independent** G1 field from neutral mechanical driving. The only healthy
+derivative coupling renames material kinematics as "field". That is PP's
+own identification pattern, which the [LAW-COMMON](LAW-COMMON.md) lane
+tests as a reading. This is not a theorem about all laws. Nonlocal
+couplings, loaded backgrounds (`D>0`) with couplings not built from
+G1's constitutive tensor, and new fields remain open.
+
+### C0 · R1's algebraic data are coaxial (extends LAW-G1-REST)
+
+R1 is invariant under volume-preserving relabelings `P→RP`,
+`γ→R⁻ᵀγR⁻¹`, `R∈SL(3)` ([R1 objectivity](SC1-RELAX.md#2-state-and-algebraic-rates)).
+
+**Claim.** An algebraic function of `(P,γ)`, pointwise, with this
+invariance and spatial objectivity, depends only on `PᵀγP`.
+
+**Proof.** Write `γ=GᵀG` with `det G=1` and relabel by `R=G`. Then
+`γ→I` and `P→GP`. The remaining invariance is `SO(3)` acting on the
+left of `K=GP`, so the function depends on `KᵀK = PᵀγP = s^(2/3)B_el⁻¹`.
+Under proper spatial rotations an isotropic tensor function of one
+symmetric tensor is coaxial with it, as in LAW-G1-REST's π-rotation
+argument. Adding the scalars `s, χ` changes nothing.
+
+**Consequence.** No skew commutator exists, so no algebraic `M^{μν}`, so
+no algebraic source. R1's own memory rate also pushes forward to
+`s^(2/3)(I−tr(Y)/3·B_el⁻¹)/τ`, which is coaxial.
+
+**Exact checks (S1).** For a non-orthogonal SL(3) relabeling:
+
+* `B_el` and `PᵀγP` are invariant, `PᵀγP = s^(2/3)B_el⁻¹`, and both commute with `B_el`. The pushed-forward rate commutes as well.
+* The label-metric tensor `PᵀP`, its commutator with `B_el`, and the index-mixing commutator `[B_el, γ]` all **change**.
+
+So noncommuting pairs require a preferred reference metric on the labels,
+which is a new datum R1 lacks. Separately: [LAW-COMMON K2](LAW-COMMON.md#k2--the-comoving-readings-carry-no-velocity-loads)'s
+`[B, γ]` contracts a spatial tensor with a body tensor. It is not
+relabeling invariant, which strengthens that lane's negative.
+Velocity gradients (strain rate, spin) do supply noncoaxial and skew data,
+but they are derivative data (C3).
+
+### C1 · Null forms (S2)
+
+For polynomial potentials, exactly:
+
+* `∂_μ(*dθ)^{μν} ≡ 0`.
+* `ε^{μνρσ}F_μν(dθ)_ρσ = 2∂_μ(ε^{μνρσ}A_ν(dθ)_ρσ)`.
+
+Neither changes a bulk equation. By contrast, a neutral, divergence-free,
+accelerating rotational velocity field gives `∂_μ(du)^{μν} ≠ 0`.
+
+**First run.** This check failed once: my sample `v` was harmonic and
+linear in t, so its source vanished. The sample was replaced; the
+assertion is unchanged.
+
+### C2 · Label current (S3)
+
+`N^μ = ε^{μνρσ}ε_ABC∂_νψ^A∂_ρψ^B∂_σψ^C/6` is conserved **identically**
+(exact polynomial check) and equals `n(1,v)` for uniform motion.
+Coupling `qA·N` is gauge invariant without equations of motion. But:
+
+* At rest it is a uniform charge, so a neutral start needs `q(N−n₀t)` with a fixed frame t. A uniformly moving medium then carries `J=qn₀γv`, an absolute-motion signal like [LAW-COMMON K4](LAW-COMMON.md#k4--the-background-frame-costs-an-absolute-motion-signal).
+* q is a new constant. The sources have no material charge.
+* It fails criteria 2 and 3. It is an actual source: compressions give dipolar charge.
+
+### C3 · Derivative polarization at unloaded rest (S4)
+
+At `D=0`, G1 has `ε=ν=g=P_cα`. For a transverse plane pair `(ξ_y, A_y)`
+with `w_y=ξ̇_y` (any material 1-form whose linear transverse part is the
+velocity), the Hermitian symbol has
+
+    K₁₁ = wΩ − μk² + βΩ(Ω−k²),   K₁₂ = iκω(Ω−k²),   K₂₂ = g(Ω−k²),
+    det K = (Ω−k²) f(Ω),   f = g(wΩ−μk²) + (gβ−κ²)Ω(Ω−k²),
+
+where `Ω=ω²`, `w = m+1` is the rest enthalpy and `μ=α`.
+
+The light branch `Ω=k²` survives unchanged. At a root of f with `Ω≠k²`,
+`a·g(Ω−k²) = |K₁₂|² ≥ 0`. So `tr K` has the sign of `Ω−k²`, and by the
+adjugate rule the Krein energy has the sign of `f′(Ω)`. Since
+`f(0) = −gμk² < 0` and `f(k²) = g(w−μ)k² > 0` (subluminal shear), for
+every `k>0` and `κ≠0`:
+
+* **`gβ < κ²` (including β=0, a bare `F·dw` coupling):** f is concave. Its upper root lies above `k²` with `f′<0`, so it is a **ghost**. Its phase speed exceeds c, while the principal symbol `−κ²Ω(Ω−k²)²` keeps fronts at c. This is the Ostrogradsky cost of the second derivative of Ψ in `dw`.
+* **`gβ > κ²`:** f is convex with a negative root, so a mode **grows** at rate `√(−Ω)`.
+* **`gβ = κ²`:** `det K = g(Ω−k²)(wΩ−μk²)`. The shear `A = A′ + (iκω/g)ξ` block-diagonalizes K exactly. `F′ = F − (κ/g)dw` is free, and from rest stays zero. Then `F = (κ/g)dw` is **slaved** to material kinematics and carries no independent energy or radiation. The field is "generated" only in the sense PP uses: E read from slip, B from vorticity. κ is a knob unless that identification fixes it, and then this is a reading (LAW-COMMON's lane), not generation.
+
+**Exact checks.** Two rational-root parameter sets:
+
+* The roots of the determinant and the unchanged light root.
+* Krein energies computed directly as `ω v*∂_ωK v` in `ℚ(ω)[i]`: positive, negative, positive. They agree with `sign(Ω det′ tr K)`.
+* The negative-root condition, and the exact decoupling shear.
+* The principal-part dominance at large scale.
+
+### Verdict and scope
+
+| Candidate | Actual source | No knobs | Invariant, no frame | Healthy at rest | Result |
+|---|---|---|---|---|---|
+| C0 algebraic | no (coaxial) | — | yes | — | null |
+| C1 null forms | no | yes | yes | yes | null |
+| C2 label charge | yes | **no** (q) | **no** (frame) | not tested | rejected |
+| C3, `gβ≠κ²` | yes | no (κ, β) | yes | **no** (ghost or growth) | rejected |
+| C3, `gβ=κ²` | independent sector: no | κ unless identified | yes | yes | reading, not generation |
+
+**Open, as stated.** Loaded backgrounds: there, a coupling contracted with
+η rather than G1's constitutive tensor leaves a source ∝ `D·κ`, with
+the same derivative costs. Couplings that are nonlocal, use higher spin,
+or add a new field. Boundaries and fracture. Nonzero seeds (LAW-G1-REST's
+parametric question).
+
+### Replay
+
+```sh
+tools/ilk-remote --lane amt-source --no-merge cake -- nice -n 10 env \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  ilk-python -B proto/amtflow/shatter/law_source_check.py
+```
+
+2026-12-12, cake (Apple M4), one BLAS thread. First run 4/5: the S2
+sample failure described above. After replacing that sample, **5/5 OK**
+in 0.006 s. Exact rationals and polynomials. No trajectories, tolerances
+or fitted values.
