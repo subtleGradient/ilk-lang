@@ -490,6 +490,10 @@ passes at fixed charge. [Curvature review](AMT-ROTATION-CURVED-REVIEW.md)
 confirms the closure obstruction. [General harmonic polarization](AMT-ROTATION-HARMONIC.md)
 still fails for a decaying transverse profile with stationary slowing
 and cold stationary mechanics, even allowing steady field momentum.
+[Harmonic review](AMT-ROTATION-HARMONIC-REVIEW.md) confirms
+the level geometry. [A finite spectrum of rotation](AMT-ROTATION-BAND.md)
+also fails: the material equation and energy balance force the
+slowing factor to be stationary even if beats are allowed.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
