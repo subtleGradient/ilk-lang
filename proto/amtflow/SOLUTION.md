@@ -854,6 +854,10 @@ windows, including compact data under polynomial constraints.
 the compact construction. [One visible helicity](AMT-REACTION-HELICITY.md)
 already forces inverse-square cost from later rotational
 load, independently of any energy assigned to silent modes.
+[Helicity review](AMT-REACTION-HELICITY-REVIEW.md) sharpens
+the cost. [Primitive steepening](AMT-REACTION-STEEPENING.md)
+conflicts with conserved derivative work on smooth planar
+simple waves; the slip charge also narrows the cone at a node.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
