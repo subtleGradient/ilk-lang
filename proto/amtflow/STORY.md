@@ -16,6 +16,15 @@ My reading of the larger ambition is **explanatory compression**. How many facts
 
 ## How we got here
 
+**Director return · 2026-12-13.** The filled comparison
+can emit, but weak retention fails even on [turning tracks](AMT-FILLED-TRACK.md).
+The source's director proposal offers a different test:
+can a phase texture even fit the material shear budget?
+The [round Hopf control](AMT-DIRECTOR-CAP.md) allows
+all smooth global primitives before committing to a
+particular phase compensation. It is a reverse test,
+not a particle inserted into a discovery run.
+
 **We began near the answer.** Binyamin's asymmetric metric tensor theory (AMT) offered enough mathematical and geometric detail to ask what a proton or neutron might look like. The [early experiment](../../.tasks/task-amtflow.md) asked whether their proposed flows really differed. Constructing a candidate was useful: it made the hypothesis concrete enough to attack.
 
 **Then we asked whether it could survive, and how it could be born.** The [cavity investigation](../../.tasks/task-cavity.md) worked back toward the conditions that might make a stable knot. Tom suggested that rapid attempted collapse might make the material respond like a solid, redirect momentum and maintain circulation. The productive part of that idea is the sequence of measurable predictions. Coding the redirection into the solver would erase the question.

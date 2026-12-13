@@ -1641,6 +1641,10 @@ the cold support construction is not a wall solution.
 Require explicit assignment of drift, phase and shear
 before applying Binyamin's saturation condition.
 
+[AT293](../proto/amtflow/AMT-DIRECTOR-CAP.md) tests
+whether the director curvature can be lifted within
+that material allowance, optimizing over exact shifts.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to
