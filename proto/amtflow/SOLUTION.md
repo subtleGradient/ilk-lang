@@ -651,6 +651,10 @@ regular-chart restriction. [A spatial pulse](AMT-WEDGE-SPATIAL.md)
 can destroy every local orthogonal chart at a receiver even
 with the weaker slip–vorticity condition and an ordinary
 wedge available throughout.
+[Pulse review](AMT-WEDGE-SPATIAL-REVIEW.md) confirms the
+receiver test. [A periodic standing wave](AMT-WEDGE-STANDING.md)
+loses the orthogonal option immediately from zero initial
+wedge while retaining perpendicular slip and vorticity.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
