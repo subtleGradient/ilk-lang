@@ -570,6 +570,11 @@ comoving-current mechanism from generating the two-form.
 perpendicularity to the magnetic vector and the simultaneous
 identification of the model's rotation and curl with one
 spatial Clebsch pair.
+[Power review](AMT-ROTATION-POWER-REVIEW.md) and
+[oblique review](AMT-ROTATION-OBLIQUE-REVIEW.md) confirm the
+two distinct failures. [A spacetime bracket test](AMT-ROTATION-BRACKETS.md)
+also excludes replacement single-pair rotations perpendicular
+to slip for an open set of drives.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

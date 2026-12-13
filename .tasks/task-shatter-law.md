@@ -624,6 +624,12 @@ against oblique time-dependent potential forcing.
 the two perpendicularities. Test any replacement single-pair
 rotation using the spacetime distribution of measured slots.
 
+[AT100 review](../proto/amtflow/AMT-ROTATION-POWER-REVIEW.md)
+and [AT101 review](../proto/amtflow/AMT-ROTATION-OBLIQUE-REVIEW.md)
+confirm the perpendicularity failures. [AT102](../proto/amtflow/AMT-ROTATION-BRACKETS.md)
+tests replacement rotation. Remove the slip condition entirely
+and test the spatial wedge alone in moving rest planes.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
