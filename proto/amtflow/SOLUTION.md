@@ -732,6 +732,11 @@ checks the constants. For the flat PP current itself a
 exterior or bounded rapidity. It gives finite total residence
 on an eternal straight tube and at most logarithmic growth
 for a future-only history under the stated integrability.
+[Residence review](AMT-CONE-RESIDENCE-REVIEW.md) confirms
+the logarithmic bound concerns energy alone from release.
+[A one-sided launch trace](AMT-CONE-LAUNCH.md) restores
+finite total future residence using only the initial
+incoming radial momentum budget.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
