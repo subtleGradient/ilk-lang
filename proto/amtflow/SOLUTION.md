@@ -655,6 +655,10 @@ wedge available throughout.
 receiver test. [A periodic standing wave](AMT-WEDGE-STANDING.md)
 loses the orthogonal option immediately from zero initial
 wedge while retaining perpendicular slip and vorticity.
+[Standing-wave review](AMT-WEDGE-STANDING-REVIEW.md) confirms
+the spatial determinant. [Horizontal shell classification](AMT-WEDGE-SHELL.md)
+leaves just one unoriented horizontal frequency direction
+for an orthogonal chart in this separated wave family.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
