@@ -140,3 +140,10 @@ tools/ilk-remote --lane amt-source --no-merge cake -- nice -n 10 env \
 ```
 
 2026-12-12, cake (Apple M4), one BLAS thread: **4/4 OK, first run**.
+
+## Correction · 2026-12-12 · [LAW-SHIFT-POLE](LAW-SHIFT-POLE.md)
+
+* **K3's energy statement is withdrawn.** "Energy maximum / negative-energy mode" used the lab Routhian energy `U + p·v` at fixed label momentum and displacement. That quantity depends on the frame (boosted energy mixes in momentum). In the material frame the corresponding branch has **positive** Krein energy below `k*`. The defect is the finite-k pole and the exponential growth above `k*`, not a negative-energy oscillator.
+* **K5 is confirmed directly.** The material-frame time matrix `M + iεσ₀(Λ∧E₀)` is singular at `k* = w₀/(εσ₀|ℓk̂×E₀|)`. This equals the boosted homogeneous limit `w₀/(s₀|𝒟|)` exactly, at fixed comoving field.
+* **"At field-carrying states" means generic fields:** electric displacement with `Λ(k)×E₀ ≠ 0`, or magnetic with `Λ∧(B₀×k) ≠ 0`. A purely magnetic background has no pole but has an unbounded-speed `ω ∝ k²` branch.
+* **The λ(Φ) "fails at anisotropic states" verdict holds only with frozen memory.** Such states are not stationary under R1. At exact isotropic relaxed states λ(Φ) has `ℓ = 0` and survives.
