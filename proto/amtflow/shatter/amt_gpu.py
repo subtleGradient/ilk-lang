@@ -16,8 +16,8 @@ def _call(fn, *args):
         raise RuntimeError(f"{fn.__name__} failed: {rc}")
 
 
-@lru_cache(maxsize=1)
-def _ptx():
+@lru_cache(maxsize=2)
+def _ptx(order):
     try:
         rtc = C.CDLL("libnvrtc.so.12")
     except OSError:
@@ -27,7 +27,8 @@ def _ptx():
     source = Path(__file__).with_suffix(".cu").read_bytes()
     _call(rtc.nvrtcCreateProgram, C.byref(program), source, b"amt_gpu.cu", 0, None, None)
     try:
-        options = (C.c_char_p * 2)(b"--gpu-architecture=compute_61", b"--fmad=false")
+        options = (C.c_char_p * 3)(b"--gpu-architecture=compute_61", b"--fmad=false",
+                                   f"-DSPATIAL_ORDER={order}".encode())
         rc = rtc.nvrtcCompileProgram(program, len(options), options)
         size = C.c_size_t()
         if rc:
@@ -43,9 +44,9 @@ def _ptx():
         _call(rtc.nvrtcDestroyProgram, C.byref(program))
 
 
-def _advance(cu, out, dct, dx, steps, stride):
+def _advance(cu, out, dct, dx, steps, stride, order):
     module, kernel, base = C.c_void_p(), C.c_void_p(), C.c_void_p()
-    _call(cu.cuModuleLoadData, C.byref(module), _ptx())
+    _call(cu.cuModuleLoadData, C.byref(module), _ptx(order))
     _call(cu.cuModuleGetFunction, C.byref(kernel), module, b"update")
     size = C.c_size_t(out.nbytes)
     host = C.c_void_p(out.ctypes.data)
@@ -53,7 +54,8 @@ def _advance(cu, out, dct, dx, steps, stride):
     _call(cu.cuMemcpyHtoD_v2, base, host, size)
     spatial = C.c_void_p(base.value + out.nbytes//2)
     grid = [C.c_int(n) for n in out.shape[1:]]
-    width, half, full = C.c_double(2*dx), C.c_double(.5*dct), C.c_double(-dct)
+    width = C.c_double((12 if order == 4 else 2)*dx)
+    half, full = C.c_double(.5*dct), C.c_double(-dct)
 
     def args(src, dst, scale):
         return (C.c_void_p * 7)(*map(C.addressof, (src, dst, *grid, width, scale)))
@@ -71,31 +73,42 @@ def _advance(cu, out, dct, dx, steps, stride):
             yield out if i == steps else out.copy()
 
 
-def evolve(skew, dct, dx, steps):
-    """Return a new host array; only six tensor planes reside on device."""
-    result, = samples(skew, dct, dx, steps, stride=steps or 1)
+def evolve(skew, dct, dx, steps, *, order=2):
+    """Return a new host array; order selects the centered spatial derivative."""
+    result, = samples(skew, dct, dx, steps, stride=steps or 1, order=order)
     return result
 
 
-def samples(skew, dct, dx, steps, *, stride):
+def samples(skew, dct, dx, steps, *, stride, order=2):
     """Download independent snapshots after each stride and the final step.
 
+    Spatial order 2 or 4; both use second-order symmetric time splitting.
     Zero steps returns a single copy. Consume or close on the calling thread
     so the generator's private context is destroyed on that same thread.
     """
     steps = index(steps)
     stride = index(stride)
+    order = index(order)
+    if order not in (2, 4):
+        raise ValueError("spatial order must be 2 or 4")
     if stride < 1:
         raise ValueError("stride must be positive")
     if steps < 0:
         raise ValueError("negative step count; use negative dct to reverse")
-    if (skew.ndim != 4 or skew.shape[0] != 6 or min(skew.shape[1:]) < 3
-            or skew.dtype != np.float64 or not np.isfinite(skew).all()):
-        raise ValueError("expected six finite float64 skew tensor planes on a 3D grid")
-    if not (np.isfinite(dx) and dx > 0 and np.isfinite(dct) and abs(dct)*np.sqrt(3) < 2*dx):
-        raise ValueError("outside the periodic centered curl stability interval")
     if skew.size//2 > np.iinfo(np.int32).max:
         raise ValueError("three planes exceed signed kernel indexing")
+    if (skew.ndim != 4 or skew.shape[0] != 6 or min(skew.shape[1:]) <= order
+            or skew.dtype != np.float64 or not np.isfinite(skew).all()):
+        raise ValueError(f"expected six finite float64 planes with each axis >= {order+1}")
+    if not (np.isfinite(dx) and dx > 0 and np.isfinite(dct)):
+        raise ValueError("expected positive finite spacing and finite time step")
+    if order == 4:
+        from amt_skew_order4 import CFL
+        stable = abs(dct) < CFL*dx
+    else:
+        stable = abs(dct)*np.sqrt(3) < 2*dx
+    if not stable:
+        raise ValueError("outside the periodic centered curl stability interval")
     out = skew.copy(order="C")
     if not steps:
         yield out
@@ -106,7 +119,7 @@ def samples(skew, dct, dx, steps, *, stride):
     _call(cu.cuDeviceGet, C.byref(device), 0)
     _call(cu.cuCtxCreate_v2, C.byref(context), 0, device)
     try:
-        yield from _advance(cu, out, dct, dx, steps, stride)
+        yield from _advance(cu, out, dct, dx, steps, stride, order)
     finally:
         # Private context owns both the module and the single allocation.
         _call(cu.cuCtxDestroy_v2, context)
