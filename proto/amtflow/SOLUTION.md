@@ -463,6 +463,11 @@ can sometimes carry a smooth velocity through such a zero.
 distinction. [A closed magnetic line with nonzero spanning flux](AMT-DIRECTION-LOOP.md)
 instead rules out even a smooth physical single-pair velocity on
 one cold ball. The line is a snapshot, not a surviving object.
+[Loop review](AMT-DIRECTION-LOOP-REVIEW.md) confirms the local
+contradiction. Returning to survival, [a spacetime estimate](AMT-DIRECTION-DECAY.md)
+excludes even nonperiodic weak mechanical concentration under
+uniform regularity and energy bounds. Its limiting free field
+need not vanish by that argument alone.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
