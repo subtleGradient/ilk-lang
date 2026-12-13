@@ -900,6 +900,11 @@ domain. Zero skew is still invariant.
 and both cones. [Coupled residence](AMT-NULL-RESIDENCE.md)
 tests the time spent in a weak core below the acoustic
 speed, allowing finite exterior radiation.
+[Residence review](AMT-NULL-RESIDENCE-REVIEW.md) verifies
+the estimate. [Acoustic emission](AMT-NULL-SOUND.md)
+predicts a signed sixth-order compression pulse from
+asymmetric collisions, in a detector region already free
+of skew.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
