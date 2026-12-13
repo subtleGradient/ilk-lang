@@ -1,5 +1,11 @@
 # Why we’re trying to make matter from a continuum
 
+**Tom’s question · 2026-12-13.** Can one tensor continuum make independent predictions about physics on the hardware we have? Start with Binyamin’s mechanics and a recorded disturbance. Derive fields and any objects from tensor samples alone. Freeze the setup and predictions before comparing them with observations.
+
+The [7.13× peak](report/cm-front3/RANDOM.md) gives us a smaller question first: did the waves meet there because of the grid? A shorter time step can reproduce the grid’s answer more accurately even when the grid shifts the waves out of phase. And [roll-up](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L167-L188) requires opposing material streams. A bright spot alone cannot establish them.
+
+[Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md) · [Onset guide](sources/wiki/onset.md)
+
 **What happens if we start with noise? · 2026-12-13.** Tom asked for a random-start experiment alongside uniform rest and better use of both machines. The [first random recordings](report/cm-front3/RANDOM.md) show why we need both starts: about one third of raw noise’s squared norm was stationary by construction. Transverse-only noise still formed bright, short-lived concentrations. The native CPU and GTX 1080 now advance the same six entries and agree on the replay. We still need a source-based symmetric response before treating a concentration as a load on the intact medium.
 
 **Tensor first · 2026-12-13.** Tom corrected the direction of the design: derive fields and cavities from tensor samples. We dropped the proposed displacement/velocity checkpoint. The linear box remains a numerical control. [Testing the tensor representation](report/cm-front3/TENSOR.md) exposed why the frame matters: opposite flows can have the same rest diagonal and opposite symmetric mixed entries.

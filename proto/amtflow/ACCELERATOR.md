@@ -1,6 +1,12 @@
 # From two compression fronts to a particle collision
 
-**State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control. [Random starts on CPU and GPU](report/cm-front3/RANDOM.md) · [Next: pressure constraints without a known frame](../../.tasks/task-tensor-reserve.md).
+[Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md)
+
+**Two checks before interpreting a peak.** For the [7.13× random-start peak](report/cm-front3/RANDOM.md), check whether spatial dispersion changes where and when the waves reinforce each other. Refining time alone leaves the spatial grid fixed.
+
+Separately, derive the [coupled update from rest](SOLUTION.md) before attributing a material response to the waves. A lower bound on slip cost could constrain the pressure reserve without identifying the comoving frame or predicting the next symmetric entries.
+
+**State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control.
 
 **[Watch the first 3D replay](report/cm-front3/offset.html)** · [Controls and reproduction](report/cm-front3/README.md). The imposed patch already produces curl near the launch face. Keep the independent single-front runs when attributing any later signal.
 

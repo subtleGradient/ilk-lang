@@ -1,12 +1,18 @@
 # How does one continuum make matter?
 
+**What’s open.** The [weak wave](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873) advances the skew entries. The [comoving pressure account](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L145-L203) relates loads to the symmetric diagonals at one instant. We still need a rule that advances both together. At rest the [shear-free dynamic density](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435) vanishes, so the [momentum balance](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L504-L507) alone cannot select the first acceleration.
+
+[Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md) · [Tensor guide](sources/wiki/tensor.md)
+
 **[Random starts, eight seeds](report/cm-front3/RANDOM.md).** In a signed six-entry wave control, roughly one third of raw noise’s squared norm was frozen at initialization. Removing stationary modes still gave transient peaks up to 7.13× the spatial mean. A nearby bright spot was a poor match for the original signed patch. [Watch the refined replay](https://tosh.tailb4944b.ts.net/amtflow/amt-random-fine.html).
 
-**[Wave load](report/cm-front3/STEP.md#wave-load).** Linear residuals halve with amplitude, while the conditional comoving slip cost falls fourfold. The [pressure reading](sources/TENSOR-WAVE-LOAD.md) does not determine a complete symmetric update. [Next: bound the cost without assuming a frame](../../.tasks/task-tensor-reserve.md).
+**Why check space separately?** The [time audit](report/cm-front3/RANDOM.md#how-much-is-numerical) uses exact time evolution on the same grid. Both calculations share its wavelength-dependent phase errors. Those errors can move or amplify a local interference peak even when the final whole-grid error against that reference is small.
+
+**[Wave load](report/cm-front3/STEP.md#wave-load).** Linear residuals halve with amplitude, while the conditional comoving slip cost falls fourfold. The [pressure reading](sources/TENSOR-WAVE-LOAD.md) does not determine a complete symmetric update.
 
 **[Compatibility check](report/cm-front3/STEP.md#compatibility-and-grid-parity).** Neither proposed future passes the full centered weak compatibility test. On a separate 5³ fixture, alternating tensor signs escaped both centered checks at every interior node. The [midpoint check](report/cm-front3/STEP.md#edge-check) detects that pattern without extra state.
 
-**[First tensor-only transverse step](report/cm-front3/STEP.md).** We can propagate the six skew entries in a manufactured weak transverse control. The indexed and printed sign readings agree on wave speed but differ on a signed plane. Full stress divergence alone did not select a unique next tensor in the local algebra check. [Test compatibility next](../../.tasks/task-tensor-mixed.md).
+**[First tensor-only transverse step](report/cm-front3/STEP.md).** We can propagate the six skew entries in a manufactured weak transverse control. The indexed and printed sign readings agree on wave speed but differ on a signed plane. Full stress divergence alone did not select a unique next tensor in the [local algebra check](../../.tasks/task-tensor-mixed.md).
 
 **[Tensor-only state](report/cm-front3/TENSOR.md).** In the tested subcritical family ten tensor coordinates reconstruct the common-frame matrix without storing velocity. The seven-coordinate version requires a known comoving frame. We can read static pressure and check a flat weak-limit divergence from tensor history. Predicting the next tensor sample remains open.
 
