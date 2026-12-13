@@ -77,6 +77,8 @@ bound. It does not equate load with conserved energy. [A local
 twist test](AMT-FLUX-TWIST.md) also finds initially compatible data
 whose free evolution loses the orthogonal representation at second
 order in time; this example permits slip along the wedge axis.
+[Independent review](AMT-FLUX-TWIST-REVIEW.md) adds a cubic example
+with slip perpendicular to the wedge initially and to first order.
 
 [Changing which vectors are perpendicular](AMT-ORTHOGONAL-RADIATION.md)
 restores a compact free-wave control with bounded integrated load.
