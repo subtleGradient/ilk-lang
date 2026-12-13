@@ -600,6 +600,10 @@ continuous ambiguity if the longitudinal gradient is free,
 but separates both speeds for pairwise perpendicular velocities
 with nonzero slip along the magnetic axis. Its longitudinal
 sign still needs independent information.
+[Split review](AMT-WEDGE-SPLIT-REVIEW.md) verifies the
+integrability test. [A common spacetime pair](AMT-WEDGE-POWER.md)
+would force localized solenoidal slip to vanish under the
+stated global chart and flux conditions.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
