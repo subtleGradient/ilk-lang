@@ -940,6 +940,10 @@ time for the three-clock comparison.
 asymptotic field energy. [Stationary pump test](AMT-NULL-STATIC.md)
 uses the full coupling and all three clock gradients to
 test static localization without a small total norm.
+[Static review](AMT-NULL-STATIC-REVIEW.md) confirms the
+exclusion over the stated domain. [Rigid drift](AMT-NULL-DRIFT.md)
+uses a directional dilation to test every sublight speed,
+including the acoustic threshold, at weak amplitude.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
