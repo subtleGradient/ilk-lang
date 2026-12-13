@@ -1470,6 +1470,11 @@ handle arbitrarily high pressure near thin sets.
 verifies the rank estimate. [AT263](../proto/amtflow/AMT-CONE-CURVATURE.md)
 tests null spatial projections. Include singular
 sheets moving causally, where projection can fill volume.
+
+[AT263 review](../proto/amtflow/AMT-CONE-CURVATURE-REVIEW.md)
+confirms the projected-null criterion. [AT264](../proto/amtflow/AMT-CONE-SHEETS.md)
+tests causal sheets. Test spacelike contact by varying
+the exposing normal and using integrated layer thickness.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
