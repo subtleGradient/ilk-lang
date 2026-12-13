@@ -804,6 +804,11 @@ coefficient when the material frame extends regularly.
 confirms the multiplier. [Fixed-observer testing](AMT-RECOIL-FRAMELESS.md)
 removes the need to differentiate the time axis at zero
 load under tensor regularity and a local rapidity bound.
+[Fixed-frame review](AMT-RECOIL-FRAMELESS-REVIEW.md)
+confirms the tensor-only formulation. At the critical
+coefficient, [rest-plane invariance](AMT-RECOIL-REST-PLANES.md)
+rules out a cold boundary at a point of nonzero twist
+for a smooth axis.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
