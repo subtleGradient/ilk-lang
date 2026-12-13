@@ -208,6 +208,17 @@ it to the material as well gives a third, smaller mechanical state
 and a different force response. Test its loaded signal cone before
 treating the reduction as viable.
 
+## A causal law can still erase what we seek · 2026-12-13
+
+The entropy comparison passed a [moving signal test](AMT-ENTROPY-DEPENDENCE-REVIEW.md).
+But its [decay argument](AMT-ENTROPY-DECAY.md) makes the cost of
+universal shear relaxation explicit. In any uniformly regular
+finite-relative-energy future, even following a moving maximum
+cannot keep a nonzero signal. This makes the law a mechanical
+control. The next physical question is whether the tensor has
+a reversible way to carry stress that survives when this particular
+shear loss has stopped.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

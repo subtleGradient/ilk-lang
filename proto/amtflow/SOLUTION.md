@@ -272,6 +272,16 @@ while they stay in the regular domain.
 all nine modes. [A transported coframe](AMT-ENTROPY-LOCAL.md)
 gives a short-time existence argument using auxiliary label
 gradients, without specifying new physical initial data.
+[Independent review](AMT-ENTROPY-LOCAL-REVIEW.md) verifies local
+existence and uniqueness, using the difference estimate to avoid
+assuming extra smoothness of a reconstructed coframe.
+[The moving-frame audit](AMT-ENTROPY-DEPENDENCE-REVIEW.md) verifies
+the support bound. [The persistence test](AMT-ENTROPY-DECAY.md)
+finds uniform decay for global solutions with finite initial relative
+energy, compact regular state range and uniformly bounded first
+derivatives. This excludes a smooth survivor under those assumptions,
+even without a period or a fixed center. It does not establish global
+regularity.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

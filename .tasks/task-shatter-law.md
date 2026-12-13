@@ -307,6 +307,13 @@ the loaded symbol. [AT39](../proto/amtflow/AMT-ENTROPY-LOCAL.md)
 constructs a symmetric extension. Test localization before pursuing
 numerical experiments.
 
+[AT38 review](../proto/amtflow/AMT-ENTROPY-DEPENDENCE-REVIEW.md)
+confirms moving support. [AT40](../proto/amtflow/AMT-ENTROPY-DECAY.md)
+excludes regular persistent concentration under the proposed entropy
+law. [AT39 review](../proto/amtflow/AMT-ENTROPY-LOCAL-REVIEW.md)
+confirms local existence and uniqueness. Audit decay. Keep this comparison
+out of discovery; test which reversible channels can evade the proof.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
