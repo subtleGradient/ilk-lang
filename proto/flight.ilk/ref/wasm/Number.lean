@@ -13,16 +13,16 @@ def utoa : Func := ⟨[.i64,.i32],[.i32],[.i32,.i32,.i32,.i64],digitBody⟩
 def umulh : Func := ⟨[.i64,.i64],[.i64],List.replicate 6 .i64,(decodeBody umulhBytes).getD []⟩
 def rop : Func := ⟨[.i64,.i64,.i64],[.i64],[.i64],(decodeBody ropBytes).getD []⟩
 def numeric := [utoa,umulh,rop,num]
-def suffix : Module := ⟨[],[Quote.hexFn,Quote.text,Quote.fn] ++ numeric,65536⟩
+def suffix : Module := ⟨flightTypes,[Quote.hexFn,Quote.text,Quote.fn] ++ numeric,65536⟩
 def code := install suffix Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn
 
-theorem binding : install ⟨[],[Quote.hexFn,Quote.text,Quote.fn,{ utoa with body := (decodeBody utoaBytes).getD [] },umulh,rop,{ num with body := (decodeBody numBytes).getD [] }],65536⟩
+theorem binding : install ⟨flightTypes,[Quote.hexFn,Quote.text,Quote.fn,{ utoa with body := (decodeBody utoaBytes).getD [] },umulh,rop,{ num with body := (decodeBody numBytes).getD [] }],65536⟩
     Resume.prep Resume.beginFn Resume.address Quote.unused Next.ensure Next.nextFn = code := by
   simp only [numDecoded,digitsDecoded]; refine rfl
 
 def mem : Mem := fun x =>
   if x < 200 then (pairsTable.getD x 0).toBitVec
-  else if 288 ≤ x ∧ x < 347 then (litTable.getD (x-288) 0).toBitVec
+  else if 256 ≤ x ∧ x < 512 then (quoteTable.getD (x-256) 0).toBitVec
   else if 1024 ≤ x ∧ x < 10896 then
     BitVec.ofNat 8 (((powersTable.getD ((x-1024)/512) []).getD ((x/16)%32) 0) / 256^(x%16))
   else 0

@@ -12,7 +12,7 @@ theorem threshold : atThreshold 1 = true := by decide +kernel
 
 open Lit Next Flat
 
-def classifier := Resume.code ⟨[],[hexFn,{ text with body := textBody },fn] ++ Decimal.numeric,65536⟩ unused
+def classifier := Resume.code ⟨flightTypes,[hexFn,{ text with body := textBody },fn] ++ Decimal.numeric,65536⟩ unused
 theorem textBinding : encoder = classifier := by
   have h : text.body = textBody := ((sameBody text.body textBody).get (by decide +kernel)).down
   simp only [encoder,Resume.binding,classifier,rest,← h]

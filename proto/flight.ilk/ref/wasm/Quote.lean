@@ -1,6 +1,6 @@
 namespace Quote
 open IlkLean.Wasm Lit
-def rest : Module := ⟨[],[hexFn,text,fn] ++ Decimal.numeric,65536⟩
+def rest : Module := ⟨flightTypes,[hexFn,text,fn] ++ Decimal.numeric,65536⟩
 def encoder := Resume.actual rest unused
 
 open Flat Next
@@ -24,7 +24,7 @@ def slashes : Vec := 0x5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c
 def eds : Vec := 0xedededededededededededededededed
 
 def bodyCheck := sameBody fn.body quoteBody
-def scan := Resume.code ⟨[],[hexFn,text,{ fn with body := quoteBody }] ++ Decimal.numeric,65536⟩ unused
+def scan := Resume.code ⟨flightTypes,[hexFn,text,{ fn with body := quoteBody }] ++ Decimal.numeric,65536⟩ unused
 
 theorem scanBinding : encoder = scan := by
   have h : fn.body = quoteBody := (bodyCheck.get (by decide +kernel)).down

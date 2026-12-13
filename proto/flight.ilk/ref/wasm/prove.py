@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, roots, mixed streams, quoting, number paths and controls."""
+"""Replay the checked Flight stream, access bounds and targeted controls."""
 import argparse
 import json
 from pathlib import Path
@@ -104,10 +104,12 @@ def leaf(module):
 
 def callers(module):
     m = wasm.decode(module)
+    if len(m.funcs()) != 14 or m.of("table") or m.of("element"):
+        raise ValueError("expected exactly fourteen defined functions and no tables")
     exports = {e.v for e in m.of("export")}
     if (m.of("memory")[0].v != (2, None) or not {
             (b"memory", 2, 0), (b"prepare", 0, 0), (b"start", 0, 1),
-            (b"out", 0, 2), (b"next", 0, 5)} <= exports):
+            (b"out", 0, 2), (b"number", 0, 3), (b"next", 0, 5)} <= exports):
         raise ValueError("unexpected Flight exports or memory limits")
     globals_ = [g.v for g in m.of("global")]
     if len(globals_) != 11 or any(
@@ -117,6 +119,7 @@ def callers(module):
     return {"prepare": function(module, 0, ("i32",), ("i32",), ()),
             "start": function(module, 1, ("i32",), ("i32",), ("i32",)),
             "out": function(module, 2, (), ("i32",), ()),
+            "wrapper": function(module, 3, ("i64",), ("i32",), ()),
             "ensure": function(module, 4, ("i32", "i64"), (), ("i64",) * 2),
             "next": function(module, 5, (), ("i32",), ("i32",) * 8),
             "hex": function(module, 7, ("i32",) * 2, ("i32",), ("i32",)),
@@ -143,6 +146,8 @@ def literals(module, first=288, stop_at=347):
         stop = start + len(data)
         if stop > m.of("memory")[0].v[0] * 65536:
             raise ValueError("segment out of bounds")
+        if not any(a <= start and stop <= b for a, b in ((0, 200), (256, 512), (1024, 10896))):
+            raise ValueError("active data outside the modeled initial image")
         lo, hi = max(first, start), min(stop_at, stop)
         if lo < hi:
             table[lo - first:hi - first] = data[lo - start:hi - start]
@@ -853,6 +858,33 @@ def body_defs(bodies):
     return src
 
 
+def value_types(types):
+    if not set(types) <= {"i32", "i64", "f64", "v128"}:
+        raise ValueError("unexpected Flight value type")
+    return "[" + ",".join("." + t for t in types) + "]"
+
+
+def type_table(module):
+    pairs = [f"({value_types(ps)},{value_types(rs)})" for ps, rs in (t.v for t in wasm.decode(module).of("type"))]
+    return "\ndef flightTypes : List (List IlkLean.Wasm.ValTy × List IlkLean.Wasm.ValTy) := [" + ",".join(pairs) + "]\n"
+
+
+def checked_module(module):
+    # Independent of the proof's hand-written function records. The body
+    # names below are in function-index order (including the test wrapper).
+    m = wasm.decode(module)
+    names = "prepare start out wrapper ensure next lit hex textrow quote utoa umulh rop num".split()
+    records = []
+    for name, f in zip(names, m.funcs(), strict=True):
+        ps, rs = m.of("type")[f.type].v
+        records.append(f"⟨{value_types(ps)},{value_types(rs)},{value_types(f.locals)},"
+                       f"(decodeBody {name}Bytes).getD []⟩")
+    decoded = "".join(f"theorem decoded{i} : (decodeBody {name}Bytes).isSome = true := by decide +kernel\n"
+                      for i, name in enumerate(names))
+    return ("\nnamespace Quote\nopen IlkLean.Wasm\n" + decoded + "def checked : Module := ⟨flightTypes,[" +
+            ",\n".join(records) + "],65536⟩\nend Quote\n")
+
+
 def numeric_source(module):
     src = body_defs(number_bodies(module))
     src += f"def pairsTable : IlkLean.Linux.Bytes := {list(literals(module, 0, 200))}\n"
@@ -874,7 +906,7 @@ def num_source(module):
     src += (HERE / "Lit.lean").read_text() + (HERE / "Steps.lean").read_text()
     src += (HERE / "Next.lean").read_text().split("def outer :")[0] + "end Next\n"
     src += (HERE / "Resume.lean").read_text().split("abbrev Key")[0] + "end Resume\n"
-    return src + (HERE / "QuoteBase.lean").read_text() + numeric_source(module)
+    return src + type_table(module) + (HERE / "QuoteBase.lean").read_text() + numeric_source(module)
 
 
 def number_control(original):
@@ -1067,13 +1099,46 @@ def layout_control(original):
                     "node": runs, "rejected": "Decimal.layoutLimit"}
 
 
+def scratch_control(original):
+    # Move both the backwards writer and the copy end. A byte-only test
+    # cannot see this: the last digit lands just past the scratch area.
+    source = LISTING.with_name("encode.wat").read_text()
+    if source.count("(i32.const 11808)") != 6:
+        raise ValueError("unexpected scratch endpoints")
+    mutant = wat(source.replace("(i32.const 11808)", "(i32.const 11809)", 2))
+    offsets = [i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y]
+    start, body = number_bodies(original)["num"]
+    if len(offsets) != 2 or not all(start <= i < start + len(body) and mutant[i] == original[i]+1 for i in offsets):
+        raise ValueError("expected two changed scratch endpoints in num")
+    probe = r"""
+      const mod = new WebAssembly.Module(require('fs').readFileSync(0));
+      console.log(JSON.stringify([42,1.5].map(x => {
+        const {prepare,memory,start,next,out} = new WebAssembly.Instance(mod).exports;
+        const a = Buffer.alloc(32); a.writeUInt32LE(0x31544c46); a.writeUInt32LE(1,4);
+        a[16]=3; a.writeDoubleLE(x,24);
+        const p=prepare(32); new Uint8Array(memory.buffer,p,32).set(a);
+        if (start(64)) throw Error('start');
+        const n=next(), text=Buffer.from(memory.buffer,out(),n).toString();
+        if (!n || next()) throw Error('terminal');
+        return [text,new Uint8Array(memory.buffer)[11808]];
+      })));
+    """
+    runs = [json.loads(subprocess.check_output(["node", "-e", probe], input=m)) for m in (original, mutant)]
+    if runs != [[["0:42\n", last], ["0:1.5\n", 0]] for last in (0, 50)]:
+        raise ValueError(f"unexpected scratch traces: {runs}")
+    return mutant, {"sha256": labels.sha(mutant), "offsets": offsets, "node": runs,
+                    "edit": "integer scratch end 11808 -> 11809", "rejected": "Decimal.toDigits"}
+
+
 def number_controls(module, subset):
+    shifted, scratch = scratch_control(module)
     mutant, control = number_control(module)
     split, split_mutant = split_control(module)
     arithmetic, sticky = arithmetic_control(module)
     parity, tie = tie_control(module)
     boundary, layout = layout_control(module)
-    for data, target, stop in ((mutant, control, "theorem conversion "),
+    for data, target, stop in ((shifted, scratch, "theorem fallback "),
+                               (mutant, control, "theorem conversion "),
                                (split, split_mutant, "theorem splitEight "),
                                (arithmetic, sticky, "theorem ropRun "),
                                (parity, tie, "def scene "),
@@ -1096,12 +1161,12 @@ def number_controls(module, subset):
             p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         name = target["rejected"].split(".")[1]
-        marker = ":= rfl" if data == mutant else "refine rfl"
+        marker = ":= rfl" if data in (mutant, shifted) else "refine rfl"
         line = src[:src.index(marker, src.index(f"theorem {name} "))].count("\n") + 1
         if p.returncode != 1 or not re.search(
                 rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
             raise RuntimeError(f"expected Decimal.{name} rejection: " + p.stdout[:1500])
-    return control, split_mutant, sticky, tie, layout
+    return control, split_mutant, sticky, tie, layout, scratch
 
 
 def inputs(module):
@@ -1114,7 +1179,7 @@ def inputs(module):
              HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
              HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean", HERE / "Trim.lean",
              HERE / "Tables.lean", HERE / "Pieces.lean", HERE / "Fixed.lean", HERE / "Scientific.lean", HERE / "Layout.lean",
-             PKG / "laws/_flight.ilk.lean",
+             HERE / "Access.lean", HERE / "Whole.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -1131,7 +1196,7 @@ def main():
         changed = sorted(k for k in key.keys() | saved.keys() if key.get(k) != saved.get(k))
         if changed:
             raise SystemExit("stale $lit receipt: " + ", ".join(changed))
-        print("$lit receipt inputs match; Lean not run. No encoder proof.")
+        print("$lit receipt inputs match; Lean not run. No ledger verdict.")
         return
     mutant = controls(module)
     wrong, changed_byte = wrong_address(module)
@@ -1151,7 +1216,7 @@ def main():
     if findings:
         raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
-    number_mutant, split_mutant, sticky, tie, layout = number_controls(module, subset)
+    number_mutant, split_mutant, sticky, tie, layout, scratch = number_controls(module, subset)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
@@ -1206,7 +1271,9 @@ def main():
                         tail += (HERE / "NumberNode.lean").read_text()
                     if data in (module, object_bytes):
                         tail += (HERE / "Nested.lean").read_text()
-                    src += quote_base + numbers + tail
+                    if data == module:
+                        tail += checked_module(data) + (HERE / "Access.lean").read_text() + (HERE / "Whole.lean").read_text()
+                    src += type_table(data) + quote_base + numbers + tail
                     audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
                     audited += ["Quote." + name for name in re.findall(r"^theorem (\w+)", quote_base + tail, re.M)]
                     if data == object_bytes:
@@ -1279,7 +1346,10 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": ("fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
+               "scope": ("Quote.wholeEncoder: checked 14 bodies and fresh image, prepare/upload/start/next/out through zero "
+                         "on the nested domain below; live page bounds for every memory access including scratch, "
+                         "growth and preservation outside logged writes, not a region whitelist; "
+                         "fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
                          "well-formed one-node string roots with aligned output base + text row bytes "
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
                          "literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max "
@@ -1319,6 +1389,7 @@ def main():
                 "arithmetic_mutant": sticky,
                 "tie_mutant": tie,
                 "layout_mutant": layout,
+                "scratch_mutant": scratch,
                 "number_stream": numeric_stream,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,
@@ -1339,7 +1410,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, utoa divisor, rop sticky bit, tie parity, fixed threshold, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected scratch endpoint, leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, utoa divisor, rop sticky bit, tie parity, fixed threshold, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":
