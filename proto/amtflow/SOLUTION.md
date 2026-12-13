@@ -383,6 +383,11 @@ velocity conflict. Even without that identification, [the loaded
 cone test](AMT-DIRECTION-CONE.md) fails: the proposed law lets
 signals outrun the symmetric metric if its electric entry pays
 the instantaneous slip load. The baseline light bound still holds.
+[Crossing review](AMT-DIRECTION-CROSSING-REVIEW.md) also locates the
+general determinant term in the preprint. [Intrinsic nonlinear
+response](AMT-DIRECTION-NULL.md) leaves a direction where both
+polarizations escape the required narrowing. An explicit rest-axis
+response can change that particular test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
