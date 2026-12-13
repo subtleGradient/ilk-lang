@@ -1047,6 +1047,7 @@ def inputs(module):
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
              HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean", HERE / "Number.lean",
              HERE / "Steps.lean", HERE / "Product.lean", HERE / "Digits.lean", HERE / "NumberNode.lean",
+             HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1128,6 +1129,10 @@ def main():
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                     src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody")
                     numbers = numeric_source(data)
+                    if data == module:
+                        # Exhaust the exponent domain once, on the checked table.
+                        numbers += "\n".join((HERE / name).read_text() for name in
+                                             ("Scale.lean", "Bounds.lean", "Grid.lean"))
                     src += quote_base + numbers + quoting
                     audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
                     audited += quote_names
@@ -1223,7 +1228,10 @@ def main():
                            "finite exported string/key/text-array stream witnesses; "
                          "internal num special paths through return, finite sign and integer gate, exact integers "
                          "below 2^53 through utoa, scratch, copy and return against draft numberText, "
-                         "Schubfach unpack to PC 115, unsigned high product, rop for 63-bit limbs and even inputs, utoa below 10^17, Schubfach output witnesses only; "
+                         "utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; "
+                         "Schubfach unpack, scaling and all three products through PC 217 with initialized powers, "
+                         "floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; "
+                         "Schubfach final output witnesses only; "
                          "no general finite-double or encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in {**callers(module), **number_bodies(module)}.items()},
