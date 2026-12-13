@@ -1015,6 +1015,10 @@ extent and nonlinear persistence remain unresolved.
 the growth coefficient by independent shooting.
 [Mechanical pulse seed](AMT-NULL-PHASE-PULSE-SEED.md)
 tests magnetic gain in the layer itself on compact data.
+[Pulse seed review](AMT-NULL-PHASE-PULSE-SEED-REVIEW.md)
+verifies finite gain. [Simultaneous release](AMT-NULL-PHASE-RELEASE.md)
+tests both rate changes on one initially flat slice,
+including the second sound pulse in the evolution.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -1140,6 +1140,11 @@ confirms the returning pulse. [AT201](../proto/amtflow/AMT-NULL-PHASE-PULSE-SEED
 tests finite gain. Replace the initial gradient by a
 single simultaneous release of compact rate data.
 
+[AT201 review](../proto/amtflow/AMT-NULL-PHASE-PULSE-SEED-REVIEW.md)
+checks finite gain. [AT202](../proto/amtflow/AMT-NULL-PHASE-RELEASE.md)
+tests simultaneous launch. Determine whether the measured
+signal also amplifies invariant load.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
