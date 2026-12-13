@@ -53,3 +53,35 @@ directions. Reject a changed mixed coefficient and an inertia missing
 deviatoric stress. Include a causal state outside the sufficient domain
 and the known isotropic superluminal control. Any exact disagreement
 reopens the derivation; agreement tests the algebra, not physical admission.
+
+## Independent review and receipt · 2026-12-12
+
+**Verdict: no defect found in the algebra. The contract is met.** These checks test the algebra, not physical admission. Instrument: [shatter/sc1_cone_check.py](shatter/sc1_cone_check.py). The freeze above is unchanged.
+
+**Method.** The script does not use the closed forms above to produce reference values. It differentiates the original metric energy, `e(h) = (m+χ)s + s²/2 + αs²(tr(γ⁻¹s^(2/3)h⁻¹) − 3)/2` with `h = ψηψᵀ`, as exact power series in `t` (Fractions, order 2):
+
+* **Time path** `ψ₀ = tPv`: the inertia is `vᵀMv = −e″(0)`, because `L = −e`. At `ψ₀ = 0` there are no mixed time-space second derivatives.
+* **Space path** `P → P(I + t a nᵀ)`: `Q = e″(0)`.
+
+Here `P` is this note's `F`, the spatial label gradient. It is R1's `P`, and R1 writes `F = P⁻¹`. The overloaded `F` is a reading hazard, not an error. The jets in [sc1_relax_check.State](shatter/sc1_relax_check.py) give a second, separately written cross-check.
+
+| Contract item | Result |
+|---|---|
+| Inertia from time variation equals `s²{[(m+χ)/s + 1−3α + 4αT/3]I − αB}` = `eI + stress` (R1 `S = bI − μ dev B`) | exact, all 108 states. The R1 `PᵀWP` and `eI + T_ij` agree |
+| Spatial `e″(0)` equals the frozen `Q` for longitudinal, transverse and oblique `a` on four rational unit directions | exact, all states |
+| States covered | rest; anisotropic non-coaxial labels `U`, `UᵀU`; three memories (one diagonal-times-shear, non-coaxial with labels); `s = 1/8, 1, 125/64`; `χ = 0, 1/7`; `m = ½, 1` |
+| Closed-form `e(t)` at **finite** `t` (where `d` is a rational cube) against the direct metric energy | exact, more than 100 points |
+| Planted controls: mixed coefficient `3` instead of `10/3`; inertia `(e+b)I` without the deviator | both rejected |
+| Every proof inequality at every sample: `det B = 1`, `T ≥ 3`, `(a·Bn)² ≤ |a|²T n·Bn`, `n·Bn ≤ T`, the lower and upper `Q` bounds, the lower `M` bound, the square-completion identity | all hold |
+| Inside the sufficient domain: `0 < A(n) < M` exactly by Sylvester minors on sampled rays | all in-domain samples |
+| Example clause `56α·5/9 = 280/1233 < 1/4` | exact |
+| Causal state outside the domain: isotropic `s = 8` (1a and 1b), and anisotropic `T ≈ 19.77` at `s = 27/8` | causal on every sampled ray |
+| Known superluminal isotropic control: `s = 64` (1a), `s = 125` (1b), beyond `3m/(4α)` | `nᵀAn = c_L² nᵀMn` with `c_L² > 1`, and `M − A` is not positive definite |
+
+**Flags.** None of these changes the result.
+
+1. **Implicit step.** The upper bound uses `c₁ z² ≤ c₁|a|²`, which needs `c₁ = 1−3α+20αT/9 ≥ 0`. That holds for `α < 1/3`, because `T ≥ 3`. State it. The listed `α < 1/3` is in any case implied by `5αT/9 < 1−3α` (which forces `α < 3/14`).
+2. **The domain is sufficient, not necessary, and anisotropy matters.** With memory anisotropy `T ≈ 19.77`, `m = ½` and `s = 8`, the sampled ray `n = x̂` is **superluminal** (float diagnosis: `c² ≈ 1.050`). Exactly, `M − A` is not positive definite. The isotropic state at the same `s = 8` is causal (`c_L² ≈ 0.950`). So the isotropic luminal compression `3m/(4α)` does not bound anisotropic states. Whether such a `T` is reachable, or inside the tangent's source capacity, is not tested here.
+3. **Scope** is as the note states: a frozen acoustic block with H-M algebraic memory, in the material rest frame, for smooth intact states. Sampled rays are used only for the Sylvester controls; the bound itself is uniform in `n`.
+
+**Receipt.** cake (Apple M4), lane `amt-cone`, `nice -n 10`, one BLAS thread, `ilk-python -B proto/amtflow/shatter/sc1_cone_check.py`: **8/8 OK, 14.6 s**. The first run failed one control: I had wrongly expected the anisotropic `s = 8` state to be causal. That became flag 2, and the control now asserts the superluminal verdict.
