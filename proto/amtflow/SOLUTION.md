@@ -287,6 +287,11 @@ conditional decay result. [Adding reversible skew pressure](AMT-ENTROPY-SKEW.md)
 changes the force balance. For the tested quadratic flux energies,
 a weak isolated bath-periodic object still fails a pressure and
 momentum test. The moving coupled law remains open.
+[The pressure review](AMT-ENTROPY-SKEW-REVIEW.md) confirms the
+periodic exclusion. [A moving detector test](AMT-ENTROPY-AVERAGE.md)
+extends it to nonperiodic time averages under explicit uniform
+energy, production and regularity bounds. It does not by itself
+exclude isolated late pulses.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
