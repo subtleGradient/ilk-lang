@@ -525,6 +525,21 @@ a two-form, but its coefficient and electromagnetic
 reaction must respect the same measured light cone.
 Count a second clock explicitly; this remains OURS.
 
+## A smaller mechanical emitter · 2026-12-13
+
+The [general flat-launch test](AMT-NULL-HESSIAN-RELEASE-REVIEW.md)
+rules out independent radiation in the tested smooth
+one-clock Hessian class. With two clocks, the
+[loaded cone](AMT-NULL-TWO-CONE-REVIEW.md) and
+[detached signal](AMT-NULL-TWO-EMISSION-REVIEW.md)
+both pass for a constant wedge in the Maxwell term
+and unshifted nonlinear feedback. One initially
+disturbed rate suffices. This reduces the clock cost
+without recovering PP's velocity identifications.
+Check what the same feedback does to compression and
+localization before treating emission as a useful
+step toward matter.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

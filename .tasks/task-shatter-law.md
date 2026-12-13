@@ -1297,6 +1297,12 @@ profile launches an independent outgoing field.
 [AT230](../proto/amtflow/AMT-NULL-TWO-EMISSION.md)
 tests finite emission. Resolve permanent escape in
 the canonical G variables and the distinct F readout.
+
+[AT229 review](../proto/amtflow/AMT-NULL-TWO-CONE-REVIEW.md)
+and [AT230 review](../proto/amtflow/AMT-NULL-TWO-EMISSION-REVIEW.md)
+confirm the cone and detector. [AT231](../proto/amtflow/AMT-NULL-TWO-ESCAPE.md)
+tests asymptotic work. Check if the new interaction
+reintroduces acoustic steepening in a longitudinal wave.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

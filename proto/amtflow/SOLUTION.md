@@ -1148,6 +1148,10 @@ but uses the unshifted field in nonlinear feedback.
 [Two-clock emission](AMT-NULL-TWO-EMISSION.md) tests a
 signed cubic field and sixth-order outgoing flux beyond
 the primary sound cone from one compact rate disturbance.
+[Cone review](AMT-NULL-TWO-CONE-REVIEW.md) confirms
+the loaded bound. [Emission review](AMT-NULL-TWO-EMISSION-REVIEW.md)
+verifies the cubic signal. [Two-clock escape](AMT-NULL-TWO-ESCAPE.md)
+tests permanent energy allocation and small-data decay.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
