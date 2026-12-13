@@ -19,6 +19,6 @@ The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mo
 
 [G1](../proto/amtflow/LAW-GRADIENT.md) has a local escape but fails at finite electric load. [Zero-field invariance](../proto/amtflow/LAW-G1-REST.md) makes all ratios indistinguishable under purely mechanical driving from field-free rest. Require a justified field probe or a material source with nonzero excitation divergence before attributing new predictions to that sector. Preserve the mechanical limit as a control.
 
-[Source tests C0–C3](../proto/amtflow/LAW-SOURCE.md) found no independent healthy source without new inputs at unloaded rest. Check whether removing higher-time-derivative modes on loaded backgrounds still permits a genuine source rather than a change of variables.
+[Source tests C0–C3](../proto/amtflow/LAW-SOURCE.md) found no independent healthy source without new inputs at unloaded rest. [Loaded tests](../proto/amtflow/LAW-SOURCE-LOADED.md) require cancellation of the extra electric mode. Test whether T3's spatially differentiated inertia propagates compact data causally; a bounded high-frequency dispersion ratio alone is insufficient. T2's state-dependent shift needs a nonlinear check.
 
 [Compact focusing](../proto/amtflow/LAW-G1-FOCUS.md) defeats a pointwise launch bound. Challenge the [null-line exclusion](../proto/amtflow/LAW-NULL.md) before attempting another saturating response. For a restricted law state the admissible preparation and unresolved exit; a global completion must explain what changes the principal test.

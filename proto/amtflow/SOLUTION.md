@@ -88,6 +88,8 @@ There is a simpler experimental limit: [reversing the field leaves the mechanica
 
 [Four attempts to source the field](LAW-SOURCE.md) sharpen that limit. R1’s algebraic tensors share principal axes when arbitrary volume-preserving label changes are respected. The tested exact boundary terms give no bulk source. Charging every label needs a new charge and a compensating background. At unloaded rest the tested velocity-derivative coupling introduces a negative-energy mode or exponential growth unless a change of variables removes the coupling. In that last case the apparent field tracks material motion. The loaded case remains open.
 
+On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel the extra acceleration mode exactly. Tuning that cancellation at rest alone leaves a growing mode under strain. A state-dependent change of variables leaves a possible nonlinear source. An unmatched magnetic term passes a narrower plane-wave test at the cost of extra material response functions. Its bounded high-frequency speed does not yet establish that a localized disturbance stays inside the light cone.
+
 ### U4 · What we learned by holding more of the state fixed
 
 The [topology audit](AMT-TOPOLOGY.md) caught a mistake: two changes of variables preserved the antisymmetric field but changed q. The [replacement checks](shatter/amt_spin_flux_gauge_check.py) now hold the **whole tensor** fixed. Even with orthogonal gradients, trading load between channels changes the proposed power through a face and the spin couple (W2). If the load split is also fixed, that example no longer applies. A separate example (W0) changes the proposed normal traction by varying a potential absent from the stored state.
