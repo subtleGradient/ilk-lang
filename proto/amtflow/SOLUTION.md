@@ -107,6 +107,11 @@ even perpendicular slip and wedge admit identical local entries
 and first rates with different scale accelerations. The planar
 counterexample does not cover orthogonal Clebsch gradients.
 
+[A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
+local recovery of signed rotational velocity from the wedge alone,
+even for a nonaxisymmetric example. The formula needs a supplied
+center and spectral restriction. It does not explain their origin.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
