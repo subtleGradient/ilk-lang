@@ -681,6 +681,11 @@ defeats every regular lift by circulation.
 the filled-disk obstruction. [Common radial clocks](AMT-OPTICAL-RESIDUAL-RADIAL.md)
 require incompatible cold slopes for circulation coverage
 and pure-slip slowing.
+[Radial review](AMT-OPTICAL-RESIDUAL-RADIAL-REVIEW.md)
+confirms the contradiction. [Splitting the response](AMT-OPTICAL-RESIDUAL-SPLIT.md)
+between momenta and spatial derivatives gives a reciprocal
+control with speeds bounded by q and nonnegative initial
+load acceleration for weak solenoidal saturated releases.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
