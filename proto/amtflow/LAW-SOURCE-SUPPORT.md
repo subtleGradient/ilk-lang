@@ -48,87 +48,104 @@ The shell (Green) identity and Paley–Wiener are classical. They are
 cited with proof sketches, not machine-checked. Any failure reopens its
 claim.
 
-## Results · 2026-12-12
+## Results · 2026-12-12 (corrected same day)
 
-**The concern is correct. T3 has no causal member, and the loaded C3
-loophole closes within T3's class.** A positive inertia on velocity curl
-(`γ<0`) makes the transverse material response nonlocal. Compact,
-compatible data export acceleration instantly to every exterior region.
-For `c≠0` the source observables are exported as well. The T3 window
-needed `γ<0` whenever `c≠0`, and `γ=0, c≠0` was already acausal.
+**Correction.** The first edition (`e4080d3`) had three defects:
 
-### P1 · First-instant export (proved; any c, any `|γ|>0`)
+* It gave the material equation as `+c curl curl A′_t`. The correct sign is **minus**.
+* Its P1 data (`ξ₀ = curl(fẑ)` with `A′ = A′_t = 0`) are **not** compact in the original variables when the electric shift `λ ≠ 0`. With `A = A′ + λw` and `w_⊥ = ξ̇`, we have `E(0) = A′_t(0) + λξ_tt(0) = λξ_tt(0)`, and that is the noncompact quantity itself.
+* It said "field at order t³". For those data `A′ ~ t³` but `E′ = A′_t ~ t²`.
 
-The Euler–Lagrange equations of the frozen Lagrangian (integration by
-parts checked exactly) are:
+The conclusion stands. Its proof now uses data that are compact in the
+original variables (below). The frozen claims above are kept as
+written; this section supersedes the P1 data choice and wording.
 
-    (m − |γ|Δ) ξ_tt = μΔξ + c curl curl A′_t        (div ξ = 0),
+**Answer.** T3 has no causal member, and the loaded C3 loophole closes
+within T3's class. A positive inertia on velocity curl (`γ<0`) makes the
+transverse material response nonlocal. For `c≠0` and for `c=0`, compact
+compatible original data export material motion, and for `c≠0` the
+field, beyond every finite speed.
+
+### Equations (sign checked exactly)
+
+Varying the frozen Lagrangian gives the identity `δℒ − η·EL = ∂_tP⁰ + div P`.
+It is checked exactly for polynomial fields, with a planted `+c` control rejected:
+
+    (m − |γ|Δ) ξ_tt = μΔξ − c curl curl A′_t        (div ξ = 0),
     ε A′_tt = −ν curl curl A′ + c curl curl ξ_t.
 
-For the frozen data, `A′_t(0) = 0` and `ξ_tt(0) = G μΔξ₀`, with
-`G = (m − |γ|Δ)⁻¹`. Write `Δ = (m − (m−|γ|Δ))/|γ|`. Then
-`GΔf = (mGf − f)/|γ|`, so outside the unit ball
+Original variables: `A = A′ + λw`, `w_⊥ = ξ̇` at linear order, so
+`E = A′_t + λξ_tt`.
 
-    ξ_tt(0) = μ(m/|γ|) curl((Gf) ẑ),      Gf = a e^(−κr)/r,
-    a = (1/|γ|) ∫₀¹ f(r′) sinh(κr′)/(κr′) r′² dr′ > 0,
+### P1 · Export from compact original data, c ≠ 0 (proved)
 
-by the Yukawa shell identity: the sphere average of `e^(−κ|x−y|)/|x−y|` is
-`e^(−κr) sinh(κr′)/(κr′r)`. With
-`curl(u ẑ) = (u′/r)(y, −x, 0)` and `u′ = −(κr+1)e^(−κr)/r² < 0`, the
-acceleration is **nonzero at every exterior point off the z-axis, at
-every distance**. A finite domain of dependence would require
-`ξ_tt(0, x) = 0` at points beyond the reach of any finite speed for small t.
+**Data.** `ξ = ξ_t = 0`, `A′_t = 0`, and a compact transverse
+`A′ = curl(fẑ)`, where `f ≥ 0` is a radial bump. In the original
+variables, `A(0) = A′(0)` is compact, and so is `B(0)`.
+`ξ_tt(0) = −c G curl curl A′_t(0) = 0`, so `E(0) = 0` and Gauss holds.
+All data are compact.
 
-**Source observable.** In the exterior, `Δu = κ²u`, so
-`curl curl curl(uẑ) = −κ² curl(uẑ)` and
+**Derivatives.** `A′_tt(0) = −(ν/ε) curl curl A′(0)` is compact, so
 
-    A′_ttt(0) = (c/ε) curl curl ξ_tt(0) = −(cκ²/ε) ξ_tt(0) ≠ 0.
+    ξ_ttt(0) = −c G curl curl A′_tt(0) = (cν/ε) G Δ² A′(0).
 
-The field and `B′ = curl A′` appear everywhere at order `t³`.
+The symbol identity `GΔ² = κ⁴G + local`, with `κ² = m/|γ|` and
+`G = (m−|γ|Δ)⁻¹`, gives the exterior value
 
-### P2 · Cancellations only delay (proved for c = 0)
+    ξ_ttt(0) = (cν/ε) κ⁴ a curl(u ẑ),     u = e^(−κr)/r,
+    a = (1/|γ|) ∫₀¹ f sinh(κr)/(κr) r² dr > 0.
 
-Data with `ξ̂₀ = 0` on the quadric `k·k = −κ²` give a compact
-`ξ_tt(0)`; for example `ξ₀ = (m−|γ|Δ)curl(φẑ)`. With `L = μΔG`, though,
-`L²ξ₀ = μ²ΔGΔ curl(φẑ)` has the exterior part
-`μ²κ²(m/|γ|) b curl(uẑ)`, with `b > 0` for `φ ≥ 0`. So it is exported at `∂_t⁴`.
+This is nonzero at every exterior point off the z-axis, at every distance.
 
-**Theorem.** In general, L is bounded (its symbol `−μk²/(m+|γ|k²)`), so
-solutions are entire in t. Suppose a solution vanishes on an open set U
-outside a ball containing the support, for `0 ≤ t < t₀`. Then every
-`L^n ξ₀` and `L^n ξ̂₁` vanishes on U. On the exterior, `G(·)` is real
-analytic (its operator annihilates it there), so each `G L^n(·)` is
-compactly supported. By Paley–Wiener–Schwartz and division by the
-irreducible, smooth quadric `k·k + κ²`, `ξ̂₀` and `ξ̂₁` are divisible by
-every power of `k·k + κ²`. They therefore vanish on a tubular
-neighbourhood of the quadric, and so identically. **No nonzero compact
-transverse datum has a finite domain of dependence.**
+**Orders, outside the support.**
+* `ξ ~ t³`.
+* `A′_ttt(0) = 0`, and `A′_tttt(0) = (c/ε) curl curl ξ_ttt(0) = −(cκ²/ε) ξ_ttt(0)`, so `A′ ~ t⁴`, `E′ = A′_t ~ t³` and `B′ ~ t⁴`.
+* The original `E = E′ + λξ_tt` is exported at order **t** when `λ≠0` (via `λ t ξ_ttt(0)`), and at order `t³` when `λ=0`.
+
+A finite domain of dependence would make all of these vanish at
+exterior points for small t.
+
+### P2 · Export from compact original data, c = 0 (proved)
+
+**Data.** `ξ₀ = (m−|γ|Δ)curl(φẑ)` with radial `φ ≥ 0`, `ξ̇₀ = 0`,
+`A′ = A′_t = 0`. Then `ξ_tt(0) = μ curl(Δφ ẑ)` is compact. So
+`A(0) = 0` and `E(0) = λξ_tt(0)` are compact.
+
+**Derivatives.** `ξ_ttt(0) = 0`, and
+`ξ_tttt(0) = μ² G Δ² curl(φẑ)` has the exterior value
+`μ²κ⁴ b curl(uẑ)` with `b > 0`. So the material is exported at `t⁴`,
+and the original E at `t²` when `λ ≠ 0`. The field `A′` is decoupled.
+
+**Theorem (scoped).** Take `c = 0`. Let `(ξ₀, ξ̇₀)` be nonzero and supported in a closed ball B. Let U be any nonempty open set in the **exterior of B**, `ℝ³∖B`. Then the material solution does not vanish on U for any time interval `[0, t₀)`.
+
+*Proof.* `L = μΔG` is bounded, so solutions are entire in t, and vanishing on U forces `L^nξ₀ = L^nξ̇₀ = 0` there for all n. Inductively, each `L^nξ₀` is supported in B. Then `G L^nξ₀` is real analytic on the connected exterior of B and zero on U, so it is zero there, and so `L^{n+1}ξ₀` is supported in B. Paley–Wiener–Schwartz plus division by the irreducible quadric make `ξ̂₀` and `ξ̂₁` divisible by every power of `k·k+κ²`. So they vanish identically.
+
+**Not covered.** The theorem does not cover U inside a bounded cavity of a support with holes. There, vanishing need not continue analytically to the exterior. For `c≠0` it is shown by the P1 counterexample family, not for all data.
 
 ### P3 · Reformulation and what would change it
 
-In the variables `(ξ, A′)` the Cauchy solution is fixed by the
-Lagrangian, so rewriting cannot restore support. The bounded high-k
-phase speeds of LAW-SOURCE-LOADED T3 are the wave part of "wave plus
-bounded nonlocal term", not a cone. A finite-speed model needs extra
-local degrees of freedom. An independent micro-rotation with curvature
-stiffness, for example, is a different law, with new constants and new
-modes, and it would need its own source justification and its own audit.
-This also applies to any coupling that leaves a spatial derivative of
-velocity in the kinetic energy.
+In the variables `(ξ, A′)`, or in the original ones, the Cauchy solution
+is fixed by the Lagrangian. Rewriting therefore cannot restore support.
+The bounded high-k phase speeds of LAW-SOURCE-LOADED T3 come from "a wave
+plus a bounded nonlocal term". They are not a cone. A finite-speed model
+needs extra local degrees of freedom, such as an independent micro-rotation
+with curvature stiffness. That is a different law with new constants
+and modes. The same applies to any coupling that leaves a spatial
+derivative of velocity in the kinetic energy.
 
 ### Exact checks
 
-* The kinetic coefficient vanishes on `k² = −κ²`, and the real-k transverse symbol is bounded by `μ/|γ|`.
-* `(m−|γ|Δ)(e^(−κr)/r) = 0` exactly. This uses Laurent-exponential algebra over rationals for three κ and two `|γ|`.
-* `u′ = −(1/r² + κ/r)e^(−κr)`, so every coefficient is negative. `Δu = κ²u`.
-* The Taylor moments of `a` and `b` (bumps `(1−r²)^4`, `(1−r²)^6`; 30 terms) are positive rationals. Every term of the κ series is nonnegative because `f ≥ 0`.
-* The polynomial identities `curl³(φẑ) = −curl(Δφ ẑ)` and `curl a·curl b − a·curl curl b = div(a × curl b)` hold exactly. The latter is the integration by parts behind the field equation.
-* The first-order cancellation `L(m−|γ|Δ) = μΔ` holds, and the next order keeps its pole.
+* **Euler–Lagrange signs:** variational identities for both fields on polynomial data. A planted `+c` material sign is rejected.
+* **Fourier Taylor recursion at t=0:** in rational functions of `K=k²` over powers of `D = m+|γ|K`, with exact reduction at the pole `K = −κ²`.
+  * **P1:** `ξ_tt = 0`; `ξ_ttt = (cν/ε)K²/D` has a pole; `A′` has no pole through `∂_t³` and has one at `∂_t⁴`. Original `E(0) = 0`. The original E has a pole at `∂_t` iff `λ≠0`, and for `λ=0` first at `∂_t³`. Both signs of c are checked.
+  * **P2:** `ξ_tt` has no pole, `ξ_ttt = 0`, and `ξ_tttt` has a pole. Original `E(0)` is compact for both λ.
+  * **Old data:** the recursion reproduces `E′ ~ t²` and the noncompact `E(0)` when `λ≠0`.
+* **Symbol decompositions:** `GΔ = −1/|γ| + κ²G` and `GΔ² = κ⁴G + local`.
+* **Earlier checks kept:** the Yukawa exterior solution, `u′ < 0`, positive bump moments, the curl and integration-by-parts identities, and the first-order cancellation.
 
-**Not machine-checked.** The shell identity and Paley–Wiener are cited
-with the sketches above. The exact bumps are `C³` and `C⁵`. Every step
-uses only `f ≥ 0` with `f ≢ 0` and compact support, so a `C^∞`
-nonnegative bump behaves identically.
+**Not machine-checked.** The shell identity, Paley–Wiener, and the
+non-vanishing of the bump transform on the quadric, which reduces to the
+positive moments.
 
 **Replay.**
 
@@ -138,4 +155,7 @@ tools/ilk-remote --lane amt-source --no-merge cake -- nice -n 10 env \
   ilk-python -B proto/amtflow/shatter/law_source_support_check.py
 ```
 
-2026-12-12, cake (Apple M4), one BLAS thread: **5/5 OK, first run**.
+2026-12-12, cake (Apple M4), one BLAS thread:
+* First edition, 5/5. Its sign error lay outside what it checked.
+* Corrected checker, first run 7/8. The failure was my test's off-by-one in the derivative index for E (`E^(3)`, not `E^(2)`). The physics assertion was unchanged.
+* Rerun: **8/8 OK**.

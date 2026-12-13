@@ -195,8 +195,12 @@ energies and real-k **phase speeds**. Its word "front speed" is
 misleading. `√((ν + c²/|γ|)/ε)` is the high-k phase-speed limit, **not**
 a support cone. For `γ<0` the kinetic inverse `(m − |γ|Δ)⁻¹` has a
 Yukawa kernel. Compact, compatible data export acceleration instantly
-to every exterior region (and, for `c≠0`, the field at order `t³`), so no
-finite domain of dependence exists.
+to every exterior region, so no finite domain of dependence exists. For
+`c≠0`, take compact original data `ξ=ξ_t=0, A′=curl(fẑ)`. Then
+`ξ ~ t³`, `E′ ~ t³` and `A′ ~ t⁴` outside the support, and the original
+`E ~ t` when `λ≠0`. (An earlier edition said "field at order t³" for
+other data. Those data are noncompact in the original variables when
+`λ≠0`; see the corrected results.)
 
 The T3 window requires `γ<0` whenever `c≠0`, so **no member is causal**.
 The verdict row for "constant λ plus unmatched magnetic `(c, γ)`" now
