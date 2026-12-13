@@ -1,5 +1,7 @@
 # Storyboard: a knot tries to survive
 
+**Historical draft · withdrawn for physical attribution.** The [retrospective](../COMPRESSIBILITY-RETRO.md) shows the solver removes longitudinal response. Do not use the original captions or renders to describe these diagnostics as Binyamin's full equations or draw a proton verdict.
+
 For Binyamin Tsadik Bair-Mosheh, from the night of 2026-12-10/11. About 88 s, silent, made to be watched on a phone. Words: [captions.json](captions.json). Shots: [shots.py](shots.py).
 
 **The story in one line.** Can his knot be a proton? We set it free, it comes apart, we learn why, we break his medium and repair our own mistake, it lasts longer there, it still fades, and one question only he can answer comes next.

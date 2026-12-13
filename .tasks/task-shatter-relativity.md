@@ -7,6 +7,8 @@ blocked_by: ["task-shatter-law"]
 
 # Independent relativistic admission before physical runs
 
+**Capability record required at freeze, queue admission and reporting.** For every required channel bind source revision and scope → independent state or reconstruction → evolution and feedback term → predicted response and discriminating negative control → result for the exact solver, backend, parameters and domain. Pin the record with the evidence. Reject missing, unknown, failed or mismatched entries at each boundary. A source-derived term does not make a model source-faithful. [The original campaign](../proto/amtflow/COMPRESSIBILITY-RETRO.md) would have stopped at I4 before launch.
+
 **Tom, 2026-12-12.** Apply these requirements during derivation, then independently check the exact candidate from [the intact law](task-shatter-law.md). Only a positive check unlocks [baseline](task-shatter-baseline.md). No candidate has passed. A falsifier may run to diagnose a failure, never to continue a failed campaign.
 
 1. **Source contract.** Trace the terms to pinned TeX and Lean, separating definitions, assumptions, low-speed expansions, equilibrium conditions, inferred requirements and OURS. Start from the [compressibility audit](../proto/amtflow/RELATIVITY.md). Specify the causal bulk response, shear, relaxation, energy storage, tensor channels, pressure and phase domain. No silent ideal-fluid substitution. Demonstrate how a claimed incompressible limit arises without instantaneous physical pressure communication.

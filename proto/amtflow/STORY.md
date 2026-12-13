@@ -67,6 +67,8 @@ Tom clarified that the motivating case is **swirling**, not just straight motion
 
 Tom asked us to abort work that omits relativistic effects. The [source audit](RELATIVITY.md) distinguishes a compressible exterior from a proposed core limit. The old campaign omitted compressibility; we stopped both legacy drivers and retired the queue and related work orders. [Independent relativistic admission](../../.tasks/task-shatter-relativity.md) now precedes physical baseline runs. Check the actual equations and what feeds back, not the name of a model or the presence of c in its units.
 
+The [retrospective](COMPRESSIBILITY-RETRO.md) found that gap I4 and the physical model label were recorded together before implementation. The solver did what the plan asked. Our mistake was allowing the provenance of a viscosity or shear term to stand for fidelity of the whole model. A source gap must be able to stop the queue and change the wording of a report, not just appear in a table.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

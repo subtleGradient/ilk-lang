@@ -7,6 +7,8 @@ blocked_by: ["task-shatter-gate", "task-shatter-meet", "task-shatter-replay-tool
 
 # Report of the shatter search
 
+Recheck the [capability record](task-shatter-relativity.md) against the actual run identity before assigning physical labels in tables, prose, figures or captions. Reject mismatches and missing channels; exercise this refusal with the [historical missing longitudinal mode](../proto/amtflow/COMPRESSIBILITY-RETRO.md). A completed job is not a passed model.
+
 The [living solution](../proto/amtflow/SOLUTION.md) is already open. Refine its claims and linked evidence as tests finish. This task gates the final independent reproduction only.
 
 What ran and where it is; the scorecard per kept variant with its knobs; the holdout log; what killed each region of the space; the tweak ledger; the questions for Binyamin.

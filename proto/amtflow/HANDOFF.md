@@ -1,5 +1,7 @@
 # amtflow: handoff after the night of 2026-12-10/11
 
+**Correction · 2026-12-12.** These are incompressible geometry and shear diagnostics, not runs of the full AMT medium. The original description below overstates fidelity. Both the base and elastic implementations remove longitudinal forcing. No nucleon verdict follows. The campaign is retired; do not follow restart instructions. See the [retrospective](COMPRESSIBILITY-RETRO.md).
+
 ## Start here
 
 1. Proton (`p`) and neutron (`n`) vortex-knot flows in Binyamin's AMT medium ran overnight. 182 runs finished, 0 failed, and 3 are partial. The data is on **tosh**, under `~/amtflow-data/streams/` (amtstream/1, one folder per run) and `~/amtflow-data/m3e/streams/` (the elastic medium M3e).

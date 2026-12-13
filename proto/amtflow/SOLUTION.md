@@ -6,6 +6,8 @@ Give us one law, its universal constants and a seed. Starting from an intact med
 
 **Today we can reproduce the start, but we cannot yet predict what survives.** We have two candidate descriptions of intact material, a way to account for heat, and several reasons why particular versions of the theory cannot work. No single law has earned the whole demonstration.
 
+The [overnight 3D runs](COMPRESSIBILITY-RETRO.md) tested projected incompressible models, including the elastic variant. The projection removed longitudinal forcing. Those runs cannot tell us how compression would change the outcome. Later compressible models require separate judgments: [MEET](MEET-CAUSAL.md), for example, had a longitudinal mode but it was too fast.
+
 ## 1. What we can predict today
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
