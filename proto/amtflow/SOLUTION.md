@@ -1,6 +1,12 @@
 # How does one continuum make matter?
 
-**Living solution · 2026-12-13 · [Why we're doing this](STORY.md) · [Research graph](../../.tasks/task-shatter.md) · [Discovery panels](#the-three-discovery-panels)**
+**Source reading only · 2026-12-13.** Start with [Binyamin’s course](sources/README.md), [why we stopped](STORY.md) and the [source gate](../../.tasks/task-source-reset.md). Prior claims await [reconciliation](sources/WORK.md).
+
+In [Lecture 3](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L327-L355), Binyamin distinguishes the hollow coordinate volume from the exterior displaced strain volume. He writes the same rest energy as `P_c V_τ` and `ρ_τ c² V_added`. In [Lecture 5](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L558-L576), he follows an existing wall and the energy it sheds into the wake. Our question about formation from an intact medium has a different starting state.
+
+## Archived answer before the source reset
+
+[Previous research graph](../../.tasks/task-shatter.md) · [Discovery panels](#the-three-discovery-panels)
 
 Give us one law, its universal constants and a seed. Starting from an intact medium at rest, we should be able to show you what forms, follow it after the disturbance ends, predict how it responds to a second disturbance, and compare the prediction with nature. The law never receives a particle name, shape or desired answer.
 

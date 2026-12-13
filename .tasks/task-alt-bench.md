@@ -2,7 +2,7 @@
 id: task-alt-bench
 level: low
 status: pending
-blocked_by: ["task-alt-prereg"]
+blocked_by: ["task-source-release", "task-alt-prereg"]
 ---
 
 # Run 1: the razor bench on sine-Gordon

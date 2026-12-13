@@ -2,7 +2,7 @@
 id: task-nuclear-relativity
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-source-release"]
 ---
 
 # Check relativistic scope before nuclear predictions

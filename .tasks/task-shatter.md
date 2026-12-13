@@ -2,16 +2,21 @@
 id: task-shatter
 level: high
 status: pending
-blocked_by: ["task-shatter-engine", "task-shatter-replay", "task-shatter-collider", "task-shatter-reverse", "task-shatter-particles", "task-shatter-reality"]
+blocked_by: ["task-source-reset", "task-shatter-engine", "task-shatter-replay", "task-shatter-collider", "task-shatter-reverse", "task-shatter-particles", "task-shatter-reality"]
 ---
 
 # Can one continuum spontaneously make stable matter?
+
+**STOP · 2026-12-13.** Active work is [source reconstruction](task-source-reset.md)
+only. Read the [source map](../proto/amtflow/sources/README.md), especially
+the eight Cavitation lectures. All discovery routes below are historical
+and must be rewritten before reuse.
 
 Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [How does one continuum make matter?](../proto/amtflow/SOLUTION.md)** as results arrive. This graph schedules the work; the living answer records which possibilities remain. Search for localized organization with or without a cavity.
 
 **Controlling work order, 2026-12-12.** Reality is a hard filter. Among survivors prefer the smallest departure from Binyamin's Lean and TeX, then fewer assumptions and independent constants. Optimize computation for learning. De crossing → solid-like response → fracture → empty volume → attempted collapse → spin → stability → distinct species are **separate questions**, not implications. Even the existence of vortices as survivors is open.
 
-## Resume here · 2026-12-12
+## Superseded resumption notes · 2026-12-12
 
 **Relativity is required throughout.** Use the [source and campaign audit](../proto/amtflow/RELATIVITY.md) and [independent admission](task-shatter-relativity.md) before baseline. The legacy CFD, ideal cavity and alternative run orders are retired. Do not resume them from historical instructions.
 

@@ -4,6 +4,15 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 
 ## Continuum research
 
+**Source reset, 2026-12-13.** Pause all previous AMT, continuum and
+nuclear research lines, including autonomous comparisons and audits.
+Only source extraction, understanding, cross-referencing and task
+reconciliation are active. Start with the [source gate](.tasks/task-source-reset.md)
+and [Cavitation Mechanics](repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex).
+Presume an apparent failure is our misreading. Search the full
+source family before drawing conclusions. Do not restart the hourly
+fallback, launch physics or send upstream follow-ups on an old order.
+
 For AMT or continuum work, start with the [project story](proto/amtflow/STORY.md), [living solution](proto/amtflow/SOLUTION.md) and [task graph](.tasks/task-shatter.md). Keep the story current when the objective, assumptions or direction change. Update the living solution when evidence changes what we can claim; link the detailed record.
 
 ## Git workflow

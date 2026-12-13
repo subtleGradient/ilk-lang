@@ -1,6 +1,8 @@
 # Why we’re trying to make matter from a continuum
 
-**Start here · 2026-12-12.** This is the working history and interpretation of Tom's intent. For what the evidence currently permits, read [How does one continuum make matter?](SOLUTION.md). For work to do, open the [research graph](../../.tasks/task-shatter.md). If those accounts diverge, identify which premise or result changed before restarting an old experiment.
+**Source reset · 2026-12-13.** Tom and Binyamin identified a problem with our order of work: we were recalculating before understanding the theory. Tom stopped the research and singled out *Cavitation Mechanics*. Start with the [course and source map](sources/README.md) and [reading tasks](../../.tasks/task-source-reset.md). The hourly research trigger is paused.
+
+One example explains the change. We started a damping comparison from a static operator before following [Lecture 5’s two-way ratchet](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L571-L576). The author first specifies the object, which direction it moves, where the energy goes and when shedding ends. Recover those premises before interpreting any prior result. Everything below records the earlier project.
 
 ## The question behind the experiments
 

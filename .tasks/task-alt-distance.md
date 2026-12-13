@@ -2,7 +2,7 @@
 id: task-alt-distance
 level: low
 status: pending
-blocked_by: ["task-alt-plan"]
+blocked_by: ["task-source-release", "task-alt-plan"]
 ---
 
 # The distance to his theory, as a table

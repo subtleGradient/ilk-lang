@@ -2,7 +2,7 @@
 id: task-continuum-picture
 level: high
 status: pending
-blocked_by: ["task-continuum-first-print", "task-continuum-first-fight"]
+blocked_by: ["task-source-reset", "task-continuum-first-print", "task-continuum-first-fight"]
 ---
 
 # The overprint: society's picture of nuclei, with our plates printed on it

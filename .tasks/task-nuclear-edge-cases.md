@@ -2,7 +2,7 @@
 id: task-nuclear-edge-cases
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-source-release"]
 ---
 
 # Collect physics edge cases and file them as issues for Binyamin (standing)

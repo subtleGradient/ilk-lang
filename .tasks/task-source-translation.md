@@ -1,0 +1,19 @@
+---
+id: task-source-translation
+level: low
+status: pending
+blocked_by: ["task-source-cavitation", "task-source-master"]
+---
+
+# Relate editions, variables, observers and applications
+
+For each source point used in prior work, extend the
+[reading map](../proto/amtflow/sources/README.md) to the actual TeX
+equation, surrounding paragraph and relevant Lean statement. Record
+hypotheses separately from the conclusion and distinguish versioned
+drafts from the integrated library. Check the author's subsequent
+clarifications, Nuclear Geometry and optical applications for the same
+quantity in use. Preserve distinct conventions rather than harmonizing
+by symbol alone. Where a passage appears missing, search synonyms,
+cross-references, diagrams, examples and other editions. Log search
+locations and remaining alternatives. No new laws or upstream questions.

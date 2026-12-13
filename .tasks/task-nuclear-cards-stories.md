@@ -2,7 +2,7 @@
 id: task-nuclear-cards-stories
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-source-release"]
 ---
 
 # Side quest: nuclear "reality drama" storyboards

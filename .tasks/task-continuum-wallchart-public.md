@@ -2,7 +2,7 @@
 id: task-continuum-wallchart-public
 level: low
 status: pending
-blocked_by: ["task-needs-attention-2026-12-08"]
+blocked_by: ["task-source-release", "task-needs-attention-2026-12-08"]
 ---
 
 # Publish the wall chart as a public website

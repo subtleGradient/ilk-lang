@@ -1,5 +1,10 @@
 # DotOK tasks
 
+**2026-12-13 source reset:** [Source work only](task-source-reset.md)
+for Binyamin-related projects. Earlier `done` is historical evidence,
+not source clearance. The [restart gate](task-source-release.md) takes
+precedence over any old “resume”, “next”, or autonomous instructions.
+
 Tom, 2026-12-12: for **every physical claim** require explicit relativistic treatment or a derived controlled limit with a quantitative error bound for the observable. Stop incompatible runs and reblock claims; `stale` orders cannot be resumed. [Continuum admission](task-shatter-relativity.md) and [nuclear assessment](task-nuclear-relativity.md) apply across task families, including replay, comparisons and reports. Historical `done` records establish only their stated scope. Source audits, mathematical falsifiers, nonphysical tools and synthetic controls do not authorize a physical claim.
 
 This `.tasks/` belongs to the repository root. The scope's `.ok/` and optional

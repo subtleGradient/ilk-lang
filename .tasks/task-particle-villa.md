@@ -2,7 +2,7 @@
 id: task-particle-villa
 level: high
 status: pending
-blocked_by: []
+blocked_by: ["task-source-reset"]
 ---
 
 # Particle Villa: make 3D reality-TV shorts with a particle cast

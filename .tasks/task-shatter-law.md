@@ -1,17 +1,21 @@
 ---
 id: task-shatter-law
 level: low
-status: in-progress
-blocked_by: ["task-shatter-state", "task-shatter-response"]
+status: pending
+blocked_by: ["task-source-release", "task-shatter-state", "task-shatter-response"]
 ---
 
 # Positive gate · one closed intact evolution law
+
+**Stopped.** The [source reset](task-source-reset.md) supersedes every
+next step below. The AT series is historical; start any future
+replacement with the source's own sequence, not the last comparison.
 
 Combine only compatible results. Specify one version's physical variables, constraints, units, universal inputs, initial data, law, exchanges, conserved currents, irreversible terms, domain and explicit unresolved exits. Account for every departure from [pinned AMT](../proto/amtflow/AMT-CHANNELS.md). If q is derived, show how; if a channel is unnecessary, give the exclusion and predictions lost. No unknown silently set to zero.
 
 Done **only on pass**: independent reconstruction and evolution agree for admissible matched data, conservation and torque close, rest has a two-sided reachable neighbourhood, and analytic characteristics and adversarial checks admit the stated regime. [SC-1 sampled speeds](../proto/amtflow/SC1-TANGENT.md) alone are insufficient. On failure link the exclusion, add the next discriminating blocker and leave this gate pending. This admits baseline tests, not emergence.
 
-## Active comparison
+## Archived comparison orders
 
 Apply [relativistic admission](task-shatter-relativity.md) while deriving the candidate. Explicitly distinguish compressible bulk, static divergence constraints and proposed core limits. Predict proper versus observed internal frequency and Clebsch circulation under contraction; [the source volume identity](../proto/amtflow/RELATIVITY.md) alone does not do this.
 

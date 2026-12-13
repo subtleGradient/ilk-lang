@@ -2,7 +2,7 @@
 id: task-nuclear-upstream-internalize-ba1cddc
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-source-release"]
 ---
 
 # Internalize asymmetric-tensor 17b29b2..ba1cddc

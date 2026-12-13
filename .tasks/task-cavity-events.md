@@ -2,7 +2,7 @@
 id: task-cavity-events
 level: low
 status: pending
-blocked_by: ["task-cavity-ledger"]
+blocked_by: ["task-source-release", "task-cavity-ledger"]
 ---
 
 # What must balance: the conservation ledger for creation events

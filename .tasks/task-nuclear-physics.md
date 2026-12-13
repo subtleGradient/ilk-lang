@@ -2,10 +2,14 @@
 id: task-nuclear-physics
 level: high
 status: pending
-blocked_by: ["task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference", "task-nuclear-exploration", "task-nuclear-cards", "task-nuclear-calculators"]
+blocked_by: ["task-source-reset", "task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference", "task-nuclear-exploration", "task-nuclear-cards", "task-nuclear-calculators"]
 ---
 
 # Make atomic and nuclear physics problems solvable on available hardware
+
+**Paused.** [Source reconstruction](task-source-reset.md) replaces
+the old orders below. Re-read Cavitation lectures 5–8 and Nuclear
+Geometry before carrying forward any upstream or calibration decision.
 
 The inquiry is which arrangements are possible, which persist under which
 conditions, and how they respond to change. The measured atlas maps evidence;
