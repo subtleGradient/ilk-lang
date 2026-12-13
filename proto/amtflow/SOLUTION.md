@@ -726,6 +726,12 @@ uniform quartic orbit.
 the band. [A moving-core virial](AMT-ROTATION-GAPLESS-CORE.md)
 bounds the mean energy on a tracked ball by a negative
 power of elapsed time under a global weak-load margin.
+[Moving-core review](AMT-ROTATION-GAPLESS-CORE-REVIEW.md)
+checks the constants. For the flat PP current itself a
+[residence estimate](AMT-CONE-RESIDENCE.md) needs no compact
+exterior or bounded rapidity. It gives finite total residence
+on an eternal straight tube and at most logarithmic growth
+for a future-only history under the stated integrability.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
