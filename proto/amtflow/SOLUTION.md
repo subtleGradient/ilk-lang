@@ -823,6 +823,10 @@ and by a same-support causal energy estimate are disjoint.
 the support qualification. [A reaction bound](AMT-RECOIL-REACTION.md)
 quantifies the extra tension needed at a sublight edge
 if the added stress has nonnegative null contraction.
+[Reaction review](AMT-RECOIL-REACTION-REVIEW.md) checks the
+bound. [Threshold longitudinal control](AMT-REACTION-LONGITUDINAL.md)
+allows compact load in a changed skew-free law, with
+vanishing cold sound speed and doubled leading work density.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

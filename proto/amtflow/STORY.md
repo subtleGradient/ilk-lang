@@ -370,6 +370,18 @@ If so, any proposed escape for compact pulses must identify
 what changes at weak load, including the actual conservation
 and closure equations there.
 
+## A concrete price for changing the weak stress · 2026-12-13
+
+The [causal completion test](AMT-RECOIL-COMPLETION.md)
+places incompatible requirements on the same cold boundary.
+An independently conserved wave stress does not change
+that test. A [tension bound](AMT-RECOIL-REACTION.md)
+suggests a specific intervention: cancel the leading pressure
+while retaining the original metric. The [longitudinal control](AMT-REACTION-LONGITUDINAL.md)
+then propagates compact loads but loses cold sound and
+changes the work budget. Check the missing shear response
+before treating that change as a viable direction.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

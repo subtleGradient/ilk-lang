@@ -913,6 +913,11 @@ checks the support condition. [AT157](../proto/amtflow/AMT-RECOIL-REACTION.md)
 prices extra stress. Test a threshold isotropic tension
 in the skew-free sector with the actual metric connection.
 
+[AT157 review](../proto/amtflow/AMT-RECOIL-REACTION-REVIEW.md)
+confirms the bound. [AT158](../proto/amtflow/AMT-REACTION-LONGITUDINAL.md)
+gives a compact threshold control. Test whether its tension
+permits the required leading free skew response as well.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
