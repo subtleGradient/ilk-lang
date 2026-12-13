@@ -793,6 +793,11 @@ tests spacelike support sheets with one-sided thickness.
 [Arrival review](AMT-CONE-ARRIVAL-REVIEW.md) confirms
 the sheet argument. [Tilt convexity](AMT-CONE-TILTS.md)
 tests rough first arrivals without a graph assumption.
+[Tilt review](AMT-CONE-TILTS-REVIEW.md) verifies positive
+contact volume and the lower limit of the average.
+[Fiber test](AMT-CONE-FIBERS.md) finds that a fast
+incursion would require q to swing arbitrarily close
+to both zero and one on individual bath lines.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

@@ -1485,6 +1485,11 @@ the earliest arrival by varying the support function.
 verifies the spacelike case. [AT266](../proto/amtflow/AMT-CONE-TILTS.md)
 tests contact volume. Use a local convex correction
 on the small complement of typical vertical fibers.
+
+[AT266 review](../proto/amtflow/AMT-CONE-TILTS-REVIEW.md)
+confirms the contact argument. [AT267](../proto/amtflow/AMT-CONE-FIBERS.md)
+tests the right essential limits. Replace them by
+an integrated pressure cost relative to loaded time.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
