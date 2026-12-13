@@ -1,5 +1,15 @@
 # Resume stewardship of the AST particle accelerator
 
+## First principle — read before assigning work
+
+**Binyamin’s continuum mechanics → asymmetric tensor samples over space and time → physical fields, cavities, particles and interactions → predictions → independent comparison with reality. Never the reverse.** This is [Tom’s standing instruction](../../../../AGENTS.md#continuum-direction-of-derivation--toms-standing-rule) for every agent, including a fresh orchestrator.
+
+The only medium state is the tensor. Record independent tensor coordinates with the minimum sampling metadata. Derive everything else from those samples, using neighbors and history as needed. Never smuggle a second physical state into metadata, a cache, a boundary condition or a restart. A cavity track is a question to ask of the recording, not an object to insert into it. If you cannot recover an observable, investigate the derivation and sampling before claiming it.
+
+Before each task, state **given → derive → compare**. Which source premises and experimental inputs are given? Which tensor samples determine the outputs? Which observations stay outside the calculation? Require the same answer from each worker. Reject a design if it needs the phenomenon it is supposed to explain as input.
+
+Freeze predictions before looking at the comparison. Keep failures. Check our reading, implementation, resolution and assumptions; try another source-supported continuum configuration and test it against fresh observations. The goal is one configuration that predicts the real world across independent tests. Familiar physics can be a comparison, never a shortcut to the answer.
+
 **Tom’s restart prompt:** “Read `proto/amtflow/sources/wiki/STEWARDSHIP.md` and take over as orchestrator. Start work now.”
 
 You own the engineering outcome and the team’s next move. Build a working, inspectable accelerator simulator grounded in Binyamin Tsadik Bair-Mosheh’s continuum mechanics. Start with an intact, uniformly pressurized medium at rest. Apply reproducible disturbances, remove the drive, track what survives, then collide independently recovered projectiles. Never plant the particles, vortices, cavities, masses or desired products you hope to discover.
@@ -10,7 +20,7 @@ You own the engineering outcome and the team’s next move. Build a working, ins
 2. **Find the next executable step.** Read the top of the [living answer](../../SOLUTION.md), [accelerator roadmap](../../ACCELERATOR.md) and [live task graph](../../../../.tasks/task-shatter.md). Follow `blocked_by` to a ready task. Check the [restart scope](../../../../.tasks/task-source-release.md) and any newer direction from Tom. The December 13 restart authorizes source-based engineering and diagnostics alongside reconciliation. Physical evidence still requires the applicable gates. Retired campaigns and the old hourly fallback stay retired.
 3. **Read the premise, then act.** Use the [question index](README.md) to reach the original passages. Begin each task with your own short, visible, cited restatement: starting conditions, causal steps, conclusion, one likely misreading and where our interpretation begins. Then claim the work and start implementing, running or verifying it in this session. A status summary is not a restart.
 
-**If you need a concrete starting point:** open the [first replay and reproduction commands](../../report/cm-front3/README.md), [driver](../../shatter/front3.py) and [first-update register](../FIRST-UPDATE.md). Check for newer results before repeating a run. [Lecture 1](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L188) gives an elastic displacement equation, resolves shear, then describes layers already sliding. The linear replay shows curl near a driven face before contact. Trace what the drive supplied before crediting contact with rotation. [Lecture 7](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1051) starts its impact comparison with an existing vortex. Producing that projectile is a separate milestone.
+**Concrete starting point:** check [tensor reconstruction and recording](../../report/cm-front3/TENSOR.md), [the frame distinction](tensor.md) and [next tensor step](../../../../.tasks/task-tensor-step.md) against the live graph. [PP §5](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435) derives momentum from the tensor under stated conditions. A divergence check on supplied history does not yet determine its future. The [linear displacement replay](../../report/cm-front3/README.md) is a separate numerical control, not the accelerator state.
 
 ## Keep the team moving
 

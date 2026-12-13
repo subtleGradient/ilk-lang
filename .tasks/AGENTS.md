@@ -1,5 +1,7 @@
 # DotOK tasks
 
+**Continuum work orders must follow [Tom’s standing rule](../AGENTS.md#continuum-direction-of-derivation--toms-standing-rule): Binyamin’s continuum mechanics → tensor samples → physics → comparison with reality.** Require each assignment to name given inputs, tensor-derived outputs and independent tests. Reject tasks that seed an expected result, evolve another medium state or infer the tensor from assumed physics. Keep failed predictions and iterate from the source.
+
 **Accelerator restart:** Follow the [stewardship entrypoint](../proto/amtflow/sources/wiki/STEWARDSHIP.md).
 Source-based accelerator engineering and diagnostics proceed alongside
 [reconciliation](task-source-reset.md). Earlier `done` is historical evidence,

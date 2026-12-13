@@ -1,5 +1,7 @@
 # AMT simulation evidence
 
+**First principle, every session:** [Tom’s standing rule](../../AGENTS.md#continuum-direction-of-derivation--toms-standing-rule). Derive physics from Binyamin’s continuum mechanics through asymmetric tensor samples. Never build the continuum out of assumed physics. Reality is the independent test. Record a failed prediction, revisit the derivation and try again.
+
 **Accelerator restart · 2026-12-13.** [Resume stewardship](sources/wiki/STEWARDSHIP.md)
 for source-based engineering and diagnostics. Respect the [remaining
 evidence gate](../../.tasks/task-source-release.md) and [source reset](../../.tasks/task-source-reset.md)
@@ -16,7 +18,7 @@ Before proposing or running any physics, apply [relativistic admission](../../.t
 
 When a continuum result changes a prediction, constraint or surviving hypothesis, update the relevant passage in the [living solution](SOLUTION.md) with its scope and a relative link to the detailed evidence. Keep synthetic noise, instrument checks and physical results distinct. Preserve earlier frozen tests and receipts.
 
-Tom's recording rule: store independent tensor components and irreducible state only. Reconstruct anything derivable from those samples on read, never as redundant fields in the history. Missing physical channels are unknown, not zero.
+Tom's tensor-first rule: **only tensor samples are medium state**. Store independent tensor components with minimum sampling metadata. Keep the recipe and boundary inputs in a separate run record. Derive all physical fields and cavity geometry from tensor samples, including spatial neighbors or time history where required. No separate evolving velocity, pressure, potentials, wall or particle state. If recovery is unresolved, stop at that observable; do not add a hidden field. The displacement replay is a numerical control only.
 
 Tom's rule (2026-12-12): **zero fudge factors to avoid infinities**. Applies to every solver, fallback, accelerator and measurement used for evidence.
 

@@ -1,5 +1,7 @@
 # How does one continuum make matter?
 
+**[Tensor-only state](report/cm-front3/TENSOR.md).** In the tested subcritical family ten tensor coordinates reconstruct the common-frame matrix without storing velocity. The seven-coordinate version requires a known comoving frame. We can read static pressure and check a flat weak-limit divergence from tensor history. Predicting the next tensor sample remains open.
+
 **[Native 3D control](report/cm-front3/BACKEND.md).** The CPU backend matches the reference throughout three 81-state histories on both hosts. Compression dominates recording. The finite-step work balance checks the integrator, not the physical law at yield.
 
 **[First driven 3D replay](report/cm-front3/README.md).** With Lecture 1’s linear displacement operator, the offset pair agrees with the sum of the separate drives to `4.34e-18` in sampled velocity on tosh. Curl appears near the drive by step 2. This supplies a negative control for attributing rotation to the encounter.

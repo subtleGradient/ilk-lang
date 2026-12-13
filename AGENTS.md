@@ -1,5 +1,16 @@
 # Working on ILK
 
+## Continuum: direction of derivation — Tom’s standing rule
+
+**Binyamin’s continuum mechanics → evolution of asymmetric tensor samples → all physical fields, cavitation, particles and interactions → predictions → comparison with reality. Never reverse these arrows.**
+
+- The tensor samples in space and time are the **only medium state**. Record only independent tensor coordinates and the minimum metadata needed to interpret the sampling. Keep run provenance and externally applied disturbances separate. No independently evolved velocity, pressure, potentials, cavity geometry, particle labels or hidden history. Derive them from the tensor where supported; leave an unresolved quantity unknown.
+- Do not build familiar physics into the simulator to get familiar results. Do not infer the tensor from a conventional field solver, prescribe cavities or particles, fit particle properties, or feed expected observations into the update. Mathematical fixtures and other solvers are isolated controls, never discovery evidence.
+- Reality tests the predictions. Freeze the source-based configuration and predictions before comparison. Preserve mismatches, revisit the source and implementation, revise the continuum configuration, and test again on independent observations. A match by construction is not a discovery.
+- **Before work or delegation**, state what is given, what must be derived from which tensor samples, and what is reserved for comparison. If an observable becomes an input, stop and correct the design. Apply this to every restart, agent and subagent, even if older notes disagree. [Stewardship](proto/amtflow/sources/wiki/STEWARDSHIP.md).
+
+## ILK tooling
+
 The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `flake.nix` packages it). The packages live under `proto/`. `proto/mayaz.ilk/spec.ilk` is the Mayaz contract. `proto/common.ilk` holds the columns and tier code that more than one package uses. Read the relevant README under `proto/mayaz.ilk/impl/` before changing a native tier.
 
 ## Continuum research

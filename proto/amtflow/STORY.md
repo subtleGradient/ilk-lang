@@ -1,5 +1,7 @@
 # Why we’re trying to make matter from a continuum
 
+**Tensor first · 2026-12-13.** Tom corrected the direction of the design: derive fields and cavities from tensor samples. We dropped the proposed displacement/velocity checkpoint. The linear box remains a numerical control. [Testing the tensor representation](report/cm-front3/TENSOR.md) exposed why the frame matters: opposite flows can have the same rest diagonal and opposite symmetric mixed entries.
+
 **Campaign restart · 2026-12-13.** Tom asked us to resume the physics campaign and do the engineering. [The first 3D control](../../.tasks/task-front3-control.md) starts the interior at rest and moves two patches of the boundary for a finite time. The [linear displacement equation](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L151) gives us a useful negative control: paired inputs should produce the sum of the individual responses. If our instrumentation calls that particle production, the instrumentation is wrong.
 
 **Accelerator priority · 2026-12-13.** Tom still wants to collide particles the medium made. [Lecture 7](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1051) starts its comparison with a vortex already present. Our [new sequence](ACCELERATOR.md) works back to the first slip, then follows two surviving histories forward to impact. The first useful replay should tell us whether we injected the rotation ourselves.
