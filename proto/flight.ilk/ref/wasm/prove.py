@@ -2,6 +2,7 @@
 """Replay the checked Flight stream, access bounds and targeted controls."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -869,11 +870,15 @@ def type_table(module):
     return "\ndef flightTypes : List (List IlkLean.Wasm.ValTy × List IlkLean.Wasm.ValTy) := [" + ",".join(pairs) + "]\n"
 
 
-def checked_module(module):
+def checked_module(module, shifted=False):
     # Independent of the proof's hand-written function records. The body
     # names below are in function-index order (including the test wrapper).
     m = wasm.decode(module)
     names = "prepare start out wrapper ensure next lit hex textrow quote utoa umulh rop num".split()
+    # The control has exactly two changed bytes in function 13; all
+    # other bytes, including types, initial data and exports, are shared.
+    if shifted:
+        names[13] = "shiftedNum"
     records = []
     for name, f in zip(names, m.funcs(), strict=True):
         ps, rs = m.of("type")[f.type].v
@@ -881,7 +886,10 @@ def checked_module(module):
                        f"(decodeBody {name}Bytes).getD []⟩")
     decoded = "".join(f"theorem decoded{i} : (decodeBody {name}Bytes).isSome = true := by decide +kernel\n"
                       for i, name in enumerate(names))
-    return ("\nnamespace Quote\nopen IlkLean.Wasm\n" + decoded + "def checked : Module := ⟨flightTypes,[" +
+    symbol = "shifted" if shifted else "checked"
+    if shifted:
+        decoded = "theorem shiftedDecoded : (decodeBody shiftedNumBytes).isSome = true := by decide +kernel\n"
+    return ("\nnamespace Quote\nopen IlkLean.Wasm\n" + decoded + "def " + symbol + " : Module := ⟨flightTypes,[" +
             ",\n".join(records) + "],65536⟩\nend Quote\n")
 
 
@@ -1166,7 +1174,8 @@ def number_controls(module, subset):
         if p.returncode != 1 or not re.search(
                 rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
             raise RuntimeError(f"expected Decimal.{name} rejection: " + p.stdout[:1500])
-    return control, split_mutant, sticky, tie, layout, scratch
+    scratch["region_rejection"] = "Quote.denyShift; Quote.shiftSite: function 10 [11807,11809)"
+    return control, split_mutant, sticky, tie, layout, scratch, shifted
 
 
 def inputs(module):
@@ -1179,7 +1188,8 @@ def inputs(module):
              HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
              HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean", HERE / "Trim.lean",
              HERE / "Tables.lean", HERE / "Pieces.lean", HERE / "Fixed.lean", HERE / "Scientific.lean", HERE / "Layout.lean",
-             HERE / "Access.lean", HERE / "Whole.lean", PKG / "laws/_flight.ilk.lean",
+             HERE / "Access.lean", HERE / "Whole.lean", HERE / "Regions.lean",
+             HERE / "RegionFrame.lean", HERE / "RegionControl.lean", HERE / "RegionGrowth.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -1216,7 +1226,7 @@ def main():
     if findings:
         raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
-    number_mutant, split_mutant, sticky, tie, layout, scratch = number_controls(module, subset)
+    number_mutant, split_mutant, sticky, tie, layout, scratch, shifted = number_controls(module, subset)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
@@ -1273,6 +1283,10 @@ def main():
                         tail += (HERE / "Nested.lean").read_text()
                     if data == module:
                         tail += checked_module(data) + (HERE / "Access.lean").read_text() + (HERE / "Whole.lean").read_text()
+                        tail += (HERE / "Regions.lean").read_text()
+                        tail += (HERE / "RegionFrame.lean").read_text()
+                        tail += body_defs({"shiftedNum": number_bodies(shifted)["num"]}) + checked_module(shifted, shifted=True)
+                        tail += (HERE / "RegionControl.lean").read_text()
                     src += type_table(data) + quote_base + numbers + tail
                     audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
                     audited += ["Quote." + name for name in re.findall(r"^theorem (\w+)", quote_base + tail, re.M)]
@@ -1285,8 +1299,19 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "LitCheck.lean"
             path.write_text(src + "\n" + subset_gate.audit_text(audited))
-            p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
+            cmd = ["lake", "env", "lean"]
+            if data == module:
+                cmd += ["-R", d, "-o", str(path.with_suffix(".olean"))]
+            p = subprocess.run(cmd + [str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            if data == module and not p.returncode:
+                # This separate execution is a sample, never a theorem or axiom.
+                growth_path = Path(d) / "Growth.lean"
+                growth_path.write_text("import LitCheck\n" + (HERE / "RegionGrowth.lean").read_text())
+                sample = subprocess.check_output(["lake", "env", "lean", "--run", str(growth_path)],
+                                                 cwd=LEAN, env={**os.environ, "LEAN_PATH": d}, text=True).strip()
+                if sample != "growth region witness: 12008,6,1,0; pages 3 -> 4":
+                    raise RuntimeError(sample)
         if data == module:
             if p.returncode:
                 raise RuntimeError(p.stdout[:5000])
@@ -1348,7 +1373,8 @@ def main():
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
                "scope": ("Quote.wholeEncoder: checked 14 bodies and fresh image, prepare/upload/start/next/out through zero "
                          "on the nested domain below; live page bounds for every memory access including scratch, "
-                         "growth and preservation outside logged writes, not a region whitelist; "
+                         "growth and preservation outside logged writes; Quote.regionalEncoder adds the region whitelist "
+                         "for inspectStream-certified runs only, not universally; "
                          "fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
                          "well-formed one-node string roots with aligned output base + text row bytes "
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
@@ -1390,6 +1416,7 @@ def main():
                 "tie_mutant": tie,
                 "layout_mutant": layout,
                 "scratch_mutant": scratch,
+                "region_sample": sample,
                 "number_stream": numeric_stream,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,

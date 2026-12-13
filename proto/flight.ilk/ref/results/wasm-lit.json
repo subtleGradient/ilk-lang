@@ -8,7 +8,7 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "ad8d03a4e585b056366b0e522e5baa107d70b0302c32e8a3e986d9e02eb2b3d8",
+    "proto/flight.ilk/ref/wasm/prove.py": "69342b5b7ff79d5cfc0a6bc2f6c464da652f5350471b530a39353264cf64d2a8",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "c1ffada796b76c58ca27daaf612db188d79a4c3fb91f47f14bf83482bb82b3df",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
@@ -50,6 +50,10 @@
     "proto/flight.ilk/ref/wasm/Layout.lean": "5d56c87e96e09eb6fd5113a76d6044ebc1c2e02a0913bb27ad7fc53c1812266e",
     "proto/flight.ilk/ref/wasm/Access.lean": "950824e5196cf440d85ffded47e784fb283e52b586da91de654d7b6baa2c4108",
     "proto/flight.ilk/ref/wasm/Whole.lean": "aec36b321035e9e21a7b616dca3f9cffdfd82f3b332d6eba8f4f9aae565c65d0",
+    "proto/flight.ilk/ref/wasm/Regions.lean": "c3e6e859d2d48cfa6c31f2f1a5e692c1feff3538c8ecd5391fa7f0a4e32f5d79",
+    "proto/flight.ilk/ref/wasm/RegionFrame.lean": "f1d55fed579bb2451c0cbdc497f569e62c91e2efb593a2c9f97dfc468879aa02",
+    "proto/flight.ilk/ref/wasm/RegionControl.lean": "e2df0b5fe996de309ec8e299ca6d26c814c2e56c58a53d5a71599d2686e1f549",
+    "proto/flight.ilk/ref/wasm/RegionGrowth.lean": "04c4b1d48a11df7df08ccce00ef9ba3d3a7ceeaee2403b9abb63e1da678e028c",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -57,7 +61,7 @@
     "ilk/mc/wasm.py": "f07dd5741747ea6906e9a8da32f8b8736ddee3ec2be6415b15c7ded480f46072",
     "ilk/mc/wasm.toml": "8e15410c258b3a5bf06034f75134c219be21ce82839d77bdc7b01adc0614285c"
   },
-  "scope": "Quote.wholeEncoder: checked 14 bodies and fresh image, prepare/upload/start/next/out through zero on the nested domain below; live page bounds for every memory access including scratch, growth and preservation outside logged writes, not a region whitelist; fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, well-formed one-node string roots with aligned output base + text row bytes + 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max string bytes+14*n+122 <= 2^32 (B = aligned output base); well-formed mixed arrays, objects, strings, fixed literals, all binary64 numbers including signed zero, infinities and all NaN payloads with < 2^27 total nodes, at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes+120 <= 2^32, including empty containers, quoted keys and multi-level closes; both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; uploaded in-bounds heap slices for every addressable node; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; internal textrow through return equals draft Flight.isTextRow for readable valid WTF-8 below 2^31 bytes; nonzero unsigned i32 hex; pass-zero PC 36-80 text row against textRowsGo and pass-one PC 253-348 reference against scalar (from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; finite exported string/key/text-array stream witnesses; internal num special paths through return, finite sign and integer gate, exact integers below 2^53 through utoa, scratch, copy and return against draft numberText, utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; Schubfach unpack, scaling and all three products through PC 217 with initialized powers, floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; with digit table, scratch digits and trailing-zero loop to PC 356 plus layout dispatch; fixed and scientific layout through return against draft toStringPos; all binary64 numberText at p >= 65536, p+25 in memory and below 2^32, with caller and initialized tables, writes only scratch [11776,11808) and output; no unrestricted encoder proof",
+  "scope": "Quote.wholeEncoder: checked 14 bodies and fresh image, prepare/upload/start/next/out through zero on the nested domain below; live page bounds for every memory access including scratch, growth and preservation outside logged writes; Quote.regionalEncoder adds the region whitelist for inspectStream-certified runs only, not universally; fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, well-formed one-node string roots with aligned output base + text row bytes + 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max string bytes+14*n+122 <= 2^32 (B = aligned output base); well-formed mixed arrays, objects, strings, fixed literals, all binary64 numbers including signed zero, infinities and all NaN payloads with < 2^27 total nodes, at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes+120 <= 2^32, including empty containers, quoted keys and multi-level closes; both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, assuming required growth succeeds; all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; uploaded in-bounds heap slices for every addressable node; internal valid WTF-8 quote through return, all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote and confined stores; internal textrow through return equals draft Flight.isTextRow for readable valid WTF-8 below 2^31 bytes; nonzero unsigned i32 hex; pass-zero PC 36-80 text row against textRowsGo and pass-one PC 253-348 reference against scalar (from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; finite exported string/key/text-array stream witnesses; internal num special paths through return, finite sign and integer gate, exact integers below 2^53 through utoa, scratch, copy and return against draft numberText, utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; Schubfach unpack, scaling and all three products through PC 217 with initialized powers, floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; with digit table, scratch digits and trailing-zero loop to PC 356 plus layout dispatch; fixed and scientific layout through return against draft toStringPos; all binary64 numberText at p >= 65536, p+25 in memory and below 2^32, with caller and initialized tables, writes only scratch [11776,11808) and output; no unrestricted encoder proof",
   "callers": {
     "prepare": {
       "offset": 214,
@@ -848,7 +852,36 @@
     "'Quote.initialZero' depends on axioms: [propext, Quot.sound]",
     "'Quote.checkedExport' depends on axioms: [propext, Quot.sound]",
     "'Quote.safeTrace' depends on axioms: [propext, Quot.sound]",
-    "'Quote.wholeEncoder' depends on axioms: [propext, Quot.sound]"
+    "'Quote.wholeEncoder' depends on axioms: [propext, Quot.sound]",
+    "'Quote.inspectSound' depends on axioms: [propext, Quot.sound]",
+    "'Quote.inspectCall' depends on axioms: [propext, Quot.sound]",
+    "'Quote.traceRegions' depends on axioms: [propext, Quot.sound]",
+    "'Quote.regionStream' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scratchStream' depends on axioms: [propext, Quot.sound]",
+    "'Quote.eagerStream' depends on axioms: [propext, Quot.sound]",
+    "'Quote.mixedRegions' depends on axioms: [propext, Quot.sound]",
+    "'Quote.regionalEncoder' depends on axioms: [propext, Quot.sound]",
+    "'Quote.integerRegions' depends on axioms: [propext, Quot.sound]",
+    "'Quote.lookupRegion' depends on axioms: [propext, Quot.sound]",
+    "'Quote.emptyRegions' depends on axioms: [propext, Quot.sound]",
+    "'Quote.resumedRegions' depends on axioms: [propext, Quot.sound]",
+    "'Quote.deepRegions' depends on axioms: [propext, Quot.sound]",
+    "'Quote.allowedWrite' depends on axioms: [propext]",
+    "'Quote.blankLog' depends on axioms: [propext]",
+    "'Quote.exitLog' depends on axioms: [propext]",
+    "'Quote.logged' depends on axioms: [propext]",
+    "'Quote.regionLogStep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.regionLogRun' depends on axioms: [propext, Quot.sound]",
+    "'Quote.regionFrame' depends on axioms: [propext, Quot.sound]",
+    "'Quote.protectShorter' does not depend on any axioms",
+    "'Quote.frameTrace' depends on axioms: [propext, Quot.sound]",
+    "'Quote.streamFrame' depends on axioms: [propext, Quot.sound]",
+    "'Quote.heapRead' depends on axioms: [propext]",
+    "'Quote.readSpan' depends on axioms: [propext, Quot.sound]",
+    "'Quote.prefixReads' depends on axioms: [propext, Quot.sound]",
+    "'Quote.shiftedDecoded' depends on axioms: [propext]",
+    "'Quote.denyShift' depends on axioms: [propext, Quot.sound]",
+    "'Quote.shiftSite' depends on axioms: [propext, Quot.sound]"
   ],
   "number_mutant": {
     "sha256": "7e0bf323f024c0368fec32edcadb5e8c260666630fa7ef9dcd24c147162056a0",
@@ -991,8 +1024,10 @@
       ]
     ],
     "edit": "integer scratch end 11808 -> 11809",
-    "rejected": "Decimal.toDigits"
+    "rejected": "Decimal.toDigits",
+    "region_rejection": "Quote.denyShift; Quote.shiftSite: function 10 [11807,11809)"
   },
+  "region_sample": "growth region witness: 12008,6,1,0; pages 3 -> 4",
   "number_stream": {
     "model": "0:[\"$1\",[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[-9007199254740991]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]],[0,\"$-0\",10,-10,99999999,100000000,100000001,9007199254740991,-9007199254740991,\"$Infinity\",\"$-Infinity\",\"$NaN\"],\"$2\"]\n",
     "bytes": 196289,
