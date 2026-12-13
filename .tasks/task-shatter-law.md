@@ -144,6 +144,13 @@ mean-free starts. [AT8](../proto/amtflow/AMT-RADIATION-LIFT.md) tests
 integrated load during actual outgoing free propagation. Audit the
 far-field estimate and check local integrability of the lift separately.
 
+[AT7 review](../proto/amtflow/AMT-COMPACT-LIFT-REVIEW.md) and
+[AT8 review](../proto/amtflow/AMT-RADIATION-LIFT-REVIEW.md) confirm
+the load cost. [AT9](../proto/amtflow/AMT-FLUX-TWIST.md) tests whether
+free propagation can destroy local lift compatibility even after
+first-rate checks. Distinguish slip perpendicular to the rotational
+velocity from slip perpendicular to its curl.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

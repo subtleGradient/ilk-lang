@@ -67,12 +67,16 @@ evolution or a different source interpretation.
 
 [Periodic controls](AMT-PERIODIC-LIFT.md) also exclude a zero-wedge
 start with nonzero mean-free slip under both orthogonality conditions.
-[An outgoing-shell test](AMT-RADIATION-LIFT.md) predicts that even
+[An outgoing-shell test](AMT-RADIATION-LIFT.md) shows that even
 allowing the full potential rate, a nonzero compact free wave needs
 integrated rotational load growing at least quadratically in bath
-time under the strong perpendicularity reading. This leading-order
-prediction is under review; it does not equate load with conserved
-energy.
+time under the strong perpendicularity reading. Independent checks
+of [the compact lift](AMT-COMPACT-LIFT-REVIEW.md) and [the shell
+estimate](AMT-RADIATION-LIFT-REVIEW.md) confirm this leading-order
+bound. It does not equate load with conserved energy. [A local
+twist test](AMT-FLUX-TWIST.md) also finds initially compatible data
+whose free evolution loses the orthogonal representation at second
+order in time; this example permits slip along the wedge axis.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
