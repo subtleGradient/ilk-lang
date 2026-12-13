@@ -51,6 +51,8 @@ It also makes a [testable prediction](AMT-FILLED-OVERLAP-REVIEW.md#4-magnetic-je
 
 **Does the pressure depression pull the strain together?** In the [launch calculation](AMT-BUOYANCY-LAUNCH.md), a stationary test body following the proposed metric would accelerate toward the peak. But the actual total pressure in our comparison rises there and the strain energy starts flowing outward, even for a spherical launch with no transverse emission. [Independent review](AMT-BUOYANCY-LAUNCH-REVIEW.md) confirms that the interaction slows the initial spreading without reversing it. This identifies a missing test of Binyamin's buoyancy mechanism, not a refutation of it.
 
+**Which volume carries energy?** [Master §49](https://zenodo.org/records/20368016) uses `E_wave=ρ_τ c² V_wave`. At equal energy this is the added volume of a resting defect, half `V_τ` for the spherical assignment. The volume occupied by a spreading wave can grow while its total displaced volume stays constant. Our [volume check](AMT-STRAIN-VOLUME.md) finds that the integrated cone deficit in the comparison changes even when energy is conserved. We still need an independent geometric measure of strain volume.
+
 **Could a core simply dodge the detector?** Even for broad disturbances outside that scattering test, [a detector allowed to turn](AMT-FILLED-TRACK-REVIEW.md) cannot follow a fixed share of the work indefinitely if its speed stays uniformly below light and the whole state stays smooth and sufficiently weak for that speed. This holds even if we choose the track after seeing the motion. It bounds the time average, so brief returns remain possible.
 
 <details>
@@ -914,6 +916,11 @@ full work convexity when the filled axis is at bath
 rest. [Independent review](AMT-FILLED-MIXED-REVIEW.md)
 confirms this local inequality,
 not a bound for drifting material.
+[Single-profile launch](AMT-BUOYANCY-RAY.md) and
+[independent review](AMT-BUOYANCY-RAY-REVIEW.md) relate
+initial mean-square spreading to the constrained sound
+speeds for a whole class of positive-kinetic actions.
+They do not rule out later binding.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

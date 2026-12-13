@@ -26,6 +26,14 @@ compares what a probe feels with where the strain work
 actually goes. A slower cone alone cannot stand in for
 that feedback.
 
+**Strain volume.** Binyamin pointed back to the
+[Master Reference](https://zenodo.org/records/20368016).
+Use [matched density and volume conventions](AMT-STRAIN-VOLUME.md)
+for the wave and the defect. Simply dividing a conserved
+energy by a constant would make agreement automatic.
+Instead require an independently derived geometric
+volume and compare its transport to the work current.
+
 **Director return · 2026-12-13.** The filled comparison
 can emit, but weak retention fails even on [turning tracks](AMT-FILLED-TRACK.md).
 The source's director proposal offers a different test:

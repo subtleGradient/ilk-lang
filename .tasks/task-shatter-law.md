@@ -1666,6 +1666,12 @@ before choosing a different interaction.
 confirms both directions. [AT296](../proto/amtflow/AMT-BUOYANCY-RAY.md)
 tests the relation between initial spreading and the
 actual constrained longitudinal speeds.
+[AT296 review](../proto/amtflow/AMT-BUOYANCY-RAY-REVIEW.md)
+confirms the single-profile relation.
+[AT297](../proto/amtflow/AMT-STRAIN-VOLUME.md) tests the
+Master volume convention. Derive an independent local
+strain measure and its causal flux before treating the
+pressure deficit as conserved displaced volume.
 
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
