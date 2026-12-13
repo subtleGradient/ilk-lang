@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import platform
 
 import numpy as np
 
@@ -18,6 +19,7 @@ import numpy as np
 ALPHA = 1 / 137.036
 CM_PATH = "repos/asymmetric-tensor/Cavitation Mechanics/Cavitation Mechanics.tex"
 CM_BLOB = "47f8eb0ef90a773e2dd4dbacdae79758ca5af074"
+BACKENDS = ("numpy", "cpu")
 
 
 def source():
@@ -112,26 +114,65 @@ def impose(u, v, faces, step, s):
         v[face, :, :, 0] = rate*profile
 
 
-def frames(s):
+def spatial(backend):
+    if backend == "numpy":
+        return acceleration, {}
+    if backend != "cpu":
+        raise ValueError(f"unknown backend: {backend}")
+    if __package__:
+        from . import front3_cpu
+    else:
+        import front3_cpu
+    return front3_cpu.acceleration, front3_cpu.build()
+
+
+def check_finite(field, name, interior=False):
+    finite = np.isfinite(field)
+    if not finite.all():
+        index = np.unravel_index(finite.argmin(), field.shape)
+        site = [int(i) + int(interior) for i in index[:3]]
+        raise FloatingPointError(f"{name} at {site} component {index[3]}: {field[index]}")
+
+
+class InvalidStep(ArithmeticError):
+    """The failed candidate is discarded. Only the previous full state is valid."""
+
+    def __init__(self, step, s, error, u, v):
+        super().__init__(f"step {step}, dt={s.dt}, n={s.n}: {error}")
+        self.step, self.u, self.v = step, u, v
+
+
+def frames(s, backend="numpy"):
     """Stream full-step (step, displacement, velocity); views valid until next step."""
     source()
     s.validate()
+    evaluate, _ = spatial(backend)
     with np.errstate(over="raise", invalid="raise", divide="raise"):
         faces = tuple(patches(s))
         u = np.zeros((s.n, s.n, s.n, 3))
         v = np.zeros_like(u)
+        next_u, next_v = np.zeros_like(u), np.zeros_like(v)
         inside = np.s_[1:-1, 1:-1, 1:-1]
         a = np.zeros_like(u[inside])
         yield 0, u, v
         for step in range(1, s.steps+1):
             try:
-                v[inside] += (.5*s.dt)*a
-                u[inside] += s.dt*v[inside]
-                impose(u, v, faces, step, s)
-                a = acceleration(u, s)
-                v[inside] += (.5*s.dt)*a
+                # Inspect candidate arrays explicitly to locate an overflow
+                # before committing either field. C has no NumPy error flags.
+                with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+                    next_v[inside] = v[inside] + (.5*s.dt)*a
+                    next_u[inside] = u[inside] + s.dt*next_v[inside]
+                    impose(next_u, next_v, faces, step, s)
+                    check_finite(next_u, "displacement")
+                    a = evaluate(next_u, s)
+                    if backend == "numpy":
+                        check_finite(a, "acceleration", interior=True)
+                    next_v[inside] += (.5*s.dt)*a
+                    check_finite(next_v, "velocity")
             except FloatingPointError as error:
-                raise ArithmeticError(f"step {step}, dt={s.dt}, n={s.n}: {error}") from error
+                raise InvalidStep(step, s, error, u, v) from error
+            u, next_u = next_u, u
+            v, next_v = next_v, v
             if step % s.stride == 0 or step in (s.drive_steps, s.steps):
                 yield step, u, v
 
@@ -146,20 +187,35 @@ def rotation(v, dx):
                 dx_vz=float(dx_vz[site]), curl_y=float(curl[site]))
 
 
-def record(s, output):
+def record(s, output, backend="numpy"):
     """Velocity-only replay. Displacements and derived fields are not archived."""
     s.validate()
+    output = Path(output)
+    failure = output.with_suffix(output.suffix + ".failed.npz")
+    if output.exists() or failure.exists():
+        raise FileExistsError(f"choose a new replay path: {output}")
+    physics = source()
+    _, build = spatial(backend)
+    meta = dict(schema="front3/2", scope="CM Lecture 1 linear control; imposed face displacement",
+                physics=physics, backend=backend, build=build,
+                machine=platform.machine(), system=platform.system(),
+                setup=asdict(s), axes="xyz", numpy=np.__version__,
+                source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     count = 1 + s.steps//s.stride + int(s.drive_steps % s.stride != 0) + int(s.steps % s.stride != 0)
     velocity = np.empty((count, s.n, s.n, s.n, 3))
     steps = np.empty(count, dtype=np.int64)
-    for index, (step, _, v) in enumerate(frames(s)):
-        steps[index] = step
-        velocity[index] = v
-    meta = dict(schema="front3/1", scope="CM Lecture 1 linear control; imposed face displacement",
-                physics=source(),
-                setup=asdict(s), axes="xyz", numpy=np.__version__,
-                source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
-    with Path(output).open("xb") as f:
+    try:
+        for index, (step, _, v) in enumerate(frames(s, backend)):
+            steps[index] = step
+            velocity[index] = v
+    except InvalidStep as error:
+        meta.update(schema="front3/failure/1", error=str(error), failed_step=error.step,
+                    failed_time=error.step*s.dt, last_step=error.step-1)
+        with failure.open("xb") as f:
+            np.savez_compressed(f, displacement=error.u, velocity=error.v,
+                                metadata=json.dumps(meta, allow_nan=False))
+        raise
+    with output.open("xb") as f:
         np.savez_compressed(f, velocity=velocity, steps=steps, dx=s.dx, dt=s.dt,
                             drive_steps=s.drive_steps, metadata=json.dumps(meta, allow_nan=False))
     return steps, velocity
@@ -168,12 +224,14 @@ def record(s, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new .npz file")
+    parser.add_argument("--backend", choices=BACKENDS, default="numpy")
     for field, default in asdict(Setup()).items():
         parser.add_argument("--"+field.replace("_", "-"), type=type(default), default=default)
     args = vars(parser.parse_args())
     output = args.pop("output")
+    backend = args.pop("backend")
     setup = Setup(**args)
-    steps, velocity = record(setup, output)
+    steps, velocity = record(setup, output, backend)
     for step, v in zip(steps, velocity):
         step = int(step)
         print(json.dumps(dict(step=step, time=step*setup.dt,

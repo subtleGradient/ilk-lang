@@ -8,11 +8,37 @@ from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
+import re
 from zipfile import BadZipFile
 
 import numpy as np
 
 import front3
+
+
+def check_build(meta):
+    if meta["schema"] == "front3/1":
+        # Preserve the original, NumPy-only replay (commit 3f7e1f8).
+        if (meta["source_sha256"] != "b9e0d94a5f8828b55bb8e52592d88034c17087096c29bf585609d99f5006f591"
+                or "backend" in meta or "build" in meta):
+            raise ValueError("unknown legacy driver")
+        return
+    if (meta["schema"] != "front3/2" or
+            meta["source_sha256"] != hashlib.sha256(Path(front3.__file__).read_bytes()).hexdigest()):
+        raise ValueError("source or schema mismatch")
+    if not all(isinstance(meta[k], str) and meta[k].strip() for k in ("system", "machine")):
+        raise ValueError("missing host architecture")
+    build = meta["build"]
+    if meta["backend"] == "numpy" and build == {}:
+        return
+    if meta["backend"] == "cpu" and isinstance(build, dict):
+        import front3_cpu
+        if (all(build[k] == v for k, v in front3_cpu.sources().items())
+                and isinstance(build["compiler"], str) and build["compiler"].strip()
+                and build["flags"] == front3_cpu.flags(meta["system"])
+                and re.fullmatch("[0-9a-f]{64}", build["library_sha256"])):
+            return
+    raise ValueError("unknown backend or invalid build")
 
 
 def load(path, side, provenance):
@@ -31,6 +57,7 @@ def load(path, side, provenance):
         if any(type(setup[k]) not in (int, float) for k in ("dx", "dt", "offset", "amplitude")):
             raise ValueError("expected numeric settings")
         s.validate()
+        check_build(meta)
         if any(meta[k] != value for k, value in provenance.items()):
             raise ValueError("source or schema mismatch")
         if not isinstance(meta["numpy"], str) or not meta["numpy"].strip():
@@ -74,9 +101,8 @@ def residual(both, left, right):
 
 
 def compare(both, left, right):
-    provenance = dict(schema="front3/1", axes="xyz", physics=front3.source(),
-                      scope="CM Lecture 1 linear control; imposed face displacement",
-                      source_sha256=hashlib.sha256(Path(front3.__file__).read_bytes()).hexdigest())
+    provenance = dict(axes="xyz", physics=front3.source(),
+                      scope="CM Lecture 1 linear control; imposed face displacement")
     velocities = []
     for path, side in zip((both, left, right), ("both", "left", "right")):
         try:

@@ -1,5 +1,7 @@
 # How does one continuum make matter?
 
+**[Native 3D control](report/cm-front3/BACKEND.md).** The CPU backend matches the reference throughout three 81-state histories on both hosts. Compression dominates recording. The finite-step work balance checks the integrator, not the physical law at yield.
+
 **[First driven 3D replay](report/cm-front3/README.md).** With Lecture 1’s linear displacement operator, the offset pair agrees with the sum of the separate drives to `4.34e-18` in sampled velocity on tosh. Curl appears near the drive by step 2. This supplies a negative control for attributing rotation to the encounter.
 
 **Accelerator question.** [Lecture 1](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L175-L188) describes the opposing velocities of sliding fronts. Our old G5 control prescribed a velocity gradient. Its roll-up could not establish the origin of that gradient. The [accelerator handoff](ACCELERATOR.md) separates this question from the [existing-vortex impact scaling](sources/wiki/accelerator.md). No new simulation result is claimed.

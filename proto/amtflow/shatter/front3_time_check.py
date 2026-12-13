@@ -4,6 +4,7 @@ CM 141–167: displacement strain supplies bulk and deviatoric stresses;
 both act against baseline inertia, not the isochoric EM specialization.
 The driven box, clocks and acceptance criteria are numerical fixtures.
 """
+import argparse
 import math
 
 import numpy as np
@@ -58,10 +59,10 @@ def reference(rate):
     return samples
 
 
-def sampled(rate):
+def sampled(rate, backend):
     s = setup(rate)
     samples = {}
-    for step, u, v in front3.frames(s):
+    for step, u, v in front3.frames(s, backend):
         t = step*s.dt
         if t in TIMES:
             samples[t] = np.stack((u[INSIDE], v[INSIDE]))
@@ -71,13 +72,16 @@ def sampled(rate):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=front3.BACKENDS, default="numpy")
+    backend = parser.parse_args().backend
     front3.source()
     target = reference(256)
     previous = {}
     failures = []
     for rate in (128, *RATES):
         check_ref = rate == 128
-        actual = reference(rate) if check_ref else sampled(rate)
+        actual = reference(rate) if check_ref else sampled(rate, backend)
         for t in TIMES:
             for i, field in enumerate(("u", "v")):
                 expected = target[t][i]
