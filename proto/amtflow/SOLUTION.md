@@ -741,6 +741,10 @@ incoming radial momentum budget.
 one-sided estimate. [Sparse peaks](AMT-CONE-PEAKS.md)
 then disappear uniformly on fixed-radius balls anywhere
 inside a strictly sublight cone.
+[Peak review](AMT-CONE-PEAKS-REVIEW.md) confirms the trace
+argument. [Expanding interior](AMT-CONE-INTERIOR.md) extends
+the decay to **all** energy inside that cone by a weighted
+spacetime estimate without an assumed outer support limit.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
