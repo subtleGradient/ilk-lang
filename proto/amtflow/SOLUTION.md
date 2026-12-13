@@ -303,6 +303,11 @@ if both polarizations already reach the baseline speed at rest,
 requiring causality for both signs of a small density change forces
 that speed derivative to vanish. A mixed density and elastic-shape
 coupling survives the zero-field test.
+[AT44 review](AMT-ENTROPY-ANISOTROPY-REVIEW.md) verifies that
+qualification. [The mixed moving current](AMT-ENTROPY-EXCHANGE.md)
+ties the stress and relaxation force to the same energy. It can
+shift the relaxed shape in an existing field, but starting with
+zero skew leaves it zero under purely mechanical forcing.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
