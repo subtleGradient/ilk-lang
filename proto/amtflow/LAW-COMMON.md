@@ -225,19 +225,13 @@ relativistic inertia `I = αs(m+s)`, light at rest travels at
 
 ## Next discriminator
 
-**Does a gravitating concentration compress or rarefy the medium?**
-
-* Shared-modulus light moves at speed² = `μ/I`. With CM's rest
-  normalization that is `s`, so light slows in rarefaction and speeds up
-  in compression.
-* Observed light slows near masses (Shapiro delay).
-* So the micro-field route survives only if gravitating matter rarefies
-  the medium around it (`s < 1`, consistent with PP's `α_g < 1`), or if
-  `I(s)` rises at least as fast as `s²`.
-
-This is a sign test on a static solution, not a campaign. Hand it to the
-gradient-coupling lane together with the cone and static-minimum tests of
-SC1-RESPONSE, applied to `μ(s)|∇ξ|²`.
+**Can a smooth inertia law keep both coupled modes causal?** The original
+handoff (`47b814e`) inferred a local density sign from Shapiro delay.
+That inference is withdrawn: a travel-time delay relative to distant
+clocks does not measure a local signal speed relative to the material.
+It would require a spacetime solution and an observer and clock model.
+Independently, the intact domain requires compression and rarefaction
+near rest even without gravity. See the [mixed-mode test](LAW-SLOPE.md).
 
 **Gate unchanged.** `task-shatter-law` remains pending.
 
