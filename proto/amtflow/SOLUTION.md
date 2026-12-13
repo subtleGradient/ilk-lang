@@ -777,6 +777,10 @@ weaker speed bound from relative pressure alone.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
+[Concentration review](AMT-CONE-CONCENTRATION-REVIEW.md)
+verifies the estimate. [Pressure quantiles](AMT-CONE-QUANTILE.md)
+remove the relative pressure bound by ordering
+the layers with energy plus pressure.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

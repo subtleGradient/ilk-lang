@@ -1460,6 +1460,11 @@ flat PP cold-domain question with no q margin.
 verifies the inverse norm. [AT261](../proto/amtflow/AMT-CONE-CONCENTRATION.md)
 tests the singular pressure tail. Remove the relative
 pressure bound and test a distributional tail criterion.
+
+[AT261 review](../proto/amtflow/AMT-CONE-CONCENTRATION-REVIEW.md)
+confirms the concentration estimate. [AT262](../proto/amtflow/AMT-CONE-QUANTILE.md)
+tests pressure ordering. Change cap geometry to
+handle arbitrarily high pressure near thin sets.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
