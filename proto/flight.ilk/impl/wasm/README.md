@@ -23,9 +23,77 @@ Why not through `spec.ilk`, `ilk check` and the ledger: this package is an exper
 calls cells through the C ABI, which a module doesn't have. Wiring a `wasm` tier into `discover` and `cell_hash` would have been code that
 nothing exercises. `ilk checks` printed the same on master and here, so no check version moved.
 
+## Whole encoder: checked stream and linear-memory footprint
+
+[Quote.wholeEncoder](../../ref/wasm/Whole.lean) proves a finite exported
+trace with bytes equal to [draft `Flight.encode`](../../laws/_flight.ilk.lean)
+and access bounds **on that same trace**. Use the [replay below](#checked-leaf-lit-function-6).
+The hypotheses are exactly the [nested domain](#mixed-arrays-and-objects):
+`Flight.WellFormed`, `Nodes`, key and string widths bounded by `M`,
+`1 ≤ N < 2^27`, `B+65552 ≤ 2^32` and `B+E+6*M+120 ≤ 2^32`, for every
+i32 chunk. `B = 16*floor((65536+arena.length+79)/16)`. The 64-frame
+limit is part of the arena discipline, separate from engine call depth.
+
+**Binding.** The [driver](../../ref/wasm/prove.py) extracts the type
+table, signatures, locals and 14 instruction slices in module order.
+Lean checks that every decode succeeds, then `moduleBinding` identifies
+that module with the one used in the traversal proof. Slot 3 (`number`)
+is bound even though the stream does not call that export. The driver
+checks the export indices, no imports or start function, eleven mutable
+zero i32 globals and one two-page memory with the Wasm32 default limit.
+It applies active segments in order to zero bytes, refusing data outside
+`[0,200)`, `[256,512)` and `[1024,10896)`. The last range is packed in
+little-endian 128-bit entries. [Decimal.mem](../../ref/wasm/Number.lean)
+is the resulting image, zero elsewhere, including future pages.
+`initialTables` and `initialPairs` discharge the traversal's table
+hypotheses. The caller supplies no memory or table premise.
+
+**Footprint.** [Access.lean](../../ref/wasm/Access.lean) inspects the
+current instruction and operands at every reached prefix of each call.
+For scalar and vector loads, stores, both sides of `memory.copy` and
+the destination of `memory.fill`, `address + length ≤ pages * 65536`
+in natural numbers **before** the instruction. This includes scratch,
+speculative accesses and zero-length bulk operations. Page count never
+decreases or exceeds 65536. Each step's stores fit the old memory;
+each call preserves every byte outside its actual store log.
+
+`prepare` returns 65536. The host upload fits and changes only the
+arena span. `start` returns zero. Each positive `next` is followed by
+`out` returning `B`, a bounded host read, then another `next` on the
+returned state. The terminating `next` returns zero. Only positive
+`next` calls can have nonempty store logs. The proof requires a fresh
+instance, exclusive state, the exact upload and reads before reuse,
+validated code, sufficient engine stack and successful required grows.
+The chunk is a threshold, not [fixed-size `StreamLaw` pieces](../../laws/encode.ilk.lean).
+Host scheduling, duplex transport, malformed inputs, reused instances
+and [early-yield-only fits](../../../../.tasks/task-flight-wasm-yield-fits.md)
+are outside this claim.
+
+**What the footprint does not say.** The whole-trace bound is the live
+linear memory, not a per-region permission proof. The [formatter](#layout-and-return)
+separately confines stores to `[11776,11808)` and its output. A stronger
+stream policy must account for the traversal stack `[11264,11776)`,
+tables, scratch, output and reads of padding: PC 290 reads even at an
+empty slice's end, and the eager escape lookup can read through byte
+639. A literal “reads only arena bytes” policy would be false.
+
+**Control.** Moving both integer scratch endpoints from 11808 to 11809
+preserves the exported rows for `42` and `1.5`. On `42`, byte 11808
+changes from zero to ASCII `2`; on `1.5` it stays zero. Replay requires
+rejection at the PC 81 step of `Decimal.toDigits`. This detects an
+in-bounds scratch overrun via the checked caller, not the page bound.
+
+**Verdict boundary.** [A-0014 through A-0016](../../../../ilk/lean/ADMISSIONS.md)
+cover the instruction model. The extended Python extraction of the
+module and initial image is trusted, not verified by the Lean decoder
+for instruction bodies. The [proof gate](../../../../ilk/labels.py)
+has no admitted binding from this multi-export trace to a Wasm cell's
+footprint and functional laws. The package receipt is evidence for this
+theorem, not an `@proof` record or a `proved (draft law)` verdict.
+
 ## Checked leaf: `$lit` (function 6)
 
-[Leaf replay](../../ref/wasm/prove.py) and [Lean statements](../../ref/wasm/Lit.lean), for
+[Replay](../../ref/wasm/prove.py) and [Lean statements](../../ref/wasm/Lit.lean), for
 [the Wasm proof task](../../../../.tasks/task-flight-wasm-prove.md). From the repository root:
 
 ```sh
@@ -57,7 +125,7 @@ subset, toolchain pin and gate, plus the package definitions, leaf proof, driver
 **Trust and limits.** Beyond the [cross-checked model](../../../../ilk/lean/IlkLean/Wasm/README.md), the link
 to the shipped file trusts the listing gate, module reader/span mapping, data-segment initialization and
 generation of Lean inputs. The reader is not kernel-verified. No new axiom or ledger verdict. This helper
-needs one activation and no growth or arena assumption. The eventual encoder theorem needs `Flight.WellFormed`,
+needs one activation and no growth or arena assumption. The encoder theorem needs `Flight.WellFormed`,
 the module's stricter `nodeCount < 2^27` check (`start`, versus the law's `< 2^31`), non-wrapping Wasm32
 space for arena, alignment, output and slack, successful required growth, enough engine call stack, and the
 64-level traversal invariant. The host must provide the input, preserve module state, and collect each
