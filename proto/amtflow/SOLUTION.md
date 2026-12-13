@@ -779,6 +779,9 @@ closes this gap:** local integrability through launch
 and the two cold trace conditions suffice for the
 full open inner light cone. The following intermediate
 tests identify how singular fronts would have to behave.
+[Support tangency](AMT-CONE-TANGENCY.md) requires
+material velocities approaching a lightlike tangent
+at exposed edges, even without a pressure bound.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

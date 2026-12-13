@@ -1522,6 +1522,11 @@ and [AT272 review](../proto/amtflow/AMT-CONE-COLD-SET-REVIEW.md)
 confirm the regular-axis argument. [AT273](../proto/amtflow/AMT-CONE-DETERMINANT.md)
 addresses the unrestricted integrable launch. Test
 all interior support normals and local boost necessity.
+
+[AT274](../proto/amtflow/AMT-CONE-TANGENCY.md)
+tests limiting null tangency. Turn the local sign
+into finite-slab restrictions on compact supports,
+including absolute size and moving tubes.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
