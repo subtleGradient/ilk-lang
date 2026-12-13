@@ -809,6 +809,11 @@ confirms the tensor-only formulation. At the critical
 coefficient, [rest-plane invariance](AMT-RECOIL-REST-PLANES.md)
 rules out a cold boundary at a point of nonzero twist
 for a smooth axis.
+[Rest-plane review](AMT-RECOIL-REST-PLANES-REVIEW.md)
+verifies the path bound. [Causal edge retreat](AMT-RECOIL-CAUSAL.md)
+requires a superlight retreat of compact support under
+forward containment from each slice for any finite critical
+or supercritical exterior coefficient.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
