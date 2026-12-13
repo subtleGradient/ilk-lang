@@ -1271,6 +1271,11 @@ conditions in the load to constrain every higher order.
 checks the null test. [AT225](../proto/amtflow/AMT-NULL-HESSIAN-SMOOTH.md)
 tests smooth sources. Normalize the initial linear
 mixing and return to the actual mechanical release.
+
+[AT225 review](../proto/amtflow/AMT-NULL-HESSIAN-SMOOTH-REVIEW.md)
+checks smooth uniqueness. [AT226](../proto/amtflow/AMT-NULL-HESSIAN-RELEASE.md)
+tests the complete flat launch. Change the cold
+constitutive Hessian rather than assume Maxwell.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
