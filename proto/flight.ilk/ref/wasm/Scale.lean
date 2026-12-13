@@ -6,9 +6,6 @@ def scaleK (q : Word) (narrow : Bool) : Word :=
   ((if narrow then t - 274743187321 else t).sshiftRight 41).setWidth 32
 
 def scaleH (q k : Word) := q + 2 + (((0-k).signExtend 64 * (913124641741 : Bits)).sshiftRight 38).setWidth 32
-def addrG (k : Word) := 1024 + ((k + 324) <<< 4)
-def g1 (m : Mem) (k : Word) := wide (readBytes m (addrG k).toNat 8)
-def g0 (m : Mem) (k : Word) := wide (readBytes m ((addrG k).toNat+8) 8)
 def factor (m : Mem) (k : Word) := 2^63*(g1 m k).toNat + (g0 m k).toNat
 
 def numerator (q k : Int) := Flight.pow10 (-k) * Flight.pow2 q

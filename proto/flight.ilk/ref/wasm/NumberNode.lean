@@ -1,19 +1,16 @@
 namespace Quote
 open IlkLean.Wasm Lit Next Flat
 
--- Numeric values that have an independent formatting proof. This is a
--- predicate on the arena bits, never on the result of executing $num.
-def Covered (b : Decimal.Bits) := (∃ x, Decimal.Exact b x) ∨ b = 0 ∨ b = 0x8000000000000000 ∨
+-- Special cases and fast integers are handled by the shorter paths.
+def Direct (b : Decimal.Bits) := (∃ x, Decimal.Exact b x) ∨ b = 0 ∨ b = 0x8000000000000000 ∨
   b = 0x7ff0000000000000 ∨ b = 0xfff0000000000000 ∨
   (Flight.expOf b.toNat = 2047 ∧ Flight.fracOf b.toNat ≠ 0)
 
-def NumberNode (a : Row) (j : Nat) := Flight.tagOf a j = 3 ∧ Covered (Decimal.wide (Flight.fieldB a j))
-
 def NumberRoom (s : State) (p : Word) := s.frames ≠ [] ∧ 65536 ≤ p.toNat ∧
-  p.toNat+18 ≤ s.pages*65536 ∧ p.toNat+18 < 2^32
+  p.toNat+25 ≤ s.pages*65536 ∧ p.toNat+25 < 2^32
 
 def Formatted (s : State) (p : Word) (b : Decimal.Bits) :=
-  Decimal.Prints s (Decimal.entry s p b) p (Flight.numberText b.toNat) ∧ (Flight.numberText b.toNat).length ≤ 18
+  Decimal.Prints s (Decimal.entry s p b) p (Flight.numberText b.toNat) ∧ (Flight.numberText b.toNat).length ≤ 25
 
 theorem specialCopy (s : State) (p src len : Word) (b : Decimal.Bits) (f : Nat) (frame : Frame)
     (room : NumberRoom s p) (lit : holds s.mem 288 litTable)
@@ -116,13 +113,13 @@ theorem nanPrint (s : State) (p : Word) (b : Decimal.Bits) (room : NumberRoom s 
     refine chain (chain x y) ?_
     simp only [t,ne]; refine quiet _ 5 _ _ ?_; refine fun fuel log => ?_; refine rfl
 
-theorem formatNumber (s : State) (p : Word) (b : Decimal.Bits) (room : NumberRoom s p)
-    (lit : holds s.mem 288 litTable) (digits : Decimal.Table s.mem) (covered : Covered b) : Formatted s p b := by
+theorem directNumber (s : State) (p : Word) (b : Decimal.Bits) (room : NumberRoom s p)
+    (lit : holds s.mem 288 litTable) (digits : Decimal.Table s.mem) (covered : Direct b) : Formatted s p b := by
   cases covered with
   | inl int =>
     have ⟨x,ok⟩ := int
     have ⟨frame,lo,space,limit⟩ := room
-    refine ⟨Decimal.exactPrint s p b x ok digits frame (by omega) space limit,?_⟩
+    refine ⟨Decimal.exactPrint s p b x ok digits frame (by omega) (by omega) (by omega),?_⟩
     have ⟨low,_,eq⟩ := ok
     have frac : Flight.fracOf b.toNat < 2^52 := Nat.mod_lt _ (by decide)
     simp only [Flight.mantOf,ite_eq_right (by omega : Flight.expOf b.toNat ≠ 0)] at eq
@@ -155,5 +152,40 @@ theorem formatNumber (s : State) (p : Word) (b : Decimal.Bits) (room : NumberRoo
               (by decide) rfl (by decide +kernel) ?_ (specialRet _ _ _ _ _ _ (by decide))
             refine quiet _ _ _ _ ?_; refine fun fuel log => ?_; refine rfl
           | inr nan => refine nanPrint s p b room lit nan.1 nan.2
+
+-- All bit patterns, including signed zero and every NaN payload.
+theorem formatNumber (s : State) (p : Word) (b : Decimal.Bits) (room : NumberRoom s p)
+    (lit : holds s.mem 288 litTable) (tablesOk : Decimal.Table s.mem ∧ Decimal.Powers s.mem) : Formatted s p b := by
+  have direct := directNumber s p b room lit tablesOk.1
+  cases Decidable.em (Flight.expOf b.toNat = 2047) with
+  | inl special =>
+    refine direct (Or.inr (Or.inr (Or.inr ?_)))
+    cases Decidable.em (Flight.fracOf b.toNat = 0) with
+    | inr nan => refine Or.inr (Or.inr ⟨special,nan⟩)
+    | inl inf =>
+      simp only [Flight.expOf] at special
+      simp only [Flight.fracOf] at inf
+      cases Nat.lt_or_ge b.toNat (2^63) with
+      | inl pos => refine Or.inl (BitVec.eq_of_toNat_eq (by omega : b.toNat = 9218868437227405312))
+      | inr neg => refine Or.inr (Or.inl (BitVec.eq_of_toNat_eq (by omega : b.toNat = 18442240474082181120)))
+  | inr finite =>
+    have fin : Flight.expOf b.toNat < 2047 := by simp only [Flight.expOf] at finite ⊢; omega
+    cases Nat.eq_zero_or_pos (Flight.mantOf b.toNat) with
+    | inl zero =>
+      refine direct (Or.inr ?_)
+      cases Decidable.em (Flight.expOf b.toNat = 0) with
+      | inl sub =>
+        simp only [Flight.mantOf,ite_eq_left sub,Flight.fracOf] at zero
+        simp only [Flight.expOf] at sub
+        cases Nat.lt_or_ge b.toNat (2^63) with
+        | inl pos => refine Or.inl (BitVec.eq_of_toNat_eq (by omega : b.toNat = 0))
+        | inr neg => refine Or.inr (Or.inl (BitVec.eq_of_toNat_eq (by omega : b.toNat = 9223372036854775808)))
+      | inr normal => simp only [Flight.mantOf,ite_eq_right normal] at zero; refine False.elim (by omega)
+    | inr nz =>
+      cases Decimal.gateCases b fin nz with
+      | inr exactInt => refine direct (Or.inl exactInt)
+      | inl miss =>
+        have ⟨frames,above,space,cap⟩ := room
+        refine Decimal.signedFallback s p b fin nz miss tablesOk.1 tablesOk.2 frames (by omega) space cap
 
 end Quote

@@ -1113,6 +1113,7 @@ def inputs(module):
              HERE / "Steps.lean", HERE / "Product.lean", HERE / "Digits.lean", HERE / "NumberNode.lean",
              HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
              HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean", HERE / "Trim.lean",
+             HERE / "Tables.lean", HERE / "Pieces.lean", HERE / "Fixed.lean", HERE / "Scientific.lean", HERE / "Layout.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1165,10 +1166,8 @@ def main():
     quote_base = (HERE / "QuoteBase.lean").read_text()
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
-                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean",
-                          "NumberNode.lean", "Nested.lean"))
+                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean"))
     quote_mutants = quote_controls(module, quote_base + quoting, subset)
-    quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quote_base + quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count, nested, growth, reset, third, object_bytes):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
@@ -1193,15 +1192,23 @@ def main():
                 if data in (module, reset, third, object_bytes):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                     src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody")
-                    numbers = numeric_source(data)
+                    numbers = numeric_source(data) + (HERE / "Tables.lean").read_text()
                     if data == module:
                         # Exhaust the exponent domain once, on the checked table.
                         numbers += "\n".join((HERE / name).read_text() for name in
                                              ("Scale.lean", "Bounds.lean", "Grid.lean", "Select.lean",
-                                              "WindowLaw.lean", "Decision.lean", "Shortest.lean", "Trim.lean"))
-                    src += quote_base + numbers + quoting
+                                              "WindowLaw.lean", "Decision.lean", "Shortest.lean", "Trim.lean",
+                                              "Pieces.lean", "Fixed.lean", "Scientific.lean", "Layout.lean"))
+                    # The key control stops before numeric dispatch; the ID
+                    # controls only need the reference and pass-switch prefixes.
+                    tail = quoting
+                    if data == module:
+                        tail += (HERE / "NumberNode.lean").read_text()
+                    if data in (module, object_bytes):
+                        tail += (HERE / "Nested.lean").read_text()
+                    src += quote_base + numbers + tail
                     audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
-                    audited += quote_names
+                    audited += ["Quote." + name for name in re.findall(r"^theorem (\w+)", quote_base + tail, re.M)]
                     if data == object_bytes:
                         src = src[:src.index("theorem enterKey ")] + "end Quote\n"
                         audited = audited[:audited.index("Quote.keyFlag")+1]
@@ -1277,8 +1284,8 @@ def main():
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "
                          "literals with n+1 < 2^27 nodes, B+65552 <= 2^32 and B+encoded length+6*max "
                          "string bytes+14*n+122 <= 2^32 (B = aligned output base); "
-                         "well-formed mixed arrays, objects, strings, fixed literals, signed zero, infinities, NaNs and exact integers "
-                         "of magnitude below 2^53 with < 2^27 total nodes, "
+                         "well-formed mixed arrays, objects, strings, fixed literals, all binary64 numbers "
+                         "including signed zero, infinities and all NaN payloads with < 2^27 total nodes, "
                          "at most 64 live frames, B+65552 <= 2^32 and B+encoded length+6*max key or string bytes"
                          "+120 <= 2^32, including empty containers, quoted keys and multi-level closes; "
                          "both passes indexed by preceding text count across cache refresh, growth and yields; initialized tables, "
@@ -1300,8 +1307,9 @@ def main():
                          "PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft "
                          "Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; "
                          "with digit table, scratch digits and trailing-zero loop to PC 356 plus layout dispatch; "
-                         "Schubfach final output witnesses only; "
-                         "no general finite-double or encoder proof"),
+                         "fixed and scientific layout through return against draft toStringPos; all binary64 numberText "
+                         "at p >= 65536, p+25 in memory and below 2^32, with caller and initialized tables, "
+                         "writes only scratch [11776,11808) and output; no unrestricted encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in {**callers(module), **number_bodies(module)}.items()},
                "offset": offset, "body": body.hex(),

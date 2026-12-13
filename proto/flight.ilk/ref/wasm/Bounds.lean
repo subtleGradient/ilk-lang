@@ -137,9 +137,6 @@ theorem scaleRange (e : Int) (n : Bool) (lo : -1074 ≤ e) (hi : e ≤ 971) : va
   have h := scales ⟨(e+1074).toNat,by omega⟩ n
   refine Eq.mp (congrArg (fun x => validScale mem x n = true) (by omega : ((e+1074).toNat : Int)-1074 = e)) h
 
-def Powers (m : Mem) := ∀ k : Word, -324 ≤ k.toInt → k.toInt ≤ 292 →
-  g1 m k = g1 mem k ∧ g0 m k = g0 mem k
-
 theorem throughProducts (s : State) (p : Word) (b : Bits) (m : Nat) (e : Int)
     (small : m < 2^53) (lo : -1074 ≤ e) (hi : e ≤ 971) (page : 1 ≤ s.pages) (table : Powers s.mem) :
     let n := asymmetric m e

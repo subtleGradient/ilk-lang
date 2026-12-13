@@ -138,14 +138,15 @@ def Arena (l : Layout) (a : Row) (mx : Nat) :=
   a.length = Flight.heapBase a + Flight.heapBytes a ∧ 65536+a.length ≤ (base l).toNat ∧
   (∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 4 → Flight.fieldA a j ≤ mx)
 
--- The pair table matters only for arenas containing number nodes.
-def Pairs (mem : Mem) (a : Row) := ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 3 → Decimal.Table mem
+-- The pair and power tables matter only for arenas containing number nodes.
+def Pairs (mem : Mem) (a : Row) := ∀ j, j < Flight.nodeCount a → Flight.tagOf a j = 3 → Decimal.Table mem ∧ Decimal.Powers mem
 
 theorem pairsKeep (mem out : Mem) (a : Row) (pairs : Pairs mem a)
-    (same : ∀ x, x < 200 → out x = mem x) : Pairs out a := by
-  refine fun j more tag i small => ?_
-  refine Eq.trans (b := readBytes mem (2*i) 2) ?_ (pairs j more tag i small)
-  simp only [readBytes,same (2*i) (by omega),same (2*i+1) (by omega)]
+    (same : ∀ x, x < 10896 → out x = mem x) : Pairs out a := by
+  refine fun j more tag => ?_
+  have ⟨tab,powers⟩ := pairs j more tag
+  refine ⟨Decimal.tableKeep _ _ tab ?_,Decimal.powersKeep _ _ powers same⟩
+  refine fun i lt => ?_; refine same i (by omega)
 
 def DataAt (mem : Mem) (a : Row) := holds mem 65536 a ∧ tables mem ∧ holds mem 288 litTable ∧ Pairs mem a
 
