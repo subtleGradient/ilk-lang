@@ -1370,6 +1370,10 @@ drift using the full time-dependent currents.
 confirms the uniform near-light exclusion. [AT244](../proto/amtflow/AMT-NULL-TWO-SONIC-ORBIT.md)
 tests deforming sonic patterns. Test the exact light
 endpoint without any rigid or periodic assumption.
+
+[AT245](../proto/amtflow/AMT-NULL-TWO-LIGHT-ORBIT.md)
+tests light detectors. Use transverse moments to
+control deforming localization at intermediate speeds.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

@@ -1211,6 +1211,9 @@ excludes weak finite-work rigid translation at every
 speed through light for the original action.
 [Sonic orbit test](AMT-NULL-TWO-SONIC-ORBIT.md) finds
 a frequency cost for deforming sonic localization.
+[Light detector](AMT-NULL-TWO-LIGHT-ORBIT.md) tests
+partial returns to a moving light ray with a uniform
+longitudinal frequency tail.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
