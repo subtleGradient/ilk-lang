@@ -38,6 +38,9 @@ connection choices still fail a compact weak-wave test. [Independent
 review](AMT-RECOIL-PULSE-REVIEW.md) sharpens the contradiction to six
 initial radii of light travel. It tests the leading coefficients, not
 a measured pulse lifetime or a purely second-order skew correction.
+[Including the printed hyperelastic correction](AMT-HYPER-PULSE.md)
+still gives a contradiction within seven radii for every nonnegative
+constant coefficient under the same packet assumptions.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
