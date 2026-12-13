@@ -1516,6 +1516,12 @@ confirms normal-flow regularity. [AT272](../proto/amtflow/AMT-CONE-COLD-SET.md)
 tests cold sets. Try a four-dimensional determinant
 correction at a density-selected contact using only
 integrability, without axis regularity.
+
+[AT271 review](../proto/amtflow/AMT-CONE-ROTATING-REVIEW.md)
+and [AT272 review](../proto/amtflow/AMT-CONE-COLD-SET-REVIEW.md)
+confirm the regular-axis argument. [AT273](../proto/amtflow/AMT-CONE-DETERMINANT.md)
+addresses the unrestricted integrable launch. Test
+all interior support normals and local boost necessity.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

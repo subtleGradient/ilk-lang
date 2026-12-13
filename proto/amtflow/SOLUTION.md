@@ -774,6 +774,11 @@ initial patch inside its inner light cone when q stays
 locally away from zero, without a rapidity bound.
 [Vacuum review](AMT-CONE-HOLE-REVIEW.md) also proves a
 weaker speed bound from relative pressure alone.
+**The later [determinant test](AMT-CONE-DETERMINANT.md)
+closes this gap:** local integrability through launch
+and the two cold trace conditions suffice for the
+full open inner light cone. The following intermediate
+tests identify how singular fronts would have to behave.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
@@ -818,6 +823,9 @@ without assuming the rest planes form a foliation.
 confirms the orthogonal argument. [Cold sets](AMT-CONE-COLD-SET.md)
 tests whether positive-volume cold and loaded regions
 can coexist under the rotating-flow hypotheses.
+[Rotating-flow review](AMT-CONE-ROTATING-REVIEW.md)
+and [cold-set review](AMT-CONE-COLD-SET-REVIEW.md)
+verify regularity and the connected-domain exclusion.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the

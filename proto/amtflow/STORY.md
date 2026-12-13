@@ -601,6 +601,21 @@ bounded relative to it. Determine what a putative
 fast incursion would have to concentrate, rather
 than giving the model a density cap.
 
+## What the cold edge now says · 2026-12-13
+
+The [determinant test](AMT-CONE-DETERMINANT.md)
+combines two facts that looked insufficient separately.
+Tilting the first-arrival test finds a contact where
+the integrated pressure is small on a thin box.
+At that scale the exact relativistic stress determinant
+pays for bending the test across pressure spikes.
+Large boosts pay separately through the timelike normal.
+This removes the pressure-tail assumption from cold
+light protection in the flat current. It does not
+establish that a compact pulse exists. The next
+question is what motion the boundary of such a pulse
+would actually require.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
