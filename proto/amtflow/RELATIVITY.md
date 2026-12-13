@@ -17,6 +17,19 @@ For positive conserved proper label density n, `∂_μ(n u^μ)=0` gives `u·∂ 
 
 For a uniform translating parcel the conserved label count on a lab slice is `N=γ n V`. With the stated volume contraction this is exactly `n V₀` without changing proper density at all. A material clock of unchanged proper frequency completes **fewer** cycles per lab time by `1/γ`. A higher internal rate cannot be inferred from the smaller coordinate volume. Predict the rate in a specified frame, what provides the work, and the response when the drive stops. A rotating body has no single global rest frame; [ring timing](AST-RING.md) and [hoop support](AST-SWIRL.md) test different consequences.
 
+## A regression that cannot pass with a passive density display
+
+**OURS · prospective instrument, not a run.** In a local inertial rest frame (`c=1`), take an isotropic material with conserved labels, tangent inertia w, density n₀, positive bulk modulus K and instantaneous shear modulus G. Assume a single displacement ξ with no other leading derivative coupling. Linearize in signed drive amplitude ε, not in elapsed time alone. Start with zero displacement, velocity and memory perturbation. Switch on a force density `ε∇φ` constant in time just after onset, for a smooth compact scalar φ. Use right derivatives at onset. The following are coefficients of ε:
+
+    w ξ_tt = ∇φ + G Δξ + (K+G/3)∇ div ξ  + relaxation corrections
+    δn_tt(0+) = −n₀ Δφ/w
+    δp_tt(0+) = −K Δφ/w
+    v_ttt(0+) = (K+4G/3) ∇Δφ / w²
+
+Indeed `ξ_tt(0+)=∇φ/w`, `δn=−n₀ div ξ`, and pressure is positive in compression. For a finite Maxwell arm the relaxation correction to stress starts at order `t³` because strain starts at order `t²`; it does not change these derivatives. For the [SC-1 reference tangent](SC1-CONE.md), `n₀=1`, `w=m+1`, `K=1`, `G=α` at cold rest. Other laws must derive their own predictions; an independent field or different drive can change the coefficients.
+
+Choose regions with nonzero `Δφ` and `∇Δφ`. Compare opposite drives, shrinking amplitude, time refinement and spatial refinement on the actual execution path. Use reconstructed samples, not extra stored state. An ideal divergence-free projector removes the gradient drive. A passive density or pressure readout might reproduce the first two derivatives but cannot supply the K term in the third. Control that term by deliberately disabling bulk feedback with shear held fixed in a **diagnostic mutant**. Also test removal of all longitudinal motion and a deliberately wrong inertia. Each defect must be detected with frozen resolution and uncertainty; failure to resolve a coefficient is not a pass. This probes local response only; independent causal-support and boost tests remain mandatory.
+
 ## Task disposition
 
 The [old solver's omitted compressibility and passive tensor readings](GOVERNING.md#L67) preclude physical admission. The [CFD queue](../../.tasks/task-amtflow.md), [ideal cavity ladder](../../.tasks/task-cavity.md) and [old alternative runs](../../.tasks/task-alt.md) are retired. The phase and director controls already found [speed failures](../../.tasks/task-alt-phase.md) and [loaded cone failures](../../.tasks/task-alt-director-cones.md). Existing records, synthetic controls and mathematical counterexamples retain their original scope. No promotion or new physical runs without [independent admission](../../.tasks/task-shatter-relativity.md).
