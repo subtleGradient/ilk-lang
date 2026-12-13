@@ -1,7 +1,7 @@
 # AMT-LOSS-CORE · can a recurrent smooth profile reach a lossless core, whatever the yield function?
 
 2026-12-12 · follows [AMT-LOSS](AMT-LOSS.md) and [SC1-RECURRENCE](SC1-RECURRENCE.md) · analytic, **OURS**, on the R1 family
-below, not a claim about AMT or nature · **Status: statements, proofs and check plan frozen; executable results added below after the run.**
+below, not a claim about AMT or nature · **Status: statements, proofs and check plan frozen in `d486498`; checks run, all pass (Results).**
 
 **Question.** Suppose near rest the medium is a finite Maxwell relaxer (every `0<n<y_b` loses energy), but at larger
 elastic strain it has a zero-loss branch (a "core") of arbitrary shape and yield function. Can a recurrent, smooth, fully
@@ -130,3 +130,46 @@ Checker `shatter/amt_loss_core_check.py` (nice, one thread, tosh, lane `amt-loss
 
 Any change after seeing results is a new version. **No physical campaign, no claim about nature, wave speeds or the truth of
 AMT.**
+
+## Results · 2026-12-12 · tosh, lane `amt-loss`, nice, one thread, seeded
+
+[Checker](shatter/amt_loss_core_check.py), [receipt](shatter/amt_loss_core.jsonl) (18 rows). **All pass.** One first-run
+failure was a bug in my check (the "1000× sharper" line compared the scaled cost with 1 instead of the ramp's own `1/3`),
+fixed without changing the frozen criterion, which is "cost scales as `1/G`".
+
+* **K1.** In 20 000 draws `Y=γ⁻¹C` has real positive eigenvalues and `tr[(dev Y)²]=Σ(λᵢ−mean)²` to `2×10⁻¹⁴`; `n>0` in every draw
+  with `Y≠I` (minimum `0.033`) and `n≈` the perturbation size near `I`. The negative control shows why unit determinant is part of
+  the closure: `γ=C/2` gives `n=0` at `Y=2I≠I`.
+* **K2.** `∫c n² ≥ c y_b³/(3G)` holds for all 2 000 random profiles (minimum ratio `1.000…`); a linear ramp attains it; widening a
+  ramp 10× costs 10×, sharpening it 1000× costs 1/1000; the bound with `G/2` fails.
+* **K3 (planar interface).** Core `F=diag(f,1,1)`, `γ=diag(g⁻²,g,g)` against the relaxed outside `S=½I`. Normal-traction balance
+  has a root `f≠1` for all four memories: `g=1.1, 1.3, 1.6, 2.0` give `f=0.99865, 0.99638, 0.99358, 0.99033` and strain
+  `n=0.243, 0.744, 1.56, 2.81`; traction continuity holds to `10⁻¹²` with no shear traction and unit determinants. **R1's own loss
+  is positive there** (`Q=2.2×10⁻⁴…2.9×10⁻²`), so this core would relax in R1. It is stationary only under a closure with `λ=0` at
+  that `n`, i.e. exactly the zero-loss branch of the question, and it sits behind a material surface where memory jumps from
+  `γ` to `I`. This is an infinite slab, not a localized profile. A mismatched outside pressure breaks continuity, as it should.
+* **K4.** In 2 000 smooth radially symmetric fields `n<10⁻⁶` at `r=10⁻⁴` and falls toward the center, while `n>0` at `r=0.5` in all
+  2 000, so the vanishing is the center, as Proposition 3(c) says. A seeded sample from one smooth family, not a proof.
+* **K5.** (i) R1's `Q/n²≥αs_min²/(2τ)` is definitional. (ii) A cold-glass rate (`λ→0` as `χ→0`) and (iii) a damage rate
+  (`λ∝1−d`) each have `Q=0` along a whole path `n:0→0.4` and so violate H4. For R1, every one of 500 random paths from `n=0` to
+  `0.4` dissipates at least `αs_min²y³/(6G)`.
+
+## What is and is not established
+
+* **Proved here (by hand, not machine-checked):** Lemma 0, Theorem 1 (dichotomy), Theorem 2 (no lossless core on the connected
+  profile for any yield function above `y_b`), Propositions 3(c) and 4. Theorem 2 is the intermediate value theorem applied to
+  `Q≡0`; the content is which hypotheses it needs (H1–H4) and what each escape must change. The checks above test the
+  algebraic and geometric ingredients on seeded samples; they do not prove the theorems.
+* **Necessary vs sufficient.** Sufficient to exclude a core on the infinity component: H1–H4. Necessary for a core to be
+  reached on a connected smooth profile: a zero-loss state at **every** strain level `n*∈(0,n_max)`, i.e. a bridge through
+  `s`, `χ`, an auxiliary variable, orientation of `dev Y`, or time, or else H2 or H1 fails.
+* **Quantitative cost.** Under `Q≥cn²` and Lipschitz `n`, connecting costs power `≥ c y_b³P_min/(3G)`; it vanishes as `G→∞`
+  (a sharp transition), which is why the memory-jump interface is the live escape rather than any smooth bridge.
+* **Still open, precisely:** (1) a **localized** non-spherical core with `n≥y_b` throughout and zero shear traction on a
+  bounding material surface (the slab has the first two properties but is not localized; the sphere is excluded; the
+  intermediate shapes are not); (2) how such a core would be created from the unstrained start, since the protocol starts at
+  `Y=I` and an interface with `[Y]≠0` needs a transformation front, whose dissipation is unconstrained here; (3) void-bounded
+  components (SC1-DOMAIN); (4) heat/aux bridges, which depend on a closure we do not have; (5) heat transport and boundary
+  supply, which SC1-RECURRENCE already lists.
+* **Not shown:** that any closure has a lossless core, that the source supports one (it does not state H4 or its failure), or
+  anything about nature or wave speeds. The conclusion is conditional on the family 𝔉 and on H1–H4.

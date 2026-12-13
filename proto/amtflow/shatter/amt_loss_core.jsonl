@@ -1,0 +1,18 @@
+{"check": "K1 Y has real positive eigenvalues and tr[(dev Y)^2] = sum (lambda_i - mean)^2", "passed": true, "worst_rel": 2.35458802349829e-14}
+{"check": "K1 n>0 for every Y != I drawn, and n ~ perturbation size near I", "median_near": 4.181208000718682e-06, "min_n": 0.03285049458815438, "passed": true}
+{"check": "K1 Y=I gives n=0", "passed": true}
+{"check": "K1 negative control: non-unimodular memory gives n=0 at Y=2I != I (determinant one is part of the closure)", "passed": true}
+{"check": "K2 crossing cost >= c y^3/(3G) for 2000 random profiles", "min_cost_over_bound": 0.9999999999999996, "passed": true}
+{"check": "K2 linear ramp attains the bound", "cost": 0.3333333333333333, "passed": true}
+{"check": "K2 cost scales as 1/G: 10x wider ramp costs 10x, 1000x sharper costs 1/1000", "passed": true}
+{"check": "K2 negative control: the bound computed with G/2 fails", "passed": true}
+{"check": "K3 a nontrivial core f != 1 solves normal-traction balance for all four g", "fs": [0.998650627397518, 0.9963801387469707, 0.9935805655727699, 0.9903255912922941], "passed": true}
+{"check": "K3 traction continuity to 1e-12, no shear traction, unit determinants", "passed": true}
+{"Q": [0.00021647032265409652, 0.0020323453280400436, 0.00899283896546189, 0.02943919284140776], "check": "K3 core strain n>0 and R1's own loss Q>0 there (stationary only under a closure with lambda=0 at this n)", "n": [0.2432456567322417, 0.7436287067727224, 1.5598535636788005, 2.813023007148354], "passed": true}
+{"check": "K3 negative control: a mismatched outside pressure (0.6) breaks traction continuity", "mismatch": 0.09999999999999987, "passed": true}
+{"check": "K4 smooth spherically symmetric fields have n(0)=0: n<1e-6 at r=1e-4 and decreasing to 0 as r->0 (2000 seeded fields)", "passed": true}
+{"check": "K4 the same fields have n>0 at r=0.5, so the vanishing is the center, not a trivial family", "generic": 2000.0, "passed": true}
+{"check": "K5(i) R1: Q/n^2 >= alpha s_min^2/(2 tau) > 0 for every state tried (definitional, uniform in s and chi)", "inf": 3.6528553088559406e-07, "passed": true}
+{"check": "K5(ii) cold-glass closure: Q=0 at chi=0 along a whole path n:0->0.4, so H4 fails", "passed": true}
+{"check": "K5(iii) damage closure: Q=0 at d=1 along a whole path n:0->0.4, so H4 fails", "passed": true}
+{"check": "K5 R1: every random path from n=0 to n=0.4 dissipates at least alpha s_min^2 y^3/(6 G) (500 paths, grid integral)", "passed": true, "violations": 0.0}
