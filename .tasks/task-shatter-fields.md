@@ -12,3 +12,8 @@ Freeze blinded full-occupancy controls: noise, smooth traveling pulses, dispersa
 Test independent tracking proposals, intermittent observations, ambiguous splits, translation, rotation, winding, spatial resolution and cadence. Carry over the [D2 information limit](../proto/amtflow/DETECT3-D2.md), not its column geometry. Abstain when continuity is unknowable; score useful coverage as well as errors.
 
 Done only with blind receipts meeting frozen coverage and false-decision bounds, and an explicit list of supported observables and domains. No natural-survivor claim. General empty-volume verification belongs to the [surface detector](task-shatter-detect.md).
+
+## Evidence
+
+[F1 failed](../proto/amtflow/FIELDS-F1.md): spatial aliasing hid five splits.
+Preserve the scores. Require a fresh freeze and blocks for a competing-peak veto.
