@@ -540,6 +540,19 @@ Check what the same feedback does to compression and
 localization before treating emission as a useful
 step toward matter.
 
+## Binding and state cost · 2026-12-13
+
+The [residence bound](AMT-NULL-TWO-RESIDENCE-REVIEW.md)
+excludes even partial persistent subsonic cores in
+the uniformly weak regime regardless of total work.
+And [compressive jumps](AMT-NULL-TWO-JUMP-REVIEW.md)
+do not by themselves conserve the missing work.
+Before considering stronger compression, check what
+the second clock actually costs in recorded state.
+The three-label ambiguity need not recur with two:
+Gauss and the measured field rate may expose the
+relative gradient on a whole slice.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

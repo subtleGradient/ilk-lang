@@ -1334,6 +1334,12 @@ to test partial retention inside moving balls.
 confirms the bias failure. [AT237](../proto/amtflow/AMT-NULL-TWO-RESIDENCE.md)
 tests partial retention. Resolve the sonic endpoint
 for rigid translation in the emitting action.
+
+[AT236 review](../proto/amtflow/AMT-NULL-TWO-VIRIAL-REVIEW.md)
+and [AT237 review](../proto/amtflow/AMT-NULL-TWO-RESIDENCE-REVIEW.md)
+confirm moving-work bounds. [AT238](../proto/amtflow/AMT-NULL-TWO-SONIC.md)
+tests sonic translation. Check irreducible state cost
+on one tensor slice with rates.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

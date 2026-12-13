@@ -1178,6 +1178,11 @@ on time average.
 [Weighted residence](AMT-NULL-TWO-RESIDENCE.md) tests
 even partial retention below sound speed, without
 assuming small total work.
+[Dilation review](AMT-NULL-TWO-VIRIAL-REVIEW.md) and
+[residence review](AMT-NULL-TWO-RESIDENCE-REVIEW.md)
+confirm these distinct restrictions. [Sonic translator](AMT-NULL-TWO-SONIC.md)
+tests rigid profiles at and above sound in the original
+emitter, away from the light endpoint.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
