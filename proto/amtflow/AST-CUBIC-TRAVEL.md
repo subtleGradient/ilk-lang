@@ -139,3 +139,13 @@ but still conditional on spatial regularity of the material. The
 result does not prepare a cycle, show convergence to one, or justify
 removing the nonlinear interaction after launch. Analytic deduction
 after `c294b0a`.
+
+## Freeze CT2 · can the density Hölder assumption be removed?
+
+Keep CT1's bounded interaction and first material hypotheses only.
+Test whether spatial integration by parts on just the high-frequency
+part of the density can bound absolute momentum exchange without
+bounding absolute energy exchange. Predict conditional orbital control
+via the moving variational inequality instead of direct work. Check
+mixed frequencies, cosine derivatives and boundary terms. Do not
+transfer this prediction to the unbounded response.

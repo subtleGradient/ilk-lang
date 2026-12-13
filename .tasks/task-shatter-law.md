@@ -41,7 +41,7 @@ For a [periodic field return](../proto/amtflow/AST-WEDGE-RETURN.md) distinguish 
 
 [Scalar orbital stability](../proto/amtflow/AST-CHARGE-REVIEW.md) applies only on the invariant branch. The [large-charge minimizing family](../proto/amtflow/AST-CHARGE-GAIN.md#does-this-also-affect-the-scalar-minimizers) still has unbounded acoustic gain across charges. A full stability test needs a topology controlling the material cone as well as scalar energy.
 
-[Weak scalar focusing](../proto/amtflow/AST-CHARGE-FOCUS.md) defeats the original unit-density material cone. [Cubic and quartic interaction](../proto/amtflow/AST-CUBIC.md) removes that failure at unit density; only the tested bounded variant gives a common neighbourhood for unrestricted field values. Verify the signed pressure and charge coefficients independently, then bound nonlinear charge drift. Do not equate absence of linear gain with stability.
+[Weak scalar focusing](../proto/amtflow/AST-CHARGE-FOCUS.md) defeats the original unit-density material cone. [Cubic and quartic interaction](../proto/amtflow/AST-CUBIC.md) removes that failure at unit density; only the tested bounded variant gives a common neighbourhood for unrestricted field values. [Independent algebra checks](../proto/amtflow/AST-CUBIC-REVIEW.md) passed including pressure and charge controls. Do not equate absence of linear gain with stability.
 
 The original failure is [mechanically reachable for some potentials](../proto/amtflow/AST-CHARGE-MECH-EXIT.md), even without incoming fields. Compare proposed charged capture against [work, charge and compression bounds](../proto/amtflow/AST-CHARGE-COST.md) in their stated domains. Account for radiated and compensating components; a small signed onset cannot establish binding.
 

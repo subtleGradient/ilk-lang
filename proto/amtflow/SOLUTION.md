@@ -118,6 +118,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [Higher-order coupling](AST-CUBIC.md) separates generation from linear amplification. Mechanical loading still creates signed charge from zero, now at order `t¹⁷` instead of `t¹³`. The cycle modulates the **quadratic** pressure response but no longer pumps infinitesimal sound. With an additional bounded constitutive response the frozen acoustic cone stays causal for every scalar value in the stated material neighbourhood. Neither the interaction nor the added field scale is derived from AMT. Nonlinear charge exchange remains.
 
+[Independent exact checks](AST-CUBIC-REVIEW.md) passed six tests on cake, including anisotropic strains, a joint oblique boost, work reciprocity, the pressure probe and signed charging. They verify the coefficients and the frozen cone margin, not persistence of the material domain.
+
 [Charging is not binding](AST-CHARGE-COST.md). In this model a strictly positive minimum charge and energy are necessary to beat free radiation at equal charge. For the bounded higher-order interaction, even a sufficient work budget cannot transfer energy instantly: a separate bound uses the time integral of squared proper density change. These are necessary conditions, not a selected mass or a formation result.
 
 [Conditional charge retention](AST-CUBIC-LOSS.md) holds for the polynomial higher-order coupling near a resting scalar minimizing set. On smooth intervals with the stated small material and interaction bounds, accumulated absolute charge drift is bounded independently of duration. Heat can remain; the proof does not propagate the assumed regularity or prove capture.
