@@ -1,7 +1,7 @@
 ---
 id: task-tensor-compression-patch
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-tensor-transport"]
 ---
 
@@ -17,3 +17,9 @@ Given neighboring symmetric tensor samples on that branch, recover q and, where 
 - `cm-patch` (cake): independently assemble exact rational jets, including oblique and reflected directions and rest. Compare rank and determinants on `(∂₀s, W·∇s, div W)` under stated row conventions. Preserve failed predictions.
 
 Close on a verified comparison and a next discriminator. These are conditional mathematical tests. No supplied motion as medium state, physical evolution or observational input.
+
+## Reviewed outcome
+
+[Analytic reduction](../proto/amtflow/sources/TENSOR-COMPRESSION-PATCH.md) `9644a82` and [indexed matrix check](../proto/amtflow/report/cm-front3/COMPRESSION-PATCH.md) `d55cf27` agree on the determinants. Put `q=1−s`, `r=1/q` and `N=(2+s(1−q³))/(2q²)` in the LC expression; `2r⁴−3r³+r−1=−(1−3s−sq³)/q⁴`. Both determinants begin at `−s`. Cake checked 99 basis derivatives in total with both operators. At rest the map to `(X,Y,div W)` has rank one, the formal three-row matrix rank two, and their **composition** rank zero. There is no acceleration measurement there.
+
+Stress alone permits a compressive first derivative at one event. Adding the envelope throughout a smooth open patch forces constant velocity under the stated identification. Neither the exact chart proof nor a single jet settles [weak stress without the envelope](task-tensor-weak-patch.md).
