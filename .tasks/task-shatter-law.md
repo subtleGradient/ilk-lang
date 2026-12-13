@@ -33,6 +33,8 @@ Reject the [regular heat-current onset](../proto/amtflow/AST-COLD-START.md) at a
 
 [Single-field gradient powers](../proto/amtflow/AST-SCALAR-GRADIENT.md) cannot stabilize the tested causal branch. The [two-gradient onset](../proto/amtflow/AST-WEDGE-BIRTH.md) generates spatial area but fails static support. Require the full characteristic domain and the spacetime sign of the area invariant, not just a nonzero spatial wedge.
 
+For a [periodic field return](../proto/amtflow/AST-WEDGE-RETURN.md) distinguish the necessary negative eigenvalue magnitude `≥2/5` from the [causal boundary](../proto/amtflow/AST-WEDGE-CONE.md) at one. Derive localization or radiation constraints in that window before any search. Independent scalar focusing is not a mechanical launch.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
