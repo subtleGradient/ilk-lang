@@ -72,7 +72,9 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 ### U3 · Can strain generate a field?
 
-[Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics. The [shared-modulus test](LAW-SLOPE.md) asks whether an additional transverse field can use the same strain-dependent modulus without pushing a mixed mode outside the light cone.
+[Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
+
+In the [quadratic two-form test](LAW-SLOPE.md), a luminal field at rest must have **zero first density derivatives** of both inertia and stiffness. Equal nonzero slopes keep the unloaded speed unchanged to first order but allow a superluminal mixed wave in an arbitrarily weak electric background. That excludes sharing `μ=αs²` in this model. Nonlinear field energy can offset the defect for one polarization; other backgrounds must pass the same law.
 
 [PROPOSED G1](LAW-GRADIENT.md) lets electric and magnetic disturbances respond differently to deformation. Equal coefficients fail near rest. Unequal coefficients can pass locally, but an electric load of `137/400` defeats the tested family near nonzero compression. G1 replaces the PP load map and introduces a coefficient ratio r.
 
@@ -119,7 +121,7 @@ For each completed row include the law revision, inputs used to set scales, pred
 
 ## 6. How to reproduce and refine this result
 
-**Available today:** [generate an intact start](ENSEMBLE3.md) · [check the numerical exclusions](STRICT-GATES.md) · [replay a historical diagnostic](RECORD3.md) · [verify storage and regeneration](STORE3.md) · [challenge a detector with planted controls](ZOO3.md). These are separate demonstrations. There is no end-to-end physical replay yet.
+**Available today:** [generate an intact start](ENSEMBLE3.md) · [check the numerical exclusions](STRICT-GATES.md) · [replay a historical diagnostic](RECORD3.md) · [verify storage and regeneration](STORE3.md) · [open the viewer](../amtstream/replay/README.md) · [challenge a detector with planted controls](ZOO3.md). [Store-to-viewer replay](../../.tasks/task-shatter-replay.md) reproduced a flagged control and regenerated two evicted replicas at scaled caps on tosh. There is no end-to-end physical replay yet.
 
 **Update this document in place.** Keep the argument short and the experiments in linked notes. When a result changes an answer:
 
