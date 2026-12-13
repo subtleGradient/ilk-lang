@@ -886,6 +886,11 @@ checks both lifts. [AT152](../proto/amtflow/AMT-RECOIL-REFLECTION.md)
 tests moving frames. Remove dependence on differentiating
 the material axis at a cold degeneracy.
 
+[AT152 review](../proto/amtflow/AMT-RECOIL-REFLECTION-REVIEW.md)
+confirms the local result. [AT153](../proto/amtflow/AMT-RECOIL-FRAMELESS.md)
+tests frame ambiguity. At the critical coefficient probe
+the characteristic geometry of arbitrary cold boundaries.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
