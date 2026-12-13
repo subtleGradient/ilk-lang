@@ -1052,6 +1052,10 @@ the missing sonic case. Together the edge tests exclude
 smooth compact rigid profiles at all sublight speeds.
 [Contrast cost](AMT-NULL-PHASE-SIZE.md) tests weak
 profiles without any support assumption.
+[Contrast review](AMT-NULL-PHASE-SIZE-REVIEW.md) strengthens
+the necessary bound to `Λ≥√(1−V²)/4`.
+[Phase residence](AMT-NULL-PHASE-RESIDENCE.md) tests
+deforming slow cores via the excursion from exterior X.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
