@@ -1,55 +1,6 @@
 namespace Quote
 open IlkLean.Wasm Flat Lit
 
--- Half-open spans, in Nat even for an effective address above 2^32.
-def inside (lo hi p n : Nat) : Bool := decide (lo ≤ p ∧ p+n ≤ hi)
-
-def frameBytes (p n : Nat) := inside 11264 11776 p n && decide (p%8+n ≤ 6)
-
-def readable (a : Row) (f : Frame) (p n : Nat) : Bool :=
-  let endA := 65536+a.length
-  let heap := 65536+Flight.heapBase a
-  match f.func with
-  | 1 => inside 65536 65548 p n
-  | 5 => if f.pc == 290 then inside heap endA p n ||
-      (n == 1 && p == endA && (match f.locals[4]? with | some (Val.i32 v) => v == 0 | _ => false))
-    else frameBytes p n || inside 65552 heap p n
-  | 6 => inside 288 347 p n || inside 11776 11808 p n
-  | 7 => inside 256 272 p n
-  | 8 => inside heap endA p n
-  | 9 => if f.pc == 77 then inside 384 640 p n else inside heap endA p n || inside 256 272 p n
-  | 10 => inside 0 200 p n
-  | 13 => inside 1024 10896 p n || inside 11776 11808 p n
-  | _ => false
-
--- len is checked against the actual return of this next, never the chunk
--- threshold or a page boundary. Scratch cannot borrow even a stack byte.
-def writable (a : Row) (len : Nat) (f : Frame) (p n : Nat) : Bool :=
-  let output := inside (alignedBase a) (alignedBase a+len) p n
-  match f.func with
-  | 5 => frameBytes p n || output
-  | 6 | 7 | 9 | 13 => output
-  | 10 => inside 11776 11808 p n
-  | _ => false
-
-def permitted (M : Module) (a : Row) (len : Nat) (s : State) : Bool :=
-  match s.frames with
-  | [] => false
-  | f :: _ =>
-    match M.funcs[f.func]? with
-    | none => false
-    | some fn =>
-      match fn.body[f.pc]?, s.stack with
-      | some (.load op off), .i32 p :: _ => readable a f (p.toNat+off) (loadSize op)
-      | some (.store op off), _ :: .i32 p :: _ => writable a len f (p.toNat+off) (storeSize op)
-      | some .memoryCopy, .i32 n :: .i32 src :: .i32 dst :: _ =>
-          ((f.func == 5 && inside (65536+Flight.heapBase a) (65536+a.length) src.toNat n.toNat) ||
-           (f.func == 6 && readable a f src.toNat n.toNat)) &&
-          inside (alignedBase a) (alignedBase a+len) dst.toNat n.toNat
-      | some .memoryFill, .i32 n :: _ :: .i32 dst :: _ => f.func == 13 && writable a len f dst.toNat n.toNat
-      | some (.load ..), _ | some (.store ..), _ | some .memoryCopy, _ | some .memoryFill, _ | none, _ => false
-      | _, _ => true
-
 def inspectGo (M : Module) (a : Row) (len : Nat) : Nat → State → Option State
   | 0, _ => none
   | k+1, s => if permitted M a len s then
@@ -63,9 +14,6 @@ def inspect (M : Module) (a : Row) (len fuel g : Nat) (args : List Val) (s : Sta
   match invoke M g args s 0 with
   | (.fuel t,_) => inspectGo M a len fuel t
   | _ => none
-
-def Confined (M : Module) (a : Row) (len g : Nat) (args : List Val) (s : State) :=
-  ∀ i t log, invoke M g args s i = (.fuel t,log) → permitted M a len t = true
 
 theorem inspectSound (M : Module) (a : Row) (len fuel : Nat) (s t : State)
     (ok : inspectGo M a len fuel s = some t) :

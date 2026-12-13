@@ -444,7 +444,7 @@ def wrong_reset(original):
         if rows != [[chunk, sizes, f'0:"${ref}"\n'] for chunk, sizes in cuts]:
             raise ValueError(f"wrong ID reset observation: {rows}")
     return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "model ID reset 0 -> 1",
-                    "node": [good, bad], "rejected": "Quote.switchModel"}
+                    "node": [good, bad], "rejected": "Quote.switchRoute"}
 
 
 def growth_boundary(original):
@@ -1188,7 +1188,8 @@ def inputs(module):
              HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
              HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean", HERE / "Trim.lean",
              HERE / "Tables.lean", HERE / "Pieces.lean", HERE / "Fixed.lean", HERE / "Scientific.lean", HERE / "Layout.lean",
-             HERE / "Access.lean", HERE / "Whole.lean", HERE / "Regions.lean",
+             HERE / "Access.lean", HERE / "Whole.lean", HERE / "Regions.lean", HERE / "Passage.lean", HERE / "Exports.lean",
+             HERE / "Flow.lean", HERE / "Traversal.lean",
              HERE / "RegionFrame.lean", HERE / "RegionControl.lean", HERE / "RegionGrowth.lean", PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1236,6 +1237,7 @@ def main():
     caller_names = ["Next." + name for name in re.findall(r"^theorem (\w+)", steps.split("end Next")[0] + (HERE / "Next.lean").read_text(), re.M)]
     resume = (HERE / "Resume.lean").read_text()
     resume_names = ["Resume." + name for name in re.findall(r"^theorem (\w+)", resume, re.M)]
+    passage = (HERE / "Passage.lean").read_text()
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", steps.split("namespace Flat")[1] + flat, re.M)]
     quote_base = (HERE / "QuoteBase.lean").read_text()
@@ -1262,7 +1264,8 @@ def main():
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
                 if data in (module, count, nested, reset, third, object_bytes):
-                    src += "\n" + flat
+                    src += "\n" + passage + flat
+                    audited += ["Quote." + name for name in re.findall(r"^theorem (\w+)", passage, re.M)]
                     audited += flat_names
                 if data in (module, reset, third, object_bytes):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
@@ -1283,7 +1286,8 @@ def main():
                         tail += (HERE / "Nested.lean").read_text()
                     if data == module:
                         tail += checked_module(data) + (HERE / "Access.lean").read_text() + (HERE / "Whole.lean").read_text()
-                        tail += (HERE / "Regions.lean").read_text()
+                        tail += (HERE / "Regions.lean").read_text() + (HERE / "Exports.lean").read_text()
+                        tail += (HERE / "Flow.lean").read_text() + (HERE / "Traversal.lean").read_text()
                         tail += (HERE / "RegionFrame.lean").read_text()
                         tail += body_defs({"shiftedNum": number_bodies(shifted)["num"]}) + checked_module(shifted, shifted=True)
                         tail += (HERE / "RegionControl.lean").read_text()
@@ -1339,11 +1343,11 @@ def main():
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected Quote.refPrefix rejection: " + p.stdout[:1200])
         elif data == reset:
-            switch = src.index("    have switch : Steps M 17", src.index("theorem switchModel "))
+            switch = src.index("    have switch : Clean M 17", src.index("theorem switchRoute "))
             line = src[:src.index("      refine rfl", switch)].count("\n") + 1
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError("expected Quote.switchModel rejection: " + p.stdout[:1200])
+                raise RuntimeError("expected Quote.switchRoute rejection: " + p.stdout[:1200])
         elif data == growth:
             line = src[:src.index("  refine rfl", src.index("theorem rounding "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
@@ -1375,6 +1379,8 @@ def main():
                          "on the nested domain below; live page bounds for every memory access including scratch, "
                          "growth and preservation outside logged writes; Quote.regionalEncoder adds the region whitelist "
                          "for inspectStream-certified runs only, not universally; "
+                         "Quote.bySegments derives the same whitelist without replay given two open local rules "
+                         "(StringRule from scan PC 36 for strings >= 1024 bytes and DispatchRule from model PC 154); "
                          "fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
                          "well-formed one-node string roots with aligned output base + text row bytes "
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "

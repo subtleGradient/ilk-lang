@@ -92,15 +92,44 @@ valid arenas, proof reuse tracks the module and model, and the proof rejects a b
   negative zero, a subnormal and NaN. At chunk zero it rejected an empty
   list, an oversized singleton, a missing last piece and an extra piece.
 
+## Evidence — symbolic region composition from `83d1519`
+
+- `131eed4`: [Passage](../proto/flight.ilk/ref/wasm/Passage.lean)
+  pairs execution with permissions at every reached instruction prefix.
+  [Exports](../proto/flight.ilk/ref/wasm/Exports.lean) covers prepare,
+  start, successful out and terminal zero. The executable checker and
+  symbolic proof use the same policy.
+- `cedfd12`: [Flow](../proto/flight.ilk/ref/wasm/Flow.lean) takes the
+  length from the actual return, carries that bound back over earlier
+  legs, and resets the prefix on resumption. Both traversal inductions
+  cover cuts, the pass switch and final newline.
+- `8c8f88e`: [bySegments](../proto/flight.ilk/ref/wasm/Traversal.lean)
+  needs no `inspectStream` certificate. It derives node spans, completes
+  non-string scans and handles model reservation including growth.
+  **Conditional:** it needs `StringRule` and `DispatchRule` at the
+  [remaining program points](../proto/flight.ilk/impl/wasm/README.md#symbolic-traversal-and-remaining-node-rules).
+  The rules are theorem premises, not axioms or new host obligations.
+- `cea02bc`: `shortScan` proves the classifier's no-read return below
+  1024 bytes. With `M < 1024`, `shortStrings` discharges `StringRule`.
+  The reset control now targets the execution equality in `switchRoute`,
+  which supplies `switchModel` with its path.
+- [Full tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) at
+  `cea02bc`: 798 distinct audited theorems, only `propext` and `Quot.sound`,
+  21 targeted mutant rejections including reset and the forbidden scratch
+  write. Growth sample `12008,6,1,0`, pages 3 to 4. Receipt inputs matched
+  locally. The whitelist is byte-identical to `83d1519`; no model, gate,
+  axiom or ledger change.
+
 ## Remaining for a cell verdict
 
-1. Discharge the per-run region check on the entire `wholeEncoder` domain.
-   The generic implication and concrete certificates do not prove that
-   all such traces satisfy it. Carry `permitted` at reached prefixes
-   alongside segment execution, through both traversal passes, and bind
-   the output upper bound to the eventual positive return. `Steps` alone
-   identifies the segment's final state and log but forgets internal reads.
-   Do not infer permissions from page safety or unchanged final bytes.
+1. Discharge both local rules on the entire `wholeEncoder` domain. Start
+   `StringRule` for strings of at least 1024 bytes at scan PC 36 with
+   [routeRow](../proto/flight.ilk/ref/wasm/Row.lean)
+   and [emitRow](../proto/flight.ilk/ref/wasm/Emit.lean). Start `DispatchRule`
+   at model PC 154 with [separateNode](../proto/flight.ilk/ref/wasm/Nested.lean)
+   and continue through each node's helpers and closing frames. Carry
+   `Leg` through the actual steps: `Steps` alone forgets internal reads.
+   Include both sides of copies, eager reads, scratch and speculative stores.
 2. Admit a checked multi-export statement and its extraction boundary.
    The [draft shapes](../proto/flight.ilk/laws/encode.ilk.lean) leave
    machine safety as a hook, and their fixed-size `StreamLaw` is not this

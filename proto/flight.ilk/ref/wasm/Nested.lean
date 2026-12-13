@@ -448,7 +448,7 @@ def need (tagWord len : Word) := if tagWord = 4 ∨ tagWord = 8 then len.toNat*6
 theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : Tail)
     (dom : Domain l) (kind : (k = 4 ∨ k = 8) ∨ (k = 3 ∨ k = 5 ∨ k = 6) ∨ ∃ key : Key, k = (pick key).1)
     (fit : pos.toNat+need k len+120 ≤ 2^32) :
-    ∃ f, Steps nestedCode f (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
+    ∃ f, Clean nestedCode f (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
       (atPC (world (resizeTo l (pos.toNat+need k len+120)) m saved sp) pos i (stringLocals p k len t) 154) := by
   have cache := dom.2.2.2.2.1
   have eq : ∀ g, ensured (world l m saved sp) sp (cap l) g = world (resizeTo l g) m saved sp := by
@@ -459,7 +459,7 @@ theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : 
   cases kind with
   | inl str =>
     simp only [need,ite_eq_left str] at fit ⊢
-    have plan := (stringReserve rest unused (world l m saved sp) pos (cap l) sp i p k len t
+    have plan := (stringRoute rest unused (world l m saved sp) pos (cap l) sp i p k len t
       str dom.2.1 cache fit).1
     simp only [Resume.binding,eq] at plan
     refine ⟨_,plan⟩
@@ -477,34 +477,33 @@ theorem reserveNode (l : Layout) (m : Mem) (saved sp pos i p k len : Word) (t : 
         cases key with
         | mk x y => cases x <;> cases y <;> decide +kernel
     simp only [need,ite_eq_right ne,Nat.add_zero] at fit ⊢
-    have start : Steps nestedCode 28 (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
-        (checking (world l m saved sp) ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p k len t),outer,0,1⟩
-          pos 11 0 [.i32 (testCap pos (cap l))] []) := by
+    have sel : Clean nestedCode 13 (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
+        (atPC (world l m saved sp) pos i (stringLocals p k len t) 150 outer
+          [.i32 (boolI32 (irel .eq k 4) ||| boolI32 (irel .eq k 8)),.i64 0,.i64 (len.setWidth 64 * 6),.i32 pos]) := by
+      refine cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_; refine fun _ _ => ?_; refine rfl
+    have no : (boolI32 (irel .eq k 4) ||| boolI32 (irel .eq k 8)) = 0 := by
       cases fixed with
-      | inl arr =>
-        have sel : Steps nestedCode 13 (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
-            (atPC (world l m saved sp) pos i (stringLocals p k len t) 150 outer
-              [.i32 (0 ||| 0),.i64 0,.i64 (len.setWidth 64 * 6),.i32 pos]) := by
-          refine quiet _ _ _ _ ?_; refine fun f log => ?_
-          cases arr with
-          | inl h => cases h; refine rfl
-          | inr more => cases more with
-            | inl h => cases h; refine rfl
-            | inr h => cases h; refine rfl
-        simp only [show (0 ||| 0 : Word) = 0 from by decide +kernel] at sel
-        refine chain sel ?_
-        refine quiet _ 15 _ _ ?_; refine fun f log => ?_; refine rfl
+      | inl arr => cases arr with
+        | inl h => cases h; decide +kernel
+        | inr more => cases more with
+          | inl h => cases h; decide +kernel
+          | inr h => cases h; decide +kernel
       | inr lit =>
         have ⟨key,h⟩ := lit
         cases h
-        refine quiet _ _ _ _ ?_; refine fun f log => ?_
-        refine Next.reserve rest Resume.prep Resume.beginFn Resume.address unused (world l m saved sp)
-          pos (cap l) (.i32 i) (.i32 p) (.i32 t.2.2.2.1) (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2) len key f log sp
-    have plan := (ensurePlan rest unused (world l m saved sp)
+        cases key with
+        | mk x y => cases x <;> cases y <;> decide +kernel
+    simp only [no] at sel
+    have start : Clean nestedCode 28 (atPC (world l m saved sp) pos i (stringLocals p k len t) 137)
+        (checking (world l m saved sp) ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p k len t),outer,0,1⟩
+          pos 11 0 [.i32 (testCap pos (cap l))] []) := by
+      refine cleanChain sel (cleanQuiet _ 15 _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
+      refine fun _ _ => ?_; refine rfl
+    have plan := (ensureRoute rest unused (world l m saved sp)
       ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p k len t),outer,0,1⟩ pos (cap l) sp 104 dom.2.1 cache fit).1
     have goal : pos.toNat+(104 : Wide).toNat+16 = pos.toNat+120 := rfl
     simp only [goal,eq] at plan
-    refine ⟨_,chain start plan⟩
+    refine ⟨_,cleanChain start plan⟩
 
 def BoxNode (a : Row) (j : Nat) := Container (Flight.tagOf a j) ∧ Flight.fieldA a j < 2^32
 def ValueNode (a : Row) (j : Nat) := Flight.tagOf a j = 3 ∨ BoxNode a j ∨ Member a j
@@ -538,20 +537,17 @@ def Entry (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : 
     Arena v a mx ∧ base v = base l ∧ Buffer v a o q (pre ++ comma (isKey a i.toNat) st) (marked (isKey a i.toNat) st) ∧
     q.toNat+need (byte (Flight.tagOf a i.toNat)) (field o i)+119 ≤ v.1*65536
 
-theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
-    (pre : Row) (st : Frames) (ok : Arena l a mx) (buf : Buffer l a m pos pre st)
-    (more : i.toNat < Flight.nodeCount a) (node : WalkNode a i.toNat) (keys : KeyWidths a mx)
-    (here : pos.toNat+1 ≤ l.1*65536) (fit : pos.toNat+6*mx+120 ≤ 2^32) :
-    Entry l a mx m saved pos i t pre st :=
+theorem reserveFacts (l : Layout) (a : Row) (mx : Nat) (m : Mem) (i : Word)
+    (ok : Arena l a mx) (data : DataAt m a) (more : i.toNat < Flight.nodeCount a)
+    (node : WalkNode a i.toNat) (keys : KeyWidths a mx) :
+    let k := byte (Flight.tagOf a i.toNat)
+    ((k = 4 ∨ k = 8) ∨ (k = 3 ∨ k = 5 ∨ k = 6) ∨ ∃ key : Key, k = (pick key).1) ∧
+        decide (k = 8) = isKey a i.toNat ∧ need k (field m i) ≤ 6*mx :=
   let k := byte (Flight.tagOf a i.toNat)
-  let g := pos.toNat+need k (field m i)+120
-  let v := resizeTo l g
-  let w := atIndex l a i.toNat
   by
-    have ⟨dom,count,size,gap,width⟩ := ok
-    have ⟨ptrEnd,_,kind,len⟩ := nodeFacts l a mx m i ok buf.1 more
-    have low := buf.2.1.1
-    have tags : ((k = 4 ∨ k = 8) ∨ (k = 3 ∨ k = 5 ∨ k = 6) ∨ ∃ key : Key, k = (pick key).1) ∧
+    have width := ok.2.2.2.2
+    have len := (nodeFacts l a mx m i ok data more).2.2.2
+    have facts : ((k = 4 ∨ k = 8) ∨ (k = 3 ∨ k = 5 ∨ k = 6) ∨ ∃ key : Key, k = (pick key).1) ∧
         decide (k = 8) = isKey a i.toNat ∧ need k (field m i) ≤ 6*mx := by
       cases node with
       | inl key =>
@@ -593,8 +589,23 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
                 | mk x y => cases x <;> cases y <;> decide +kernel
               refine ⟨Or.inr (Or.inr ⟨key,e⟩),decide_eq_false (by refine fun h => ?_; refine no (Or.inr h)),?_⟩
               simp only [need,ite_eq_right no]; refine Nat.zero_le _
+    refine facts
 
-    have fits : g ≤ 2^32 := by simp only [g]; have h := tags.2.2; omega
+theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Word) (t : Tail)
+    (pre : Row) (st : Frames) (ok : Arena l a mx) (buf : Buffer l a m pos pre st)
+    (more : i.toNat < Flight.nodeCount a) (node : WalkNode a i.toNat) (keys : KeyWidths a mx)
+    (here : pos.toNat+1 ≤ l.1*65536) (fit : pos.toNat+6*mx+120 ≤ 2^32) :
+    Entry l a mx m saved pos i t pre st :=
+  let k := byte (Flight.tagOf a i.toNat)
+  let g := pos.toNat+need k (field m i)+120
+  let v := resizeTo l g
+  let w := atIndex l a i.toNat
+  by
+    have ⟨dom,count,size,gap,width⟩ := ok
+    have ⟨ptrEnd,_,kind,len⟩ := nodeFacts l a mx m i ok buf.1 more
+    have low := buf.2.1.1
+    have tags := reserveFacts l a mx m i ok buf.1 more node keys
+    have fits : g ≤ 2^32 := by simp only [g,k]; have h := tags.2.2; omega
     have ⟨post,space,_⟩ := resizeBounds l g dom fits
     have good : Arena v a mx := ⟨post,ok.2⟩
     have load := Flat.fetch rest unused w m saved pos i t (level st) k
@@ -605,7 +616,7 @@ theorem enterNode (l : Layout) (a : Row) (mx : Nat) (m : Mem) (saved pos i : Wor
       (field m i) t pre st post gap buf (by omega : pos.toNat+2 ≤ v.1*65536) (isKey a i.toNat) tags.2.1
     have same : field o i = field m i := by
       simp only [field,(nodeFacts v a mx o i good after.1 more).2.2.2,len]
-    have joined := chain (chain load plan) path
+    have joined := chain (chain load plan.1) path
     refine ⟨v,steps+(planCost+20),log,o,q,u,?_,good,rfl,after,?_⟩
     · simp only [same]; refine joined
     · simp only [same]; refine (by omega : q.toNat+need k (field m i)+119 ≤ v.1*65536)
