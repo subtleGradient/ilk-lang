@@ -1009,18 +1009,49 @@ def arithmetic_control(original):
                     "node": runs, "rejected": "Decimal.roundBit"}
 
 
+def tie_control(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i64.and (local.get $s) (i64.const 1))"
+    if source.count(old) != 1:
+        raise ValueError("expected one midpoint parity test")
+    mutant = wat(source.replace(old, old.replace("const 1", "const 0")))
+    off, = (i for i, (a, b) in enumerate(zip(original, mutant, strict=True)) if a != b)
+    start, body = number_bodies(original)["num"]
+    if not start <= off < start + len(body) or (original[off], mutant[off]) != (1, 0):
+        raise ValueError("expected parity mask 1 -> 0 in num")
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const {prepare, number, memory, out} = new WebAssembly.Instance(m).exports;
+      prepare(32);
+      const bits = new DataView(new ArrayBuffer(8));
+      console.log(JSON.stringify([0.25, 0.5, 0.75, -0.75].map(x => {
+        bits.setFloat64(0, Math.sign(x)*(2**50+Math.abs(x)));
+        const n = number(bits.getBigInt64(0));
+        return Buffer.from(memory.buffer,out(),n).toString();
+      })));
+    """
+    runs = [json.loads(subprocess.check_output(["node", "-e", probe], input=m)) for m in (original, mutant)]
+    prefix = "1125899906842624."
+    expected = [[prefix+"2", prefix+"5", prefix+x, "-"+prefix+x] for x in ("8", "7")]
+    if runs != expected:
+        raise ValueError(f"unexpected nearest-even traces: {runs}")
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "num midpoint parity mask 1 -> 0",
+                    "node": runs, "rejected": "Decimal.tieMask"}
+
+
 def number_controls(module, subset):
     mutant, control = number_control(module)
     split, split_mutant = split_control(module)
     arithmetic, sticky = arithmetic_control(module)
-    for data in (mutant, split, arithmetic):
+    parity, tie = tie_control(module)
+    for data, target, stop in ((mutant, control, "theorem conversion "),
+                               (split, split_mutant, "theorem splitEight "),
+                               (arithmetic, sticky, "theorem ropRun "),
+                               (parity, tie, "def scene ")):
         src = num_source(data)
-        if data == mutant:
-            src = src[:src.index("theorem conversion ")] + "end Decimal\n"
-        elif data == split:
-            src = src[:src.index("theorem splitEight ")] + "end Decimal\n"
-        else:
-            src = src[:src.index("theorem ropRun ")] + "end Decimal\n"
+        if data == parity:
+            src = src[:src.index("theorem negZero ")] + "end Decimal\n" + (HERE / "Select.lean").read_text()
+        src = src[:src.index(stop)] + "end Decimal\n"
         names = ["Decimal." + name for name in re.findall(r"^theorem (\w+)", src.split("namespace Decimal\n", 1)[1], re.M)]
         findings = subset_gate.check_source(src, "pkg", subset)
         if findings:
@@ -1030,14 +1061,13 @@ def number_controls(module, subset):
             path.write_text(src + "\n" + subset_gate.audit_text(names))
             p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        target = control if data == mutant else split_mutant if data == split else sticky
         name = target["rejected"].split(".")[1]
         marker = ":= rfl" if data == mutant else "refine rfl"
         line = src[:src.index(marker, src.index(f"theorem {name} "))].count("\n") + 1
         if p.returncode != 1 or not re.search(
                 rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
             raise RuntimeError(f"expected Decimal.{name} rejection: " + p.stdout[:1500])
-    return control, split_mutant, sticky
+    return control, split_mutant, sticky, tie
 
 
 def inputs(module):
@@ -1047,7 +1077,8 @@ def inputs(module):
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
              HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean", HERE / "Number.lean",
              HERE / "Steps.lean", HERE / "Product.lean", HERE / "Digits.lean", HERE / "NumberNode.lean",
-             HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean",
+             HERE / "Scale.lean", HERE / "Bounds.lean", HERE / "Grid.lean", HERE / "Select.lean",
+             HERE / "WindowLaw.lean", HERE / "Decision.lean", HERE / "Shortest.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -1085,7 +1116,7 @@ def main():
     if findings:
         raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
-    number_mutant, split_mutant, sticky = number_controls(module, subset)
+    number_mutant, split_mutant, sticky, tie = number_controls(module, subset)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
@@ -1132,7 +1163,8 @@ def main():
                     if data == module:
                         # Exhaust the exponent domain once, on the checked table.
                         numbers += "\n".join((HERE / name).read_text() for name in
-                                             ("Scale.lean", "Bounds.lean", "Grid.lean"))
+                                             ("Scale.lean", "Bounds.lean", "Grid.lean", "Select.lean",
+                                              "WindowLaw.lean", "Decision.lean", "Shortest.lean"))
                     src += quote_base + numbers + quoting
                     audited += ["Decimal." + name for name in re.findall(r"^theorem (\w+)", numbers, re.M)]
                     audited += quote_names
@@ -1231,6 +1263,8 @@ def main():
                          "utoa below 10^17; unsigned high product, rop for 63-bit limbs and even inputs; "
                          "Schubfach unpack, scaling and all three products through PC 217 with initialized powers, "
                          "floor and rounding interval at k for 0 < m < 2^53 and -1074 <= e <= 971; "
+                         "PC 217 to 322 including tens, units and nearest-even, normalized coefficient equals draft "
+                         "Flight.shortest for the same domain, PC 67 through 322 on finite nonzero gate misses; "
                          "Schubfach final output witnesses only; "
                          "no general finite-double or encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
@@ -1240,6 +1274,7 @@ def main():
                 "number_mutant": number_mutant,
                 "split_mutant": split_mutant,
                 "arithmetic_mutant": sticky,
+                "tie_mutant": tie,
                 "number_stream": numeric_stream,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,
@@ -1260,7 +1295,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, utoa divisor, rop sticky bit, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, utoa divisor, rop sticky bit, tie parity, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":
