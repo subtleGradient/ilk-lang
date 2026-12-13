@@ -35,4 +35,16 @@
 
 ## 4. Results
 
-*(appended after the run)*
+Run on cake (`nice -n 15`, lane `amt-noise`, 23 s, 200 replicates per cell, 60 000 scored units per cell). Receipt: [shatter/receipts/noisebench.json](shatter/receipts/noisebench.json), design hash as above, harness tests 11/11 (`noisebench.py test`).
+
+| Panel | World with no signal → false `useful` | Planted signal → `useful` (median gain over climatology, 5–95 %) | Undefined world → `inapplicable` | Random forecaster → false `useful` | Label-peek caught |
+|---|---|---|---|---|---|
+| A | 0.5 % (1/200); gain −0.016 | 100 %; +0.81 (0.73–0.88) | 100 % | 0 % | yes |
+| B | 0 %; gain −0.017 | 97 % (194/200); +0.28 (0.15–0.41) | 100 % | 0 % | yes |
+| C | 0 %; gain −0.030; coverage 56 % | 100 %; +0.55 (0.43–0.69); coverage 89 % | 100 % | 0 % | yes |
+
+All five frozen acceptance rows pass for all three panels. Misses, false alarms and abstentions are in the receipt; for example in B's planted world a 0.5-threshold rule misses 8 563 of 17 998 replacements (48 %) although the Brier gain is clearly positive, because a flipped tag reveals only half of the replacements by construction. That is the intended lesson: *useful* is not *complete*.
+
+**What this does and does not establish.** It shows the **instrument** separates chance, a useful predictor and an inapplicable panel, counts misses and non-events, abstains openly and catches a forecaster that reads the answer. It says nothing about the medium. The planted worlds are easy (power is 100 % in A and C, so the dry run does not locate the detection limit); the chance worlds match marginals by construction; the real panels will have unknown dependence between units. Before a real panel is scored: freeze its own observable and units, replace the toy normal-approximation bound with a unit-clustered bootstrap if units share runs, re-run this dry run with the real noise levels and a signal near the smallest effect worth reporting, and draw fresh seeds from the protected range only once.
+
+**Proposed panel wording** (for the parent to place in [SOLUTION.md](SOLUTION.md) §1; N0 strips unchanged): *“N0 remains a synthetic illustration. The comparison that will replace it is [defined and dry-run on synthetic worlds](SHATTER-NOISE.md): per panel a prediction unit, observable, conditioning, two simpler competitors, Brier gain with a 95 % bound over independent seeds, open abstention and miss counts. The dry run separates chance, a useful predictor and an inapplicable panel and catches a forecaster that reads the answer; it is not evidence about matter.”*
