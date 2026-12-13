@@ -538,7 +538,7 @@ theorem classify (s : State) (src len : Word) (a : Row) (valid : Flight.wtf8Ok a
 
 -- Both passes carry the number of text nodes already visited in global 6.
 def textWorld (l : Layout) (mem : Mem) (saved pass id sp : Word) : State :=
-  ⟨[],[],[.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
+  ⟨[],[],[.i32 (arenaSize l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
     .i32 saved,.i32 pass,.i32 id,.i32 sp,.i32 (base l),.i32 (cap l),.i32 (chunk l)],mem,l.1⟩
 
 theorem selectString (l : Layout) (mem : Mem) (saved id pos i p len : Word) (t : Tail) :
@@ -606,8 +606,8 @@ theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
   let caller := atPC s pos i after 261 labels
   let args := [Val.i32 (boolI32 (irel .ne len 0)),.i32 len,.i32 src,.i32 pos]
   by
-    have ⟨_,check⟩ := classifyValue l mem saved 0 0 pos i p len t bs valid input size node small room max
-    have test := chain (selectString l mem saved 0 pos i p len t) check
+    have ⟨_,check⟩ := classifyValue l mem saved (modelId l) 0 pos i p len t bs valid input size node small room max
+    have test := chain (selectString l mem saved (modelId l) pos i p len t) check
     simp only [textBinding,inlineRow] at test
     have d : Steps M 8 (result caller false)
         (atPC s pos i after 290 branch (.i32 src :: args)) := by
@@ -630,7 +630,7 @@ theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
 
 def layoutAfter (l : Layout) (goal : Nat) : Layout :=
   if goal ≤ (cap l).toNat then l else
-  (nextPages l goal,total l,base l,cached (nextPages l goal),chunk l)
+  (nextPages l goal,total l,base l,cached (nextPages l goal),chunk l,arenaSize l,modelId l)
 
 theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
     (bs : Row) (valid : Flight.wtf8Ok bs = true) (input : holds mem (source l mem p).toNat bs)

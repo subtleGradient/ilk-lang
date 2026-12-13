@@ -298,7 +298,7 @@ theorem dispatch (m : Module) (d : Func) (l : Layout) (mem : Mem) (pos r : Word)
     refine result
 
 def passZero (l : Layout) (mem : Mem) : State :=
-  ⟨[],[],[.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
+  ⟨[],[],[.i32 (arenaSize l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
     .i32 0,.i32 0,.i32 0,.i32 0,.i32 (base l),.i32 (cap l),.i32 (chunk l)],mem,l.1⟩
 
 def scanAt (l : Layout) (mem : Mem) (i p : Word) (pc : Nat) (st : List Val := [])
@@ -389,7 +389,7 @@ def rowMem (l : Layout) (mem : Mem) := writeBytes mem (base l).toNat 2 14896
 def afterPrefix (l : Layout) (mem : Mem) (p : Word) :=
   again l (rowMem l mem) 0 0 (base l+2) 0 (p,0,0,0,0,0)
 
-theorem prefixStore (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
+theorem prefixStore (m : Module) (d : Func) (l : Layout) (reset : modelId l = 0) (mem : Mem) (p : Word)
     (domain : Domain l) (room : (base l).toNat+18 ≤ (cap l).toNat) :
     Steps (Resume.code m d) 36 (scanned l mem p) (afterPrefix l mem p) [⟨(base l).toNat,2⟩] := by
   have a : Steps (Resume.code m d) 14 (scanned l mem p)
@@ -423,6 +423,7 @@ theorem prefixStore (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
   have e : Steps (Resume.code m d) 17 (scanAt l (rowMem l mem) (total l) p 100 [] [⟨111,0,0⟩])
       (afterPrefix l mem p) := by
     refine quiet _ _ _ _ ?_
+    simp only [afterPrefix,again,world,reset]
     refine fun f log => ?_
     refine rfl
   refine chain (chain b (single (Eq.trans c (ite_eq_left ok)))) e
@@ -498,7 +499,7 @@ theorem allTags (mem : Mem) (a : Row) (upload : holds mem 65536 a) (l : Layout)
   · simp only [inc]
     refine rest
 
-theorem passOne (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
+theorem passOne (m : Module) (d : Func) (l : Layout) (reset : modelId l = 0) (mem : Mem) (p : Word)
     (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
     (count : 1 + ks.length = (total l).toNat)
     (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ 2^32)
@@ -548,10 +549,10 @@ theorem passOne (m : Module) (d : Func) (l : Layout) (mem : Mem) (p : Word)
   have src := allTags _ a uploaded l domain full ks 1 count tags
   have h := dispatch m d l _ _ _ a ks ok domain r count pre (by omega) (by omega) src table
   simp only [Resume.binding] at h
-  refine precede (prefixStore m d l mem p domain (by omega))
+  refine precede (prefixStore m d l reset mem p domain (by omega))
     (precede (rootStep m d l _ _ p _ domain (by omega) (by omega) rootTag rootSize) h)
 
-theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
+theorem nextTrace (m : Module) (d : Func) (l : Layout) (reset : modelId l = 0) (mem : Mem)
     (a : Row) (ks : List Key) (ok : Canonical a ks) (domain : Domain l)
     (count : 1 + ks.length = (total l).toNat)
     (room : (base l).toNat + 4 + 14 * ks.length + 120 ≤ 2^32)
@@ -570,7 +571,7 @@ theorem nextTrace (m : Module) (d : Func) (l : Layout) (mem : Mem)
     simp only [readTag mem a upload l domain full 0 (by omega),z,root]
     decide +kernel
   have firstStep := scanItem m d l mem 0 0 domain space (by omega) skip
-  have tail := precede firstStep (precede steps (passOne m d l mem p a ks ok domain count room here upload tableOk))
+  have tail := precede firstStep (precede steps (passOne m d l reset mem p a ks ok domain count room here upload tableOk))
   simp only [Resume.binding]
   refine earlier 9 ?_ (tail [])
   refine fun f => ?_
@@ -582,7 +583,7 @@ def initialPages (size : Word) := pageCount ((outputBase size).toNat + 65552)
 
 def layout (n : Nat) (arg : Word) : Layout :=
   let size := BitVec.ofNat 32 (16+16*(n+1))
-  (initialPages size,BitVec.ofNat 32 (n+1),outputBase size,cached (initialPages size),Resume.normalized arg)
+  (initialPages size,BitVec.ofNat 32 (n+1),outputBase size,cached (initialPages size),Resume.normalized arg,size,0)
 
 theorem align16 (y : Word) : (y &&& 0xfffffff0#32).toNat = y.toNat / 16 * 16 := by
   have mask : ∀ i : Fin 32, (0xfffffff0#32).getLsbD i.val = decide (4 ≤ i.val) := by decide +kernel
@@ -691,11 +692,11 @@ theorem headerLoad (m : Module) (d : Func) (mem : Mem) (size arg : Word)
 
 def declared (n : Word) : Wide := 16 + n.setWidth 64 * 16
 
-theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n : Word)
-    (len : size.toNat = 16+16*n.toNat) (positive : 0 < n.toNat) (small : n.toNat < 2^27)
+theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n heapLen : Word)
+    (len : size.toNat = 16+16*n.toNat+heapLen.toNat) (positive : 0 < n.toNat) (small : n.toNat < 2^27)
     (magic : BitVec.ofNat 32 (readBytes mem 65536 4) = 827608134)
     (nodes : BitVec.ofNat 32 (readBytes mem 65540 4) = n)
-    (heap : BitVec.ofNat 32 (readBytes mem 65544 4) = 0) :
+    (heap : BitVec.ofNat 32 (readBytes mem 65544 4) = heapLen) :
     Steps (Resume.code m d) 33 (starting mem size arg 0 0) (starting mem size arg 48 n) := by
   have a : Steps (Resume.code m d) 3 (starting mem size arg 0 0)
       (starting mem size arg 3 0 [.i32 (boolI32 (decide (size.toNat < 16)))]) := by
@@ -737,18 +738,17 @@ theorem startChecks (m : Module) (d : Func) (mem : Mem) (size arg n : Word)
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  have load := headerLoad m d mem size arg 38 n 65544 0 [.i64 (declared n)]
+  have load := headerLoad m d mem size arg 38 n 65544 heapLen [.i64 (declared n)]
     (.inr (.inr rfl)) (by decide +kernel) heap
-  have test : Steps (Resume.code m d) 5 (starting mem size arg 39 n [.i32 0,.i64 (declared n)])
-      (starting mem size arg 44 n [.i32 (boolI32 (decide (declared n + 0 ≠ size.setWidth 64)))]) := by
+  have test : Steps (Resume.code m d) 5 (starting mem size arg 39 n [.i32 heapLen,.i64 (declared n)])
+      (starting mem size arg 44 n [.i32 (boolI32 (decide (declared n + heapLen.setWidth 64 ≠ size.setWidth 64)))]) := by
     refine quiet _ _ _ _ ?_
     refine fun f log => ?_
     refine rfl
-  have fits : declared n + 0 = size.setWidth 64 := by
+  have fits : declared n + heapLen.setWidth 64 = size.setWidth 64 := by
     refine BitVec.eq_of_toNat_eq ?_
     have x : (16 : Wide).toNat = 16 := rfl
-    have zero : (0 : Wide).toNat = 0 := rfl
-    simp only [declared,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_setWidth,x,zero]
+    simp only [declared,BitVec.toNat_add,BitVec.toNat_mul,BitVec.toNat_setWidth,x]
     omega
   simp only [decide_eq_false (not_not_intro fits)] at test
   have last : Steps (Resume.code m d) 1 (starting mem size arg 44 n [.i32 0])
@@ -795,12 +795,7 @@ theorem startArray (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (k
     congrArg (BitVec.ofNat 32) (Eq.trans (readLe mem a upload 4 4 (by omega)) count)
   have z : BitVec.ofNat 32 (readBytes mem 65544 4) = 0 :=
     congrArg (BitVec.ofNat 32) (Eq.trans (readLe mem a upload 8 4 (by omega)) heap)
-  have h := startChecks m d mem _ arg _ fit (by omega) (by omega) x y z
-  have sizeEq : 16 + 16 * BitVec.ofNat 32 (ks.length+1) = BitVec.ofNat 32 a.length := by
-    refine BitVec.eq_of_toNat_eq ?_
-    have v : (16 : Word).toNat = 16 := rfl
-    simp only [BitVec.toNat_add,BitVec.toNat_mul,n,v,fit]
-    omega
+  have h := startChecks m d mem _ arg _ 0 fit (by omega) (by omega) x y z
   have heapEq : 65552 + 16 * BitVec.ofNat 32 (ks.length+1) = ptr (BitVec.ofNat 32 (ks.length+1)) := by
     refine BitVec.eq_of_toNat_eq ?_
     have v : (16 : Word).toNat = 16 := rfl
@@ -808,18 +803,21 @@ theorem startArray (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (k
     omega
   simp only [Resume.binding]
   refine Eq.trans (h 25 []) (Eq.trans (startReturn m d mem _ _ arg) ?_)
-  simp only [passZero,total,base,cap,chunk,layout,sizeEq,heapEq,len]
+  simp only [passZero,total,base,cap,chunk,arenaSize,layout,heapEq,len]
   refine rfl
 
 def writeArena (mem : Mem) (a : Row) : Mem := fun x =>
   if 65536 ≤ x ∧ x < 65536+a.length then (a.getD (x-65536) 0).toBitVec else mem x
 
+theorem arenaUpload (mem : Mem) (a : Row) : holds (writeArena mem a) 65536 a := by
+  refine fun j hj => ?_
+  have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
+  simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
+  refine rfl
+
 theorem uploaded (mem : Mem) (a : Row) (tableOk : holds mem 288 litTable) :
     holds (writeArena mem a) 65536 a ∧ holds (writeArena mem a) 288 litTable := by
-  refine ⟨fun j hj => ?_,fun j hj => ?_⟩
-  · have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
-    simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
-    refine rfl
+  refine ⟨arenaUpload mem a,fun j hj => ?_⟩
   · have len : litTable.length = 59 := rfl
     have outside : ¬ (65536 ≤ 288+j ∧ 288+j < 65536+a.length) := by omega
     simp only [writeArena,ite_eq_right outside]
@@ -842,6 +840,6 @@ theorem arrayStream (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (
     simp only [ok.2.1]
     refine baseNat ks.length arg small
   refine ⟨prepareArray m d mem _ (by omega) (by omega),startArray m d _ arg a ks ok small arena,
-    nextTrace m d _ _ a ks ok domain count room (by omega) arena table⟩
+    nextTrace m d (layout ks.length arg) rfl _ a ks ok domain count room (by omega) arena table⟩
 
 end Flat
