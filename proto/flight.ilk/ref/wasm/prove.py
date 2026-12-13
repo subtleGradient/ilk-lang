@@ -309,18 +309,22 @@ def string_cases(original):
     # Values, not keys. Count JS units independently of the encoded byte length.
     cases = [("A", n) for n in (0, 15, 16, 17, 1023, 1024, 1025)]
     cases += [(c, n) for c in ("€", "😀") for n in (511, 512, 1023, 1024)]
-    cases += [("ed", n) for n in (15, 1023, 3068, 3069, 11000)]
+    cases += [("ed", n) for n in (1023, 3068, 3069, 11000)]
     cases += [('$"\\\n\x1f', 3), ("3072-edge", 2), ("3072-edge", 3), ("3072-edge", 4)]
     cases += [("\x00", 1023), ("ascii-cycle", 1023), ("ascii-cycle", 1024)]
+    cases += [(c, n) for c in ("¢", "€", "😀", "\ud7ff", "ed", "low")
+              for n in range(16 - (3 if c in ("ed", "low") else len(c.encode())) + 1, 16)]
     probe = r"""
       const m = new WebAssembly.Module(require('fs').readFileSync(0));
       const results = [];
       for (const [c, n] of JSON.parse(process.argv[1])) {
-        const lone = c === 'ed';
-        const str = lone ? 'A'.repeat(n) + '\ud800' :
+        const lone = c === 'ed' || c === 'low';
+        const split = ['¢', '€', '😀', '\ud7ff'].includes(c) && n < 16;
+        const str = lone ? 'A'.repeat(n) + (c === 'low' ? '\udfff' : '\ud800') :
+                    split ? 'A'.repeat(n) + c + '"' :
                     c === 'ascii-cycle' ? Array.from({length:n},(_,i)=>String.fromCharCode(i%128)).join('') :
                     c === '3072-edge' ? '€'.repeat(1023) + 'a'.repeat(n) : c.repeat(n);
-        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from([237,160,128])])
+        const bytes = lone ? Buffer.concat([Buffer.alloc(n,65),Buffer.from(c === 'low' ? [237,191,191] : [237,160,128])])
                            : Buffer.from(str);
         const text = !lone && str.length >= 1024;
         const expected = text ? `1:T${bytes.length.toString(16)},${str}0:"$1"\n`
@@ -383,6 +387,8 @@ def quote_controls(original, quoting, subset):
         ("lastLane", "(i32.ctz (local.get $m))", "ctz", "clz",
          "check (List.replicate 15 65 ++ [34]) false [(0,2),(1,16),(17,1)] 160 "
          "([34] ++ List.replicate 15 65 ++ [34,34])"),
+        ("surrogate", "(i32.ge_u (i32.load8_u offset=1 (local.get $src)) (i32.const 0xa0))",
+         "0xa0", "0xa1", "check [237,160,128] false [(0,2),(1,1),(2,2),(4,1)] 140 [34,237,160,128,34]"),
     ]
     results = []
     for name, old, a, b, observation in cases:
@@ -460,7 +466,8 @@ def wrong_count(original):
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
-             HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Loop.lean", PKG / "laws/_flight.ilk.lean",
+             HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
+             PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
             **{str(f.relative_to(ILK.parent)): labels.sha(f.read_bytes()) for f in files}}
@@ -501,7 +508,7 @@ def main():
     flat = (HERE / "Flat.lean").read_text() + "\n" + (HERE / "Array.lean").read_text()
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
-                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Loop.lean"))
+                         ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
     for data in (module, mutant, wrong, cursor, count):
@@ -568,10 +575,10 @@ def main():
                "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
-                          "depth-zero ASCII from fetched string through return to next for len < 1024; "
-                          "internal ASCII quote through return, "
+                           "depth-zero valid WTF-8 from fetched string through return to next for len < 1024; "
+                           "internal valid WTF-8 quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
-                          "and confined stores; finite WTF-8 and string/key stream witnesses; "
+                           "and confined stores; finite exported string/key stream witnesses; "
                          "no general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
                            for name, (start, code) in callers(module).items()},
@@ -590,7 +597,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold and ctz mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz and surrogate mutants.")
 
 
 if __name__ == "__main__":

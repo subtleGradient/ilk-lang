@@ -7,13 +7,15 @@ def tables (mem : Mem) := holds mem 256 quoteTable
 def current (t : Tail) (c e : Word) : Tail := (t.1,t.2.1,c,e,t.2.2.2.2)
 def direct (c e : Word) := boolI32 (decide (e = 0)) &&& boolI32 (irel .ne c 237)
 
-theorem fetchByte (s : State) (dst src stop : Word) (t : Tail) (v : Vec) (c : Nat)
+def selected (c : Nat) : Word := if c < 128 then codeAt c else 0
+
+theorem fetchAny (s : State) (dst src stop : Word) (t : Tail) (v : Vec) (c : Nat)
     (more : src.toNat < stop.toNat) (input : stop.toNat ≤ s.pages*65536)
-    (size : 512 ≤ s.pages*65536) (table : tables s.mem)
-    (value : (s.mem src.toNat).toNat = c) (ascii : c < 128) :
+    (size : 640 ≤ s.pages*65536) (table : tables s.mem)
+    (value : (s.mem src.toNat).toNat = c) (limit : c < 256) :
     Steps encoder 21 (loopState s dst src stop t v 69)
-      (loopState s dst src stop (current t (byte c) (codeAt c)) v 90 loopLabels
-        [.i32 (direct (byte c) (codeAt c))]) := by
+      (loopState s dst src stop (current t (byte c) (selected c)) v 90 loopLabels
+        [.i32 (direct (byte c) (selected c))]) := by
   have a : Steps scan 3 (loopState s dst src stop t v 69)
       (loopState s dst src stop t v 72 loopLabels [.i32 (boolI32 (decide (src.toNat ≥ stop.toNat)))]) := by
     refine quiet _ _ _ _ ?_
@@ -44,30 +46,52 @@ theorem fetchByte (s : State) (dst src stop : Word) (t : Tail) (v : Vec) (c : Na
           [.i32 (byte (readBytes s.mem ((byte c).toNat+384) 1))]) []
       else .trap "out of bounds load" := rfl
   have small : (byte c).toNat = c := Nat.mod_eq_of_lt (by omega : c < 2^32)
-  have fit : inBounds s (c+384) 1 = true := decide_eq_true (by omega : c+384+1 ≤ s.pages*65536)
-  have tab : byte (readBytes s.mem (c+384) 1) = codeAt c := by
-    have len : quoteTable.length = 256 := by decide +kernel
-    have addr : c+384 = 256+(128+c) := by omega
-    simp only [addr,readBytes,Nat.mul_zero,Nat.add_zero,table (128+c) (by omega),codeAt]
-  simp only [small,ite_eq_left fit,tab] at f
-  have g : Steps scan 4
-      (loopState s dst src stop (current t (byte c) t.2.2.2.1) v 78 loopLabels [.i32 (codeAt c)])
+  have fit : inBounds s (c+384) 1 = true :=
+    decide_eq_true (Nat.le_trans (Nat.add_lt_add_right limit 384) size)
+  simp only [small,ite_eq_left fit] at f
+  have g : ∀ u, Steps scan 4
+      (loopState s dst src stop (current t (byte c) t.2.2.2.1) v 78 loopLabels [.i32 u])
       (loopState s dst src stop (current t (byte c) t.2.2.2.1) v 82 loopLabels
-        [.i32 (boolI32 (decide ((byte c).toNat < 128))),.i32 0,.i32 (codeAt c)]) := by
+        [.i32 (boolI32 (decide ((byte c).toNat < 128))),.i32 0,.i32 u]) := by
+    refine fun u => ?_
     refine quiet _ _ _ _ ?_
     refine fun fuel log => ?_
     refine rfl
-  simp only [small,decide_eq_true ascii] at g
+  simp only [small] at g
   have h : Steps scan 8
       (loopState s dst src stop (current t (byte c) t.2.2.2.1) v 82 loopLabels
-        [.i32 1,.i32 0,.i32 (codeAt c)])
+        [.i32 (boolI32 (decide (c < 128))),.i32 0,.i32 (byte (readBytes s.mem (c+384) 1))])
+      (loopState s dst src stop (current t (byte c) (selected c)) v 90 loopLabels
+        [.i32 (direct (byte c) (selected c))]) := by
+    cases Decidable.em (c < 128) with
+    | inl ascii =>
+      have tab : byte (readBytes s.mem (c+384) 1) = codeAt c := by
+        have len : quoteTable.length = 256 := by decide +kernel
+        have addr : c+384 = 256+(128+c) := by omega
+        simp only [addr,readBytes,Nat.mul_zero,Nat.add_zero,table (128+c) (by omega),codeAt]
+      simp only [tab,decide_eq_true ascii,selected,ite_eq_left ascii]
+      refine quiet _ _ _ _ ?_
+      refine fun fuel log => ?_
+      refine rfl
+    | inr high =>
+      simp only [decide_eq_false high,selected,ite_eq_right high]
+      refine quiet _ _ _ _ ?_
+      refine fun fuel log => ?_
+      refine rfl
+  simp only [scanBinding]
+  refine chain (chain (chain a b) (single d)) (chain (chain e (single f)) (chain (g _) h))
+
+theorem fetchByte (s : State) (dst src stop : Word) (t : Tail) (v : Vec) (c : Nat)
+    (more : src.toNat < stop.toNat) (input : stop.toNat ≤ s.pages*65536)
+    (size : 512 ≤ s.pages*65536) (table : tables s.mem)
+    (value : (s.mem src.toNat).toNat = c) (ascii : c < 128) :
+    Steps encoder 21 (loopState s dst src stop t v 69)
       (loopState s dst src stop (current t (byte c) (codeAt c)) v 90 loopLabels
         [.i32 (direct (byte c) (codeAt c))]) := by
-    refine quiet _ _ _ _ ?_
-    refine fun fuel log => ?_
-    refine rfl
-  simp only [scanBinding]
-  refine chain (chain (chain a b) (single d)) (chain (chain e (single f)) (chain g h))
+  have enough : 640 ≤ s.pages*65536 := by omega
+  have a := fetchAny s dst src stop t v c more input enough table value (by omega)
+  simp only [selected,ite_eq_left ascii] at a
+  refine a
 
 def put (s : State) (dst : Word) (width data : Nat) :=
   { s with mem := writeBytes s.mem dst.toNat width data }
