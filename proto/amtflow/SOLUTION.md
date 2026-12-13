@@ -745,6 +745,11 @@ inside a strictly sublight cone.
 argument. [Expanding interior](AMT-CONE-INTERIOR.md) extends
 the decay to **all** energy inside that cone by a weighted
 spacetime estimate without an assumed outer support limit.
+[Interior review](AMT-CONE-INTERIOR-REVIEW.md) confirms
+the weighted estimate and the all-time trace limit.
+[Relative shells](AMT-CONE-SHELL.md) also control the far
+exterior through a later energy trace: all initial energy
+asymptotically lies at radius/time one under those hypotheses.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
