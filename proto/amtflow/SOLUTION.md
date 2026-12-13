@@ -476,6 +476,9 @@ weak global regularity bounds. Energy may still escape as radiation.
 removes uniform bounds on the original shape and its gradients
 for this decay result. Strong energy scattering also needs control
 of the high-frequency tail.
+[The creep review](AMT-DIRECTION-CREEP-DECAY-REVIEW.md) also
+obtains uniform decay of K without uniform continuity of the
+reference coefficients.
 [Scattering review](AMT-DIRECTION-SCATTER-REVIEW.md) confirms
 the negative-norm result. In the separate gapped comparison,
 [a rotating sheet](AMT-ROTATION-SLAB.md) traps a below-gap
@@ -521,6 +524,10 @@ angular momentum uses a different weight.
 the negative direction. [Remote material variations](AMT-ROTATION-COMPENSATE.md)
 can also fix the six physical momenta and spatial angular momenta
 at arbitrarily small quadratic cost. This is not a growth theorem.
+[Physical charge review](AMT-ROTATION-COMPENSATE-REVIEW.md)
+confirms the compensation. [The energy bound](AMT-ROTATION-ENERGY.md)
+requires total energy to diverge if the peak of a nonzero
+three-dimensional periodic return tends to zero at fixed law.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
