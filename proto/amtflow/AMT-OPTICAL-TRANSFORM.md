@@ -119,11 +119,16 @@ leading weak-field comparison.
 on the initial slice, now with small smooth compact solenoidal d
 of nonzero curl. Then `R=0`, `Q_t=Q_tt=d_t=0` everywhere at
 release. For either paired identification the initial slip is d
-and its first two time derivatives equal those of d: for e this
-follows from `π_t=π_tt=0` since `R_t=0` (the magnetic source is
-quadratic in B). Thus twice differentiating
-`1−q=(|slip|²+|r|²)/α³` forces `|r_t|²=0` everywhere, while
-induction requires `C r_t=C d≠0` somewhere. This test needs
+and its first derivative equals that of d. For E the second
+derivative also agrees, so twice differentiating the ledger
+forces `|r_t|²=0` everywhere while induction requires
+`C r_t=C d≠0` somewhere. For e, [independent review](AMT-OPTICAL-TRANSFORM-REVIEW.md#compact-release-the-third-derivative-of-π-matters)
+corrects the earlier equality at `707341b`: `π_t=π_tt=0` but
+`π_ttt=−2|C d|²` from the magnetic source. Hence
+`e_tt=d_tt+4d |C d|²/α³`. Now the ledger would require
+`|r_t|²=−4|d|² |C d|²/α³`, impossible wherever both are nonzero.
+Such a point exists since d cannot vanish throughout an open
+set of nonzero curl. This test needs
 only the spatial lift and no prescribed exact part of its rate.
 
 **All AT19 impedances, AT20 lift.** On the traveling control
