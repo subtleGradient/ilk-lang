@@ -803,6 +803,11 @@ divergence fails despite a passing pointwise budget.
 both results. [Parcel balance](AMT-CONE-PARCEL.md)
 tests the source required for charged drift when
 the projected slip divergence does vanish.
+[Parcel review](AMT-CONE-PARCEL-REVIEW.md) verifies
+the sink requirement. [Solenoidal front](AMT-CONE-SOLENOIDAL.md)
+gives a local exact family with projected slip and
+a singular independent axis, of arbitrarily high
+finite matching order but without rotation.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

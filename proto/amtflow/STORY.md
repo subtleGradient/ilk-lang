@@ -616,6 +616,18 @@ establish that a compact pulse exists. The next
 question is what motion the boundary of such a pulse
 would actually require.
 
+## An actual edge is not yet a law · 2026-12-13
+
+The [smooth front](AMT-CONE-NULL-BIRTH.md) and
+[solenoidal family](AMT-CONE-SOLENOIDAL.md) change
+the question. With an independent, singular material
+axis the flat tensor balances really can describe
+a local lightlike edge. The second construction
+even passes the projected slip test. Both are
+deliberate planar reverse tests with external data.
+The next decision turns on whether perturbations
+*inside* load also respect the physical cone.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

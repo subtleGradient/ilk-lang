@@ -1557,6 +1557,11 @@ verifies the smooth control and slip failure.
 [AT279](../proto/amtflow/AMT-CONE-PARCEL.md) tests
 parcel loss. Try an independent-axis planar front
 obeying the projected slip condition exactly.
+
+[AT279 review](../proto/amtflow/AMT-CONE-PARCEL-REVIEW.md)
+confirms the source requirement. [AT280](../proto/amtflow/AMT-CONE-SOLENOIDAL.md)
+tests a local exact front. Check actual signal
+speeds within load, including the rotational wedge.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
