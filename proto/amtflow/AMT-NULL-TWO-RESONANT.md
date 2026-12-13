@@ -99,7 +99,7 @@ The expansions use the exact zero-displacement
 inverse and `q²=1−E⁴/4`. Let `w(0,x)=ε f(x)`
 with a smooth nonnegative bump and `A_f=max f f′>0`.
 Then the [AT232 characteristic map](AMT-NULL-TWO-STEEP.md#3-observable-breakdown)
-solves the original equations through the first
+solves the original equations strictly before the first
 crossing, with
 
     |1/T_break − 24 c h⁴ A_f ε²|

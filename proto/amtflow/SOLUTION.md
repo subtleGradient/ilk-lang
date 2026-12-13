@@ -1161,6 +1161,9 @@ unequal clock rates, with no continuation past crossing.
 confirms the unequal-rate failure and its timescale.
 [Coincident-rate test](AMT-NULL-TWO-RESONANT.md) resolves
 the repeated outgoing speed using a differential branch.
+[Resonant review](AMT-NULL-TWO-RESONANT-REVIEW.md)
+confirms breakdown at equal rates. [Local shock test](AMT-NULL-TWO-JUMP.md)
+prices the energy and momentum defect of a nearby jump.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

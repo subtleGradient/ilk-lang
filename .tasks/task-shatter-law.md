@@ -1312,6 +1312,12 @@ eigenvalue at the actual uniform exterior.
 confirms escape. [AT233](../proto/amtflow/AMT-NULL-TWO-RESONANT.md)
 tests the repeated branch. Check conservative shock
 continuation without assuming the jump stays on that curve.
+
+[AT233 review](../proto/amtflow/AMT-NULL-TWO-RESONANT-REVIEW.md)
+confirms the resonant crossing. [AT234](../proto/amtflow/AMT-NULL-TWO-JUMP.md)
+tests conservative jumps. Change the mechanical action
+by the exact longitudinal stationary work and test
+arbitrarily weak nonzero flux as a control.
 [AT232 review](../proto/amtflow/AMT-NULL-TWO-STEEP-REVIEW.md)
 checks the unequal-rate case.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
