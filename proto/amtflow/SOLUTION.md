@@ -198,6 +198,10 @@ purely radial fixed-norm lift with no angular variation. [A spatial
 lift test](AMT-OPTICAL-LIFT.md) uses a radial phase with a slowly
 varying angular amplitude instead. Requiring orthogonal Clebsch
 gradients on the perturbed slice removes both regular probes.
+[Independent review](AMT-OPTICAL-LIFT-REVIEW.md) verifies that
+distinction. [A time derivative test](AMT-OPTICAL-TANGENCY.md)
+finds that the canonical equations already fail to preserve the
+whole modulated family under the tested velocity constraints.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
