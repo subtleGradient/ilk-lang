@@ -1,0 +1,2771 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Tensor Grid App</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"/>
+<style>
+:root{color-scheme:light dark;--bg:#dfe8ee;--chrome:#eef3f6;--panel:#fff;--panel2:#f2f6f8;--ink:#16222d;--muted:#5a6d7c;--line:#c3d2dd;--sense:#12a56f;--bright:#1ed08a;--soft:#bdeeda;--strained:#eda93c;--crystal:#9db8ec;--crystal-deep:#5b4bc4;--crystal-ink:#241b4d;--bad:#dd5148;--bad-deep:#b23a34;--tok-bg:#eef3f7;--tok-line:#aebfcc;--side-w:384px;--sign:#6650a4;--sign-deep:#46356f;--shattered:#b51e6e;--shattered-deep:#7d1249;--over:#7c7268;--over-deep:#554c44;--zero:#16222d;--teal:#0e8a7a;--olive:#7fb069}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1923;--chrome:#182634;--panel:#1e2c3b;--panel2:#243547;--ink:#eef4f8;--muted:#a4b8c7;--line:#33485d;--sense:#149a68;--bright:#22cf8d;--soft:#14503a;--strained:#e8a33a;--crystal:#7e9bdd;--crystal-deep:#a99bf0;--bad:#c94a43;--bad-deep:#9e3630;--tok-bg:#2a3d50;--tok-line:#4a647c;--sign:#7d68b8;--sign-deep:#574483;--shattered:#c93a86;--shattered-deep:#8e2560;--over:#8d8175;--over-deep:#655a4f;--zero:#10161d;--teal:#0f7a6d;--olive:#6f9a52}}
+*{box-sizing:border-box}html,body{height:100%}
+/* the app shell itself never scrolls (only the sidebar and
+   help sheet do, internally, with overscroll containment),
+   so root overscroll has no job: none kills swipe-to-go-back,
+   pull-to-refresh, and trackpad history-swipe at the source,
+   wherever a drag or sideways scroll starts */
+html,body{overscroll-behavior:none}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,system-ui,sans-serif;line-height:1.4}
+button{font:inherit;color:inherit}
+.app{height:100dvh;display:flex;flex-direction:column}
+/* toolbar */
+.toolbar{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;background:var(--chrome);border-bottom:1px solid var(--line)}
+.view-tabs{flex:none;display:flex;gap:3px;background:var(--panel2);border:2px solid var(--line);border-radius:100px;padding:3px}
+.view-tabs button{font-weight:900;font-size:.88rem;background:none;border:none;border-radius:100px;padding:3px 14px;min-height:30px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.view-tabs button[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.view-tabs button:focus-visible{outline:3px solid var(--sense);outline-offset:1px}
+.legend{position:absolute;top:10px;left:64px;z-index:2;pointer-events:none;display:grid;grid-template-columns:auto auto;gap:4px 12px;background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:800;font-size:.76rem;box-shadow:0 4px 14px rgba(10,25,40,.18)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:16px;height:16px;flex:none;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:.66rem;font-style:normal}
+.sw-s{background:linear-gradient(135deg,var(--bright),var(--sense))}.sw-w{background:var(--strained);color:#4a2f00}.sw-c{background:var(--crystal);color:var(--crystal-ink)}
+.sw-sh{background:var(--shattered)}.sw-off{background:var(--bad)}.sw-sign{background:var(--sign)}.sw-over{background:var(--over)}
+.sw-zero{background:linear-gradient(90deg,#fff 40%,var(--zero) 40%,var(--zero) 60%,#fff 60%);border:1px solid var(--line)}
+/* workspace */
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 8px var(--side-w);grid-template-rows:minmax(0,1fr);background-image:radial-gradient(circle,color-mix(in srgb,var(--muted) 26%,transparent) 1px,transparent 1.4px);background-size:22px 22px}
+.stage{min-width:0;min-height:0;display:flex;flex-direction:column;padding:10px 6px 8px 12px}
+.axis-top,.axis-bottom{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:900;font-size:.95rem}
+.axis-top{margin:0 2px 6px}.axis-bottom{margin:6px 2px 0}
+.axis-top .home,.axis-bottom .note{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.field{flex:1;min-height:0;display:flex}
+/* tick labels live inside the plot, over the colors; each one is
+   positioned at its exact tick fraction (JS sets top/left), so the
+   ◆ labels sit centered on their dashed guide lines */
+.ylabels,.xticks{position:absolute;inset:0;z-index:2;pointer-events:none;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(8,16,26,.9),0 0 5px rgba(8,16,26,.75),1px 0 2px rgba(8,16,26,.55),-1px 0 2px rgba(8,16,26,.55)}
+.ylabels div{position:absolute;left:9px;transform:translateY(-50%);line-height:1}
+.ylabels .lab-first{transform:translateY(7px)}
+.ylabels .lab-last{transform:translateY(calc(-100% - 27px))}
+.ylabels .edge-lab,.xticks .edge-lab{color:#dbe4ff;font-size:.92rem;line-height:1}
+.xticks .limit-lab{color:#dbe4ff}
+.plot{position:relative;flex:1;min-width:0;min-height:0;border-radius:14px;overflow:hidden;cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 24px rgba(10,25,40,.18)}
+.plot.dragging,.plot.gliding{cursor:grabbing}.plot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* while a fling glides, the moving handle swells a touch so the
+   eye can follow the thing that is still travelling */
+.puck,.de-marker,.ts-handle,.hz-thumb{transition:transform .18s ease}
+.plot.gliding .puck{transform:translate(-50%,-50%) scale(1.18)}
+.de-bar.gliding .de-marker{transform:translate(-50%,-50%) scale(1.3)}
+.ts-balance.gliding .ts-handle{transform:translate(-50%,-50%) scale(1.18)}
+.home-zoom.gliding .hz-thumb{transform:translate(-50%,-50%) scale(1.3)}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.puck{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.92);color:#16222d;display:grid;place-items:center;font-weight:900;box-shadow:0 3px 12px rgba(0,0,0,.35);pointer-events:none;z-index:3}
+.puck.crystal{background:var(--crystal);color:var(--crystal-ink);border-color:var(--crystal-deep)}
+.puck.bad{background:#fff;color:var(--bad-deep);border-color:var(--bad-deep)}.puck.shattered{color:var(--shattered);border-color:var(--shattered)}.puck.offcurve,.puck.overlight,.puck.overspin,.puck.uncoupled{color:var(--bad-deep);border-color:var(--bad-deep)}.puck.sign{color:var(--sign);border-color:var(--sign)}.puck.over{color:var(--over-deep);border-color:var(--over-deep)}.puck.zero{color:var(--zero);border-color:var(--zero)}
+.puck.strained{background:var(--strained);color:#4a2f00}
+/* A stem connects each sample button to its plot coordinate. */
+.canvas-presets{position:absolute;inset:0;z-index:4;pointer-events:none}
+.canvas-preset{--lift:0px;--dx:0px;position:absolute;pointer-events:auto;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:2px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:2px solid var(--line);border-radius:100px;padding:1px 6px;min-height:28px;font-size:.98rem;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(10,25,40,.28);transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--lift)));transition:transform .15s ease,border-color .15s ease}
+/* sign tokens: only the negative needs to stand out. A − is
+   a solid disc in the text colour (white on the coloured
+   tensor cells, via --sign-disc there; ink in the readouts)
+   with a green − in it — no border, no outline, no ring.
+   Positive tensor values and readouts carry no + at all
+   (just the number); a + token only remains in preset
+   labels like "p +", as a plain + in the text colour.
+   Alignment: the token inherits the surrounding font and
+   line-height, its box is exactly one line-height tall
+   (1lh, as wide as it is tall), and it sits on the text
+   baseline (vertical-align:baseline, the inline-block's
+   own baseline being its glyph's) — so the disc spans
+   exactly the text line beside it, top to bottom, with
+   the glyph on the same baseline as the digits: never
+   taller, shorter, or floating up or down. */
+.sign-tok{display:inline-block;flex:none;width:1.2em;height:1.2em;width:1lh;height:1lh;margin-right:.1em;border-radius:50%;font:inherit;font-weight:900;letter-spacing:0;line-height:inherit;text-align:center;vertical-align:baseline}
+.sign-tok.pos{background:none;color:inherit}
+.sign-tok.neg{background:var(--sign-disc,var(--ink));color:var(--sense)}
+.canvas-preset .sign-tok{margin-right:0}
+/* Signed multiplier on the vorticity amplitude. */
+.spin-balance{display:none}
+body.spin-view .axis-top .home{display:none}
+body.spin-view .spin-balance{touch-action:none;overscroll-behavior:none;flex:1 1 auto;min-width:0;max-width:480px;margin-left:auto;display:flex;align-items:center;gap:6px}
+.spin-balance .dir-ico{flex:none;font-weight:900;color:var(--muted);line-height:1}
+.spin-balance output{flex:none;min-width:50px;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:700;white-space:nowrap}
+input[type=range].ctl{-webkit-appearance:none;appearance:none;touch-action:none;overscroll-behavior:none;min-width:0;height:21px;background:transparent;cursor:pointer;margin:0;padding:0}
+input[type=range].ctl::-webkit-slider-runnable-track{height:8px;border-radius:100px;border:1px solid var(--line);background:var(--track,linear-gradient(90deg,var(--sense) 0 var(--fill,33%),var(--panel2) var(--fill,33%)))}
+input[type=range].ctl::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-5.5px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 7px rgba(0,0,0,.3)}
+input[type=range].ctl::-moz-range-track{height:8px;border-radius:100px;border:1px solid var(--line);background:var(--track,linear-gradient(90deg,var(--sense) 0 var(--fill,33%),var(--panel2) var(--fill,33%)))}
+input[type=range].ctl::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 7px rgba(0,0,0,.3)}
+input[type=range].ctl:focus-visible{outline:3px solid var(--sense);outline-offset:2px;border-radius:100px}
+#spin-balance{flex:1 1 auto;--track:linear-gradient(90deg,var(--sign),var(--panel2) 48.5%,var(--ink) 48.5%,var(--ink) 51.5%,var(--panel2) 51.5%,var(--sense))}
+.xyz-split{position:relative;flex:none;width:80px;height:80px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.split-pad{position:absolute;inset:0;cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.split-pad.dragging{cursor:grabbing}
+.split-pad:focus-visible{outline:3px solid var(--sense);outline-offset:-3px}
+.split-pad svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.split-ring{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.split-tri{fill:color-mix(in srgb,var(--sense) 9%,var(--panel));stroke:var(--line);stroke-width:1}
+.split-spoke{stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 2.4;opacity:.65}
+.split-center{fill:none;stroke:var(--muted);stroke-width:1}
+.split-vertex{fill:var(--panel);stroke:var(--muted);stroke-width:1.2}
+.split-vlab{fill:var(--ink);font-family:Nunito,ui-rounded,system-ui,sans-serif;font-size:11px;font-weight:900}
+.split-dot{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.split-pad.dragging .split-dot{transform:translate(-50%,-50%) scale(1.15)}
+/* the split explanation lives behind this little ? in the
+   square's corner (the xyzsplit glossary entry, refreshed
+   with the current point's numbers) instead of as permanent
+   text — nothing in the layout moves when it changes */
+.tok.split-help{position:absolute;z-index:2;top:3px;left:3px;width:18px;height:18px;padding:0;display:grid;place-items:center;font-size:.68rem;line-height:1;border-radius:50%}
+.split-tag{position:absolute;z-index:1;top:4px;right:5px;color:var(--muted);font-weight:900;font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;pointer-events:none}
+.split-reset{position:absolute;z-index:2;left:50%;bottom:2px;transform:translateX(-50%);font-weight:900;font-size:.58rem;background:var(--panel);border:1.5px solid var(--line);border-radius:100px;padding:0 7px;min-height:15px;cursor:pointer;color:var(--muted);line-height:1.25}
+.split-reset:hover{border-color:var(--ink);color:var(--ink)}
+.split-reset:focus-visible{outline:3px solid var(--sense);outline-offset:1px}
+.side-sign{position:absolute;top:37%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:2.6rem;font-weight:900;line-height:1}
+.side-sign.neg{left:25%;background:#fff;color:var(--sense)}
+.side-sign.pos{left:75%;background:none;color:#fff;text-shadow:0 1px 3px rgba(8,16,26,.9),0 0 8px rgba(8,16,26,.55)}
+.canvas-preset .canvas-clock{font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+.canvas-preset .tag-dot{font-size:.55rem;line-height:1;color:var(--sense)}
+.canvas-preset.point{border-color:var(--ink)}
+.canvas-preset.schematic{border-style:dashed}
+.canvas-preset.schematic .tag-dot{color:var(--muted)}
+.canvas-preset.fiction{border-style:dashed;border-color:var(--shattered)}
+.canvas-preset::after{content:"";position:absolute;left:calc(50% + var(--stem-x,0px) - 1px);top:calc(50% + var(--stem-y,0px));width:2px;height:var(--stem-len,0px);transform-origin:50% 0;transform:rotate(var(--stem-ang,0deg));background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(10,25,40,.18);pointer-events:none}
+.canvas-preset:hover{transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--lift))) scale(1.09);border-color:var(--ink)}
+.canvas-preset[aria-pressed="true"]{border-color:var(--ink);background:var(--panel);box-shadow:0 0 0 2px var(--sense),0 4px 12px rgba(10,25,40,.32)}
+.canvas-preset:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Zoom strip: log scale for depletion in ppb, with a separate slot for 0. */
+.home-zoom{flex:none;margin-top:8px;background:color-mix(in srgb,var(--panel) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:12px;padding:6px 12px 4px;cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.home-zoom:empty{display:none}
+.home-zoom.dragging{cursor:grabbing}
+.home-zoom:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hz-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:900;font-size:.74rem;line-height:1.2;white-space:nowrap}
+.hz-sub{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700}
+.hz-track{position:relative;height:118px;margin-top:2px}
+.hz-line{position:absolute;left:4%;right:3%;top:50%;height:2px;transform:translateY(-50%);background:var(--line);border-radius:2px}
+.hz-sep{position:absolute;left:7.5%;top:6%;bottom:6%;border-left:2px dashed var(--line)}
+.hz-tick{position:absolute;top:50%;width:2px;height:7px;transform:translate(-50%,-50%);background:var(--muted);border-radius:2px}
+/* slider thumb on the ppb line, under the marker pills;
+   dimmed off the continuum, hidden past the 10^9 ppb end */
+.hz-thumb{position:absolute;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.hz-thumb.dim{opacity:.45}
+.hz-marker{position:absolute;pointer-events:auto;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:3px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:2px solid var(--line);border-radius:100px;padding:1px 6px;min-height:24px;font-size:.95rem;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(10,25,40,.24);transform:translate(-50%,-50%);white-space:nowrap}
+.hz-marker .hz-val{font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.hz-marker.fiction{border-style:dashed;border-color:var(--shattered)}
+.hz-marker:hover{border-color:var(--ink)}
+.hz-marker[aria-pressed="true"]{border-color:var(--ink);background:var(--panel);box-shadow:0 0 0 2px var(--sense),0 4px 12px rgba(10,25,40,.3)}
+.hz-marker:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.xticks div{position:absolute;bottom:9px;transform:translateX(-50%);line-height:1}
+/* splitter */
+.splitter{cursor:col-resize;background:transparent;position:relative;touch-action:none;overscroll-behavior:none}
+.splitter::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:56px;border-radius:4px;background:var(--line)}
+.splitter:hover::after,.splitter:focus-visible::after{background:var(--muted)}
+/* sidebar */
+/* info panel: its height comes from the workspace layout alone
+   (stretched in the desktop grid, a fixed share of the phone
+   column), capped at 100vh, and its content scrolls inside it —
+   so longer info/details text can never resize or move the
+   tensor plot, the sliders, or anything else. scrollbar-gutter
+   reserves the scrollbar's width up front, so the scrollbar
+   appearing cannot rewrap the text either. Translucent so
+   backdrop-filter blurs the plot/grid behind it */
+.sidebar{position:relative;z-index:5;align-self:stretch;min-width:0;min-height:0;height:auto;max-height:100vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;margin:10px 10px 10px 2px;display:flex;flex-direction:column;background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:16px;box-shadow:0 12px 32px rgba(10,25,40,.20)}
+.side-head{flex:none;display:flex;align-items:flex-start;gap:10px;padding:8px 16px 0}
+.side-head-main{flex:1;min-width:0}
+.side-head-main .sec{margin:5px 0 0}
+.tensor-top{flex:none;padding:3px 16px 4px}
+.side-head .kicker{font-size:.7rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.verdict{display:flex;align-items:center;gap:10px;margin-top:4px}
+.badge{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;font-weight:900;color:#fff;background:var(--sense)}
+.badge.strained{background:var(--strained);color:#4a2f00}.badge.crystal{background:var(--crystal);color:var(--crystal-ink)}
+.badge.shattered{background:var(--shattered)}.badge.offcurve,.badge.overlight,.badge.overspin,.badge.uncoupled{background:var(--bad)}.badge.sign{background:var(--sign)}.badge.over{background:var(--over)}.badge.zero{background:var(--zero)}
+.verdict h1{flex:1;min-width:0;margin:0;font-size:1.28rem;font-weight:900;line-height:1.1;display:flex;align-items:center}
+.side-foot{flex:none;display:flex;align-items:center;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:color-mix(in srgb,var(--panel2) 68%,transparent);border-radius:0 0 16px 16px;padding:8px 16px 10px}
+.reason{flex:1;display:flex;align-items:center;margin:0;font-weight:700;font-size:.92rem;line-height:1.35}
+.reason>span{display:block}
+.tabs{flex:none;display:flex;gap:4px;padding:6px 12px 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;font-weight:900;font-size:.86rem;background:none;border:none;border-bottom:3px solid transparent;padding:5px 4px;min-height:32px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--sense)}
+/* grows to fill the fixed-height sidebar (pinning the reason foot
+   to its bottom) but never shrinks below its content — past that,
+   the sidebar scrolls instead of anything else moving */
+.side-body{flex:1 0 auto;padding:8px 16px 10px}
+.tabpane[hidden]{display:none}
+/* Strain clock headline, below the sliders: the human clock
+   change vs empty space is the big line, the raw Time value
+   tiny underneath it. Both stay on one line — never wrapped,
+   truncated, or overflowing; fitClockVs shrinks the text to
+   fit the box when a headline is too long at full size. */
+.clock-vs{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px 10px 5px;margin-top:6px}
+.clock-head{display:block;font-size:1.02rem;font-weight:900;line-height:1.2;white-space:nowrap}
+.clock-raw{display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1.25;letter-spacing:-.02em}
+.pair{display:flex;gap:8px}
+.pair>div{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:5px 3px 4px;text-align:center;overflow:hidden}
+.pair .k{display:block;font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;line-height:1.25}
+/* The % is the headline in these boxes — share of that quantity's
+   sensible max (Space/gamma/De: 100% at the macro crossover;
+   Time/alpha_s: 100% at home, shrinking toward 0%). The raw number
+   sits tiny and dimmed under it, just enough to match the box to
+   its cell in the tensor below, which carries the full raw value.
+   Both lines reserve their max-size height, so nothing shifts. */
+.pair .pct-v{display:flex;align-items:center;justify-content:center;min-height:calc(1.08rem*1.2);font-family:"IBM Plex Mono",monospace;font-size:1.08rem;font-weight:700;color:var(--ink);margin-top:1px;white-space:nowrap;letter-spacing:-.02em;line-height:1.2}
+.pair .v{display:block;min-height:calc(.58rem*1.25);font-family:"IBM Plex Mono",monospace;font-size:.58rem;font-weight:700;color:var(--muted);margin-top:1px;white-space:nowrap;line-height:1.25;letter-spacing:-.04em}
+.pair.strain{margin-top:5px}.pair.strain .combined{flex:1.45}.pair.strain .pct-v{font-size:1.02rem;min-height:calc(1.02rem*1.2)}.pair.strain .v{font-size:.64rem;min-height:calc(.64rem*1.25)}
+.pair.strain .hot{color:var(--bad)}.pair.strain .edge-v{color:var(--crystal-deep)}
+/* leading padding zeros/commas stay for fixed width but are fully
+   invisible, with the sign moved up against the first real digit:
+   +00,004.2 reads as +4.2, decimal point still lined up with
+   +18,769.0. Trailing padding zeros after the significant decimals
+   only dim back. A lone 0 before the . is a real digit, not
+   padding, so -0.000053 and 0.005% keep theirs. */
+.pad{opacity:0}
+.z{opacity:.34}
+/* each % is a button: clicking it retargets the slider below to that
+   quantity. Selected % gets a soft fill + ring; box-shadow, not
+   border/padding, so selecting never shifts layout */
+.pct-btn{width:100%;background:none;border:0;padding:0;border-radius:8px;cursor:pointer}
+.pct-btn:hover{background:var(--panel)}
+.pct-btn[aria-pressed="true"]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--sense)}
+.pct-btn:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+/* mini pixel progress bar under each %: 20 segments filled to that
+   quantity's % (Time/alpha_s drain toward the edge, the rest fill).
+   A full bar marks a reference, not a physical cutoff. */
+.pct-bar{display:flex;gap:2px;height:6px;margin:3px 5px 2px;cursor:pointer;touch-action:none;overscroll-behavior:none}
+.pct-bar i{flex:1;border-radius:1.5px;background:var(--line);opacity:.55}
+.pct-bar i.on{background:var(--sense);opacity:1}
+.pct-bar.over i.on,.pct-bar.edge i.on{background:var(--crystal-deep)}
+/* shear view's Time/tradeoff/Shear row narrows the raw readouts;
+   shrink them a touch so "+0.003000 · of α³ᐟ²" never truncates */
+body.shear-view .pair .v{font-size:.60rem;letter-spacing:-.04em}
+/* The tradeoff handle spans home to the macro crossover in log γ. */
+.pair.ts-pair{gap:6px}
+.pair.ts-pair.no-tradeoff>.ts-balance{display:none}
+.pair.ts-pair>.ts-balance{flex:0 0 clamp(60px,25%,92px);display:flex;flex-direction:column;justify-content:center;gap:3px;padding:5px 3px;overflow:visible;cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ts-balance:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.ts-balance.dragging{cursor:grabbing}
+.ts-track{display:block;position:relative;height:10px;margin:8px 9px;border-radius:100px;background:linear-gradient(90deg,#1ed08a,#12a56f 74%,#0e8a7a 88%,#7fb069 96%,#9db8ec);border:1px solid var(--line)}
+.ts-track::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;transform:translateX(-50%);background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(10,25,40,.25);border-radius:2px}
+.ts-handle{position:absolute;top:50%;left:100%;width:18px;height:26px;transform:translate(-50%,-50%);border-radius:100px;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3);display:grid;place-items:center;font-size:.62rem;font-weight:900;line-height:1;color:#16222d;pointer-events:none}
+.ts-balance.dim .ts-handle{opacity:.45}
+.ts-ends{display:flex;justify-content:space-between;font-size:.6rem;font-weight:900;color:var(--muted);white-space:nowrap;line-height:1.2}
+.de-wrap{margin-top:6px;touch-action:none;overscroll-behavior:none}
+.de-labels{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.76rem;color:var(--muted);margin-bottom:3px;line-height:1.3;white-space:nowrap}
+/* the De bar is a slider: drag it to pick De along the continuum.
+   ::before expands the grab area vertically without taking layout
+   height, so the thin bar is still easy to grab on touch */
+.de-bar{position:relative;height:11px;border-radius:100px;background:linear-gradient(90deg,#1ed08a,#12a56f 28%,#0e8a7a 55%,#7fb069 78%,#9db8ec);border:1px solid var(--line);cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.de-bar::before{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px;border-radius:100px}
+.de-bar.dragging{cursor:grabbing}
+.de-bar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.de-marker{position:absolute;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.sec{margin:8px 0 4px;font-size:.96rem;font-weight:900;line-height:1.25}
+.tensor{display:grid;grid-template-columns:24px repeat(4,minmax(0,1fr));gap:3px;font-family:"IBM Plex Mono",monospace}
+.tensor .lab{display:flex;align-items:center;justify-content:center;gap:.38em;font-weight:700;color:var(--muted);font-size:.8rem;min-height:20px;white-space:nowrap}
+.tensor .lab-pct{color:var(--ink);font-size:.92em;letter-spacing:-.02em}
+.tcell{display:grid;place-items:center;min-height:max(26px,calc(.98rem*1.2));line-height:1.2;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:.86rem;white-space:nowrap;overflow:hidden;padding:1px;letter-spacing:-.03em}
+.tcell.diag{color:#fff;--sign-disc:#fff;font-weight:700;border-color:transparent}
+.tcell.diag.ok{background:var(--sense)}.tcell.diag.warn{background:var(--strained);color:#4a2f00;--sign-disc:#4a2f00}
+.tcell.diag.crystal{background:var(--crystal);color:var(--crystal-ink);--sign-disc:var(--crystal-ink)}.tcell.diag.bad{background:var(--bad)}.tcell.diag.shattered{background:var(--shattered)}.tcell.diag.offcurve,.tcell.diag.overlight,.tcell.diag.overspin,.tcell.diag.uncoupled{background:var(--bad)}.tcell.diag.sign{background:var(--sign)}.tcell.diag.over{background:var(--over)}.tcell.diag.zero{background:var(--zero)}
+.tcell.shear{color:#fff;--sign-disc:#fff;font-weight:700;border-color:transparent;background:var(--sense)}
+.tcell.shear.warn{background:var(--strained);color:#4a2f00;--sign-disc:#4a2f00}.tcell.shear.bad{background:var(--bad)}
+.tcell.shear.zero-shear{background:var(--soft);color:var(--ink);--sign-disc:var(--ink);border:2px dashed var(--sense)}
+.edge-note[hidden]{display:none}
+.edge-note{margin-top:6px;background:var(--panel2);border:2px solid var(--crystal-deep);border-radius:12px;padding:7px 10px;font-weight:800;font-size:.86rem;line-height:1.35}
+.edge-note .dia{color:var(--crystal-deep)}.edge-note .past{color:var(--bad)}
+.mini-cap{margin:0 0 4px;font-weight:900;font-size:.86rem;text-align:center;line-height:1.3}
+.mini-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collapsed{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:3px;font-family:"IBM Plex Mono",monospace}
+.collapsed .lab{display:grid;place-items:center;font-family:Nunito,sans-serif;font-weight:900;font-size:.78rem;color:var(--muted);min-height:22px}
+.ccell{display:grid;place-items:center;min-height:max(36px,calc(1rem*1.2));line-height:1.2;border-radius:10px;font-size:1rem;font-weight:700;color:#fff;--sign-disc:#fff;white-space:nowrap;overflow:hidden;padding:1px;letter-spacing:-.03em}
+.ccell.small-num{font-size:.56rem}
+.ccell.home-t,.ccell.home-s{background:var(--sense)}
+.ccell.edge-t,.ccell.edge-s{background:var(--crystal);color:var(--crystal-ink);--sign-disc:var(--crystal-ink);box-shadow:inset 0 0 0 3px var(--crystal-deep)}
+.ccell.home-0{background:var(--soft);color:var(--ink);--sign-disc:var(--ink);border:2px dashed var(--sense)}
+.strip{height:34px;border-radius:12px;position:relative;margin-top:4px;background:linear-gradient(90deg,var(--bad-deep),var(--bad) 18%,var(--strained) 34%,var(--sense) 46%,var(--bright) 50%,var(--sense) 54%,var(--strained) 66%,var(--bad) 82%,var(--bad-deep))}
+.strip::after{content:"0";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:700}
+.strip.mag{background:linear-gradient(90deg,var(--bright),var(--sense) 42%,var(--strained) 72%,var(--bad))}
+.strip.mag::after{content:none}
+.strip-ticks{display:flex;justify-content:space-between;margin-top:4px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.3}
+.strip-labels{display:flex;justify-content:space-between;margin-top:2px;font-weight:900;font-size:.82rem;line-height:1.3}
+.strip-labels .bad{color:var(--bad)}.strip-labels .ok{color:var(--sense)}
+.body-p{margin:0;font-weight:700;font-size:.9rem;line-height:1.4}.body-p+.body-p{margin-top:7px;color:var(--muted)}
+.mono{font-family:"IBM Plex Mono",monospace;font-weight:700;white-space:nowrap}
+/* tokens */
+.tok{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.9em;background:var(--tok-bg);border:1.5px solid var(--tok-line);border-bottom-width:3px;border-radius:100px;padding:0 .42em;margin:0 .03em;line-height:1.45;cursor:pointer;white-space:nowrap;vertical-align:baseline;min-height:0}
+.tok::after{content:"?";font-size:.68em;vertical-align:super;color:var(--muted);margin-left:.15em}
+.tok:hover{border-color:var(--ink)}
+.tok[aria-expanded="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.tok sub{font-size:.68em}
+.tok.sign-help{padding:0 .55em;font-weight:900}
+.tok.sign-help::after{content:none}
+/* status bar */
+.statusbar{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;padding:4px 12px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--chrome);border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;color:var(--muted);line-height:calc(.78rem*1.4)}
+.statusbar b{color:var(--ink)}
+/* status-bar %s are the same retarget-the-slider buttons, sized to
+   the fixed-digit text so the bar never changes width or height */
+.status-pct{--bar-h:3px;background-color:transparent;border:0;padding:0 1px 4px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;border-radius:4px;
+ background-image:repeating-linear-gradient(90deg,var(--bar-c,var(--sense)) 0 4px,transparent 4px 6px),repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 6px);
+ background-repeat:no-repeat;background-position:left bottom,left bottom;
+ background-size:var(--fill,0%) var(--bar-h),100% var(--bar-h)}
+.status-pct:hover{text-decoration:underline dotted}
+.status-pct[aria-pressed="true"]{background-color:var(--soft);box-shadow:inset 0 0 0 2px var(--sense)}
+.status-pct:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+/* the strain/De span empties out for nonsense; its box keeps one
+   max-size line so the bar never changes height */
+.statusbar>span{flex:none;white-space:nowrap;min-height:calc(.78rem*1.4)}
+.statusbar #status-strain-de{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.statusbar .help-btn{margin-left:auto;flex:none;font-size:.85rem;font-weight:900;padding:1px 11px}
+.statusbar .help-btn::after{content:none}
+/* help sheet */
+.help-backdrop{position:fixed;inset:0;z-index:50;background:rgba(10,20,30,.38);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);display:flex;align-items:flex-end;justify-content:center}
+.help-backdrop[hidden]{display:none}
+.help-sheet{background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);width:min(540px,100%);height:auto;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.help-backdrop{align-items:center;padding:20px}.help-sheet{border-radius:20px}}
+.help-head{display:flex;align-items:flex-start;gap:12px}
+.help-head h2{margin:0;font-size:1.3rem;font-weight:900;flex:1;line-height:1.2}
+.help-head .sym{font-family:"IBM Plex Mono",monospace;background:var(--tok-bg);border:1.5px solid var(--tok-line);border-radius:100px;padding:0 .45em;white-space:nowrap}
+.help-close{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--panel2);font-weight:900;cursor:pointer}
+.help-sheet p{margin:12px 0 0;font-weight:700}
+.tag{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:100px;padding:2px 10px;margin-right:8px}
+.tag.is{background:var(--sense);color:#fff}.tag.isnt{background:var(--bad);color:#fff}
+.formula{font-family:"IBM Plex Mono",monospace;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+@media(max-width:820px){
+ html{font-size:11.5px}
+ /* tensor plot always on top, info panel below it overlapping the
+    stage's bottom padding, so its backdrop blur has the stage
+    behind it. The panel gets a fixed share of the column (capped,
+    so tall screens give the extra height to the plot) and scrolls
+    internally past max-height:100vh — its text height never
+    changes the stage's size */
+ .workspace{display:flex;flex-direction:column}
+ .splitter{display:none}
+ .toolbar{padding:5px 8px;gap:5px}
+ .view-tabs{width:100%;padding:2px}
+ .view-tabs button{flex:1 1 0;min-width:0;font-size:.72rem;letter-spacing:-.01em;padding:2px 2px;min-height:32px;white-space:normal;line-height:1.08}
+ .stage{flex:1 1 0;min-height:0;padding:6px 8px 16px}
+ .sidebar{flex:0 0 min(59%,580px);align-self:auto;min-height:0;max-height:100vh;overflow-y:auto;margin:-10px 8px 8px}
+ .legend{grid-template-columns:auto auto;font-size:.68rem;padding:3px 5px;gap:1px 5px;top:5px;left:40px}
+ .legend span{gap:3px}.sw{width:10px;height:10px;font-size:.55rem;border-radius:3px}
+ .axis-top,.axis-bottom{font-size:.85rem;white-space:nowrap}
+ .axis-top{margin-bottom:3px}.axis-bottom{margin-top:3px}
+ .axis-top .home,.axis-bottom .note{font-size:.7rem}
+ .ylabels,.xticks{font-size:.64rem}
+ .canvas-preset{font-size:.8rem;padding:1px 4px;min-height:23px}
+ .side-sign{width:46px;height:46px;font-size:1.9rem}
+ .spin-balance{gap:4px}
+ .spin-balance output{min-width:44px;font-size:.76rem}
+ .xyz-split{width:68px;height:68px;border-radius:10px}
+ .split-dot{width:15px;height:15px}
+ .canvas-preset .canvas-clock{font-size:.6rem}
+ .home-zoom{margin-top:5px;padding:4px 8px 2px}
+ .hz-title{font-size:.72rem}.hz-sub{font-size:.62rem}
+ .hz-track{height:64px}
+ .hz-marker{font-size:.85rem;padding:0 4px;gap:2px;min-height:19px}
+ .hz-marker .hz-val{font-size:.62rem}
+ .xticks.shear-ticks{font-size:.44rem}
+ .ylabels div{left:6px}.xticks div{bottom:6px}
+ .xticks .first-tick{display:block}
+ /* short phone plot: tighter top nudge, and the -2 corner label
+    drops out rather than colliding with -1 and the X row */
+ .ylabels .lab-first{transform:translateY(3px)}
+ .ylabels .lab-last{display:none}
+ .ylabels .edge-lab,.xticks .edge-lab{font-size:.78rem}
+ /* fixed-digit readouts (hard number + %) are always full width, so
+    the bar's font scales with viewport width to keep the whole line
+    on one line at phone widths; height stays reserved. The gamma
+    segment drops out here — De % is the strain % (De = gamma/137),
+    and gamma itself is in the sidebar — rather than shrinking the
+    Time/Space/De %s to unreadable. The combined strain/De segment
+    keeps just its De half here, for the same reason. */
+ .statusbar{gap:5px;font-size:min(.7rem,calc((100vw - 64px)/43));line-height:calc(.7rem*1.4);padding-left:8px;padding-right:8px}
+ .statusbar.long-nums{font-size:min(.62rem,calc((100vw - 64px)/55))}
+ .statusbar>span{min-height:calc(.7rem*1.4)}
+ .statusbar .status-gamma-part{display:none}
+ .side-head{padding:6px 14px 0;gap:8px}
+ .tensor-top{padding:2px 14px 2px}.side-head-main .sec{margin:3px 0 0}
+ .verdict{margin-top:0}.verdict h1{font-size:1.18rem}.badge{width:27px;height:27px;font-size:1rem;border-radius:9px}
+ .tabs{padding:2px 10px 0}.tabs button{min-height:24px;padding:2px 4px;font-size:.9rem}
+ /* % lines show on phones too (they are the readable numbers), so
+    the pane compresses a little harder to keep fitting unscrolled */
+ .side-body{padding:5px 14px 6px}
+ .clock-vs{padding:4px 8px 3px;margin-top:4px;border-radius:10px}
+ .clock-head{font-size:1rem;line-height:1.15}
+ .clock-raw{font-size:.66rem}
+ .pair{gap:6px}.pair>div{padding:2px;border-radius:10px}
+ .pct-bar{height:5px;gap:1px;margin:2px 3px 1px}
+ .status-pct{--bar-h:2px;padding-bottom:3px}
+ .pair .k{font-size:.68rem}.pair .pct-v{font-size:1.05rem;line-height:1.15;min-height:calc(1.05rem*1.15)}
+ .pair .v{font-size:.72rem!important;line-height:1.2;min-height:calc(.72rem*1.2)}
+ .pair.strain{margin-top:4px}.pair.strain .pct-v{font-size:1rem;min-height:calc(1rem*1.15)}.pair.strain .v{font-size:.68rem!important;min-height:calc(.68rem*1.2)}
+ .pair.ts-pair>.ts-balance{padding:2px;gap:2px}
+ .ts-track{height:9px;margin:6px 8px}
+ .ts-handle{width:16px;height:22px;font-size:.55rem}
+ .ts-ends{font-size:.55rem}
+ .de-wrap{margin-top:4px}.de-labels{font-size:.76rem;margin-bottom:2px}
+ .de-bar{height:9px}.de-marker{width:14px;height:14px}
+ .sec{margin:4px 0 2px;font-size:.94rem}
+ .tensor{gap:2px}.tensor .lab{min-height:11px;font-size:.76rem}
+ .tcell{min-height:max(17px,calc(.82rem*1.2));border-radius:6px;font-size:.82rem}
+ .tcell.diag{font-size:.80rem!important}
+ .edge-note{margin-top:4px;padding:4px 8px;font-size:.85rem;line-height:1.28}
+ .body-p{font-size:.92rem;line-height:1.32}
+ .mini-cap{font-size:.8rem;margin-bottom:2px}
+ .collapsed .lab{min-height:15px;font-size:.72rem}.ccell{min-height:max(24px,calc(.9rem*1.2));font-size:.9rem}.ccell.small-num{font-size:.68rem}
+ .strip{height:22px}
+ .side-foot{padding:5px 14px 7px}
+ /* shear details carry the tradeoff row plus the limit note;
+    compress a touch so both fit above the reason on phones */
+ body.shear-view .side-body{padding-top:4px;padding-bottom:4px}
+ body.shear-view .pair>div{padding:1px 2px}
+ body.shear-view .de-wrap{margin-top:2px}
+ body.shear-view .sec{margin:2px 0 1px}
+ body.shear-view .tensor .lab{min-height:12px}
+ body.shear-view .tcell{min-height:19px}
+ body.shear-view .edge-note{margin-top:3px;padding:3px 7px;font-size:.76rem;line-height:1.25}
+ body.shear-view .pct-bar{height:4px;margin:1px 3px}
+ body.shear-view .pair.strain{margin-top:3px}
+ body.shear-view .de-labels{margin-bottom:1px}
+ body.shear-view .tensor{gap:1px}
+ body.shear-view .tcell{min-height:18px}
+ .reason{font-size:.92rem;line-height:1.3}
+}
+/* short desktop windows: compress further so more of the details
+   fit before the sidebar's own scrollbar takes over */
+@media(min-width:821px) and (max-height:820px){
+ .sidebar{margin:6px 8px 6px 2px;max-height:100vh;overflow-y:auto}
+ .side-head{padding-top:6px}.badge{width:32px;height:32px;font-size:1.05rem}
+ .verdict h1{font-size:1.12rem}
+ .tensor-top{padding-bottom:2px}.side-head-main .sec{margin:2px 0 0}
+ .xyz-split{width:72px;height:72px}
+ .tabs{padding-top:2px}.tabs button{min-height:28px;padding:3px 4px}
+ .side-body{padding-top:6px;padding-bottom:6px}
+ .clock-vs{padding:4px 9px 3px;margin-top:5px}.clock-head{font-size:.96rem}
+ .pair>div{padding:3px}
+ .de-wrap{margin-top:4px}
+ .sec{margin:5px 0 3px}
+ .tcell{min-height:max(22px,calc(.9rem*1.2));font-size:.8rem}.tensor .lab{min-height:16px}
+ .edge-note{margin-top:5px;padding:5px 9px;font-size:.81rem}
+ .side-foot{padding:6px 16px 8px}
+ .reason{font-size:.86rem}
+ .hz-track{height:96px}
+}
+/* very short windows (small phones, short laptops): scale the
+   whole info panel down a step so plot + panel still fit */
+@media(max-width:820px) and (max-height:740px){
+ html{font-size:10.5px}
+ .hz-track{height:56px}
+ .xyz-split{width:62px;height:62px}
+}
+@media(max-width:820px) and (max-height:640px){
+ html{font-size:9.5px}
+ .hz-track{height:50px}
+ .xyz-split{width:58px;height:58px}
+}
+@media(min-width:821px) and (max-height:820px){
+ html{font-size:14px}
+}
+@media(min-width:821px) and (max-height:700px){
+ html{font-size:12.5px}
+ .hz-track{height:80px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.strain-view .xyz-split,.puck[hidden]{display:none}
+.side-head .kicker{text-transform:none;font-size:.8rem;letter-spacing:.03em}
+.tcell .sign-tok.neg{background:none;color:inherit;margin:0;width:auto}
+.app button{-webkit-tap-highlight-color:transparent}
+.edge-note{font-family:ui-monospace,monospace;border:1px solid var(--line);font-size:.8rem;font-weight:600}
+.canvas-preset{font-size:.76rem;font-weight:800;white-space:nowrap}
+.legend{grid-template-columns:auto auto}
+.spin-view .sw-s{background:var(--strained);color:#342600}
+.tcell>span{max-width:100%;white-space:nowrap}
+.hz-track{height:72px}
+.tabpane p+p{margin-top:.8em}
+.tabpane .source{font-size:.82rem;color:var(--muted)}
+@media(max-width:820px){
+ .view-tabs button{font-size:.91rem}
+ .hz-track{height:54px}
+ .xticks.shear-ticks{font-size:.63rem}
+ .tcell.shear{font-size:.76rem!important}
+ .tcell.diag.precise{font-size:.64rem!important}
+ body.shear-view .edge-note{font-size:.9rem;line-height:1.5;padding:5px 8px;border:1px solid var(--line)}
+ .canvas-preset{font-size:.8rem}
+}
+@media(max-height:740px) and (max-width:820px){
+ .home-zoom{display:none}
+ .sidebar{flex-basis:62%}
+}
+@media(max-height:600px) and (max-width:820px){
+ .sidebar{flex-basis:44%}
+ .legend{display:none}
+}
+</style></head>
+<body class="strain-view"><div class="app">
+<header class="toolbar">
+  <div class="view-tabs" role="tablist" aria-label="Tensor view">
+    <button type="button" role="tab" id="view-space" aria-selected="true" aria-label="Volumetric Strain">Volumetric Strain</button>
+    <button type="button" role="tab" id="view-shear" aria-selected="false" aria-label="Transverse Shear">Transverse Shear</button>
+    <button type="button" role="tab" id="view-spin" aria-selected="false" aria-label="Rotational Vorticity">Rotational Vorticity</button>
+  </div>
+</header>
+<div class="workspace" id="workspace">
+  <section class="stage" id="stage" aria-label="Strain field, Space by Time — Volumetric Strain">
+    <div class="axis-top"><span>Time cell ↑</span><span class="home">home −1 · De = 1 at −0.000053 ◆</span>
+      <div class="spin-balance"><span>−</span><input type="range" class="ctl" id="spin-balance" min="-100" max="100" step="1" value="100" aria-label="Signed vorticity multiplier" title="Scale the selected amplitude; negative reverses all three components"><span>+</span><output id="spin-balance-out" for="spin-balance">+100%</output></div>
+    </div>
+    <div class="field">
+      <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Strain field. Drag, or use arrow keys, to pick any valid Time and Space pair." aria-valuemin="1" aria-valuemax="137" aria-valuenow="137" aria-valuetext="gamma 137, macro crossover">
+        <canvas id="field-canvas" aria-hidden="true"></canvas>
+        <div class="ylabels" id="ylabels" aria-hidden="true"></div>
+        <div class="xticks" id="xticks" aria-hidden="true"></div>
+        <div class="legend" aria-label="Legend">
+          <span><i class="sw sw-s" id="sample-mark">✓</i><b id="sample-key">reciprocal</b></span>
+          <span><i class="sw sw-off">✗</i><b id="reject-key">off curve</b></span>
+          <span><i class="sw sw-c">◆</i>macro De = 1</span>
+          <span><i class="sw sw-sign">✗</i>outside range</span>
+        </div>
+        <div class="canvas-presets" id="canvas-presets" role="group" aria-label="Illustrative tensor samples"></div>
+        <div class="puck crystal" id="puck" aria-hidden="true">◆</div>
+      </div>
+    </div>
+    <div class="axis-bottom"><span class="note" id="axis-bottom-note">◆ De = 1 · reciprocal curve</span><span id="axis-bottom-label">Space cell →</span></div>
+    <div class="home-zoom" id="home-zoom" tabindex="0" role="slider" aria-label="Near home: depletion in parts per billion" aria-valuemin="0" aria-valuemax="1000000000" aria-valuenow="0"></div>
+  </section>
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0"></div>
+  <aside class="sidebar" aria-label="Selected point details">
+    <div class="side-head">
+      <div class="side-head-main">
+        <div class="kicker">Comoving sample · α ≈ 1/137</div>
+        <div class="verdict"><div class="badge" id="badge">◆</div><h1 id="verdict-word">Macro crossover</h1></div>
+        <h2 class="sec">Sample <button type="button" class="tok" data-tok="tensor" aria-haspopup="dialog" aria-expanded="false">tensor</button></h2>
+      </div>
+      <div class="xyz-split" id="xyz-split" aria-label="Split the squared amplitude over three axes">
+        <div class="split-pad" id="split-pad" tabindex="0" role="slider" aria-label="XYZ split circle. Drag the dot toward X at the top, Y at the bottom right, or Z at the bottom left to grow that share. Middle is equal thirds, a corner is 100 percent. Arrow keys move the dot, Home resets to equal." aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" aria-valuetext="X 33⅓%, Y 33⅓%, Z 33⅓% — equally shared" title="XYZ split — drag the dot toward X, Y, or Z · middle = equal · corner = 100%">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle class="split-ring" cx="50" cy="50" r="38"></circle>
+            <polygon class="split-tri" points="50,12 82.9,69 17.1,69"></polygon>
+            <line class="split-spoke" x1="50" y1="50" x2="50" y2="12"></line>
+            <line class="split-spoke" x1="50" y1="50" x2="82.9" y2="69"></line>
+            <line class="split-spoke" x1="50" y1="50" x2="17.1" y2="69"></line>
+            <circle class="split-center" cx="50" cy="50" r="2.2"></circle>
+            <circle class="split-vertex" cx="50" cy="12" r="2.6"></circle>
+            <circle class="split-vertex" cx="82.9" cy="69" r="2.6"></circle>
+            <circle class="split-vertex" cx="17.1" cy="69" r="2.6"></circle>
+            <text class="split-vlab" x="50" y="8" text-anchor="middle">X</text>
+            <text class="split-vlab" x="90" y="77" text-anchor="middle">Y</text>
+            <text class="split-vlab" x="10" y="77" text-anchor="middle">Z</text>
+          </svg>
+          <div class="split-dot" id="split-dot" aria-hidden="true"></div>
+        </div>
+        <span class="split-tag" aria-hidden="true">split</span>
+        <button type="button" class="tok sign-help split-help" data-tok="xyzsplit" aria-haspopup="dialog" aria-expanded="false" aria-label="About the XYZ split at this point" title="About the XYZ split at this point">?</button>
+        <button type="button" class="split-reset" id="split-reset" aria-label="Reset XYZ split to equal thirds" title="Reset to equal thirds (X = Y = Z)">equal</button>
+      </div>
+    </div>
+    <div class="tensor-top">
+      <div class="tensor" id="tensor" aria-label="The full tensor at this point"></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Detail sections">
+      <button type="button" role="tab" id="tab-details" aria-selected="true" aria-controls="pane-details">Details</button>
+      <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="pane-other">Other cells</button>
+      <button type="button" role="tab" id="tab-limit" aria-selected="false" aria-controls="pane-limit">The limit</button>
+    </div>
+    <div class="side-body">
+      <section class="tabpane" id="pane-details" role="tabpanel" aria-labelledby="tab-details">
+        <div class="pair ts-pair" id="ts-pair">
+          <div><span class="k">Time cell</span><button type="button" class="pct-v pct-btn" id="pair-time-pct" data-slider="time" aria-pressed="false" title="Make the slider change Time %"><span class="pad" aria-hidden="true">00</span>0.005%</button><span class="pct-bar" data-slider="time" aria-hidden="true" title="Make the slider change this %"></span><span class="v" id="pair-time"><span class="sign-tok neg">−</span>0.000053 · of home</span></div>
+          <div class="ts-balance" id="ts-balance" tabindex="0" role="slider" aria-label="Time and Space tradeoff. Drag left for home, right for the macro crossover." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Macro crossover" title="Drag: ◀ home · macro crossover ▶"><span class="k">Tradeoff</span><span class="ts-track" id="ts-track"><span class="ts-handle" id="ts-handle" aria-hidden="true">↔</span></span><span class="ts-ends" aria-hidden="true"><span>◀ time</span><span>space ▶</span></span></div>
+          <div><span class="k" id="pair-space-label">Space cell</span><button type="button" class="pct-v pct-btn" id="pair-space-pct" data-slider="space" aria-pressed="false" title="Make the slider change Space %">100.000%</button><span class="pct-bar" data-slider="space" aria-hidden="true" title="Make the slider change this %"></span><span class="v" id="pair-space">18,769.0 · of ◆</span></div>
+        </div>
+        <div class="pair strain">
+          <div class="combined"><span class="k"><button type="button" class="tok" data-tok="gamma" aria-haspopup="dialog" aria-expanded="false">γ</button> · <button type="button" class="tok" data-tok="de" aria-haspopup="dialog" aria-expanded="false">De</button></span><button type="button" class="pct-v pct-btn" id="strain-de-pct" data-slider="de" aria-pressed="true" title="Make the slider change γ / macro De %">100.000%</button><span class="pct-bar" data-slider="de" aria-hidden="true" title="Make the slider change this %"></span><span class="v" id="strain-raw">γ 137.00 · De 1.0000 · of ◆</span></div>
+          <div><span class="k"><button type="button" class="tok" data-tok="alphas" aria-haspopup="dialog" aria-expanded="false">α<sub>s</sub></button></span><button type="button" class="pct-v pct-btn" id="strain-alphas-pct" data-slider="alphas" aria-pressed="false" title="Make the slider change αs %"><span class="pad" aria-hidden="true">00</span>0.73<span class="z">0</span>%</button><span class="pct-bar" data-slider="alphas" aria-hidden="true" title="Make the slider change this %"></span><span class="v" id="strain-alphas">0.0073 · of home</span></div>
+        </div>
+        <div class="de-wrap" id="de-wrap">
+          <div class="de-labels"><span id="slider-left"><button type="button" class="tok" data-tok="gamma" aria-haspopup="dialog" aria-expanded="false">γ</button>/<button type="button" class="tok" data-tok="de" aria-haspopup="dialog" aria-expanded="false">De</button> 0%</span><span>macro <button type="button" class="tok" data-tok="de" aria-haspopup="dialog" aria-expanded="false">De</button></span><span id="slider-right">100% · ◆</span></div>
+          <div class="de-bar" id="de-bar" tabindex="0" role="slider" aria-label="gamma / macro De % slider. Drag or scroll to pick gamma / macro De along the continuum. Click any % above to make the slider change that instead." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="De 100.000%, macro crossover"><div class="de-marker" id="de-marker"></div></div>
+        </div>
+        <div class="clock-vs" id="clock-vs"><span class="clock-head" id="clock-head">Clock loses about 23.8 hours per day vs empty space</span><span class="clock-raw" id="clock-raw">Time −0.000053 · empty space = 0, exactly on time</span></div>
+        <div class="edge-note" id="edge-note" hidden></div>
+      </section>
+      <section class="tabpane" id="pane-other" role="tabpanel" aria-labelledby="tab-other" hidden></section>
+      <section class="tabpane" id="pane-limit" role="tabpanel" aria-labelledby="tab-limit" hidden></section>
+    </div>
+    <div class="side-foot"><p class="reason" id="reason"></p></div>
+  </aside>
+</div>
+<footer class="statusbar">
+  <span>Time <b id="status-time"><span class="sign-tok neg">−</span>0.000053</b> <button type="button" class="status-pct" id="status-time-pct" data-slider="time" aria-pressed="false" title="Make the slider change Time %"><span class="pad" aria-hidden="true">00</span>0.005%</button></span>
+  <span><span id="status-space-label">Space</span> <b id="status-space">18,769.0</b> <button type="button" class="status-pct" id="status-space-pct" data-slider="space" aria-pressed="false" title="Make the slider change Space %">100.000%</button></span>
+  <span id="status-strain-de"></span>
+  <button type="button" class="tok help-btn" data-tok="apphelp" aria-haspopup="dialog" aria-expanded="false" aria-label="App help">?</button>
+</footer>
+</div>
+<div class="help-backdrop" id="help-backdrop" hidden>
+  <section class="help-sheet" role="dialog" aria-labelledby="help-title">
+    <div class="help-head"><h2 id="help-title"></h2><button type="button" class="help-close" id="help-close" aria-label="Close help">✕</button></div>
+    <p><span class="tag is">What it is</span><span id="help-is"></span></p>
+    <p><span class="tag isnt">What it isn't</span><span id="help-isnt"></span></p>
+    <p class="formula" id="help-formula"></p>
+  </section>
+</div>
+<script>
+      var ALPHA = 1 / 137;
+      var EDGE_S = (1/ALPHA) ** 2;
+      var EDGE_T = -1 / EDGE_S;
+      var viewMode = "space";
+      function isOffdiagMode() { return viewMode === "shear" || viewMode === "spin"; }
+      var spinBalance = 1;
+      function spinBalanceSign() { return spinBalance < 0 ? -1 : 1; }
+      function signedSpin(mag) { return spinBalanceSign() * Math.abs(mag); }
+      function netSpin(u) { return spinBalance * Math.abs(u); }
+      function spinBalancePctText() {
+        var pct = Math.round(spinBalance * 100);
+        return (pct > 0 ? "+" : pct < 0 ? "−" : "") + Math.abs(pct) + "%";
+      }
+      function plotXValue(s) { return viewMode === "spin" ? Math.abs(s) : s; }
+      function axisSignedValue(u) {
+        var v = axisValue(X_TICKS, u);
+        return viewMode === "spin" ? signedSpin(v) : v;
+      }
+      var xyzSplit = { space: [1 / 3, 1 / 3, 1 / 3],
+                       shear: [1 / 3, 1 / 3, 1 / 3],
+                       spin:  [1 / 3, 1 / 3, 1 / 3] };
+      function splitFracs() { return xyzSplit[viewMode]; }
+      function splitIsEqual() {
+        return splitFracs().every(function (f) {
+          return Math.abs(f - 1 / 3) < 1e-9;
+        });
+      }
+      /* integer % labels that always sum to 100 (largest
+         remainder); equal thirds keep their exact 33⅓% */
+      function splitPctLabels() {
+        if (splitIsEqual()) return ["33⅓%", "33⅓%", "33⅓%"];
+        var raw = splitFracs().map(function (f) { return f * 100; });
+        var base = raw.map(function (v) { return Math.floor(v); });
+        var left = 100 - base[0] - base[1] - base[2];
+        var order = [0, 1, 2].sort(function (a, b) {
+          return (raw[b] - base[b]) - (raw[a] - base[a]);
+        });
+        for (var i = 0; i < left; i++) base[order[i % 3]]++;
+        return base.map(function (v) { return v + "%"; });
+      }
+      function splitSummaryText() {
+        var lab = splitPctLabels();
+        return "X " + lab[0] + " · Y " + lab[1] + " · Z " + lab[2];
+      }
+      // Asymmetric Tensor preprint, §§1–3, 9.9 (vendored at b31ebfc).
+      // The axes describe a candidate sample, not an evolution law.
+      var SHEAR_SCALE = ALPHA ** 1.5;
+      function offdiagScale() { return viewMode === "spin" ? ALPHA : SHEAR_SCALE; }
+      var GLOSSARY = {
+        apphelp: {sym:"?", name:"Explore a comoving sample",
+          is:"Drag the plot or use arrow keys. Tap a marker for a numerical example. Tap a percentage to control that quantity with the bar. Each view remembers its own selection. Inspect all 16 cells above Details.",
+          isnt:"These are illustrative coordinates, not measurements or a time evolution. Green checks one algebraic condition. Amber means more information is needed.",
+          formula:"Time = U₀₀. Space = Uₓₓ = Uᵧᵧ = Uzz. ◆ marks macro De = 1. Axes use piecewise scales; read the ticks."},
+        tensor: {sym:"U", name:"Comoving tensor",
+          is:"A lower-index matrix at one point, in T, X, Y, Z order. Each view isolates one sector. Other skew entries are set to zero for that example.",
+          isnt:"A single sample cannot establish field evolution, stability or the presence of a particle.",
+          formula:"Binyamin Tsadik Bair-Mosheh, Asymmetric Tensor §3.3 · U = symmetric diagonal + antisymmetric pairs."},
+        gamma: {sym:"γ", name:"Inverse compliance",
+          is:"The factor by which a reference time interval exceeds the comoving interval at this sample.",
+          isnt:"The diagonal combines several kinds of load. It does not give a unique translation speed.",
+          formula:"γ = 1/αₛ = 1/√(−U₀₀)"},
+        alphas: {sym:"αₛ", name:"Scalar compliance",
+          is:"The square root of the remaining static pressure fraction.",
+          isnt:"The modulus ratio α, approximated by 1/137 here.",
+          formula:"αₛ² = −U₀₀ = Pstatic / Pc"},
+        de: {sym:"De", name:"Macroscopic crossover",
+          is:"The ratio of the modulus fraction to the sample’s scalar compliance. The diamond marks equality.",
+          isnt:"A local measurement of rotational loss or a test for a cavity. The spatial entries are still finite at the diamond.",
+          formula:"Asymmetric Tensor §9.9 · De_macro = α/αₛ = αγ. Here De_macro = 1 at γ = 137."},
+        shear: {sym:"U₀ᵢ", name:"Transverse shear",
+          is:"The horizontal axis gives the signed amplitude of the first row’s three skew cells. Positive cells correspond to negative slip components.",
+          isnt:"The percentage is amplitude, not pressure. The budget cost is quadratic.",
+          formula:"U₀ᵢ = −α v⊥ᵢ/c · cost = Σ U₀ᵢ² / α³"},
+        spin: {sym:"Ω", name:"Rotational vorticity",
+          is:"The plot sets the amplitude before the signed multiplier above it. Its percentage uses α as a reference. The matrix and normalized vorticity use the net value.",
+          isnt:"100% is not a spin limit. Zero multiplier simply sets these entries to zero.",
+          formula:"(Uyz, Uzx, Uxy) = −α tₚ (Ωx, Ωy, Ωz)"},
+        xyzsplit: {sym:"XYZ", name:"Squared component shares",
+          is:"Drag toward a vertex to place more of the squared amplitude on that axis. For rotation X refers to YZ, Y to ZX and Z to XY. This control shows directions with a common sign.",
+          isnt:"A split of the spatial diagonal. Each spatial diagonal stays identical. The displayed percentages are rounded.",
+          formula:"Component magnitude = |amplitude| × √share. Equal thirds give |amplitude|/√3."}
+      };
+      function tok(key, label) {
+        return '<button type="button" class="tok" data-tok="' + key +
+          '" aria-haspopup="dialog" aria-expanded="false">' + label + "</button>";
+      }
+      var X_TICKS_SPACE = [-1, 0, 0.5, 1, 2, 10, 100, 1000, EDGE_S, 1e6, 1e9];
+      var X_LABELS_SPACE = ["−1", "0", "½", "1", "2", "10", "100", "1k", "◆", "10⁶", "10⁹"];
+      var X_TICKS_SHEAR = [-.001, -SHEAR_SCALE, -.0004, -.0002, 0, .0002, .0004, SHEAR_SCALE, .001];
+      var X_LABELS_SHEAR = ["−.001","−α³ᐟ²","−4e-4","−2e-4","0","2e-4","4e-4","α³ᐟ²",".001"];
+      var X_TICKS_SPIN = [0, 1e-6, .0001, .001, ALPHA, .02, .1];
+      var X_LABELS_SPIN = ["0","1e-6",".0001",".001","α",".02",".1"];
+      var X_TICKS = X_TICKS_SPACE;
+      var X_LABELS = X_LABELS_SPACE;
+      var Y_TICKS = [1, .5, 0, -1e-9, EDGE_T, -.001, -.01, -.1, -.5, -1, -2];
+      var Y_LABELS = ["1", "½", "0", "−1e-9", "◆", "−.001", "−.01", "−.1", "−.5", "−1", "−2"];
+
+      function segInterp(a, b, f) {
+        if (f === 0) return a;
+        if (f === 1) return b;
+        if (a !== 0 && b !== 0 && (a > 0) === (b > 0) &&
+            Math.abs(a) >= 1 && Math.abs(b) >= 1 || (a < 0 && b < 0)) {
+          var la = Math.log10(Math.abs(a)), lb = Math.log10(Math.abs(b));
+          return Math.sign(a) * Math.pow(10, la + (lb - la) * f);
+        }
+        if (a > 0 && b > 0) {
+          var pa = Math.log10(a), pb = Math.log10(b);
+          return Math.pow(10, pa + (pb - pa) * f);
+        }
+        return a + (b - a) * f;
+      }
+      function axisValue(ticks, u) {
+        var n = ticks.length - 1;
+        var x = Math.min(Math.max(u, 0), 1) * n;
+        var i = Math.min(Math.floor(x), n - 1);
+        return segInterp(ticks[i], ticks[i + 1], x - i);
+      }
+      function axisPos(ticks, val) {
+        var n = ticks.length - 1;
+        for (var i = 0; i < n; i++) {
+          var a = ticks[i], b = ticks[i + 1];
+          var lo = Math.min(a, b), hi = Math.max(a, b);
+          if (val >= lo && val <= hi) {
+            var f;
+            var logSeg = (a < 0 && b < 0) || (a > 0 && b > 0);
+            if (logSeg && a !== 0 && b !== 0 && val !== 0) {
+              f = (Math.log10(Math.abs(val)) - Math.log10(Math.abs(a))) /
+                  (Math.log10(Math.abs(b)) - Math.log10(Math.abs(a)));
+            } else {
+              f = b === a ? 0 : (val - a) / (b - a);
+            }
+            return (i + Math.min(Math.max(f, 0), 1)) / n;
+          }
+        }
+        return val < Math.min(ticks[0], ticks[n]) ? (ticks[0] < ticks[n] ? 0 : 1)
+                                                 : (ticks[0] < ticks[n] ? 1 : 0);
+      }
+
+      function signOf(n) { return n < 0 ? "−" : n > 0 ? "+" : "\u00a0"; }
+      function fmtSci(n, signed) {
+        var e = Math.floor(Math.log10(Math.abs(n)));
+        var m = Math.abs(n) / Math.pow(10, e);
+        if (m >= 9.995) { m /= 10; e++; }
+        var sup = String(e).replace(/-/g, "⁻").replace(/\d/g, function (d) {
+          return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d];
+        });
+        return (signed ? signOf(n) : "") + m.toFixed(2) + "×10" + sup;
+      }
+      function nearOneDecimals(diff) {
+        if (!(diff > 5e-13 && diff < 5e-6)) return 0;
+        if (diff < 5e-11)
+          return Math.min(12, Math.ceil(-Math.log10(diff)) + 1);
+        return Math.min(10, Math.max(7, Math.ceil(-Math.log10(diff)) + 1));
+      }
+      function fmtTime(n) {
+        if (n !== 0 && Math.abs(n) < 0.0001) return fmtSci(n, true);
+        var d = nearOneDecimals(Math.abs(Math.abs(n) - 1));
+        return signOf(n) + Math.abs(n).toFixed(d || 6);
+      }
+      function fmtSpace(n) {
+        if (Math.abs(n) >= 1000000) return fmtSci(n, true);
+        var d = nearOneDecimals(Math.abs(Math.abs(n) - 1));
+        if (d) return signOf(n) + Math.abs(n).toFixed(d);
+        return signOf(n) + Math.abs(n).toLocaleString("en-US", {maximumSignificantDigits:7});
+      }
+      function fmtOffdiag(n) {
+        return n && Math.abs(n) < 1e-5 ? fmtSci(n,true) : signOf(n) + Math.abs(n).toFixed(7);
+      }
+      function fmtGamma(n) {
+        if (n === null || !isFinite(n)) return "—";
+        if (n >= 1000) return fmtSci(n, false);
+        var d = nearOneDecimals(Math.abs(n - 1));
+        if (d) return n.toFixed(d);
+        var parts = n.toFixed(2).split(".");
+        return parts[0].padStart(3, "0") + "." + parts[1];
+      }
+      function fmtUnit(n) {
+        if (n === null || !isFinite(n)) return "—";
+        if (n > 0 && n < 0.0001) return fmtSci(n, false);
+        if (n >= 100) return n.toFixed(1);
+        if (n >= 10) return n.toFixed(2);
+        var d = nearOneDecimals(Math.abs(n - 1));
+        return n.toFixed(d || 4);
+      }
+      function fmtPct(frac) {
+        var pct = Math.abs(frac) * 100;
+        if (pct > 0 && pct < .001) return fmtSci(pct,false) + "%";
+        var diff = Math.abs(Math.abs(frac) - 1);
+        if (diff > 5e-13 && diff < 5e-6)
+          return pct.toFixed(diff >= 5e-11 ? 8 : 10) + "%";
+        if (pct >= 100000) return fmtSci(pct, false) + "%";
+        if (pct >= 1000) return Math.round(pct).toLocaleString("en-US") + "%";
+        var parts = pct.toFixed(3).split(".");
+        return parts[0].padStart(3, "0") + "." + parts[1] + "%";
+      }
+      function signTok(sign) {
+        return '<span class="sign-tok ' + (sign === "+" ? "pos" : "neg") +
+               '">' + sign + "</span>";
+      }
+      function dimZeros(str, tokenSign) {
+        var m = /^([+−\s]?)([\d,]+)(?:\.(\d+))?(%)?$/.exec(str);
+        if (!m) {
+          /* scientific notation (3.72×10⁹, −2.69×10⁻¹⁰):
+             a leading + is dropped, a − gets its disc;
+             ∞ / — have no sign to tokenise */
+          if (tokenSign && str[0] === "+") return str.slice(1);
+          if (tokenSign && str[0] === "−")
+            return signTok(str[0]) + str.slice(1);
+          return str;
+        }
+        var sign = m[1], int = m[2], frac = m[3], pct = m[4] || "";
+        if (tokenSign && sign === "+") sign = "";
+        else if (tokenSign && sign === "−") sign = signTok(sign);
+        var firstSig = -1;
+        for (var i = 0; i < int.length; i++) {
+          if (int[i] >= "1" && int[i] <= "9") { firstSig = i; break; }
+        }
+        var lead = firstSig === -1 ? int.slice(0, -1) : int.slice(0, firstSig);
+        var rest = firstSig === -1 ? int.slice(-1) : int.slice(firstSig);
+        var html = (lead ? '<span class="pad" aria-hidden="true">' + lead + "</span>" : "") +
+          sign + rest;
+        if (frac !== undefined) {
+          var lastSig = -1;
+          for (var j = frac.length - 1; j >= 0; j--) {
+            if (frac[j] !== "0") { lastSig = j; break; }
+          }
+          if (lastSig === -1) {
+            html += '<span class="z">.' + frac + "</span>";
+          } else {
+            html += "." + frac.slice(0, lastSig + 1) +
+              (lastSig < frac.length - 1
+                ? '<span class="z">' + frac.slice(lastSig + 1) + "</span>" : "");
+          }
+        }
+        return html + pct;
+      }
+
+      /* near-home %s grow past the usual 8 chars (99.99999986%);
+         shrink those readouts so they still fit their box */
+      function fitPct(el, txt, base) {
+        if (txt.length > 8) el.style.fontSize = (base * 8 / txt.length).toFixed(3) + "rem";
+        else el.style.removeProperty("font-size");
+      }
+
+      var CLOCK_UNITS = [
+        { sec: 1e-9, short: "ns", full: "nanosecond" },
+        { sec: 1e-6, short: "µs", full: "microsecond" },
+        { sec: 1e-3, short: "ms", full: "millisecond" },
+        { sec: 1, short: "s", full: "second" },
+        { sec: 60, short: "min", full: "minute" },
+        { sec: 3600, short: "hr", full: "hour" },
+        { sec: 86400, short: "days", full: "day" }
+      ];
+      var CLOCK_PERIODS = [
+        { sec: 86400, short: "/day", full: "per day" },
+        { sec: 365.25 * 86400, short: "/yr", full: "per year" }
+      ];
+      function fmtClockNum(v, sig) {
+        if (!(v > 0)) return "0";
+        if (v >= 100) return String(Math.round(v));
+        var d = Math.max(0, sig - 1 - Math.floor(Math.log10(v)));
+        return String(parseFloat(v.toFixed(d)));
+      }
+      function clockChange(t) {
+        if (!(t >= -1 && t < 0)) return {aria:"Outside the clock domain"};
+        var delta = -(1 + t) / (1 + Math.sqrt(-t));
+        if (delta === 0)
+          return { compact: "0",
+                   headline: "Clock is exactly on time vs empty space — 0",
+                   aria: "clock exactly on time versus empty space, zero" };
+        var best = null;
+        CLOCK_PERIODS.forEach(function (per, pi) {
+          CLOCK_UNITS.forEach(function (unit) {
+            var v = -delta * per.sec / unit.sec;
+            if (v < 0.01 || v > 1000) return;
+            var score = Math.abs(Math.log10(v / 25)) + pi * 0.02;
+            if (!best || score < best.score)
+              best = { v: v, unit: unit, per: per, score: score };
+          });
+        });
+        if (!best) /* tinier than the table: nanoseconds per year */
+          best = { v: -delta * CLOCK_PERIODS[1].sec / CLOCK_UNITS[0].sec,
+                   unit: CLOCK_UNITS[0], per: CLOCK_PERIODS[1] };
+        var headNum = fmtClockNum(best.v, 3);
+        var unitFull = best.unit.full + (headNum === "1" ? "" : "s");
+        return {
+          compact: "−" + fmtClockNum(best.v, 2) + best.unit.short + best.per.short,
+          headline: "Clock loses about " + headNum + " " + unitFull +
+                    " " + best.per.full + " vs empty space",
+          aria: "clock loses about " + headNum + " " + unitFull +
+                " " + best.per.full + " versus empty space"
+        };
+      }
+
+      // The split controls fractions of the squared norm. Count each
+      // independent skew entry once, not both halves of the matrix.
+      function sampleMatrix(t, s) {
+        const space = isOffdiagMode() ? (t < 0 ? -1/t : null) : s;
+        const a = [[t,0,0,0], [0,space,0,0], [0,0,space,0], [0,0,0,space]];
+        if (isOffdiagMode()) {
+          const spin = viewMode === "spin";
+          const pairs = spin ? [[2,3],[3,1],[1,2]] : [[0,1],[0,2],[0,3]];
+          pairs.forEach(([r,c], i) => {
+            const v = (spin ? -netSpin(s) : s) * Math.sqrt(splitFracs()[i]);
+            a[r][c] = v;
+            a[c][r] = -v;
+          });
+        }
+        return a;
+      }
+      function metrics(t, s) {
+        if (!(t >= -1 && t < 0)) return null;
+        if (!isOffdiagMode() && (s < 1 || Math.abs(t*s + 1) > 4*Number.EPSILON)) return null;
+        const gamma = 1 / Math.sqrt(-t);
+        return {gamma, de: ALPHA * gamma};
+      }
+      function shearCost(s) { return (s / SHEAR_SCALE) ** 2; }
+      function classify(t, s) {
+        if (!metrics(t,s)) return "nonsense";
+        // Compare in Time coordinates to avoid subtracting two near-unit
+        // values when checking a sample placed on the shear boundary.
+        if (viewMode === "shear" && t < shearCost(s) - 1) return "nonsense";
+        if (viewMode === "spin" && netSpin(s) !== 0) return "strained";
+        if (t === -1) return "perfect";
+        if (t === EDGE_T) return "crystal";
+        return "sense";
+      }
+      function percent(value) {
+        return Number((100 * Math.abs(value)).toPrecision(5)) + "%";
+      }
+      function explain(t, s, kind, a) {
+        if (t === 0) return ["Limit only","As Time approaches zero from below, Space diverges. No finite reciprocal sample exists at zero."];
+        if (t > 0 || t < -1) return ["Outside range","Time must be negative and at least −1: the static pressure fraction is −Time."];
+        if (viewMode === "space") {
+          if (kind === "nonsense") return ["Off curve","Time × Space = " + (t*s).toPrecision(5) + ". Each spatial entry must equal −1/Time. Drag the green curve to restore reciprocity."];
+          const title = kind === "perfect" ? "Unloaded" : kind === "crystal" ? "Macro crossover" : "Reciprocal";
+          return [title, "Time × each Space cell = −1. " + (t >= EDGE_T ?
+            "Macro De ≥ 1. This is a finite diagonal, not a cavity diagnosis." :
+            "The sample fixes the remaining pressure fraction, not which loads used the rest.")];
+        }
+        if (viewMode === "shear") {
+          const norm = Math.hypot(a[0][1],a[0][2],a[0][3]);
+          const cost = shearCost(s);
+          const left = t - (cost - 1);
+          return [kind === "nonsense" ? "Over budget" : "Within budget",
+            "|v⊥|/c ≈ " + fmtUnit(norm / ALPHA) + ". Slip uses " + percent(cost) +
+            " of the full budget. " + (left < 0 ? "Excess: " : "Other loads: ") + percent(left) + "."];
+        }
+        const b = Math.hypot(a[2][3],a[3][1],a[1][2]);
+        if (b === 0) return ["Zero vorticity","All three antisymmetric spatial pairs vanish. A zero local value says nothing about circulation around a loop."];
+        const maxRadius = SHEAR_SCALE * Math.sqrt(1 + t) / b;
+        return ["Load unresolved","tₚ|Ω| ≈ " + fmtUnit(b / ALPHA) +
+          ". For orthogonal Clebsch surfaces the budget requires |rΩ|/ℓₚ ≤ " +
+          Number(maxRadius.toPrecision(5)) + ". The sample does not specify that length."];
+      }
+      /* ---------- mesh-gradient field on canvas ---------- */
+      var plot = document.getElementById("plot");
+      var canvas = document.getElementById("field-canvas");
+      var puck = document.getElementById("puck");
+
+      function hexRgb(h) {
+        return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+      }
+      function mix(a, b, f) {
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+      }
+      /* cached per color scheme: select() asks for colors several
+         times per frame while dragging / gliding, and reading
+         computed style each time forces a style flush mid-glide */
+      var paletteCache = null, paletteCacheDark = null;
+      function palette() {
+        var dark = !!(window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (paletteCache && paletteCacheDark === dark) return paletteCache;
+        var cs = getComputedStyle(document.documentElement);
+        function v(name) { return hexRgb(cs.getPropertyValue(name).trim()); }
+        var P = {
+          sense: v("--sense"), bright: v("--bright"), strained: v("--strained"),
+          crystal: v("--crystal"), off: v("--bad"), offDeep: v("--bad-deep"),
+          sign: v("--sign"), signDeep: v("--sign-deep"),
+          shattered: v("--shattered"), shatteredDeep: v("--shattered-deep"),
+          over: v("--over"), overDeep: v("--over-deep"),
+          teal: v("--teal"), olive: v("--olive"),
+          zero: cs.getPropertyValue("--zero").trim(), zeroRgb: v("--zero"),
+          crystalDeepCSS: cs.getPropertyValue("--crystal-deep").trim()
+        };
+        paletteCache = P; paletteCacheDark = dark;
+        return P;
+      }
+      function deRamp(de, P) {
+        var stops = [[0, P.bright], [0.28, P.sense], [0.55, P.teal], [0.8, P.olive], [1, P.crystal]];
+        var x = Math.min(Math.max(de, 0), 1);
+        for (var i = 0; i < stops.length - 1; i++) {
+          if (x <= stops[i + 1][0]) {
+            var f = (x - stops[i][0]) / (stops[i + 1][0] - stops[i][0]);
+            return mix(stops[i][1], stops[i + 1][1], f);
+          }
+        }
+        return P.crystal;
+      }
+      function deColorCSS(de) {
+        var P = palette(), c = deRamp(de, P);
+        return "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ")";
+      }
+      // Pixel width is a hit target, not a tolerance on the sample.
+      function drawField() {
+        const w = plot.clientWidth, h = plot.clientHeight;
+        if (!w || !h) return;
+        const scale = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.scale(scale,scale);
+        const colors = getComputedStyle(document.documentElement);
+        const color = key => colors.getPropertyValue("--"+key).trim();
+        const x = s => w*axisPos(X_TICKS,s);
+        const y = t => h*axisPos(Y_TICKS,t);
+        const band = (left,top,width,height,key) => {
+          const grad = ctx.createLinearGradient(0,top,0,top+height);
+          grad.addColorStop(0,color(key));
+          grad.addColorStop(1,color(key+"-deep"));
+          ctx.fillStyle = grad;
+          ctx.fillRect(left,top,width,height);
+        };
+        band(0,0,w,h,"sign");
+        const left = isOffdiagMode() ? 0 : x(1);
+        band(left,y(0),w-left,y(-1)-y(0),"bad");
+        function line(points, stroke, width) {
+          ctx.beginPath();
+          points.forEach(([u,v]) => ctx.lineTo(u,v));
+          ctx.lineWidth = width;
+          ctx.strokeStyle = stroke;
+          ctx.stroke();
+        }
+        if (viewMode === "space") {
+          const curve = [];
+          for (let i=0; i<=600; i++) {
+            const s = 10 ** (9*i/600);
+            curve.push([x(s),y(-1/s)]);
+          }
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          line(curve,"#142a3c66",18);
+          line(curve,color("bright"),13);
+        } else if (viewMode === "shear") {
+          // Sample the boundary by screen row so it remains continuous
+          // on the magnified near-zero part of the Time axis.
+          const lo = [], hi = [];
+          for (let i=0; i<=600; i++) {
+            const py = y(-1) + (y(0)-y(-1))*i/600;
+            const t = axisValue(Y_TICKS,py/h);
+            const cap = SHEAR_SCALE * Math.sqrt(Math.max(0, 1+t));
+            lo.push([x(-cap),py]); hi.push([x(cap),py]);
+          }
+          line(lo.reverse().concat(hi),"#fff",2.5);
+          const grad = ctx.createLinearGradient(0,y(-1),0,y(0));
+          grad.addColorStop(0,color("bright"));
+          grad.addColorStop(1,color("teal"));
+          ctx.fillStyle = grad;
+          ctx.fill();
+        } else {
+          const grad = ctx.createLinearGradient(0,y(-1),w,y(0));
+          grad.addColorStop(0,"#a26128");
+          grad.addColorStop(1,color("strained"));
+          ctx.fillStyle = grad;
+          ctx.fillRect(0,y(0),w,y(-1)-y(0));
+        }
+        for (const v of X_TICKS) line([[x(v),0],[x(v),h]],"#ffffff30",1);
+        for (const v of Y_TICKS) line([[0,y(v)],[w,y(v)]],"#ffffff30",1);
+        line([[0,y(0)],[w,y(0)]],color("zero"),2);
+        ctx.setLineDash([6,5]);
+        line([[0,y(EDGE_T)],[w,y(EDGE_T)]],"#e1eaff",2);
+        if (!isOffdiagMode()) line([[x(EDGE_S),0],[x(EDGE_S),h]],"#e1eaff",2);
+      }
+      var ylabels = document.getElementById("ylabels");
+      Y_LABELS.forEach(function (lab, i) {
+        var d = document.createElement("div");
+        if (Y_TICKS[i] === EDGE_T) d.className = "edge-lab";
+        d.textContent = lab;
+        d.style.top = (i / (Y_LABELS.length - 1) * 100) + "%";
+        if (i === 0) d.className = "lab-first";
+        if (i === Y_LABELS.length - 1) d.className = "lab-last";
+        ylabels.appendChild(d);
+      });
+      var xticks = document.getElementById("xticks");
+      function buildAxisLabels() {
+        xticks.className = "xticks" + (viewMode === "shear" ? " shear-ticks" : "");
+        xticks.innerHTML = "";
+        X_LABELS.forEach(function (lab, i) {
+          var d = document.createElement("div");
+          if (viewMode === "space" && X_TICKS[i] === EDGE_S) d.className = "edge-lab";
+          if (isOffdiagMode() && Math.abs(Math.abs(X_TICKS[i]) - offdiagScale()) < 1e-12)
+            d.className = "limit-lab";
+          d.textContent = lab;
+          if (i === 0) {
+            d.className = (d.className ? d.className + " " : "") + "first-tick";
+            d.style.left = "7px";
+            d.style.transform = "none";
+          } else if (i === X_LABELS.length - 1) {
+            d.style.right = "7px";
+            d.style.transform = "none";
+          } else {
+            d.style.left = (i / (X_LABELS.length - 1) * 100) + "%";
+          }
+          xticks.appendChild(d);
+        });
+      }
+      buildAxisLabels();
+
+      /* ---------- selection / detail panel ---------- */
+      var badge = document.getElementById("badge");
+      var verdictWord = document.getElementById("verdict-word");
+      var reasonEl = document.getElementById("reason");
+      var pairTime = document.getElementById("pair-time");
+      var pairSpace = document.getElementById("pair-space");
+      var strainRaw = document.getElementById("strain-raw");
+      var strainAlphas = document.getElementById("strain-alphas");
+      var clockVs = document.getElementById("clock-vs");
+      var clockHead = document.getElementById("clock-head");
+      var clockRaw = document.getElementById("clock-raw");
+      /* The clock headline (and its raw Time line) never wraps:
+         one line always, shrunk to fit its box when the wording
+         is too long at full size — no truncation, no overflow.
+         Refit whenever the text, the box width, or the visible
+         pane changes; a hidden box has no width, so it waits
+         until it is shown again. */
+      function fitOneLine(el) {
+        if (!el) return;
+        el.style.removeProperty("font-size");
+        var avail = el.clientWidth;
+        if (!avail) return;
+        var needed = el.scrollWidth;
+        if (needed > avail) {
+          var base = parseFloat(getComputedStyle(el).fontSize);
+          if (base) el.style.fontSize =
+            (base * avail / needed * 0.99).toFixed(2) + "px";
+        }
+      }
+      function fitClockVs() {
+        fitOneLine(clockHead);
+        fitOneLine(clockRaw);
+      }
+      var pairTimePct = document.getElementById("pair-time-pct");
+      var pairSpacePct = document.getElementById("pair-space-pct");
+      var strainDePct = document.getElementById("strain-de-pct");
+      var strainAlphasPct = document.getElementById("strain-alphas-pct");
+      var tsBalance = document.getElementById("ts-balance");
+      var tsHandle = document.getElementById("ts-handle");
+      var tensorEl = document.getElementById("tensor");
+      var current = { t: EDGE_T, s: EDGE_S };
+      var currentPreset = null;
+
+      var sliderMode = "de";
+      var SLIDER_MODES = {
+        time:   { name: "Time", decreasing: true },
+        space:  { name: "Space", decreasing: false },
+        shear:   { name: "Shear", decreasing: false },
+        spin:    { name: "Base spin", decreasing: false },
+        de:     { name: "gamma / macro De", decreasing: false },
+        alphas: { name: "alpha-sub-s", decreasing: true }
+      };
+      function sliderModeLabelHTML(mode) {
+        if (mode === "de") return tok("gamma", "γ") + "/" + tok("de", "De");
+        if (mode === "alphas") return tok("alphas", "α<sub>s</sub>");
+        return SLIDER_MODES[mode].name;
+      }
+      /* The selected quantity's current % as a 0..1 fraction, from
+         its actual value (so off-curve, Space % means the Space
+         cell's own %, matching the % the user clicked), or null
+         when this selection has no such quantity. */
+      function currentModeFrac(t, s, m, showStrain) {
+        if (sliderMode === "time") return t < 0 ? -t : null;
+        if (sliderMode === "space") return s > 0 ? s / EDGE_S : null;
+        if (sliderMode === "shear" || sliderMode === "spin") return Math.abs(s) / offdiagScale();
+        if (!showStrain || !m) return null;
+        if (sliderMode === "de") return m.de;
+        return 1 / m.gamma; /* alphas */
+      }
+      function gammaFromModeFrac(f) {
+        if (f <= 0) return 1;
+        if (sliderMode === "time") return 1 / Math.sqrt(f);
+        if (sliderMode === "space") return 137 * Math.sqrt(f);
+        if (sliderMode === "alphas") return 1 / f;
+        return 137 * f; /* de (gamma strain) */
+      }
+      /* Mini pixel progress bar under each %: 20 segments, filled
+         to that quantity's own % (not the slider's), quantized to
+         whole pixels. A quantity with no value here (strain/De or
+         alpha_s in sign-flip nonsense) shows an empty bar. */
+      var PCT_BAR_PIXELS = 20;
+      var pctBars = {};
+      document.querySelectorAll(".pct-bar").forEach(function (bar) {
+        var pixels = [];
+        for (var i = 0; i < PCT_BAR_PIXELS; i++) {
+          var px = document.createElement("i");
+          bar.appendChild(px);
+          pixels.push(px);
+        }
+        pctBars[bar.getAttribute("data-slider")] = { bar: bar, pixels: pixels };
+      });
+      function quantityFrac(key, t, s, m, showStrain) {
+        if (key === "time") return Math.abs(t);
+        if (key === "space") return Math.abs(s) / EDGE_S;
+        if (key === "shear" || key === "spin") return Math.abs(s) / offdiagScale();
+        if (!showStrain || !m) return null;
+        if (key === "de") return m.de;
+        return 1 / m.gamma; /* alphas */
+      }
+      function barFillCount(frac, segments) {
+        if (frac === null || !(frac > 0)) return 0;
+        var n = Math.round(Math.min(frac, 1) * segments);
+        if (n === 0 && frac >= 0.005) n = 1;
+        return n;
+      }
+      function updatePctBars(t, s, m, showStrain) {
+        Object.keys(pctBars).forEach(function (key) {
+          var entry = pctBars[key];
+          var frac = quantityFrac(key, t, s, m, showStrain);
+          var filled = barFillCount(frac, PCT_BAR_PIXELS);
+          entry.pixels.forEach(function (px, i) {
+            px.className = i < filled ? "on" : "";
+          });
+          entry.bar.className = "pct-bar" +
+            (frac !== null && frac > 1.0005 ? " over" :
+             frac !== null && frac >= 0.9995 &&
+             (key === "space" || key === "shear" || key === "spin" || key === "de") ? " edge" : "");
+        });
+      }
+
+      function renderTensor(a,kind) {
+        const labels = ["T","X","Y","Z"];
+        const shares = splitPctLabels();
+        const state = {perfect:"ok",sense:"ok",strained:"warn",crystal:"crystal",nonsense:"bad"}[kind];
+        let html = '<div class="lab"></div>';
+        labels.forEach((label,i) => {
+          const share = i && isOffdiagMode() ? ` <span class="lab-pct">${shares[i-1]}</span>` : "";
+          html += `<div class="lab">${label}${share}</div>`;
+        });
+        a.forEach((row,r) => {
+          html += `<div class="lab">${labels[r]}</div>`;
+          row.forEach((value,c) => {
+            const diag = r === c;
+            const active = diag || (viewMode === "shear" && (!r || !c)) ||
+              (viewMode === "spin" && r && c);
+            const txt = value === null ? "—" : !active ? "0" :
+              !diag ? fmtOffdiag(value) : r ? fmtSpace(value) : fmtTime(value);
+            const key = "U"+labels[r]+labels[c];
+            const cls = active ? (diag ? "diag " : "shear ")+state+(txt.length>10?" precise":"") : "";
+            const size = txt.length > 10 ? ".54" : txt.length > 7 ? ".68" : ".82";
+            const raw = value === null ? "undefined" : value;
+            html += `<div class="tcell ${cls}" title="${key} = ${raw}" style="font-size:${size}rem"><span>${dimZeros(txt,true)}</span></div>`;
+          });
+        });
+        tensorEl.innerHTML = html;
+      }
+      /* ---------- XYZ split + spin balance controls ----------
+         The split is one compact square in the panel's
+         top-right corner holding a circular three-way
+         compass: X, Y, Z
+         120° apart on a circle, dot in the middle = equally
+         shared, dragging the dot toward an axis grows that
+         axis's share, a corner = 100%. The dot's position is
+         the barycentric mix of the three corners, so shares
+         always sum to 100%. Wired straight into select(), so
+         the tensor, readouts, split help, and explanation all
+         update live as the dot moves. */
+      var splitPad = document.getElementById("split-pad");
+      var splitDot = document.getElementById("split-dot");
+      /* corner directions, X up, Y bottom-right, Z bottom-left;
+         the pad's circle radius is 38% of its size (the SVG
+         ring), corners on the ring */
+      var SPLIT_DIRS = [[0, -1], [Math.sqrt(3) / 2, 0.5],
+                        [-Math.sqrt(3) / 2, 0.5]];
+      var SPLIT_R = 38;
+      function splitPointFromWeights(w) {
+        var x = 0, y = 0;
+        for (var i = 0; i < 3; i++) {
+          x += w[i] * SPLIT_DIRS[i][0];
+          y += w[i] * SPLIT_DIRS[i][1];
+        }
+        return [x, y];
+      }
+      function splitWeightsFromPoint(qx, qy) {
+        var w = SPLIT_DIRS.map(function (d) {
+          return 1 / 3 + (2 / 3) * (qx * d[0] + qy * d[1]);
+        });
+        /* clamp to the triangle: outside an edge, that axis
+           drops to 0 and the other two share the rest; past a
+           corner, that axis takes 100% */
+        w = w.map(function (v) { return Math.max(v, 0); });
+        var sum = w[0] + w[1] + w[2];
+        w = w.map(function (v) { return v / sum; });
+        /* tiny snaps so exact states are reachable by drag:
+           middle = equal thirds, corner = 100%, edge = 0 */
+        if (w.every(function (v) { return Math.abs(v - 1 / 3) < 0.01; }))
+          return [1 / 3, 1 / 3, 1 / 3];
+        for (var i = 0; i < 3; i++) {
+          if (w[i] > 0.99) {
+            var corner = [0, 0, 0]; corner[i] = 1; return corner;
+          }
+          if (w[i] < 0.005) {
+            w[i] = 0;
+            var rest = w[(i + 1) % 3] + w[(i + 2) % 3];
+            if (rest > 0) {
+              w[(i + 1) % 3] /= rest; w[(i + 2) % 3] /= rest;
+            }
+          }
+        }
+        return w;
+      }
+      function setSplitWeights(w) {
+        xyzSplit[viewMode] = w;
+        select(current.t, current.s, currentPreset);
+      }
+      var spinBalanceInput = document.getElementById("spin-balance");
+      var spinBalanceOut = document.getElementById("spin-balance-out");
+      function updateSpinBalanceUI() {
+        if (!spinBalanceInput) return;
+        var pct = Math.round(spinBalance * 100);
+        if (parseFloat(spinBalanceInput.value) !== pct)
+          spinBalanceInput.value = pct;
+        if (spinBalanceOut) spinBalanceOut.textContent = spinBalancePctText();
+        spinBalanceInput.setAttribute("aria-valuetext", spinBalancePctText() + " of selected amplitude");
+      }
+      function updateSplitUI(t, s) {
+        updateSpinBalanceUI();
+        var fracs = splitFracs();
+        if (splitDot) {
+          var p = splitPointFromWeights(fracs);
+          splitDot.style.left = (50 + SPLIT_R * p[0]) + "%";
+          splitDot.style.top = (50 + SPLIT_R * p[1]) + "%";
+        }
+        if (splitPad) {
+          splitPad.setAttribute("aria-valuenow",
+            Math.round(Math.max(fracs[0], fracs[1], fracs[2]) * 100));
+          splitPad.setAttribute("aria-valuetext",
+            splitSummaryText() + (splitIsEqual()
+              ? " — equally shared"
+              : " — shares sum to 100 percent"));
+        }
+      }
+      if (splitPad) {
+        var splitDragging = false;
+        function splitPadTo(clientX, clientY) {
+          var rect = splitPad.getBoundingClientRect();
+          var qx = ((clientX - rect.left) / rect.width * 100 - 50) / SPLIT_R;
+          var qy = ((clientY - rect.top) / rect.height * 100 - 50) / SPLIT_R;
+          setSplitWeights(splitWeightsFromPoint(qx, qy));
+        }
+        splitPad.addEventListener("pointerdown", function (e) {
+          splitDragging = true;
+          splitPad.classList.add("dragging");
+          if (splitPad.setPointerCapture) {
+            try { splitPad.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          splitPadTo(e.clientX, e.clientY);
+          e.preventDefault();
+        });
+        splitPad.addEventListener("pointermove", function (e) {
+          if (splitDragging) splitPadTo(e.clientX, e.clientY);
+        });
+        function splitPadEnd() {
+          splitDragging = false;
+          splitPad.classList.remove("dragging");
+        }
+        splitPad.addEventListener("pointerup", splitPadEnd);
+        splitPad.addEventListener("pointercancel", splitPadEnd);
+        splitPad.addEventListener("keydown", function (e) {
+          var step = e.shiftKey ? 0.18 : 0.06, dx = 0, dy = 0;
+          if (e.key === "ArrowLeft") dx = -step;
+          else if (e.key === "ArrowRight") dx = step;
+          else if (e.key === "ArrowUp") dy = -step;
+          else if (e.key === "ArrowDown") dy = step;
+          else if (e.key === "Home") {
+            setSplitWeights([1 / 3, 1 / 3, 1 / 3]);
+            e.preventDefault();
+            return;
+          } else return;
+          var p = splitPointFromWeights(splitFracs());
+          setSplitWeights(splitWeightsFromPoint(p[0] + dx, p[1] + dy));
+          e.preventDefault();
+        });
+      }
+      var splitResetBtn = document.getElementById("split-reset");
+      if (splitResetBtn) splitResetBtn.addEventListener("click", function () {
+        setSplitWeights([1 / 3, 1 / 3, 1 / 3]);
+      });
+      if (spinBalanceInput) spinBalanceInput.addEventListener("input", function () {
+        spinBalance = Math.min(Math.max(
+          parseFloat(spinBalanceInput.value) / 100, -1), 1);
+        if (viewMode === "spin")
+          select(current.t, signedSpin(current.s), currentPreset);
+        else updateSpinBalanceUI();
+      });
+
+      // Numerical examples only: no object labels or inferred fields.
+      var PRESETS_SPACE = [
+        {label:"Home",name:"Unloaded",t:-1,s:1,lift:30,hz:true,hzRow:1},
+        {label:"¼ left",name:"Quarter static pressure",t:-.25,s:4,lift:30},
+        {label:"1%",name:"One percent left",t:-.01,s:100,lift:30},
+        {label:"De = 1",name:"Macro crossover",t:EDGE_T,s:EDGE_S,lift:30},
+        {label:"10⁶",name:"Beyond the crossover",t:-1e-6,s:1e6,lift:-32}
+      ];
+      [0.01,1,1000,1e6,1e8].forEach((ppb,i) => {
+        const t = -1 + ppb*1e-9;
+        const label = ppb >= 1e6 ? ppb/1e6+"M" : String(ppb);
+        PRESETS_SPACE.push({label,name:label+" ppb used",t,s:-1/t,canvas:false,hz:true,hzRow:i%2?1:3});
+      });
+      var PRESETS_SHEAR = [
+        {label:"Zero",name:"No slip",t:-1,s:0,lift:32},
+        {label:"−50%",name:"Negative half amplitude",t:-.75,s:-SHEAR_SCALE/2,lift:32},
+        {label:"+50%",name:"Positive half amplitude",t:-.75,s:SHEAR_SCALE/2,lift:32},
+        {label:"90%",name:"Nine tenths amplitude",t:-.1,s:SHEAR_SCALE*.9,lift:32}
+      ];
+      var PRESETS_SPIN = [
+        {label:"Zero",name:"No vorticity",t:-1,s:0,dx:66,lift:32},
+        {label:"0.1α",name:"Amplitude α/10",t:-.5,s:ALPHA/10,lift:32},
+        {label:"α",name:"Unit normalized amplitude before multiplier",t:-.01,s:ALPHA,lift:32},
+        {label:"4α",name:"Four times the reference amplitude",t:EDGE_T,s:4*ALPHA,lift:32}
+      ];
+      var PRESETS = PRESETS_SPACE;
+      var canvasPresetsEl = document.getElementById("canvas-presets");
+      var canvasPresetButtons = [];
+      function buildPresets() {
+        canvasPresetsEl.innerHTML = "";
+        canvasPresetButtons = [];
+        PRESETS.forEach(function (p) {
+          /* ppb-strip-only markers (the Strain near-home
+             cluster) get no canvas pill; buildHomeZoom below
+             adds their tappable strip pills */
+          if (p.canvas === false) return;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-pressed", "false");
+          if (p.name) {
+            var fullName = p.name + ", Time " + fmtTime(p.t);
+            b.setAttribute("aria-label", fullName);
+            b.setAttribute(typeof tooltipsSuppressed !== "undefined" && tooltipsSuppressed
+              ? "data-title-stashed" : "title", fullName);
+          }
+          b.className = "canvas-preset";
+          b.textContent = p.label;
+          b.setAttribute("data-preset", p.label);
+          b.style.left = (axisPos(X_TICKS, p.s) * 100) + "%";
+          b.style.top = (axisPos(Y_TICKS, p.t) * 100) + "%";
+          b.style.setProperty("--lift", (p.lift || 0) + "px");
+          b.style.setProperty("--dx", (p.dx || 0) + "px");
+          b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+          b.addEventListener("click", function () {
+            select(p.t, viewMode === "spin" ? signedSpin(p.s) : p.s, p);
+          });
+          canvasPresetsEl.appendChild(b);
+          /* Leader from the pill's edge to its exact point, so an
+             offset pill still reads as sitting at its Time/Space
+             (or shear/spin) spot. The pill center sits at
+             point + (dx, -lift), so the point lies along
+             (-dx, +lift) from the center; start the stem where
+             that ray leaves the pill ellipse and run it the
+             remaining distance. A pill already centered on (or
+             covering) its point needs no leader. */
+          var offX = p.dx || 0, offY = p.lift || 0;
+          var offLen = Math.hypot(offX, offY);
+          if (offLen > 4) {
+            var ux = -offX / offLen, uy = offY / offLen;
+            var rx = (b.offsetWidth || 48) / 2;
+            var ry = (b.offsetHeight || 32) / 2;
+            var edge = 1 / Math.sqrt((ux / rx) * (ux / rx) +
+                                     (uy / ry) * (uy / ry));
+            if (offLen - edge > 3) {
+              b.style.setProperty("--stem-x", (ux * edge) + "px");
+              b.style.setProperty("--stem-y", (uy * edge) + "px");
+              b.style.setProperty("--stem-len", (offLen - edge) + "px");
+              b.style.setProperty("--stem-ang",
+                (Math.atan2(offX, offY) * 180 / Math.PI) + "deg");
+            }
+          }
+          canvasPresetButtons.push({ b: b, p: p });
+        });
+        canvasPresetsEl.style.display = canvasPresetButtons.length ? "" : "none";
+        buildHomeZoom();
+      }
+      var homeZoomEl = document.getElementById("home-zoom");
+      var hzThumb = null, hzTrackEl = null, hzMarkerEls = [];
+      var HZ_MAX_PPB = 1000000000;
+      function hzLeftFromPpb(ppb) {
+        if (!(ppb > 0)) return 4;
+        if (ppb < 0.001) return 4 + ppb / 0.001 * 6;
+        return 10 + (Math.log10(Math.min(ppb, HZ_MAX_PPB)) + 3) / 12 * 87;
+      }
+      function hzPpbFromFrac(f) {
+        var left = 4 + Math.min(Math.max(f, 0), 1) * 93;
+        if (left <= 4) return 0;
+        if (left < 10) return (left - 4) / 6 * 0.001;
+        return Math.pow(10, -3 + (left - 10) / 87 * 12);
+      }
+      function currentHzFrac() {
+        var ppb = Math.max(0, (current.t + 1) * 1e9);
+        return Math.min(Math.max((hzLeftFromPpb(ppb) - 4) / 93, 0), 1);
+      }
+      /* keep each pill inside the track: the exact-0 and
+         rightmost pills would otherwise spill past the ends.
+         Only the pill shifts, by the few px needed; its row
+         keeps it clear of its neighbours. Re-run on resize. */
+      function positionHzMarkers() {
+        if (!hzTrackEl) return;
+        var w = hzTrackEl.clientWidth;
+        if (!w) return;
+        hzMarkerEls.forEach(function (entry) {
+          var half = (entry.b.offsetWidth / 2 + 1) / w * 100;
+          var shifted = entry.left + (entry.shift || 0) / w * 100;
+          var left = Math.min(Math.max(shifted, half), 100 - half);
+          entry.b.style.left = left + "%";
+        });
+      }
+      function buildHomeZoom() {
+        homeZoomEl.innerHTML = "";
+        hzThumb = null; hzTrackEl = null; hzMarkerEls = [];
+        if (viewMode !== "space") { homeZoomEl.style.display = "none"; return; }
+        homeZoomEl.style.display = "";
+        var entries = PRESETS_SPACE.filter(function (p) {
+          return p.hz;
+        }).map(function (p) {
+          return { p: p, ppb: Math.abs(p.t + 1) * 1e9 };
+        }).sort(function (a, b) { return a.ppb - b.ppb; });
+        var html = '<div class="hz-title"><span>⌂ load used · ppb</span>' +
+          '<span class="hz-sub">clock vs empty space · 0 = on time</span></div>' +
+          '<div class="hz-track"><div class="hz-line"></div><div class="hz-sep"></div>';
+        [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (e) {
+          html += '<div class="hz-tick" style="left:' +
+            hzLeftFromPpb(Math.pow(10, e)) + '%"></div>';
+        });
+        html += '<div class="hz-thumb" aria-hidden="true"></div></div>';
+        homeZoomEl.innerHTML = html;
+        var track = homeZoomEl.querySelector(".hz-track");
+        hzTrackEl = track;
+        hzThumb = homeZoomEl.querySelector(".hz-thumb");
+        entries.forEach(function (entry) {
+          var left = hzLeftFromPpb(entry.ppb);
+          /* pill label is the clock change vs empty space in
+             human units; the full phrase + raw Time ride in
+             the aria-label and title */
+          var clock = clockChange(entry.p.t);
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "hz-marker";
+          b.setAttribute("data-label", entry.p.label);
+          b.setAttribute("data-name", entry.p.name);
+          b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", entry.p.name + ", " + clock.aria +
+            ", Time " + fmtTime(entry.p.t));
+          b.setAttribute(typeof tooltipsSuppressed !== "undefined" && tooltipsSuppressed
+            ? "data-title-stashed" : "title", entry.p.name + " · " + clock.aria +
+            " · Time " + fmtTime(entry.p.t));
+          b.innerHTML = '<span aria-hidden="true">' + entry.p.label + "</span>" +
+            '<span class="hz-val" aria-hidden="true">' + clock.compact + "</span>";
+          b.style.left = left + "%";
+          b.style.top = (10 + (entry.p.hzRow || 0) * 20) + "%";
+          (function (preset) {
+            b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+            b.addEventListener("click", function () { select(preset.t, preset.s, preset); });
+          })(entry.p);
+          track.appendChild(b);
+          canvasPresetButtons.push({ b: b, p: entry.p });
+          hzMarkerEls.push({ b: b, left: left, shift: entry.p.hzShift || 0 });
+        });
+        positionHzMarkers();
+      }
+      buildPresets();
+
+      function select(t, s, preset) {
+        current = { t: t, s: s };
+        currentPreset = preset || null;
+        var kind = classify(t, s);
+        var a = sampleMatrix(t,s);
+        var m = metrics(t,s);
+        var sub = kind === "nonsense" ? (!m && !(t >= -1 && t < 0) ? "sign" : "offcurve") : null;
+        var verdict = explain(t,s,kind,a);
+        verdictWord.textContent = verdict[0];
+        reasonEl.textContent = verdict[1];
+        badge.textContent = sub ? "✗" : kind === "strained" ? "?" : kind === "crystal" ? "◆" : "✓";
+        badge.className = "badge " + (sub || kind);
+        clockVs.style.display = viewMode === "space" && m ? "" : "none";
+        if (viewMode === "space" && m) {
+          clockHead.textContent = clockChange(t).headline;
+          clockRaw.innerHTML = "Comoving clock rate αₛ = " + dimZeros(fmtUnit(1/m.gamma));
+          fitClockVs();
+        }
+
+        var offdiag = isOffdiagMode();
+        edgeNoteEl.hidden = !offdiag || !m;
+        if (offdiag && m) {
+          const spin = viewMode === "spin";
+          const entries = spin ? [a[2][3],a[3][1],a[1][2]] : a[0].slice(1);
+          const xyz = entries.map(v => Number((-v/ALPHA).toPrecision(4)));
+          edgeNoteEl.textContent = (spin ? "tₚΩ" : "v⊥/c") + " (X, Y, Z) = (" + xyz.join(", ") + ")";
+        }
+        var xName = viewMode === "spin" ? "Base spin" : viewMode === "shear" ? "Shear" : "Space";
+        var tTxt = fmtTime(t), sTxt = s === null ? "—" : offdiag ? fmtOffdiag(s) : fmtSpace(s);
+        var xFrac = offdiag ? s / offdiagScale() : s / EDGE_S;
+        var tPctTxt = fmtPct(t), xPctTxt = s === null ? "—" : fmtPct(xFrac);
+        pairTimePct.innerHTML = "<span>" + dimZeros(tPctTxt) + "</span>";
+        pairSpacePct.innerHTML = "<span>" + dimZeros(xPctTxt) + "</span>";
+        fitPct(pairTimePct, tPctTxt, 1.08);
+        fitPct(pairSpacePct, xPctTxt, 1.08);
+        pairTimePct.setAttribute("aria-label",
+          "Time " + fmtPct(t) + ". Make the slider change Time %.");
+        pairSpacePct.setAttribute("aria-label",
+          xName + " " + xPctTxt +
+          ". Make the slider change " + xName + " %.");
+        pairTime.innerHTML = dimZeros(tTxt, true) + " · of home";
+        pairSpace.innerHTML = dimZeros(sTxt, true) +
+          (viewMode === "spin" ? " · of α" : offdiag ? " · of α³ᐟ²" : " · of ◆");
+        if (tTxt.length > 9) pairTime.style.setProperty("font-size", ".52rem", "important");
+        else pairTime.style.removeProperty("font-size");
+        if (sTxt.length > 9) pairSpace.style.setProperty("font-size", ".52rem", "important");
+        else pairSpace.style.removeProperty("font-size");
+
+        var showStrain = !!m;
+        var dePctTxt = showStrain ? fmtPct(m.de) : "—";
+        var asPctTxt = showStrain ? fmtPct(1 / m.gamma) : "—";
+        strainDePct.innerHTML = showStrain ? "<span>" + dimZeros(dePctTxt) + "</span>" : "—";
+        strainAlphasPct.innerHTML = showStrain ? "<span>" + dimZeros(asPctTxt) + "</span>" : "—";
+        fitPct(strainDePct, dePctTxt, 1.02);
+        fitPct(strainAlphasPct, asPctTxt, 1.02);
+        strainDePct.setAttribute("aria-label",
+          "gamma / macro De " + (showStrain ? fmtPct(m.de) : "—") +
+          ". Make the slider change gamma / macro De %.");
+        strainAlphasPct.setAttribute("aria-label",
+          "alpha-sub-s " + (showStrain ? fmtPct(1 / m.gamma) : "—") +
+          ". Make the slider change alpha-sub-s %.");
+        var gammaTxt = showStrain ? fmtGamma(m.gamma) : "";
+        var alphasTxt = showStrain ? fmtUnit(1 / m.gamma) : "";
+        strainRaw.innerHTML = showStrain
+          ? "γ " + dimZeros(gammaTxt) + " · De " + dimZeros(fmtUnit(m.de)) + " · of ◆"
+          : "—";
+        strainAlphas.innerHTML = showStrain ? dimZeros(alphasTxt) + " · of home" : "—";
+        if (gammaTxt.length > 6) strainRaw.style.setProperty("font-size", ".52rem", "important");
+        else strainRaw.style.removeProperty("font-size");
+        if (alphasTxt.length > 6) strainAlphas.style.setProperty("font-size", ".52rem", "important");
+        else strainAlphas.style.removeProperty("font-size");
+        strainDePct.className = "pct-v pct-btn" + (kind === "crystal" ? " edge-v" : "");
+        updatePctBars(t, s, m, showStrain);
+
+        renderTensor(a, kind);
+        updateSplitUI(t, s);
+
+        /* Keep the center on the selected coordinate. */
+        puck.hidden = s === null;
+        puck.style.left = (axisPos(X_TICKS, plotXValue(s)) * 100) + "%";
+        puck.style.top = (axisPos(Y_TICKS, t) * 100) + "%";
+        puck.textContent = badge.textContent;
+        puck.className = "puck" +
+          (kind === "crystal" ? " crystal" :
+           kind === "strained" ? " strained" : sub ? " " + sub : "");
+
+        var deMarker = document.getElementById("de-marker");
+        if (showStrain && (kind === "sense" || kind === "perfect" || kind === "crystal")) {
+          badge.style.background = deColorCSS(m.de);
+          badge.style.color = m.de > 0.85 ? "#241b4d" : "#fff";
+          puck.style.background = deColorCSS(m.de);
+          puck.style.color = m.de > 0.85 ? "#241b4d" : "#fff";
+        } else {
+          badge.style.background = ""; badge.style.color = "";
+          puck.style.background = ""; puck.style.color = "";
+        }
+        var modeFrac = currentModeFrac(t, s, m, showStrain);
+        var modeShown = modeFrac !== null && (showStrain || sliderMode === "shear" || sliderMode === "spin");
+        if (deMarker) {
+          deMarker.style.display = modeShown ? "block" : "none";
+          if (modeShown)
+            deMarker.style.left = (Math.min(Math.max(modeFrac, 0), 1) * 100) + "%";
+        }
+        var deBar = document.getElementById("de-bar");
+        if (deBar) {
+          var modeName = SLIDER_MODES[sliderMode].name;
+          if (modeShown) {
+            var modePct = sliderMode === "time" ? fmtPct(t) :
+                          sliderMode === "space" ? fmtPct(s / EDGE_S) :
+                          sliderMode === "shear" || sliderMode === "spin" ? fmtPct(s / offdiagScale()) :
+                          fmtPct(modeFrac);
+            deBar.setAttribute("aria-valuenow",
+              String(Math.round(Math.min(Math.max(modeFrac, 0), 1) * 1000) / 10));
+            deBar.setAttribute("aria-valuetext",
+              modeName + " " + modePct + ", gamma " +
+              (m ? fmtGamma(m.gamma) : "—") + ", " + verdictWord.textContent);
+          } else {
+            deBar.setAttribute("aria-valuenow", "0");
+            deBar.setAttribute("aria-valuetext",
+              "No " + modeName + " % for this selection. Drag or scroll to pick " +
+              modeName + (offdiag ? "." : " on the continuum."));
+          }
+        }
+        /* tradeoff handle position: log-gamma, 0 = home (all time),
+           1 = macro crossover, 1/2 = Time % equals Space %.
+           Hidden when there is no gamma (sign flip / zero), dimmed
+           off the continuum, where dragging it snaps back on. */
+        var bFrac = m ? Math.min(Math.max(Math.log(m.gamma) / Math.log(137), 0), 1) : null;
+        if (tsHandle) {
+          tsHandle.style.display = bFrac === null ? "none" : "grid";
+          if (bFrac !== null) tsHandle.style.left = (bFrac * 100) + "%";
+        }
+        if (tsBalance) {
+          tsBalance.className = "ts-balance" +
+            (kind === "sense" || kind === "perfect" || kind === "crystal" ||
+             kind === "strained" ? "" : " dim") +
+            (tsBalance.classList.contains("dragging") ? " dragging" : "") +
+            (tsBalance.classList.contains("gliding") ? " gliding" : "");
+          if (bFrac !== null) {
+            tsBalance.setAttribute("aria-valuenow", String(Math.round(bFrac * 100)));
+            tsBalance.setAttribute("aria-valuetext",
+              (bFrac <= 0 && kind !== "nonsense"
+                 ? "Home. " :
+               bFrac === 1 && t === EDGE_T && kind !== "nonsense"
+                 ? "Macro crossover. " : "") +
+              "Time " + fmtPct(t) + ", Space " +
+              fmtPct((offdiag ? (t < 0 ? -1 / t : 0) : s) / EDGE_S) + ", " +
+              verdictWord.textContent);
+          } else {
+            tsBalance.setAttribute("aria-valuenow", "0");
+            tsBalance.setAttribute("aria-valuetext",
+              "No Time-Space tradeoff for this selection. Drag to pick a point on the continuum.");
+          }
+        }
+        if (showStrain) {
+          plot.setAttribute("aria-valuenow", String(Math.min(137,Math.round(m.gamma))));
+          plot.setAttribute("aria-valuetext",
+            "gamma " + fmtGamma(m.gamma) + ", Time " + tTxt + ", " +
+            xName + " " + sTxt + ", " + verdictWord.textContent);
+        } else {
+          plot.setAttribute("aria-valuenow", "1");
+          plot.setAttribute("aria-valuetext",
+            "Time " + tTxt + ", " + xName + " " + sTxt + ", " + verdictWord.textContent);
+        }
+        if (viewMode === "spin") {
+          plot.setAttribute("aria-valuetext",
+            "Time " + tTxt + ", Spin total magnitude " +
+            fmtOffdiag(Math.abs(s)) + ", balance " + spinBalancePctText() +
+            ", net spin " + fmtOffdiag(netSpin(s)) + ", XYZ split " + splitSummaryText() +
+            ", " + verdictWord.textContent);
+        }
+        canvasPresetButtons.forEach(function (entry) {
+          entry.b.setAttribute("aria-pressed", entry.p === preset ? "true" : "false");
+        });
+        /* ppb slider thumb: at the selection's deviation from
+           home, hidden past the strip's 10^9 ppb end (or
+           below home), dimmed when the point is not a legit
+           near-home continuum point — sliding it snaps back on */
+        if (hzThumb) {
+          var hzPpb = (t + 1) * 1e9;
+          var hzShown = viewMode === "space" && hzPpb >= 0 && hzPpb <= HZ_MAX_PPB;
+          hzThumb.style.display = hzShown ? "block" : "none";
+          if (hzShown) {
+            hzThumb.style.left = hzLeftFromPpb(hzPpb) + "%";
+            hzThumb.className = "hz-thumb" +
+              (kind === "sense" || kind === "perfect" ? "" : " dim");
+          }
+          homeZoomEl.setAttribute("aria-valuenow",
+            String(Math.round(Math.min(Math.max(hzPpb, 0), HZ_MAX_PPB) * 1000) / 1000));
+          homeZoomEl.setAttribute("aria-valuetext",
+            clockChange(t).aria + ", " + verdictWord.textContent +
+            (hzShown ? "" : ". Past the home zoom scale; " +
+                      "drag or scroll to slide back near home."));
+        }
+      }
+
+      /* ---------- hover tooltips vs adjusting ----------
+         Native title tooltips (tradeoff handle, % buttons, % bars)
+         pop up over the very readouts being adjusted when the
+         mouse sits still on them while scrolling. So the moment
+         scrolling starts, every title is stashed away; dragging
+         holds them off for the whole drag. They only come back
+         after a pause AND the next pointer move, so pausing
+         mid-adjustment to read the values never brings a tooltip
+         back over them. Plain hovering still gets the hints. */
+      var tooltipsSuppressed = false, tooltipHold = false;
+      var tooltipRestoreReady = false, tooltipTimer = null;
+      function suppressHoverTooltips() {
+        if (!tooltipsSuppressed) {
+          tooltipsSuppressed = true;
+          document.querySelectorAll("[title]").forEach(function (el) {
+            el.setAttribute("data-title-stashed", el.getAttribute("title"));
+            el.removeAttribute("title");
+          });
+        }
+        tooltipRestoreReady = false;
+        if (tooltipTimer) clearTimeout(tooltipTimer);
+        tooltipTimer = setTimeout(function () {
+          tooltipTimer = null;
+          tooltipRestoreReady = true;
+        }, 1500);
+      }
+      function holdHoverTooltips() {
+        tooltipHold = true;
+        suppressHoverTooltips();
+      }
+      function releaseHoverTooltips() {
+        tooltipHold = false;
+        suppressHoverTooltips();
+      }
+      document.addEventListener("wheel", suppressHoverTooltips,
+        { capture: true, passive: true });
+      document.addEventListener("pointermove", function () {
+        if (!tooltipsSuppressed || !tooltipRestoreReady || tooltipHold) return;
+        tooltipsSuppressed = false;
+        tooltipRestoreReady = false;
+        document.querySelectorAll("[data-title-stashed]").forEach(function (el) {
+          el.setAttribute("title", el.getAttribute("data-title-stashed"));
+          el.removeAttribute("data-title-stashed");
+        });
+      }, { passive: true });
+
+      /* ---------- inertia: fling that thing ----------
+         Every draggable / scrollable control tracks the velocity
+         of the thing itself (dot position in plot fractions,
+         position along the continuum, slider / tradeoff fraction).
+         A drag only flings when the release speed clears a high
+         minimum (flingMinSpeed below): slow, precise positioning
+         stops dead the moment you let go, with no glide at all,
+         and only a deliberate fast flick glides. Drag release
+         speed is averaged over the last ~64ms, so a lift-off
+         wobble or a few px of touch jitter in the final sample
+         can't fake a flick — the hand has to actually be moving
+         fast, sustained, at release. The glide starts at that
+         release speed, friction bleeding it exponentially
+         (tau ~0.4s, so a hard fling crosses most of the plot and
+         eases out without an abrupt stop at the tail). Edges are
+         walls: the macro crossover and home stop a continuum fling
+         dead, the plot walls kill only the into-the-wall
+         component so a free fling slides along them. Grabbing
+         anything stops the glide, and prefers-reduced-motion
+         turns inertia off entirely. Wheel glides keep the short
+         ~32ms velocity window (a scroll flick accelerates into
+         the release, so averaging over a long window would launch
+         far slower than the fingers were moving) and launch after
+         a 32ms gap with no wheel events (two frames: long enough
+         that OS momentum scrolling is never doubled, short enough
+         that the tail doesn't stall-then-resume), at the velocity
+         the scroll itself had reached. */
+      var glide = null;
+      var wheelGlideTimer = null, pendingWheelGlide = null;
+      var reducedMotionMQ = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      function newTracker() { return { samples: [], lastT: 0 }; }
+      function trackSample(tr, x, y) {
+        var now = performance.now();
+        tr.samples.push({ t: now, x: x, y: y });
+        tr.lastT = now;
+        while (tr.samples.length && now - tr.samples[0].t > 140)
+          tr.samples.shift();
+      }
+      function trackerVelocity(tr, windowMs) {
+        var s = tr.samples;
+        if (s.length < 2) return { vx: 0, vy: 0 };
+        var b = s[s.length - 1], a = s[0];
+        /* walk back only until the span covers the window, so
+           the estimate is the speed at release, not the average
+           of the whole flick (which reads as a stall on let-go).
+           Drags pass a longer window than wheel scrolls: touch
+           jitter in one final sample must not read as a flick. */
+        var win = windowMs || 32;
+        for (var i = s.length - 2; i >= 0; i--) {
+          a = s[i];
+          if (b.t - a.t >= win) break;
+        }
+        var dt = Math.max((b.t - a.t) / 1000, 0.012);
+        return { vx: (b.x - a.x) / dt, vy: (b.y - a.y) / dt };
+      }
+      /* Minimum release speed for a drag to fling, as a fraction
+         of the control's range per second. The bar is a fast
+         flick: ~600px/s of finger speed, and never less than
+         1.25 full ranges per second on a wide track (graph, ppb
+         strip on a big screen), so careful positioning — a few
+         hundred px/s at most, easing into the target — never
+         triggers a glide on any control. The 1.9 ceiling keeps
+         the narrow tradeoff track flingable at all: 600px/s
+         across its ~75px would be 8 ranges/s, past the glide
+         speed cap, while 1.9 ranges/s there is still ~140px/s
+         of sustained finger speed, far above precise nudging. */
+      var FLING_MIN_PX_PER_SEC = 600;
+      var FLING_MIN_FRAC_PER_SEC = 1.25;
+      var FLING_MAX_FRAC_PER_SEC = 1.9;
+      function flingMinSpeed(trackPx) {
+        if (!(trackPx > 0)) return FLING_MIN_FRAC_PER_SEC;
+        return Math.min(FLING_MAX_FRAC_PER_SEC,
+                        Math.max(FLING_MIN_FRAC_PER_SEC,
+                                 FLING_MIN_PX_PER_SEC / trackPx));
+      }
+      function clearWheelGlide() {
+        if (wheelGlideTimer) clearTimeout(wheelGlideTimer);
+        wheelGlideTimer = null;
+        pendingWheelGlide = null;
+      }
+      function cancelGlide() {
+        clearWheelGlide();
+        if (!glide) return;
+        cancelAnimationFrame(glide.raf);
+        if (glide.el) glide.el.classList.remove("gliding");
+        glide = null;
+        releaseHoverTooltips();
+      }
+      /* gamma for a position p along the continuum in display
+         space (0 = home, 1 = end of plot), interpolated in
+         log-gamma between the precomputed curve points */
+      function gammaFromP(p) {
+        p = Math.min(Math.max(p, 0), 1);
+        for (var i = 1; i < curvePts.length; i++) {
+          if (p <= curvePts[i].p || i === curvePts.length - 1) {
+            var a = curvePts[i - 1], b = curvePts[i];
+            var f = b.p === a.p ? 0 : (p - a.p) / (b.p - a.p);
+            f = Math.min(Math.max(f, 0), 1);
+            return Math.exp(Math.log(a.g) + (Math.log(b.g) - Math.log(a.g)) * f);
+          }
+        }
+        return 137;
+      }
+      function glideStep(now) {
+        if (!glide) return;
+        var dt = Math.min((now - glide.last) / 1000, 0.05);
+        glide.last = now;
+        if (dt > 0) {
+          var decay = Math.exp(-dt / glide.tau);
+          var k = glide.tau * (1 - decay); /* exact integral of v */
+          glide.x += glide.vx * k;
+          glide.y += glide.vy * k;
+          glide.vx *= decay;
+          glide.vy *= decay;
+          if (glide.x < 0) { glide.x = 0; if (glide.vx < 0) glide.vx = 0; }
+          if (glide.x > 1) { glide.x = 1; if (glide.vx > 0) glide.vx = 0; }
+          if (glide.y < 0) { glide.y = 0; if (glide.vy < 0) glide.vy = 0; }
+          if (glide.y > 1) { glide.y = 1; if (glide.vy > 0) glide.vy = 0; }
+          if (glide.kind === "free")
+            select(axisValue(Y_TICKS, glide.y), axisSignedValue(glide.x), null);
+          else if (glide.kind === "curve")
+            pickGamma(gammaFromP(glide.x));
+          else
+            glide.apply(glide.x);
+        }
+        var speed = Math.hypot(glide.vx, glide.vy);
+        if (speed < glide.stop) {
+          if (glide.el) glide.el.classList.remove("gliding");
+          glide = null;
+          releaseHoverTooltips();
+          return;
+        }
+        glide.raf = requestAnimationFrame(glideStep);
+      }
+      /* kind: "free" (x,y = plot fractions), "curve" (x = position
+         along the continuum), "frac" (x = slider/tradeoff fraction,
+         applied via apply). Returns true if a glide launched. */
+      function launchGlide(kind, x, y, vx, vy, apply, el, minSpeed) {
+        if (reducedMotionMQ && reducedMotionMQ.matches) return false;
+        var speed = Math.hypot(vx, vy);
+        if (!(speed >= minSpeed)) return false;
+        var cap = kind === "frac" ? 3.0 : 4.0;
+        if (speed > cap) { vx *= cap / speed; vy *= cap / speed; }
+        cancelGlide();
+        glide = {
+          kind: kind, x: x, y: y, vx: vx, vy: vy, apply: apply, el: el,
+          tau: kind === "frac" ? 0.35 : 0.4,
+          stop: kind === "frac" ? 0.012 : 0.015,
+          last: performance.now(), raf: 0
+        };
+        holdHoverTooltips();
+        if (el) el.classList.add("gliding");
+        glide.raf = requestAnimationFrame(glideStep);
+        return true;
+      }
+      function scheduleWheelGlide(kind, x, y, vx, vy, apply, el, minSpeed) {
+        pendingWheelGlide = { kind: kind, x: x, y: y, vx: vx, vy: vy,
+                              apply: apply, el: el, minSpeed: minSpeed };
+        if (wheelGlideTimer) clearTimeout(wheelGlideTimer);
+        wheelGlideTimer = setTimeout(function () {
+          wheelGlideTimer = null;
+          var p = pendingWheelGlide;
+          pendingWheelGlide = null;
+          if (p) launchGlide(p.kind, p.x, p.y, p.vx, p.vy,
+                             p.apply, p.el, p.minSpeed);
+        }, 32);
+      }
+      /* grabbing anything, or stepping with the keyboard, stops
+         a glide dead — the fling never fights the hand */
+      document.addEventListener("pointerdown", cancelGlide, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft" ||
+            e.key === "ArrowUp" || e.key === "ArrowDown" ||
+            e.key === "PageUp" || e.key === "PageDown" ||
+            e.key === "Home" || e.key === "End" ||
+            (e.key >= "0" && e.key <= "9"))
+          cancelGlide();
+      }, true);
+
+      /* ---------- drag along the continuum ---------- */
+      var curvePts = [];
+      for (var ci = 0; ci <= 240; ci++) {
+        var cg = 10 ** (4.5 * ci / 240);
+        var cu = axisPos(X_TICKS, cg * cg), cv = axisPos(Y_TICKS, -1 / (cg * cg));
+        curvePts.push({ g: cg, u: cu, v: cv, p: curvePosition(cu,cv) });
+      }
+      function curvePosition(u,v) { return (u - v + 0.6) / 1.3; }
+      function nearestGamma(u, v) {
+        var best = curvePts[0], bd = Infinity;
+        for (var i = 0; i < curvePts.length; i++) {
+          var du = curvePts[i].u - u, dv = curvePts[i].v - v;
+          var d = du * du + dv * dv;
+          if (d < bd) { bd = d; best = curvePts[i]; }
+        }
+        return { g: best.g, dist: Math.sqrt(bd) };
+      }
+      function pickGamma(g) {
+        g = Math.min(Math.max(g,1),Math.sqrt(1e9));
+        var t = -1/(g*g);
+        if (viewMode === "space") select(t,g*g,null);
+        else selectOffdiag(t,current.s);
+      }
+      function selectOffdiag(t,s) {
+        // Preserve the chosen skew entry. If no finite time could
+        // accommodate it, keep the candidate visible as over budget.
+        if (viewMode === "shear" && Math.abs(s) < SHEAR_SCALE)
+          t = Math.max(t,shearCost(s)-1);
+        select(t,s,null);
+      }
+      function selectCoupledOffdiag(s) {
+        selectOffdiag(current.t >= -1 && current.t < 0 ? current.t : -1,s);
+      }
+      var dragMode = null;
+      function pointerUV(e) {
+        var r = plot.getBoundingClientRect();
+        return {
+          u: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1),
+          v: Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1)
+        };
+      }
+      function handlePointer(e, isStart) {
+        var p = pointerUV(e);
+        if (isStart) {
+          var t = axisValue(Y_TICKS, p.v), s = axisValue(X_TICKS, p.u);
+          var kind = classify(t, s);
+          dragMode = isOffdiagMode() ? "free" :
+                     (kind === "sense" || kind === "perfect" || kind === "strained" ||
+                      kind === "crystal" || nearestGamma(p.u, p.v).dist < 0.09)
+                     ? "curve" : "free";
+        }
+        if (dragMode === "curve") {
+          pickGamma(nearestGamma(p.u, p.v).g);
+        } else {
+          select(axisValue(Y_TICKS, p.v), axisSignedValue(p.u), null);
+        }
+      }
+      var plotTrack = newTracker();
+      /* sample the hand itself, not the puck: on the continuum the
+         puck snaps to discrete curve points, and that quantization
+         makes a short release-velocity window read jumpy / slow */
+      function samplePlot(e) {
+        var p = pointerUV(e);
+        if (dragMode === "curve") trackSample(plotTrack, curvePosition(p.u,p.v), 0);
+        else trackSample(plotTrack, p.u, p.v);
+      }
+      plot.addEventListener("pointerdown", function (e) {
+        holdHoverTooltips();
+        plot.setPointerCapture(e.pointerId);
+        plot.classList.add("dragging");
+        plotTrack = newTracker();
+        handlePointer(e, true);
+        samplePlot(e);
+        e.preventDefault();
+      });
+      plot.addEventListener("pointermove", function (e) {
+        if (dragMode) { handlePointer(e, false); samplePlot(e); }
+      });
+      function endDrag(e) {
+        var flung = false;
+        if (dragMode && e && e.type === "pointerup" &&
+            performance.now() - plotTrack.lastT <= 70) {
+          /* land on the release point first, so the glide starts
+             where the hand let go instead of behind it */
+          handlePointer(e, false);
+          samplePlot(e);
+          var vel = trackerVelocity(plotTrack, 64);
+          var u = axisPos(X_TICKS, plotXValue(current.s)), v = axisPos(Y_TICKS, current.t);
+          var plotRect = plot.getBoundingClientRect();
+          var minSpeed = flingMinSpeed(
+            Math.min(plotRect.width, plotRect.height));
+          /* curve tracking is u-v, so diagonal finger motion
+             along the continuum reads ~sqrt(2)x its fraction
+             speed; scale the bar up to match the free dot */
+          flung = dragMode === "curve"
+            ? launchGlide("curve", curvePosition(u,v), 0, vel.vx, 0, null, plot, minSpeed * 1.4)
+            : launchGlide("free", u, v, vel.vx, vel.vy, null, plot, minSpeed);
+        }
+        if (dragMode && !flung) releaseHoverTooltips();
+        dragMode = null;
+        plot.classList.remove("dragging");
+      }
+      plot.addEventListener("pointerup", endDrag);
+      plot.addEventListener("pointercancel", endDrag);
+      plot.addEventListener("keydown", function (e) {
+        var m = metrics(current.t, current.s);
+        var g = m ? m.gamma : 1;
+        if (isOffdiagMode() &&
+            (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+          var dir = e.key === "ArrowRight" ? 1 : -1;
+          var stepU = offdiagScale() * 0.1;
+          /* Spin arrows move the total magnitude (direction/net
+             is the balance slider); Shear arrows move the
+             signed value */
+          var u = viewMode === "spin"
+            ? signedSpin(Math.min(Math.max(Math.abs(current.s) + dir * stepU, 0), 0.1))
+            : Math.min(Math.max(current.s + dir * stepU, -.001), .001);
+          selectCoupledOffdiag(u);
+          e.preventDefault();
+          return;
+        }
+        var step = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") step = 1.07;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = 1 / 1.07;
+        else if (e.key === "PageUp") step = 1.5;
+        else if (e.key === "PageDown") step = 1 / 1.5;
+        else if (e.key === "Home") { pickGamma(1); e.preventDefault(); return; }
+        else if (e.key === "End") { pickGamma(137); e.preventDefault(); return; }
+        if (step) { pickGamma(g * step); e.preventDefault(); }
+      });
+
+      /* Clicking a percentage retargets the bar to that quantity. */
+      var deSlider = document.getElementById("de-bar");
+      var deWrap = document.getElementById("de-wrap");
+      function pickModeFrac(f) {
+        f = Math.min(Math.max(f, 0), 1);
+        if (f === 0 && SLIDER_MODES[sliderMode].decreasing) {
+          select(0,isOffdiagMode() ? current.s : null,null);
+          return;
+        }
+        if (sliderMode === "shear" || sliderMode === "spin") {
+          /* shear/spin % is a magnitude: keep the current sign
+             (Spin: the balance slider's direction, even at
+             balance 0), squeeze Time along if the new load
+             demands it */
+          var sign = sliderMode === "spin" ? spinBalanceSign()
+                                           : current.s < 0 ? -1 : 1;
+          selectCoupledOffdiag(sign * f * offdiagScale());
+          return;
+        }
+        pickGamma(gammaFromModeFrac(f));
+      }
+      function sliderFracFromPointer(e) {
+        var r = deSlider.getBoundingClientRect();
+        return Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+      }
+      function updateSliderPressed() {
+        document.querySelectorAll("[data-slider]:not(.pct-bar)").forEach(function (el) {
+          el.setAttribute("aria-pressed",
+            el.getAttribute("data-slider") === sliderMode ? "true" : "false");
+        });
+      }
+      function setSliderMode(mode, refocusStatus) {
+        if (!SLIDER_MODES[mode]) return;
+        sliderMode = mode;
+        var left = document.getElementById("slider-left");
+        var right = document.getElementById("slider-right");
+        if (mode === "shear" || mode === "spin") {
+          left.innerHTML = tok(mode, mode === "spin" ? "base spin" : mode) + " 0% · none";
+          right.textContent = mode === "spin" ? "100% · α reference" : "100% · α³ᐟ²";
+        } else if (SLIDER_MODES[mode].decreasing) {
+          left.textContent = "0% · limit";
+          right.innerHTML = sliderModeLabelHTML(mode) + " 100%";
+        } else {
+          left.innerHTML = sliderModeLabelHTML(mode) + " · home";
+          right.innerHTML = "100% · ◆";
+        }
+        deSlider.setAttribute("aria-label",
+          SLIDER_MODES[mode].name + " % slider. Drag or scroll to pick " +
+          SLIDER_MODES[mode].name +
+          (isOffdiagMode() ? ". Click any % to make the slider change that instead."
+                               : " along the continuum. Click any % to make the slider change that instead."));
+        select(current.t, current.s, currentPreset);
+        updateSliderPressed();
+        if (refocusStatus) {
+          /* the status-bar % buttons are rebuilt on select, so put
+             focus back on the one that was just clicked */
+          var btn = document.querySelector(
+            '.statusbar [data-slider="' + mode + '"]');
+          if (btn) btn.focus({ preventScroll: true });
+        }
+      }
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-slider]") : null;
+        if (!btn) return;
+        setSliderMode(btn.getAttribute("data-slider"),
+                      !!btn.closest(".statusbar"));
+      });
+      var deDragging = false;
+      var deTrack = newTracker();
+      deSlider.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        holdHoverTooltips();
+        deDragging = true;
+        deTrack = newTracker();
+        deSlider.setPointerCapture(e.pointerId);
+        deSlider.classList.add("dragging");
+        deSlider.focus({ preventScroll: true });
+        pickModeFrac(sliderFracFromPointer(e));
+        trackSample(deTrack, sliderFracFromPointer(e), 0);
+        e.preventDefault();
+      });
+      deSlider.addEventListener("pointermove", function (e) {
+        if (deDragging) {
+          pickModeFrac(sliderFracFromPointer(e));
+          trackSample(deTrack, sliderFracFromPointer(e), 0);
+        }
+      });
+      function endDeDrag(e) {
+        var flung = false;
+        if (deDragging && e && e.type === "pointerup" &&
+            performance.now() - deTrack.lastT <= 70) {
+          pickModeFrac(sliderFracFromPointer(e));
+          trackSample(deTrack, sliderFracFromPointer(e), 0);
+          flung = launchGlide("frac", currentSliderFrac(), 0,
+                              trackerVelocity(deTrack, 64).vx, 0,
+                              pickModeFrac, deSlider,
+                              flingMinSpeed(
+                                deSlider.getBoundingClientRect().width));
+        }
+        if (deDragging && !flung) releaseHoverTooltips();
+        deDragging = false;
+        deSlider.classList.remove("dragging");
+      }
+      deSlider.addEventListener("pointerup", endDeDrag);
+      deSlider.addEventListener("pointercancel", endDeDrag);
+      function currentSliderFrac() {
+        var m = metrics(current.t, current.s);
+        var show = isOffdiagMode() ? (m && current.t >= -1)
+                                       : (m && current.t >= -1 && current.s >= 1);
+        var f = currentModeFrac(current.t, current.s, m, show);
+        return f === null ? 0 : Math.min(Math.max(f, 0), 1);
+      }
+      deSlider.addEventListener("keydown", function (e) {
+        var step = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") step = 0.01;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = -0.01;
+        else if (e.key === "PageUp") step = 0.1;
+        else if (e.key === "PageDown") step = -0.1;
+        else if (e.key === "Home") { pickModeFrac(0); e.preventDefault(); return; }
+        else if (e.key === "End") { pickModeFrac(1); e.preventDefault(); return; }
+        if (step !== null) { pickModeFrac(currentSliderFrac() + step); e.preventDefault(); }
+      });
+      /* Touchpad scrolling is natural / direct manipulation: the
+         thing under your fingers moves the way your fingers move.
+         Wheel deltas run opposite the fingers (swipe up gives
+         deltaY > 0, swipe right gives deltaX < 0), so every sign
+         below flips the delta. On the slider, fingers right or up
+         raise the selected %, left or down lower it. The wrap
+         (labels + bar) is the target, since the bar alone is thin;
+         ctrl+wheel is left alone for pinch zoom.
+         Speed is one-tenth of the raw deltas on the slider and
+         tradeoff: at full speed a swipe one-fifth of the way
+         across the touchpad crossed the whole graph; now that
+         same swipe moves about a tenth of the way across. On
+         the graph itself it is half that again (one-twentieth),
+         so the same swipe moves the dot about a twentieth of
+         the way across. */
+      var WHEEL_SPEED = 0.1;
+      var GRAPH_WHEEL_SPEED = WHEEL_SPEED / 2;
+      function wheelDeltas(e, speed) {
+        var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+        var s = speed === undefined ? WHEEL_SPEED : speed;
+        return { dx: e.deltaX * unit * s,
+                 dy: e.deltaY * unit * s };
+      }
+      var deWheelTrack = newTracker();
+      deWrap.addEventListener("wheel", function (e) {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+        cancelGlide();
+        var d = wheelDeltas(e);
+        var amount = Math.abs(d.dx) > Math.abs(d.dy) ? -d.dx : d.dy;
+        if (!amount) return;
+        if (performance.now() - deWheelTrack.lastT > 250)
+          deWheelTrack = newTracker();
+        pickModeFrac(currentSliderFrac() + amount * 0.0005);
+        trackSample(deWheelTrack, currentSliderFrac(), 0);
+        scheduleWheelGlide("frac", currentSliderFrac(), 0,
+                           trackerVelocity(deWheelTrack).vx, 0,
+                           pickModeFrac, deSlider, 0.15);
+      }, { passive: false });
+
+      /* γ = 137^f: at f = 1/2 the Time and Space percentages match. */
+      var tsTrack = document.getElementById("ts-track");
+      function currentBalanceFrac() {
+        var m = metrics(current.t, current.s);
+        return m ? Math.min(Math.max(Math.log(m.gamma) / Math.log(137), 0), 1) : 0;
+      }
+      function pickBalanceFrac(f) {
+        pickGamma(Math.pow(137, Math.min(Math.max(f, 0), 1)));
+      }
+      function balanceFracFromPointer(e) {
+        var r = tsTrack.getBoundingClientRect();
+        return Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+      }
+      var tsDragging = false;
+      var tsDragTrack = newTracker();
+      tsBalance.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        holdHoverTooltips();
+        tsDragging = true;
+        tsDragTrack = newTracker();
+        tsBalance.setPointerCapture(e.pointerId);
+        tsBalance.classList.add("dragging");
+        tsBalance.focus({ preventScroll: true });
+        pickBalanceFrac(balanceFracFromPointer(e));
+        trackSample(tsDragTrack, balanceFracFromPointer(e), 0);
+        e.preventDefault();
+      });
+      tsBalance.addEventListener("pointermove", function (e) {
+        if (tsDragging) {
+          pickBalanceFrac(balanceFracFromPointer(e));
+          trackSample(tsDragTrack, balanceFracFromPointer(e), 0);
+        }
+      });
+      function endTsDrag(e) {
+        var flung = false;
+        if (tsDragging && e && e.type === "pointerup" &&
+            performance.now() - tsDragTrack.lastT <= 70) {
+          pickBalanceFrac(balanceFracFromPointer(e));
+          trackSample(tsDragTrack, balanceFracFromPointer(e), 0);
+          flung = launchGlide("frac", currentBalanceFrac(), 0,
+                              trackerVelocity(tsDragTrack, 64).vx, 0,
+                              pickBalanceFrac, tsBalance,
+                              flingMinSpeed(
+                                tsTrack.getBoundingClientRect().width));
+        }
+        if (tsDragging && !flung) releaseHoverTooltips();
+        tsDragging = false;
+        tsBalance.classList.remove("dragging");
+      }
+      tsBalance.addEventListener("pointerup", endTsDrag);
+      tsBalance.addEventListener("pointercancel", endTsDrag);
+      tsBalance.addEventListener("keydown", function (e) {
+        var step = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") step = 0.01;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = -0.01;
+        else if (e.key === "PageUp") step = 0.1;
+        else if (e.key === "PageDown") step = -0.1;
+        else if (e.key === "Home") { pickBalanceFrac(0); e.preventDefault(); return; }
+        else if (e.key === "End") { pickBalanceFrac(1); e.preventDefault(); return; }
+        if (step !== null) { pickBalanceFrac(currentBalanceFrac() + step); e.preventDefault(); }
+      });
+      var tsWheelTrack = newTracker();
+      tsBalance.addEventListener("wheel", function (e) {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+        cancelGlide();
+        var d = wheelDeltas(e);
+        var amount = Math.abs(d.dx) > Math.abs(d.dy) ? -d.dx : d.dy;
+        if (!amount) return;
+        if (performance.now() - tsWheelTrack.lastT > 250)
+          tsWheelTrack = newTracker();
+        pickBalanceFrac(currentBalanceFrac() + amount * 0.0005);
+        trackSample(tsWheelTrack, currentBalanceFrac(), 0);
+        scheduleWheelGlide("frac", currentBalanceFrac(), 0,
+                           trackerVelocity(tsWheelTrack).vx, 0,
+                           pickBalanceFrac, tsBalance, 0.15);
+      }, { passive: false });
+
+      /* The ppb home-zoom strip slides like the other sliders:
+         drag it, scroll on it (natural, fingers right or up for
+         more ppb off home, left or down back toward exact
+         home), or arrow-key it, and the thumb slides along the
+         log ppb scale picking the continuum point at that
+         deviation — Time = -(1 - ppb/1e9), Space its reciprocal.
+         Same wheel speed and inertia glide as the % slider and
+         tradeoff handle; the emoji markers still tap-select. */
+      function pickHzFrac(f) {
+        var ppb = hzPpbFromFrac(f);
+        var t = ppb * 1e-9 - 1;
+        if (t === 0) select(0,null,null);
+        else select(t,-1/t,null);
+      }
+      function hzFracFromPointer(e) {
+        if (!hzTrackEl) return 0;
+        var r = hzTrackEl.getBoundingClientRect();
+        var leftPct = (e.clientX - r.left) / r.width * 100;
+        return Math.min(Math.max((leftPct - 4) / 93, 0), 1);
+      }
+      var hzDragging = false;
+      var hzDragTrack = newTracker();
+      homeZoomEl.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest && e.target.closest(".hz-marker")) return;
+        holdHoverTooltips();
+        hzDragging = true;
+        hzDragTrack = newTracker();
+        homeZoomEl.setPointerCapture(e.pointerId);
+        homeZoomEl.classList.add("dragging");
+        homeZoomEl.focus({ preventScroll: true });
+        pickHzFrac(hzFracFromPointer(e));
+        trackSample(hzDragTrack, hzFracFromPointer(e), 0);
+        e.preventDefault();
+      });
+      homeZoomEl.addEventListener("pointermove", function (e) {
+        if (hzDragging) {
+          pickHzFrac(hzFracFromPointer(e));
+          trackSample(hzDragTrack, hzFracFromPointer(e), 0);
+        }
+      });
+      function endHzDrag(e) {
+        var flung = false;
+        if (hzDragging && e && e.type === "pointerup" &&
+            performance.now() - hzDragTrack.lastT <= 70) {
+          pickHzFrac(hzFracFromPointer(e));
+          trackSample(hzDragTrack, hzFracFromPointer(e), 0);
+          flung = launchGlide("frac", currentHzFrac(), 0,
+                              trackerVelocity(hzDragTrack, 64).vx, 0,
+                              pickHzFrac, homeZoomEl,
+                              flingMinSpeed(hzTrackEl
+                                ? hzTrackEl.getBoundingClientRect().width * 0.93
+                                : 0));
+        }
+        if (hzDragging && !flung) releaseHoverTooltips();
+        hzDragging = false;
+        homeZoomEl.classList.remove("dragging");
+      }
+      homeZoomEl.addEventListener("pointerup", endHzDrag);
+      homeZoomEl.addEventListener("pointercancel", endHzDrag);
+      homeZoomEl.addEventListener("keydown", function (e) {
+        var step = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") step = 0.01;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = -0.01;
+        else if (e.key === "PageUp") step = 0.1;
+        else if (e.key === "PageDown") step = -0.1;
+        else if (e.key === "Home") { pickHzFrac(0); e.preventDefault(); return; }
+        else if (e.key === "End") { pickHzFrac(1); e.preventDefault(); return; }
+        if (step !== null) { pickHzFrac(currentHzFrac() + step); e.preventDefault(); }
+      });
+      var hzWheelTrack = newTracker();
+      homeZoomEl.addEventListener("wheel", function (e) {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+        cancelGlide();
+        var d = wheelDeltas(e);
+        var amount = Math.abs(d.dx) > Math.abs(d.dy) ? -d.dx : d.dy;
+        if (!amount) return;
+        if (performance.now() - hzWheelTrack.lastT > 250)
+          hzWheelTrack = newTracker();
+        pickHzFrac(currentHzFrac() + amount * 0.0005);
+        trackSample(hzWheelTrack, currentHzFrac(), 0);
+        scheduleWheelGlide("frac", currentHzFrac(), 0,
+                           trackerVelocity(hzWheelTrack).vx, 0,
+                           pickHzFrac, homeZoomEl, 0.15);
+      }, { passive: false });
+
+      /* Scrolling on the graph moves the focus dot like directly
+         manipulating it: following the fingers at
+         GRAPH_WHEEL_SPEED (half the slider/tradeoff speed),
+         in whatever direction they move, and never locked to the continuum
+         (or any grid) — scroll it on, off, or across the curve
+         freely, through sense and nonsense alike. Only dragging
+         on the continuum still locks to it. */
+      var plotWheelTrack = newTracker();
+      plot.addEventListener("wheel", function (e) {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+        cancelGlide();
+        var d = wheelDeltas(e, GRAPH_WHEEL_SPEED);
+        if (!d.dx && !d.dy) return;
+        if (performance.now() - plotWheelTrack.lastT > 250)
+          plotWheelTrack = newTracker();
+        var rect = plot.getBoundingClientRect();
+        var u = axisPos(X_TICKS, plotXValue(current.s)) - d.dx / rect.width;
+        var v = axisPos(Y_TICKS, current.t) - d.dy / rect.height;
+        u = Math.min(Math.max(u, 0), 1);
+        v = Math.min(Math.max(v, 0), 1);
+        select(axisValue(Y_TICKS, v), axisSignedValue(u), null);
+        trackSample(plotWheelTrack, u, v);
+        var vel = trackerVelocity(plotWheelTrack);
+        scheduleWheelGlide("free", u, v, vel.vx, vel.vy, null, plot, 0.22);
+      }, { passive: false });
+
+      /* ---------- token help sheet ---------- */
+      var backdrop = document.getElementById("help-backdrop");
+      var helpTitle = document.getElementById("help-title");
+      var helpIs = document.getElementById("help-is");
+      var helpIsnt = document.getElementById("help-isnt");
+      var helpFormula = document.getElementById("help-formula");
+      var openToken = null;
+      function closeHelp() {
+        backdrop.hidden = true;
+        document.querySelectorAll(".tok[aria-expanded='true']").forEach(function (el) {
+          el.setAttribute("aria-expanded", "false");
+        });
+        if (openToken) { var el = openToken; openToken = null; el.focus(); }
+      }
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".tok") : null;
+        if (!btn) return;
+        var entry = GLOSSARY[btn.getAttribute("data-tok")];
+        if (!entry) return;
+        if (openToken === btn && !backdrop.hidden) { closeHelp(); return; }
+        document.querySelectorAll(".tok[aria-expanded='true']").forEach(function (el) {
+          el.setAttribute("aria-expanded", "false");
+        });
+        btn.setAttribute("aria-expanded", "true");
+        openToken = btn;
+        helpTitle.innerHTML = '<span class="sym"></span> ';
+        helpTitle.querySelector(".sym").textContent = entry.sym;
+        helpTitle.appendChild(document.createTextNode(entry.name));
+        helpIs.textContent = entry.is;
+        helpIsnt.textContent = entry.isnt;
+        helpFormula.textContent = entry.formula;
+        backdrop.hidden = false;
+        document.getElementById("help-close").focus();
+      });
+      document.getElementById("help-close").addEventListener("click", closeHelp);
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) closeHelp();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !backdrop.hidden) closeHelp();
+      });
+
+      var drawTimer = null, lastDrawAt = 0;
+      function scheduleDraw() {
+        if (drawTimer) return;
+        var wait = Math.max(0, 120 - (Date.now() - lastDrawAt));
+        drawTimer = setTimeout(function () {
+          drawTimer = null; lastDrawAt = Date.now(); drawField();
+        }, wait);
+      }
+      drawField();
+      lastDrawAt = Date.now();
+      if (window.ResizeObserver) new ResizeObserver(scheduleDraw).observe(plot);
+      window.addEventListener("resize", function () {
+        scheduleDraw(); positionHzMarkers();
+      });
+      if (window.matchMedia) {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mq.addEventListener) mq.addEventListener("change", function () {
+          drawField();
+        });
+      }
+      /* ---------- app shell: status bar, tabs, splitter, shortcuts ---------- */
+      var statusTime=document.getElementById("status-time"),statusSpace=document.getElementById("status-space"),statusStrainDe=document.getElementById("status-strain-de"),statusTimePct=document.getElementById("status-time-pct"),statusSpacePct=document.getElementById("status-space-pct");
+      var _select=select;
+      /* The same percentage scale is used in the footer. */
+      function statusBarVars(key,frac){
+        frac=Math.abs(frac);
+        var fill=barFillCount(frac,12)/12*100;
+        var color=frac>=0.9995&&(key==="space"||key==="shear"||key==="spin"||key==="de")?"var(--crystal-deep)":"var(--sense)";
+        return "--fill:"+fill+"%;--bar-c:"+color;
+      }
+      function setStatusPct(el,key,frac){
+        el.innerHTML=dimZeros(fmtPct(frac));
+        el.setAttribute("style",statusBarVars(key,frac));
+        el.setAttribute("aria-pressed",sliderMode===key?"true":"false");
+        el.setAttribute("aria-label",SLIDER_MODES[key].name+" "+fmtPct(frac)+
+          ". Make the slider change "+SLIDER_MODES[key].name+" %.");
+      }
+      function statusPctButton(key,frac){
+        return '<button type="button" class="status-pct" data-slider="'+key+
+          '" aria-pressed="'+(sliderMode===key)+'" style="'+statusBarVars(key,frac)+
+          '" '+(tooltipsSuppressed?"data-title-stashed":"title")+
+          '="Make the slider change '+SLIDER_MODES[key].name+' %" aria-label="'+
+          SLIDER_MODES[key].name+" "+fmtPct(frac)+". Make the slider change "+
+          SLIDER_MODES[key].name+' %.">'+dimZeros(fmtPct(frac))+"</button>";
+      }
+      var statusbarEl=document.querySelector(".statusbar");
+      select=function(t,s,preset){
+        _select(t,s,preset);
+        statusbarEl.classList.toggle("long-nums",
+          fmtTime(t).length>9||fmtPct(t).length>8||
+          (isOffdiagMode()?fmtOffdiag(s):fmtSpace(s)).length>9);
+        statusTime.innerHTML=dimZeros(fmtTime(t),true);
+        if(isOffdiagMode()){
+          statusSpace.innerHTML=dimZeros(fmtOffdiag(s),true);
+          setStatusPct(statusTimePct,"time",t);
+          setStatusPct(statusSpacePct,viewMode,s/offdiagScale());
+          var ms=metrics(t,s),shows=ms&&t>=-1;
+          statusStrainDe.innerHTML=shows?('<span class="status-gamma-part">gamma <b>'+
+            dimZeros(fmtGamma(ms.gamma))+"</b> · </span>"+
+            (ms.de>10?"":"De <b>"+dimZeros(fmtUnit(ms.de))+"</b> ")+
+            statusPctButton("de",ms.de)):"";
+          return;
+        }
+        statusSpace.innerHTML=s===null ? "—" : dimZeros(fmtSpace(s),true);
+        setStatusPct(statusTimePct,"time",t);
+        setStatusPct(statusSpacePct,"space",s/EDGE_S);
+        if(s===null){
+          statusSpacePct.textContent="—";
+          statusSpacePct.setAttribute("aria-label","Space undefined. Choose the Space slider.");
+        }
+        var m=metrics(t,s),show=m&&t>=-1&&s>=1;
+        statusStrainDe.innerHTML=show?('<span class="status-gamma-part">gamma <b>'+
+          dimZeros(fmtGamma(m.gamma))+"</b> · </span>"+
+          (m.de>10?"":"De <b>"+dimZeros(fmtUnit(m.de))+"</b> ")+
+          statusPctButton("de",m.de)):"";
+      };
+      function reserveHeights(){
+        if(reasonEl)reasonEl.style.minHeight="";
+        if(verdictWord)verdictWord.style.minHeight="";
+        fitClockVs();
+      }
+      reserveHeights();
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserveHeights);
+      var reserveTimer=null;
+      function scheduleReserve(){
+        if(reserveTimer)clearTimeout(reserveTimer);
+        reserveTimer=setTimeout(function(){reserveTimer=null;reserveHeights();},80);
+      }
+      if(window.ResizeObserver)new ResizeObserver(scheduleReserve).observe(document.querySelector(".sidebar"));
+      window.addEventListener("resize",scheduleReserve);
+      var paneOther=document.getElementById("pane-other"),
+          paneLimit=document.getElementById("pane-limit"),
+          edgeNoteEl=document.getElementById("edge-note");
+      var SPACE_PANES = {
+        other:`<p class="body-p">In the comoving frame one pressure fraction sets the whole diagonal. At home it is 1, so the diagonal is (−1, 1, 1, 1). With ¼ left, it becomes (−¼, 4, 4, 4).</p>
+          <p class="body-p">Here all six independent skew entries are zero by choice. The other views isolate slip or rotation.</p>`,
+        limit:`<p class="body-p">The diamond marks macro De = 1. With α ≈ 1/137, Time = −1/18,769 and Space = 18,769. Space and γ percentages use this reference. The tradeoff handle spans home to ◆; the plot extends farther.</p>
+          <p class="body-p">As Time → 0⁻, Space grows without bound. There is no finite point at zero. A single finite matrix does not establish fracture.</p>`
+      };
+      var SHEAR_PANES = {
+        other:`<p class="body-p">The signed amplitude u sets the first row: U₀ᵢ = u√wᵢ, where the XYZ shares w sum to one. The first column has opposite signs. The spatial skew pairs are zero.</p>
+          <p class="body-p">Recover slip from v⊥ᵢ/c = −U₀ᵢ/α. Changing the split rotates the vector without changing its length or any diagonal.</p>`,
+        limit:`<p class="body-p">The slip cost is Σ U₀ᵢ²/α³. It cannot exceed the used fraction 1 + Time, since the remaining contributions are nonnegative. The white curve spends all of that fraction on slip.</p>
+          <p class="body-p">With no other load, |u| = α³ᐟ² (about 0.000624) exhausts the entire budget. This is a limit, not a finite sample. Try ±50%: either sign costs 25%.</p>`
+      };
+      var SPIN_PANES = {
+        other:`<p class="body-p">The plot sets a base magnitude; the signed slider multiplies it. X controls YZ, Y controls ZX and Z controls XY. Each reversed pair has the opposite sign. The time–space cells are zero.</p>
+          <p class="body-p">Read tₚΩₓ = −Uyz/α and cycle the indices. At +100% and amplitude α, tₚ|Ω| = 1. Reversing the slider reverses each component.</p>`,
+        limit:`<p class="body-p">For orthogonal Clebsch surfaces, rotation costs (rΩ/ℓₚ)² (Uyz² + Uzx² + Uxy²)/α³. The length rΩ = λ/|dλ| is not given by these entries. The displayed upper bound assigns all used pressure to rotation.</p>
+          <p class="body-p">The 100% reference is α, not a failure threshold. A single sample does not tell us a rotational speed or a fracture point.</p>`
+      };
+      function showPanes(panes) {
+        paneOther.innerHTML = panes.other + '<p class="source">Binyamin Tsadik Bair-Mosheh · Asymmetric Tensor §§3.1–3.3</p>';
+        paneLimit.innerHTML = panes.limit + '<p class="source">Asymmetric Tensor §§1–3, 9.9 · b31ebfc · illustrative samples</p>';
+      }
+      showPanes(SPACE_PANES);
+      setSliderMode("de");
+      function initial(preset){return {t:preset.t,s:preset.s,preset};}
+      var viewState={space:null,shear:initial(PRESETS_SHEAR[2]),spin:initial(PRESETS_SPIN[2])};
+      var viewButtons={space:document.getElementById("view-space"),
+                       shear:document.getElementById("view-shear"),
+                       spin:document.getElementById("view-spin")};
+      var VIEW_META = {
+        space:{stage:"Volumetric Strain",plot:"Drag the reciprocal curve or tap away from it to inspect a candidate.",
+          note:"◆ De = 1 · reciprocal curve",bottom:"Space cell →",pair:"Space cell",status:"Space",
+          key:"reciprocal",reject:"off curve"},
+        shear:{stage:"Transverse Shear",plot:"Select signed row amplitude and Time. Arrow keys adjust amplitude and compliance.",
+          note:"White curve · slip only",bottom:"Signed shear →",pair:"Shear",status:"Shear",
+          key:"within budget",reject:"over budget"},
+        spin:{stage:"Rotational Vorticity",plot:"Select base amplitude and Time. Scale the net components with the signed multiplier.",
+          note:"Net = base × slider",bottom:"Base amplitude →",pair:"Base spin",status:"Base",
+          key:"load unresolved",reject:""}
+      };
+      function setElTitle(el,text){
+        if(el.hasAttribute("data-title-stashed"))el.setAttribute("data-title-stashed",text);
+        else el.setAttribute("title",text);
+      }
+      function setViewMode(mode){
+        if(mode===viewMode||!viewButtons[mode])return;
+        cancelGlide();
+        var prevMode=viewMode;
+        viewState[prevMode]={t:current.t,s:current.s,preset:currentPreset};
+        viewMode=mode;
+        var offdiag=isOffdiagMode(), meta=VIEW_META[mode];
+        document.body.classList.toggle("shear-view",offdiag);
+        document.body.classList.toggle("spin-view",mode==="spin");
+        document.body.classList.toggle("strain-view",mode==="space");
+        X_TICKS=mode==="spin"?X_TICKS_SPIN:offdiag?X_TICKS_SHEAR:X_TICKS_SPACE;
+        X_LABELS=mode==="spin"?X_LABELS_SPIN:offdiag?X_LABELS_SHEAR:X_LABELS_SPACE;
+        PRESETS=mode==="shear"?PRESETS_SHEAR:mode==="spin"?PRESETS_SPIN:PRESETS_SPACE;
+        buildAxisLabels();
+        buildPresets();
+        Object.keys(viewButtons).forEach(function(k){
+          viewButtons[k].setAttribute("aria-selected",k===mode?"true":"false");});
+        document.getElementById("stage").setAttribute("aria-label",meta.stage);
+        plot.setAttribute("aria-label",meta.plot);
+        document.getElementById("axis-bottom-note").textContent=meta.note;
+        document.getElementById("axis-bottom-label").textContent=meta.bottom;
+        document.getElementById("sample-key").textContent=meta.key;
+        document.getElementById("sample-mark").textContent=mode==="spin"?"?":"✓";
+        document.getElementById("reject-key").textContent=meta.reject;
+        document.getElementById("reject-key").parentElement.style.display=meta.reject?"":"none";
+        document.getElementById("pair-space-label").textContent=meta.pair;
+        document.getElementById("status-space-label").textContent=meta.status;
+        document.getElementById("ts-pair").className="pair ts-pair";
+        tsBalance.tabIndex=0;
+        var panes=mode==="shear"?SHEAR_PANES:mode==="spin"?SPIN_PANES:SPACE_PANES;
+        showPanes(panes);
+        var xKey=mode;
+        var oldKey=prevMode==="space"?"space":prevMode;
+        pairSpacePct.setAttribute("data-slider",xKey);
+        setElTitle(pairSpacePct,"Make the slider change "+meta.status+" %");
+        var xBar=pairSpacePct.parentNode.querySelector(".pct-bar");
+        if(xBar)xBar.setAttribute("data-slider",xKey);
+        if(oldKey!==xKey&&pctBars[oldKey]){pctBars[xKey]=pctBars[oldKey];delete pctBars[oldKey];}
+        statusSpacePct.setAttribute("data-slider",xKey);
+        setElTitle(statusSpacePct,"Make the slider change "+meta.status+" %");
+        if(sliderMode===oldKey)sliderMode=xKey;
+        var saved=viewState[mode];
+        current={t:saved.t,s:saved.s};
+        currentPreset=saved.preset;
+        updateSpinBalanceUI();
+        drawField();
+        setSliderMode(sliderMode);
+        reserveHeights();
+      }
+      var VIEW_ORDER=["space","shear","spin"];
+      VIEW_ORDER.forEach(function(mode,i){
+        viewButtons[mode].addEventListener("click",function(){setViewMode(mode);});
+        viewButtons[mode].addEventListener("keydown",function(e){
+          if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+            var next=VIEW_ORDER[(i+(e.key==="ArrowRight"?1:VIEW_ORDER.length-1))%VIEW_ORDER.length];
+            setViewMode(next);viewButtons[next].focus();e.preventDefault();
+          }});
+      });
+      var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+      function activateTab(tab){tabs.forEach(function(b){var on=b===tab;b.setAttribute("aria-selected",on?"true":"false");document.getElementById(b.getAttribute("aria-controls")).hidden=!on;});fitClockVs();}
+      tabs.forEach(function(b,i){b.addEventListener("click",function(){activateTab(b);});
+        b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];activateTab(n);n.focus();e.preventDefault();}});});
+      var splitter=document.getElementById("splitter"),workspace=document.getElementById("workspace"),splitting=false;
+      function setSide(px){px=Math.min(Math.max(px,300),Math.min(620,workspace.clientWidth-340));document.documentElement.style.setProperty("--side-w",px+"px");}
+      splitter.addEventListener("pointerdown",function(e){splitting=true;splitter.setPointerCapture(e.pointerId);e.preventDefault();});
+      splitter.addEventListener("pointermove",function(e){if(splitting)setSide(workspace.getBoundingClientRect().right-e.clientX);});
+      splitter.addEventListener("pointerup",function(){splitting=false;});
+      splitter.addEventListener("keydown",function(e){var cur=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--side-w"))||384;
+        if(e.key==="ArrowLeft"){setSide(cur+24);e.preventDefault();}else if(e.key==="ArrowRight"){setSide(cur-24);e.preventDefault();}});
+      /* Gesture trap: dragging or sideways-scrolling on any
+         drag control must stay inside that control — never
+         scroll the page or sidebar, never swipe back or
+         forward, never close the tab. CSS does most of it
+         (touch-action:none + overscroll-behavior:none on
+         every control, overscroll-behavior:none on the
+         never-scrolling root); this is the second layer for
+         browsers that still try to claim the gesture:
+         non-passive touchmove cancellation on the custom
+         pointer-drag controls (taps still click, pointer
+         drags are unaffected), and wheel cancellation on
+         the controls with no wheel action of their own
+         (graph, % slider, tradeoff, and ppb strip already
+         cancel wheel in their scroll handlers; ctrl+wheel
+         stays pinch-zoom). The native spin-balance range
+         gets no touchmove trap — canceling it can stall
+         the thumb — touch-action:none on the input itself
+         keeps its drag contained. */
+      [plot, splitPad, tsBalance, deWrap, homeZoomEl, splitter]
+        .forEach(function (el) {
+          if (el) el.addEventListener("touchmove",
+            function (e) { e.preventDefault(); }, { passive: false });
+        });
+      [splitPad, splitter,
+       spinBalanceInput && spinBalanceInput.closest(".spin-balance")]
+        .forEach(function (el) {
+          if (el) el.addEventListener("wheel", function (e) {
+            if (!e.ctrlKey) e.preventDefault();
+          }, { passive: false });
+        });
+      document.addEventListener("keydown",function(e){
+        if(e.metaKey||e.ctrlKey||e.altKey)return;
+        if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||""))return;
+        var n=parseInt(e.key,10);
+        if(n===0)n=10;
+        if(n>=1&&n<=PRESETS.length&&document.activeElement!==plot){var p=PRESETS[n-1];select(p.t,viewMode==="spin"?signedSpin(p.s):p.s,p);}
+      });
+</script>
+</body></html>

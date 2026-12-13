@@ -14,6 +14,7 @@ Start with the question you actually have. The pages explain **why to reread** e
 | Why a vortex can keep circulating | [Rotation and the director](rotation.md) | [Radiation and relaxation](loss.md) |
 | Where energy goes, or what “biharmonic” means | [Curvature, loss and impedance](loss.md) | [Equilibrium versus motion](wall.md) |
 | What the tensor stores or what Lean actually proves | [Tensor and conservation](tensor.md) | [Find a declaration](lean.md) |
+| Why the same skew amplitude need not cost the same pressure | [Tensor Grid examples](../../TENSOR-GRID.md) | [PP 213–218: rotation carries an extra squared length ratio](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L213-L218) |
 | Which geometry, calibration or forecast a number belongs to | [Nuclear and laser inputs](nuclear.md) | [Recent source changes](../UPSTREAM-b31ebfc.md) |
 
 ## Browse by source
