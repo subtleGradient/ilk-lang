@@ -151,6 +151,16 @@ asks how much rotational velocity a spreading wave would actually need.
 This tests a strong reading of the source's orthogonality, not the
 necessity of adding a new field.
 
+## Which rotation is perpendicular? · 2026-12-13
+
+Slip perpendicular to rotational **velocity** and slip perpendicular
+to **vorticity** predict different outcomes. The [former](AMT-RADIATION-LIFT.md)
+forces growing integrated load for compact outgoing free radiation.
+The [latter](AMT-ORTHOGONAL-RADIATION.md) permits a bounded-load wave
+but exposes what can be lost in a local tensor snapshot: signed
+circulation through the surrounding region. The next question is
+whether tensor rates can supply that information causally.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

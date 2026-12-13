@@ -78,6 +78,14 @@ twist test](AMT-FLUX-TWIST.md) also finds initially compatible data
 whose free evolution loses the orthogonal representation at second
 order in time; this example permits slip along the wedge axis.
 
+[Changing which vectors are perpendicular](AMT-ORTHOGONAL-RADIATION.md)
+restores a compact free-wave control with bounded integrated load.
+If slip is perpendicular to vorticity, two pulses starting with
+zero rotational velocity can reach identical local leading tensor
+data with opposite scale rates. Their surrounding fields and
+histories differ. This tests local snapshot sufficiency, not
+the necessity of a new physical field.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
