@@ -28,6 +28,7 @@ SHATTER = HERE.parents[1]/"amtflow"/"shatter"
 sys.path[:0] = [str(SHATTER), str(HERE.parent)]
 
 import amtstream  # noqa: E402
+import custody3  # noqa: E402
 import record3  # noqa: E402
 import record3_check as rc  # noqa: E402
 from material_sample import mechanics, metric, reference_gradient  # noqa: E402
@@ -48,7 +49,7 @@ def sym6(a):
 
 
 class Emitter:
-    def __init__(self, root, spec, mode, rng, origin_note, run_id):
+    def __init__(self, root, spec, mode, rng, origin_note, run_id, custody):
         self.spec, self.mode = spec, mode
         self.case = spec["case"]
         self.mesh = record3.mesh_for(spec)
@@ -68,7 +69,7 @@ class Emitter:
             root, f"replay {self.case} {mode}", params, synthetic=True, run_id=run_id,
             solver=f"{spec['schema']} reconstruct.py", seed=(spec.get("seed") or {}).get("kick"),
             series="replay", t_units=T_UNITS[self.case], units=units, compress=True,
-            extra=dict(control=CONTROL[self.case], recipe=spec["sha256"], replay_mode=mode,
+            extra=dict(custody=custody, control=CONTROL[self.case], recipe=spec["sha256"], replay_mode=mode,
                        physical_time=self.case == "meet",
                        channels_note="PP channels q, slip, rotation exist only in samples that list them; "
                                      "everything else is stored state or a read-time product."))
@@ -197,6 +198,7 @@ def archive_info(directory):
                 control=CONTROL[raw["case"]], variant=raw.get("variant"))
     try:
         spec = record3.read_recipe(directory)
+        info["custody"] = custody3.verify(directory)
         with np.load(directory/"epoch.npz", allow_pickle=False) as d:
             info["steps"] = d["steps"].tolist()
         info.update(readable=True, dt=spec["dt"], end=spec["end"], units=spec["units"])
@@ -208,6 +210,7 @@ def archive_info(directory):
 def reconstruct(directory, out_root, mode="stored", lo=None, hi=None):
     """Write (or reuse) an amtstream run. Returns {run, status, ...}."""
     directory, out_root = Path(directory), Path(out_root)
+    custody = custody3.verify(directory)   # first: refuses missing, relabelled or inconsistent inputs
     spec = record3.read_recipe(directory)
     case = spec["case"]
     if mode not in MODES or (mode == "lost-seams" and case != "faces"):
@@ -223,11 +226,11 @@ def reconstruct(directory, out_root, mode="stored", lo=None, hi=None):
             return dict(run=rid, status=r.end["data"]["status"], reused=True)
         raise FileExistsError(f"{rid} exists without an end record (a crashed or running job)")
     # a start-up of an unfinished run of the same id is stale: refuse rather than overwrite
-    em = Emitter(out_root, spec, mode, (lo, hi), f"{mode} from {directory.name}", rid)
+    em = Emitter(out_root, spec, mode, (lo, hi), f"{mode} from {directory.name}", rid, custody)
     status, extra = "ok", {}
     try:
         em.w.event("input", dict(stored_steps=steps, bytes={p.name: p.stat().st_size for p in directory.iterdir()},
-                                 recipe=spec["sha256"],
+                                 recipe=spec["sha256"], custody=custody,
                                  state_digest=record3.digest("".join(record3.state_hash(saved[k]) for k in steps).encode())),
                    t=None, step=None)
         stored = {s: f for s, f in saved.items() if lo <= s <= hi}

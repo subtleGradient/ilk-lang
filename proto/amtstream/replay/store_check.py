@@ -54,7 +54,7 @@ def main(work):
     rare = [store.add(orig, Evidence("gap", p)) for p in (.95, .1, .999)]
     fk = store.add(orig, flagged)
     for pin in (dict(block="fresh", judgement=True), dict(block="holdout"), dict(gate="G1"), dict(control=True)):
-        store.add(orig, Evidence("gap", 1., **pin))
+        store.add(orig, Evidence("gap", 1., labelled_copy=True, **pin))
     before = store.usage()
     ok(store.entries[fk][0] == 2 and before[2] > 85*store.caps[2]//100, "flagged run is in T2 and T2 is over its watermark", str(before))
     store.settle()

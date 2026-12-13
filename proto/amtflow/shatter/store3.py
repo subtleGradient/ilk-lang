@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+import custody3
 import record3
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"amtstream"))
@@ -34,6 +35,7 @@ class Evidence:
     failure: str = ""
     collision: tuple = ()  # unordered class pair, only for qualifying debris
     unexplained: bool = False
+    labelled_copy: bool = False  # a pressure-test replica, not evidence, even when it carries evidence-like labels
 
     def __post_init__(self):
         if not self.outcome or not 0 < self.probability <= 1:
@@ -138,8 +140,12 @@ class Store:
         full = [e for t, e in self.entries.values() if t == 2]
         reason = flag(evidence, full)
         tier = 2 if reason else 1
+        claims = evidence.block == "holdout" or (evidence.block == "fresh" and evidence.judgement)
+        if claims and not evidence.labelled_copy:
+            raise ValueError("custody C4: RECORD3 control data cannot be fresh or holdout evidence")
         spec = record3.read_recipe(source)
         frames = record3.load(source)
+        custody = custody3.verify(source, frames)
         with TemporaryDirectory(dir=self.root) as tmp:
             archive, payload = Path(tmp)/"archive", Path(tmp)/"payload"
             archive.mkdir()
@@ -149,7 +155,7 @@ class Store:
                 shutil.copyfile(source/"epoch.npz", payload/"epoch.npz")
             else:
                 preview(payload, spec, frames)
-            receipt = dict(evidence=asdict(evidence), flag=reason, state=state_digest(frames),
+            receipt = dict(evidence=asdict(evidence), custody=custody, flag=reason, state=state_digest(frames),
                            recipe=spec["sha256"])
             (archive/"receipt.json").write_bytes(record3.canonical(receipt))
             self._room(0, byte_count(archive))

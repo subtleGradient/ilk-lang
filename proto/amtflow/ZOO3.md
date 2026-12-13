@@ -92,7 +92,9 @@ Recheck on tosh, 2026-12-12: all five custody tests passed, including
 `map=refused`.
 
 Only the fixture checks call this boundary. No live detector, scheduler
-or evidence consumer is integrated. The [freeze](../../.tasks/task-shatter-freeze.md)
+or evidence consumer is integrated; the store and replay viewer now enforce
+[pinned custody for diagnostic controls](../../.tasks/task-shatter-custody.md)
+(never evidence). The [freeze](../../.tasks/task-shatter-freeze.md)
 must establish the independent custodian, actual payload format, fresh
 issuance and end-to-end consumer enforcement before admission. No physical
 run or evidence claim.

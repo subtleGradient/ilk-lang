@@ -24,6 +24,7 @@ export async function run(app, { open, seek, refreshRuns }) {
     await open(meet);
     ok(/Not physical evidence/.test(document.getElementById("banner").textContent), "control banner says not physical evidence");
     ok(app.end?.data.status === "ok", "meet run ended ok");
+    ok(app.meta.custody?.klass === "control" && app.meta.custody.evidence === false && /Custody: control, pinned, evidence: no/.test(document.getElementById("banner").textContent), "viewer shows pinned control custody, evidence no", JSON.stringify(app.meta.custody?.recipe?.slice(0, 12)));
     const names = new Set(app.events.map((e) => e.name));
     ok(["opening", "resume", "verify", "input"].every((n) => names.has(n)), "meet events present", [...names].join(","));
     ok(app.samples.some((s) => s.origin.startsWith("regenerated")) && app.samples.some((s) => s.origin === "stored"), "stored and regenerated states both present");

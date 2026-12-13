@@ -262,6 +262,7 @@ function renderProv() {
   const s = end?.data ?? {};
   const rows = [
     ["status", `${s.status ?? "open"}${s.reason ? " — " + s.reason : ""}${s.last_valid_step != null ? ` (last valid step ${s.last_valid_step})` : ""}`],
+    ["custody", m.custody ? `${m.custody.klass}, evidence: ${m.custody.evidence ? "YES" : "no"} · ${m.custody.pin}` : "none recorded"],
     ["control", m.control], ["synthetic flag", String(m.synthetic)], ["physical time", String(m.physical_time)],
     ["case / variant", `${p.case} · ${p.variant}`], ["replay mode", `${p.mode} (${p.origin})`],
     ["recipe sha256", `<span class="mono">${esc(p.recipe)}</span>`], ["params sha256", `<span class="mono">${esc(m.params_sha256)}</span>`],
@@ -296,8 +297,9 @@ export async function open(id) {
   const m = run.meta;
   $("banner").className = m.synthetic ? "" : "bad";
   const stopped = app.end && app.end.data.status !== "ok";
-  $("banner").textContent = `${m.control ?? "No control statement recorded"}${stopped ? `  STOPPED ${app.end.data.status.toUpperCase()}: ${app.end.data.reason ?? ""}. No state is shown after the last valid step.` : ""}`;
-  if (stopped || !app.end) $("banner").className = "bad";
+  const cu = m.custody ? ` Custody: ${m.custody.klass}, pinned, evidence: ${m.custody.evidence ? "YES" : "no"}.` : " NO CUSTODY RECORDED.";
+  $("banner").textContent = `${m.control ?? "No control statement recorded"}${cu}${stopped ? `  STOPPED ${app.end.data.status.toUpperCase()}: ${app.end.data.reason ?? ""}. No state is shown after the last valid step.` : ""}`;
+  if (stopped || !app.end || !m.custody || m.custody.evidence !== false) $("banner").className = "bad";
   const first = await loadMesh(run, app.samples[0].ext);
   if (first) { const v = first.verts; const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < v.length; k += 3) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], v[k + a]); hi[a] = Math.max(hi[a], v[k + a]); }
     app.cams.c = lo.map((x, a) => (x + hi[a]) / 2); app.cams.dist = 1.8 * Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) + 0.5; }

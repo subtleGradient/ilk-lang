@@ -103,7 +103,7 @@ def full_pressure(root, meet, face):
     keys = [store.add(meet, Evidence("gap", p)) for p in (.95, .1, .999)]
     for pin in (dict(block="fresh", judgement=True), dict(block="holdout"),
                 dict(control=True), dict(gate="G1"), dict(irreplaceable=True)):
-        store.add(meet, Evidence("gap", 1., **pin))
+        store.add(meet, Evidence("gap", 1., labelled_copy=True, **pin))
     # A small payload with a more likely outcome still has MORE bits per GB.
     store.add(face, Evidence("small", .9999))
     store.add(face, Evidence("small", 1., failure="synthetic: unresolved at step 3"))
