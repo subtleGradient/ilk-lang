@@ -136,6 +136,14 @@ confirms the inversion but shows that even degree one need not
 preserve perpendicularity. The formula does not explain the
 origin of a center or spectral restriction.
 
+[Three-dimensional lift tests](AMT-3D-LIFT.md) exclude some harmonic
+differences but leave general 3D prediction open. A separate
+[optical stress test](AMT-OPTICAL-HESSIAN.md) finds that a local
+canonical energy of just the two skew vectors cannot give both
+polarizations the variable isotropic speed `c q` on an open set.
+Treating q as an evolving component instead of substituting a
+function of the two vectors changes the energy balance.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text

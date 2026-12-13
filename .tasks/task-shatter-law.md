@@ -189,6 +189,11 @@ tests how much local scale data suffice on the velocity-only branch.
 the sharp exact-data orders. [AT16](../proto/amtflow/AMT-RATE-STABILITY.md)
 separates exact prediction from stable prediction near rest.
 
+[3D lift tests](../proto/amtflow/AMT-3D-LIFT.md) restrict hidden
+harmonic differences. [AT17](../proto/amtflow/AMT-OPTICAL-HESSIAN.md)
+tests the common optical cone. Try reciprocal dynamics of q itself;
+check the source ledger, support, momentum and pressure independently.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
