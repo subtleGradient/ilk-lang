@@ -1510,6 +1510,12 @@ of the rest planes; control the time flux commutator.
 tests regularity for a rotating axis. Test whether
 even a positive-measure cold set forces zero on
 the whole connected regular domain.
+
+[AT270 review](../proto/amtflow/AMT-CONE-STEKLOV-REVIEW.md)
+confirms normal-flow regularity. [AT272](../proto/amtflow/AMT-CONE-COLD-SET.md)
+tests cold sets. Try a four-dimensional determinant
+correction at a density-selected contact using only
+integrability, without axis regularity.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

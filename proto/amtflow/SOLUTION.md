@@ -814,6 +814,10 @@ normal flow with locally square-integrable pressure.
 [Rotating flow](AMT-CONE-ROTATING.md) derives local
 square-integrability of all first scale derivatives
 without assuming the rest planes form a foliation.
+[Normal-flow review](AMT-CONE-STEKLOV-REVIEW.md)
+confirms the orthogonal argument. [Cold sets](AMT-CONE-COLD-SET.md)
+tests whether positive-volume cold and loaded regions
+can coexist under the rotating-flow hypotheses.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the
