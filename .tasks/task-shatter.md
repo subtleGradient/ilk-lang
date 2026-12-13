@@ -19,7 +19,7 @@ Parallel investigations (see individual tasks for current status):
 
 1. [State sufficiency](task-shatter-state.md) and [reciprocal response](task-shatter-response.md): the latter [excludes a family of load-only interactions](../proto/amtflow/SC1-RESPONSE.md). Any [closed law](task-shatter-law.md) must show which assumption it changes and check the consequences.
 2. [Localization without a hole](task-shatter-localize.md): identify what could select a finite size and protect identity, including the possibility that nothing does.
-3. [Blind field detection](task-shatter-fields.md) and [material enclosure detection](task-shatter-detect.md): challenge both with manufactured examples. Neither supplies physical evidence.
+3. [Blind field detection](task-shatter-fields.md) passed for manufactured compact profiles. [Material enclosure detection](task-shatter-detect.md) remains pending after D3. Require motion bounds from replay and independent event checks. Neither supplies physical evidence.
 4. [Noise benchmark](task-shatter-noise.md) passed its synthetic dry run. [Replay viewer](task-shatter-replay-tool.md): make diagnostic histories inspectable without waiting for new physics.
 
 Keep [the story](../proto/amtflow/STORY.md) current at pivots. Update the relevant U1–U8 constraint or panel A–C in [the living answer](../proto/amtflow/SOLUTION.md) with linked details when evidence changes. The synthetic N0 panels are not physical noise injected into the resting medium.
