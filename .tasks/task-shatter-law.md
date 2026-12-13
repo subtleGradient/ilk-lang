@@ -1320,6 +1320,12 @@ by the exact longitudinal stationary work and test
 arbitrarily weak nonzero flux as a control.
 [AT232 review](../proto/amtflow/AMT-NULL-TWO-STEEP-REVIEW.md)
 checks the unequal-rate case.
+
+[AT234 review](../proto/amtflow/AMT-NULL-TWO-JUMP-REVIEW.md)
+confirms the shock defect. [AT235](../proto/amtflow/AMT-NULL-TWO-SUBTRACTION.md)
+tests zero-flux repair. Return to binding: test broad,
+weak, possibly time-dependent cores without a small
+total norm or fixed launch radius.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

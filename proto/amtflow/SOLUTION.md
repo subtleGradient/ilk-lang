@@ -1164,6 +1164,10 @@ the repeated outgoing speed using a differential branch.
 [Resonant review](AMT-NULL-TWO-RESONANT-REVIEW.md)
 confirms breakdown at equal rates. [Local shock test](AMT-NULL-TWO-JUMP.md)
 prices the energy and momentum defect of a nearby jump.
+[Jump review](AMT-NULL-TWO-JUMP-REVIEW.md) confirms that
+compression loses work. [Mechanical subtraction](AMT-NULL-TWO-SUBTRACTION.md)
+restores longitudinal decoupling at zero displacement
+but tests its failure under weak bias.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
