@@ -170,6 +170,8 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 [Minimizing energy does not select equal masses](AST-CUBIC-SPECIES.md). At the first binding charge a localized minimizer ties the free-radiation infimum. Above that edge the invariant masses vary continuously, and larger minimizing cycles have lower proper frequencies. Even at fixed total charge and zero momentum, slightly unequal sharing between two widely separated equal cycles lowers the trial energy. This does not establish a dynamical instability.
 
+[Independent onset review](AST-CUBIC-SPECIES-REVIEW.md) confirms the edge and proves orbital stability of its localized minimizing set on the scalar branch. A barrier in gradient energy separates that set from equally cheap spreading sequences.
+
 [Unequal cycles exchange charge reversibly at leading order](AST-CUBIC-BEAT.md). Starting in phase, charge and energy first cross the midpoint toward the larger cycle. Opposite phase reverses the flow. Over a full beat the leading transfer cancels, and moving the dividing plane changes its amplitude. This does not show net growth of the larger core.
 
 [A direct core test](AST-CUBIC-ABSORB.md) finds zero leading retained energy or charge at the larger core throughout a fixed beat when separation tends to infinity before the window grows. The smaller core's partial-beat coefficient depends on the window. Its full-beat cancellation is established when the faster tail exponent is at most three times the slower one.
