@@ -120,6 +120,8 @@ class Cones(unittest.TestCase):
         self.assertNotEqual(S_bg, ETA)                       # boosted rest would be eta
 
     def test_X4_clocks(self):
+        """Arithmetic only: under convention (c) of the corrected scope (eta-covariant kinematics PLUS
+        an extra S-clock factor sqrt(q), q = 1 - v^2 relative to the baseline), the clock factor is 1/gam^2."""
         v, gam = F(3, 5), F(5, 4)
         q = 1 - v*v
         self.assertEqual(q, 1/gam**2)
@@ -131,6 +133,8 @@ class Cones(unittest.TestCase):
         self.assertTrue((F(9411, 10000))**2 < 1 - vi*vi < (F(9412, 10000))**2)
 
     def test_X5_michelson_morley(self):
+        """Arithmetic only: round trips with light at c in the baseline frame and arm factors (fpar, fperp).
+        The isotropic case is convention (iii) of the corrected scope (strained rods, unstrained light)."""
         def ratio(v, gam, fpar, fperp):
             tpar = 2*fpar*gam*gam
             tperp = 2*fperp*gam
@@ -184,6 +188,61 @@ class Cones(unittest.TestCase):
             self.assertEqual(speed2(S, 1), q*q)
             self.assertEqual(speed2(inv(S), 1), 1/(q*q))
         self.assertEqual(F(1, 1000)**2, F(1, 10**6))          # proper rate sqrt(q)
+
+    # ---------------------------------------------------------------- corrected scope
+    def test_C3_joint_boost_vs_drift(self):
+        """q = 1/(u.b)^2 relative to a baseline 4-velocity b is invariant under a joint boost of u and b
+        (passive), and changes only when the drift of u relative to b changes (active)."""
+        def dot(x, y):
+            return sum(x[i]*ETA[i][j]*y[j] for i in range(4) for j in range(4))
+        L = xboost(F(3, 5), F(5, 4))
+        app = lambda M, x: [sum(M[i][j]*x[j] for j in range(4)) for i in range(4)]
+        b = [F(1), 0, 0, 0]
+        u = [F(13, 12), F(5, 12), 0, 0]                       # v = 5/13
+        q = 1/dot(u, b)**2
+        self.assertEqual(q, 1 - F(5, 13)**2)
+        self.assertEqual(1/dot(app(L, u), app(L, b))**2, q)    # passive: unchanged
+        self.assertNotEqual(1/dot(app(L, u), b)**2, q)         # active drift change: different state
+
+    def test_C4_ives_stilwell_conventions(self):
+        """Observable nu_a nu_p / nu0^2 (laser frequencies resonant parallel/antiparallel), lab at rest in
+        the baseline, ion at v. (a) relativistic Doppler, clocks on eta proper time: 1.
+        (b) absolute frame: light at c in baseline (classical Doppler for a moving receiver nu(1 -+ v)),
+            ion counts with an S-clock slowed by sqrt(q) = 1/gam: 1.
+        (c) relativistic Doppler PLUS extra S-clock factor sqrt(q_ion): q_ion = 1 - v^2."""
+        for v, gam in ((F(3, 5), F(5, 4)), (F(5, 13), F(13, 12))):
+            q = 1 - v*v
+            nu0 = F(1)
+            # (a): nu_a gam (1 - v) = nu0, nu_p gam (1 + v) = nu0
+            a = (nu0/(gam*(1 - v)))*(nu0/(gam*(1 + v)))
+            self.assertEqual(a, 1)
+            # (b): nu_a (1 - v)/sqrt(q) = nu0 with sqrt(q) = 1/gam
+            b = (nu0*(1/gam)/(1 - v))*(nu0*(1/gam)/(1 + v))
+            self.assertEqual(b, 1)
+            # (c): ion's own frequency per eta-proper time is nu0 sqrt(q): resonance at nu0 sqrt(q)
+            c = (nu0*(1/gam)/(gam*(1 - v)))*(nu0*(1/gam)/(gam*(1 + v)))
+            self.assertEqual(c, q)
+        vi = F(338, 1000)
+        self.assertTrue(1 - (1 - vi*vi) > F(11, 100))               # deviation beta^2 = 0.114 >> 2.3e-9
+
+    def test_C5_mm_conventions(self):
+        """Ratio t_par/t_perp of round trips. (i) homogeneous all-S region: light at speed q and rods
+        contracted by sqrt(q) isotropically, both in the u frame: ratio 1 by construction.
+        (ii) light c in baseline, longitudinal-only contraction 1/gam: 1. (iii) light c in baseline,
+        isotropic rods 1/gam: gam. Earth orbital speed 29.8 km/s: gam - 1 ~ 4.9e-9 >> 1e-17."""
+        q = F(16, 25)
+        Lr = F(4, 5)                                                 # sqrt(q) rod factor
+        tpar = 2*Lr/q
+        tperp = 2*Lr/q
+        self.assertEqual(tpar/tperp, 1)
+        v, gam = F(3, 5), F(5, 4)
+        rt = lambda fpar, fperp: (2*fpar*gam*gam)/(2*fperp*gam)
+        self.assertEqual(rt(1/gam, F(1)), 1)
+        self.assertEqual(rt(1/gam, 1/gam), gam)
+        vorb = F(298, 10**4)/F(299792458, 10**7)                      # 29.8 km/s / c
+        g2 = 1/(1 - vorb*vorb)
+        # gam - 1 > 4.9e-9  <=>  g2 > (1 + 4.9e-9)^2
+        self.assertTrue(g2 > (1 + F(49, 10**10))**2)
 
 
 if __name__ == "__main__":
