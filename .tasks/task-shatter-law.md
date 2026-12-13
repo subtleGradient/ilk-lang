@@ -1198,6 +1198,13 @@ checks the exact currents and work estimate.
 tests the work cost. Return to the independent-state
 question: can tensor and stress history distinguish
 the preparations required for amplification?
+[AT212 review](../proto/amtflow/AMT-NULL-PHASE-CAPACITY-REVIEW.md)
+confirms the launch-work obstruction.
+
+[AT213](../proto/amtflow/AMT-NULL-PHASE-LABEL.md)
+tests label sufficiency. Determine how much extra
+information is needed and what can be reconstructed
+from single-slice observations with a phase boundary.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 

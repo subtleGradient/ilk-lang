@@ -1067,6 +1067,11 @@ excluded by that inequality.
 [Phase capacity](AMT-NULL-PHASE-CAPACITY.md) bounds
 excursion by conserved launch work and maximal tilt;
 even near-minimal preparations can remain skew-free.
+[Capacity review](AMT-NULL-PHASE-CAPACITY-REVIEW.md)
+confirms the sharp scalar constant.
+[Label collision](AMT-NULL-PHASE-LABEL.md) tests whether
+the visible metric, axis, field and total stress history
+predict a collision without the mechanical assignments.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
