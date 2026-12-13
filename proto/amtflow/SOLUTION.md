@@ -112,7 +112,9 @@ Across [an interval of compression](AST-INTERVAL.md), canceling the leading elec
 
 [That narrowing cannot switch on smoothly](AST-UNLOADED.md) in the tested metric family starting from a flat unloaded cone. This holds even with arbitrary directional strain dependence if weak co-propagating waves and parallel electric fields are independently allowed throughout the strain neighbourhood. [The same two probes](AST-NONLINEAR.md) also remove the corrections from nonlinear functions of the two usual field invariants. The argument constrains this metric coupling, not the existence of relativistic swirl.
 
-[Independent differentiation](AST-NONLINEAR-REVIEW.md) confirmed the cancellation in 16 exact anisotropic cases. It fails for other orientations, as expected. A metric responding to **stored heat** instead of instantaneous strain would make a different prediction: parcels at the same deformation could transmit light differently after different loading histories. That hypothesis still needs a consistent energy and clock law.
+[Independent differentiation](AST-NONLINEAR-REVIEW.md) confirmed the cancellation in 16 exact anisotropic cases. It fails for other orientations, as expected.
+
+[Retained heat can narrow the light cone](AST-HEAT.md) in a proposed local law. Shear relaxation heats the material; pure isotropic compression from relaxed rest does not. In a field, conservation and positive heating require changing the memory response. This law does not create a field from zero. If the optical response has positive slope at zero heat, [a compact incoming Maxwell pulse](AST-HEAT-FOCUS.md) can reach an undefined heat rate even from arbitrarily small initial amplitude and total energy. The wave speeds remain admissible right up to that exit. This is a failure of the thermal evolution, not a superluminal wave.
 
 ### U3 · Can strain generate a field?
 
