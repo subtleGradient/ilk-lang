@@ -121,6 +121,15 @@ The inverse controls specified a motion throughout preparation. [Acoustic ringdo
 
 The [proposed planar continuation](AST-CUBIC-BV.md) conserves stress and allows the missing energy to appear as heat. A [narrow launch](AST-CUBIC-THROUGH.md) tests both descriptions on the same data. [Independent review](AST-CUBIC-THROUGH-REVIEW.md) confirmed that they agree while smooth and that the weak interval can extend further at fixed material parameters. This one-dimensional result does not settle which continuation nature selects, how oblique fronts interact, or what happens when material separates.
 
+## Return to the tensor itself · 2026-12-12
+
+Tom asked why the asymmetric metric alone would not suffice. The extra
+doublet supplied a useful comparison for localization, but its independent
+fields have not been shown necessary. Prioritize the [source channels](AMT-CHANNELS.md)
+and reconstruct everything possible from the tensor. Test whether scale
+can [initiate rotation](AMT-FIRST-TURN.md), and distinguish a missing
+evolution equation from evidence for a missing physical variable.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
