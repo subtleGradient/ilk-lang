@@ -1567,6 +1567,12 @@ speeds within load, including the rotational wedge.
 confirms the front. [AT281](../proto/amtflow/AMT-CONE-LOADED-SOUND.md)
 tests loaded sound. Derive the reciprocal stress
 repair and test its cold scalar branch.
+
+[AT281 review](../proto/amtflow/AMT-CONE-LOADED-SOUND-REVIEW.md)
+confirms superlight sound. [AT282](../proto/amtflow/AMT-INVERSE-STRESS.md)
+tests the inverse stress. Determine whether compact
+flat releases can stay in the scalar PP sector
+even briefly.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

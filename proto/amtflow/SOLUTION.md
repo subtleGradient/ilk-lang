@@ -814,6 +814,11 @@ skew wave equation. [Loaded sound](AMT-CONE-LOADED-SOUND.md)
 finds a longitudinal speed `1/q` along the wedge
 axis, faster than both baseline light and the
 reciprocal cone for every loaded q.
+[Sound review](AMT-CONE-LOADED-SOUND-REVIEW.md)
+confirms both the symbol and a finite traveling
+control. [Inverse stress](AMT-INVERSE-STRESS.md)
+derives a speed-matched comparison but bounds
+the lifetime of its scalar causal-gradient branch.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
