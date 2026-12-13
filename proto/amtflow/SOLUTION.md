@@ -981,6 +981,12 @@ in its sufficient small-coefficient range.
 [Periodic tilt threshold](AMT-NULL-PHASE-BAND.md) locates
 linear exponential growth only above unit sine amplitude,
 including the oblique Bloch tests.
+[Band review](AMT-NULL-PHASE-BAND-REVIEW.md) confirms
+the threshold; the trial interval is only sufficient.
+[Phase review](AMT-NULL-PHASE-REVIEW.md) verifies the
+bounded action. [Layered ground test](AMT-NULL-PHASE-GROUND.md)
+places loss of the weak-gradient energy floor at `1/√2`,
+before the static tilt can amplify.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
