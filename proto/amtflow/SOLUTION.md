@@ -1152,9 +1152,15 @@ the primary sound cone from one compact rate disturbance.
 the loaded bound. [Emission review](AMT-NULL-TWO-EMISSION-REVIEW.md)
 verifies the cubic signal. [Two-clock escape](AMT-NULL-TWO-ESCAPE.md)
 tests permanent energy allocation and small-data decay.
+[Escape review](AMT-NULL-TWO-ESCAPE-REVIEW.md) verifies
+nonzero permanent light energy and the acoustic readout.
 [Longitudinal steepening](AMT-NULL-TWO-STEEP.md) tests
 a different regime: a weak planar simple wave at
 unequal clock rates, with no continuation past crossing.
+[Steepening review](AMT-NULL-TWO-STEEP-REVIEW.md)
+confirms the unequal-rate failure and its timescale.
+[Coincident-rate test](AMT-NULL-TWO-RESONANT.md) resolves
+the repeated outgoing speed using a differential branch.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

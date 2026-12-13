@@ -1307,6 +1307,13 @@ reintroduces acoustic steepening in a longitudinal wave.
 [AT232](../proto/amtflow/AMT-NULL-TWO-STEEP.md)
 tests unequal rates. Resolve the repeated acoustic
 eigenvalue at the actual uniform exterior.
+
+[AT231 review](../proto/amtflow/AMT-NULL-TWO-ESCAPE-REVIEW.md)
+confirms escape. [AT233](../proto/amtflow/AMT-NULL-TWO-RESONANT.md)
+tests the repeated branch. Check conservative shock
+continuation without assuming the jump stays on that curve.
+[AT232 review](../proto/amtflow/AMT-NULL-TWO-STEEP-REVIEW.md)
+checks the unequal-rate case.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
