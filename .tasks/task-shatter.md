@@ -15,12 +15,12 @@ Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [Ho
 
 **No admitted evolution law, natural survivor, species or holdout pass.** The [channel audit](task-shatter-channels.md) is complete as an obstruction. [MEET failed causality](task-shatter-admission.md) and [mesh refinement](task-shatter-mesh.md). Strict audits, launch, replay and storage are instruments. [Selection calibration failed](task-shatter-null.md). Do not start a discovery campaign.
 
-Parallel investigations (see individual tasks for current status):
+Results and next steps:
 
 1. **Next: [one closed intact law](task-shatter-law.md).** [State sufficiency](task-shatter-state.md) found a fixed-split ambiguity; [reciprocal response](task-shatter-response.md) excluded a family of load-only interactions. Both audits are complete. The law must resolve the ambiguity for physical observables and show which coupling assumptions it changes.
 2. [Localization without a hole](task-shatter-localize.md) supplies a moving-frame test and a heat-only control. A static energy peak alone cannot establish self-binding.
 3. [Blind field detection](task-shatter-fields.md) passed for manufactured compact profiles. [Material enclosure detection](task-shatter-detect.md) remains pending after D3. Require motion bounds from replay and independent event checks. Neither supplies physical evidence.
-4. [Noise benchmark](task-shatter-noise.md) passed its synthetic dry run. [Replay viewer](task-shatter-replay-tool.md): make diagnostic histories inspectable without waiting for new physics.
+4. [Noise benchmark](task-shatter-noise.md) passed its synthetic dry run. The [replay viewer](../proto/amtstream/replay/README.md) reproduced both controls on tosh. [End-to-end replay](task-shatter-replay.md) still needs a flagged run through the store.
 
 Keep [the story](../proto/amtflow/STORY.md) current at pivots. Update the relevant U1–U8 constraint or panel A–C in [the living answer](../proto/amtflow/SOLUTION.md) with linked details when evidence changes. The synthetic N0 panels are not physical noise injected into the resting medium.
 
