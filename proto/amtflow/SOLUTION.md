@@ -404,6 +404,10 @@ exclusions. [An explicit rotation oscillator](AMT-ROTATION-MASS.md)
 does bound all three signals by the two-load speed in a fixed
 bath. Its free frequency gap and extra longitudinal response
 conflict with the printed transverse system.
+[The fixed-bath review](AMT-ROTATION-MASS-REVIEW.md) confirms
+the sharp speed. [Allowing material recoil](AMT-ROTATION-RECOIL.md)
+breaks that sharp bound. Stronger slowing passes locally, but
+the zero-field state is still invariant.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
