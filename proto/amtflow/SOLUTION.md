@@ -98,6 +98,8 @@ There is a simpler experimental limit: [reversing the field leaves the mechanica
 
 On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel the extra acceleration mode exactly. Tuning that cancellation at rest alone leaves a growing mode under strain. A state-dependent change of variables leaves a possible nonlinear source. The unmatched magnetic term passes a plane-wave speed test but [fails finite propagation even with localized original data](LAW-SOURCE-SUPPORT.md). The material acceleration starts at zero in the coupled example, yet its time derivative is immediately nonzero arbitrarily far away. A bounded high-frequency wave speed did not guarantee causal signals.
 
+For the [state-dependent shift](LAW-SOURCE-SHIFT.md), a homogeneous background gives no new linear source. In contrast, at an unloaded static heat spot a nonzero spatial gradient of the shift coefficient can mix a mechanical mode with a luminal wave and push a speed above c. Extending that test to density gradients requires accounting for the accompanying material acceleration.
+
 ### U7 · Can the same motion come back?
 
 For smooth, unforced SC-1 + R1 in full space with the stated decay, [a localized state that repeats up to translation](SC1-RECURRENCE.md) has **no mechanical motion**. Heat production cannot be positive cycle after cycle if the heat distribution returns. With production zero, the relaxed memory follows the deformation without shear. A separate integral identity then rules out localized expansion and rotation. This works even if the region has a net material deficit.
