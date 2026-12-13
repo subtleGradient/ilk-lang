@@ -236,6 +236,11 @@ corrects the variational slip acceleration. [AT25](../proto/amtflow/AMT-OPTICAL-
 reduces the optical probes. Check whether the restricted lift can
 actually carry the necessary polarization data.
 
+[AT25 review](../proto/amtflow/AMT-OPTICAL-TRIAD-REVIEW.md) and
+[AT26](../proto/amtflow/AMT-OPTICAL-LIFT.md) distinguish a pure
+frozen symbol from a radial phase with transverse modulation.
+Check whether the canonical time derivative preserves those lifts.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

@@ -193,6 +193,11 @@ a missed rate term that makes the compact load mismatch worse.
 [A reduced optical test](AMT-OPTICAL-TRIAD.md) needs only two
 directions if the specified transverse probes are allowed, even
 with perpendicular backgrounds and no scalar speed requirement.
+[The signed probe audit](AMT-OPTICAL-TRIAD-REVIEW.md) rules out a
+purely radial fixed-norm lift with no angular variation. [A spatial
+lift test](AMT-OPTICAL-LIFT.md) uses a radial phase with a slowly
+varying angular amplitude instead. Requiring orthogonal Clebsch
+gradients on the perturbed slice removes both regular probes.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
