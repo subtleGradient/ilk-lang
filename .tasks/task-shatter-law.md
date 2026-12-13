@@ -810,6 +810,11 @@ momentum trace suffices for finite future residence.
 one-sided budget. Can increasingly short sporadic peaks
 survive at changing positions inside a sublight cone?
 
+[AT137 review](../proto/amtflow/AMT-CONE-LAUNCH-REVIEW.md)
+confirms the trace estimate. [AT138](../proto/amtflow/AMT-CONE-PEAKS.md)
+tests sparse peaks. Can the same trace exclude even diffuse
+energy throughout an expanding sublight cone?
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
