@@ -993,6 +993,9 @@ the endpoint failure, including the negative quartic work.
 conclusion for a moving reservoir: opposite laboratory
 frequency signs can give linear growth even inside the
 positive-work range. The background is prepared.
+[Compact seed test](AMT-NULL-PHASE-SEED.md) bounds
+peak magnetic gain for a rate bump with zero initial
+field, without a seed-independent final amplitude.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
