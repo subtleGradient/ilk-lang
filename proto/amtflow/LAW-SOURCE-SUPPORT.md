@@ -47,3 +47,95 @@ The labels stay compatible, `s` is unchanged at linear order, and Gauss
 The shell (Green) identity and Paley–Wiener are classical. They are
 cited with proof sketches, not machine-checked. Any failure reopens its
 claim.
+
+## Results · 2026-12-12
+
+**The concern is correct. T3 has no causal member, and the loaded C3
+loophole closes within T3's class.** A positive inertia on velocity curl
+(`γ<0`) makes the transverse material response nonlocal. Compact,
+compatible data export acceleration instantly to every exterior region.
+For `c≠0` the source observables are exported as well. The T3 window
+needed `γ<0` whenever `c≠0`, and `γ=0, c≠0` was already acausal.
+
+### P1 · First-instant export (proved; any c, any `|γ|>0`)
+
+The Euler–Lagrange equations of the frozen Lagrangian (integration by
+parts checked exactly) are:
+
+    (m − |γ|Δ) ξ_tt = μΔξ + c curl curl A′_t        (div ξ = 0),
+    ε A′_tt = −ν curl curl A′ + c curl curl ξ_t.
+
+For the frozen data, `A′_t(0) = 0` and `ξ_tt(0) = G μΔξ₀`, with
+`G = (m − |γ|Δ)⁻¹`. Write `Δ = (m − (m−|γ|Δ))/|γ|`. Then
+`GΔf = (mGf − f)/|γ|`, so outside the unit ball
+
+    ξ_tt(0) = μ(m/|γ|) curl((Gf) ẑ),      Gf = a e^(−κr)/r,
+    a = (1/|γ|) ∫₀¹ f(r′) sinh(κr′)/(κr′) r′² dr′ > 0,
+
+by the Yukawa shell identity: the sphere average of `e^(−κ|x−y|)/|x−y|` is
+`e^(−κr) sinh(κr′)/(κr′r)`. With
+`curl(u ẑ) = (u′/r)(y, −x, 0)` and `u′ = −(κr+1)e^(−κr)/r² < 0`, the
+acceleration is **nonzero at every exterior point off the z-axis, at
+every distance**. A finite domain of dependence would require
+`ξ_tt(0, x) = 0` at points beyond the reach of any finite speed for small t.
+
+**Source observable.** In the exterior, `Δu = κ²u`, so
+`curl curl curl(uẑ) = −κ² curl(uẑ)` and
+
+    A′_ttt(0) = (c/ε) curl curl ξ_tt(0) = −(cκ²/ε) ξ_tt(0) ≠ 0.
+
+The field and `B′ = curl A′` appear everywhere at order `t³`.
+
+### P2 · Cancellations only delay (proved for c = 0)
+
+Data with `ξ̂₀ = 0` on the quadric `k·k = −κ²` give a compact
+`ξ_tt(0)`; for example `ξ₀ = (m−|γ|Δ)curl(φẑ)`. With `L = μΔG`, though,
+`L²ξ₀ = μ²ΔGΔ curl(φẑ)` has the exterior part
+`μ²κ²(m/|γ|) b curl(uẑ)`, with `b > 0` for `φ ≥ 0`. So it is exported at `∂_t⁴`.
+
+**Theorem.** In general, L is bounded (its symbol `−μk²/(m+|γ|k²)`), so
+solutions are entire in t. Suppose a solution vanishes on an open set U
+outside a ball containing the support, for `0 ≤ t < t₀`. Then every
+`L^n ξ₀` and `L^n ξ̂₁` vanishes on U. On the exterior, `G(·)` is real
+analytic (its operator annihilates it there), so each `G L^n(·)` is
+compactly supported. By Paley–Wiener–Schwartz and division by the
+irreducible, smooth quadric `k·k + κ²`, `ξ̂₀` and `ξ̂₁` are divisible by
+every power of `k·k + κ²`. They therefore vanish on a tubular
+neighbourhood of the quadric, and so identically. **No nonzero compact
+transverse datum has a finite domain of dependence.**
+
+### P3 · Reformulation and what would change it
+
+In the variables `(ξ, A′)` the Cauchy solution is fixed by the
+Lagrangian, so rewriting cannot restore support. The bounded high-k
+phase speeds of LAW-SOURCE-LOADED T3 are the wave part of "wave plus
+bounded nonlocal term", not a cone. A finite-speed model needs extra
+local degrees of freedom. An independent micro-rotation with curvature
+stiffness, for example, is a different law, with new constants and new
+modes, and it would need its own source justification and its own audit.
+This also applies to any coupling that leaves a spatial derivative of
+velocity in the kinetic energy.
+
+### Exact checks
+
+* The kinetic coefficient vanishes on `k² = −κ²`, and the real-k transverse symbol is bounded by `μ/|γ|`.
+* `(m−|γ|Δ)(e^(−κr)/r) = 0` exactly. This uses Laurent-exponential algebra over rationals for three κ and two `|γ|`.
+* `u′ = −(1/r² + κ/r)e^(−κr)`, so every coefficient is negative. `Δu = κ²u`.
+* The Taylor moments of `a` and `b` (bumps `(1−r²)^4`, `(1−r²)^6`; 30 terms) are positive rationals. Every term of the κ series is nonnegative because `f ≥ 0`.
+* The polynomial identities `curl³(φẑ) = −curl(Δφ ẑ)` and `curl a·curl b − a·curl curl b = div(a × curl b)` hold exactly. The latter is the integration by parts behind the field equation.
+* The first-order cancellation `L(m−|γ|Δ) = μΔ` holds, and the next order keeps its pole.
+
+**Not machine-checked.** The shell identity and Paley–Wiener are cited
+with the sketches above. The exact bumps are `C³` and `C⁵`. Every step
+uses only `f ≥ 0` with `f ≢ 0` and compact support, so a `C^∞`
+nonnegative bump behaves identically.
+
+**Replay.**
+
+```sh
+tools/ilk-remote --lane amt-source --no-merge cake -- nice -n 10 env \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  ilk-python -B proto/amtflow/shatter/law_source_support_check.py
+```
+
+2026-12-12, cake (Apple M4), one BLAS thread: **5/5 OK, first run**.

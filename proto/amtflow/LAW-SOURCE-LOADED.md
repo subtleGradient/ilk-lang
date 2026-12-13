@@ -187,3 +187,19 @@ tools/ilk-remote --lane amt-source --no-merge cake -- nice -n 10 env \
 
 2026-12-12, cake (Apple M4), one BLAS thread: **5/5 OK on the first run**,
 0.005 s. Exact rationals and polynomials; no sampling used as proof.
+
+## Correction · 2026-12-12 · [LAW-SOURCE-SUPPORT](LAW-SOURCE-SUPPORT.md)
+
+The T3 theorem above stands as a statement about stability, Krein
+energies and real-k **phase speeds**. Its word "front speed" is
+misleading. `√((ν + c²/|γ|)/ε)` is the high-k phase-speed limit, **not**
+a support cone. For `γ<0` the kinetic inverse `(m − |γ|Δ)⁻¹` has a
+Yukawa kernel. Compact, compatible data export acceleration instantly
+to every exterior region (and, for `c≠0`, the field at order `t³`), so no
+finite domain of dependence exists.
+
+The T3 window requires `γ<0` whenever `c≠0`, so **no member is causal**.
+The verdict row for "constant λ plus unmatched magnetic `(c, γ)`" now
+reads **rejected: no finite domain of dependence**. Likewise the
+predicted "fastest transverse front" is void. T1, T2 and the T3 algebra
+are unchanged.
