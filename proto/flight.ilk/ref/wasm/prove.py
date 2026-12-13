@@ -383,6 +383,60 @@ def string_cases(original):
                             "edit": "byte shortcut 1024 -> 1025", "rows": changed}}
 
 
+def wrong_reset(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    reset = "(global.set $tid (i32.const 0))"
+    at = source.index(reset, source.index("(block $scanned"))
+    mutant = wat(source[:at] + source[at:].replace(reset, reset.replace("0", "1"), 1))
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    start, code = callers(original)["next"]
+    if not start <= off < start + len(code) or (original[off], mutant[off]) != (0, 1):
+        raise ValueError("expected just the model ID reset in next")
+
+    # Put unrelated bytes on both sides of the slice. A resumed scan and
+    # an uncut one must both refer to the ID emitted before the reset.
+    probe = r"""
+      const moduleBytes = require('fs').readFileSync(0);
+      const m = new WebAssembly.Module(moduleBytes);
+      const results = [];
+      for (const chunk of [0, 1031, 1032, 0xffffffff]) {
+        const {prepare, start, next, out, memory} = new WebAssembly.Instance(m).exports;
+        const heap = Buffer.from('prefix' + 'x'.repeat(1024) + 'suffix');
+        const arena = prepare(32 + heap.length);
+        const v = new DataView(memory.buffer, arena);
+        v.setUint32(0, 0x31544c46, true);
+        v.setUint32(4, 1, true);
+        v.setUint32(8, heap.length, true);
+        v.setUint8(16, 4);
+        v.setUint32(20, 1024, true);
+        v.setUint32(24, 6, true);
+        new Uint8Array(memory.buffer, arena + 32, heap.length).set(heap);
+        if (start(chunk)) throw Error('start');
+        const pieces = [];
+        for (;;) {
+          const n = next();
+          if (!n) break;
+          if (pieces.length === 3) throw Error('no zero');
+          pieces.push(Buffer.from(memory.buffer, out(), n).toString('utf8'));
+        }
+        const row = '1:T400,' + 'x'.repeat(1024);
+        if (!pieces.join('').startsWith(row)) throw Error('wrong text slice');
+        results.push([chunk, pieces.map(x => x.length), pieces.join('').slice(row.length)]);
+      }
+      console.log(JSON.stringify(results));
+    """
+    def run(data):
+        return json.loads(subprocess.check_output(["node", "-e", probe], input=data))
+
+    good, bad = run(original), run(mutant)
+    cuts = [(0, [1031, 6, 1]), (1031, [1031, 7]), (1032, [1037, 1]), (2**32-1, [1038])]
+    for rows, ref in ((good, 1), (bad, 2)):
+        if rows != [[chunk, sizes, f'0:"${ref}"\n'] for chunk, sizes in cuts]:
+            raise ValueError(f"wrong ID reset observation: {rows}")
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "model ID reset 0 -> 1",
+                    "node": [good, bad], "rejected": "Quote.toModel"}
+
+
 def text_array_cases(original):
     # Shared heap slice, distinct row IDs. Exercise both hex-width transitions
     # in the same stream, including cuts between pass-zero rows and references.
@@ -558,6 +612,7 @@ def main():
     wrong, changed_byte = wrong_address(module)
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
+    reset, reset_control = wrong_reset(module)
     arrays = array_cases(module)
     strings = string_cases(module)
     text_arrays = text_array_cases(module)
@@ -581,7 +636,7 @@ def main():
                           "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
-    for data in (module, mutant, wrong, cursor, count):
+    for data in (module, mutant, wrong, cursor, count, reset):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
@@ -593,13 +648,13 @@ def main():
                 src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
             src += candidate(data, 5, "fastBody") + extra
             audited = names + caller_names
-            if data in (module, cursor, count):
+            if data in (module, cursor, count, reset):
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
-                if data in (module, count):
+                if data in (module, count, reset):
                     src += "\n" + flat
                     audited += flat_names
-                if data == module:
+                if data in (module, reset):
                     src += f"\ndef quoteTable : IlkLean.Linux.Bytes := {list(literals(data, 256, 512))}\n"
                     src += candidate(data, 7, "hexBody") + candidate(data, 9, "quoteBody") + candidate(data, 8, "textBody") + quoting
                     audited += quote_names
@@ -626,6 +681,12 @@ def main():
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{witness}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected witness rejection: " + p.stdout[:1000])
+        elif data == reset:
+            switch = src.index("    have switch : Steps M 17", src.index("theorem toModel "))
+            line = src[:src.index("      refine rfl", switch)].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Quote.toModel rejection: " + p.stdout[:1200])
         elif data == count:
             line = src[:src.index("  refine rfl", src.index("theorem subtract "))].count("\n") + 1
             if p.returncode != 1 or not re.search(
@@ -642,10 +703,12 @@ def main():
     if inputs(wasmgate.check(LISTING)) != key:
         raise RuntimeError("inputs changed during proof replay")
     receipt = {"cells": {"encode/wasm": wasmgate.identity(module)}, "inputs": key,
-               "scope": ("fresh canonical fixed roots and canonical flat arrays with n+1 < 2^27 nodes, "
+               "scope": ("fresh canonical fixed roots, canonical flat arrays with n+1 < 2^27 nodes, "
+                         "and well-formed one-node string roots with aligned output base + text row bytes "
+                         "+ 6*fieldA + 122 <= 2^32, initialized tables, "
                          "assuming required growth succeeds; "
                           "all i32 chunks, exported calls through zero, concatenation to draft Flight.encode; "
-                           "depth-zero valid non-text WTF-8 from fetched string through return to next; "
+                           "uploaded in-bounds heap slices for every addressable node; "
                            "internal valid WTF-8 quote through return, "
                           "all lengths fitting disjoint source and sixfold reservation, exact draft Flight.quote "
                            "and confined stores; internal textrow through return equals draft Flight.isTextRow "
@@ -664,6 +727,7 @@ def main():
                "array_node_cases": arrays,
                "array_mutant": count_control,
                "resume_mutant": cursor_control,
+               "reset_mutant": reset_control,
                "caller_mutant": {"sha256": labels.sha(wrong), "offset": changed_byte,
                                  "edit": "null source 288 -> 292", "node": ["0:null\n", "0:true\n"],
                                  "rejected": "Next.enter"},
@@ -672,7 +736,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, ID reset, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":

@@ -234,9 +234,12 @@ theorem modelValue (l : Layout) (mem : Mem) (saved pos : Word) (t : Tail) (a pre
       simp only [Pending,Streams,same] at tail
       refine precede path (precede exit tail)
 
-def scanRoot (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (pc : Nat)
+def scanCursor (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail) (pc : Nat)
     (st : List Val := []) :=
-  atPC (textWorld l mem saved 0 id 0) pos 1 t pc Resume.scanLabels st
+  atPC (textWorld l mem saved 0 id 0) pos i t pc Resume.scanLabels st
+
+def scanRoot (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (pc : Nat)
+    (st : List Val := []) := scanCursor l mem saved id pos 1 t pc st
 
 def modelBytes (a : Row) := ([48,58] ++ (Flight.scalar a 0 0).1) ++ [10]
 
@@ -309,22 +312,22 @@ theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre
     simp only [modelBytes,List.append_assoc,encoder,Resume.binding] at tail ⊢
     refine precede path tail
 
-theorem scanCut (l : Layout) (mem : Mem) (id pos : Word) (t : Tail) (a pre : Row)
-    (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
-    (acc : Acc l mem pos pre) (hit : pos.toNat+18 ≤ (cap l).toNat)
-    (fit : pos.toNat+Flight.fieldA a 0*6+122 ≤ 2^32) :
-    Pending encoder l (scanRoot l mem 0 id pos t 80) (pre ++ modelBytes a) :=
+-- A scan yield saves the next node index, not the row ID. Global 6
+-- survives both the out read and the next invocation at any scan index.
+theorem scanResume (l : Layout) (mem : Mem) (old id pos i : Word) (t : Tail) (pre bs : Row)
+    (acc : Acc l mem pos pre) (posChunk : 0 < (chunk l).toNat) (room : pos.toNat ≤ l.1*65536)
+    (tail : Pending encoder l (scanCursor l mem old id pos i t 9) (pre ++ bs))
+    (resumed : Pending encoder l (scanCursor l mem i id (base l) i zeroes 9) bs) :
+    Pending encoder l (scanCursor l mem old id pos i t 80) (pre ++ bs) :=
   let M := Resume.code rest unused
-  let saved := textWorld l mem 1 0 id 0
+  let saved := textWorld l mem i 0 id 0
   by
     have low := acc.1
-    have posChunk := ready.1.2.2.2.2.2
-    have cache := ready.1.2.2.2.2.1
     have diff : (pos-base l).toNat = pos.toNat-(base l).toNat := by
       simp only [BitVec.toNat_sub]
       omega
-    have test : Steps M 5 (scanRoot l mem 0 id pos t 80)
-        (scanRoot l mem 0 id pos t 85 [.i32 (boolI32 (decide ((pos-base l).toNat < (chunk l).toNat)))]) := by
+    have test : Steps M 5 (scanCursor l mem old id pos i t 80)
+        (scanCursor l mem old id pos i t 85 [.i32 (boolI32 (decide ((pos-base l).toNat < (chunk l).toNat)))]) := by
       refine quiet _ _ _ _ ?_
       refine fun f log => ?_
       refine rfl
@@ -333,34 +336,44 @@ theorem scanCut (l : Layout) (mem : Mem) (id pos : Word) (t : Tail) (a pre : Row
     cases Decidable.em ((pos-base l).toNat < (chunk l).toNat) with
     | inl h =>
       simp only [decide_eq_true h]
-      have loop : Steps M 2 (scanRoot l mem 0 id pos t 85 [.i32 1])
-          (scanRoot l mem 0 id pos t 9) := by
+      have loop : Steps M 2 (scanCursor l mem old id pos i t 85 [.i32 1])
+          (scanCursor l mem old id pos i t 9) := by
         refine quiet _ _ _ _ ?_
         refine fun f log => ?_
         refine rfl
-      have tail := toModel l mem 0 id pos t a pre ok ready upload tab acc hit fit
       simp only [encoder,Resume.binding] at tail
       refine precede loop tail
     | inr h =>
       simp only [decide_eq_false h]
-      have blank : Acc l mem (base l) [] := by
-        refine ⟨rfl,fun j hj => ?_⟩
-        refine False.elim (Nat.not_lt_zero j hj)
-      have tail := toModel l mem 1 id (base l) zeroes a [] ok ready upload tab blank (by omega) (by omega)
-      simp only [encoder,Resume.binding,List.nil_append] at tail
+      simp only [encoder,Resume.binding] at resumed
       have restart : ∀ f, call M (Resume.returned saved (base l)) (f+9) =
-          runGo M f (scanRoot l mem 1 id (base l) zeroes 9) [] := by
+          runGo M f (scanCursor l mem i id (base l) i zeroes 9) [] := by
         refine fun _ => ?_
         refine rfl
-      have ⟨k,trace⟩ := earlier 9 restart (tail [])
-      have ret : ∀ log, runGo M 7 (scanRoot l mem 0 id pos t 85 [.i32 0]) log =
+      have ⟨k,trace⟩ := earlier 9 restart (resumed [])
+      have ret : ∀ log, runGo M 7 (scanCursor l mem old id pos i t 85 [.i32 0]) log =
           Resume.done saved (pos-base l) (pad log 6) := by
         refine fun _ => ?_
         refine rfl
       simp only [unpad] at ret
       have pages : saved.pages = l.1 := rfl
       refine fun log => ?_
-      refine ⟨k+1,7,saved,pos-base l,log,pre,modelBytes a,ret log,by omega,by omega,rfl,by omega,acc.2,rfl,trace⟩
+      refine ⟨k+1,7,saved,pos-base l,log,pre,bs,ret log,by omega,by omega,rfl,by omega,acc.2,rfl,trace⟩
+
+theorem scanCut (l : Layout) (mem : Mem) (id pos : Word) (t : Tail) (a pre : Row)
+    (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
+    (acc : Acc l mem pos pre) (hit : pos.toNat+18 ≤ (cap l).toNat)
+    (fit : pos.toNat+Flight.fieldA a 0*6+122 ≤ 2^32) :
+    Pending encoder l (scanRoot l mem 0 id pos t 80) (pre ++ modelBytes a) :=
+  by
+    have low := acc.1
+    have cache := ready.1.2.2.2.2.1
+    have blank : Acc l mem (base l) [] := by
+      refine ⟨rfl,fun j hj => ?_⟩
+      refine False.elim (Nat.not_lt_zero j hj)
+    refine scanResume l mem 0 id pos 1 t pre _ acc ready.1.2.2.2.2.2 (by omega)
+      (toModel l mem 0 id pos t a pre ok ready upload tab acc hit fit)
+      (toModel l mem 1 id (base l) zeroes a [] ok ready upload tab blank (by omega) (by omega))
 
 def rootTail : Tail := (65552,0,0,0,0,0)
 
@@ -556,11 +569,7 @@ theorem stringStream (mem : Mem) (arg : Word) (a : Row) (ok : Root a) (tab : tab
   have ⟨ready,space,addr⟩ := rootReady a arg ok
   have high : (outputBase (byte a.length)).toNat = (65536+a.length+79)/16*16 := addr
   have ⟨_,small,size,_,_⟩ := rootFacts a ok
-  have upload : holds (writeArena mem a) 65536 a := by
-    refine fun j hj => ?_
-    have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
-    simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
-    refine rfl
+  have upload := arenaUpload mem a
   have table : tables (writeArena mem a) := by
     refine fun j hj => ?_
     have len : quoteTable.length = 256 := by decide +kernel

@@ -809,12 +809,15 @@ theorem startArray (m : Module) (d : Func) (mem : Mem) (arg : Word) (a : Row) (k
 def writeArena (mem : Mem) (a : Row) : Mem := fun x =>
   if 65536 ≤ x ∧ x < 65536+a.length then (a.getD (x-65536) 0).toBitVec else mem x
 
+theorem arenaUpload (mem : Mem) (a : Row) : holds (writeArena mem a) 65536 a := by
+  refine fun j hj => ?_
+  have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
+  simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
+  refine rfl
+
 theorem uploaded (mem : Mem) (a : Row) (tableOk : holds mem 288 litTable) :
     holds (writeArena mem a) 65536 a ∧ holds (writeArena mem a) 288 litTable := by
-  refine ⟨fun j hj => ?_,fun j hj => ?_⟩
-  · have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
-    simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
-    refine rfl
+  refine ⟨arenaUpload mem a,fun j hj => ?_⟩
   · have len : litTable.length = 59 := rfl
     have outside : ¬ (65536 ≤ 288+j ∧ 288+j < 65536+a.length) := by omega
     simp only [writeArena,ite_eq_right outside]
