@@ -15,4 +15,6 @@ For translating cores compare tracked parcel displacement to the [finite-energy 
 
 For [changing memory](../proto/amtflow/AST-REMODEL.md), distinguish a finite total heat integral from bounded heat per label. Test material retention on fixed-duration windows. If stretching concentrates below resolution, report unresolved; never interpret an unresolved layer as measured slip or physical separation.
 
+For replacing patterns distinguish [fixed-resolution field decay from local energy decay](../proto/amtflow/AST-PATTERN.md). Check the [moving stress bound](../proto/amtflow/AST-RADIATION.md) only with a uniform sublight track margin, velocity compactness, heat escape and the stated persistence interval. A single late peak is not a persistent track.
+
 Update [panel B](../proto/amtflow/SOLUTION.md) with independent lineage checks, durations and uncertainties at refined observation cadence, or a documented no-survivor limit. A surviving final frame is insufficient. Reblock stability on a null or unresolved result.
