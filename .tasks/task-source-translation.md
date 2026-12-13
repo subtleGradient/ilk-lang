@@ -7,6 +7,11 @@ blocked_by: ["task-source-cavitation", "task-source-master"]
 
 # Relate editions, variables, observers and applications
 
+**December 13 reading:** [Nuclear Geometry](../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L471-L473)
+now states the director identification and explains how a circulating
+exterior can have zero local rotational stress. Read the [import notes](../proto/amtflow/sources/UPSTREAM-b31ebfc.md)
+before interpreting the tensor draft or historical issue discussion.
+
 For each source point used in prior work, extend the
 [reading map](../proto/amtflow/sources/README.md) to the actual TeX
 equation, surrounding paragraph and relevant Lean statement. Record

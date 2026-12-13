@@ -14,6 +14,7 @@ Reading question for [AT297](../AMT-STRAIN-VOLUME.md): where does the author ide
 
 ## Pressure: identify both the source and the responding body
 
+- [Nuclear Geometry §16](../../../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1642-L1656) explicitly describes higher strain slowing phase propagation and bending adjacent fronts inward. Binyamin follows a transient crest in a pre-existing pocket through a barrier-crossing argument. Read this before treating inward focusing as an unexamined possibility in our earlier comparisons.
 - [§19](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=62) follows a freely falling particle moving with a current. Its relative speed enters the drag argument.
 - [§55](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=101) places a sealed void in a pressure gradient. The force acts on the whole displaced volume, whereas the inertia uses the added mass. [§77](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=124) discusses ordinary fluid buoyancy. [CM’s pendulum](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L504-L536) specifies a bob and its environment.
 - [§211](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=256) relates the **low-speed** optical energy increment to the Bernoulli decrease in static pressure. [§225](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=270) describes cancellation of opposing flows alongside addition of scalar potentials.
@@ -23,6 +24,7 @@ Reading question for [AT297](../AMT-STRAIN-VOLUME.md): where does the author ide
 
 | Source setting | What the author tracks |
 |---|---|
+| [Nuclear Geometry, director and rotational stress](../../../repos/asymmetric-tensor/Nuclear%20Geometry/Nuclear%20Geometry.tex#L471-L473) | In a steady irrotational exterior, circulation persists despite zero local curl. The author explicitly distinguishes rotational elasticity from a symmetric shear law that would drain spin. |
 | [CM 236–268](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L236-L268) | Radius-dependent curvature pressure and the opposing confinement at equilibrium. |
 | [CM 558–576](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L558-L576) | A wall mismatch radiates acoustically into the wake. Compressing costs work. Outward relaxation lowers the frequency and ends at a nonradiating root in this example. |
 | [CM 932–967](../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L932-L967) | Higher roots resist immediate collapse but are metastable. The author relates decompression to fourth-power pressure, writes a separate Fourier equation and describes neutrinos receiving released strain volume. Maxwell relaxation and the Deborah number specify the time regime. |

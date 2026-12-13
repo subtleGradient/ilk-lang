@@ -1,7 +1,7 @@
 """Build reading indexes only; no field calculations or network access.
 
-Usage: python3 index_sources.py MASTER_PDF CURRENT_NUCLEAR_TEX LASER_TEX
-The three files are external, immutable inputs identified in the source map.
+Usage: python3 index_sources.py MASTER_PDF [CURRENT_NUCLEAR_TEX LASER_TEX]
+All TeX defaults to the vendored subtree. Explicit paths allow historical replay.
 """
 
 import hashlib
@@ -90,7 +90,7 @@ def master(path):
     return rows
 
 
-def tex(nuclear, laser):
+def tex(nuclear=None, laser=None):
     sources = [
         ("CM", "Cavitation Mechanics/Cavitation Mechanics.tex", "47f8eb0ef90a773e2dd4dbacdae79758ca5af074"),
         ("CS", "Continuum Mechanics/Cheat Sheet - Condensed.tex", "6ad25ed5eef31139bf19bfaa30f57ee93388b47b"),
@@ -107,7 +107,7 @@ def tex(nuclear, laser):
     ]
     for key, name, blob in sources:
         external = {"NG": nuclear, "DL": laser}
-        path = external.get(key, VENDOR / name)
+        path = external.get(key) or VENDOR / name
         data = path.read_bytes()
         if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != blob:
             raise ValueError(f"Different source: {name}")
@@ -157,6 +157,8 @@ def lean():
 
 
 if __name__ == "__main__":
-    pdf, ng, dl = map(Path, sys.argv[1:])
-    for name, rows in (("MASTER", master(pdf)), ("TEX", tex(ng, dl)), ("LEAN", lean())):
+    pdf, *overrides = map(Path, sys.argv[1:])
+    if len(overrides) not in (0, 2):
+        raise SystemExit(__doc__)
+    for name, rows in (("MASTER", master(pdf)), ("TEX", tex(*overrides)), ("LEAN", lean())):
         (HERE / f"{name}.md").write_text("\n".join(rows).rstrip() + "\n")
