@@ -29,6 +29,8 @@ Reject the [regular heat-current onset](../proto/amtflow/AST-COLD-START.md) at a
 
 [Exact symmetric connection](../proto/amtflow/AST-BOUNDARY-CURVED.md) fails for the stationary radial load under both tested raisings. For a different exchange current show its leading exterior force and energy flux, including the background subtraction. [Degenerate heat mobility](../proto/amtflow/AST-THERMAL-EDGE.md) fails a smooth production-node start. Do not assume a lower-regularity continuation.
 
+[Scalar stress matches the tail](../proto/amtflow/AST-SCALAR-TAIL.md), but the pinned potential does not generate its static charge. [Bulk-modulus coupling](../proto/amtflow/AST-SCALAR-BULK.md) generates a field from neutral rest and loses its source upon static readjustment. Test whether the general negative scale curvature survives conserved labels and the noncompact scalar tail before treating it as instability.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
