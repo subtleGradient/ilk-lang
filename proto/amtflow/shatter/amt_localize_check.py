@@ -41,9 +41,10 @@ class Localize(unittest.TestCase):
 
     # ------------------------------------------------------------------ L1
     def test_traveling_identity(self):
-        """Rigid profile f(x - v t) K: conservation forces K^{j nu} = v^j K^{0 nu}, K = U k^T,
-        U = (1, v). Then  int tau = v.P - E  and, Lorentz covariantly, = -E'/gamma.
-        k is arbitrary: the current need not be symmetric (hidden momentum allowed)."""
+        """Lab identities only (no new exclusion; AMT-SCALE covers any inertial frame).
+        Rigid integrable profile f(x - v t) K: conservation forces K^{j nu} = v^j K^{0 nu},
+        K = U k^T, U = (1, v). Then int tau = v.P - E and, for a covariant tensor current,
+        = -E'/gamma. k is arbitrary: the current need not be symmetric."""
         for h in ((F(1, 3), 0, 0), (F(1, 5), F(-1, 4), F(1, 7))):
             lam = mat(boost(h))                        # comoving -> lab
             gam = lam[0, 0]
@@ -81,7 +82,8 @@ class Localize(unittest.TestCase):
 
     # ------------------------------------------------------------------ L2
     def test_pp_trace_inventory(self):
-        """PP constitutive current P_c(U - eta) has tau = P_c (1-q)(3-q)/q >= 0. The modular
+        """PP constitutive current P_c(U - eta), rest frame of u: tau = P_c (1-q)(3-q)/q,
+        nonnegative only on admissible loads 0 < q <= 1 (the samples). The modular
         FieldCalculus hyperelastic term chi(U eta U - eta) adds chi[q^2+3/q^2-4+2|e|^2-2|b|^2],
         negative where the wedge field dominates."""
         pc = F(1, 2)
@@ -130,7 +132,7 @@ class Localize(unittest.TestCase):
 
     # ------------------------------------------------------------------ L3
     def test_sc1_trace(self):
-        """tau - tau_0 = (s-1)(s+1-m) + 2 alpha s^2 Phi - chi s, any frame."""
+        """tau - tau_0 = (s-1)(s+1-m) + 2 alpha s^2 Phi - chi s on the R1 state domain, any frame."""
         lam = mat(boost((F(1, 3), F(-1, 4), 0)))
         for m in MASSES:
             for heat in (F(0), F(1, 7)):
@@ -148,7 +150,8 @@ class Localize(unittest.TestCase):
 
     def test_heat_spot(self):
         """s = 1, at rest, relaxed memory, arbitrary chi(x) >= 0: an exact static solution.
-        Only T^{00} depends on chi, so d_j T^{j nu} = 0 and d_t T^{0 nu} = 0. No relaxation."""
+        Only T^{00} depends on chi, so d_j T^{j nu} = 0 and d_t T^{0 nu} = 0. No relaxation.
+        Says nothing about whether generic disturbances end here, or about uniqueness."""
         for m in MASSES:
             cold = State(spatial(I), I, m, F(0), F(1))
             for heat in (F(1, 7), F(3)):
@@ -167,15 +170,16 @@ class Localize(unittest.TestCase):
                     self.assertEqual(ds, 0)
                 # trace ratio -tau/J00 = 1 exactly: rest mass of heat, zero stress
                 self.assertEqual(tau_of(dev), -heat)
-                # waves slow inside: inertia w = e + p rises by chi, moduli unchanged
+                # inertia w = e + p rises by chi at fixed moduli (frozen local statement only)
                 w0, w = cold.e + cold.b, hot.e + hot.b
                 self.assertEqual(w - w0, heat)
 
     # ------------------------------------------------------------------ L4
     def test_viscoelastic_transverse(self):
-        """Linear Maxwell transverse mode: omega^2 + i omega/tau - k^2 c^2 = 0.
-        Overdamped iff k <= 1/(2 c tau); then the slow rate lies in [nu k^2, 2 nu k^2], nu = c^2 tau.
-        Propagating modes all decay at exactly 1/(2 tau)."""
+        """Per-mode linear rates (SC1-RELAX section 4): lambda^2 + lambda/tau + c^2 k^2 = 0.
+        Real roots iff k <= 1/(2 c tau); slow rate in [nu k^2, 2 nu k^2], nu = c^2 tau; repeated
+        root at k = k* (secular t e^{-t/2tau}); oscillating modes have Re lambda = -1/(2 tau).
+        Not a lifetime bound for a general lump."""
         for tau in (F(1), F(3)):
             for c in (F(1, 10), F(1, 4)):
                 kstar = 1/(2*c*tau)
@@ -191,13 +195,16 @@ class Localize(unittest.TestCase):
                         self.assertEqual(om*om - om/tau + k*k*c*c, 0)
                     self.assertLessEqual(nu*k*k, slow)
                     self.assertLessEqual(slow, 2*nu*k*k)
+                    if frac == 1:
+                        self.assertEqual(slow, fast)           # critical repeated root
                 # beyond k*: Re omega^2 = k^2c^2 - 1/(4tau^2) > 0, Im omega = -1/(2tau)
                 k = 2*kstar
                 self.assertGreater(k*k*c*c - 1/(4*tau*tau), 0)
 
     def test_impulse_split(self):
-        """Longitudinal share of an impulsive compact force: direction average of k k^T = I/3.
-        Any spherical 2-design; the six axes suffice."""
+        """k -> 0 direction average of k k^T = I/3 (any spherical 2-design; six axes suffice).
+        A property of that limit only, not the propagated impulse fraction of a general
+        neutral disturbance: longitudinal and transverse |x|^-3 tails cancel outside the support."""
         acc = np.zeros((3, 3), dtype=object)
         for i in range(3):
             for sgn in (1, -1):
@@ -208,7 +215,8 @@ class Localize(unittest.TestCase):
         self.same(I - acc/6, 2*I/3)
 
     def test_thin_ring_hamiltonian(self):
-        """Kelvin thin ring with conserved core volume a^2 R: dE/dI = U and dU/dI < 0 once
+        """Classical incompressible inviscid thin ring (conditional transfer to SC-1 + R1),
+        conserved core volume a^2 R: dE/dI = U and dU/dI < 0 once
         ln(8R/a) > 7/4. Forward-mode jets with L = ln(8R/a) carried exactly, dL/dR = 3/(2R).
         rho = Gamma = 1; pi enters I and U only as the common factor 4 pi, kept symbolic."""
         for R in (F(1), F(5, 2)):
