@@ -1205,6 +1205,11 @@ confirms the launch-work obstruction.
 tests label sufficiency. Determine how much extra
 information is needed and what can be reconstructed
 from single-slice observations with a phase boundary.
+
+[AT213 review](../proto/amtflow/AMT-NULL-PHASE-LABEL-REVIEW.md)
+confirms the hidden distinction. [AT214](../proto/amtflow/AMT-NULL-PHASE-INVERSE.md)
+tests conditional recovery. Return to one clock and
+test derivative mixing against a field redefinition.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 

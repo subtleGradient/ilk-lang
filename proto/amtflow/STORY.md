@@ -501,6 +501,18 @@ is not, the apparent simplicity of the mechanical
 launch hides independent preparation data. That cost
 matters for the primary tensor-only objective.
 
+## One clock again · 2026-12-13
+
+[The label audit](AMT-NULL-PHASE-LABEL-REVIEW.md) confirms
+that identical visible histories and global charges
+can give different metric responses. The periodic
+comparison is useful for controlled amplification,
+but its extra labels cannot just be erased. Test a
+single-clock derivative coupling next. A nonzero field
+on a gradient patch may be a change of variables;
+require detached radiation, compatible zero-field
+launch and the physical cone of the same readout.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

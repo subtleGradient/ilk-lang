@@ -1072,6 +1072,11 @@ confirms the sharp scalar constant.
 [Label collision](AMT-NULL-PHASE-LABEL.md) tests whether
 the visible metric, axis, field and total stress history
 predict a collision without the mechanical assignments.
+[Label review](AMT-NULL-PHASE-LABEL-REVIEW.md) verifies
+the ambiguity. [Preparation inverse](AMT-NULL-PHASE-INVERSE.md)
+counts the hidden assignments and tests whole-slice
+recovery with two additional local currents and a
+known exterior phase.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
