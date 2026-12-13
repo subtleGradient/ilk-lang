@@ -1,5 +1,6 @@
 """Frozen CPU algebra controls for amt_frame_load; no physical evolution."""
 import unittest
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
 import numpy as np
@@ -29,6 +30,62 @@ def fixture(q, velocity, skew):
 
 
 class FrameLoadCheck(unittest.TestCase):
+    def test_oblique_boost(self):
+        # Independent direct lower-form boost. Momentum along (3,4,0);
+        # (4,-3,0) is perpendicular before component rounding.
+        with localcontext() as ctx:
+            ctx.prec = 200
+            for scale in (2.**52, 2.**200):
+                p = Decimal(5)*Decimal(scale)
+                d = Decimal("1.5")
+                speed = ((d*d+4*p*p).sqrt()-d)/(2*p)
+                for amplitude in (1., np.nextafter(1., 0.)):
+                    s = np.array([.5, 3*scale, 4*scale, 0.,
+                                  4*amplitude, -3*amplitude, 0., 0., 0., 5.])
+                    # Read the rounded components, not the generating amplitude.
+                    diff = Decimal(float(s[4]))-4*speed, Decimal(float(s[5]))+3*speed
+                    parallel = (3*diff[0]+4*diff[1])/5
+                    transverse = (4*diff[0]-3*diff[1])/5
+                    ref = 8*(parallel**2+transverse**2/(1-speed**2))
+                    result = frame_load(s, .5)
+                    self.assertEqual(result.charge.item(), float(ref))
+                    self.assertEqual(result.margin.item(), float(Decimal(".5")-ref))
+
+    def test_exact_oblique_zero(self):
+        # β=(1,2,0)/3, k=27/8. e=β×b, with a one-ulp perturbation.
+        s = np.array([.5, 9/8, 9/4, 0., 2., -1., -2., 3., 0., 3.])
+        self.assertEqual(frame_load(s, .5).charge.item(), 0.)
+        s[6] = np.nextafter(-2., 0.)
+        self.assertEqual(frame_load(s, .5).charge.item(), 18*2.**-104)
+
+    def test_margin_before_rounding(self):
+        # β_x=1/2, γ²=4/3. The radical in the margin cancels exactly.
+        s = np.array([.5, 1., 0., 0., 0., 9/64, 0., 0., 0., 0.])
+        self.assertEqual(frame_load(s, .375).margin.item(), 0.)
+        s = np.zeros(10)
+        s[0], s[4], s[5] = .5, .25, 2.**-100
+        result = frame_load(s, .5)
+        self.assertEqual(result.charge.item(), .5)
+        self.assertEqual(result.margin.item(), -2.**-197)
+        s[5] = 2.**-600
+        with self.assertRaisesRegex(ArithmeticError, "rounds to float64 zero"):
+            frame_load(s, .5)
+
+    def test_extremes(self):
+        tiny, huge = np.finfo(float).smallest_subnormal, np.finfo(float).max
+        # Parallel mixed component is invariant under this axial boost.
+        s = np.array([tiny, huge, 0., 0., 2.**-537, 0., 0., 0., 0., 0.])
+        self.assertEqual(frame_load(s, 1).charge.item(), tiny)
+        s[4] = huge
+        self.assertEqual(frame_load(s, huge).charge.item(), 1/float(huge))
+        with self.assertRaises(ArithmeticError):
+            frame_load(s, tiny)
+        s[4] = tiny
+        with self.assertRaises(ArithmeticError):
+            frame_load(s, huge)
+        s[4] = 0
+        self.assertEqual(frame_load(s, tiny).charge.item(), 0.)
+
     def test_projection(self):
         skew = (.031, -.02, .01, .13, .082, -.05)
         cases = [fixture(q, v, skew)

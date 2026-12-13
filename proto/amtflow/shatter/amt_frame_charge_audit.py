@@ -58,9 +58,9 @@ def audit(name, e, b):
     ]:
         print(f"  {label:12} {c:.18g} {m:+.18g}")
     for truth in (generated, reference):
-        old = score(result.charge.item(), result.margin.item(), truth)
+        reader = score(result.charge.item(), result.margin.item(), truth)
         trial = score(substituted, .5-substituted, truth)
-        assert old == (False, name in ("null+", "null-"))
+        assert reader == (True, True), (name, truth, reader)
         assert trial == (name in ("null+", "boundary"), name != "near")
 
 
