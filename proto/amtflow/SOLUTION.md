@@ -1244,6 +1244,9 @@ acoustic momentum responds dynamically.
 confirms the growing band `0<K²<5/2` and peak
 leading growth `5m A²/24`. [Flat locked release](AMT-NULL-TWO-LOCK-RELEASE.md)
 tests arbitrary finite gain with compact rate data.
+[Nonlinear exit](AMT-NULL-TWO-LOCK-EXIT.md) tests
+whether vanishing periodic modulations can reach a
+fixed nonzero optical load before gradient failure.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

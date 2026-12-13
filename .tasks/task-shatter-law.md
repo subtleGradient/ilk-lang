@@ -1412,6 +1412,11 @@ verifies the acoustic zero mode and unstable band.
 [AT252](../proto/amtflow/AMT-NULL-TWO-LOCK-RELEASE.md)
 tests compact finite gain. Determine if nonlinear
 departure can reach a seed-independent field.
+
+[AT253](../proto/amtflow/AMT-NULL-TWO-LOCK-EXIT.md)
+tests nonlinear exit. Transfer the threshold to an
+everywhere smooth compact experiment with explicit
+preparation cost.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
