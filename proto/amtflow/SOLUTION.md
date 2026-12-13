@@ -282,6 +282,11 @@ energy, compact regular state range and uniformly bounded first
 derivatives. This excludes a smooth survivor under those assumptions,
 even without a period or a fixed center. It does not establish global
 regularity.
+[Independent review](AMT-ENTROPY-DECAY-REVIEW.md) confirms this
+conditional decay result. [Adding reversible skew pressure](AMT-ENTROPY-SKEW.md)
+changes the force balance. For the tested quadratic flux energies,
+a weak isolated bath-periodic object still fails a pressure and
+momentum test. The moving coupled law remains open.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

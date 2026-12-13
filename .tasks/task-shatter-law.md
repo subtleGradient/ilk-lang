@@ -311,8 +311,10 @@ numerical experiments.
 confirms moving support. [AT40](../proto/amtflow/AMT-ENTROPY-DECAY.md)
 excludes regular persistent concentration under the proposed entropy
 law. [AT39 review](../proto/amtflow/AMT-ENTROPY-LOCAL-REVIEW.md)
-confirms local existence and uniqueness. Audit decay. Keep this comparison
-out of discovery; test which reversible channels can evade the proof.
+confirms local existence and uniqueness. [AT40 review](../proto/amtflow/AMT-ENTROPY-DECAY-REVIEW.md)
+confirms conditional decay. Keep this comparison out of discovery.
+[AT41](../proto/amtflow/AMT-ENTROPY-SKEW.md) tests a reversible
+pressure carrier. Check robust time averaging without recurrence.
 
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
