@@ -32,7 +32,7 @@ def parity():
     with np.testing.assert_raises(ValueError):
         amt_gpu.evolve(initial, .1, 1., 1, order=3)
     huge = np.broadcast_to(0., (6, 1024, 1024, 1024))
-    with np.testing.assert_raises(OverflowError):
+    with np.testing.assert_raises_regex(ValueError, "signed kernel indexing"):
         amt_gpu.evolve(huge, .1, 1., 1, order=4)
     print("D4 noncubic parity and guards PASS")
 
