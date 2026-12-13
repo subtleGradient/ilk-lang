@@ -342,17 +342,23 @@ changed model bytes and lengths at chunks 0, 6, 1031, 2062, 3094 and
 
 ## Checked nested arrays
 
+### Mixed arrays and objects
+
 [Quote.nestedStream](../../ref/wasm/Nested.lean) covers a fresh `prepare`,
 arena upload, `start` and the exported stream through zero, for every i32
 chunk. The concatenated pieces equal [draft `Flight.encode`](../../laws/_flight.ilk.lean).
-`Nodes` admits arrays (including `[]`), strings and the four fixed literals
-at any index, including the root. String slices must be in the heap and
-valid WTF-8; shared slices are allowed. Array counts fit unsigned i32.
+`Nodes` admits arrays and objects (including `[]` and `{}`), keys,
+strings and the four fixed literals. `Flight.WellFormed` requires a
+single root, keys in member positions, distinct keys within each object
+and JavaScript index-key ordering. The encoder does not sort or validate
+the input. Key and string slices must be in the heap and valid WTF-8;
+shared slices are allowed. Container counts fit unsigned i32.
 Require `Flight.WellFormed`, initialized tables, successful required grows,
 sufficient engine stack and the same host read discipline as above.
 
 With **total** node count `N`, aligned output base `B`, encoded length `E`
-and maximum string byte length `M` as above, sufficient bounds are:
+and `M` bounding the byte length of **both keys and string values**,
+sufficient bounds are:
 
 ```text
 1 ≤ N < 2^27
@@ -363,7 +369,8 @@ B + E + 6*M + 120 ≤ 2^32
 `walkAll` charges the exact segment from `modelGo` at each step, so it
 does not need the earlier per-child allowance. The bound still budgets an
 uncut stream. The [same reservation sites](#checked-mixed-flat-arrays)
-apply, with every array node reserving `p + 120`. After the optional
+apply, with every container reserving `p + 120` and each key of length
+`L` reserving `p + 6*L + 120` before punctuation. After the optional
 comma and value, 65 bytes of physical room cover up to 64 closers and
 the newline.
 
@@ -372,18 +379,27 @@ unread nodes equals `N`. Both passes use `prior a i` as the text ID.
 `Buffer` relates the current output prefix, tables and uploaded arena to
 the actual memory. Global 7 equals the length of the top-first draft stack.
 For each live depth `d` starting at 1, `Live` reads the positive remaining
-count at `11256 + 8*d`, kind 5 at offset 4 and the first-item flag at
-offset 5. Popped slots are unconstrained. `shapeStep` projects those
-frames into `shapeGo`, deriving the push limit from the law. An empty
-array at depth 64 is legal: it needs no new frame.
+count at `11256 + 8*d`, kind 5 (array) or 6 (object) at offset 4 and the
+first-item flag at offset 5. Popped slots are unconstrained. `shapeStep`
+carries the law's `shapeGo` stack, including key histories and the
+expect-key bit. Its remaining counts agree with the model stack; this
+derives the push limit and final empty stack. An empty container at
+depth 64 is legal: it needs no new frame.
 
-- `enterNode` fetches and increments the index once, reserves capacity
-  and either clears the parent's first flag or emits a comma. A nonempty
-  array writes `[` and pushes a frame, bypassing the chunk test.
-- `[]` and scalar values reach PC 348. At PC 350 `unwindAll` implements
+- `enterNode` fetches and increments the index once and reserves capacity.
+  Array items and object keys clear the parent's first flag or emit a
+  comma. Object values skip both operations. A nonempty container writes
+  `[` or `{` and pushes a frame, bypassing the chunk test.
+- `emitKey` follows tag 8 through the offset load, `quote` call with
+  zero extra dollars, colon and branch back to PC 117. It implements
+  `Flight.quote` even for a leading `$` or a long key. Only tag 4 values
+  can acquire an extra `$` or a text ID. A key neither completes a
+  member nor tests the chunk boundary.
+- `[]`, `{}` and scalar values reach PC 348. At PC 350 `unwindAll` implements
   `Flight.complete`: decrement, stop if children remain, otherwise write
-  `]`, pop and repeat. The cursor and ID stay fixed throughout. The
-  chunk test at PC 389 therefore cannot split a chain of closes.
+  `]` or `}` according to the stored kind, pop and repeat. The cursor
+  and ID stay fixed throughout. The chunk test at PC 389 therefore
+  cannot split a chain of closes.
 - `resumeWalk` uses the post-growth layout and live stack on both edges.
   A yield saves the advanced index and restarts at the output base.
   Each recursive step consumes one node, including after a yield.
@@ -399,7 +415,16 @@ The [receipt](../../ref/results/wasm-lit.json) also records chunk 10
 and `0xffffffff`. Lean must reject the PC 383 constant in
 [Flat.popAt](../../ref/wasm/Flat.lean).
 
-Objects, keys, number formatting and a general encoder verdict remain open.
+**Key control.** Byte 970 changes the PC 241 dollar flag from 0 to 1.
+The [driver](../../ref/wasm/prove.py) reuses a short slice containing
+`$`, a quote and a newline, and a 1024-byte text slice, as both keys and
+values. The mutant prefixes all four keys, including an empty key, with
+`$`. The escaped short value, both text rows and references `$1` and `$2`
+agree. The [receipt](../../ref/results/wasm-lit.json) records piece lengths
+at chunks 0, 9, 1031 and `0xffffffff` and abbreviates the long key after
+full byte comparison. Lean must reject the constant at `Quote.keyFlag`.
+
+Number formatting and a general encoder verdict remain open.
 
 ## Checked exported string roots
 
