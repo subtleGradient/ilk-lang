@@ -1084,6 +1084,13 @@ letting the clock's own pressure waves create it.
 mechanical preparation. Check whether the work improvement
 that enables growth destabilizes the cold reference itself.
 
+[AT191 review](../proto/amtflow/AMT-NULL-TILT-PREP-REVIEW.md)
+confirms the staged control. [AT190 review](../proto/amtflow/AMT-NULL-TILT-PACKET-REVIEW.md)
+verifies compact growth. [AT192](../proto/amtflow/AMT-NULL-GROUND.md)
+tests fixed charges. Replace constant target curvature
+by an explicit periodic phase coupling and test whether
+the unstable band survives a coercive improvement.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

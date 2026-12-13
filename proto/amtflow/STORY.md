@@ -433,6 +433,18 @@ tilt and prescribed frequencies before asking what the
 instability leaves behind. The extra clocks, modified
 Gauss law and changed metric charge remain explicit costs.
 
+## Growth is not enough · 2026-12-13
+
+The [compact seed](AMT-NULL-TILT-PACKET.md) selects a
+growing scale, and [staged compression](AMT-NULL-TILT-PREP.md)
+can prepare the background. But [the fixed-charge test](AMT-NULL-GROUND.md)
+exposes an energy problem at large length: the improved
+work has a term linear in an unrestricted clock difference.
+Test a periodic relative phase in the action itself.
+Its slope can preserve weak emission, but a bounded
+primitive may also remove the instability. Both predictions
+matter; no numerical saturation is a constitutive repair.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

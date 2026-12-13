@@ -962,9 +962,17 @@ on the prepared periodic profile.
 the logarithmic interval. [Compact tilt packet](AMT-NULL-TILT-PACKET.md)
 tests frequency selection by a fixed smooth localized
 seed with no carrier wave.
+[Packet review](AMT-NULL-TILT-PACKET-REVIEW.md) checks
+the growing circle, nonlinear error and compact gluing.
 [Staged preparation](AMT-NULL-TILT-PREP.md) uses a broad
 rate contrast to make the tilt and a later smooth clock
 pulse to seed growth. It is not a one-shot discovery.
+[Preparation review](AMT-NULL-TILT-PREP-REVIEW.md) verifies
+the patch and the growing preparation cost.
+[Fixed-charge ground test](AMT-NULL-GROUND.md) finds a
+serious cost: the three-clock pump permits arbitrarily
+negative energy relative to uniform rest at the same
+charges and momenta, even at weak local gradients.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
