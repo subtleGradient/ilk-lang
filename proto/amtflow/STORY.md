@@ -174,6 +174,17 @@ Initial geometry and a law preserving that geometry are separate
 claims. We still need to know which disturbances the source permits
 and how the medium could enforce the restriction.
 
+## Work has to follow the changing wave speed · 2026-12-13
+
+The [source audit](AMT-ORTHOGONAL-SOURCE.md) found no propagation
+theorem for perpendicular Clebsch gradients. Rather than assume a
+constraint to make the tensor sufficient, test the exchange directly.
+A [canonical skew energy](AMT-OPTICAL-HESSIAN-REVIEW.md) cannot
+alone give a variable isotropic common cone. [Letting q evolve](AMT-OPTICAL-SCALE.md)
+does allow reciprocal exchange, but the simplest control fails
+the load and pressure tests. We need to distinguish an actual
+exchange law from a prescribed refractive index.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

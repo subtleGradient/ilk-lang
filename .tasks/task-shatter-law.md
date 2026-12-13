@@ -194,6 +194,12 @@ harmonic differences. [AT17](../proto/amtflow/AMT-OPTICAL-HESSIAN.md)
 tests the common optical cone. Try reciprocal dynamics of q itself;
 check the source ledger, support, momentum and pressure independently.
 
+[AT16 review](../proto/amtflow/AMT-RATE-STABILITY-REVIEW.md) confirms
+pairwise instability; audit [weaker continuity](../proto/amtflow/AMT-RATE-CONTINUITY.md).
+[AT17 review](../proto/amtflow/AMT-OPTICAL-HESSIAN-REVIEW.md) confirms
+optical rigidity. [AT18](../proto/amtflow/AMT-OPTICAL-SCALE.md) is a
+rejected comparison for reciprocal work, not a positive law result.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

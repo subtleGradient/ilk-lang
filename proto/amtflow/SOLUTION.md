@@ -127,6 +127,10 @@ scale derivatives through order three suffice on compatible open
 disks; order two suffices with nonzero initial wedge. [A stability
 test](AMT-RATE-STABILITY.md) finds that no finite number of derivatives
 gives a uniform Lipschitz prediction bound near rest on this class.
+[Independent review](AMT-RATE-STABILITY-REVIEW.md) confirms the
+instability for pairs of nearby states, not comparison directly
+against rest. [A weaker continuity estimate](AMT-RATE-CONTINUITY.md)
+under review uses bounded smoothness and an interior observation cone.
 
 [A known finite angular band](AMT-ANGULAR-RECOVERY.md) permits
 local recovery of signed rotational velocity from the wedge alone,
@@ -141,8 +145,11 @@ differences but leave general 3D prediction open. A separate
 [optical stress test](AMT-OPTICAL-HESSIAN.md) finds that a local
 canonical energy of just the two skew vectors cannot give both
 polarizations the variable isotropic speed `c q` on an open set.
-Treating q as an evolving component instead of substituting a
-function of the two vectors changes the energy balance.
+[Independent review](AMT-OPTICAL-HESSIAN-REVIEW.md) confirms the
+obstruction. [Evolving q itself](AMT-OPTICAL-SCALE.md) gives a
+comparison with a common cone and reciprocal work. It fails the
+instantaneous load rule, can exhaust q at finite time, and cannot
+initiate skew from a purely scalar disturbance.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
