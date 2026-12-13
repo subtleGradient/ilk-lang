@@ -755,6 +755,11 @@ confirms the radial exclusion. [AT126](../proto/amtflow/AMT-OPTICAL-RESIDUAL-SPL
 separates momenta from spatial terms. Test actual nonlinear
 coverage in the same circular sector that failed AT124.
 
+[AT126 review](../proto/amtflow/AMT-OPTICAL-RESIDUAL-SPLIT-REVIEW.md)
+confirms the split response. [AT127](../proto/amtflow/AMT-OPTICAL-RESIDUAL-RING.md)
+tests short-time coverage. Can the actual excess be carried
+by a longitudinal potential on the whole filled slice?
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

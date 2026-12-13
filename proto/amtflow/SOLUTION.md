@@ -686,6 +686,10 @@ confirms the contradiction. [Splitting the response](AMT-OPTICAL-RESIDUAL-SPLIT.
 between momenta and spatial derivatives gives a reciprocal
 control with speeds bounded by q and nonnegative initial
 load acceleration for weak solenoidal saturated releases.
+[Split review](AMT-OPTICAL-RESIDUAL-SPLIT-REVIEW.md) confirms
+the test. [Circular coverage](AMT-OPTICAL-RESIDUAL-RING.md)
+extends the inequality to a short smooth interval for compact
+azimuthal releases, including zero nodes.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
