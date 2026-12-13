@@ -1221,6 +1221,8 @@ preserves the obstruction and the frequency cost passes.
 confirms pointwise escape with longitudinal tail control.
 [Tube estimate](AMT-NULL-TWO-TUBE.md) tests partial
 residence along any fixed line, including changing speeds.
+[Moving band test](AMT-NULL-TWO-BAND.md) separates
+the two propagation speeds from intermediate drift.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

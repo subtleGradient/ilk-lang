@@ -1380,6 +1380,11 @@ corrected the energy sign. [AT245 review](../proto/amtflow/AMT-NULL-TWO-LIGHT-OR
 confirms the light bound. [AT246](../proto/amtflow/AMT-NULL-TWO-TUBE.md)
 tests arbitrary axial motion. Test the attainable
 frequency scale away from both propagation speeds.
+
+[AT247](../proto/amtflow/AMT-NULL-TWO-BAND.md) tests
+spectral concentration. Use the exceptional clocks'
+exact coordinate change to remove pure quadratic
+fluxes before estimating residence in a cylinder.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
