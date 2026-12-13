@@ -564,6 +564,19 @@ could select **absolute** work and size even if
 such patterns survived. A reproducible dimensionless
 shape is a different target from a discrete mass.
 
+## A physical relative phase as a comparison · 2026-12-13
+
+The [scale test](AMT-NULL-TWO-SCALE.md) identifies a
+structural problem with first-gradient laws even
+outside weak binding. Test the least extra structure
+in the two-clock comparison that can change it:
+make the relative value, not just its gradient,
+physical. This costs a new scale and a preparation
+condition, breaks independent clock shifts and must
+justify its own work. It is OURS, not evidence that
+AMT needs another field. A linear gap alone does not
+imply localization; test the actual nonlinear sign.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

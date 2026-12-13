@@ -1391,6 +1391,11 @@ and [AT247 review](../proto/amtflow/AMT-NULL-TWO-BAND-REVIEW.md)
 confirm the scale costs. [AT248](../proto/amtflow/AMT-NULL-TWO-CYLINDER.md)
 tests infinite cylinders. Check absolute scale selection
 independently of the unresolved fine structure.
+
+[AT248 review](../proto/amtflow/AMT-NULL-TWO-CYLINDER-REVIEW.md)
+confirms the cylinder cost. [AT249](../proto/amtflow/AMT-NULL-TWO-SCALE.md)
+tests scale selection. Test a reciprocal phase restoring
+term for the already independent second clock.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

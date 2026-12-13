@@ -1228,6 +1228,10 @@ the two propagation speeds from intermediate drift.
 the global frequency costs. [Infinite cylinder](AMT-NULL-TWO-CYLINDER.md)
 uses the separate clock coordinates to test the
 derivative cost even at the propagation speeds.
+[Cylinder review](AMT-NULL-TWO-CYLINDER-REVIEW.md)
+confirms the frequency moment. [Absolute scale](AMT-NULL-TWO-SCALE.md)
+tests whether even a successful survivor could select
+a discrete mass on an open launch basin.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
