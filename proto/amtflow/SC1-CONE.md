@@ -1,6 +1,6 @@
 # A two-sided causal domain for the frozen SC-1 acoustic block
 
-**OURS · analytic candidate, pending independent check.** Use the primary
+**OURS · sufficient bound, independently checked below.** Use the primary
 [SC-1 tangent](SC1-TANGENT.md) and [R1 conventions](SC1-RELAX.md).
 This tests every propagation direction, not just the sampled rays. It
 does not check a coupled field, evolution of constraints, or continuation
@@ -30,7 +30,8 @@ in units of `s²`. To bound the mixed term use
            + α (|a| √(n·Bn) − 5|z| √T/3)².
 
 If the first coefficient is positive this is strict for `a≠0`, including
-`z=0`. For the opposite bound use `|z|≤|a|`, `‖B‖≤T`. Then
+`z=0`. For the opposite bound use `|z|≤|a|`, `‖B‖≤T` and the positive
+coefficient of `z²` in Q for `0<α<1/3`. Then
 `Q/s² ≤ (1−3α+59αT/9)|a|²` and
 `M/s² ≥ [(m+χ)/s + 1−3α + αT/3] I`.
 Hence a sufficient open domain for `0<Q<aᵀMa` is

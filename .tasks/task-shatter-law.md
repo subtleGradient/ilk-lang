@@ -14,3 +14,5 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 ## Active comparison
 
 Test a constrained common state against an independent field with gradient feedback. Require either to reproduce its uncoupled mechanical limit where claimed. The [analytic acoustic bound](../proto/amtflow/SC1-CONE.md) is a check on that limit only.
+
+[G1](../proto/amtflow/LAW-GRADIENT.md) has a local escape but fails at finite electric load. [Zero-field invariance](../proto/amtflow/LAW-G1-REST.md) makes all ratios indistinguishable under purely mechanical driving from field-free rest. Require a justified field probe or a material source with nonzero excitation divergence before attributing new predictions to that sector. Preserve the mechanical limit as a control.
