@@ -677,6 +677,60 @@ def quote_controls(original, quoting, subset):
     return results
 
 
+def wrong_pop(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i32.sub (global.get $sp) (i32.const 1))"
+    if source.count(old) != 1:
+        raise ValueError("expected one stack pop")
+    mutant = wat(source.replace(old, old.replace("const 1", "const 0")))
+    off, = (i for i, (x, y) in enumerate(zip(original, mutant, strict=True)) if x != y)
+    start, code = callers(original)["next"]
+    if not start <= off < start + len(code) or (original[off], mutant[off]) != (1, 0):
+        raise ValueError("expected a single changed pop constant")
+    # [[text,[[]]],text]: the empty leaf should close two parents before
+    # the next yield. The following sibling must resume in the root frame.
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const results = [];
+      for (const chunk of [1, 10, 0xffffffff]) {
+        const {prepare,start,next,out,memory} = new WebAssembly.Instance(m).exports;
+        const a = prepare(112+1024);
+        const v = new DataView(memory.buffer,a);
+        v.setUint32(0,0x31544c46,true);
+        v.setUint32(4,6,true);
+        v.setUint32(8,1024,true);
+        [[5,2],[5,2],[4,1024],[5,1],[5,0],[4,1024]].forEach(([tag,n],j) => {
+          v.setUint8(16+16*j,tag);
+          v.setUint32(20+16*j,n,true);
+        });
+        new Uint8Array(memory.buffer,a+112,1024).fill(120);
+        if (start(chunk)) throw Error('start');
+        const lengths = [];
+        let bytes = '';
+        for (;;) {
+          const n = next();
+          lengths.push(n);
+          if (!n) break;
+          if (lengths.length > 6) throw Error('restart');
+          bytes += Buffer.from(memory.buffer,out(),n).toString('latin1');
+        }
+        const rows = [1,2].map(i=>`${i}:T400,${'x'.repeat(1024)}`).join('');
+        if (!bytes.startsWith(rows)) throw Error('changed rows');
+        results.push([chunk,lengths,bytes.slice(rows.length)]);
+      }
+      console.log(JSON.stringify(results));
+    """
+    runs = [json.loads(subprocess.check_output(["node", "-e", probe], input=data))
+            for data in (original, mutant)]
+    for traces, model in zip(runs, ('0:[["$1",[[]]],"$2"]\n', '0:[["$1",[[]],"$2"\n'), strict=True):
+        if [row[0] for row in traces] != [1, 10, 2**32-1] or any(row[2] != model for row in traces):
+            raise ValueError(f"unexpected pop traces: {runs}")
+    if runs[0][0][1] != [1031, 1031, 8, 6, 6, 1, 0] or runs[1][0][1] != [1031, 1031, 8, 5, 5, 1, 0]:
+        raise ValueError(f"unexpected close boundary: {runs}")
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "pop subtracts zero",
+                    "node": runs, "rejected": "Flat.popAt"}
+
+
 def wrong_count(original):
     source = LISTING.with_name("encode.wat").read_text()
     old = "(i32.sub (i32.load (local.get $top)) (i32.const 1))"
@@ -712,7 +766,7 @@ def wrong_count(original):
     if runs != [["0:[null", ",true]\n", ""], ["0:[null", ",true\n", ""]]:
         raise ValueError(f"unexpected array traversal traces: {runs!r}")
     return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "remaining sub -> add",
-                    "chunk": 7, "node": runs, "rejected": "Flat.subtract"}
+                    "chunk": 7, "node": runs, "rejected": "Flat.subtractAt"}
 
 
 def inputs(module):
@@ -720,7 +774,7 @@ def inputs(module):
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
-             HERE / "Root.lean", HERE / "Mixed.lean",
+             HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -744,6 +798,7 @@ def main():
     wrong, changed_byte = wrong_address(module)
     cursor, cursor_control = wrong_cursor(module)
     count, count_control = wrong_count(module)
+    nested, pop_control = wrong_pop(module)
     reset, reset_control = wrong_reset(module)
     third, third_control = mixed_ids(module)
     growth, growth_control = growth_boundary(module)
@@ -767,10 +822,10 @@ def main():
     flat_names = ["Flat." + name for name in re.findall(r"^theorem (\w+)", flat, re.M)]
     quoting = "\n".join((HERE / name).read_text() for name in
                          ("Quote.lean", "Scan.lean", "Window.lean", "Scalar.lean", "Wtf.lean", "ED.lean", "Loop.lean",
-                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean"))
+                          "Text.lean", "Classify.lean", "Row.lean", "Hex.lean", "Emit.lean", "Root.lean", "Mixed.lean", "Nested.lean"))
     quote_mutants = quote_controls(module, quoting, subset)
     quote_names = ["Quote." + name for name in re.findall(r"^theorem (\w+)", quoting, re.M)]
-    for data in (module, mutant, wrong, cursor, count, growth, reset, third):
+    for data in (module, mutant, wrong, cursor, count, nested, growth, reset, third):
         _, body = leaf(data)
         src = ("import IlkLean.Wasm\nimport IlkLean.Linux\n" + laws + "\n"
                f"def litTable : IlkLean.Linux.Bytes := {list(literals(data))}\n"
@@ -787,10 +842,10 @@ def main():
                 # depth on a wrong bias. Check the exact PC 26 step instead.
                 src = src[:src.index("theorem request ")] + "end Next\n"
                 audited = names + caller_names[:caller_names.index("Next.rounding")+1]
-            if data in (module, cursor, count, reset, third):
+            if data in (module, cursor, count, nested, reset, third):
                 src += "\n" + candidate(data, 1, "startBody") + resume
                 audited += resume_names
-                if data in (module, count, reset, third):
+                if data in (module, count, nested, reset, third):
                     src += "\n" + flat
                     audited += flat_names
                 if data in (module, reset, third):
@@ -837,11 +892,17 @@ def main():
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
                 raise RuntimeError("expected Next.rounding rejection: " + p.stdout[:1200])
-        elif data == count:
-            line = src[:src.index("  refine rfl", src.index("theorem subtract "))].count("\n") + 1
+        elif data == nested:
+            site = src.index("    have one : step", src.index("theorem popAt "))
+            line = src[:src.index("      refine rfl", site)].count("\n") + 1
             if p.returncode != 1 or not re.search(
                     rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
-                raise RuntimeError("expected Flat.subtract rejection: " + p.stdout[:1000])
+                raise RuntimeError("expected Flat.popAt rejection: " + p.stdout[:1200])
+        elif data == count:
+            line = src[:src.index("  refine rfl", src.index("theorem subtractAt "))].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"LitCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Flat.subtractAt rejection: " + p.stdout[:1000])
         else:
             # The candidate must still decode. Only the checked call arguments disagree.
             theorem = "enter" if data == wrong else "yieldPath"
@@ -879,6 +940,7 @@ def main():
                "text_array_cases": text_arrays,
                "array_node_cases": arrays,
                "array_mutant": count_control,
+               "pop_mutant": pop_control,
                "resume_mutant": cursor_control,
                "reset_mutant": reset_control,
                "third_reference_mutant": third_control,
@@ -891,7 +953,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":

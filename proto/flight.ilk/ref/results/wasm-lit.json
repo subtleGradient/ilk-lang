@@ -8,11 +8,11 @@
     "toolchain": "4707cb8d78b9449d549a649d42dabd8ba08afa528676dc2d445f459c3d7b3497",
     "gate": "f9d9ed23824be8c80d7c400688f28de4ef20941e959663a2b75ac8edacfebdec",
     "module": "cfe42a427e071409f0a5c1adfbcfce70ac06c3c0f3a0da4cda3da2eb3961ddf9",
-    "proto/flight.ilk/ref/wasm/prove.py": "b12316faa102f3cfece4c29945db29a46f27776bb11f2f4d4e35cfefe23ce1c2",
+    "proto/flight.ilk/ref/wasm/prove.py": "c140e7c3d5176faf085bffdb9ce973350250704b711ab951c204841bb6084df0",
     "proto/flight.ilk/ref/wasm/Lit.lean": "aebc7cf921eba6254fb061b2164f673ce43069099f5304059313ddfac7df92cb",
     "proto/flight.ilk/ref/wasm/Next.lean": "85c00ee99a19a87c83838a3754ec93e6c1b8dad29dfa238fb870177225dcf399",
     "proto/flight.ilk/ref/wasm/Resume.lean": "01bf3028ace8e52e613c0cf50701cb24caab96035e8e4c8d2127f35c1e61b2cd",
-    "proto/flight.ilk/ref/wasm/Flat.lean": "96ce1f3b20a9dd24b82c15921c409914d97cdecd9503f0d7b8c01fb0342220b0",
+    "proto/flight.ilk/ref/wasm/Flat.lean": "8e91a12b161b09ffb9f88602f140d0e6781a6a1e30a8fbdd9f13cac6d3b40b46",
     "proto/flight.ilk/ref/wasm/Array.lean": "3fa7dae3e314f6ebfeade6b00ac564774b1b26d10f30da4c778dd31d1a85f0d3",
     "proto/flight.ilk/ref/wasm/Quote.lean": "96ae6ef75f56d25a669dd66206e9df275fb095e1ad55034caabfca4b0630793c",
     "proto/flight.ilk/ref/wasm/Scan.lean": "3fe3fe34e3bb9c89a9169227e8f0b60e8cafddaca919441f5618abfa90c4788f",
@@ -20,14 +20,15 @@
     "proto/flight.ilk/ref/wasm/Scalar.lean": "a6f8f13385c4eb4834b5bb783a85976bbe57119bda20e30472dd7b754fad8166",
     "proto/flight.ilk/ref/wasm/Wtf.lean": "f7914557017ce7d9da8dfaa967fff190390b0d56ce4a433c97b94c7c6c8d387c",
     "proto/flight.ilk/ref/wasm/ED.lean": "e89e3189fd5816f31c265e0cd1e75481526cc36d06dc710a656bdb540d136d21",
-    "proto/flight.ilk/ref/wasm/Loop.lean": "642c33e4f5fb7bc6010d2e83ff4f5843aff3e09d22e9da01f7bedef92ff65f44",
+    "proto/flight.ilk/ref/wasm/Loop.lean": "ab00db67c0e671c0bda80b792923636607dd46fcb754d88cac1071028d4dd070",
     "proto/flight.ilk/ref/wasm/Text.lean": "823350a3bdd446a116cbbe1f26fc59012f9652f4d2db2cc245a7791993b0958a",
     "proto/flight.ilk/ref/wasm/Classify.lean": "7b005479f9fcfca262cc0b8ff660e52dbcd36dba8544c29d41a0b45847db7e7f",
     "proto/flight.ilk/ref/wasm/Row.lean": "bc3bedcaa48bceb51f768afa64a7fe22e351130741033a3831ddba04a5226035",
     "proto/flight.ilk/ref/wasm/Hex.lean": "6fcb65a6889b050e50f073d2e8710cd63560165c03bb1e25584cae478843b62c",
     "proto/flight.ilk/ref/wasm/Emit.lean": "976917516b8635dc1caf0d2ff037fabb91f879755efad2305a8966fa752a047c",
-    "proto/flight.ilk/ref/wasm/Root.lean": "67eeb73b037c9f6b6cedfc7677f6610d1d8e82e1efee8b1c2c8051d28b46efb6",
-    "proto/flight.ilk/ref/wasm/Mixed.lean": "ea7dd9a4dd7448a07c298ca1a951d2c73cacd5c3621b4206bb4080facc928d16",
+    "proto/flight.ilk/ref/wasm/Root.lean": "20754b799019fee7ac3fdfe4a14861761b05e8d59baad85c8631def4cb979b27",
+    "proto/flight.ilk/ref/wasm/Mixed.lean": "986f3be24844dda5daf30cd3ec1b4084763942923c3d1c8444aaed8425f466a3",
+    "proto/flight.ilk/ref/wasm/Nested.lean": "b2d2c6f2cbae52a41808ed2cedf8bace85b9d02075517744558f79385dd4a847",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -162,7 +163,8 @@
     "'Flat.save' depends on axioms: [propext, Quot.sound]",
     "'Flat.restart' depends on axioms: [propext, Quot.sound]",
     "'Flat.cut' depends on axioms: [propext, Quot.sound]",
-    "'Flat.subtract' depends on axioms: [propext, Quot.sound]",
+    "'Flat.subtractAt' depends on axioms: [propext, Quot.sound]",
+    "'Flat.decrementAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.decrement' depends on axioms: [propext, Quot.sound]",
     "'Flat.counterRead' depends on axioms: [propext, Quot.sound]",
     "'Flat.fetch' depends on axioms: [propext, Quot.sound]",
@@ -176,8 +178,11 @@
     "'Flat.stringReserve' depends on axioms: [propext, Quot.sound]",
     "'Flat.updateWorld' depends on axioms: [propext]",
     "'Flat.reserve' depends on axioms: [propext, Quot.sound]",
+    "'Flat.chooseAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.chooseSep' depends on axioms: [propext, Quot.sound]",
+    "'Flat.separateAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.separator' depends on axioms: [propext, Quot.sound]",
+    "'Flat.popAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.bracket' depends on axioms: [propext, Quot.sound]",
     "'Flat.close' depends on axioms: [propext, Quot.sound]",
     "'Flat.emitReady' depends on axioms: [propext, Quot.sound]",
@@ -201,11 +206,13 @@
     "'Flat.continueAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.inductStep' depends on axioms: [propext, Quot.sound]",
     "'Flat.traverse' depends on axioms: [propext, Quot.sound]",
+    "'Flat.pushAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.openArrayAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.openArray' depends on axioms: [propext, Quot.sound]",
     "'Flat.pushStack' depends on axioms: [propext, Quot.sound]",
     "'Flat.pushStable' depends on axioms: [propext, Quot.sound]",
     "'Flat.nonempty' depends on axioms: [propext, Quot.sound]",
+    "'Flat.pairAt' depends on axioms: [propext, Quot.sound]",
     "'Flat.pair' depends on axioms: [propext, Quot.sound]",
     "'Flat.empty' depends on axioms: [propext, Quot.sound]",
     "'Flat.literalTests' does not depend on any axioms",
@@ -462,8 +469,17 @@
     "'Quote.beginModel' depends on axioms: [propext, Quot.sound]",
     "'Quote.mixedNext' depends on axioms: [propext, Quot.sound]",
     "'Quote.literalTable' depends on axioms: [propext, Quot.sound]",
-    "'Quote.mixedReady' depends on axioms: [propext, Quot.sound]",
-    "'Quote.mixedStream' depends on axioms: [propext, Quot.sound]"
+    "'Quote.heapReady' depends on axioms: [propext, Quot.sound]",
+    "'Quote.mixedStream' depends on axioms: [propext, Quot.sound]",
+    "'Quote.slotFacts' depends on axioms: [propext, Quot.sound]",
+    "'Quote.levelCons' depends on axioms: [propext, Quot.sound]",
+    "'Quote.cellKeep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.liveKeep' depends on axioms: [propext, Quot.sound]",
+    "'Quote.keepBuffer' depends on axioms: [propext, Quot.sound]",
+    "'Quote.outputBuffer' depends on axioms: [propext, Quot.sound]",
+    "'Quote.countWritten' depends on axioms: [propext, Quot.sound]",
+    "'Quote.changeCount' depends on axioms: [propext, Quot.sound]",
+    "'Quote.unwindAll' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {
@@ -3976,7 +3992,83 @@
         ""
       ]
     ],
-    "rejected": "Flat.subtract"
+    "rejected": "Flat.subtractAt"
+  },
+  "pop_mutant": {
+    "sha256": "d757584f3d9a0799bd52a351aac330b1ae88921c40c17b9f12fb2ca296d48a9f",
+    "offset": 1250,
+    "edit": "pop subtracts zero",
+    "node": [
+      [
+        [
+          1,
+          [
+            1031,
+            1031,
+            8,
+            6,
+            6,
+            1,
+            0
+          ],
+          "0:[[\"$1\",[[]]],\"$2\"]\n"
+        ],
+        [
+          10,
+          [
+            1031,
+            1031,
+            14,
+            7,
+            0
+          ],
+          "0:[[\"$1\",[[]]],\"$2\"]\n"
+        ],
+        [
+          4294967295,
+          [
+            2083,
+            0
+          ],
+          "0:[[\"$1\",[[]]],\"$2\"]\n"
+        ]
+      ],
+      [
+        [
+          1,
+          [
+            1031,
+            1031,
+            8,
+            5,
+            5,
+            1,
+            0
+          ],
+          "0:[[\"$1\",[[]],\"$2\"\n"
+        ],
+        [
+          10,
+          [
+            1031,
+            1031,
+            13,
+            6,
+            0
+          ],
+          "0:[[\"$1\",[[]],\"$2\"\n"
+        ],
+        [
+          4294967295,
+          [
+            2081,
+            0
+          ],
+          "0:[[\"$1\",[[]],\"$2\"\n"
+        ]
+      ]
+    ],
+    "rejected": "Flat.popAt"
   },
   "resume_mutant": {
     "sha256": "05eb5dd31ef53683e2112a0b62f7495bbdc3484301746e322aed738f927dda7f",
