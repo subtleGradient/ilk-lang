@@ -485,6 +485,11 @@ three dimensions is infinite.
 minimal slowing each peak fails the coupled loaded bound.
 [Curving the polarization](AMT-ROTATION-CURVED.md) cannot close
 the sheet at finite energy with circular motion and zero axis reaction.
+[The one-dimensional stability test](AMT-ROTATION-SLAB-STABILITY.md)
+passes at fixed charge. [Curvature review](AMT-ROTATION-CURVED-REVIEW.md)
+confirms the closure obstruction. [General harmonic polarization](AMT-ROTATION-HARMONIC.md)
+still fails for a decaying transverse profile with stationary slowing
+and cold stationary mechanics, even allowing steady field momentum.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

@@ -532,6 +532,12 @@ adds the minimal-coefficient peak exclusion. [AT83](../proto/amtflow/AMT-ROTATIO
 excludes curved recoil-free circular sheets. Test general harmonic
 polarization and stationary nonzero field momentum.
 
+[Slab stability](../proto/amtflow/AMT-ROTATION-SLAB-STABILITY.md)
+and [AT83 review](../proto/amtflow/AMT-ROTATION-CURVED-REVIEW.md)
+distinguish a stable one-dimensional sector from finite-energy closure.
+[AT84](../proto/amtflow/AMT-ROTATION-HARMONIC.md) tests general
+polarization. Drop stationary g and allow several temporal frequencies.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
