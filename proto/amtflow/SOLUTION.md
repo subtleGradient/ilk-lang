@@ -663,6 +663,10 @@ for an orthogonal chart in this separated wave family.
 classification. [A finite line test](AMT-WEDGE-GAP.md)
 gives a positive first-derivative repair cost for orthogonal
 charts representing a common physical rotation.
+[Repair review](AMT-WEDGE-GAP-REVIEW.md) confirms the bound.
+[A magnetic node](AMT-OPTICAL-MAGNETIC-NODE.md) forces an
+immediate shortfall in the canonical scale even if it need
+only cover measured slip. Unknown positive loads cannot help.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
