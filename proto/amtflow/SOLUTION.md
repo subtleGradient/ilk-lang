@@ -97,6 +97,12 @@ root. On a full compatible slice the rate can instead be reconstructed
 from circulation. This is a one-way leading-order reduction, not a
 reciprocal tensor law.
 
+[Withholding the axis](AMT-NONAXIAL-RATE.md) still permits local
+prediction within that class. For general spatial Clebsch lifts,
+even perpendicular slip and wedge admit identical local entries
+and first rates with different scale accelerations. The planar
+counterexample does not cover orthogonal Clebsch gradients.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
