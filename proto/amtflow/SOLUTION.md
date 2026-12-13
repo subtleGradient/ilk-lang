@@ -1240,6 +1240,10 @@ uniform oscillator at fixed common charge.
 uniform hardening. [Sideband calculation](AMT-NULL-TWO-SIDEBAND.md)
 finds a long-wave instability when the common
 acoustic momentum responds dynamically.
+[Sideband review](AMT-NULL-TWO-SIDEBAND-REVIEW.md)
+confirms the growing band `0<K²<5/2` and peak
+leading growth `5m A²/24`. [Flat locked release](AMT-NULL-TWO-LOCK-RELEASE.md)
+tests arbitrary finite gain with compact rate data.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
