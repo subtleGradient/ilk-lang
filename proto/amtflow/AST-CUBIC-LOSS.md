@@ -1,5 +1,11 @@
 # Cubic coupling: what does the shear loss buy?
 
+**Correction after independent review.** The original unweighted
+`L³` estimate below is retained as a failed prediction. Replace its
+`√B₀` term by `B₀^(2/5)` for `B₀≤1`, as proved by the
+[counterexample and repair](AST-CUBIC-TRACK-REVIEW.md#L66).
+The charge, compensation and orbital estimates do not use that rate.
+
 **Analytic freeze · 2026-12-12 · `b355230f93f8e177befb3ade18b7ec378de287c4`.**
 OURS. Use [Q1](AST-CHARGE.md), its strict potential inequalities,
 flat `η=(−+++)`, `c=1`, both masses, `α=1/137`, fixed positive proper
@@ -51,7 +57,7 @@ Here and below initial data are on the near-rest branch (in particular
 
     sup_t (‖X‖₂²+∫nχ+|E−I(q)|) + ∫₀ᵀ d² dt ≤ C B₀,
     ∫₀ᵀ |Q′| dt ≤ C ε B₀,
-    ‖δ‖_{L³([0,T]×R³)} ≤ C_p (‖X(0)‖_p + √B₀)     (extra hypotheses above).
+    ‖δ‖_{L³([0,T]×R³)} ≤ C_p (‖X(0)‖_p + √B₀)     (REJECTED rate; see correction).
 
 Consequently the scalar energy-space distance to S tends uniformly
 to zero with B₀ by compactness in the audit. This controls neither
