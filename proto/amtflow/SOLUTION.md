@@ -915,6 +915,10 @@ the planar timing and jump obstruction.
 sound directions. [A matched square-root clock](AMT-NULL-EXCEPTIONAL.md)
 keeps the same leading emission but gives global smooth
 separation in the weak planar test.
+[Exceptional review](AMT-NULL-EXCEPTIONAL-REVIEW.md) checks
+the matched law. [Three-dimensional small-data decay](AMT-NULL-DECAY.md)
+tests dispersion and scattering for the constrained system,
+not only the special plane polarization.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

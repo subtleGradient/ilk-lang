@@ -408,6 +408,17 @@ wave overlap can. Neither the overlap rule nor its dynamics
 is implied by that sentence. Require actual feedback on
 both polarizations and account for any missing recoil.
 
+The [reciprocal clock](AMT-NULL-CLOCK.md) supplies the
+missing momentum, at the cost of an independent clock
+and a weaker optical identification. The [emitted sound](AMT-NULL-SOUND.md)
+can [break](AMT-NULL-BREAK.md) even after the light leaves.
+A [matched exceptional clock](AMT-NULL-EXCEPTIONAL.md)
+avoids that planar failure. The key remaining asymmetry
+is physical: light can excite the clock but a clock alone
+cannot start the two-form. Test a reciprocal source whose
+variation leaves the checked highest derivatives intact;
+count any extra independent gradients explicitly.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
