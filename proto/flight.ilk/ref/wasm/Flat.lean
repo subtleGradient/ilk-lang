@@ -175,30 +175,30 @@ def fetched (mem : Mem) (i : Word) (t : Tail) (k : Key) : Tail :=
 def reading (s : State) (pos i : Word) (t : Tail) (pc : Nat) (st : List Val) :=
   atPC s pos (i+1) (ptr i,t.2) pc outer st
 
-theorem fetch (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
+theorem fetchPath (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
     (t : Tail) (sp kind : Word) (more : i.toNat < (total l).toNat)
     (space : (ptr i).toNat + 8 ≤ l.1 * 65536) (value : tag mem i = kind) :
-    Steps (Resume.code m d) 20 (again l mem saved sp pos i t)
+    Quote.NodePath (Resume.code m d) (ptr i).toNat 20 (again l mem saved sp pos i t)
       (atPC (world l mem saved sp) pos (i+1) (ptr i,kind,field mem i,t.2.2.2) 137) := by
-  have cmp : ∀ s : State, Steps (Resume.code m d) 1
+  have cmp : ∀ s : State, Quote.NodePath (Resume.code m d) (ptr i).toNat 1
       (atPC s pos i t 120 outer [.i32 0]) (atPC s pos i t 121) := by
     refine fun s => ?_
-    refine single rfl
-  have enter : Steps (Resume.code m d) 3 (again l mem saved sp pos i t)
+    refine Quote.nodeClean (Quote.cleanOne rfl (by refine fun _ _ => ?_; refine rfl))
+  have enter : Quote.NodePath (Resume.code m d) (ptr i).toNat 3 (again l mem saved sp pos i t)
       (atPC (world l mem saved sp) pos i t 120 outer [.i32 0]) := by
-    have h : Steps (Resume.code m d) 3 (again l mem saved sp pos i t)
+    have h : Quote.NodePath (Resume.code m d) (ptr i).toNat 3 (again l mem saved sp pos i t)
         (atPC (world l mem saved sp) pos i t 120 outer
           [.i32 (boolI32 (decide (i.toNat ≥ (total l).toNat)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     simp only [decide_eq_false (Nat.not_le_of_gt more)] at h
     refine h
   have addr : ∀ s : State, s = world l mem saved sp →
-      Steps (Resume.code m d) 11 (atPC s pos i t 121) (reading s pos i t 132 [.i32 (ptr i)]) := by
+      Quote.NodePath (Resume.code m d) (ptr i).toNat 11 (atPC s pos i t 121) (reading s pos i t 132 [.i32 (ptr i)]) := by
     refine fun s h => ?_
     cases h
-    refine quiet _ _ _ _ ?_
+    refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
     refine fun f log => ?_
     refine rfl
   have load : step (Resume.code m d) (reading (world l mem saved sp) pos i t 132 [.i32 (ptr i)]) =
@@ -209,10 +209,10 @@ theorem fetch (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Wo
     decide_eq_true (by omega : (ptr i).toNat + 1 ≤ l.1 * 65536)
   have firstLoad := Eq.trans load (ite_eq_left ok)
   simp only [value] at firstLoad
-  have mid : ∀ s : State, Steps (Resume.code m d) 2 (reading s pos i t 133 [.i32 kind])
+  have mid : ∀ s : State, Quote.NodePath (Resume.code m d) (ptr i).toNat 2 (reading s pos i t 133 [.i32 kind])
       (reading s pos i (t.1,kind,t.2.2) 135 [.i32 (ptr i)]) := by
     refine fun s => ?_
-    refine quiet _ _ _ _ ?_
+    refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
     refine fun f log => ?_
     refine rfl
   have loadA : step (Resume.code m d)
@@ -221,8 +221,19 @@ theorem fetch (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Wo
         Outcome.next (reading (world l mem saved sp) pos i (t.1,kind,t.2.2) 136 [.i32 (field mem i)]) []
       else .trap "out of bounds load" := rfl
   have fitsA : inBounds (world l mem saved sp) ((ptr i).toNat + 4) 4 = true := decide_eq_true space
-  refine chain (chain (chain enter (cmp _)) (addr _ rfl))
-    (chain (chain (single firstLoad) (mid _)) (chain (single (Eq.trans loadA (ite_eq_left fitsA))) (single rfl)))
+  refine Quote.nodeJoin (Quote.nodeJoin (Quote.nodeJoin enter (cmp _)) (addr _ rfl))
+    (Quote.nodeJoin
+      (Quote.nodeJoin (Quote.nodeLoad 0 1 (by decide) firstLoad (by refine fun _ _ => ?_; refine rfl)) (mid _))
+      (Quote.nodeJoin
+        (Quote.nodeLoad 4 4 (by decide) (Eq.trans loadA (ite_eq_left fitsA)) (by refine fun _ _ => ?_; refine rfl))
+        (Quote.nodeClean (Quote.cleanOne rfl (by refine fun _ _ => ?_; refine rfl)))))
+
+theorem fetch (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos i : Word)
+    (t : Tail) (sp kind : Word) (more : i.toNat < (total l).toNat)
+    (space : (ptr i).toNat + 8 ≤ l.1 * 65536) (value : tag mem i = kind) :
+    Steps (Resume.code m d) 20 (again l mem saved sp pos i t)
+      (atPC (world l mem saved sp) pos (i+1) (ptr i,kind,field mem i,t.2.2.2) 137) :=
+  (fetchPath m d l mem saved pos i t sp kind more space value).1
 
 -- ensure uses i64 until the page delta is narrowed for memory.grow.
 def wanted (pos : Word) (need : Wide) : Wide := pos.setWidth 64 + need + 16
@@ -402,6 +413,54 @@ theorem stringBudget (pos len : Word) :
 -- Stop at PC 154: no assumptions about quoting or text-row classification.
 def stringLocals (p tagWord len : Word) (t : Tail) : Tail := (p,tagWord,len,t.2.2.2)
 
+theorem stringRoute (m : Module) (d : Func) (s : State)
+    (pos limit sp i p tagWord len : Word) (t : Tail)
+    (kind : tagWord = 4 ∨ tagWord = 8)
+    (max : s.pages ≤ 65536) (valid : limit.toNat ≤ s.pages*65536)
+    (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
+    let goal := pos.toNat + len.toNat*6 + 120
+    let post := ensured s sp limit goal
+    let localState := stringLocals p tagWord len t
+    Quote.Clean (Resume.actual m d) (ensureCost s.pages limit goal + 28)
+      (atPC (env s limit sp) pos i localState 137)
+      (atPC post pos i localState 154) ∧
+    goal ≤ post.pages*65536 ∧ s.pages ≤ post.pages ∧ post.pages ≤ 65536 ∧ post.mem = s.mem := by
+  have a : Quote.Clean (Resume.code m d) 28
+      (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 137)
+      (ensuring (env s limit sp)
+        ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p tagWord len t),outer,0,1⟩
+        pos (stringNeed len) 11 0
+        [.i32 (boolI32 (irel .leU (wanted pos (stringNeed len)) (limit.setWidth 64)))]) := by
+    have sel : Quote.Clean (Resume.code m d) 13
+        (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 137)
+        (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 150 outer
+          [.i32 (boolI32 (irel .eq tagWord 4) ||| boolI32 (irel .eq tagWord 8)),
+           .i64 0,.i64 (len.setWidth 64 * 6),.i32 pos]) := by
+      refine Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_
+      refine fun f log => ?_
+      refine rfl
+    have yes : (boolI32 (irel .eq tagWord 4) ||| boolI32 (irel .eq tagWord 8)) = 1 := by
+      cases kind with
+      | inl h => cases h <;> decide +kernel
+      | inr h => cases h <;> decide +kernel
+    simp only [yes] at sel
+    refine Quote.cleanChain sel (Quote.cleanQuiet _ 15 _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
+    refine fun f log => ?_
+    refine rfl
+  have budget := stringBudget pos len
+  have h := ensureRoute m d s
+    ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p tagWord len t),outer,0,1⟩
+    pos limit sp (stringNeed len) max valid (by omega)
+  simp only [budget] at h
+  simp only [Resume.binding]
+  have stack : (ensured s sp limit (pos.toNat + len.toNat*6 + 120)).stack = [] := by
+    cases Decidable.em (pos.toNat + len.toNat*6 + 120 ≤ limit.toNat) with
+    | inl hit => simp only [ensured,ite_eq_left hit]; refine rfl
+    | inr miss => simp only [ensured,ite_eq_right miss]; refine rfl
+  have path := Quote.cleanChain a h.1
+  simp only [stack] at path
+  refine ⟨path,h.2⟩
+
 theorem stringReserve (m : Module) (d : Func) (s : State)
     (pos limit sp i p tagWord len : Word) (t : Tail)
     (kind : tagWord = 4 ∨ tagWord = 8)
@@ -414,41 +473,8 @@ theorem stringReserve (m : Module) (d : Func) (s : State)
       (atPC (env s limit sp) pos i localState 137)
       (atPC post pos i localState 154) ∧
     goal ≤ post.pages*65536 ∧ s.pages ≤ post.pages ∧ post.pages ≤ 65536 ∧ post.mem = s.mem := by
-  have a : Steps (Resume.code m d) 28
-      (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 137)
-      (ensuring (env s limit sp)
-        ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p tagWord len t),outer,0,1⟩
-        pos (stringNeed len) 11 0
-        [.i32 (boolI32 (irel .leU (wanted pos (stringNeed len)) (limit.setWidth 64)))]) := by
-    have sel : Steps (Resume.code m d) 13
-        (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 137)
-        (atPC (env s limit sp) pos i (stringLocals p tagWord len t) 150 outer
-          [.i32 (boolI32 (irel .eq tagWord 4) ||| boolI32 (irel .eq tagWord 8)),
-           .i64 0,.i64 (len.setWidth 64 * 6),.i32 pos]) := by
-      refine quiet _ _ _ _ ?_
-      refine fun f log => ?_
-      refine rfl
-    have yes : (boolI32 (irel .eq tagWord 4) ||| boolI32 (irel .eq tagWord 8)) = 1 := by
-      cases kind with
-      | inl h => cases h <;> decide +kernel
-      | inr h => cases h <;> decide +kernel
-    simp only [yes] at sel
-    refine chain sel (quiet _ 15 _ _ ?_)
-    refine fun f log => ?_
-    refine rfl
-  have budget := stringBudget pos len
-  have h := ensurePlan m d s
-    ⟨5,154,.i32 pos :: .i32 i :: locals (stringLocals p tagWord len t),outer,0,1⟩
-    pos limit sp (stringNeed len) max valid (by omega)
-  simp only [budget] at h
-  simp only [Resume.binding]
-  have stack : (ensured s sp limit (pos.toNat + len.toNat*6 + 120)).stack = [] := by
-    cases Decidable.em (pos.toNat + len.toNat*6 + 120 ≤ limit.toNat) with
-    | inl hit => simp only [ensured,ite_eq_left hit]; refine rfl
-    | inr miss => simp only [ensured,ite_eq_right miss]; refine rfl
-  have path := chain a h.1
-  simp only [stack] at path
-  refine ⟨path,h.2⟩
+  have ⟨route,facts⟩ := stringRoute m d s pos limit sp i p tagWord len t kind max valid fits
+  refine ⟨route.1,facts⟩
 
 def item (p : Word) (k : Key) (u : Word) (t : Tail) : Tail :=
   (p,(pick k).1,u,t.2.2.2)

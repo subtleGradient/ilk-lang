@@ -122,6 +122,30 @@ theorem cleanOne {M : Module} {s t : State} (h : step M s = .next t [])
     (ok : ∀ a len, permitted M a len s = true) : Clean M 1 s t :=
   ⟨single h,fun a len => clearPrefix (n := 1) (ok a len)⟩
 
+-- A node header is readable independently of the eventual output length.
+def NodeRange (a : Row) (p : Nat) := 65552 ≤ p ∧ p+12 ≤ 65536+Flight.heapBase a
+
+def NodePath (M : Module) (p n : Nat) (s t : State) :=
+  Steps M n s t ∧ ∀ a len, NodeRange a p → PermPrefix M a len n s
+
+theorem nodeJoin {M : Module} {p n r : Nat} {s t u : State}
+    (x : NodePath M p n s t) (y : NodePath M p r t u) : NodePath M p (r+n) s u := by
+  refine ⟨chain x.1 y.1,fun a len h => ?_⟩
+  refine (joinRoute (a := a) (len := len) ⟨x.1,x.2 a len h⟩ ⟨y.1,y.2 a len h⟩).2
+
+theorem nodeClean {M : Module} {p n : Nat} {s t : State} (x : Clean M n s t) : NodePath M p n s t :=
+  ⟨x.1,fun a len _ => x.2 a len⟩
+
+theorem nodeLoad {M : Module} {p : Nat} {s t : State} (off width : Nat)
+    (span : off+width ≤ 12) (h : step M s = .next t [])
+    (site : ∀ a len, permitted M a len s = (frameBytes (p+off) width || inside 65552 (65536+Flight.heapBase a) (p+off) width)) :
+    NodePath M p 1 s t := by
+  refine ⟨single h,fun a len range => ?_⟩
+  refine clearPrefix (n := 1) ?_
+  have ⟨lo,hi⟩ := range
+  have yes : 65552 ≤ p+off ∧ p+off+width ≤ 65536+Flight.heapBase a := by and_intros <;> omega
+  simp only [clearPC,site,inside,decide_eq_true yes,Bool.or_true]
+
 def Suffix (M : Module) (a : Row) (len : Nat) (s : State) :=
   ∀ i log u ws, runGo M i s log = (.fuel u,ws) → permitted M a len u = true
 

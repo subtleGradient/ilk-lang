@@ -1379,6 +1379,8 @@ def main():
                          "on the nested domain below; live page bounds for every memory access including scratch, "
                          "growth and preservation outside logged writes; Quote.regionalEncoder adds the region whitelist "
                          "for inspectStream-certified runs only, not universally; "
+                         "Quote.bySegments derives the same whitelist without replay given two open local rules "
+                         "(StringRule from scan PC 36 and DispatchRule from model PC 154); "
                          "fresh canonical fixed roots, canonical flat literal arrays with n+1 < 2^27 nodes, "
                          "well-formed one-node string roots with aligned output base + text row bytes "
                          "+ 6*fieldA + 122 <= 2^32, and nonempty flat mixed arrays of strings and fixed "

@@ -424,22 +424,22 @@ def rootTail : Tail := (65552,0,0,0,0,0)
 def inspecting (s : State) (pos i : Word) (t : Tail) (pc : Nat) (st : List Val := []) :=
   atPC s pos (i+1) (ptr i,t.2) pc Resume.scanLabels st
 
-theorem inspectNode (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
+theorem inspectNodePath (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
     (more : i.toNat < (total l).toNat) (room : (ptr i).toNat+12 ≤ l.1*65536) :
-    Steps encoder 16 (scanCursor l mem saved id pos i t 9)
+    Quote.NodePath encoder (ptr i).toNat 16 (scanCursor l mem saved id pos i t 9)
       (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 (tag mem i)]) :=
   let M := Resume.code rest unused
   let s := textWorld l mem saved 0 id 0
   let u := fun pc st => inspecting s pos i t pc st
   by
-    have a : Steps M 3 (scanCursor l mem saved id pos i t 9)
+    have a : Quote.NodePath M (ptr i).toNat 3 (scanCursor l mem saved id pos i t 9)
         (scanCursor l mem saved id pos i t 12 [.i32 (boolI32 (decide (i.toNat ≥ (total l).toNat)))]) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     simp only [decide_eq_false (Nat.not_le_of_gt more)] at a
-    have b : Steps M 12 (scanCursor l mem saved id pos i t 12 [.i32 0]) (u 24 [.i32 (ptr i)]) := by
-      refine quiet _ _ _ _ ?_
+    have b : Quote.NodePath M (ptr i).toNat 12 (scanCursor l mem saved id pos i t 12 [.i32 0]) (u 24 [.i32 (ptr i)]) := by
+      refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have c : step M (u 24 [.i32 (ptr i)]) =
@@ -447,11 +447,17 @@ theorem inspectNode (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
         else .trap "out of bounds load" := rfl
     have r1 : inBounds s (ptr i).toNat 1 = true := decide_eq_true (by omega : (ptr i).toNat+1 ≤ l.1*65536)
     simp only [encoder,Resume.binding]
-    refine chain (chain a b) (single (Eq.trans c (ite_eq_left r1)))
+    refine Quote.nodeJoin (Quote.nodeJoin a b) (Quote.nodeLoad 0 1 (by decide) (Eq.trans c (ite_eq_left r1)) (by refine fun _ _ => ?_; refine rfl))
 
-theorem scanString (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
+theorem inspectNode (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
+    (more : i.toNat < (total l).toNat) (room : (ptr i).toNat+12 ≤ l.1*65536) :
+    Steps encoder 16 (scanCursor l mem saved id pos i t 9)
+      (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 (tag mem i)]) :=
+  (inspectNodePath l mem saved id pos i t more room).1
+
+theorem scanStringPath (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
     (room : (ptr i).toNat+12 ≤ l.1*65536) :
-    Steps encoder 11 (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 4])
+    Quote.NodePath encoder (ptr i).toNat 11 (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 4])
       (rowAt (textWorld l mem saved 0 id 0) pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) :=
   let M := Resume.code rest unused
   let s := textWorld l mem saved 0 id 0
@@ -459,30 +465,39 @@ theorem scanString (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
   let v := fun pc st => atPC s pos (i+1) (ptr i,t.2) pc stringLabels st
   let w := fun pc st => atPC s pos (i+1) (ptr i,t.2.1,field mem i,t.2.2.2) pc stringLabels st
   by
-    have d : Steps M 4 (u 25 [.i32 4]) (v 29 [.i32 (ptr i)]) := by
-      refine quiet _ _ _ _ ?_
+    have d : Quote.NodePath M (ptr i).toNat 4 (u 25 [.i32 4]) (v 29 [.i32 (ptr i)]) := by
+      refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun f log => ?_
       refine rfl
     have e : step M (v 29 [.i32 (ptr i)]) =
         if inBounds s ((ptr i).toNat+4) 4 then Outcome.next (v 30 [.i32 (field mem i)]) []
         else .trap "out of bounds load" := rfl
-    have f : Steps M 3 (v 30 [.i32 (field mem i)]) (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) := by
-      refine quiet _ _ _ _ ?_
+    have f : Quote.NodePath M (ptr i).toNat 3 (v 30 [.i32 (field mem i)]) (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) := by
+      refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun x log => ?_
       refine rfl
     have g : step M (w 33 [.i32 (ptr i),.i32 (65552+16*total l)]) =
         if inBounds s ((ptr i).toNat+8) 4 then Outcome.next
           (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)]) []
         else .trap "out of bounds load" := rfl
-    have h : Steps M 2 (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)])
+    have h : Quote.NodePath M (ptr i).toNat 2 (w 34 [.i32 (byte (readBytes mem ((ptr i).toNat+8) 4)),.i32 (65552+16*total l)])
         (rowAt s pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) := by
-      refine quiet _ _ _ _ ?_
+      refine Quote.nodeClean (Quote.cleanQuiet _ _ _ _ (by refine fun _ _ => ?_; refine rfl) ?_)
       refine fun x log => ?_
       refine rfl
     have r2 : inBounds s ((ptr i).toNat+4) 4 = true := decide_eq_true (by omega : (ptr i).toNat+4+4 ≤ l.1*65536)
     have r3 : inBounds s ((ptr i).toNat+8) 4 = true := decide_eq_true room
     simp only [encoder,Resume.binding]
-    refine chain (chain d (single (Eq.trans e (ite_eq_left r2)))) (chain f (chain (single (Eq.trans g (ite_eq_left r3))) h))
+    refine Quote.nodeJoin
+      (Quote.nodeJoin d (Quote.nodeLoad 4 4 (by decide) (Eq.trans e (ite_eq_left r2)) (by refine fun _ _ => ?_; refine rfl)))
+      (Quote.nodeJoin f (Quote.nodeJoin
+        (Quote.nodeLoad 8 4 (by decide) (Eq.trans g (ite_eq_left r3)) (by refine fun _ _ => ?_; refine rfl)) h))
+
+theorem scanString (l : Layout) (mem : Mem) (saved id pos i : Word) (t : Tail)
+    (room : (ptr i).toNat+12 ≤ l.1*65536) :
+    Steps encoder 11 (inspecting (textWorld l mem saved 0 id 0) pos i t 25 [.i32 4])
+      (rowAt (textWorld l mem saved 0 id 0) pos (i+1) (source l mem (ptr i)) (field mem i) (ptr i,t.2) 36 stringLabels) :=
+  (scanStringPath l mem saved id pos i t room).1
 
 theorem scanLoad (l : Layout) (mem : Mem) (n : total l = 1) (pages : 2 ≤ l.1)
     (kind : tag mem 0 = 4) :
