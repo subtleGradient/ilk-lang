@@ -1598,6 +1598,11 @@ Test whether the generated transverse response
 carries independent escaping work despite coincident
 cold speeds, and bound what can stay localized.
 
+[AT287 review](../proto/amtflow/AMT-FILLED-OVERLAP-REVIEW.md)
+confirms local magnetic onset, work and cone.
+[AT288](../proto/amtflow/AMT-FILLED-ESCAPE.md)
+tests permanent transverse work and weak localization.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to

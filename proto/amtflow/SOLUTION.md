@@ -39,7 +39,9 @@ Now send a small compression **through already loaded material**. Along the rota
 | Can a filled medium contain a localized object? | [A prepared charged cycle](AST-CHARGE.md) stays localized on a special branch. Two prepared cycles [attract or repel at leading order](AST-CUBIC-PAIR-REVIEW.md) depending on phase. | We supplied extra fields, a binding potential and the objects. Their [masses vary continuously](AST-CUBIC-SPECIES.md). |
 | Can adding a universal scale select a stable core? | A [relative-phase restoring force](AMT-NULL-TWO-LOCK-COMPACT-REVIEW.md) allows a tiny modulation to trigger a fixed response in a prepared wave. | The preparation costs unbounded work in that limit. [Slightly compressed broad profiles](AMT-NULL-TWO-LOCK-BASIN-REVIEW.md) must leave the tested regular regime or lose smoothness. |
 
-**Current test.** Simply [swapping the pressure and energy laws](AMT-INVERSE-STRESS.md) fixes sound speed but [fails immediately at a regular compact edge](AMT-INVERSE-COLLAR-REVIEW.md) under the stated curl condition. Our [filled-medium comparison](AMT-FILLED-OVERLAP.md) instead keeps inertia at rest and lets relative motion change wave speeds. Its local calculation predicts a magnetic response from one mechanical rate disturbance. Independent review is pending. The next question is how much work leaves and whether any stays localized.
+**Latest result.** Simply [swapping the pressure and energy laws](AMT-INVERSE-STRESS.md) fixes sound speed but [fails immediately at a regular compact edge](AMT-INVERSE-COLLAR-REVIEW.md) under the stated curl condition. Our [filled-medium comparison](AMT-FILLED-OVERLAP.md) instead keeps inertia at rest and lets relative motion change wave speeds. [Independent review](AMT-FILLED-OVERLAP-REVIEW.md) confirms that in its weak-load range the coupled signals stay inside the proposed cone, the work is locally positive, and energy and momentum balance.
+
+It also makes a [testable prediction](AMT-FILLED-OVERLAP-REVIEW.md#4-magnetic-jet-from-compatible-data): start with zero field and disturb one mechanical rate. For the specified asymmetric profile, doubling a sufficiently small disturbance gives **eight times the leading magnetic amplitude** at a fixed early time. Reversing the disturbance reverses that response. A radial control gives zero at this order. This comparison uses two scalar gradients and a changed load rule. The next question is how much work leaves and whether any stays localized.
 
 <details>
 <summary>Detailed derivations and independent checks, from the tensor channels to the latest comparisons</summary>
@@ -873,6 +875,8 @@ the rest sound speed to depend on proper rate alone.
 [Filled-clock review](AMT-FILLED-CONE-REVIEW.md)
 verifies the restriction. [Filled overlap](AMT-FILLED-OVERLAP.md)
 tests a second gradient with variable optical stiffness.
+[Overlap review](AMT-FILLED-OVERLAP-REVIEW.md) confirms
+the coupled cone and derives the local cubic response.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
