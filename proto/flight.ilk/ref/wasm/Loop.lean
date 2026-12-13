@@ -553,6 +553,7 @@ def Quoted (s : State) (dst : Word) (expected : Row) (start : State) :=
   ∃ (fuel : Nat) (log : List Store) (mem : Mem) (q : Word),
     Steps encoder fuel start { s with mem := mem, stack := [.i32 q] } log ∧
     Span mem dst.toNat q.toNat expected ∧
+    q.toNat+2 ≤ s.pages*65536 ∧
     FrameOK s.mem mem dst.toNat expected.length ∧ Covers dst.toNat expected.length log
 
 theorem quoteWtf (s : State) (dst src len : Word) (a : Row) (b : Bool)
@@ -620,7 +621,7 @@ theorem quoteWtf (s : State) (dst src len : Word) (a : Row) (b : Bool)
       simp only [expected,finish]
       refine joinSpan old (singleton 34 endByte)
     have length := span.1
-    refine ⟨_,_,_,_,steps,span,?_,?_⟩
+    refine ⟨_,_,_,_,steps,span,by omega,?_,?_⟩
     · refine fun x h => ?_
       refine Eq.trans (last x (by omega)) (Eq.trans (frame x (by omega)) (keep x (by omega)))
     · refine fun store h => ?_

@@ -1,21 +1,23 @@
 -- Pass 1 of a flat array. Layout = pages, total node count, output base,
--- cached limit and normalized chunk. Locals after pos and i are all i32.
+-- cached limit, normalized chunk, arena size and model-row ID. Locals after pos and i are all i32.
 namespace Flat
 open IlkLean.Wasm Lit Next
 abbrev Key := Resume.Key
-abbrev Layout := Nat × Word × Word × Word × Word
+abbrev Layout := Nat × Word × Word × Word × Word × Word × Word
 def total (l : Layout) := l.2.1
 def base (l : Layout) := l.2.2.1
 def cap (l : Layout) := l.2.2.2.1
-def chunk (l : Layout) := l.2.2.2.2
+def chunk (l : Layout) := l.2.2.2.2.1
+def arenaSize (l : Layout) := l.2.2.2.2.2.1
+def modelId (l : Layout) := l.2.2.2.2.2.2
 abbrev Tail := Word × Word × Word × Word × Word × Word
 def zeroes : Tail := (0,0,0,0,0,0)
 def locals (t : Tail) : List Val :=
   [.i32 t.1,.i32 t.2.1,.i32 t.2.2.1,.i32 t.2.2.2.1,.i32 t.2.2.2.2.1,.i32 t.2.2.2.2.2]
 
 def world (l : Layout) (mem : Mem) (saved sp : Word) : State :=
-  ⟨[],[],[.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
-    .i32 saved,.i32 1,.i32 0,.i32 sp,.i32 (base l),.i32 (cap l),.i32 (chunk l)],mem,l.1⟩
+  ⟨[],[],[.i32 (arenaSize l),.i32 65552,.i32 (total l),.i32 (65552 + 16 * total l),
+    .i32 saved,.i32 1,.i32 (modelId l),.i32 sp,.i32 (base l),.i32 (cap l),.i32 (chunk l)],mem,l.1⟩
 
 def atPC (s : State) (pos i : Word) (t : Tail) (pc : Nat) (ls : List Label := outer)
     (st : List Val := []) : State :=
@@ -426,7 +428,7 @@ def nextPages (l : Layout) (goal : Nat) :=
 def updated (l : Layout) (pos : Word) : Layout :=
   let goal := pos.toNat + 120
   let pages := nextPages l goal
-  (pages,total l,base l,if goal ≤ (cap l).toNat then cap l else cached pages,chunk l)
+  (pages,total l,base l,if goal ≤ (cap l).toNat then cap l else cached pages,chunk l,arenaSize l,modelId l)
 
 def reserveCost (l : Layout) (pos : Word) := ensureCost l.1 (cap l) (pos.toNat+120) + 28
 
@@ -979,8 +981,8 @@ theorem outputBytes (l : Layout) (mem : Mem) (pos : Word) (fst : Bool) (k : Key)
     | inr nz => simp only [resultPos, endPos, ite_eq_right nz, Nat.add_zero]
 
 def stopped (l : Layout) (mem : Mem) : State :=
-  { world l mem (total l) 0 with globals := [.i32 (16 + 16 * total l),.i32 65552,.i32 (total l),
-    .i32 (65552 + 16 * total l),.i32 (total l),.i32 2,.i32 0,.i32 0,
+  { world l mem (total l) 0 with globals := [.i32 (arenaSize l),.i32 65552,.i32 (total l),
+    .i32 (65552 + 16 * total l),.i32 (total l),.i32 2,.i32 (modelId l),.i32 0,
     .i32 (base l),.i32 (cap l),.i32 (chunk l)] }
 
 def Finish (M : Module) (l : Layout) (mem : Mem) (pos : Word) (s : State) :=
@@ -992,7 +994,8 @@ def Finish (M : Module) (l : Layout) (mem : Mem) (pos : Word) (s : State) :=
   invoke M 5 [] (Resume.returned final n) 17 = Resume.done final 0 []
 
 theorem finish (m : Module) (d : Func) (l : Layout) (mem : Mem) (saved pos : Word)
-    (t : Tail) (domain : Domain l) (room : Room l pos 0) (here : pos.toNat+1 ≤ l.1*65536) :
+    (t : Tail) (domain : Domain l) (room : (base l).toNat ≤ pos.toNat ∧ pos.toNat+2 ≤ 2^32)
+    (here : pos.toNat+1 ≤ l.1*65536) :
     Finish (Resume.code m d) l mem pos (again l mem saved 0 pos (total l) t) := by
   have ⟨lo,high⟩ := room
   have valid := domain.2.2.2.2.1
@@ -1120,7 +1123,8 @@ theorem traverse (m : Module) (d : Func) (l : Layout) (domain : Domain l) (ks : 
   have eq : i = total v := BitVec.eq_of_toNat_eq count
   refine ⟨eq,mem,saved,pos,t,rfl,?_⟩
   simp only [eq]
-  refine finish m d v mem saved pos t dom room here
+  have high := room.2
+  refine finish m d v mem saved pos t dom ⟨room.1,by omega⟩ here
 
 -- Nonempty root: br $node bypasses the chunk test after '['.
 def arrayLocals (r : Word) : Tail := (65552,5,r,0,0,0)
