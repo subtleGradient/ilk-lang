@@ -447,6 +447,10 @@ acceleration and load outside the light domain.
 effect. [A nonradial test](AMT-ROTATION-MOMENT.md) leaves only
 the magnetic fourth power in the specified constrained energy,
 insufficient to slow waves on a pure slip patch.
+[Nonradial review](AMT-ROTATION-MOMENT-REVIEW.md) corrects the
+intermediate ratios without changing the conclusion. Even
+[allowing an independent curl force](AMT-ROTATION-FLUX.md)
+leaves the same obstruction under the stated local work law.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

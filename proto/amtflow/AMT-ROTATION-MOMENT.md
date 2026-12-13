@@ -105,11 +105,13 @@ The general quartic is
 
 At zero spatial derivative the vector in (1) is
 
-    (A+D+E)|d|²d + (B+D−E)|r|²d + (2B−2D+E)(d·r)r.
+    (A+D+E)|d|²d + (B+D−E)|r|²d + 2(B−D)(d·r)r.
 
 Use collinear frequency triads shrinking to zero, with amplitudes
 in their common transverse plane. Independent d,r in that plane
-give `D=3B`, `E=4B`, `A=−7B`. The spatial derivative terms left
+give `D=B`, `E=2B`, `A=−3B`. The [independent audit](AMT-ROTATION-MOMENT-REVIEW.md)
+corrects `94a64e9`: the `−E(d·r)r` from differentiating P_r
+cancels the term from P_d. The spatial derivative terms left
 in (1) are
 
     2D(d·Δr)r + E[(Δr·r)d+(d·r)Δr]
