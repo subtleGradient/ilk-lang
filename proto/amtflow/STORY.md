@@ -77,6 +77,10 @@ We separated three hypotheses: the same material moves, new parcels replace old 
 
 The preprint's exterior work integral gives a radius-dependent energy. Testing the [boosted momentum](AST-BOUNDARY-MASS.md) exposed the cost of the stress needed to hold it together. Changing only the interior cannot repair the printed exterior, even allowing [uniform translation](AST-BOUNDARY-REVIEW.md). The [symmetric connection](AST-BOUNDARY-CURVED.md) also fails in the tested radial sector. A viable explanation must account for the exterior traction and the energy of its carrier together. An increase in [fixed-detector frequency](AST-FREQUENCY.md) is not evidence of internal spin-up.
 
+## A moving solution with stationary constituents · 2026-12-12
+
+The [massless rotor](AST-WEDGE-ROTOR.md) cannot keep its oscillatory tail localized in the tested class. We changed the tail equation deliberately. A [constructed charged cycle](AST-CHARGE.md) now moves through a medium whose parcels remain exactly at rest. It changes the sound response as it passes. This shows what a positive reverse control can look like and what it costs: extra field content, a frequency scale and an attractive interaction. None of these is established by the printed tensor. The hard question is whether ordinary mechanical work can leave a stable localized cycle rather than just radiation. Do not count a choice of internal frequency as a predicted species.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
