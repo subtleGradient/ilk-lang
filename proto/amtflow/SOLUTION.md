@@ -185,7 +185,9 @@ restores finite support in a comparison model, but its speed
 follows the shifted scale, not the measured tensor entry.
 [The common-cone test](AMT-OPTICAL-COMMON.md) finds that smooth
 canonical mixing with a scalar cannot repair that discrepancy
-on an open set under the stated symmetries.
+on an open set under the stated symmetries. [Independent review](AMT-OPTICAL-COMMON-REVIEW.md)
+confirms that slowing just the scalar does not restore the skew
+cone under the primary time parities.
 [Review of the shift](AMT-OPTICAL-TRANSFORM-REVIEW.md) corrects
 a missed rate term that makes the compact load mismatch worse.
 [A reduced optical test](AMT-OPTICAL-TRIAD.md) needs only two
