@@ -536,4 +536,155 @@ theorem classify (s : State) (src len : Word) (a : Row) (valid : Flight.wtf8Ok a
     simp only [law] at run
     refine via ⟨_,chain test enter⟩ run
 
+-- The empty string also executes the load at 290. Require an accessible byte,
+-- but no particular value there: the length guard masks it out.
+theorem dispatch (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
+    (bs : Row) (valid : Flight.wtf8Ok bs = true) (input : holds mem (source l mem p).toNat bs)
+    (size : len.toNat = bs.length) (inlineRow : Flight.isTextRow bs = false)
+    (node : p.toNat+8+4 ≤ l.1*65536)
+    (head : (source l mem p).toNat+1 ≤ l.1*65536)
+    (small : len.toNat < 2^31) (room : (source l mem p).toNat+len.toNat ≤ l.1*65536) (max : l.1 ≤ 65536) :
+    let s := world l mem saved 0
+    ∃ fuel, Steps encoder fuel (atPC s pos i (stringLocals p 4 len t) 154)
+      (activeQuote s pos i p len (source l mem p) t) :=
+  let s := world l mem saved 0
+  let src := source l mem p
+  let before := stringLocals p 4 len t
+  let after : Tail := (p,4,len,src,t.2.2.2.2)
+  let labels := arms.drop 6
+  let branch := (⟨297,0,0⟩ : Label) :: labels
+  let M := classifier
+  let caller := atPC s pos i after 261 labels
+  let args := [Val.i32 (boolI32 (irel .ne len 0)),.i32 len,.i32 src,.i32 pos]
+  by
+    have a : Steps M 15 (atPC s pos i before 154)
+        (atPC s pos i before 255 labels [.i32 p,.i32 (65552 + 16 * total l)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have b : step M (atPC s pos i before 255 labels [.i32 p,.i32 (65552 + 16 * total l)]) =
+        if inBounds s (p.toNat+8) 4 then Outcome.next (atPC s pos i before 256 labels
+          [.i32 (BitVec.ofNat 32 (readBytes mem (p.toNat+8) 4)),.i32 (65552 + 16 * total l)]) []
+        else .trap "out of bounds load" := rfl
+    have c : Steps M 5 (atPC s pos i before 256 labels
+          [.i32 (BitVec.ofNat 32 (readBytes mem (p.toNat+8) 4)),.i32 (65552 + 16 * total l)])
+        (textEntry caller src len) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have ⟨_,test⟩ := classify caller src len bs valid (List.cons_ne_nil _ _) size small room max input
+    simp only [textBinding,inlineRow] at test
+    have d : Steps M 8 (result caller false)
+        (atPC s pos i after 290 branch (.i32 src :: args)) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have e : step M (atPC s pos i after 290 branch (.i32 src :: args)) =
+        if inBounds s src.toNat 1 then Outcome.next
+          (atPC s pos i after 291 branch (.i32 (headWord mem src) :: args)) []
+        else .trap "out of bounds load" := rfl
+    have f : Steps M 4 (atPC s pos i after 291 branch (.i32 (headWord mem src) :: args))
+        (activeQuote s pos i p len src t) := by
+      refine quiet _ _ _ _ ?_
+      refine fun fuel log => ?_
+      refine rfl
+    have nb : inBounds s (p.toNat+8) 4 = true := decide_eq_true node
+    have hb : inBounds s src.toNat 1 = true := decide_eq_true head
+    simp only [textBinding]
+    refine ⟨_,chain (chain (chain (chain a (single (Eq.trans b (ite_eq_left nb)))) c) test)
+      (chain (chain d (single (Eq.trans e (ite_eq_left hb)))) f)⟩
+
+def layoutAfter (l : Layout) (goal : Nat) : Layout :=
+  if goal ≤ (cap l).toNat then l else
+  (nextPages l goal,total l,base l,cached (nextPages l goal),chunk l)
+
+theorem enterQuote (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail)
+    (bs : Row) (valid : Flight.wtf8Ok bs = true) (input : holds mem (source l mem p).toNat bs)
+    (size : len.toNat = bs.length) (inlineRow : Flight.isTextRow bs = false)
+    (node : p.toNat+8+4 ≤ l.1*65536)
+    (before : (source l mem p).toNat+len.toNat ≤ pos.toNat)
+    (max : l.1 ≤ 65536) (cache : (cap l).toNat ≤ l.1*65536)
+    (fits : pos.toNat + len.toNat*6 + 120 ≤ 2^32) :
+    let goal := pos.toNat + len.toNat*6 + 120
+    let v := layoutAfter l goal
+    (∃ fuel, Steps encoder fuel
+      (atPC (world l mem saved 0) pos i (stringLocals p 4 len t) 137)
+      (activeQuote (world v mem saved 0) pos i p len (source l mem p) t)) ∧
+    goal ≤ v.1*65536 ∧ l.1 ≤ v.1 ∧ v.1 ≤ 65536 :=
+  let goal := pos.toNat + len.toNat*6 + 120
+  let v := layoutAfter l goal
+  by
+    have h := stringReserve rest unused (world l mem saved 0) pos (cap l) 0 i p 4 len t
+      (Or.inl rfl) max cache fits
+    have eq : ensured (world l mem saved 0) 0 (cap l) goal = world v mem saved 0 ∧
+        source v mem p = source l mem p := by
+      cases Decidable.em (goal ≤ (cap l).toNat) with
+      | inl hit =>
+        simp only [v,ensured,layoutAfter,ite_eq_left hit]
+        refine ⟨rfl,True.intro⟩
+      | inr miss =>
+        simp only [v,ensured,layoutAfter,ite_eq_right miss]
+        refine ⟨rfl,rfl⟩
+    have mono : l.1 ≤ v.1 := Nat.le_trans h.2.2.1 (Nat.le_of_eq (congrArg State.pages eq.1))
+    have a := h.1
+    have b := h.2.1
+    have c := h.2.2.2.1
+    have post : ensured (world l mem saved 0) 0 (cap l) (pos.toNat + len.toNat*6 + 120) =
+        world v mem saved 0 := eq.1
+    simp only [post] at a b c
+    have bigger := Nat.mul_le_mul_right 65536 mono
+    have room : pos.toNat + len.toNat*6 + 120 ≤ v.1*65536 := b
+    have head : (source l mem p).toNat+1 ≤ v.1*65536 :=
+      Nat.le_trans (by omega : (source l mem p).toNat+1 ≤ pos.toNat+len.toNat*6+120) room
+    have ⟨_,d⟩ := dispatch v mem saved pos i p len t bs valid
+      (by simp only [eq.2]; refine input) size inlineRow (Nat.le_trans node bigger)
+      (by simp only [eq.2]; refine head) (by omega) (by simp only [eq.2]; omega) c
+    simp only [eq.2] at d
+    refine ⟨⟨_,chain a d⟩,b,mono,c⟩
+
+theorem inlineLaw (a : Row) (id : Nat) (tag : Flight.tagOf a 0 = 4)
+    (skip : Flight.isTextRow (Flight.strOf a 0) = false) :
+    let bs := Flight.strOf a 0
+    Flight.scalar a 0 id = (Flight.quote (if bs.head? == some 36 then 36::bs else bs),id) := by
+  simp only [Flight.scalar,tag,skip]
+  cases (Flight.strOf a 0).head? == some 36 <;> refine rfl
+
+def suspended (s : State) (pos i p len src : Word) (t : Tail) : State :=
+  { s with frames := [frame 295 pos 4 (.i32 i) (.i32 p) (.i32 len) (.i32 src)
+    (.i32 t.2.2.2.2.1) (.i32 t.2.2.2.2.2) (⟨297,0,0⟩ :: arms.drop 6)] }
+
+-- From the fetched root through the actual return to next at PC 295.
+theorem inlineWtf (l : Layout) (mem : Mem) (saved pos i p len : Word) (t : Tail) (a : Row)
+    (tag : Flight.tagOf a 0 = 4) (valid : Flight.wtf8Ok (Flight.strOf a 0) = true)
+    (input : holds mem (source l mem p).toNat (Flight.strOf a 0))
+    (size : len.toNat = (Flight.strOf a 0).length) (inlineRow : Flight.isTextRow (Flight.strOf a 0) = false)
+    (node : p.toNat+8+4 ≤ l.1*65536) (before : (source l mem p).toNat+len.toNat ≤ pos.toNat)
+    (max : l.1 ≤ 65536) (cache : (cap l).toNat ≤ l.1*65536)
+    (table : tables mem) (base : 512 ≤ pos.toNat) (fits : pos.toNat+len.toNat*6+120 ≤ 2^32) :
+    let v := layoutAfter l (pos.toNat+len.toNat*6+120)
+    Quoted (suspended (world v mem saved 0) pos i p len (source l mem p) t)
+      pos (Flight.scalar a 0 0).1 (atPC (world l mem saved 0) pos i (stringLocals p 4 len t) 137) :=
+  let v := layoutAfter l (pos.toNat+len.toNat*6+120)
+  let s := world v mem saved 0
+  let src := source l mem p
+  let u := suspended s pos i p len src t
+  let bs := Flight.strOf a 0
+  by
+    have ⟨⟨_,enter⟩,space,_,bound⟩ := enterQuote l mem saved pos i p len t bs valid input size inlineRow
+      node before max cache fits
+    have active : activeQuote s pos i p len src t =
+        entry u pos src len (dollarWord (bs.head? == some 36)) 0 := by
+      have test : extra len (headWord s.mem src) = dollarWord (bs.head? == some 36) :=
+        dollarTest mem src len bs input size
+      simp only [activeQuote,test]
+      refine rfl
+    have call := quoteWtf u pos src len bs (bs.head? == some 36) (List.cons_ne_nil _ _)
+      table base input size valid before space bound
+    have ⟨fuel,log,out,q,path,span,keep,covers⟩ := call
+    have law := inlineLaw a 0 tag inlineRow
+    have composed := chain enter (active.symm ▸ path : Steps encoder fuel (activeQuote s pos i p len src t)
+      { u with mem := out,stack := [.i32 q] } log)
+    simp only [law]
+    refine ⟨_,log,out,q,composed,span,keep,covers⟩
+
 end Quote
