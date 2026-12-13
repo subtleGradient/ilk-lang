@@ -1423,6 +1423,11 @@ and [AT253 review](../proto/amtflow/AMT-NULL-TWO-LOCK-EXIT-REVIEW.md)
 verify finite gain and periodic exit. [AT254](../proto/amtflow/AMT-NULL-TWO-LOCK-COMPACT.md)
 tests the compact threshold. Test actual localization
 near the new gap rather than equating gain with binding.
+
+[AT255](../proto/amtflow/AMT-NULL-TWO-LOCK-CORE.md)
+tests the periodic profile. Determine whether its
+negative size direction gives a genuine growing
+mode of the slow dynamical equations.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

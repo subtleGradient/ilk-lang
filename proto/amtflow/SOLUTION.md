@@ -1253,6 +1253,9 @@ verify the finite compact gain and fixed periodic
 threshold respectively. [Compact nonlinear test](AMT-NULL-TWO-LOCK-COMPACT.md)
 tests transfer with a globally vanishing seed and
 an expanding, increasingly expensive pump.
+[Near-gap core](AMT-NULL-TWO-LOCK-CORE.md) derives
+a necessary focusing envelope and negative size
+variation for a putative broad periodic family.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
