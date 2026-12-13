@@ -139,6 +139,11 @@ that freedom; test whether globally matched lifts actually fix it.
 strong transverse orthogonality. Check the streamline obstruction and
 shell cost before using the exact rate as a physical channel.
 
+[Periodic matching](../proto/amtflow/AMT-PERIODIC-LIFT.md) constrains
+mean-free starts. [AT8](../proto/amtflow/AMT-RADIATION-LIFT.md) tests
+integrated load during actual outgoing free propagation. Audit the
+far-field estimate and check local integrability of the lift separately.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

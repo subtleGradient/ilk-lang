@@ -140,6 +140,17 @@ The [connection calculation](AMT-RECOIL-PULSE.md) checks whether the
 first torsion reaction changes the answer for a weak transverse packet.
 The stress assigned to the tensor matters as much as its component count.
 
+## The rotation hidden by a wave measurement · 2026-12-13
+
+The [wave stress classification](AMT-PACKET-STRESS.md) separates
+transporting a transverse wave from evolving its scale load. An
+[orthogonal lift](AMT-COMPACT-LIFT.md) makes the difference testable:
+the curl-free part of the rotational rate can matter even though the
+induction equation never sees it. The [radiation test](AMT-RADIATION-LIFT.md)
+asks how much rotational velocity a spreading wave would actually need.
+This tests a strong reading of the source's orthogonality, not the
+necessity of adding a new field.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

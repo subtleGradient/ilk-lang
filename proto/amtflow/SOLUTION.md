@@ -62,6 +62,15 @@ curl-free part of the rotational rate to zero forbids a nonzero
 packet from escaping its initial support. The missing rate needs an
 evolution or a different source interpretation.
 
+[Periodic controls](AMT-PERIODIC-LIFT.md) also exclude a zero-wedge
+start with nonzero mean-free slip under both orthogonality conditions.
+[An outgoing-shell test](AMT-RADIATION-LIFT.md) predicts that even
+allowing the full potential rate, a nonzero compact free wave needs
+integrated rotational load growing at least quadratically in bath
+time under the strong perpendicularity reading. This leading-order
+prediction is under review; it does not equate load with conserved
+energy.
+
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
 ```text
