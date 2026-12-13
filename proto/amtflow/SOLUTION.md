@@ -481,6 +481,10 @@ the negative-norm result. In the separate gapped comparison,
 [a rotating sheet](AMT-ROTATION-SLAB.md) traps a below-gap
 oscillation with finite energy per area. Its total energy in
 three dimensions is infinite.
+[The sheet audit](AMT-ROTATION-SLAB-REVIEW.md) finds that at
+minimal slowing each peak fails the coupled loaded bound.
+[Curving the polarization](AMT-ROTATION-CURVED.md) cannot close
+the sheet at finite energy with circular motion and zero axis reaction.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
