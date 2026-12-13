@@ -37,6 +37,8 @@ For a [periodic field return](../proto/amtflow/AST-WEDGE-RETURN.md) distinguish 
 
 [Massless internal rotors](../proto/amtflow/AST-WEDGE-ROTOR.md) fail the regular tail test. Use the [gapped charged cycle](../proto/amtflow/AST-CHARGE.md) only as a reverse control. Check charge generation versus loss, material parametric response, scalar orbital stability and full coupled stability separately. A moving field on the invariant rest branch does not pass the law gate.
 
+[Mechanical charge generation](../proto/amtflow/AST-CHARGE-DRIVE.md) is a signed onset, not capture. [Uniform sound resonance](../proto/amtflow/AST-CHARGE-SOUND.md) implies [unbounded gain across finite profiles](../proto/amtflow/AST-CHARGE-GAIN.md), not growth forever at fixed profile. For any stability claim require an outgoing full-space test at fixed coefficients and charge of the reference cycle, allowing the perturbation to exchange charge.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
