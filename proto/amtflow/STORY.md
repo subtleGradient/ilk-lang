@@ -295,6 +295,16 @@ Even if we give up the single-pair identification, we need to
 check whether the coupled law can sustain any weak localized
 pattern after release, including one that never exactly repeats.
 
+## The weak radiating comparison has a decay mechanism · 2026-12-13
+
+The [spacetime bound](AMT-DIRECTION-SCATTER.md) goes beyond
+looking for periodic returns. Under uniform weak regularity,
+even moving observers lose the local signal. Stored reference
+distortion alone [does not evade that estimate](AMT-DIRECTION-CREEP-DECAY.md).
+Return to the [gapped rotation comparison](AMT-ROTATION-MASS.md):
+its speed response also changes its oscillator frequency, a
+possible source of confinement absent from a free curl wave.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

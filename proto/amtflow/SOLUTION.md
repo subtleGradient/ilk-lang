@@ -472,6 +472,10 @@ need not vanish by that argument alone.
 estimate with controlled triads. [A scattering argument](AMT-DIRECTION-SCATTER.md)
 also gives uniform decay of the actual gauge field under sufficiently
 weak global regularity bounds. Energy may still escape as radiation.
+[A reference-independent estimate](AMT-DIRECTION-CREEP-DECAY.md)
+removes uniform bounds on the original shape and its gradients
+for this decay result. Strong energy scattering also needs control
+of the high-frequency tail.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
