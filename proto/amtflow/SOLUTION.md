@@ -973,6 +973,11 @@ the patch and the growing preparation cost.
 serious cost: the three-clock pump permits arbitrarily
 negative energy relative to uniform rest at the same
 charges and momenta, even at weak local gradients.
+[Ground review](AMT-NULL-GROUND-REVIEW.md) verifies the
+failure. [Periodic phase coupling](AMT-NULL-PHASE.md)
+tests a different action with a coercive relative work
+and the same leading emission, but no growing tilt mode
+in its sufficient small-coefficient range.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
