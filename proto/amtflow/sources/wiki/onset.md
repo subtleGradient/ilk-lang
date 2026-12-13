@@ -12,4 +12,4 @@ In the next step **two offset fronts** slide past each other in opposite directi
 
 **Check your starting state.** [Master §199](https://zenodo.org/records/20368016/files/Master_Sheet.pdf#page=244) supplies a gamma wave and a nuclear gradient. [Lecture 2](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L217-L235) supplies an existing void. Which ingredients does your question already assume?
 
-Next: [which speed?](observer.md) · [rotation after roll-up](rotation.md) · [what holds the wall open?](wall.md)
+Next: [which speed?](observer.md) · [rotation after roll-up](rotation.md) · [what holds the wall open?](wall.md) · [collider cascades](accelerator.md)

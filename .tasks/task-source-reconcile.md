@@ -2,7 +2,7 @@
 id: task-source-reconcile
 level: low
 status: pending
-blocked_by: ["task-source-translation"]
+blocked_by: ["task-source-translation", "task-source-fronts", "task-source-impact"]
 ---
 
 # Replace inherited orders with source-supported questions

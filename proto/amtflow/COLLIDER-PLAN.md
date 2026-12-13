@@ -1,5 +1,7 @@
 # amtflow: razors, the collider and what we keep
 
+**Historical plan.** The [accelerator handoff](ACCELERATOR.md) supersedes the launch and collision order below. In particular, G5 supplies sliding layers; it cannot establish first slip. A box boost needs independent preparation and frame checks. [Source hold](../../.tasks/task-source-reset.md).
+
 **2026-12-12 starting-state correction (supersedes §1–2 where inconsistent).** For the current collider question every run starts at uniform stable rest under reference pressure with zero tensor strain, zero stress memory and no defects. Excite it with reproducible random disturbances, then let it evolve freely. No supplied cavity even for selecting launches, no prestretch, no implanted vortex. Record rate crossing, actual change of material response, fracture, open volume, attempted closure, circulation and subsequent survival separately. A planted-wall probe cannot serve as a stage of this experiment. See [first random loading test](RANDOM-LOAD.md).
 
 Drafted 2026-12-11, UNRATIFIED; rewritten the same day after the user's corrections. Nothing here has been run. It extends [SHATTER-PLAN.md](SHATTER-PLAN.md): the axioms, axes L1–L11, scorecard, knob rule and holdout rule there stand. Where the two differ on order or on what counts as evidence, this file wins. Estimates are marked.

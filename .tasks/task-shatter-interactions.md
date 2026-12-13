@@ -2,7 +2,7 @@
 id: task-shatter-interactions
 level: low
 status: pending
-blocked_by: ["task-shatter-species", "task-alt-charge-map"]
+blocked_by: ["task-shatter-impact", "task-shatter-species", "task-alt-charge-map"]
 ---
 
 # Test what emergent families do to each other

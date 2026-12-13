@@ -7,6 +7,8 @@ blocked_by: ["task-source-inventory", "task-source-cavitation", "task-source-mas
 
 # Understand Binyamin's theory before resuming any earlier project
 
+**Accelerator priority:** [first slip](task-source-fronts.md) and [impact scales](task-source-impact.md) are in progress alongside the Master reading. Both feed [reconciliation](task-source-reconcile.md). The [simulation milestones](task-shatter-accelerator.md) require scoped release.
+
 **First step for every task, including delegated readings:** follow the
 [repository restatement rule](../AGENTS.md#restate-binyamins-argument-before-building-on-it).
 Use the [question index](../proto/amtflow/sources/wiki/README.md) to find

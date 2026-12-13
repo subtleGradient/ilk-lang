@@ -7,6 +7,8 @@ blocked_by: ["task-source-release", "task-shatter-state", "task-shatter-response
 
 # Positive gate · one closed intact evolution law
 
+Require the [front trace](task-source-fronts.md) and [impact input classification](task-source-impact.md). Resolve every unknown needed in the proposed intact domain before admission. Keep later transitions outside it until independently supported.
+
 **Stopped.** The [source reset](task-source-reset.md) supersedes every
 next step below. The AT series is historical; start any future
 replacement with the source's own sequence, not the last comparison.

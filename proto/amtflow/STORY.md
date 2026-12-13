@@ -1,5 +1,7 @@
 # Why we’re trying to make matter from a continuum
 
+**Accelerator priority · 2026-12-13.** Tom still wants to collide particles the medium made. [Lecture 7](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1051) starts its comparison with a vortex already present. Our [new sequence](ACCELERATOR.md) works back to the first slip, then follows two surviving histories forward to impact. The first useful replay should tell us whether we injected the rotation ourselves.
+
 **Source reset · 2026-12-13.** Tom and Binyamin identified a problem with our order of work: we were recalculating before understanding the theory. Tom stopped the research and singled out *Cavitation Mechanics*. Start with the [course and source map](sources/README.md) and [reading tasks](../../.tasks/task-source-reset.md). The hourly research trigger is paused.
 
 One example explains the change. We started a damping comparison from a static operator before following [Lecture 5’s two-way ratchet](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L571-L576). The author first specifies the object, which direction it moves, where the energy goes and when shedding ends. Recover those premises before interpreting any prior result. Everything below records the earlier project.

@@ -4,6 +4,7 @@ Start with the question you actually have. The pages explain **why to reread** e
 
 | If you need to explain… | Start here | Then check |
 |---|---|---|
+| How a collider cascade differs from forming the first vortex | [Particle accelerators](accelerator.md) | [Compression and onset](onset.md) |
 | How pressure becomes rotation, or when a cavity opens | [Compression and onset](onset.md) | [What can keep a wall open?](wall.md) |
 | Which speed is limited, or which clock measures it | [Speeds and observers](observer.md) | [Pressure in the tensor](tensor.md) |
 | What mass measures, or which volume carries energy | [Strain volume](volume.md) | [What feels a pressure gradient?](attraction.md) |

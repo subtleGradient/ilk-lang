@@ -1,5 +1,7 @@
 # How does one continuum make matter?
 
+**Accelerator question.** [Lecture 1](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L175-L188) describes the opposing velocities of sliding fronts. Our old G5 control prescribed a velocity gradient. Its roll-up could not establish the origin of that gradient. The [accelerator handoff](ACCELERATOR.md) separates this question from the [existing-vortex impact scaling](sources/wiki/accelerator.md). No new simulation result is claimed.
+
 **Source reading only · 2026-12-13.** Start with [Binyamin’s course](sources/README.md), [why we stopped](STORY.md) and the [source gate](../../.tasks/task-source-reset.md). Prior claims await [reconciliation](sources/WORK.md).
 
 In [Lecture 3](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L327-L355), Binyamin distinguishes the hollow coordinate volume from the exterior displaced strain volume. He writes the same rest energy as `P_c V_τ` and `ρ_τ c² V_added`. In [Lecture 5](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L558-L576), he follows an existing wall and the energy it sheds into the wake. Our question about formation from an intact medium has a different starting state.

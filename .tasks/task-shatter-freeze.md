@@ -2,7 +2,7 @@
 id: task-shatter-freeze
 level: low
 status: pending
-blocked_by: ["task-shatter-prereg", "task-shatter-ensemble", "task-shatter-custody", "task-shatter-fields", "task-shatter-noise", "task-shatter-probes", "task-shatter-record", "task-shatter-3d"]
+blocked_by: ["task-shatter-fronts", "task-shatter-prereg", "task-shatter-ensemble", "task-shatter-custody", "task-shatter-fields", "task-shatter-noise", "task-shatter-probes", "task-shatter-record", "task-shatter-3d"]
 ---
 
 # Freeze a new 3D protocol before evidence

@@ -2,10 +2,12 @@
 id: task-shatter
 level: high
 status: pending
-blocked_by: ["task-source-reset", "task-shatter-engine", "task-shatter-replay", "task-shatter-collider", "task-shatter-reverse", "task-shatter-particles", "task-shatter-reality"]
+blocked_by: ["task-source-reset", "task-shatter-accelerator", "task-shatter-engine", "task-shatter-replay", "task-shatter-collider", "task-shatter-reverse", "task-shatter-particles", "task-shatter-reality"]
 ---
 
 # Can one continuum spontaneously make stable matter?
+
+**Accelerator route:** [source traces](task-source-reset.md) → [first circulation](task-shatter-fronts.md) → [discovery](task-shatter-collide-3d.md) → [qualified beams](task-shatter-beams.md) → [controlled encounter](task-shatter-impact.md). See the [handoff](../proto/amtflow/ACCELERATOR.md) for the controls and stopping conditions.
 
 **STOP · 2026-12-13.** Active work is [source reconstruction](task-source-reset.md)
 only. Read the [source map](../proto/amtflow/sources/README.md), especially
