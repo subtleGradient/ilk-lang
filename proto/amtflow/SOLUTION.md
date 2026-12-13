@@ -161,6 +161,11 @@ without requiring either energy normalization or a static slip
 branch. With the full rotational rate set equal to slip, even a
 constant-slope part of the pulse requires two different potential
 curvatures at rest.
+[The equilibrium audit](AMT-OPTICAL-WORK-REVIEW.md) also identifies
+a matched start that overspends the available load. [A nodal annulus](AMT-OPTICAL-NODE.md)
+tests the pure shear branch with arbitrary curl-free rotational
+rate. Even that freedom cannot supply the required scale acceleration
+everywhere on the annulus.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
