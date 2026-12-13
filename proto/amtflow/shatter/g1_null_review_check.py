@@ -16,6 +16,8 @@ def dot(x, y):
 
 
 def response(kind, e, b):
+    if isinstance(kind, F):
+        return e[1]+half*kind*e[1]*e[1]
     if kind == "axion":
         return dot(e, b)
     if kind == "anisotropic":
@@ -28,12 +30,14 @@ def response(kind, e, b):
     raise ValueError(kind)
 
 
-def action(m, s, kind, field, sign, amps, frozen=False):
+def action(m, s, kind, field, sign, amps, frozen=False, root=None):
     # Longitudinal label, transverse potential, longitudinal electric auxiliary.
     u, a, l = amps
     T, X = Jet(0, sign*u), Jet(1, u)
     Z = (X*X+(-1)*T*T)**half
-    phi = half*(Z**F(-4, 3)+2*Z**F(2, 3)+(-3))
+    # P=s^(1/3) I by default; P=diag(s,1,1) when root^3=s.
+    c = F(1) if root is None else root
+    phi = half*(c**-4*Z**F(-4, 3)+2*c**2*Z**F(2, 3)+(-3))
     d = (s*Z+(-1))
     inc = half*d*d+alpha*s*s*Z*Z*phi
     e0, b0 = field
@@ -47,9 +51,9 @@ def action(m, s, kind, field, sign, amps, frozen=False):
     return (-m-1)*s*Z+half+free+inc*(response(kind, e, b)+(-1))
 
 
-def hessian(*args, frozen=False):
+def hessian(*args, frozen=False, root=None):
     def q(x):
-        return action(*args, x, frozen=frozen).ddx
+        return action(*args, x, frozen=frozen, root=root).ddx
     diag = [q(x) for x in axis]
     return [[(q([a+b for a, b in zip(x, y)])-diag[i]-diag[j])/2
              for j, y in enumerate(axis)] for i, x in enumerate(axis)]
@@ -72,6 +76,27 @@ def line(kind, field, sign):
 
 
 class Review(unittest.TestCase):
+    def test_uniaxial_threshold(self):
+        field = ((0, 0, 0), (0, 0, 0))
+        # Direct Taylor jet of D(1+h) by metric trace on diag(1+h,1,1).
+        z = Jet(1, 1)
+        d = z+(-1)
+        energy = half*d*d+half*alpha*z*z*(z**F(2, 3)*(z**(-2)+2)+(-3))
+        self.assertEqual((energy.x, energy.dx, energy.ddx), (0, 0, k0))
+        for m in (half, F(1)):
+            gap = m+1-k0
+            curvature = (1+k0)/gap
+            self.assertTrue(2 < gap*curvature < 2*k0)
+            for root in (1-F(1, 10**6), 1+F(1, 10**6)):
+                for sign in (-1, 1):
+                    args = (m, root**3, curvature, field, sign)
+                    iso = gauss(hessian(*args))
+                    uni = gauss(hessian(*args, root=root))
+                    self.assertGreater(det(iso), 0)
+                    self.assertGreater(uni[0][0], 0)
+                    self.assertGreater(uni[1][1], 0)
+                    self.assertLess(det(uni), 0)
+
     def test_null_span(self):
         # Sum/difference of each pair separates one electric and one magnetic axis.
         for i in range(3):
