@@ -276,11 +276,11 @@ source memory, proves the speculative 16-byte write and preserves the unconsumed
 This part applies to arbitrary bytes. A flagged `0xED` needs scalar inspection, not
 necessarily escaping.
 
-[Quote.quoteAscii](../../ref/wasm/Loop.lean) proves an internal call from function 9
+[Quote.quoteWtf](../../ref/wasm/Loop.lean) proves an internal call from function 9
 entry to its caller with the exact bytes of `Flight.quote` (optionally prepending one
 dollar to the input) and the non-wrapping end pointer. Its domain is:
 
-- Any ASCII byte list of length `len`, present at `src`, with `src + len ≤ dst`,
+- Any `Flight.wtf8Ok` byte list of length `len`, present at `src`, with `src + len ≤ dst`,
   `512 ≤ dst` and the checked tables at `[256,512)`. There is no 1024-byte cutoff
   inside `$quote`. The caller supplies a Boolean dollar flag and a nonempty continuation
   at operand height zero.
@@ -289,8 +289,24 @@ dollar to the input) and the non-wrapping end pointer. Its domain is:
   `stop ≤ dst`, `remaining < 2^31` and room for `6*remaining + 2` at the moving cursor.
   The signed cutover therefore agrees with natural subtraction on every iteration.
 
+[Wtf.lean](../../ref/wasm/Wtf.lean) connects byte progress to the [package laws](../../laws/_flight.ilk.lean).
+`wtf8Ok` requires code points through U+10FFFF, exact re-encoding and no split
+high/low pair. `Quote.lawBytes` uses the first two conditions to prove that the byte
+renderer agrees with `concatMap escapeCp (cps a)`. Only the original list needs
+`wtf8Ok`: `Safe` requires two `80..BF` continuations after each `ED` and survives
+dropping **any** byte count. Thus a clear SIMD prefix can end inside a character
+without decoding a continuation as a new code point. Even at lane 15 an `ED` stops
+the prefix before the lead byte; the scalar path reads the intact triple.
+
 [Scalar.lean](../../ref/wasm/Scalar.lean) checks the table lookup, one-byte copy,
-two-byte escape and six-byte `\u00xx` paths. `Quote.loopRun` inducts on twice the
+two-byte escape and six-byte `\u00xx` paths. The eager lookup at `384 + byte` can
+read through address 639; a nonempty memory has at least one 65536-byte page, and
+the non-ASCII result is discarded. [ED.lean](../../ref/wasm/ED.lean) checks the
+three-byte copy for `ED 80..9F xx` and six-byte `\udxxx` for `ED A0..BF xx`.
+Kernel reduction checks the hex digits for all 2048 surrogate values. The first
+digit overwrites byte four of the initial four-byte store.
+
+`Quote.loopRun` inducts on twice the
 remaining byte count plus one at PC 15 (zero extra at PC 69). A first-lane escape
 reduces the rank even when `ctz` skips nothing. Every input byte contributes at least
 one output byte, so even a speculative store that gets overwritten lies inside the final
@@ -298,12 +314,12 @@ output interval. The theorem supplies finite fuel and a store log, bounds **ever
 store by that interval and preserves every byte outside it. It does not give a closed
 form for total fuel or a unique log formula.
 
-`Quote.inlineAscii` composes the checked reservation, leading-dollar decision and
+`Quote.inlineWtf` composes the checked reservation, leading-dollar decision and
 return to `next` PC 295 against `Flight.scalar` for depth-zero tag 4 and `len < 1024`.
 It assumes the fetched length and bytes at the computed i32 source match the root
 string in the law arena, with the source ending at or before `pos`. It does not derive
-that mapping from the arena upload. The short bound is in bytes; `Quote.asciiUnits`
-proves those are also the UTF-16 units here. The caller needs successful growth
+that mapping from the arena upload. The short bound is in bytes; `Quote.unitsBound`
+proves UTF-16 units never exceed byte length on valid WTF-8. The caller needs successful growth
 and sufficient engine stack.
 
 **Finite evidence against the [draft laws](../../laws/_flight.ilk.lean).** Kernel reduction
@@ -315,16 +331,18 @@ and `ED BF BF` starting in lane 15. Four well-formed examples additionally check
 empty, dollar then quote, the split surrogate, and an object sharing the dollar/quote
 slice between key and value. The object log includes the traversal stack stores.
 
-The [receipt](../../ref/results/wasm-lit.json) includes 54 Node streams at chunks 1 and
+The [receipt](../../ref/results/wasm-lit.json) includes 76 Node streams at chunks 1 and
 `0xffffffff`, probing UTF-16 counts, the 1024/3072-byte shortcuts, lone surrogates,
-1023 NULs and repeated ASCII cycles at 1023/1024 bytes.
+1023 NULs and repeated ASCII cycles at 1023/1024 bytes. Boundary probes split
+¢, €, 😀, U+D7FF, U+D800 and U+DFFF at every internal byte across offset 16.
 Changing the 1024 shortcut to 1025 fails in Node. Lean rejects byte 2048 changing the
 escape prefix and byte 1759 raising the SIMD threshold to 17. The latter still emits
 correct bytes but replaces the block store with scalar stores; both changed observations
 are checked separately. Changing `ctz` to `clz` at byte 1901 skips a last-lane quote;
-the mutant emits the unescaped byte and fails `Quote.lastLane`. The non-ASCII cases
-remain finite examples. General WTF-8 and surrogate handling, text-row classification,
-object traversal and exported string resumption are still open.
+the mutant emits the unescaped byte and fails `Quote.lastLane`. Raising the surrogate
+threshold from `A0` to `A1` at byte 2083 fails `Quote.surrogate`: Lean checks the
+mutant emits raw `ED A0 80` between quotes instead of `\ud800`. General text-row
+classification, object traversal and exported string resumption are still open.
 
 ## Design
 

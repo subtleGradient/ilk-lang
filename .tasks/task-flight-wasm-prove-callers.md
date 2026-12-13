@@ -113,3 +113,20 @@ then composes these against the package laws and checks freshness and rejection 
   with the law's WTF-8 code points across block boundaries, derive heap slices from
   upload and compose text scanning, keys and resumption. Number formatting and text
   row hex are separate from the ASCII control escape digits proved here.
+
+### Valid WTF-8 and vector splits — 2026-12-12
+
+- From `24ca30e`, `11030c1` proves [byte rendering and suffix safety](../proto/flight.ilk/ref/wasm/Wtf.lean)
+  from `Flight.wtf8Ok`. `860ad7a` and `fdf366a` check [both ED paths](../proto/flight.ilk/ref/wasm/ED.lean),
+  including every surrogate digit combination, exact spans and store bounds.
+- `ad42690` generalizes the [loop and caller](../proto/flight.ilk/ref/wasm/Loop.lean) to
+  `Quote.quoteWtf` and `Quote.inlineWtf`. Any byte split is allowed. The internal
+  theorem covers lengths fitting the ordered source and sixfold reservation; the fetched
+  depth-zero root through PC 295 requires fewer than 1024 bytes. See [full bounds](../proto/flight.ilk/impl/wasm/README.md#checked-string-segments-and-examples).
+- [Tosh replay](../proto/flight.ilk/ref/results/wasm-lit.json) on `wasm:ede65051cdc2c112`:
+  265 audited theorems, only `propext` and `Quot.sound`, 76 string streams, eight
+  rejected Lean mutants plus the Node threshold control. Byte 2083 `A0` → `A1` copies
+  U+D800 raw; Lean checks that changed observation. No trusted-base change.
+- Still open: derive heap slices from upload, prove longer text classification and
+  text-row emission, keys and nested traversal, numbers, and exported resumption.
+  No general encoder verdict.
