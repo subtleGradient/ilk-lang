@@ -63,8 +63,11 @@ equations `G:Q=m` for the three entries of a symmetric
 two-by-two matrix Q (the off-diagonal coefficient is `2G¹²`).
 Require independence on an open patch; the sample points
 may be chosen on three transverse sections locally. Equivalently
-one may use G and two independent derivative rows along the
-leaf with the same derivatives of m. This works because Q
+one may use G and two derivative rows along the leaf **if**
+these three rows are independent, with the same derivatives
+of m. [The review](AMT-WEDGE-LOAD-REVIEW.md) shows that
+sample rank need not give derivative rank at a chosen point.
+This works because Q
 is constant in the leaf coordinates. Require the resulting
 Q to satisfy **all** measurements there and to be positive
 semidefinite of rank one. Its local smooth square root

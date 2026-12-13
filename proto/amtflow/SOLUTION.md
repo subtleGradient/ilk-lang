@@ -588,6 +588,12 @@ temporal components of a candidate single-pair area form.
 fix its rotational velocity if the other loads are resolved.
 The full-rank case excludes the extra orthogonal-gradient
 condition used for the radius conversion.
+[Transport review](AMT-WEDGE-TRANSPORT-REVIEW.md) verifies
+the corrected volume factors. [Load review](AMT-WEDGE-LOAD-REVIEW.md)
+distinguishes sampling several events from differentiating
+at one. [Rank-two geometry](AMT-WEDGE-ORTHOGONAL.md) permits
+both orthogonal gradients and a unique rotational velocity
+when the projected area density separates and the speed is known.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
