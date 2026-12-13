@@ -31,6 +31,8 @@ Reject the [regular heat-current onset](../proto/amtflow/AST-COLD-START.md) at a
 
 [Scalar stress matches the tail](../proto/amtflow/AST-SCALAR-TAIL.md), but the pinned potential does not generate its static charge. [Bulk-modulus coupling](../proto/amtflow/AST-SCALAR-BULK.md) generates a field from neutral rest and loses its source upon static readjustment. The [static growing mode](../proto/amtflow/AST-SCALAR-MODE.md) survives label conservation, noncompact tails and [finite shear relaxation](../proto/amtflow/AST-SCALAR-RELAX.md). A successor needs a different support mechanism; check any permanent stiffness against the low-frequency source response.
 
+[Single-field gradient powers](../proto/amtflow/AST-SCALAR-GRADIENT.md) cannot stabilize the tested causal branch. The [two-gradient onset](../proto/amtflow/AST-WEDGE-BIRTH.md) generates spatial area but fails static support. Require the full characteristic domain and the spacetime sign of the area invariant, not just a nonzero spatial wedge.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
