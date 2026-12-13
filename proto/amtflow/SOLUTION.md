@@ -74,6 +74,10 @@ For each unknown ask first whether it exists independently. Then ask its type, s
 
 **How to read an exclusion.** Could a smooth nonlinear response switch on gently enough to work? [The same function gets two opposite tests](SC1-RESPONSE.md#can-an-arbitrarily-flat-interaction-escape). For independent AC-W2 plane modes with positive kinetic energy and the original free wave cone, causal propagation requires the interaction energy correction to be nonpositive along the rate test. A static energy minimum requires it to be nonnegative at the same load. If the correction depends only on that load at fixed material state, it must vanish locally. A shared state could forbid one of the tests. A separate gradient response could change the speed test. A strained medium that orders spontaneously could fail the minimum test; that alone would not establish ordering.
 
+### U2–U3 · Could extra work become strain instead of excess speed?
+
+Relativistic motion constrains the material velocity. Whether a weak signal can outrun light depends on the stress response and inertia **at the state it passes through**. [A local test](AST-ONSET.md) separates the cases. A mechanism that leaves the linearized equations and light cone at rest unchanged cannot repair a wave already too fast there. If a wave starts exactly at light speed, its speed and the physical light speed must change together at first order under both signs of loading. Second-order feedback can still matter if that first test passes.
+
 ### U2 · Which material numbers can coexist?
 
 For one isotropic displacement with common inertia, the [ratio of squared shear and longitudinal front speeds](LAW-INERTIA.md) is `G/(K+4G/3)`. Inertia cancels. CM's instantaneous moduli give `α/(1+4α/3)`, not `α`. Changing the rest mass or adding passive Maxwell relaxation cannot keep both quoted speeds and these moduli. A shear **amplitude** threshold need not be a propagation speed.
@@ -110,11 +114,13 @@ On [strained backgrounds](LAW-SOURCE-LOADED.md), the coefficients must cancel th
 
 For the [state-dependent shift](LAW-SOURCE-SHIFT.md) with the material velocity, homogeneous field-free backgrounds give no new linear source. Nonzero first sensitivity to heat or density at relaxed rest allows superluminal modes on explicit heat spots or compression data, even including the material acceleration. Dependence on shape alone or a vanishing first derivative at rest escapes these tests.
 
-With a nonzero field, [a separate constraint check](LAW-SHIFT-CONSTRAINTS.md) found an extra oscillation in a spatially uniform reduction where the material moves relative to the observer. The tested deformation-energy shift exhibits it under compression; the shape shift exhibits it with anisotropic memory. The reduced energy argument predicts negative energy at weak field. The full spatial equations need an independent check before extending that verdict.
+With a nonzero field, [a tilted reduction](LAW-SHIFT-CONSTRAINTS.md) found an extra oscillation. The [material-frame check](LAW-SHIFT-POLE.md) withdraws the negative-energy interpretation. In the tested electric block the coefficient of time evolution becomes singular at a finite wavenumber and modes grow beyond it. The magnetic example has unbounded wave speeds. The shape-only result requires frozen anisotropic memory; it does not apply to relaxed isotropic states.
 
 ### U7 · Can the same motion come back?
 
 [Conserved helicity need not keep energy together](LAW-HELICITY.md). In both proposed field laws an exact knotted wave conserves its electric and magnetic helicities while its energy leaves every fixed-radius ball, even one following the wave. Scaling the wave keeps those helicities while making the energy arbitrarily small. In general the coupled laws do not even conserve the usual combined optical charge. This is a constructed counterexample to protection by helicity alone.
+
+Even with a field initially present, [G1 excludes localized recurrence](LAW-G1-RETURN.md) under the stated smoothness, positive heating factor and isolation assumptions. Returning velocity and heat force the material to rest. Momentum balance then forces uniform density, leaving a free finite-energy field that disperses. This rules out recurrence, not every transient.
 
 [The source's linear Maxwell law](AMT-LOSS.md) gives positive loss per driven cycle at every positive finite frequency. At fixed strain amplitude and relaxation time, increasing frequency drives the loss per cycle toward zero but leaves finite mean heating power. Neither the storage fraction nor the loss ratio gives a free structure's lifetime. One discriminating test is to hold a fixed shear for different durations, unload, and measure signed residual stress and net work. Linear Maxwell relaxation depends on hold duration; the tested rate-independent yield rule does not.
 

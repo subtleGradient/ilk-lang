@@ -13,11 +13,13 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 ## Active comparison
 
+Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. Compare a uniform boost with genuine loading. Require evidence for any proposed barrier at zero load reserve.
+
 For any proposed source of persistent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence](../proto/amtflow/SC1-RECURRENCE.md) or [nonperiodic limit](../proto/amtflow/SC1-LIMIT.md) argument changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls. Numerical loss of regularity alone does not demonstrate a physical escape.
 
 The [loss audit](../proto/amtflow/AMT-LOSS.md) distinguishes a linear Maxwell constitutive law from an unspecified solid branch. A proposed lossless branch must state its energy, onset, evolution, unloading and return to the relaxing regime; a large Deborah number alone supplies none of these.
 
-[A disconnected lossless core](../proto/amtflow/AMT-LOSS-CORE.md) needs a transition across the lossy interval or a justified bypass. [Helicity alone](../proto/amtflow/LAW-HELICITY.md) allows radiation at fixed charge. Test whether even a nonzero independent field can recur when G1's heat balance forces material rest.
+[A disconnected lossless core](../proto/amtflow/AMT-LOSS-CORE.md) needs a transition across the lossy interval or a justified bypass. [Helicity alone](../proto/amtflow/LAW-HELICITY.md) allows radiation at fixed charge. [G1's recurrence exclusion](../proto/amtflow/LAW-G1-RETURN.md) includes nonzero independent initial fields under its smoothness, positivity and localization assumptions.
 
 Test a constrained common state against an independent field with gradient feedback. Require either to reproduce its uncoupled mechanical limit where claimed. The [analytic acoustic bound](../proto/amtflow/SC1-CONE.md) is a check on that limit only.
 
@@ -25,7 +27,7 @@ The [single-state reading](../proto/amtflow/LAW-COMMON.md) lacks a transverse mo
 
 [G1](../proto/amtflow/LAW-GRADIENT.md) has a local escape but fails at finite electric load. [Zero-field invariance](../proto/amtflow/LAW-G1-REST.md) makes all ratios indistinguishable under purely mechanical driving from field-free rest. Require a justified field probe or a material source with nonzero excitation divergence before attributing new predictions to that sector. Preserve the mechanical limit as a control.
 
-[Source tests C0–C3](../proto/amtflow/LAW-SOURCE.md) found no independent healthy source without new inputs at unloaded rest. [Loaded tests](../proto/amtflow/LAW-SOURCE-LOADED.md) require cancellation of the extra electric mode. [T3 fails support causality](../proto/amtflow/LAW-SOURCE-SUPPORT.md) after correcting the cross-term sign and checking compact original data (`e68ee3f`). [T2's gradient test](../proto/amtflow/LAW-SOURCE-SHIFT.md) leaves shape-only and zero-slope shifts open, but [tilted field backgrounds](../proto/amtflow/LAW-SHIFT-CONSTRAINTS.md) expose an extra mode. Check the material-frame dispersion with Gauss constraints at fixed physical background.
+[Source tests C0–C3](../proto/amtflow/LAW-SOURCE.md) found no independent healthy source without new inputs at unloaded rest. [Loaded tests](../proto/amtflow/LAW-SOURCE-LOADED.md) require cancellation of the extra electric mode. [T3 fails support causality](../proto/amtflow/LAW-SOURCE-SUPPORT.md) after correcting the cross-term sign and checking compact original data (`e68ee3f`). [T2's gradient test](../proto/amtflow/LAW-SOURCE-SHIFT.md) leaves shape-only and zero-slope shifts open, but [tilted field backgrounds](../proto/amtflow/LAW-SHIFT-CONSTRAINTS.md) expose an extra mode. Use the [corrected rest-frame pole](../proto/amtflow/LAW-SHIFT-POLE.md), not the withdrawn energy sign.
 
 [Compact focusing](../proto/amtflow/LAW-G1-FOCUS.md) defeats a pointwise launch bound. The [independently checked null-line exclusion](../proto/amtflow/LAW-NULL-REVIEW.md) rules out unrestricted nonconstant `D f` feedback with free Maxwell at rest. For a restricted law state the admissible preparation and unresolved exit. [Nonlinear field energy](../proto/amtflow/LAW-NONLINEAR.md) changes the unloaded equations. Its [finite-field edge](../proto/amtflow/LAW-FINITE.md) has a double light root at unstrained rest but [fails under compression or shear](../proto/amtflow/LAW-EDGE.md). Test whether coincident longitudinal and field speeds in I-A/B allow any comparable coupling.
 

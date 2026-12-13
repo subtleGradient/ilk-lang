@@ -57,6 +57,10 @@ We first asked whether the material could transmit waves causally. Even a positi
 
 This changes what a large search could teach us. [G1 from a field-free start](LAW-G1-REST.md) follows those same mechanical equations under mechanical driving alone. [Dropping exact recurrence](SC1-LIMIT.md) still excludes fixed-amplitude mechanical peaks when relative energy is finite, density stays away from zero and the specified regularity holds. Prioritize a justified way out of those hypotheses over more seeds for the same intact law. Transient lifetimes, changes in the material law, additional dynamical sectors and transitions outside smooth intact evolution remain distinct questions.
 
+## Does the speed limit itself generate strain? · 2026-12-12
+
+Tom asked whether work that seems to demand faster-than-light motion might instead increase strain in the asymmetric tensor. Treat this as a hypothesis. The existing material models already use relativistic motion; most rejections involved the propagation of small disturbances. We need to derive the work partition, the physical cone and the effect of strain on that cone together. [The onset test](AST-ONSET.md) distinguishes a failure already present at rest from one that induced strain might prevent. Do not redirect energy by hand or infer the physical metric from the numerical grid.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
