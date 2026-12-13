@@ -61,3 +61,11 @@ The [edge implementation](../../shatter/amt_inc_edge.py) evaluates all second de
 nice -n 10 ilk-python proto/amtflow/shatter/amt_inc_edge_check.py
 nice -n 10 ilk-python proto/amtflow/shatter/amt_edge_volume_check.py
 ```
+
+## Wave load
+
+In [PP §2](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L149-L156) slip spends shear reserve through a squared speed. [CM Lecture 1](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L167) gives zero static pressure change for uncompacted EM motion. Around unloaded rest with first-order speeds these agree at first order. The [source comparison](../../sources/TENSOR-WAVE-LOAD.md) separates that statement from exact zero at finite amplitude. The [Lean v6.1 determinant result](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20v6.1.lean#L3212-L3218) supplies unit compliance in its input.
+
+On both hosts [the check](../../shatter/amt_wave_residual_check.py) measured the linear skew contributions to raised divergence, lower cyclic closure and all three edge incompatibilities on 16³, 32³ and 64³. At fixed amplitude, halving the spacing reduced residuals by factors 3.80–3.98 for analytic histories, 3.69–3.94 for stepped ones. At fixed spacing halving the amplitude from 2⁻⁸ down to 2⁻¹⁰ halved every residual exactly. Those normalized inputs test linearity only.
+
+Separately, **if the given frame is comoving**, the [lower entries](../../../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L190-L203) of the manufactured wave require `1−q ≥ |A₀ᵢ|²/α³` (sum over i). Using `1/α=137.036` and amplitudes `1e−7, 5e−8, 2.5e−8` gave peak costs `5.14676e−8, 1.28669e−8, 3.21673e−9` at all three resolutions. The signed margin at q=1 is negative by those amounts. A vanishing first variation does not supply q, rotational speed, or frame motion. Run `nice -n 10 ilk-python proto/amtflow/shatter/amt_wave_residual_check.py` on either remote.

@@ -67,6 +67,19 @@ def residuals(samples, h):
 
 
 def main():
+    # Independent amplitude control, assuming the supplied chart is comoving.
+    # PP 149–156, 190–203: if q=1, the signed margin is minus the
+    # slip charge. This bounds a deficit; it does not set q or the frame.
+    for n in (16, 32, 64):
+        costs = []
+        for amplitude in (1e-7, 5e-8, 2.5e-8):
+            a = amplitude*wave(n, 0.)
+            slip = np.sum(a[:3]**2, axis=0)*137.036**3
+            costs.append(slip.max())
+            np.testing.assert_allclose(slip.mean(), amplitude**2*137.036**3, rtol=2e-15, atol=0)
+        np.testing.assert_array_equal(costs[:-1], 4*np.array(costs[1:]))
+        np.testing.assert_allclose(costs[0], 2e-14*137.036**3, rtol=2e-15, atol=0)
+        print(n, "peak conditional slip cost", costs)
     print("max |residual|: raised div, lower cyclic, edge Inc x/y/z")
     for numerical in (False, True):
         previous = None

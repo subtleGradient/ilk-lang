@@ -1,6 +1,10 @@
 # How does one continuum make matter?
 
-**[Compatibility check](report/cm-front3/STEP.md#compatibility-and-grid-parity).** Neither proposed future passes the full centered weak compatibility test. On a separate 5³ fixture, alternating tensor signs escaped both centered checks at every interior node. The [midpoint check](report/cm-front3/STEP.md#edge-check) detects that pattern without extra state. Next: [the symmetric response to a skew wave](../../.tasks/task-tensor-wave-load.md).
+**[Random starts, eight seeds](report/cm-front3/RANDOM.md).** In a signed six-entry wave control, roughly one third of raw noise’s squared norm was frozen at initialization. Removing stationary modes still gave transient peaks up to 7.13× the spatial mean. A nearby bright spot was a poor match for the original signed patch. [Watch the refined replay](https://tosh.tailb4944b.ts.net/amtflow/amt-random-fine.html).
+
+**[Wave load](report/cm-front3/STEP.md#wave-load).** Linear residuals halve with amplitude, while the conditional comoving slip cost falls fourfold. The [pressure reading](sources/TENSOR-WAVE-LOAD.md) does not determine a complete symmetric update. [Next: bound the cost without assuming a frame](../../.tasks/task-tensor-reserve.md).
+
+**[Compatibility check](report/cm-front3/STEP.md#compatibility-and-grid-parity).** Neither proposed future passes the full centered weak compatibility test. On a separate 5³ fixture, alternating tensor signs escaped both centered checks at every interior node. The [midpoint check](report/cm-front3/STEP.md#edge-check) detects that pattern without extra state.
 
 **[First tensor-only transverse step](report/cm-front3/STEP.md).** We can propagate the six skew entries in a manufactured weak transverse control. The indexed and printed sign readings agree on wave speed but differ on a signed plane. Full stress divergence alone did not select a unique next tensor in the local algebra check. [Test compatibility next](../../.tasks/task-tensor-mixed.md).
 

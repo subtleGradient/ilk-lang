@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random starts · Tensor lab</title>
+<style>
+:root{color-scheme:only dark;--mint:#8cebd1;--muted:#b1c2ca;--line:#ffffff26}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1218;color:#f1f6f7;font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{isolation:isolate;max-width:67rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1{font-size:clamp(1.65rem,4vw,2.35rem);letter-spacing:-.04em;font-weight:600;margin:.2rem 0 1rem;text-wrap:balance}
+p{color:var(--muted);text-wrap:pretty;max-width:58ch;margin:.7rem 0}
+.tag{color:var(--mint);font: .82rem ui-monospace,monospace;letter-spacing:.06em}
+.row{display:flex;gap:.6rem;align-items:center}
+button,input{cursor:pointer;accent-color:var(--mint)}
+button{font:inherit;border:1px solid var(--line);background:transparent;color:inherit;border-radius:.6rem;padding:.5rem .65rem;min-height:46px}
+button:hover,button[aria-pressed=true]{background:#203938;color:var(--mint);border-color:#8cebd188}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#play{border:none;background:var(--mint);color:#0b191c;font-weight:600;width:5rem}
+#play:hover{background:#bff6e7}
+.choices{display:flex;gap:.3rem;margin-bottom:.8rem}
+.choices button{flex:1;padding:.3rem .15rem}
+input{flex:1;min-width:0;height:44px;margin:0}
+canvas{display:block;width:100%}
+#map{image-rendering:pixelated}
+.plot{position:relative}
+#point{position:absolute;width:5%;aspect-ratio:1;border:1px solid white;outline:1px solid #07131c;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.legend{font-size:.9rem;color:var(--muted);margin:.4rem 0}
+#bar{flex:1;height:.45rem}
+.readout{display:flex;justify-content:space-between;color:var(--muted);margin-top:.5rem}
+#time{color:var(--mint)}
+#chart{height:5rem;margin:.35rem 0}
+article{container-type:inline-size}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:.85rem 0;gap:.3rem}
+.stats div{color:var(--muted);font-size:.9rem}
+output{color:white;font-size:1.3rem;display:block}
+.stats div:first-child output{color:var(--mint)}
+@container(max-width:20rem){.stats div{font-size:.8rem}output{font-size:1.1rem}}
+@media(min-width:48rem){
+ .layout{display:grid;grid-template-columns:1.2fr 1fr;gap:2.25rem}
+ body{font-size:.94rem}button{min-height:38px;padding:.35rem .65rem}
+}
+</style>
+<main>
+<div class="tag">TENSOR LAB &nbsp; / &nbsp; 48³ &nbsp; / &nbsp; SEED 41</div>
+<h1>What survives a random start?</h1>
+<div class="layout">
+<section aria-label="Replay">
+<div class="choices" id="cases" role="group" aria-label="Initial samples">
+<button type="button">Raw</button><button type="button">Smooth</button><button type="button">Transverse</button>
+</div>
+<div class="plot"><canvas id="map" aria-label="XY concentration map, increasing x right and y up"></canvas><div id="point"></div></div>
+<div class="row legend">0 <div id="bar"></div><span id="limit"></span></div>
+<div class="row"><button id="play" type="button">Play</button>
+<input type="range" name="frame" id="frame" min="0" aria-label="Replay frame"><button type="button" id="jump">Go to peak</button></div>
+<div class="readout"><span id="time"></span><span id="depth"></span></div>
+</section>
+<article>
+<div class="choices" id="views" role="group" aria-label="Depth">
+<button type="button">Peak slice</button><button type="button">Center</button><button type="button">Max over z</button>
+</div>
+<div class="stats">
+<div>Marked site<output id="site"></output></div>
+<div>Grid peak<output id="peak"></output></div>
+<div>Start overlap<output id="overlap"></output></div>
+</div>
+<canvas id="chart" width="800" height="160" aria-label="Marked site intensity over time with current time cursor"></canvas>
+<p id="caption"></p>
+<p id="explain"></p>
+<p>All three starts use the same random draw. The color shows the sum of six squared skew entries divided by the grid mean at that step. The scale stays fixed.</p>
+<p>Start overlap compares the signed 3D samples with step zero. Max over z shows the brightest cell in each column, which can change depth.</p>
+<p>Periodic box, 120 steps, no further drive. This linear wave test has no rule for forming a cavity or a particle.</p>
+</article>
+</div>
+</main>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id), frame=$('frame'), play=$('play');
+const n=data.size, pixels=atob(data.pixels), count=data.info[0].site.length;
+const map=$('map'), ctx=map.getContext('2d'), chart=$('chart').getContext('2d');
+map.width=map.height=n;
+const image=ctx.createImageData(n,n);
+const stops=[[0,'#081123'],[.6,'#142e55'],[1.25,'#106971'],[2,'#37c7b3'],[3,'#e1ee9a'],[4.5,'#ff9149'],[data.scale,'#fff4ed']];
+const colors=stops.map(([v,c])=>`${c} ${100*v/data.scale}%`);
+$('bar').style.background=`linear-gradient(to right, ${colors.join(',')})`;
+$('limit').textContent=`${data.scale}× mean`;
+const ramp=document.createElement('canvas').getContext('2d');
+const gradient=ramp.createLinearGradient(0,0,256,0);
+for(const [v,c] of stops) gradient.addColorStop(v/data.scale,c);
+ramp.fillStyle=gradient;ramp.fillRect(0,0,256,1);
+const palette=ramp.getImageData(0,0,256,1).data;
+const descriptions=[
+ 'Raw noise fills all six entries independently. Some of that noise cannot propagate under the wave update.',
+ 'Smoothing the initial noise makes broad patches visible. Some stationary components remain.',
+ 'The transverse start removes stationary components from the smooth input once, before step zero.'
+];
+let mode=2, view=0, timer;
+frame.max=count-1;frame.value=0;
+function draw(){
+ const t=+frame.value, item=data.info[mode], [p,x,y,z]=item.peak;
+ const offset=((3*mode+view)*count+t)*n*n;
+ for(let i=0;i<n*n;i++){
+   const j=pixels.charCodeAt(offset+i)*4;
+   image.data.set(palette.subarray(j,j+4),i*4);
+ }
+ ctx.putImageData(image,0,0);
+ const point=$('point');
+ point.hidden=view!==0;
+ point.style.left=`${100*(x+.5)/n}%`;point.style.top=`${100*(n-y-.5)/n}%`;
+ $('time').textContent=`Step ${t*data.stride} / ${(count-1)*data.stride}`;
+ $('depth').textContent=['Fixed z = '+z,'Fixed z = '+n/2,'All depths'][view];
+ $('site').textContent=item.site[t].toFixed(2)+'×';
+ $('peak').textContent=item.maxima[t].toFixed(2)+'×';
+ $('overlap').textContent=item.overlap[t].toFixed(3);
+ $('caption').textContent=`The line follows one fixed site (${x}, ${y}, ${z}), circled in Peak slice. It reached ${item.site[p].toFixed(2)}× the grid mean at step ${p*data.stride}.`;
+ $('explain').textContent=descriptions[mode];
+ chart.clearRect(0,0,800,160);
+ const sx=i=>4+792*i/(count-1),sy=v=>154-148*v/data.scale;
+ chart.beginPath();chart.moveTo(0,sy(1));chart.lineTo(800,sy(1));chart.strokeStyle='#536c78';chart.lineWidth=2;chart.stroke();
+ chart.beginPath();item.site.forEach((v,i)=>chart.lineTo(sx(i),sy(v)));chart.strokeStyle='#8cebd1';chart.lineWidth=4;chart.stroke();
+ chart.beginPath();chart.moveTo(sx(t),0);chart.lineTo(sx(t),160);chart.strokeStyle='#fff';chart.lineWidth=2;chart.stroke();
+ for(const [group,value] of [['cases',mode],['views',view]]){
+   Array.from($(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===value));
+ }
+}
+function pause(){clearInterval(timer);timer=null;play.textContent='Play'}
+play.onclick=()=>{
+ if(timer){pause();return}
+ if(+frame.value===count-1){frame.value=0;draw()}
+ play.textContent='Pause';
+ timer=setInterval(()=>{frame.value=+frame.value+1;draw();if(+frame.value===count-1)pause()},130);
+};
+for(const id of ['cases','views']){
+ Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{if(id==='cases')mode=i;else view=i;draw()});
+}
+$('jump').onclick=()=>{pause();view=0;frame.value=data.info[mode].peak[0];draw()};
+frame.oninput=()=>{pause();draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+draw();
+</script>
+</html>

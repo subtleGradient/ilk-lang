@@ -4,7 +4,7 @@ from time import perf_counter
 
 import numpy as np
 
-from amt_gpu import evolve
+from amt_gpu import evolve, samples
 from amt_transverse import step
 
 
@@ -33,6 +33,12 @@ def main():
         a[channel, 0, -1, 0] = 1
         compare(a, .27, 1)
     a = rng.normal(size=(6, 17, 19, 23))[:, ::-1]
+    snapshots = list(samples(a, .27, .73, 9, stride=4))
+    for got, n in zip(snapshots, (4, 8, 9), strict=True):
+        ref = a
+        for _ in range(n):
+            ref = step(ref, .27, .73)
+        np.testing.assert_array_equal(got, ref, strict=True)
     for h, steps in ((.27, 0), (-.27, 9), (.27, 64)):
         compare(a, h, steps)
     for h, dx, steps in ((1.2, 1., 1), (.1, 0., 1), (.1, 1., -1)):

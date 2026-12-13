@@ -1,6 +1,6 @@
 # From two compression fronts to a particle collision
 
-**State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control. [Next: tensor update constraints](../../.tasks/task-tensor-step.md).
+**State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control. [Random starts on CPU and GPU](report/cm-front3/RANDOM.md) · [Next: pressure constraints without a known frame](../../.tasks/task-tensor-reserve.md).
 
 **[Watch the first 3D replay](report/cm-front3/offset.html)** · [Controls and reproduction](report/cm-front3/README.md). The imposed patch already produces curl near the launch face. Keep the independent single-front runs when attributing any later signal.
 
