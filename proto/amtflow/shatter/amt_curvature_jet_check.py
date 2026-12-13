@@ -84,12 +84,15 @@ def linear():
         assert any(bridge(r).values()) != metric
 
 
-def skew_jet(qs):
+minus, plus, space = (1, -1, 0, 0), (1, 1, 0, 0), (0, 1, 0, 0)
+
+
+def skew_jet(waves):
     def component(indices):
         *derivatives, i, j = indices
         total = 0
-        for q in qs:
-            v = (1, 2, 3)[len(derivatives)] * (q[i]*(j == 2) - q[j]*(i == 2))
+        for q, pol, profile in waves:
+            v = profile[len(derivatives)] * (q[i]*(j == pol) - q[j]*(i == pol))
             for d in derivatives:
                 v *= q[d]
             total += v
@@ -97,15 +100,18 @@ def skew_jet(qs):
     return [{p: component(p) for p in keys} for keys in (pair, triple, quad)]
 
 
-def quadratic(qs, metric, offset=False):
+def quadratic(waves, metric=True, offset=False, verbose=False):
     # S = eta exactly. T2 lowered = -Gamma1 acting on both slots of A1.
-    a, da, dda = skew_jet(qs)
+    a, da, dda = skew_jet(waves)
     if offset:
         a[1, 3], a[3, 1] = 1, -1
     gamma = first(da, metric)
     dg = [first({p: dda[(i,) + p] for p in triple}, metric) for i in D]
     assert not any(inc(dda).values())
-    print("linear R", support(curl(dg)), "bridge", support(bridge(curl(dg))))
+    if metric:
+        assert not any(curl(dg).values())
+    if verbose:
+        print("linear R", support(curl(dg)), "bridge", support(bridge(curl(dg))))
 
     def response(g, field):
         t = {(r, i, j): -sum(g[k, r, i]*field[k, j] + g[k, r, j]*field[i, k]
@@ -121,24 +127,106 @@ def quadratic(qs, metric, offset=False):
                for r, s, i, j in quad},
     }
     total = {p: sum(term[p] for term in terms.values()) for p in quad}
-    print("R2", support(total), "bridge", support(bridge(total)))
-    for name, term in terms.items():
-        print("omit", name, "bridge", support(bridge({p: total[p]-term[p] for p in quad})))
-    return terms
+    if verbose:
+        print("R2", support(total), "bridge", support(bridge(total)))
+        for name, term in terms.items():
+            omitted = bridge({p: total[p]-term[p] for p in quad})
+            print("omit", name, "bridge", support(omitted))
+    return total, terms
+
+
+def rank(rows):
+    pivots = {}
+    for row in rows:
+        v = dict(row)
+        for key, basis in pivots.items():
+            if v[key]:
+                v = {k: x-v[key]*basis[k] for k, x in v.items()}
+        for key, value in v.items():
+            if value:
+                pivots[key] = {k: Q(x, value) for k, x in v.items()}
+                break
+    return len(pivots)
+
+
+def projections(r):
+    b = bridge(r)
+    sym = {(i, j): half*(b[i, j]+b[j, i]) for i, j in pair}
+    mean = sum(sym[i, i] for i in (1, 2, 3))/3
+    stf = {(i, j): sym[i, j] - (mean if i == j else 0) for i, j in pair if i and j}
+    return r, b, sym, stf
+
+
+def basis_check():
+    labels = list(product((2, 3), range(3)))
+    waves = [(q, pol, tuple(int(i == d) for i in range(3)))
+             for q in (minus, plus) for pol, d in labels]
+    singles = [quadratic([w])[0] for w in waves]
+    rows = {}
+    for i, j in combinations(range(len(waves)), 2):
+        total, _ = quadratic([waves[i], waves[j]])
+        mixed = {p: total[p]-singles[i][p]-singles[j][p] for p in quad}
+        if i < 6 <= j:
+            rows[i, j-6] = projections(mixed)
+            if any(mixed.values()):
+                print(labels[i], labels[j-6], *(support(v) for v in rows[i, j-6]))
+        else:
+            assert not any(mixed.values())
+    assert all(not any(r.values()) for r in singles)
+    for name, column in zip(("R", "B", "sym", "STF"), zip(*rows.values())):
+        stats = sum(any(v.values()) for v in column), rank(column)
+        print(name, "nonzero, rank", stats)
+        assert stats == ((8, 4) if name == "R" else (2, 1))
+    for (i, j), (r, b, sym, stf) in rows.items():
+        pol, d = labels[i]
+        other, e = labels[j]
+        dot = int(pol == other and d == e == 1)
+        assert any(r.values()) == bool(dot or (pol != other and d+e == 2))
+        assert b == sym == {(a, c): -2*dot if a == c >= 2 else 0 for a, c in pair}
+        assert stf == {(a, c): Q(dot*((4 if a == 1 else -2) if a == c else 0), 3)
+                       for a, c in stf}
+    assert rank([{j: rows[i, j][1][2, 2] for j in range(6)} for i in range(6)]) == 2
+
+    # Held out of the unit-jet calculation: two unequal vector profiles.
+    f, g = (2, -3, 5, 7, 4, -1), (-2, 6, 3, 1, 2, -5)
+    direct, _ = quadratic([(minus, 2, f[:3]), (minus, 3, f[3:]),
+                           (plus, 2, g[:3]), (plus, 3, g[3:])])
+    assert direct == {p: sum(f[i]*g[j]*row[0][p] for (i, j), row in rows.items())
+                      for p in quad}
+    print("held out B, STF", support(bridge(direct)), support(projections(direct)[3]))
 
 
 if __name__ == "__main__":
     linear()
-    minus, plus, space = (1, -1, 0, 0), (1, 1, 0, 0), (0, 1, 0, 0)
+    basis_check()
     for metric in (True, False):
         detected = set()
         for qs in ((minus,), (space,), (minus, plus)):
             print("metric", metric, "q", qs)
-            terms = quadratic(qs, metric)
+            waves = [(q, 2, (1, 2, 3)) for q in qs]
+            total, terms = quadratic(waves, metric, verbose=True)
+            if qs == (minus,):
+                assert not any(total.values())
+            if qs == (minus, plus):
+                diag = (0, 0, -8, -8) if metric else (-half, Q(7, 2), 0, 4)
+                assert bridge(total) == {(i, j): diag[i] if i == j else 0 for i, j in pair}
+                if metric:
+                    assert {p: v for p, v in total.items() if v} == {
+                        (0, 1, 0, 1): -16, (0, 1, 1, 0): 16,
+                        (1, 0, 0, 1): -16, (1, 0, 1, 0): 16}
+                    for key, value in (("dG*A", -8), ("G*dA", 8), ("GG", -16)):
+                        omitted = bridge({p: total[p]-terms[key][p] for p in quad})
+                        assert omitted == {(i, j): value if i == j >= 2 else 0 for i, j in pair}
+                else:
+                    assert {p: v for p, v in total.items() if v} == {
+                        (0, 2, 0, 2): 4, (0, 2, 2, 0): -4,
+                        (1, 2, 1, 2): 4, (1, 2, 2, 1): -4,
+                        (2, 0, 0, 2): 7, (2, 0, 2, 0): -7,
+                        (2, 1, 1, 2): -1, (2, 1, 2, 1): 1}
             detected.update(k for k, v in terms.items() if any(bridge(v).values()))
         if metric:
             print("additional spatial control with constant dx wedge dz")
-            terms = quadratic((space,), metric, offset=True)
+            _, terms = quadratic([(space, 2, (1, 2, 3))], offset=True, verbose=True)
             detected.update(k for k, v in terms.items() if any(bridge(v).values()))
         print("detectable omissions", sorted(detected))
         assert detected == set(terms)
