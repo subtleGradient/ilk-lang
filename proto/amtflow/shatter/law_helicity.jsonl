@@ -1,0 +1,1 @@
+{"freeze": "9184982", "polynomial_grid": 6561, "flux_signs": 2, "constitutive": 15, "files": {"law_helicity_check.py": "3c536b5845d47325bd5852dd0698761ef9d0a6b2041064d84443f4f0378a64d5", "law_nonlinear.py": "07f80eedcbf407a272d03808de603085a2dc2394a226b1ff92cd2a02346fa39b"}}
