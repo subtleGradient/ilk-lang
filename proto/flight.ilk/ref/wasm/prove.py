@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay $lit, roots, mixed array/object streams, quoting and controls."""
+"""Replay $lit, roots, mixed streams, quoting, number paths and controls."""
 import argparse
 import json
 from pathlib import Path
@@ -68,6 +68,10 @@ def candidate(module, index, symbol):
             text = {"v128.or": ".vOr", "i8x16.bitmask": ".vBitmask",
                     "v128.any_true": ".vAnyTrue", "i8x16.lt_s": ".vRel .ltS", "i8x16.ge_u": ".vRel .geU",
                     "i8x16.eq": ".vRel .eq", "i8x16.lt_u": ".vRel .ltU"}[op]
+        elif op == "f64.const":
+            text = f".f64Const {args[0]}"
+        elif op.startswith("f64.") or op in ("i32.wrap_i64", "i64.trunc_f64_u", "memory.fill"):
+            text = "." + re.sub(r"[._](.)", lambda m: m[1].upper(), op)
         elif op.startswith(("i32.", "i64.")):
             ty, name = op.split(".")
             if name == "const":
@@ -76,14 +80,14 @@ def candidate(module, index, symbol):
                 action = name[:4] if name.startswith("load") else "store"
                 suffix = name[len(action):].replace("_", "")
                 text = f".{action} .{ty}{'_' if suffix else ''}{suffix} {args[1]}"
-            elif name == "extend_i32_u":
-                text = ".i64ExtendI32 false"
+            elif name in ("extend_i32_u", "extend_i32_s"):
+                text = ".i64ExtendI32 " + ("true" if name.endswith("_s") else "false")
             elif name == "eqz":
-                text = ".iEqz .w32"
+                text = f".iEqz .w{ty[1:]}"
             elif name in ("ctz", "clz", "popcnt"):
                 text = f".iUn .w32 .{name}"
             else:
-                group = "iRel" if name in ("eq", "ne", "lt_u", "gt_u", "ge_u", "ge_s") else "iBin"
+                group = "iRel" if name in ("eq", "ne", "lt_u", "gt_u", "ge_u", "ge_s", "lt_s", "gt_s", "le_s", "le_u") else "iBin"
                 text = f".{group} .w{ty[1:]} .{name.replace('_u', 'U').replace('_s', 'S')}"
         else:
             name = {"return": "ret", "br_if": "brIf", "memory.copy": "memoryCopy"}.get(op, op)
@@ -832,12 +836,100 @@ def wrong_count(original):
                     "chunk": 7, "node": runs, "rejected": "Flat.subtractAt"}
 
 
+def number_bodies(module):
+    result = ("i32",)
+    return {"utoa": function(module, 10, ("i64", "i32"), result, ("i32",) * 3 + ("i64",)),
+            "umulh": function(module, 11, ("i64",) * 2, ("i64",), ("i64",) * 6),
+            "rop": function(module, 12, ("i64",) * 3, ("i64",), ("i64",)),
+            "num": function(module, 13, ("i32", "i64"), result,
+                            ("i64",) * 2 + ("i32",) * 4 + ("i64",) * 9 + ("i32",) * 5 + ("f64",))}
+
+
+def num_source(module):
+    bodies = {"lit": leaf(module), "ensure": callers(module)["ensure"], **number_bodies(module)}
+    src = "import IlkLean.Wasm\nimport IlkLean.Linux\n" + (PKG / "laws/_flight.ilk.lean").read_text()
+    for name, (_, body) in bodies.items():
+        chunks = [str(list(body[i:i+64])) for i in range(0, len(body), 64)]
+        src += f"\ndef {name}Bytes : IlkLean.Wasm.Bytes := " + " ++ ".join(chunks) + "\n"
+    src += f"def litTable : IlkLean.Linux.Bytes := {list(literals(module))}\n"
+    src += f"def pairsTable : IlkLean.Linux.Bytes := {list(literals(module, 0, 200))}\n"
+    # Keep the kernel term shallow: 32 little-endian 128-bit entries per row.
+    table = literals(module, 1024, 1024 + 617 * 16)
+    words = [int.from_bytes(table[i:i+16], "little") for i in range(0, len(table), 16)]
+    rows = [words[i:i+32] for i in range(0, len(words), 32)]
+    src += f"def powersTable : List (List Nat) := {rows}\n"
+    src += (HERE / "Lit.lean").read_text()
+    src += (HERE / "Next.lean").read_text().split("def checked :=")[0] + "end Next\n"
+    src += candidate(module, 13, "numBody")
+    return src + (HERE / "Number.lean").read_text()
+
+
+def number_control(original):
+    source = LISTING.with_name("encode.wat").read_text()
+    old = "(i32.and (f64.lt (local.get $x)"
+    if source.count(old) != 1:
+        raise ValueError("expected one integer fast-path gate")
+    mutant = wat(source.replace(old, old.replace("i32.and", "i32.or")))
+    off, = (i for i, (a, b) in enumerate(zip(original, mutant, strict=True)) if a != b)
+    start, body = number_bodies(original)["num"]
+    if not start <= off < start + len(body) or (original[off], mutant[off]) != (0x71, 0x72):
+        raise ValueError("expected i32.and -> i32.or")
+    probe = r"""
+      const m = new WebAssembly.Module(require('fs').readFileSync(0));
+      const {prepare, number, memory, out} = new WebAssembly.Instance(m).exports;
+      prepare(32);
+      const bits = new DataView(new ArrayBuffer(8));
+      console.log(JSON.stringify([-0, NaN, Infinity, -Infinity, 10, 1.5, -1.5, 0.1].map(x => {
+        bits.setFloat64(0,x);
+        const n = number(bits.getBigInt64(0));
+        return Buffer.from(memory.buffer,out(),n).toString();
+      })));
+    """
+    runs = [json.loads(subprocess.check_output(["node", "-e", probe], input=m)) for m in (original, mutant)]
+    same = ['"$-0"', '"$NaN"', '"$Infinity"', '"$-Infinity"', '10']
+    if runs != [same + ['1.5', '-1.5', '0.1'], same + ['1', '-1', '0']]:
+        raise ValueError(f"unexpected integer gate traces: {runs}")
+    return mutant, {"sha256": labels.sha(mutant), "offset": off, "edit": "integer gate and -> or",
+                    "node": runs, "rejected": "Decimal.testGate"}
+
+
+def replay_numbers(module, subset):
+    mutant, control = number_control(module)
+    for data in (module, mutant):
+        src = num_source(data)
+        if data == mutant:
+            src = src[:src.index("theorem conversion ")] + "end Decimal\n"
+        names = ["Decimal." + name for name in re.findall(r"^theorem (\w+)", src.split("namespace Decimal\n")[1], re.M)]
+        findings = subset_gate.check_source(src, "pkg", subset)
+        if findings:
+            raise ValueError(str(findings))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "NumberCheck.lean"
+            path.write_text(src + "\n" + subset_gate.audit_text(names))
+            p = subprocess.run(["lake", "env", "lean", str(path)], cwd=LEAN,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if data == module:
+            if p.returncode or "warning:" in p.stdout:
+                raise RuntimeError(p.stdout[:5000])
+            findings = subset_gate.audit_axioms(p.stdout, names, subset)
+            if findings:
+                raise RuntimeError(str(findings))
+            audit = [line for line in p.stdout.splitlines() if line.startswith("'Decimal.")]
+            print(p.stdout.strip())
+        else:
+            line = src[:src.index(":= rfl", src.index("theorem testGate "))].count("\n") + 1
+            if p.returncode != 1 or not re.search(
+                    rf"NumberCheck\.lean:{line}:\d+: error: Type mismatch\s+rfl\b", p.stdout):
+                raise RuntimeError("expected Decimal.testGate rejection: " + p.stdout[:1500])
+    return audit, control
+
+
 def inputs(module):
     files = [Path(__file__).resolve(), HERE / "Lit.lean", HERE / "Next.lean", HERE / "Resume.lean",
              HERE / "Flat.lean", HERE / "Array.lean", HERE / "Quote.lean", HERE / "Scan.lean",
              HERE / "Window.lean", HERE / "Scalar.lean", HERE / "Wtf.lean", HERE / "ED.lean", HERE / "Loop.lean",
              HERE / "Text.lean", HERE / "Classify.lean", HERE / "Row.lean", HERE / "Hex.lean", HERE / "Emit.lean",
-             HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean",
+             HERE / "Root.lean", HERE / "Mixed.lean", HERE / "Nested.lean", HERE / "Number.lean",
              PKG / "laws/_flight.ilk.lean",
              ILK / "labels.py", *(ILK / "mc" / f for f in ("mclist.py", "wasmgate.py", "wasm.py", "wasm.toml"))]
     return {**labels.shared_inputs(), "module": labels.sha(module),
@@ -874,6 +966,7 @@ def main():
     if findings:
         raise ValueError(str(findings))
     subprocess.run(["lake", "build", "IlkLean.Wasm", "IlkLean.Linux"], cwd=LEAN, check=True)
+    number_audit, number_mutant = replay_numbers(module, subset)
     proof = (HERE / "Lit.lean").read_text()
     laws = (PKG / "laws/_flight.ilk.lean").read_text()
     names = ["Lit.witness", "Lit.copyStep", "Lit.run", "Lit.emit", "Lit.table",
@@ -1005,11 +1098,15 @@ def main():
                            "text row against textRowsGo and pass-one PC 253-348 reference against scalar "
                            "(from PC 137 at depth zero), assuming matching slices, nonwrapping ID and capacity; "
                            "finite exported string/key/text-array stream witnesses; "
-                         "no general encoder proof"),
+                         "internal num special paths through return, finite sign and integer gate, exact integers "
+                         "below 2^53 through call 10 at PC 82 and independent draft numberText = signed dec, "
+                         "Schubfach unpack to PC 115, finite integer and Schubfach output witnesses only; "
+                         "no number stream composition or general encoder proof"),
                "callers": {name: {"offset": start, "bytes": len(code), "sha256": labels.sha(code)}
-                           for name, (start, code) in callers(module).items()},
+                           for name, (start, code) in {**callers(module), **number_bodies(module)}.items()},
                "offset": offset, "body": body.hex(),
-                "audit": audit,
+                "audit": audit + number_audit,
+                "number_mutant": number_mutant,
                 "quote_mutants": quote_mutants,
                 "string_node_cases": strings,
                "text_array_cases": text_arrays,
@@ -1029,7 +1126,7 @@ def main():
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     print(wasmgate.identity(module), key["module"], offset, body.hex())
     print(receipt["scope"])
-    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
+    print("Rejected leaf, address, saved-cursor, array-counter, nested pop, key dollar, integer gate, growth rounding, ID reset, third ID, escape, SIMD threshold, ctz, surrogate, hex width and text threshold mutants.")
 
 
 if __name__ == "__main__":

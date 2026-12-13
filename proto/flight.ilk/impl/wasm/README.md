@@ -424,7 +424,56 @@ agree. The [receipt](../../ref/results/wasm-lit.json) records piece lengths
 at chunks 0, 9, 1031 and `0xffffffff` and abbreviates the long key after
 full byte comparison. Lean must reject the constant at `Quote.keyFlag`.
 
-Number formatting and a general encoder verdict remain open.
+Number nodes are outside this stream theorem. The internal formatter
+has [separate checked paths](#checked-number-paths).
+
+## Checked number paths
+
+[Number.lean](../../ref/wasm/Number.lean) checks internal `$num` (13).
+`Decimal.binding` identifies its instruction list with the Lean decoder's
+result. The [driver](../../ref/wasm/prove.py) extracts `$lit`, `$utoa`,
+`$umulh`, `$rop` and `$num` and the active literal, pair and power tables
+from the checked module. Other functions are stubs. These results concern
+the helper, not the exported test wrapper or tag 3 in `next`.
+
+- **Special values.** `nanRun` covers both signs and every nonzero
+  payload, without executing a floating-point operation. `nanText` uses
+  the six bytes at 313 to establish [draft `numberText`](../../laws/_flight.ilk.lean).
+  `minusInfinity`, `plusInfinity` and `minusZero` return the exact
+  `Lit.finish` state and log for `(330,12)`, `(319,11)` and `(342,5)`.
+  `plusZero` writes one ASCII `0` directly. These invocation results
+  require readable sources and writable destinations, with i32 pointer
+  arithmetic; a host interpreting the result as an end address must also
+  exclude wraparound.
+- **Exact integers.** `Exact b x` means biased exponent `1023..1075`
+  and mantissa `x * 2^(1075 - biased exponent)`. This covers either
+  sign and nonzero magnitudes below `2^53`. `exactEntry` starts with
+  `$num`'s frame above the continuation, no saved operands and room for
+  one byte. It follows the sign store, reinterpretation, float comparison,
+  truncation, equality, unsigned conversion and call at PC 82. After
+  31 steps (39 negative), `$utoa` has arguments `x,11808`; only the
+  optional minus has been written.
+- **Independent law.** `integerRound` shows that at nonnegative decimal
+  powers only the exact integer can round to this input. `search` follows
+  the draft's candidate search until an exact match, at latest at power
+  zero. `stripped` preserves the value when removing zeros; `rendered`
+  restores them in ordinary notation. Thus `integerLaw` gives signed
+  `Flight.dec x` directly from `Flight.numberText`. `div100` checks the
+  reciprocal arithmetic for every unsigned i32. The general `$utoa`
+  scratch writes, return and copy still need composition with this law.
+- **Schubfach.** `fallback` follows a failed gate to PC 92. `unpack`
+  reaches PC 115 with `Flight.mantOf` and `Flight.exp2Of`, including
+  subnormals. Products, rounding intervals, candidate selection and final
+  layout are not generally proved. Full kernel executions compare the
+  returned pointer, bytes and store confinement to scratch/output at
+  destination 65536 in two pages. They cover the specials, `1`, `-10`,
+  `99999999`, `100000000`, `2^53-1`, `0.1`, `2^53`, the smallest positive
+  subnormal and the largest finite positive value.
+
+**Control.** Changing byte 2804 from `i32.and` to `i32.or` admits fractions
+to the integer path. Node's `number` export turns `1.5`, `-1.5` and `0.1`
+into `1`, `-1` and `0`. The [receipt](../../ref/results/wasm-lit.json)
+requires a type mismatch at `Decimal.testGate` on the mutated bytes.
 
 ## Checked exported string roots
 
@@ -702,10 +751,10 @@ Values per second are in the JSON file (`values_per_s`). Values are the JavaScri
 ## Numbers: Schubfach, as on AArch64
 
 The AArch64 lane chose R. Giulietti's Schubfach, the JDK's `DoubleToDecimal`, with one change for ECMA-262: the shortening step is tried from two
-digits, not three (`ref/schubfach.py` on lane/flight-a64). It is correct by construction: one 126-bit constant per decimal exponent, three products
+digits, not three (`ref/schubfach.py` on lane/flight-a64). The algorithm uses one 126-bit constant per decimal exponent, three products
 rounded to odd, no search and no fallback. It uses fixed-size integer arithmetic only, and that is what a proof of `ShortestRule` can follow.
 **The same choice is right here**, and this module does what that lane does: the same constants, the same steps, a tables generator written
-again from the paper, not copied. One algorithm, so one future proof serves both targets. What WebAssembly changes:
+again from the paper, not copied. A mathematical proof could be shared; each target needs its own machine-code link. What WebAssembly changes:
 
 - **No 64 × 64 → 128-bit multiply.** `i64.mul_wide_u` belongs to the wide-arithmetic proposal, not to the standard yet. `umulh` is four 32 × 32 products,
   and each number needs seven of them: two per rounded product, plus one to divide by ten. Even so, the module formats numbers about as fast as V8's own
