@@ -1,6 +1,6 @@
 # Can saturating G1's response make it causal for unrestricted fields?
 
-**OURS · conditional no-go, submitted for independent challenge.** A
+**OURS · conditional no-go, [independently challenged](LAW-NULL-REVIEW.md).** A
 bounded nonlinear replacement for G1's electric softening cannot by
 itself give a causal neighbourhood of every field on relaxed material.
 The obstruction is to unrestricted fields, not to a local effective law.
