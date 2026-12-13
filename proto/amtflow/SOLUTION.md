@@ -503,6 +503,10 @@ without a frequency cutoff.
 all periodic finite-energy transverse cycles on cold stationary
 material with the stated spatial regularity. Harmonics above
 the gap cannot localize, leaving only finitely many to test.
+[A whole-state return](AMT-ROTATION-RETURN.md) forces the
+material to rest. Nonzero translation then fails even with a
+longitudinal mode. At zero translation the longitudinal spectrum
+still needs its own test.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

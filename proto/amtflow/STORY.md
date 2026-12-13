@@ -305,6 +305,18 @@ Return to the [gapped rotation comparison](AMT-ROTATION-MASS.md):
 its speed response also changes its oscillator frequency, a
 possible source of confinement absent from a free curl wave.
 
+## Trapping in one direction does not close the other two · 2026-12-13
+
+The [rotating sheet](AMT-ROTATION-SLAB.md) is an exact example
+of a frequency gap trapping a real oscillation. It passes a
+[one-dimensional stability test](AMT-ROTATION-SLAB-STABILITY.md)
+but costs infinite total energy. A [periodic spectral test](AMT-ROTATION-SPECTRUM.md)
+rules out its smooth localized transverse counterpart under the
+stated bounds. For a [translated whole-state return](AMT-ROTATION-RETURN.md)
+the mean work constraint is still stronger. The longitudinal
+degree of freedom bought by the massive law deserves a separate
+test rather than treating it as a free extra polarization.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
