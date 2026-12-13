@@ -32,7 +32,8 @@ in the interior.
 
 There λ and dβ are nonzero. Choose a regular value y of β
 on the interior slab attained in this neighbourhood, also
-regular for β on the initial slice, by Sard. On this level
+regular for β on both endpoint slices, by Sard as in the
+[independent review](AMT-WEDGE-MASS-BIRTH-REVIEW.md). On this level
 λ vanishes at time zero by `λ dₓβ=0`; at interior times it
 vanishes outside the spatial support cylinder because dβ is
 nonzero. For any `K>0` maximize
