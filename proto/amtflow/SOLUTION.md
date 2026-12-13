@@ -782,6 +782,11 @@ tests identify how singular fronts would have to behave.
 [Support tangency](AMT-CONE-TANGENCY.md) requires
 material velocities approaching a lightlike tangent
 at exposed edges, even without a pressure bound.
+[Determinant review](AMT-CONE-DETERMINANT-REVIEW.md)
+and [tangency review](AMT-CONE-TANGENCY-REVIEW.md)
+verify the full cold domain and edge direction.
+[Tube width](AMT-CONE-WIDTH.md) bounds the time
+the entire support can fit inside a moving ball.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

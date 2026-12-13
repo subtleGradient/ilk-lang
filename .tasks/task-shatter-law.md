@@ -1527,6 +1527,13 @@ all interior support normals and local boost necessity.
 tests limiting null tangency. Turn the local sign
 into finite-slab restrictions on compact supports,
 including absolute size and moving tubes.
+
+[AT273 review](../proto/amtflow/AMT-CONE-DETERMINANT-REVIEW.md)
+and [AT274 review](../proto/amtflow/AMT-CONE-TANGENCY-REVIEW.md)
+verify the full cold cone and edge sign.
+[AT275](../proto/amtflow/AMT-CONE-WIDTH.md) tests
+width. Quantify energy leakage past the deadline
+without assuming a compact exterior.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)
