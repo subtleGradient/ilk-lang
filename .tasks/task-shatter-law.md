@@ -1573,6 +1573,11 @@ confirms superlight sound. [AT282](../proto/amtflow/AMT-INVERSE-STRESS.md)
 tests the inverse stress. Determine whether compact
 flat releases can stay in the scalar PP sector
 even briefly.
+
+[AT282 review](../proto/amtflow/AMT-INVERSE-STRESS-REVIEW.md)
+verifies the inverse-stress control. [AT283](../proto/amtflow/AMT-INVERSE-EDGE.md)
+tests the scalar edge. Drop the scalar assumption
+and test creation of canonical vorticity at vacuum.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

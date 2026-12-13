@@ -819,6 +819,9 @@ confirms both the symbol and a finite traveling
 control. [Inverse stress](AMT-INVERSE-STRESS.md)
 derives a speed-matched comparison but bounds
 the lifetime of its scalar causal-gradient branch.
+[Inverse review](AMT-INVERSE-STRESS-REVIEW.md)
+verifies the finite bound. [Outer edge](AMT-INVERSE-EDGE.md)
+tests immediate scalar departure for compact rates.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
