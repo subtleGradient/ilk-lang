@@ -31,6 +31,8 @@ This is a [proved upper bound](AMT-CONE-WIDTH.md), [independently checked](AMT-C
 
 An initially undisturbed ball stays undisturbed inside its [inward light cone](AMT-CONE-DETERMINANT-REVIEW.md) under the two cold launch conditions. In our [local planar example](AMT-CONE-SOLENOIDAL-REVIEW.md) the edge of nonzero disturbance moves at c. There `α_s²→1`, **not zero**. Its independent, uncharged frame axis approaches c, so it fails any interpretation bounding that drift by the material shear limit. It is not a cavitation wall or an admissible material launch.
 
+**How much shear would a linked pattern need?** For a [constructed round Hopf texture](AMT-DIRECTOR-CAP.md) of scale L, assigning its curvature directly to a global material velocity forces peak speed at least `(3√3/4)|Γ|/(2πL)`, where Γ is the circulation around the central fibre. A smooth velocity attains this bound. The tightest loop is at radius `L/√3`, not L. This result awaits review. It tests a proposed phase-to-material identification, not spontaneous formation or a universal particle radius.
+
 Now send a small compression **through already loaded material**. Along the rotation axis the same flat balances with projected solenoidal slip give speed `c/q` if the longitudinal mode is allowed. The proposed metric gives light speed `cq`. At `q=0.8` that means **1.25c for sound versus 0.8c for light** in the same frame. An [exact traveling wave](AMT-CONE-LOADED-SOUND.md) and [independent derivation](AMT-CONE-LOADED-SOUND-REVIEW.md) confirm the conflict. A repair must change the balance or explain the missing longitudinal response. This finding does not cover every connection-dependent AMT law.
 
 ### What has worked, and what it cost
