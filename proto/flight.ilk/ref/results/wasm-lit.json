@@ -26,7 +26,7 @@
     "proto/flight.ilk/ref/wasm/Row.lean": "bc3bedcaa48bceb51f768afa64a7fe22e351130741033a3831ddba04a5226035",
     "proto/flight.ilk/ref/wasm/Hex.lean": "6fcb65a6889b050e50f073d2e8710cd63560165c03bb1e25584cae478843b62c",
     "proto/flight.ilk/ref/wasm/Emit.lean": "976917516b8635dc1caf0d2ff037fabb91f879755efad2305a8966fa752a047c",
-    "proto/flight.ilk/ref/wasm/Root.lean": "77131c758697b72d31e13242fd7baf56aae657b872d87f38713ad14a666346a3",
+    "proto/flight.ilk/ref/wasm/Root.lean": "b6f8fa47a629d9ceaf302efe743c87992d96375835139cab4d1438a5fe13928a",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -407,7 +407,15 @@
     "'Quote.rootLaw' depends on axioms: [propext]",
     "'Quote.rootEnd' depends on axioms: [propext, Quot.sound]",
     "'Quote.valueEnd' depends on axioms: [propext, Quot.sound]",
-    "'Quote.modelValue' depends on axioms: [propext, Quot.sound]"
+    "'Quote.modelValue' depends on axioms: [propext, Quot.sound]",
+    "'Quote.preserveUpload' depends on axioms: [propext, Quot.sound]",
+    "'Quote.toModel' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scanCut' depends on axioms: [propext, Quot.sound]",
+    "'Quote.scanLoad' depends on axioms: [propext, Quot.sound]",
+    "'Quote.rootNext' depends on axioms: [propext, Quot.sound]",
+    "'Quote.rootReady' depends on axioms: [propext, Quot.sound]",
+    "'Quote.startRoot' depends on axioms: [propext, Quot.sound]",
+    "'Quote.stringStream' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {

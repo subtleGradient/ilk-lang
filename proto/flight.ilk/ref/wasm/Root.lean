@@ -234,4 +234,342 @@ theorem modelValue (l : Layout) (mem : Mem) (saved pos : Word) (t : Tail) (a pre
       simp only [Pending,Streams,same] at tail
       refine precede path (precede exit tail)
 
+def scanRoot (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (pc : Nat)
+    (st : List Val := []) :=
+  atPC (textWorld l mem saved 0 id 0) pos 1 t pc Resume.scanLabels st
+
+def modelBytes (a : Row) := ([48,58] ++ (Flight.scalar a 0 0).1) ++ [10]
+
+theorem preserveUpload (a : Row) (mem out : Mem) (p n : Nat) (upload : holds mem 65536 a)
+    (gap : 65536+a.length ≤ p) (keep : FrameOK mem out p n) : holds out 65536 a := by
+  refine fun j h => ?_
+  simp only [keep (65536+j) (Or.inl (by omega))]
+  refine upload j h
+
+-- PC 94 reserves the model prefix. The text-row reservation leaves
+-- enough cached room even if the first piece was not returned.
+theorem toModel (l : Layout) (mem : Mem) (saved id pos : Word) (t : Tail) (a pre : Row)
+    (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
+    (acc : Acc l mem pos pre) (hit : pos.toNat+18 ≤ (cap l).toNat)
+    (fit : pos.toNat+Flight.fieldA a 0*6+122 ≤ 2^32) :
+    Pending encoder l (scanRoot l mem saved id pos t 9) (pre ++ modelBytes a) :=
+  let s := textWorld l mem saved 0 id 0
+  let fr : Frame := ⟨5,97,.i32 pos :: .i32 1 :: locals t,[⟨111,0,0⟩],0,1⟩
+  let M := Resume.code rest unused
+  let out := writeBytes mem pos.toNat 2 14896
+  by
+    have ⟨dom,n,reset,gap,_⟩ := ready
+    have max := dom.2.1
+    have valid := dom.2.2.2.2.1
+    have a1 : Steps M 3 (scanRoot l mem saved id pos t 9)
+        (scanRoot l mem saved id pos t 12 [.i32 (boolI32 (decide ((1 : Word).toNat ≥ (total l).toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [n] at a1
+    have a2 : Steps M 15 (scanRoot l mem saved id pos t 12 [.i32 1])
+        (ensuring (env s (cap l) 0) fr pos 2 11 0
+          [.i32 (boolI32 (irel .leU (wanted pos 2) ((cap l).setWidth 64)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have h : pos.toNat+(2 : Wide).toNat+16 ≤ (cap l).toNat := hit
+    have plan := (ensurePlan rest unused s fr pos (cap l) 0 2 max valid
+      (Nat.le_trans h (Nat.le_of_lt (cap l).isLt))).1
+    simp only [ensureCost,ensured,ite_eq_left h] at plan
+    have a3 : Steps M 2 { env s (cap l) 0 with frames := [fr] }
+        (atPC s pos 1 t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have store : step M (atPC s pos 1 t 99 [⟨111,0,0⟩] [.i32 14896,.i32 pos]) =
+        if inBounds s pos.toNat 2 then Outcome.next
+          (atPC { s with mem := out } pos 1 t 100 [⟨111,0,0⟩]) [⟨pos.toNat,2⟩]
+        else .trap "out of bounds store" := rfl
+    have safe : inBounds s pos.toNat 2 = true := decide_eq_true (by omega : pos.toNat+2 ≤ l.1*65536)
+    have switch : Steps M 17 (atPC { s with mem := out } pos 1 t 100 [⟨111,0,0⟩])
+        (again l out saved 0 (pos+2) 0 t) := by
+      simp only [again,world,reset]
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have path := chain (chain (chain a1 a2) plan) (chain a3 (chain (single (Eq.trans store (ite_eq_left safe))) switch))
+    have prefixPiece := pairPiece mem pos.toNat 14896 48 58 rfl rfl
+    have low := acc.1
+    have old := transfer acc (new := out)
+      (by refine fun x _ lt => ?_; refine prefixPiece.2.1 x (Or.inl lt))
+    have two : (2 : Word).toNat = 2 := rfl
+    have add : (pos+2).toNat = pos.toNat+2 := by simp only [BitVec.toNat_add,two]; omega
+    have buffered : Acc l out (pos+2) (pre ++ [48,58]) := by
+      simp only [Flat.Acc,add]
+      refine joinSpan old prefixPiece.1
+    have tail := modelValue l out saved (pos+2) t a _ ok ready
+      (preserveUpload a mem out _ _ upload (by omega : 65536+a.length ≤ pos.toNat) prefixPiece.2.1)
+      (keepDigits prefixPiece (by omega) tab) buffered (by omega)
+    simp only [modelBytes,List.append_assoc,encoder,Resume.binding] at tail ⊢
+    refine precede path tail
+
+theorem scanCut (l : Layout) (mem : Mem) (id pos : Word) (t : Tail) (a pre : Row)
+    (ok : Root a) (ready : readyRoot l a) (upload : holds mem 65536 a) (tab : tables mem)
+    (acc : Acc l mem pos pre) (hit : pos.toNat+18 ≤ (cap l).toNat)
+    (fit : pos.toNat+Flight.fieldA a 0*6+122 ≤ 2^32) :
+    Pending encoder l (scanRoot l mem 0 id pos t 80) (pre ++ modelBytes a) :=
+  let M := Resume.code rest unused
+  let saved := textWorld l mem 1 0 id 0
+  by
+    have low := acc.1
+    have posChunk := ready.1.2.2.2.2.2
+    have cache := ready.1.2.2.2.2.1
+    have diff : (pos-base l).toNat = pos.toNat-(base l).toNat := by
+      simp only [BitVec.toNat_sub]
+      omega
+    have test : Steps M 5 (scanRoot l mem 0 id pos t 80)
+        (scanRoot l mem 0 id pos t 85 [.i32 (boolI32 (decide ((pos-base l).toNat < (chunk l).toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [encoder,Resume.binding]
+    refine precede test ?_
+    cases Decidable.em ((pos-base l).toNat < (chunk l).toNat) with
+    | inl h =>
+      simp only [decide_eq_true h]
+      have loop : Steps M 2 (scanRoot l mem 0 id pos t 85 [.i32 1])
+          (scanRoot l mem 0 id pos t 9) := by
+        refine quiet _ _ _ _ ?_
+        refine fun f log => ?_
+        refine rfl
+      have tail := toModel l mem 0 id pos t a pre ok ready upload tab acc hit fit
+      simp only [encoder,Resume.binding] at tail
+      refine precede loop tail
+    | inr h =>
+      simp only [decide_eq_false h]
+      have blank : Acc l mem (base l) [] := by
+        refine ⟨rfl,fun j hj => ?_⟩
+        refine False.elim (Nat.not_lt_zero j hj)
+      have tail := toModel l mem 1 id (base l) zeroes a [] ok ready upload tab blank (by omega) (by omega)
+      simp only [encoder,Resume.binding,List.nil_append] at tail
+      have restart : ∀ f, call M (Resume.returned saved (base l)) (f+9) =
+          runGo M f (scanRoot l mem 1 id (base l) zeroes 9) [] := by
+        refine fun _ => ?_
+        refine rfl
+      have ⟨k,trace⟩ := earlier 9 restart (tail [])
+      have ret : ∀ log, runGo M 7 (scanRoot l mem 0 id pos t 85 [.i32 0]) log =
+          Resume.done saved (pos-base l) (pad log 6) := by
+        refine fun _ => ?_
+        refine rfl
+      simp only [unpad] at ret
+      have pages : saved.pages = l.1 := rfl
+      refine fun log => ?_
+      refine ⟨k+1,7,saved,pos-base l,log,pre,modelBytes a,ret log,by omega,by omega,rfl,by omega,acc.2,rfl,trace⟩
+
+def rootTail : Tail := (65552,0,0,0,0,0)
+
+theorem scanLoad (l : Layout) (mem : Mem) (n : total l = 1) (pages : 2 ≤ l.1)
+    (kind : tag mem 0 = 4) :
+    Steps encoder 27 (scanAt l mem 0 0 9)
+      (rowAt (passZero l mem) (base l) 1 (source l mem 65552) (field mem 0) rootTail 36 stringLabels) :=
+  let M := Resume.code rest unused
+  let u := fun pc st => scanAt l mem 1 65552 pc st
+  let v := fun pc st => scanAt l mem 1 65552 pc st stringLabels
+  let w := fun pc st => atPC (passZero l mem) (base l) 1 (65552,0,field mem 0,0,0,0) pc stringLabels st
+  by
+    have a : Steps M 3 (scanAt l mem 0 0 9)
+        (scanAt l mem 0 0 12 [.i32 (boolI32 (decide ((0 : Word).toNat ≥ (total l).toNat)))]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    simp only [n] at a
+    have b : Steps M 12 (scanAt l mem 0 0 12 [.i32 0]) (u 24 [.i32 65552]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have c : step M (u 24 [.i32 65552]) =
+        if inBounds (passZero l mem) 65552 1 then Outcome.next (u 25 [.i32 (tag mem 0)]) []
+        else .trap "out of bounds load" := rfl
+    simp only [kind] at c
+    have d : Steps M 4 (u 25 [.i32 4]) (v 29 [.i32 65552]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun f log => ?_
+      refine rfl
+    have e : step M (v 29 [.i32 65552]) =
+        if inBounds (passZero l mem) 65556 4 then Outcome.next (v 30 [.i32 (field mem 0)]) []
+        else .trap "out of bounds load" := rfl
+    have f : Steps M 3 (v 30 [.i32 (field mem 0)]) (w 33 [.i32 65552,.i32 (65552+16*total l)]) := by
+      refine quiet _ _ _ _ ?_
+      refine fun x log => ?_
+      refine rfl
+    have g : step M (w 33 [.i32 65552,.i32 (65552+16*total l)]) =
+        if inBounds (passZero l mem) 65560 4 then Outcome.next
+          (w 34 [.i32 (byte (readBytes mem 65560 4)),.i32 (65552+16*total l)]) []
+        else .trap "out of bounds load" := rfl
+    have h : Steps M 2 (w 34 [.i32 (byte (readBytes mem 65560 4)),.i32 (65552+16*total l)])
+        (rowAt (passZero l mem) (base l) 1 (source l mem 65552) (field mem 0) rootTail 36 stringLabels) := by
+      refine quiet _ _ _ _ ?_
+      refine fun x log => ?_
+      refine rfl
+    have r1 : inBounds (passZero l mem) 65552 1 = true := decide_eq_true (by omega : 65552+1 ≤ l.1*65536)
+    have r2 : inBounds (passZero l mem) 65556 4 = true := decide_eq_true (by omega : 65556+4 ≤ l.1*65536)
+    have r3 : inBounds (passZero l mem) 65560 4 = true := decide_eq_true (by omega : 65560+4 ≤ l.1*65536)
+    simp only [encoder,Resume.binding]
+    refine chain (chain (chain a b) (single (Eq.trans c (ite_eq_left r1))))
+      (chain (chain d (single (Eq.trans e (ite_eq_left r2)))) (chain f (chain (single (Eq.trans g (ite_eq_left r3))) h)))
+
+def rootBudget (l : Layout) (a : Row) :=
+  (base l).toNat + (Flight.textRows a).length + Flight.fieldA a 0*6+122 ≤ 2^32
+
+theorem rootNext (l : Layout) (mem : Mem) (a : Row) (ok : Root a) (ready : readyRoot l a)
+    (upload : holds mem 65536 a) (tab : tables mem)
+    (here : (base l).toNat+18 ≤ (cap l).toNat) (budget : rootBudget l a) :
+    Streams encoder l (call encoder (Resume.returned (passZero l mem) 0)) (Flight.encode a) :=
+  let len := field mem 0
+  let src := source l mem 65552
+  let pos := base l
+  let t : Tail := (65552,0,len,src,0,0)
+  by
+    have ⟨kind,lengthField,size,before,read⟩ := rootSlice l a mem ok ready upload
+    have ⟨dom,n,_,gap,_⟩ := ready
+    have max := dom.2.1
+    have cache := dom.2.2.2.2.1
+    have ⟨_,small,_,bound,valid⟩ := rootFacts a ok
+    have fieldEq : len.toNat = Flight.fieldA a 0 := lengthField
+    have input : src.toNat+len.toNat ≤ l.1*65536 := Nat.le_trans before (by omega)
+    have fit : pos.toNat+(Flight.textRows a).length+Flight.fieldA a 0*6+122 ≤ 2^32 := budget
+    have low : 512 ≤ pos.toNat := Nat.le_trans (by omega : 512 ≤ (base l).toNat) (Nat.le_refl _)
+    have enter : ∀ f, call encoder (Resume.returned (passZero l mem) 0) (f+9) =
+        runGo encoder f (scanAt l mem 0 0 9) [] := by
+      simp only [encoder,Resume.binding]
+      refine fun f => ?_
+      refine rfl
+    have load := scanLoad l mem n dom.1 kind
+    have trace : Pending encoder l (rowAt (passZero l mem) pos 1 src len rootTail 36 stringLabels)
+        (Flight.textRows a ++ modelBytes a) := by
+      cases text : Flight.isTextRow (Flight.strOf a 0) with
+      | false =>
+        have ⟨_,skip⟩ := routeRow (passZero l mem) pos 1 src len rootTail (Flight.strOf a 0)
+          valid size (by omega) input max read
+        have empty : Flight.textRows a = [] := by
+          simp only [Flight.textRows,ok.2.1,Flight.textRowsGo,text,Bool.and_false]
+          refine rfl
+        have blank : Acc l mem pos [] := by
+          refine ⟨rfl,fun j hj => ?_⟩
+          refine False.elim (Nat.not_lt_zero j hj)
+        simp only [text,ite_false,Bool.false_eq_true] at skip
+        simp only [empty]
+        refine precede skip (scanCut l mem 0 pos t a [] ok ready upload tab blank here (by omega))
+      | true =>
+        have goal : rowGoal pos len ≤ 2^32 := by simp only [rowGoal]; omega
+        have ⟨_,_,out,q,path,piece,_,_,_,_,law⟩ := emitRow l mem 0 0 pos 1 src len rootTail a 0 0
+          (by simp only [ok.2.1]; decide) ok.2.2 valid text lengthField size read (by omega) input before
+          low tab (by decide) max cache goal
+        have rows : Flight.textRows a = rowHeader a 0 0 ++ (44 :: Flight.strOf a 0) := by
+          simp only [Flight.textRows,ok.2.1]
+          have done : Flight.textRowsGo a 0 (0+1) ((0 : Word).toNat+1) = [] := rfl
+          simp only [done,List.append_nil] at law
+          refine law
+        have nz : 0 < len.toNat := by
+          have units : 1024 ≤ Flight.units (Flight.strOf a 0) := of_decide_eq_true (Bool.and_eq_true_iff.mp text).1
+          refine Nat.lt_of_lt_of_le (by decide : 0 < 1024)
+            (Nat.le_trans units (Nat.le_trans (unitsBound _ valid) (Nat.le_of_eq size.symm)))
+        have width := widthLaw len nz
+        have sz : len.toNat = (Flight.strOf a 0).length := by refine size
+        have digits : (Flight.hex (Flight.fieldA a 0)).length ≤ 8 := by
+          simp only [← fieldEq,← width.1]
+          refine width.2.2
+        have short : (Flight.textRows a).length ≤ len.toNat+12 := by
+          have one : (Flight.hex (0+1)).length = 1 := rfl
+          have two : (IlkLean.Linux.ascii ":T").length = 2 := rfl
+          simp only [rows,rowHeader,List.length_append,List.length_cons,one,two]
+          omega
+        let v := layoutAfter l (rowGoal pos len)
+        have after := afterRoot l a _ ready goal
+        have good : readyRoot v a := after.1
+        have same : base v = base l := after.2.1
+        have room : pos.toNat+len.toNat+48 ≤ v.1*65536 := after.2.2
+        have capEq := good.2.2.2.2
+        have pre : Acc v out q (Flight.textRows a) := by
+          simp only [Flat.Acc,same,rows]
+          refine piece.1
+        have endPos : pos.toNat+(Flight.textRows a).length = q.toNat := by
+          simp only [rows]
+          refine piece.1.1
+        have tail := scanCut v out 1 q t a (Flight.textRows a) ok good
+          (preserveUpload a mem out _ _ upload gap piece.2.1) (keepDigits piece low tab) pre (by omega) (by omega)
+        simp only [Pending,Streams,same] at tail
+        refine precede path tail
+    simp only [rootLaw a ok]
+    refine earlier 9 enter (precede load trace [])
+
+def rootLayout (a : Row) (arg : Word) : Layout :=
+  let size := byte a.length
+  (initialPages size,1,outputBase size,cached (initialPages size),Resume.normalized arg,size,0)
+
+theorem rootReady (a : Row) (arg : Word) (ok : Root a) :
+    let l := rootLayout a arg
+    readyRoot l a ∧ (base l).toNat+65536 ≤ (cap l).toNat ∧
+    (base l).toNat = (65536+a.length+79)/16*16 := by
+  have ⟨_,small,size,_,_⟩ := rootFacts a ok
+  have start : (base (rootLayout a arg)).toNat = (65536+a.length+79)/16*16 := by
+    have x : (65536 : Word).toNat = 65536 := rfl
+    have y : (79 : Word).toNat = 79 := rfl
+    simp only [rootLayout,base,outputBase,byte,align16,BitVec.toNat_add,BitVec.toNat_ofNat,x,y]
+    omega
+  have pages : (rootLayout a arg).1 = pageCount ((base (rootLayout a arg)).toNat+65552) := rfl
+  have ⟨lo,_,hi⟩ := rounded ((base (rootLayout a arg)).toNat+65552) (by omega)
+  have limit : (cap (rootLayout a arg)).toNat+16 = (rootLayout a arg).1*65536 :=
+    cachedNat (rootLayout a arg).1 (by omega) (by omega)
+  have one : (total (rootLayout a arg)).toNat = 1 := rfl
+  refine ⟨⟨⟨by omega,by omega,by omega,by omega,by omega,Resume.positive arg⟩,rfl,rfl,by omega,limit⟩,
+    by omega,start⟩
+
+theorem startRoot (mem : Mem) (arg : Word) (a : Row) (ok : Root a)
+    (upload : holds mem 65536 a) :
+    invoke encoder 1 [.i32 arg] (Resume.returned (prepared mem (byte a.length)) 65536) 58 =
+      Resume.done (passZero (rootLayout a arg) mem) 0 [] := by
+  have ⟨magic,small,size,_,_⟩ := rootFacts a ok
+  have x : byte (readBytes mem 65536 4) = 827608134 :=
+    congrArg byte (Eq.trans (readLe mem a upload 0 4 (by omega)) magic)
+  have y : byte (readBytes mem 65540 4) = 1 :=
+    congrArg byte (Eq.trans (readLe mem a upload 4 4 (by omega)) ok.2.1)
+  have z : byte (readBytes mem 65544 4) = byte (Flight.heapBytes a) :=
+    congrArg byte (readLe mem a upload 8 4 (by omega))
+  have len : (byte a.length).toNat = 16+16*(1 : Word).toNat+(byte (Flight.heapBytes a)).toNat := by
+    have one : (1 : Word).toNat = 1 := rfl
+    simp only [byte,BitVec.toNat_ofNat,one]
+    omega
+  have path := startChecks rest unused mem _ arg _ _ len (by decide) (by decide) x y z
+  simp only [encoder,Resume.binding]
+  refine Eq.trans (path 25 []) (Eq.trans (startReturn rest unused mem _ _ arg) ?_)
+  refine rfl
+
+-- The extra textRows term allows the whole first pass to stay buffered.
+-- No assumption about where the user's chunk threshold cuts the stream.
+theorem stringStream (mem : Mem) (arg : Word) (a : Row) (ok : Root a) (tab : tables mem)
+    (budget : (65536+a.length+79)/16*16 + (Flight.textRows a).length + Flight.fieldA a 0*6+122 ≤ 2^32) :
+    let size := byte a.length
+    let ready := prepared mem size
+    let l := rootLayout a arg
+    let started := passZero l (writeArena mem a)
+    invoke encoder 0 [.i32 size] (Resume.fresh mem) 58 = Resume.done ready 65536 [] ∧
+    invoke encoder 1 [.i32 arg] { Resume.returned ready 65536 with mem := writeArena ready.mem a } 58 =
+      Resume.done started 0 [] ∧
+    Streams encoder l (call encoder (Resume.returned started 0)) (Flight.encode a) := by
+  have ⟨ready,space,addr⟩ := rootReady a arg ok
+  have high : (outputBase (byte a.length)).toNat = (65536+a.length+79)/16*16 := addr
+  have ⟨_,small,size,_,_⟩ := rootFacts a ok
+  have upload : holds (writeArena mem a) 65536 a := by
+    refine fun j hj => ?_
+    have inside : 65536 ≤ 65536+j ∧ 65536+j < 65536+a.length := by and_intros <;> omega
+    simp only [writeArena,ite_eq_left inside,Nat.add_sub_cancel_left]
+    refine rfl
+  have table : tables (writeArena mem a) := by
+    refine fun j hj => ?_
+    have len : quoteTable.length = 256 := by decide +kernel
+    have outside : ¬ (65536 ≤ 256+j ∧ 256+j < 65536+a.length) := by omega
+    simp only [writeArena,ite_eq_right outside]
+    refine tab j hj
+  refine ⟨prepareArray rest unused mem (byte a.length) (by omega) (by omega),
+    startRoot _ arg a ok upload,rootNext _ _ a ok ready upload table (by omega) ?_⟩
+  simp only [rootBudget,addr]
+  refine budget
+
 end Quote
