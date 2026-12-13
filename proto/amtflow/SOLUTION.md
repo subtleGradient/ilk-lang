@@ -468,6 +468,10 @@ contradiction. Returning to survival, [a spacetime estimate](AMT-DIRECTION-DECAY
 excludes even nonperiodic weak mechanical concentration under
 uniform regularity and energy bounds. Its limiting free field
 need not vanish by that argument alone.
+[Mechanical review](AMT-DIRECTION-DECAY-REVIEW.md) confirms the
+estimate with controlled triads. [A scattering argument](AMT-DIRECTION-SCATTER.md)
+also gives uniform decay of the actual gauge field under sufficiently
+weak global regularity bounds. Energy may still escape as radiation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

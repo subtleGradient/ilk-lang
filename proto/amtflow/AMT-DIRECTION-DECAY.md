@@ -28,7 +28,10 @@ and a finite first spacetime derivative bound D₀ in a fixed
 inertial bath. Consider a global smooth solution after release
 of [AT54](AMT-DIRECTION-LOCAL.md), with no further forcing.
 Write `h=n−1`, `w=u_sp` the spatial four-velocity components,
-`C=log B` in a smooth rest triad and K the inertial two-form.
+`C=log B` in the rotation-free boost triad determined smoothly by
+velocity and K the inertial two-form. As the [independent review](AMT-DIRECTION-DECAY-REVIEW.md)
+notes, an arbitrary rotating basis would need its own derivative
+bound.
 Require the derivative bound on these entries and A, and
 
     sup (|h|+|w|+|C|+|K|) ≤ δ.
