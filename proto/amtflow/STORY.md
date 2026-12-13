@@ -317,6 +317,15 @@ the mean work constraint is still stronger. The longitudinal
 degree of freedom bought by the massive law deserves a separate
 test rather than treating it as a free extra polarization.
 
+The [mixed-mode test](AMT-ROTATION-MOMENTS.md) now reaches the
+last frequency at the edge of the gap. Even a successful reverse
+construction would have left a separate problem: in the
+[uncoupled cold sector](AMT-ROTATION-RECOIL.md) no mechanical
+disturbance starts the field. Return to that missing source.
+An extra scalar coupling to the temporal potential could use
+the existing material axis, but it must pay for the reciprocal
+longitudinal response in the relativistic signal test.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

@@ -539,6 +539,13 @@ nonzero periodic return with AT89 regularity.
 [Threshold polarization](AMT-ROTATION-EDGE.md) excludes even
 that endpoint if the highest mode has a nonzero leading
 harmonic multipole.
+[Subgap review](AMT-ROTATION-YUKAWA-REVIEW.md) and
+[endpoint review](AMT-ROTATION-EDGE-REVIEW.md) verify those
+steps. [The Newton moment test](AMT-ROTATION-MOMENTS.md)
+derives the endpoint tail or forces zero. Taken together these
+calculations exclude smooth finite-energy whole-state periodic
+returns with AT88–89 bounds for this proposed law. They do not
+exclude a core that radiates into an exterior that never repeats.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
