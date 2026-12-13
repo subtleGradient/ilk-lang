@@ -358,6 +358,11 @@ confirm the generation and identification distinction.
 [AT49](../proto/amtflow/AMT-ROTATION-INERTIA.md) tests long-wave
 inertia. Check access to [the reference-distortion failure](../proto/amtflow/AMT-ENTROPY-COMMUTATOR-MARGIN.md).
 
+[AT49 review](../proto/amtflow/AMT-ROTATION-INERTIA-REVIEW.md)
+confirms the long-wave cost. [AT50](../proto/amtflow/AMT-REFERENCE-CREEP.md)
+exposes the radial shell obstruction. Test compact volume-preserving
+motion with self-consistent gauge feedback instead.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.

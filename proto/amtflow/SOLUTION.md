@@ -330,6 +330,10 @@ weak frozen test for bounded reference distortion but fails uniformly
 over arbitrary distortion. [A separate inertia test](AMT-ROTATION-INERTIA.md)
 finds unbounded rotational energy demand across dilated massless
 packets. A restoring square controls it at the cost of a frequency gap.
+[AT49 review](AMT-ROTATION-INERTIA-REVIEW.md) confirms the
+inertia conflict. [Slow radial creep](AMT-REFERENCE-CREEP.md)
+can expose the two-shape cone failure on an annulus, but extending
+that drive to a filled center forces large compression.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
