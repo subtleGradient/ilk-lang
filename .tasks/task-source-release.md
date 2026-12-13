@@ -2,10 +2,16 @@
 id: task-source-release
 level: low
 status: pending
-blocked_by: ["task-source-reconcile", "task-needs-attention-2026-12-13"]
+blocked_by: ["task-source-reconcile"]
 ---
 
-# Preserve Tom's stop until the reading and replan are accepted
+# Check the reconciled scope before physical evidence runs
+
+**Restart order received.** Tom explicitly restarted the physics campaign.
+The [accelerator](../proto/amtflow/ACCELERATOR.md) engineering and diagnostic
+work resumes now. The remaining blocker concerns physical evidence, not
+another request for permission. Require reconciliation and the applicable
+law and relativity gates before discovery. Historical orders remain retired.
 
 No previous physics line or scheduled work resumes automatically.
 After [reconciliation](task-source-reconcile.md), record Tom's

@@ -1,5 +1,7 @@
 # Why we’re trying to make matter from a continuum
 
+**Campaign restart · 2026-12-13.** Tom asked us to resume the physics campaign and do the engineering. [The first 3D control](../../.tasks/task-front3-control.md) starts the interior at rest and moves two patches of the boundary for a finite time. The [linear displacement equation](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L141-L151) gives us a useful negative control: paired inputs should produce the sum of the individual responses. If our instrumentation calls that particle production, the instrumentation is wrong.
+
 **Accelerator priority · 2026-12-13.** Tom still wants to collide particles the medium made. [Lecture 7](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1027-L1051) starts its comparison with a vortex already present. Our [new sequence](ACCELERATOR.md) works back to the first slip, then follows two surviving histories forward to impact. The first useful replay should tell us whether we injected the rotation ourselves.
 
 **Source reset · 2026-12-13.** Tom and Binyamin identified a problem with our order of work: we were recalculating before understanding the theory. Tom stopped the research and singled out *Cavitation Mechanics*. Start with the [course and source map](sources/README.md) and [reading tasks](../../.tasks/task-source-reset.md). The hourly research trigger is paused.

@@ -2,15 +2,17 @@
 
 Usage: python3 index_sources.py MASTER_PDF [CURRENT_NUCLEAR_TEX LASER_TEX]
        python3 index_sources.py --wiki  # offline, uses checked-in Master index
+       python3 index_sources.py --front [ROLE|KEY] [--json]
 All TeX defaults to the vendored subtree. Explicit paths allow historical replay.
 """
 
 import hashlib
+import json
 from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 
 HERE = Path(__file__).resolve().parent
@@ -268,7 +270,65 @@ def wiki():
         (HERE / "wiki" / f"{key}.md").write_text("\n".join(rows) + "\n")
 
 
+def front_records():
+    """Read the handoff itself so the human and machine indexes cannot drift."""
+    pins = {VENDOR / name: blob for _, name, blob in SOURCES}
+    pins.update({
+        VENDOR / "AsymmetricTensor/Asymmetric Tensor v6.1.lean": "34f36f42af1ebccc5096e3d94111782e340b14fc",
+        HERE.parent / "shatter/ensemble2d.py": "33ca48de7186f753b5f6b0bcab601b2f6db3bf6a",
+        HERE.parent / "shatter/random_load.py": "847201f8f9b5adfa423bb4e7344a661a2ac5228d",
+    })
+    texts, records = {}, {}
+    roles = {"given", "relation", "choice", "open", "legacy"}
+    table = (HERE / "FIRST-UPDATE.md").read_text().split("## Field register\n", 1)[1]
+    for row in table.split("\n## ", 1)[0].splitlines():
+        if not row.startswith("|") or row.startswith(("| Key |", "|---")):
+            continue
+        key, role, quantity, note, link = map(str.strip, row.strip("|").split("|"))
+        ref = re.fullmatch(r"\[[^]]+\]\(([^#]+)#L(\d+)-L(\d+)\)", link)
+        if not ref or not key or key in records or key in roles or role not in roles or not quantity or not note:
+            raise ValueError(f"Invalid front record: {row}")
+        path = (HERE / unquote(ref[1])).resolve()
+        if path not in pins:
+            raise ValueError(f"Unpinned source: {path}")
+        if path not in texts:
+            texts[path] = pinned_lines(path, pins[path])
+        start, end = int(ref[2]), int(ref[3])
+        if not 1 <= start <= end <= len(texts[path]):
+            raise ValueError(f"Invalid citation: {link}")
+        records[key] = dict(key=key, role=role, quantity=quantity, note=note,
+                            path=str(path.relative_to(HERE.parents[2])), blob=pins[path],
+                            start=start, end=end, passage="\n".join(texts[path][start-1:end]))
+    if not records:
+        raise ValueError("No front records found")
+    return records
+
+
+def front(args):
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Inspect first-update source records")
+    parser.add_argument("selector", nargs="?", help="field key or role, e.g. slip or open")
+    parser.add_argument("--json", action="store_true")
+    opts = parser.parse_args(args)
+    records = front_records()
+    selected = [r for r in records.values() if opts.selector in (None, r["key"], r["role"])]
+    if not selected:
+        parser.error(f"Unknown key or role: {opts.selector}")
+    if opts.json:
+        print(json.dumps(selected, ensure_ascii=False, indent=2))
+        return
+    for r in selected:
+        print(f"{r['key']} [{r['role']}] {r['quantity']}: {r['note']}")
+        print(f"  {r['path']}#L{r['start']}-L{r['end']}")
+        if opts.selector in records:
+            print(r["passage"])
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--front"]:
+        front(sys.argv[2:])
+        sys.exit()
     if sys.argv[1:] == ["--wiki"]:
         wiki()
         sys.exit()

@@ -7,6 +7,8 @@ blocked_by: ["task-source-inventory", "task-source-cavitation", "task-source-mas
 
 # Understand Binyamin's theory before resuming any earlier project
 
+**Subsequent order:** Tom explicitly restarted the [accelerator campaign](task-shatter-accelerator.md). [Engineering controls](task-front3-control.md) proceed alongside the reading. The [remaining gate](task-source-release.md) concerns admitting physical evidence; it does not require Tom to repeat the restart.
+
 **Accelerator priority:** [first slip](task-source-fronts.md) and [impact scales](task-source-impact.md) now have [seven source records](../proto/amtflow/ACCELERATOR.md#checks-before-writing-the-first-update). Both feed [reconciliation](task-source-reconcile.md). The [simulation milestones](task-shatter-accelerator.md) require scoped release.
 
 **First step for every task, including delegated readings:** follow the
@@ -17,7 +19,7 @@ Use this prompt if helpful: “What has Binyamin already explained here?
 What had to be true first? Which step would we skip if we started from
 our previous answer?” Include a direct source link and check the answer.
 
-**Controlling order · 2026-12-13.** Tom paused prior work. The hourly
+**Earlier order · 2026-12-13.** Tom paused prior work. The hourly
 research trigger is paused too. Read the [source map](../proto/amtflow/sources/README.md).
 The work now is to explain what the author means, in his own sequence.
 An apparent failure opens a reading question about our interpretation.

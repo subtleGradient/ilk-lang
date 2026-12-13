@@ -2,6 +2,6 @@
 
 Blocker ID: `task-needs-attention-2026-12-13`
 
-- [ ] For [research release](../task-source-release.md), Tom explicitly
-  lifts the stop for identified, rewritten work after the source
-  reconstruction. No action needed to continue the reading itself.
+- [x] Tom explicitly ordered “Restart the paused physics campaign” after
+  requesting engineering work. [Scope](../task-source-release.md): the
+  source-based accelerator campaign, starting with engineering controls.

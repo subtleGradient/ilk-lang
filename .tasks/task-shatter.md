@@ -9,10 +9,10 @@ blocked_by: ["task-source-reset", "task-shatter-accelerator", "task-shatter-engi
 
 **Accelerator route:** [source traces](task-source-reset.md) → [first circulation](task-shatter-fronts.md) → [discovery](task-shatter-collide-3d.md) → [qualified beams](task-shatter-beams.md) → [controlled encounter](task-shatter-impact.md). See the [handoff](../proto/amtflow/ACCELERATOR.md) for the controls and stopping conditions.
 
-**STOP · 2026-12-13.** Active work is [source reconstruction](task-source-reset.md)
-only. Read the [source map](../proto/amtflow/sources/README.md), especially
-the eight Cavitation lectures. All discovery routes below are historical
-and must be rewritten before reuse.
+**Restart · 2026-12-13.** Tom restarted the accelerator campaign. Start
+with [3D engineering controls](task-front3-control.md) alongside [source
+reconciliation](task-source-reset.md). Historical discovery routes below
+must be rewritten and admitted before reuse.
 
 Start with the [project story](../proto/amtflow/STORY.md). **Read and refine [How does one continuum make matter?](../proto/amtflow/SOLUTION.md)** as results arrive. This graph schedules the work; the living answer records which possibilities remain. Search for localized organization with or without a cavity.
 

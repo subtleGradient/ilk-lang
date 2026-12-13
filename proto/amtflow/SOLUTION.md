@@ -1,8 +1,10 @@
 # How does one continuum make matter?
 
+**[First driven 3D replay](report/cm-front3/README.md).** With Lecture 1’s linear displacement operator, the offset pair agrees with the sum of the separate drives to `4.34e-18` in sampled velocity on tosh. Curl appears near the drive by step 2. This supplies a negative control for attributing rotation to the encounter.
+
 **Accelerator question.** [Lecture 1](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L175-L188) describes the opposing velocities of sliding fronts. Our old G5 control prescribed a velocity gradient. Its roll-up could not establish the origin of that gradient. The [accelerator handoff](ACCELERATOR.md) separates this question from the [existing-vortex impact scaling](sources/wiki/accelerator.md). No new simulation result is claimed.
 
-**Source reading only · 2026-12-13.** Start with [Binyamin’s course](sources/README.md), [why we stopped](STORY.md) and the [source gate](../../.tasks/task-source-reset.md). Prior claims await [reconciliation](sources/WORK.md).
+**Campaign restarted · 2026-12-13.** The [3D linear control](../../.tasks/task-front3-control.md) exercises finite boundary loading, propagation and shutoff. It cannot establish nonlinear roll-up, yield or survival. [Physical admission](../../.tasks/task-shatter-relativity.md) and [reconciliation](sources/WORK.md) remain open.
 
 In [Lecture 3](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L327-L355), Binyamin distinguishes the hollow coordinate volume from the exterior displaced strain volume. He writes the same rest energy as `P_c V_τ` and `ρ_τ c² V_added`. In [Lecture 5](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L558-L576), he follows an existing wall and the energy it sheds into the wake. Our question about formation from an intact medium has a different starting state.
 
