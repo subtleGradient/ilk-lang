@@ -3,6 +3,7 @@
 Baseline inertia, rho_tau = c = 1. Fields and tolerances are numerical
 fixtures only; no boundary update or time integration.
 """
+import argparse
 import math
 
 import numpy as np
@@ -34,10 +35,14 @@ def fields(n):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refine", action="store_true",
+                        help="extend the original 65-node check by one doubling, same thresholds")
+    nodes = NODES + (129,) if parser.parse_args().refine else NODES
     front3.source()
     previous = {}
     passed = True
-    for n in NODES:
+    for n in nodes:
         dx = 1/(n-1)
         setup = front3.Setup(n=n, dx=dx, dt=dx/4)
         for name, u, exact in fields(n):
@@ -52,7 +57,7 @@ def main():
                 print(f" order={order!r}", end="")
                 passed &= order >= MIN_ORDER
             print()
-            if n == NODES[-1]:
+            if n == nodes[-1]:
                 passed &= error < MAX_FINE_ERROR
             previous[name] = error
     if not passed:

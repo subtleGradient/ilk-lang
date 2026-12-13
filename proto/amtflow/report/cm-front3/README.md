@@ -10,8 +10,22 @@
 
 - At step 2 the peak interior y-curl is already `5.62765e-5` at node `(1,16,16)`, next to the driven face. The two signed derivatives there are `5.61218e-5` and `−1.54750e-7`. The shaped drive produces a transverse gradient before the two fronts meet. [Lecture 1’s sliding couple](../../../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L169-L188) cannot be inferred from a later nonzero curl alone.
 - On tosh the largest absolute difference between the paired velocity field and the sum of the left and right controls was `4.34e-18` across all 41 frames. This is the expected linear control. It gives no evidence of particle production.
+- The [signed comparison](../../shatter/front3_compare.py) checked matching provenance and sampling. The corresponding maximum interior residuals were `2.45e-18` for `∂z vₓ`, `1.27e-18` for `∂x vz` and `2.43e-18` for their difference. The comparison uses the full interior, not only the displayed slice.
 - The same recipe on tosh and cake gave a peak absolute velocity component of `0.00785398` on tosh and a maximum inter-host component difference of `4.77e-18`. Files are not byte-identical. The hosts used NumPy 2.5.5 and 2.5.4 respectively; the precise source of the last-bit differences was not isolated.
 - The first full CLI export failed on a NumPy boolean after writing the archive. After conversion to a Python step index, all six [checks](../../shatter/front3_check.py) passed on both hosts. Chromium on tosh rendered the initial frame. CPU reference only.
+
+## Spatial accuracy is a separate check
+
+The [independent manufactured-field check](../../shatter/front3_convergence.py) compares the interior operator to analytic second derivatives on a fixed unit cube. It requires observed order at least 1.9 and finest relative maximum error below 0.002. The original 17 → 33 → 65 run **failed** on tosh. Adding one doubling with unchanged thresholds passed on both machines:
+
+| Field | 65 nodes per axis | 129 nodes per axis | Last order |
+|---|---:|---:|---:|
+| Transverse | 0.000803 | 0.000201 | 2.000 |
+| Oblique x | **0.002007** | 0.000502 | 1.999 |
+| Oblique y | **0.002508** | 0.000627 | 1.999 |
+| Oblique z | 0.001856 | 0.000464 | 1.999 |
+
+Run without `--refine` to reproduce the failure. The refined check covers neither boundary forcing nor time stepping. Its error bounds do not transfer to the 33³ visualization.
 
 ## Reproduce
 
@@ -19,9 +33,11 @@ Run on a qualified remote host from the repository root, using its `ilk-python` 
 
 ```sh
 ilk-python proto/amtflow/shatter/front3_check.py
+ilk-python proto/amtflow/shatter/front3_convergence.py --refine
 ilk-python proto/amtflow/shatter/front3.py offset.npz --offset 8 --stride 2 > offset.jsonl
 ilk-python proto/amtflow/shatter/front3.py left.npz --sides left --offset 8 --stride 2 > left.jsonl
 ilk-python proto/amtflow/shatter/front3.py right.npz --sides right --offset 8 --stride 2 > right.jsonl
+ilk-python proto/amtflow/shatter/front3_compare.py offset.npz left.npz right.npz
 ilk-python proto/amtflow/shatter/front3_view.py offset.npz offset.html
 ```
 
