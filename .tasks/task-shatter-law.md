@@ -1539,6 +1539,12 @@ without assuming a compact exterior.
 confirms the deadline. [AT276](../proto/amtflow/AMT-CONE-LEAKAGE.md)
 tests leakage. Reconnect the high-boost requirement
 to competing identifications of the PP velocity ledger.
+
+[AT276 review](../proto/amtflow/AMT-CONE-LEAKAGE-REVIEW.md)
+verifies leakage. [AT277](../proto/amtflow/AMT-CONE-DRIFT.md)
+tests charged drift. Try constructing an actual
+smooth tensor front with an unbounded independent
+axis, then test the slip lift.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

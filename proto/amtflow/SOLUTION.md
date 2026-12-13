@@ -790,6 +790,10 @@ the entire support can fit inside a moving ball.
 [Width review](AMT-CONE-WIDTH-REVIEW.md) verifies
 the diameter deadline. [Leakage](AMT-CONE-LEAKAGE.md)
 tests the minimum outside energy beyond it.
+[Leakage review](AMT-CONE-LEAKAGE-REVIEW.md)
+confirms a positive fraction at strict slack.
+[Drift ledger](AMT-CONE-DRIFT.md) tests whether
+the PP velocity split can pay for the high boosts.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
