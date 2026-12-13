@@ -878,6 +878,10 @@ adds a nonnegative work cost for freely preparable gapless
 scalar modes with positive quadratic work.
 [Turning polarization](AMT-REACTION-TWIST.md) tests handed
 first-derivative work at its least expensive pitch.
+[Twist review](AMT-REACTION-TWIST-REVIEW.md) confirms the
+rotation test. [Higher derivative symbols](AMT-REACTION-SYMBOL.md)
+fail by their highest weight. For gradient-free work a
+resonant scalar source leaves a distinct unresolved term.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

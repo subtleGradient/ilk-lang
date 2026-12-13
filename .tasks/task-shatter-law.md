@@ -983,6 +983,11 @@ chiral work changes the sign using rotating polarizations.
 handed work. Test the remaining finite-derivative quadratic
 symbols by their highest spatial order.
 
+[AT171 review](../proto/amtflow/AMT-REACTION-TWIST-REVIEW.md)
+confirms the twist. [AT172](../proto/amtflow/AMT-REACTION-SYMBOL.md)
+tests positive polynomial symbols. Check the no-gradient
+corner against the scalar characteristic itself.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
