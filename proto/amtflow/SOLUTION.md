@@ -104,6 +104,8 @@ Two proposed alternatives keep a luminal longitudinal front. **I-A** keeps the m
 
 **What if both waves start at c?** In the [coincident-speed test](LAW-COINCIDENT.md), letting the Maxwell coefficient vary with density mixes a longitudinal wave and a light wave at first order in the background field. The tested smooth nonlinear field energies change the diagonal terms only at second order. One mixed wave therefore outruns the reference light cone for arbitrarily weak suitable backgrounds. This rules out a varying coefficient across a density interval in that class. The coefficient sets the normalization of the field energy; a uniform change in that coefficient alone does not change the uncoupled wave speed.
 
+[Putting a metric into both equations](AST-SPLIT.md#s2--metric-inside-the-action) does not guarantee a common speed. One proposed metric gives equal fronts with an externally fixed frame, but speeds `1` and `5/4` in baseline units when the frame follows the material. The example tests the equations, not a measured speed of light. In a separate [interface test](AST-SPLIT.md#s3--normalization-versus-speed), changing the field normalization alone reflects part of a weak pulse without slowing propagation in either uniform region.
+
 ### U3 · Can strain generate a field?
 
 [Reading the material state differently](LAW-COMMON.md) cannot generate a missing wave mode. At isotropic rest SC-1 has a single transverse front speed squared `α/(m+1)` in units of c². Neither normalization gives both CM's `α` and the luminal value `1`. Reproducing both requires different dynamics.
