@@ -21,7 +21,7 @@
     "proto/flight.ilk/ref/wasm/Wtf.lean": "f7914557017ce7d9da8dfaa967fff190390b0d56ce4a433c97b94c7c6c8d387c",
     "proto/flight.ilk/ref/wasm/ED.lean": "e89e3189fd5816f31c265e0cd1e75481526cc36d06dc710a656bdb540d136d21",
     "proto/flight.ilk/ref/wasm/Loop.lean": "b30a2bf6683b88c004bdc51cd265b3f087675ffd11797356a53b6c58226b9a98",
-    "proto/flight.ilk/ref/wasm/Text.lean": "e00135b3068e37b67d18af6ef9af78c7c1c0e63c9df56a7bc6100bbdef5a265a",
+    "proto/flight.ilk/ref/wasm/Text.lean": "84fdb45b6995fe7ebd39d9ae0918891547fd92771a5809aa906b0e7f3396b5fe",
     "proto/flight.ilk/laws/_flight.ilk.lean": "70bd996b7db18e21a8afb42223218e0679e3fd064279ef8beabf88ec0c47c4c0",
     "ilk/labels.py": "8372d7cc28b78e7db73fc759f141da2172b6d7c2b85a171bc6b7c34379c6f134",
     "ilk/mc/mclist.py": "af73f424aced6f567b0b6c49a5b8541a1021297238c4c13f5641ab9c4d157bfd",
@@ -340,7 +340,10 @@
     "'Quote.countOne' depends on axioms: [propext]",
     "'Quote.countCont' depends on axioms: [propext, Quot.sound]",
     "'Quote.countCp' depends on axioms: [propext, Quot.sound]",
-    "'Quote.textLaw' depends on axioms: [propext, Quot.sound]"
+    "'Quote.textLaw' depends on axioms: [propext, Quot.sound]",
+    "'Quote.compareMask' depends on axioms: [propext, Quot.sound]",
+    "'Quote.popTally' depends on axioms: [propext, Quot.sound]",
+    "'Quote.vectorTally' depends on axioms: [propext, Quot.sound]"
   ],
   "quote_mutants": [
     {

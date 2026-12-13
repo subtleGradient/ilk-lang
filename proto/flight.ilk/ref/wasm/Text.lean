@@ -133,4 +133,85 @@ theorem textLaw (a : Row) (valid : Flight.wtf8Ok a = true) :
   simp only [valid.1.2,Nat.zero_add] at eq v w
   refine ⟨eq.symm,v,w⟩
 
+def cmask (op : VRel) (v u : Vec) := vbitmask (vrel op v u)
+def c0 : Vec := 0xc0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0
+def f0 : Vec := 0xf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0
+def increment (v : Vec) : Word :=
+  16 - iun .popcnt (cmask .ltS v c0) + iun .popcnt (cmask .geU v f0)
+
+theorem compareMask (op : VRel) (v u : Vec) :
+    (cmask op v u).toNat < 65536 ∧ ∀ j, j < 16 →
+      (cmask op v u).toNat.testBit j = vrelLane op (lane v j) (lane u j) := by
+  have p := packing 1 (fun j => decide (lane (vrel op v u) j ≥ 128)) 16 (by decide) rfl
+  have eq : (cmask op v u).toNat = packed 1 (fun j => decide (lane (vrel op v u) j ≥ 128)) 16 := by
+    have b := Nat.lt_trans p.1 (by decide : 2^(1*16) < 2^32)
+    have one : 2^1-1 = 1 := rfl
+    simp only [cmask,vbitmask,BitVec.toNat_ofNat,packed,one,Nat.one_mul,decide_eq_true_eq] at b ⊢
+    refine Nat.mod_eq_of_lt b
+  simp only [eq]
+  refine ⟨p.1,fun j h => ?_⟩
+  have e := p.2 j h
+  simp only [Nat.one_mul,Nat.sub_self,Nat.add_zero] at e
+  refine Eq.trans e (Eq.trans (highBit _ _) (compareBit _ _ _ _ h))
+
+theorem popTally (k : Nat) (a : Row) (m n : Nat) (size : k ≤ a.length)
+    (low : m < 2^k) (high : n < 2^k)
+    (bits : ∀ j, j < k → m.testBit j = vrelLane .ltS (Flight.byteAt a j) 192 ∧
+                         n.testBit j = vrelLane .geU (Flight.byteAt a j) 240) :
+    popNat (16+k) m ≤ k ∧ popNat (16+k) n ≤ k ∧
+    tally a + popNat (16+k) m = k + popNat (16+k) n + tally (a.drop k) := by
+  refine Nat.rec (motive := fun i => ∀ b : Row, ∀ l r : Nat, i ≤ b.length →
+    l < 2^i → r < 2^i → (∀ j, j < i → l.testBit j = vrelLane .ltS (Flight.byteAt b j) 192 ∧
+      r.testBit j = vrelLane .geU (Flight.byteAt b j) 240) →
+    popNat (16+i) l ≤ i ∧ popNat (16+i) r ≤ i ∧
+    tally b + popNat (16+i) l = i + popNat (16+i) r + tally (b.drop i)) ?_ ?_ k a m n size low high bits
+  · refine fun b l r _ hl hr _ => ?_
+    simp only [Nat.pow_zero] at hl hr
+    have zl : l = 0 := by omega
+    have zr : r = 0 := by omega
+    cases zl; cases zr
+    refine ⟨Nat.le_refl _,Nat.le_refl _,(Nat.zero_add _).symm⟩
+  · refine fun i ih b l r h hl hr test => ?_
+    cases b with
+    | nil => cases h
+    | cons x xs =>
+      simp only [Nat.pow_succ] at hl hr
+      have ⟨p,q,e⟩ := ih xs (l/2) (r/2) (Nat.le_of_succ_le_succ h) (by omega) (by omega) (by
+        refine fun j hj => ?_
+        have z := test (j+1) (Nat.succ_lt_succ hj)
+        simp only [Nat.testBit_succ] at z
+        refine z)
+      have law : ∀ c : Fin 256, weight c.val + (if vrelLane .ltS c.val 192 then 1 else 0) =
+          1 + (if vrelLane .geU c.val 240 then 1 else 0) := by decide +kernel
+      have first : l.testBit 0 = vrelLane .ltS x.toNat 192 ∧
+                   r.testBit 0 = vrelLane .geU x.toNat 240 := test 0 (Nat.succ_pos _)
+      have val : ∀ t : Nat, (if t.testBit 0 then 1 else 0) = t%2 := by
+        refine fun t => ?_
+        simp only [Nat.testBit_zero,decide_eq_true_eq]
+        split <;> omega
+      have w : weight x.toNat + (if vrelLane .ltS x.toNat 192 then 1 else 0) =
+          1 + (if vrelLane .geU x.toNat 240 then 1 else 0) := law ⟨_,x.toBitVec.isLt⟩
+      simp only [← first.1,← first.2,val] at w
+      have next : ∀ t, popNat (16+(i+1)) t = t%2 + popNat (16+i) (t/2) := by
+        refine fun _ => ?_
+        refine rfl
+      simp only [next,tally,List.drop_succ_cons]
+      and_intros <;> omega
+
+theorem vectorTally (v : Vec) (a : Row) (size : 16 ≤ a.length)
+    (bytes : ∀ j, j < 16 → lane v j = Flight.byteAt a j) :
+    (increment v).toNat ≤ 32 ∧ tally a = (increment v).toNat + tally (a.drop 16) := by
+  have const : ∀ j : Fin 16, lane c0 j.val = 192 ∧ lane f0 j.val = 240 := by decide +kernel
+  have ⟨lo,l⟩ := compareMask .ltS v c0
+  have ⟨hi,r⟩ := compareMask .geU v f0
+  have ⟨p,q,e⟩ := popTally 16 a _ _ size lo hi (by
+    refine fun j h => ?_
+    have z : lane c0 j = 192 ∧ lane f0 j = 240 := const ⟨j,h⟩
+    simp only [l j h,r j h,bytes j h,z.1,z.2]
+    refine ⟨True.intro,True.intro⟩)
+  have sixteen : (16 : Word).toNat = 16 := rfl
+  have total : 16+16 = 32 := rfl
+  simp only [increment,iun,ipopcnt,BitVec.toNat_add,BitVec.toNat_sub,BitVec.toNat_ofNat,sixteen,total] at *
+  and_intros <;> omega
+
 end Quote
