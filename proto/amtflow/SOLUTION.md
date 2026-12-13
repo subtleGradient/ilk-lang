@@ -456,6 +456,9 @@ leaves the same obstruction under the stated local work law.
 that the original directional medium stays exactly at rest beyond
 its slower front. Two gradient drives alone exclude a continuous
 weak single-pair lift there, with no receiver support.
+[A simple magnetic zero](AMT-DIRECTION-NULLPOINT.md) can even
+exclude a smooth chart in a small ball. A singular angular chart
+can sometimes carry a smooth velocity through such a zero.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
