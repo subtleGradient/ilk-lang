@@ -40,7 +40,8 @@ initial radii of light travel. It tests the leading coefficients, not
 a measured pulse lifetime or a purely second-order skew correction.
 [Including the printed hyperelastic correction](AMT-HYPER-PULSE.md)
 still gives a contradiction within seven radii for every nonnegative
-constant coefficient under the same packet assumptions.
+constant coefficient under the same packet assumptions, as confirmed
+by [independent review](AMT-HYPER-PULSE-REVIEW.md).
 
 [Classifying the stress instead](AMT-PACKET-STRESS.md) leaves a
 Maxwell multiple as the only separately conserved symmetric quadratic
@@ -53,6 +54,13 @@ orthogonality requirements leave a rotational rate undetermined on
 regular patches. [The finite-derivative test](AMT-PACKET-JETS.md)
 uses that freedom to exclude an algebraic load term even when regular
 derivative stresses are allowed. A law fixing that rate changes the test.
+
+[Compact packets](AMT-COMPACT-LIFT.md) expose the price of imposing
+pointwise perpendicular slip and rotational velocity: the free fields
+must start with equal integrated wave energies, and setting the
+curl-free part of the rotational rate to zero forbids a nonzero
+packet from escaping its initial support. The missing rate needs an
+evolution or a different source interpretation.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
