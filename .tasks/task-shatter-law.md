@@ -1562,6 +1562,11 @@ obeying the projected slip condition exactly.
 confirms the source requirement. [AT280](../proto/amtflow/AMT-CONE-SOLENOIDAL.md)
 tests a local exact front. Check actual signal
 speeds within load, including the rotational wedge.
+
+[AT280 review](../proto/amtflow/AMT-CONE-SOLENOIDAL-REVIEW.md)
+confirms the front. [AT281](../proto/amtflow/AMT-CONE-LOADED-SOUND.md)
+tests loaded sound. Derive the reciprocal stress
+repair and test its cold scalar branch.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

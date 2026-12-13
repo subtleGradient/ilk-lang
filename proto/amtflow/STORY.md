@@ -628,6 +628,14 @@ deliberate planar reverse tests with external data.
 The next decision turns on whether perturbations
 *inside* load also respect the physical cone.
 
+The [loaded sound test](AMT-CONE-LOADED-SOUND.md)
+finds an exact traveling change that outruns even
+baseline light. Keeping the same pressure derivative
+and suppressing that response would cost the desired
+longitudinal mode. Instead test a change of translation
+stress derived from the required cone. This is our
+comparison, not a reinterpretation of the printed law.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

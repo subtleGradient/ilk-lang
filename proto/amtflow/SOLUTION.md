@@ -808,6 +808,12 @@ the sink requirement. [Solenoidal front](AMT-CONE-SOLENOIDAL.md)
 gives a local exact family with projected slip and
 a singular independent axis, of arbitrarily high
 finite matching order but without rotation.
+[Solenoidal review](AMT-CONE-SOLENOIDAL-REVIEW.md)
+confirms the local lift and failure of the free
+skew wave equation. [Loaded sound](AMT-CONE-LOADED-SOUND.md)
+finds a longitudinal speed `1/q` along the wedge
+axis, faster than both baseline light and the
+reciprocal cone for every loaded q.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.
