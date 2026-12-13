@@ -1210,6 +1210,10 @@ from single-slice observations with a phase boundary.
 confirms the hidden distinction. [AT214](../proto/amtflow/AMT-NULL-PHASE-INVERSE.md)
 tests conditional recovery. Return to one clock and
 test derivative mixing against a field redefinition.
+[AT214 review](../proto/amtflow/AMT-NULL-PHASE-INVERSE-REVIEW.md)
+checks the inverse. [AT215](../proto/amtflow/AMT-NULL-DERIVATIVE.md)
+tests a completed shift. Classify the incomplete
+quadratic mixing and its constrained cold propagation.
 [AT211 review](../proto/amtflow/AMT-NULL-PHASE-OCCUPATION-REVIEW.md)
 confirms the occupation test.
 
