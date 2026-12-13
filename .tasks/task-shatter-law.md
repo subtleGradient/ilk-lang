@@ -15,6 +15,8 @@ Done **only on pass**: independent reconstruction and evolution agree for admiss
 
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
+Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
+
 For any proposed source of persistent mechanical motion, identify which hypothesis of the [SC-1 + R1 recurrence](../proto/amtflow/SC1-RECURRENCE.md) or [nonperiodic limit](../proto/amtflow/SC1-LIMIT.md) argument changes on the reachable trajectory. Adding an unexcited field does not suffice. Keep the uncoupled mechanics for negative controls. Numerical loss of regularity alone does not demonstrate a physical escape.
 
 The [loss audit](../proto/amtflow/AMT-LOSS.md) distinguishes a linear Maxwell constitutive law from an unspecified solid branch. A proposed lossless branch must state its energy, onset, evolution, unloading and return to the relaxing regime; a large Deborah number alone supplies none of these.

@@ -82,6 +82,10 @@ Relativistic motion constrains the material velocity. Whether a weak signal can 
 
 [Relativistic work](AST-WORK.md) can become strain, but speed does not specify how much. Exact plane waves in a proposed solid give compression and expansion at the same speed `0.75c`. A collision can store all the local excess energy at zero speed. In the [printed load formula](AST-BARRIER.md) the diagonal stress diverges while the energy stays finite as q falls to zero. A stronger inertial response can prevent saturation in replacement models, but requires accounting for the extra work and checking wave speeds before the limit.
 
+[Opposite light paths around a ring](AST-RING.md) distinguish two possible readings of [the symmetric metric](AST-CONES.md). For a detector moving at baseline speed `βc`, the difference in return times divided by their sum is `β/q` if the optical frame is fixed in the baseline and `qβ` if it turns with the detector. This assumes the same uniform q, null propagation along the path and a timelike detector. The timing difference exists even at `q=1` with no skew field. Rotating coordinates alone do not demonstrate stored strain.
+
+[Free swirl needs support](AST-SWIRL.md). Pressure alone can balance a stationary column, but for a localized steady flow with only azimuthal velocity, axial balance fixes the isotropic pressure to its far value. A constructed directional stress can instead balance the swirl in three dimensions by lowering the pressure along the orbit. Conservation alone does not tell us whether the material can produce or retain that stress.
+
 ### U2 · Which material numbers can coexist?
 
 For one isotropic displacement with common inertia, the [ratio of squared shear and longitudinal front speeds](LAW-INERTIA.md) is `G/(K+4G/3)`. Inertia cancels. CM's instantaneous moduli give `α/(1+4α/3)`, not `α`. Changing the rest mass or adding passive Maxwell relaxation cannot keep both quoted speeds and these moduli. A shear **amplitude** threshold need not be a propagation speed.
