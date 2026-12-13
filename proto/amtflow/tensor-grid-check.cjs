@@ -15,6 +15,7 @@ async function check(browser, width, height, mobile) {
   page.on('request', r => requests.push(r.url()));
   const click = selector => mobile ? page.tap(selector) : page.click(selector);
   const text = selector => page.innerText(selector);
+  const cells = state => page.locator(`#tensor .tcell.${state}`).count();
   const chooseX = async () => {
     const pad = await page.locator('#split-pad').boundingBox();
     const vertex = [pad.x+pad.width/2,pad.y+pad.height*.12];
@@ -38,15 +39,25 @@ async function check(browser, width, height, mobile) {
   await chooseX();
   assert.deepEqual(await matrix(),[-.25,0,0,0, 0,12,0,0, 0,0,0,0, 0,0,0,0]);
   assert.deepEqual(await page.locator('#tensor .lab-pct').allTextContents(),['100%','0%','0%']);
-  assert.equal(await text('#verdict-word'),'Unequal split');
+  assert.equal(await text('#verdict-word'),'Outside rest model');
+  assert.match(await text('#cell-rule'),/−1\/TT = 4$/);
+  assert.equal(await cells('bad'),3);
+  assert.ok(await page.isVisible('#split-canvas'));
+  assert.equal(await text('#sample-key'),'equal only');
+  assert.match(await page.getAttribute('#plot','aria-valuetext'),/XX \+12 off curve/);
   await click('#split-reset');
   assert.deepEqual(await matrix(),before);
+  assert.ok(await page.isHidden('#split-canvas'));
+  assert.equal(await text('#sample-key'),'reciprocal');
+  assert.equal(await cells('ok'),4);
   assert.equal(await text('#verdict-word'),'Reciprocal');
   await page.press('#split-pad','ArrowRight');
   const tilted = await matrix();
   assert.equal(tilted[0],-.25);
   assert.ok(tilted[10] > tilted[5] && tilted[5] > tilted[15]);
   assert.ok(Math.abs(tilted[5]+tilted[10]+tilted[15]-12) < 1e-12);
+  assert.equal(await cells('bad'),2);
+  assert.match(await page.getAttribute('#plot','aria-valuetext'),/XX \+4 fits, YY .* off curve, ZZ .* off curve/);
   const weights = await page.getAttribute('#split-pad','aria-valuetext');
   await click('.split-help');
   assert.match(await text('#help-title'),/Diagonal split/);
@@ -54,13 +65,16 @@ async function check(browser, width, height, mobile) {
   await click('#pair-time-pct');
   await page.press('#de-bar','Home');
   assert.equal(await text('#verdict-word'),'Limit only');
+  assert.ok(await page.isHidden('#split-canvas'));
+  assert.equal(await cells('ok'),0);
   assert.equal(await page.locator('.tcell').nth(5).innerText(),'—');
   await click('[data-preset="10⁶"]');
-  assert.equal(await text('#verdict-word'),'Unequal split');
+  assert.equal(await text('#verdict-word'),'Outside rest model');
   const scaled = await matrix();
   for (const i of [5,10,15]) assert.ok(Math.abs(scaled[i]/1e6-tilted[i]/4) < 1e-12);
 
   await click('#view-shear');
+  assert.ok(await page.isHidden('#split-canvas'));
   assert.match(await page.getAttribute('#split-pad','aria-valuetext'),/equally shared/);
   await click('[data-preset="+50%"]');
   const a = await matrix();
@@ -82,10 +96,14 @@ async function check(browser, width, height, mobile) {
   await click('#pair-space-pct');
   await page.press('#de-bar','End');
   assert.equal(await text('#verdict-word'),'Over budget');
+  assert.equal(await cells('diag.ok'),4);
+  assert.equal(await cells('shear.bad'),6);
 
   await click('#view-spin');
   await click('[data-preset="α"]');
   assert.equal(await text('#verdict-word'),'Load unresolved');
+  assert.equal(await cells('diag.ok'),4);
+  assert.equal(await cells('shear.warn'),6);
   const spin = await matrix();
   for (const [i,j] of [[11,14],[13,7],[6,9]]) {
     assert.ok(spin[i] < 0);
@@ -103,6 +121,7 @@ async function check(browser, width, height, mobile) {
   await page.press('#view-spin','ArrowRight');
   assert.equal(await page.getAttribute('#view-space','aria-selected'),'true');
   assert.deepEqual(await matrix(),scaled);
+  assert.ok(await page.isVisible('#split-canvas'));
   assert.equal(await page.getAttribute('#split-pad','aria-valuetext'),weights);
   await click('.help-btn');
   assert.ok(await page.isVisible('#help-sheet, .help-sheet'));

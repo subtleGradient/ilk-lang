@@ -6,6 +6,14 @@ Binyamin starts with a finite pressure budget. Background, translation, slip and
 
 The controls specify illustrative tensor entries. Each view isolates one sector, with other skew pairs zero. The readouts are algebraic checks of that sample. There is no evolution, stability test or comparison to observations. The graph markers replace the upload’s object placements with numerical examples.
 
+## Read the matrix
+
+Read row first, column second. The heading evaluates the sample; the cells show which relationships hold. Green fits the rule, red fails, blue marks the macro crossover and amber marks an unresolved load. Gray cells are inactive. A [skew load](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L195-L218) can exceed the budget while the diagonals still satisfy reciprocity.
+
+On **Volumetric Strain**, choose **¼ left** and press the right arrow once on the XYZ triangle. XX stays at 4, YY rises and ZZ falls. The white ring (mean) stays on the dashed reference. Only XX still fits. The [rest-frame rule](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L164-L184) requires `−1 ≤ TT < 0` and **each** spatial entry to equal `−1/TT`. No other Time can satisfy three unequal entries. The split preserves their sum, not their product: `(4,4,4)` and `(6,3,3)` have spatial determinants 64 and 54.
+
+A change of frame is a different operation. In the [shear-free Minkowski example](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L440), the same motion that changes the spatial entries also generates symmetric time–space entries. Those are zero throughout this tab. The example uses raised indices; the grid displays lower indices.
+
 ## Checks to try
 
 - **Volumetric Strain:** choose **¼ left**. Drag the XYZ split from the center to X. The actual XX, YY, ZZ entries go from `(4, 4, 4)` to `(12, 0, 0)`. Their total stays 12, their plotted mean stays 4 and Time stays −¼. Unequal splits are exploratory; tap **equal** to restore the [isotropic spatial block](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L180-L184).
