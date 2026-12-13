@@ -1,5 +1,7 @@
 # What survives a random tensor start?
 
+**[Correction: spatial refinement](PEAK-SPACE.md).** The 7.13× peak below belongs to the 48³ grid. At the same seed-41 site and `ct=33.6`, exact time evolution gave 7.126× on that stencil and 3.152× in the chosen Fourier limit from frame zero. The original recordings and time checks follow.
+
 [Phone replay](https://tosh.tailb4944b.ts.net/amtflow/amt-random-fine.html) · [Offline](amt-random-fine.html) · [Pilot](https://tosh.tailb4944b.ts.net/amtflow/amt-random.html) · [Frozen controls](../../../../.tasks/task-tensor-random.md) · [Run measurements](random.jsonl)
 
 **Start with Transverse → Go to peak.** At step 672 the marked location reaches 7.13 times the spatial mean. By step 736 it is at 0.89. There is another bright region nearby, but following brightness alone would give a misleading impression of continuity.

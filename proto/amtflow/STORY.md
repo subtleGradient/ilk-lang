@@ -2,7 +2,7 @@
 
 **Tom’s question · 2026-12-13.** Can one tensor continuum make independent predictions about physics on the hardware we have? Start with Binyamin’s mechanics and a recorded disturbance. Derive fields and any objects from tensor samples alone. Freeze the setup and predictions before comparing them with observations.
 
-The [7.13× peak](report/cm-front3/RANDOM.md) gives us a smaller question first: did the waves meet there because of the grid? A shorter time step can reproduce the grid’s answer more accurately even when the grid shifts the waves out of phase. And [roll-up](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L167-L188) requires opposing material streams. A bright spot alone cannot establish them.
+**The grid exaggerated the peak.** At the same site and `ct=33.6`, seed 41’s concentration was 7.126× the mean on the original grid but only 3.152× in the [Fourier comparison](report/cm-front3/PEAK-SPACE.md). Both used exact time evolution from the same start. That leaves a weaker bright spot in a numerical control. It tells us neither that anything moved nor that the [opposing streams](../../repos/asymmetric-tensor/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L167-L188) needed for roll-up formed.
 
 [Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md) · [Onset guide](sources/wiki/onset.md)
 

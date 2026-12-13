@@ -2,9 +2,9 @@
 
 [Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md)
 
-**Two checks before interpreting a peak.** For the [7.13× random-start peak](report/cm-front3/RANDOM.md), check whether spatial dispersion changes where and when the waves reinforce each other. Refining time alone leaves the spatial grid fixed.
+**[Spatial check](report/cm-front3/PEAK-SPACE.md).** At `ct=33.6`, seed 41’s marked site gave 7.126× on the original stencil and 3.152× in the chosen Fourier limit. Exact time evolution on both sides isolates sensitivity to the spatial operator. Keep this as a numerical control; a change of brightest site gives no trajectory.
 
-Separately, derive the [coupled update from rest](SOLUTION.md) before attributing a material response to the waves. A lower bound on slip cost could constrain the pressure reserve without identifying the comoving frame or predicting the next symmetric entries.
+The [slip bound](sources/TENSOR-RESERVE.md) limits the pressure reserve without identifying the comoving frame or predicting the next symmetric entries. The [coupled update from rest](SOLUTION.md) remains open.
 
 **State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control.
 

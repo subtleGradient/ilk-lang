@@ -1,5 +1,9 @@
 # How does one continuum make matter?
 
+**[Seed 41: the 7.13× peak depends on the grid](report/cm-front3/PEAK-SPACE.md).** At `(42,20,37)` and `ct=33.6`, exact time evolution gave 7.126× the spatial mean on the 48³ stencil and 3.152× in the Fourier limit. Whole-grid relative L2 error was 0.131% for time stepping against the exact stencil, versus 95.88% for the exact stencil against that limit.
+
+We held one Fourier extension of frame zero fixed, without reprojecting it. Refinement changed both phase and polarization axes. A small longitudinal component remained outside the [transverse premise](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873). This numerical control tests sensitivity to spatial sampling; different maxima establish no trajectory.
+
 **What’s open.** The [weak wave](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1847-L1873) advances the skew entries. The [comoving pressure account](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L145-L203) relates loads to the symmetric diagonals at one instant. We still need a rule that advances both together. At rest the [shear-free dynamic density](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435) vanishes, so the [momentum balance](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L504-L507) alone cannot select the first acceleration.
 
 [Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md) · [Tensor guide](sources/wiki/tensor.md)
@@ -9,8 +13,6 @@
 Changing observer leaves `L` unchanged. Constraining the rest frame can raise the least slip cost; longitudinal and rotational loads further reduce available pressure. The six entries alone select neither the frame, actual `q`, nor the next tensor. Application to the [recordings](report/cm-front3/RANDOM.md) is pending: peak brightness alone gives neither invariant.
 
 **[Random starts, eight seeds](report/cm-front3/RANDOM.md).** In a signed six-entry wave control, roughly one third of raw noise’s squared norm was frozen at initialization. Removing stationary modes still gave transient peaks up to 7.13× the spatial mean. A nearby bright spot was a poor match for the original signed patch. [Watch the refined replay](https://tosh.tailb4944b.ts.net/amtflow/amt-random-fine.html).
-
-**Why check space separately?** The [time audit](report/cm-front3/RANDOM.md#how-much-is-numerical) uses exact time evolution on the same grid. Both calculations share its wavelength-dependent phase errors. Those errors can move or amplify a local interference peak even when the final whole-grid error against that reference is small.
 
 **[Wave load](report/cm-front3/STEP.md#wave-load).** Linear residuals halve with amplitude, while the conditional comoving slip cost falls fourfold. The [pressure reading](sources/TENSOR-WAVE-LOAD.md) does not determine a complete symmetric update.
 
