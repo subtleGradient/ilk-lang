@@ -112,3 +112,100 @@ a scalar normalization κ(t).
 * A speed change needs a split or disformal metric (`K/I ≠ 1`), and B2
   addresses that.
 * Check: the 1D Fresnel amplitudes for `ε = ν = κ`, by exact matching.
+
+## Results against freeze `2065052`
+
+**Widening the comparison cone fails. Feeding the proposed metric back
+does not generally preserve coincident fronts.** These are local principal
+symbol falsifiers for OURS, not [relativistic admission](RELATIVITY.md).
+We use η coordinates, material rest, identity labels unless stated,
+`t=det(Ψη⁻¹Ψᵀ)`, `F₀ᵢ=Eᵢ`, `F₁₂=B_z`, and compare to the proposed
+g-null wave normal. No physical clock law, relaxation, full source
+exchange, reachable domain or signal-support proof is inferred. Both
+sectors vary in the same action; holding u external is a control only.
+
+### S1 · unchanged dynamics
+
+For I-A and I-B, propagation along x, potential y, either `B_z` or `E_y`
+equal to `±1/100`, the temporal determinant has **one distinct root on
+each side** in the frozen open intervals (exact Sturm, endpoints removed).
+For `c=0`, write `w` for the material inertia and `α=1/137`. The restricted
+diagonals are `w(v²−1)+O(ε²)` and `α(v²−1)`; mixing is `−2αε` (magnetic)
+or `−2αvε` (electric). Thus for every fixed finite `c₂` the determinant
+at `1+c₂ε²` starts with `−4α²ε²`, including for `c₂=10⁶`.
+
+**Frozen odd-cone determinant claim false.** At `1+βε` its leading
+coefficient is `4α(wβ²−α)`. For narrowing with `ε=−1/100`, `β=1`
+gives positive determinant and negative material diagonal; `β=1/100`
+gives negative determinant. Either supplies a negative direction.
+
+### S2 · metric inside the action
+
+Write `r=√(1−D)`. With **external fixed** u, constant `r=5/4`, `Ω=1`,
+`β=0`, the positive root at r has multiplicity three. With **label-derived**
+u, `Ψu=0` kills the disformal inverse correction in h, leaving material
+action `−r e_c(h_η)`. Even constant D therefore gives multiplicity **two**
+at r and **one at 1**: a gap in η units, not a common front. With variable
+r, the longitudinal diagonal becomes
+
+    (rw + 2r′e)(v²−1) − 4(r″e + r′w),    e=e_c(I).
+
+Here primes denote t derivatives at 1. **`D′=1, D″=0` fails even at
+zero field:** positive constant and positive v² coefficient mean no
+real longitudinal speed. A positive diagonal at r alone misses this.
+
+For `β=c=0`, at `v=r` the two rows of `X/ε` are
+
+    B_z: −2rκ′ + κD′/r  − q r²
+    E_y: −2κ′  − κD′/r² + q r,     q=κ(1/r−r).
+
+Drop q for external u. The slope matrix has determinant `4κ/r`, but
+the dynamic map is **affine**, not linear: the moving rest frame adds
+mixing even for constant coefficients. With `D′=0` cancellation requires
+opposite κ slopes. With both slopes free these two rows alone allow
+`κ′=0, D′=r²(1−r²)`; coincidence still requires a separate condition
+on the material diagonal involving D″.
+Conformal factors cancel exactly from the Maxwell term, not from
+`√−g F_g²` (weight `Ω⁻⁴`) or the material action.
+
+**B3 not established.** The unrestricted trace argument does not prove
+injectivity on the projected waves. For fixed null k and transverse
+`δF=k∧a`, `k_μ k_ν T_cross^{μν}=0` for every background because
+`k·δF=0` and `k²=0`. This nonconformal test direction need not arise
+from a particular constitutive law. No general metric exclusion follows.
+
+**B4 fails in the transverse sector.** Isolate `D=0, Ω=1, β=1`.
+Write `s=w−e>0`, `μ` for the shear modulus. There is no mixing at
+zero field, but varying the material action twice adds `s v²` to the
+transverse field diagonal. Its squared speed is `α/(α+s)`, not 1.
+The frozen three-dimensional kernel is therefore wrong. For parallel
+`F₀ₓ=b` the null speed is `√(1+b²)−b k_x` (the draft used the opposite
+sign). The material diagonal is `w(v²−1)/√(1+b²)` for constant κ;
+at `b=3/4` the forward direction is negative and the reverse positive.
+
+For transverse backgrounds the exact slopes of X at 1 are
+`−2κ′−s` (magnetic) and `−2κ′−(w−2μ−s)` (electric). On this slice the
+material term to quadratic field order adds `½ S E_rest,y²`, with
+`S=2∂e_c/∂h_yy−e_c`, `S(0)=s`, `∂ζ S=w−2μ` for longitudinal amplitude ζ.
+The first electric prediction during recovery omitted the boost of the
+wave magnetic field: `E_rest,y=E_y−v a_y+vζ(B_z+a_y)+…`. It predicted
+`−415/411` for I-A instead of `−419/822`; the missing term contributes
+`+s`. The check extracts the derivative by exact polynomial interpolation
+after clearing the metric denominator, not a small-step quotient.
+
+### S3 · normalization versus speed
+
+**Reflection without bulk delay** holds for a stationary sharp step,
+linear probes about zero field and no surface sources. At uniform label
+stretch λ the transverse pencil is `αλ⁶(v²−1)`; changing λ changes
+impedance, not the root. Matching tangential E and H gives the frozen
+amplitudes and balances flux `κ₁(1−r²)=κ₂τ²`. A change in the ratio
+of magnetic to electric coefficients changes speed. Neither observation
+by itself identifies a unique microscopic law.
+
+All six regression checks passed on tosh (37.582 s), including the
+counterexamples above. Replay from the repository root:
+
+```sh
+tools/ilk-remote --lane amt-split-resume --no-merge tosh -- nice -n 15 ilk-python proto/amtflow/shatter/ast_split_check.py
+```
