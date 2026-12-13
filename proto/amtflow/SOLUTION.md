@@ -987,6 +987,12 @@ the threshold; the trial interval is only sufficient.
 bounded action. [Layered ground test](AMT-NULL-PHASE-GROUND.md)
 places loss of the weak-gradient energy floor at `1/√2`,
 before the static tilt can amplify.
+[Layer review](AMT-NULL-PHASE-GROUND-REVIEW.md) confirms
+the endpoint failure, including the negative quartic work.
+[Traveling phase](AMT-NULL-PHASE-TRAVEL.md) changes that
+conclusion for a moving reservoir: opposite laboratory
+frequency signs can give linear growth even inside the
+positive-work range. The background is prepared.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 

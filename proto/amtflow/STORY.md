@@ -445,6 +445,18 @@ Its slope can preserve weak emission, but a bounded
 primitive may also remove the instability. Both predictions
 matter; no numerical saturation is a constitutive repair.
 
+## A moving energy reservoir · 2026-12-13
+
+The [static phase band](AMT-NULL-PHASE-BAND.md) needs
+more coupling than the [layered energy test](AMT-NULL-PHASE-GROUND.md)
+allows. A relative clock **rate** as well as tilt makes
+the interaction travel. This changes the energy available
+to linear disturbances without changing the causal cone.
+Test [frequency mixing](AMT-NULL-PHASE-TRAVEL.md) at
+positive ground work, then check whether mechanical
+data excite it. A prescribed moving phase is a reverse
+control, not evidence that the medium makes one.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?
