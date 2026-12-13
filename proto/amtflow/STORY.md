@@ -219,6 +219,16 @@ control. The next physical question is whether the tensor has
 a reversible way to carry stress that survives when this particular
 shear loss has stopped.
 
+## First curl versus the physical wedge · 2026-12-13
+
+The [two-shape calculation](AMT-ENTROPY-COMMUTATOR.md) found a way
+for successive potential motions to make a gauge curl. The
+[velocity-sum test](AMT-ENTROPY-VELOCITY.md) catches a problem that
+the curl alone would hide. If the velocity decomposed in PP is
+the material motion we prescribed, that same curl cannot be the
+required wedge. Before trying another coupling, check what assigning
+inertia to the rotational velocity itself costs the wave law.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

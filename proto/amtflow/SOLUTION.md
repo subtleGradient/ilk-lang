@@ -318,8 +318,11 @@ confirm exchange and weak frozen support before adding a source.
 [The bath review](AMT-ENTROPY-ONSET-REVIEW.md) finds a large-drift
 failure. [A two-shape test](AMT-ENTROPY-COMMUTATOR.md) instead
 uses the original and relaxing material metrics. Their misalignment
-can generate a magnetic curl in a controlled potential motion,
-pending a velocity-split test.
+can generate a magnetic curl in a controlled potential motion.
+[The velocity-sum test](AMT-ENTROPY-VELOCITY.md) rejects identifying
+that field with the PP wedge if the PP velocity sum is material
+motion. The free mechanical and skew spectra also disagree under
+this identification.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
