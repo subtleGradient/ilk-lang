@@ -11,10 +11,11 @@ We test signed lower planes in the [indexed convention](../../sources/wiki/tenso
 Keeping the longitudinal mismatch stationary is our numerical extension.
 This is a synthetic regression, not evidence for a physical peak.
 
-**Frozen, not run.** At `47ea97c` the [D4 checks](GPU-ORDER4.md) were
-specified but their verification receipt was pending. Require committed
-passing verification before dispatch. The [exact-time budget](PEAK-BUDGET.md)
-does not establish a pass with split time stepping.
+**D4 passed both frozen gates.** Across 61 times the worst common-grid
+relative L² was 0.496485% at ct=48. Site concentration at ct=33.6 was
+3.145994650× versus 3.152275171× in the Fourier limit (0.199238% error).
+The protocol was frozen in `9478715` and run after [D4 verification](GPU-ORDER4.md)
+at `fb77e53`.
 
 ## Protocol
 
@@ -44,11 +45,44 @@ does not establish a pass with split time stepping.
   Report total time and Linux peak RSS. Optional `--order 6` selects 96³,
   dx=1/2 and every second node only after separate D6 backend verification.
 
-## Dispatch after verification
+## D4 result and receipt
 
-From the repository root, new tosh lane, exclusive lock, 3 GiB host
-memory ceiling and one CPU quota:
+Relative L² fractions, normalized by the second member of each pair:
+
+| Comparison | ct=33.6 | Maximum (all at ct=48) |
+|---|---:|---:|
+| GPU / Fourier limit | 0.003477050 | 0.004964854 |
+| GPU / exact-time D4 | 0.001832645 | 0.002614558 |
+| Exact-time D4 / Fourier limit | 0.004744249 | 0.006775663 |
+
+Initial round trip: 5.3744e−16. The site error fraction was 0.001992377.
+Exact-time D4 gave 3.147413751×, reproducing the [spatial budget](PEAK-BUDGET.md).
+Time splitting partly offset spatial error in the endpoint field but
+increased the site discrepancy. The smaller combined field error does
+not imply a more accurate spatial stencil.
+
+On tosh (GTX 1080, driver 580.196.11, NumPy 2.5.5), the GPU stream took
+7.0871 s. Input took 0.5818 s, lift/expansion/check 0.6120 s, common-node
+copies 0.1117 s, oracle/scoring 3.9652 s. Total 12.3609 s; peak host RSS
+753,444 KiB. Device state 143,327,232 bytes, excluding CUDA overhead.
+Full stdout `~/ilk-lanes/cm-peak-gpu/d4.log` SHA-256:
+`fc499d2594ff7edfe4b08c122d663c56218956bb411d9f822caa60fc76108824`.
+
+Extracted with `git archive` into a fresh `~/ilk-lanes/cm-peak-gpu`
+on tosh. Under `proto/amtflow/shatter`, only `amt_peak_gpu.py` came from
+`9478715`; `amt_gpu.py`, `amt_gpu.cu` and sibling Python dependencies
+`amt_{skew_order4,skew_exact,transverse,record,sample,peak_oracle,peak_budget,peak_space}`
+came from `fb77e53`. Verified remote Git blob IDs in replay, driver,
+kernel order:
+
+```text
+e3f8be0c8f78599a9a01c3c63c266677baad5bca
+191752d21a0f52c98c7daa246d18b7dad87205a3
+37eeda005649ac13fb97ea0143f871736eed6257
+```
+
+From that lane, exclusive lock, 3 GiB host memory ceiling and one CPU quota:
 
 ```sh
-tools/ilk-remote --no-merge --lane cm-peak-gpu tosh -- nice -n 15 timeout 300 flock -x -w 60 ../amtflow-env/gpu.lock systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 -p CPUQuota=100% env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../amtflow-env/.venv/bin/python -u proto/amtflow/shatter/amt_peak_gpu.py ../cm-front3/random02/41-transverse.amt
+nice -n 15 timeout 300 flock -x -w 60 ../amtflow-env/gpu.lock systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 -p CPUQuota=100% env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../amtflow-env/.venv/bin/python -u proto/amtflow/shatter/amt_peak_gpu.py ../cm-front3/random02/41-transverse.amt > d4.log
 ```
