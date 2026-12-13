@@ -326,6 +326,14 @@ An extra scalar coupling to the temporal potential could use
 the existing material axis, but it must pay for the reciprocal
 longitudinal response in the relativistic signal test.
 
+The [entropy deposit](AMT-ROTATION-DEPOSIT.md) can start a
+magnetic response, but the [moving lift tests](AMT-ROTATION-BRACKETS.md)
+show why seeing a curl does not settle the question. Return to
+the tensor itself. Which measured magnetic slots could possibly
+come from a spatial wedge when the local rest planes turn?
+Separate what the tensor already fixes from additional history
+before adding further source terms.
+
 ## What to carry into the next session
 
 1. Read the [current answer](SOLUTION.md) and the relevant linked evidence. Look for the least justified identification. Can we eliminate an entire family before running a campaign?

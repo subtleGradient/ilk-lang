@@ -575,6 +575,10 @@ spatial Clebsch pair.
 two distinct failures. [A spacetime bracket test](AMT-ROTATION-BRACKETS.md)
 also excludes replacement single-pair rotations perpendicular
 to slip for an open set of drives.
+[Bracket review](AMT-ROTATION-BRACKETS-REVIEW.md) confirms
+the obstruction. [A twisting-plane test](AMT-ROTATION-TWIST.md)
+also rejects the projected wedge alone for a locally rotational
+drive with zero total torque.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
