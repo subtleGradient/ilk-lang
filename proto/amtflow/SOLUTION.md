@@ -708,6 +708,11 @@ confirms the coefficient. [Finite-jet forcing](AMT-OPTICAL-RESIDUAL-JET.md)
 cannot repair this class of scalar waves: on the affine
 probe the missing cancellation tracks accumulated shear,
 even though every local free skew derivative is stationary.
+[Jet review](AMT-OPTICAL-RESIDUAL-JET-REVIEW.md) verifies the
+conditional exclusion. [A gapless primitive](AMT-ROTATION-GAPLESS.md)
+supplies the missing history, but its two tested gradient
+energies leak transverse slip and lose characteristic
+stiffness at positive q on a uniform release.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
