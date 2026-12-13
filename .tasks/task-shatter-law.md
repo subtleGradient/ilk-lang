@@ -1480,6 +1480,11 @@ the exposing normal and using integrated layer thickness.
 verifies causal sheets. [AT265](../proto/amtflow/AMT-CONE-ARRIVAL.md)
 tests spacelike sheets. Remove differentiability of
 the earliest arrival by varying the support function.
+
+[AT265 review](../proto/amtflow/AMT-CONE-ARRIVAL-REVIEW.md)
+verifies the spacelike case. [AT266](../proto/amtflow/AMT-CONE-TILTS.md)
+tests contact volume. Use a local convex correction
+on the small complement of typical vertical fibers.
 [AT219 review](../proto/amtflow/AMT-NULL-DERIVATIVE-VECTOR-REVIEW.md)
 confirms the affine result.
 [AT218 review](../proto/amtflow/AMT-NULL-DERIVATIVE-DUAL-REVIEW.md)

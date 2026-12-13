@@ -790,6 +790,9 @@ tests pressure concentrated on causal surfaces.
 [Sheet review](AMT-CONE-SHEETS-REVIEW.md) confirms
 the causal case. [Arrival test](AMT-CONE-ARRIVAL.md)
 tests spacelike support sheets with one-sided thickness.
+[Arrival review](AMT-CONE-ARRIVAL-REVIEW.md) confirms
+the sheet argument. [Tilt convexity](AMT-CONE-TILTS.md)
+tests rough first arrivals without a graph assumption.
 [Leading torsion recoil](AMT-RECOIL-SLAB.md) fails on
 every positive-duration compact slab under AT4's coefficient
 assumptions, by adding a zero double divergence from the
