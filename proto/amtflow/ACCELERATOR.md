@@ -2,11 +2,11 @@
 
 [Accelerator tasks](../../.tasks/task-shatter-accelerator.md) · [Pressure bound](../../.tasks/task-tensor-reserve.md)
 
-**[Spatial check](report/cm-front3/PEAK-SPACE.md).** At `ct=33.6`, seed 41’s marked site gave 7.126× on the original stencil and 3.152× in the chosen Fourier limit. Exact time evolution on both sides isolates sensitivity to the spatial operator. Keep this as a numerical control; a change of brightest site gives no trajectory.
+**What blocks the first coupled step?** The [linear calculation](sources/TENSOR-SYMBOL.md) and [120 loaded checks](report/cm-front3/SYMBOL.md) leave two propagating skew polarizations. Total conservation still allows offsetting changes in the spatial mean at loaded rest. At cold rest, the [quadratic pressure cost](sources/TENSOR-SECOND-VARIATION.md) tests where the linear argument ends. Check a proposed response against [covariant stress](sources/TENSOR-MIXED-ORDER.md) and distinguish [spatial from spacetime compatibility](sources/TENSOR-OPERATOR-BRIDGE.md).
 
-The [slip bound](sources/TENSOR-RESERVE.md) limits the pressure reserve without identifying the comoving frame or predicting the next symmetric entries. The [coupled update from rest](SOLUTION.md) remains open.
+**[Numerical control](report/cm-front3/PEAK-SPACE.md).** At `ct=33.6`, seed 41’s marked site gave 7.126× on the original stencil and 3.152× in the chosen Fourier limit. The [independent check](shatter/amt_peak_oracle.py) reproduced 3.152× and gave 3.175× after transverse projection. These scores establish no trajectory or [pressure response](SOLUTION.md).
 
-**State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control.
+**State direction:** [tensor samples → observables](report/cm-front3/TENSOR.md). Derive fields and cavity geometry from the tensor in space and time. Keep the displacement run below as a numerical control. At rest the [shear-free dynamic density](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L421-L435) vanishes, so the [momentum balance](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L504-L507) alone cannot select the first acceleration.
 
 **[Watch the first 3D replay](report/cm-front3/offset.html)** · [Controls and reproduction](report/cm-front3/README.md). The imposed patch already produces curl near the launch face. Keep the independent single-front runs when attributing any later signal.
 
