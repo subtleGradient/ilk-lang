@@ -826,6 +826,11 @@ tests immediate scalar departure for compact rates.
 immediate exit. [Kelvin transport](AMT-INVERSE-KELVIN.md)
 tests whether freeing the material axis at vacuum
 can avoid it for the symmetric inverse stress.
+[Kelvin review](AMT-INVERSE-KELVIN-REVIEW.md)
+confirms the free-axis exclusion from rest.
+[Bilateral collar test](AMT-INVERSE-COLLAR.md)
+tests incoming motion and other isotropic laws
+with the same cold sound speed.
 [Concentration test](AMT-CONE-CONCENTRATION.md)
 recovers light speed under a local exponential
 pressure moment even when q approaches zero.

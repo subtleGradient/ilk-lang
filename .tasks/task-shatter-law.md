@@ -1579,6 +1579,13 @@ verifies the inverse-stress control. [AT283](../proto/amtflow/AMT-INVERSE-EDGE.m
 tests the scalar edge. Drop the scalar assumption
 and test creation of canonical vorticity at vacuum.
 
+[AT284 review](../proto/amtflow/AMT-INVERSE-KELVIN-REVIEW.md)
+confirms the regular symmetric obstruction.
+[AT285](../proto/amtflow/AMT-INVERSE-COLLAR.md)
+tests nonflat data. Replace zero enthalpy by a
+filled bath, testing the exact optical cone as
+an integrability condition on one scalar action.
+
 [AT283 review](../proto/amtflow/AMT-INVERSE-EDGE-REVIEW.md)
 confirms immediate scalar exit. [AT284](../proto/amtflow/AMT-INVERSE-KELVIN.md)
 tests the free axis. Use both null directions to
