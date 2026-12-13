@@ -49,6 +49,8 @@ The original failure is [mechanically reachable for some potentials](../proto/am
 
 Distinguish [small-release scattering](../proto/amtflow/AST-CUBIC-SCATTER.md) from [conditional retention of a prepared moving energy core](../proto/amtflow/AST-CUBIC-TRACK.md). [Independent review](../proto/amtflow/AST-CUBIC-TRACK-REVIEW.md) upheld tracking and corrected a separate cubic rate. [Short-time focusing](../proto/amtflow/AST-CUBIC-REGULARITY.md) defeats automatic Lipschitz propagation but fits the [integrated slope test](../proto/amtflow/AST-CUBIC-SPIKES.md). Derive or falsify long-time control of the remaining amplitude, gradient and smoothness hypotheses. Neither theorem supplies capture from neutral rest.
 
+[Successive disjoint foci](../proto/amtflow/AST-CUBIC-TRAIN.md) defeat a uniform integrated maximum. The [local overlap condition](../proto/amtflow/AST-CUBIC-OVERLAP.md) tolerates that family but needs scalar regularity beyond energy. Separate counterexamples to a norm bound from actual loss of concentration.
+
 Tom's strain hypothesis: [test the onset](../proto/amtflow/AST-ONSET.md), derive physical clock and signal cones from the same state, and track signed work into invariant strain. [Matched speeds](../proto/amtflow/AST-WORK.md) do not fix compression. [Divergent stress](../proto/amtflow/AST-BARRIER.md) does not prove an energy barrier. For swirl, predict which velocity enters the [loop bound](../proto/amtflow/AST-LOOP.md), how torque changes the split, and which frame carries the light cone.
 
 Use the [two-pulse timing discriminator](../proto/amtflow/AST-RING.md) for proposals using S. Specify the detector and cone velocities separately and how they are calibrated. A coordinate transformation is not an equation of motion for either one.
