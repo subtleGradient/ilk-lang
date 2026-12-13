@@ -398,6 +398,12 @@ the escaping ray. [A supported receiver](AMT-DIRECTION-STILL.md)
 removes the temporal ambiguity on an exactly stationary slice.
 The next question is whether making rotation itself dynamical
 can supply the missing optical response.
+[Long-wave review](AMT-DIRECTION-LONG-REVIEW.md) and [receiver
+review](AMT-DIRECTION-STILL-REVIEW.md) confirm the controlled
+exclusions. [An explicit rotation oscillator](AMT-ROTATION-MASS.md)
+does bound all three signals by the two-load speed in a fixed
+bath. Its free frequency gap and extra longitudinal response
+conflict with the printed transverse system.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
