@@ -51,3 +51,139 @@ used as proof. A failed prediction reopens its claim.
 oblique mixing beyond the curl structure, nonlinear evolution, R1
 relaxation during the wave (frozen memory), and boundaries. Every
 surviving coefficient function is a knob unless sourced.
+
+## Results · 2026-12-12
+
+**T1 and T2 hold as frozen. T3 holds: the loophole is narrowed to an
+explicit window, not closed.** On homogeneous strained backgrounds a
+healthy derivative coupling must be electrically degenerate. With a
+constant shift, degeneracy is an exact redefinition. One residual
+magnetic coupling survives transverse-plane causality only inside
+`c² ≤ 2|γ|(1−r)D/α`. That needs a new positive vorticity-gradient
+inertia `|γ|` and a new function `c(D)`. Both are knobs with no source;
+they vanish at rest and at `r=1`. Under LAW-SOURCE's no-knob criterion
+the route stays rejected. As physics it is a narrow, testable family.
+
+### T1 · Necessary degeneracy (proved)
+
+At `k=0` the magnetic terms drop out, and for each eigen-direction `m>0`
+of the material inertia
+
+    det K = Ω²(mε + εSΩ),     S = β_E − κ_E²/ε.
+
+The extra root is `Ω* = −m/S`. **`S>0`:** `Ω*<0`, a mode growing at rate
+`√(m/S)`. **`S<0`:** at the root `K₂₂ = εΩ* > 0` and `K₁₁K₂₂ = |K₁₂|²`,
+so `tr K > 0`, while `det′(Ω*) = εSΩ*² < 0`. The adjugate rule gives
+negative Krein energy: a **ghost**. Both are simple roots, so they
+persist for small `k>0`. The argument uses only kinetics and the
+isotropic field coefficients. It holds for anisotropic `M` and every
+`D`, `r`, mass and heat, with memory frozen.
+
+**Corollary.** LAW-SOURCE's constant `(κ, β=κ²/g)` is degenerate only at
+`D=0`. For every `D>0` we have `S = κ²(ε−g)/(gε) > 0`, and the
+growth rate² is `m g ε α/(2Dκ²)`. That **diverges as D→0⁺**: the
+infinitesimally strained medium is violently unstable. Constant
+coefficients are therefore rejected. A consistent shift must scale
+with G1's `ε(D)`.
+
+Checks: the `k=0` roots and the cubic coefficient `εS`; the Krein
+energy computed directly in `ℚ(ω)[i]` (negative for `S<0`); the
+negative root for `S>0`; and the exact strain formula, monotone over
+`D = 10⁻², 10⁻⁴, 10⁻⁶`.
+
+### T2 · Degeneracy forces a redefinition only for constant λ
+
+With `S=0`, the electric part is `½ε(E−λW_E)²`, `λ=κ_E/ε`. Exactly,
+`F − λdw = F′ + dλ∧w` with `F′ = F − d(λw)`, and
+`d(λdw) = dλ∧dw ≠ 0` unless `dλ=0`. For constant λ the electric
+sector is a field redefinition and generates nothing independent
+(LAW-SOURCE C3). For a state-dependent `λ(s, Φ, χ)` the remainder
+`dλ∧w` is a **real** source:
+
+* **Linear order, around rest:** `dλ∧u♭` has electric part `∇λ′` (curl-free) and no magnetic part. It sources only a longitudinal, slaved polarization `E′_L = −∇λ′` through Gauss's law: compressions polarize locally, with no transverse radiation.
+* **Second order:** `dλ∧v` has a rotational electric part `∂_tλ v` and a magnetic part `∇λ×v`. This is the first transverse source. Its health is **not** analyzed here.
+
+`λ(state)` is a new constitutive function. PP's reading `E ∝ αv_⊥/c`
+([PP 208–218](../../repos/asymmetric-tensor/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L208))
+suggests a constant, which gives no source.
+
+Checks, exact polynomial fields:
+
+* the identity `F − λdw = F′ + dλ∧w`, and that `F − λdw` is not closed for variable λ but closed for constant λ;
+* the linear source is curl-free with zero magnetic part;
+* the second-order source has both a curl and a magnetic part.
+
+### T3 · Constant shift plus an unmatched magnetic coupling
+
+The completed squares are exact. The electric part is `½εE′²`. The
+magnetic remainder is `c B′·W_B − ½γW_B²` with `c = κ_B−λν` and
+`γ = β_B + (c²−κ_B²)/ν`. At the shift value `β_B = λ²ν`, `γ = −2λc`.
+For the transverse plane pair on isotropic backgrounds
+
+    P(Ω) = (mΩ − μk² − γk²Ω)(εΩ − νk²) − c²k⁴Ω,
+
+with:
+
+    P(0)   = μνk⁴ > 0,
+    P(Ω_m) = −c²k⁴Ω_m ≤ 0,   where Ω_m = μk²/(m−γk²),
+    P(k²)  = k⁴[(m−μ)(ε−ν) + k²(|γ|(ε−ν) − c²)].
+
+**Theorem (transverse plane, isotropic `B_el = I`, frozen memory).**
+The pair is stable, has positive kinetic energy and positive Krein energy
+in every mode, and has every phase speed ≤ c for every `k`, **iff**
+`γ ≤ 0`, and `c² ≤ |γ|(ε−ν)` with `c = 0` when `γ = 0`. The front speed
+is `√((ν + c²/|γ|)/ε)`.
+
+* **Sufficiency.** `m>μ` and `ε≥ν`, so `P(k²) ≥ 0`. With a positive leading coefficient, both roots lie in `(0, k²]`. At the lower root `K₁₁ < 0` and `P′ < 0`; at the upper root `K₁₁ > 0` and `P′ > 0`. Since `K₁₁K₂₂ ≥ 0`, `tr K` has the sign of `K₁₁`, so both Krein energies are positive. The ω-dependent shear preserves Krein signs at null vectors.
+* **Necessity.**
+  * `γ>0` makes the `ξ` kinetic coefficient `m − γk²` negative at large `k`.
+  * `γ=0, c≠0` gives `P(Mk²) < 0` for every `M` at large `k`, so `ω ∝ k²` and there is no finite front.
+  * `γ<0, c² > |γ|(ε−ν)` gives `P(k²) < 0` at large `k`, a superluminal root.
+
+**Consequences.**
+
+* `ε−ν = 2(1−r)D/α`, so `c ≠ 0` is impossible at `D=0` (LAW-SOURCE's rest result) and at `r=1`.
+* At the shift value, the window is `0 < c/λ ≤ 2(ε−ν)`.
+* Inside the window, `curl(c W_B)` is a real **transverse** source driven by vorticity-rate gradients in strained matter. Its strength is bounded by `√(2|γ|(1−r)D/α)`.
+
+Checks:
+
+* the completed squares at several coefficient sets, and the identity `γ = −2λc`;
+* an inside example (`m=2, μ=3/2, ε=2, ν=1, γ=−1, c=½`, `k²=1`) in the **original** sector coefficients (`κ_E=2, β_E=2, κ_B=3/2, β_B=1`): roots `3/8, 2/3`, both with positive Krein energy computed directly; the determinant is invariant under the shift;
+* the identities for `P(0)`, `P(Ω_m)` and `P(k²)` at three `k`;
+* outside (`c²=9/4`): superluminal at `k²=100`;
+* `γ=0`: negative at `Ω = Mk²` for `M` up to 1000;
+* `γ>0`: kinetic sign flips;
+* `ε=ν`: superluminal at every sampled `k`.
+
+### Verdict and what remains
+
+| Coupling on strained backgrounds | Result |
+|---|---|
+| Constant `κ, β` (rest-degenerate) | **rejected**: growth rate diverging as `D→0⁺` (T1) |
+| Non-degenerate electric (`S≠0`) | **rejected**: ghost or growth (T1) |
+| Degenerate, constant λ, matched magnetic | exact redefinition; no independent generation |
+| Degenerate, variable `λ(state)` | real longitudinal (linear) and transverse (second-order) sources; new function; health at second order open |
+| Constant λ plus unmatched magnetic `(c, γ)` | **survives** transverse-plane causality iff `γ ≤ 0`, `c² ≤ 2|γ|(1−r)D/α`; two new functions; zero at rest and at `r=1` |
+
+**Prediction if that family were adopted.** It would make three observable
+claims, each a falsifier:
+
+* Transverse field is generated by vorticity in strained matter only for `r<1`, with amplitude ≤ O(√D).
+* The material acquires an extra positive inertia for velocity curl, which raises the frozen shear branch at large `k`.
+* The fastest transverse front, `√((ν + c²/|γ|)/ε)`, lies between `√(ν/ε)` and c.
+
+**Open.** Anisotropic backgrounds and oblique and longitudinal mixing for
+T3; second-order health of T2; R1 relaxation during the wave; nonlinear
+evolution; boundaries.
+
+### Replay
+
+```sh
+tools/ilk-remote --lane amt-source --no-merge cake -- nice -n 10 env \
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  ilk-python -B proto/amtflow/shatter/law_source_loaded_check.py
+```
+
+2026-12-12, cake (Apple M4), one BLAS thread: **5/5 OK on the first run**,
+0.005 s. Exact rationals and polynomials; no sampling used as proof.
