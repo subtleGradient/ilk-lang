@@ -166,12 +166,17 @@ confirms the contradiction for either matched curl convention.
 a matched start that overspends the available load. [A nodal annulus](AMT-OPTICAL-NODE.md)
 tests the pure shear branch with arbitrary curl-free rotational
 rate. Even that freedom cannot supply the required scale acceleration
-everywhere on the annulus.
+everywhere on the annulus. [Independent review](AMT-OPTICAL-NODE-REVIEW.md)
+gives a nonzero minimum mismatch on three radii.
 [A second test](AMT-OPTICAL-CENTER.md) uses three half-turns to
 prevent any signed velocity from filling the deficit at the center.
 There the shear gradient is nonzero even though the velocity,
 divergence and curl are zero. A compensating gradient term would
 need its own work and signal-speed tests.
+[Completing the scale gradient square](AMT-OPTICAL-GRADIENT.md)
+passes that center test, but the reciprocal term with the unchanged
+canonical variables fails a finite-signal test on a loaded background.
+Dropping the reaction is not an energy-conserving fix.
 
 Imagine watching the same experiment three times. First you see where the disturbance goes. Then you see whether anything stays together. Finally you see what happens when two survivors meet. These are the three figures the finished answer must explain.
 
