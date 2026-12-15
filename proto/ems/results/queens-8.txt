@@ -1,0 +1,26 @@
+8-Queens, 100 trials; solved = a valid board
+  sums     P=128  steps=0    lowest-energy board:   0/100   any:   0/100   4.1 ms/trial
+  sums     P=1    steps=20   lowest-energy board:   0/100   any:   0/100   2.7 ms/trial
+  sums     P=8    steps=20   lowest-energy board:   0/100   any:   0/100   2.8 ms/trial
+  sums     P=128  steps=20   lowest-energy board:   8/100   any:   8/100   6.4 ms/trial
+  sums     P=256  steps=20   lowest-energy board:  13/100   any:  14/100   13.4 ms/trial
+  sums     P=128  steps=100  lowest-energy board:  26/100   any:  26/100   23.6 ms/trial
+  nearest  P=128  steps=0    lowest-energy board:   0/100   any:   0/100   4.7 ms/trial
+  nearest  P=1    steps=20   lowest-energy board:   0/100   any:   0/100   10.0 ms/trial
+  nearest  P=8    steps=20   lowest-energy board:   0/100   any:   0/100   14.9 ms/trial
+  nearest  P=128  steps=20   lowest-energy board:   0/100   any:   0/100   64.1 ms/trial
+  nearest  P=256  steps=20   lowest-energy board:   1/100   any:   1/100   114.3 ms/trial
+  nearest  P=128  steps=100  lowest-energy board:   0/100   any:   0/100   290.0 ms/trial
+  ideal    P=128  steps=0    lowest-energy board:   0/100   any:   0/100   44.2 ms/trial
+  ideal    P=1    steps=20   lowest-energy board:   0/100   any:   0/100   31.5 ms/trial
+  ideal    P=8    steps=20   lowest-energy board:   2/100   any:   2/100   73.1 ms/trial
+  ideal    P=128  steps=20   lowest-energy board:  33/100   any:  64/100   904.8 ms/trial
+  ideal    P=256  steps=20   lowest-energy board:  42/100   any:  83/100   1546.0 ms/trial
+  ideal    P=128  steps=100  lowest-energy board:  28/100   any:  73/100   4252.4 ms/trial
+  ideal0   P=128  steps=0    lowest-energy board:   0/100   any:   0/100   61.1 ms/trial
+  ideal0   P=1    steps=20   lowest-energy board:   0/100   any:   0/100   35.9 ms/trial
+  ideal0   P=8    steps=20   lowest-energy board:   0/100   any:   0/100   79.9 ms/trial
+  ideal0   P=128  steps=20   lowest-energy board:   0/100   any:   2/100   1028.9 ms/trial
+  ideal0   P=256  steps=20   lowest-energy board:   0/100   any:   4/100   1713.9 ms/trial
+  ideal0   P=128  steps=100  lowest-energy board:   0/100   any:   0/100   4498.6 ms/trial
+min-conflicts, no energy model: 100/100, median 43 moves, 58.6 ms/trial (plain Python)
