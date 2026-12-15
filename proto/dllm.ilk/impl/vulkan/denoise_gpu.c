@@ -11,6 +11,7 @@ long ilk_denoise_gpu__vulkan(void *mm, void *ag, const int32_t *ids, int32_t *to
   dllm_gpu *G = (dllm_gpu *)ag;
   if (!G || G->m != m || G->host_w != m->packed) return -5;
   if (L < 1 || L > DLLM_MAXL || lo < 0 || lo > hi || hi > L || bs < 0) return -1;
+  if (bs > 0) return -6;                  /* BD3LM's block step (prefix cut at lo, K/V cache) is CPU-only for now */
   for (long i = 0; i < L; i++) if (ids[i] < 0 || ids[i] >= m->vocab) return -2;
   const long Lq = (L + 15) & ~15L;
   int32_t cols[DLLM_MAXL], kq[DLLM_MAXL];

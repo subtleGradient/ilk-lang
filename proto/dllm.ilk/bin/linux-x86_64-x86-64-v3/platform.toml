@@ -36,11 +36,12 @@ selftest = "cpu"
 tol = 0.0
 
 [provenance]
-unit = "e2cdb33d8a588048"
+unit = "df06df3d73df16f5"
 binding = "gemm=x86_64_v3 softmax=x86_64_v3 colscale=c99 expneg=x86_64_v3 rope_heads=c99 rmsnorm=c99 qknorm=c99 addbias=c99 transpose=c99 mask=c99 swiglu=c99 embed=c99 rope_gather=c99 gather=c99 vocab_top1=x86_64_v3 denoise=c99 generate=c99"
-built = "2026-12-06 11:01"
+built = "2026-12-06 13:50"
 gcc = "gcc (GCC) 16.2.1 20260810"
 glslc = "2026.4"
 
 [sha256]
-"libdllm.so" = "c1ff3c0864d1aa30436918f85a15d92498ce37ec8b4b3fe83cc468d8e5a82ab5"
+"libdllm.so" = "ce37e2e8d55c7bd2c132c2c24fcbb6380af1481cd2b87582f09fe57cc9548838"
+bench = "5d9c68d7d39aadeb3af9993f6a3ea4af056d28240adf88b179adfc71f3f40027"

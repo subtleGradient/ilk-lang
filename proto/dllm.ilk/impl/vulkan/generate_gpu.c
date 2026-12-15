@@ -17,6 +17,7 @@ long ilk_generate_gpu__vulkan(void *mm, void *ag, int32_t *x, int32_t *at, long 
   dllm_gpu *G = (dllm_gpu *)ag;
   if (!G || G->m != m || G->host_w != m->packed) return -5;
   const long N = L - P;
+  if (m->block_diffusion) return -6;      /* BD3LM weights: the block schedule is CPU-only for now (generate) */
   if (L > DLLM_MAXL || P < 0 || N < 1 || bs < 1 || N % bs || steps < 1 || steps % (N / bs)) return -1;
   if (s0 < 0 || s0 > s1 || s1 > steps) return -3;
   for (long i = 0; i < L; i++) if (x[i] < 0 || x[i] >= m->vocab) return -2;

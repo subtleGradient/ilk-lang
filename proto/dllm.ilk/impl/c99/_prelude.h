@@ -57,7 +57,25 @@ struct dllm_model {
   float *ws; size_t ws_floats;            /* the arena: one allocation, reused by every call */
   size_t gen_off;                         /* generate's state: the arena after denoise's */
   dllm_pool pool;                         /* worker threads (dllm_open starts them) */
+  /* BD3LM (block diffusion, _bd3lm.c). block_diffusion: generate runs the BD3LM README schedule (weights.toml
+     [config] block_diffusion = true; dllm_set "block_diffusion"). kv_off: the finished-block K/V cache in the arena
+     after generate's state, allocated when block_diffusion is set at open: per layer K feature-major [KV hd][MAXC]
+     then V token-major [MAXC][KV hd]. kv_on (dllm_set "kv_cache", default 1 when allocated): denoise with bs > 0
+     reuses it. Rows [0, kv_n) hold the K/V of the prefix kv_ids[0, kv_n) encoded at block size kv_bs, as the prefix
+     of a block starting at kv_n; dllm_poison empties it (kv_n = 0). */
+  int block_diffusion, kv_on;
+  size_t kv_off;
+  long kv_n, kv_bs;
+  int32_t kv_ids[DLLM_MAXL];
 };
+
+#define DLLM_MAXC (DLLM_MAXL + 32)        /* cache columns: rows written past the last one are padding (ceil16) */
+long dllm_bd3lm_denoise(dllm_model *m, const int32_t *ids, int32_t *top, float *conf, float *zl, float *lse, long L,
+                        long lo, long hi, long bs);
+long dllm_bd3lm_steps(long L, long P, long steps, long bs);   /* forward steps of the BD3LM schedule */
+long dllm_bd3lm_generate(dllm_model *m, int32_t *x, int32_t *at, long L, long P, long steps, long bs, long s0,
+                         long s1);
+
 
 int dllm_pool_start(dllm_model *m);
 void dllm_pool_stop(dllm_model *m);

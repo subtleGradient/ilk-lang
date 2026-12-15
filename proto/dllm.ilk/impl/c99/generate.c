@@ -8,6 +8,7 @@
 long ilk_generate__c99(void *mm, int32_t *x, int32_t *at, long L, long P, long steps, long bs, long s0, long s1)
 {
   dllm_model *m = (dllm_model *)mm;
+  if (m->block_diffusion) return dllm_bd3lm_generate(m, x, at, L, P, steps, bs, s0, s1);
   const long N = L - P;
   if (L > DLLM_MAXL || P < 0 || N < 1 || bs < 1 || N % bs || steps < 1 || steps % (N / bs)) return -1;
   if (s0 < 0 || s0 > s1 || s1 > steps) return -3;

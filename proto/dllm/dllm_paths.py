@@ -117,6 +117,42 @@ def weights_id(path=None) -> str:
     return _IDS[key]
 
 
+# ---------------------------------------------------------------- BD3LM (Qwen3-0.6B block diffusion)
+# Same shapes and tokenizer as the MDLM checkpoint, different weights. Its own search order, so an MDLM copy in
+# proto/dllm/golden/weights.f32 can never shadow it:
+#   model dir: explicit, $DLLM_BD3LM_MODEL_DIR, BD3LM_MODEL_DIR
+#   weights:   explicit, $DLLM_BD3LM_WEIGHTS, <bd3lm model dir>/weights.f32
+BD3LM_MODEL_DIR = Path("/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-bd3lm-v0.1")
+BD3LM_GOLDEN = GOLDEN / "bd3lm"
+
+
+def bd3lm_model_dir(explicit=None) -> Path:
+    for val, how in ((explicit, "explicit model dir"), (os.environ.get("DLLM_BD3LM_MODEL_DIR"), "DLLM_BD3LM_MODEL_DIR")):
+        if val:
+            p = Path(val).expanduser()
+            if not p.is_dir():
+                raise WeightsNotFound(f"{how} {p} is not a directory; point it at the BD3LM model folder, or unset it")
+            return p.resolve()
+    return BD3LM_MODEL_DIR
+
+
+def bd3lm_weights_source(explicit=None) -> tuple:
+    if explicit:
+        return _named(explicit, "the weights path", "pass the packed BD3LM weights.f32 file"), "explicit"
+    if os.environ.get("DLLM_BD3LM_WEIGHTS"):
+        return _named(os.environ["DLLM_BD3LM_WEIGHTS"], "DLLM_BD3LM_WEIGHTS",
+                      "point it at the packed BD3LM weights.f32 file, or unset it"), "DLLM_BD3LM_WEIGHTS"
+    p = bd3lm_model_dir() / "weights.f32"
+    if p.is_file():
+        return p.resolve(), "bd3lm model dir"
+    raise WeightsNotFound(f"no packed BD3LM weights at {p}; set DLLM_BD3LM_WEIGHTS, or write them with "
+                          f"`python -I proto/dllm/ref/spec.py --bd3lm --export [OUT]`")
+
+
+def bd3lm_weights_file(explicit=None) -> Path:
+    return bd3lm_weights_source(explicit)[0]
+
+
 def describe(hash_weights: bool = True) -> str:
     out = []
     try:
@@ -131,6 +167,12 @@ def describe(hash_weights: bool = True) -> str:
     except WeightsNotFound as e:
         out.append(f"model dir: ERROR: {e}")
     out.append(f"golden:    {GOLDEN}")
+    try:
+        w, how = bd3lm_weights_source()
+        sha = f"; sha256 {weights_id(w)[:16]}" if hash_weights else ""
+        out.append(f"bd3lm:     {w}   ({how}{sha})")
+    except WeightsNotFound as e:
+        out.append(f"bd3lm:     not exported ({e})")
     return "\n".join(out)
 
 
