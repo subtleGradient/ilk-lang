@@ -7825,6 +7825,485 @@
    "law_label": "draft",
    "earns": [],
    "checked": "2026-12-12 16:52"
+  },
+  "gemm/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "6bffeff43bcacb90",
+   "cases": 42,
+   "worst_excess": -0.00017800343279118593,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gemm/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "6b0b52443c330676",
+   "cases": 42,
+   "worst_excess": -0.0001815227636355595,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "ln/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "a02ee9f05b8c24fa",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "ln/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "4a9a47ea78fb4b74",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "decide/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "56a448ce8b531bb9",
+   "cases": 506,
+   "worst_excess": -9.105930328369141e-05,
+   "evidence": [
+    "golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0",
+    "golden-poisoned 22: the same items, with the whole arena set to NaN before every call · tol abs 1e-4, rel 0",
+    "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 02:13",
+   "toolchain": "3d29d7de14dd",
+   "units": {
+    "linux-aarch64-t8103": "5498940faaf85bb3",
+    "linux-aarch64": "7b08e57c988e9ec6",
+    "linux-aarch64-aarch64_amx-aarch64": "3ad3d4259d97bd8b"
+   }
+  },
+  "rope/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "9c70bc4ca8807466",
+   "cases": 5,
+   "worst_excess": -1.8803145498459057e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "rope/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "28f0e30db0cb769c",
+   "cases": 5,
+   "worst_excess": -1.9445197913062415e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "softmax/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "0f8898f296495b0a",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "softmax/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "2766c30f53a659e3",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "colscale/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "5a88aae269d293da",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "colscale/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "9ce7fc2595647e66",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "geglu/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "45fb0a02a00e03b2",
+   "cases": 8,
+   "worst_excess": -2.9999999998267145e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "geglu/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "7cd1831425bfcfac",
+   "cases": 8,
+   "worst_excess": -2.9999999999994868e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "expneg/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "1fab179561341dc5",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 2.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:56",
+   "toolchain": "3d29d7de14dd"
+  },
+  "expneg/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "d3d70ef3d33ced8d",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 6.47e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:57",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gelu/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "a84e1290a9d2662e",
+   "cases": 4278190083,
+   "worst_excess": -9.999999999999998e-21,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 4.85e-06 at x=-9.487738609313965, max 80.3 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 02:03",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gelu/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "73c57be0ac32b77d",
+   "cases": 4278190083,
+   "worst_excess": -1e-20,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.67e-06 at x=-9.498713493347168, max 110.0 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 02:09",
+   "toolchain": "3d29d7de14dd"
+  },
+  "bias/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "7e09fd5a234234bf",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "bias/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "d9106b855332b80e",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gemm/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "a9f072441d1ceabd",
+   "cases": 42,
+   "worst_excess": -0.0001815227636355595,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "ln/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "c5fa55ac2b8a245f",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "rope/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "2cb8c4f5665a9689",
+   "cases": 5,
+   "worst_excess": -1.9445197913062415e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "softmax/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "d77b55e8f226a634",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "colscale/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "8ebb526d3a02b6b1",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "geglu/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "ef98bbe3159247fb",
+   "cases": 8,
+   "worst_excess": -2.9999999999994868e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "bias/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "eb7f0c753d877c3c",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "expneg/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "34131eda2405ac7e",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 6.47e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:57",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gelu/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "36e7bae0a21286ec",
+   "cases": 4278190083,
+   "worst_excess": -1e-20,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.67e-06 at x=-9.498713493347168, max 110.0 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 02:13",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gemm/aarch64_amx@linux-aarch64": {
+   "status": "pass",
+   "hash": "ac8e19fd56c0e336",
+   "cases": 42,
+   "worst_excess": -0.00017250490431065614,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "ln/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "286d324c84a67dda",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "rope/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "8b7958e89cb2c430",
+   "cases": 5,
+   "worst_excess": -1.9435261587390328e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "softmax/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "d01da0a015693efd",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "colscale/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "6b2ad852f5032c93",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "geglu/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "e6c3a52a0a61af4a",
+   "cases": 8,
+   "worst_excess": -2.9999996101998313e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
+  },
+  "expneg/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "2279e4244ef8f2b2",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.81e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:55",
+   "toolchain": "3d29d7de14dd"
+  },
+  "gelu/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "19541ced386abef2",
+   "cases": 4278190083,
+   "worst_excess": -9.999999999999766e-21,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.81e-06 at x=-9.458946228027344, max 110.7 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 02:00",
+   "toolchain": "3d29d7de14dd"
+  },
+  "bias/aarch64@linux-aarch64": {
+   "status": "pass",
+   "hash": "7143d7796de88b25",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 01:54",
+   "toolchain": "3d29d7de14dd"
   }
  },
  "history": [
@@ -7837,6 +8316,13 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 18:55:39",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 18:56:00",
    "cmd": "check",
    "only": [
@@ -7845,6 +8331,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 18:56:00",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 18:59:37",
@@ -7857,6 +8352,15 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 18:59:37",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 18:59:43",
    "cmd": "check",
    "only": [
@@ -7867,12 +8371,28 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 18:59:43",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:00:21",
    "cmd": "check",
    "only": null,
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:00:21",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:06:26",
@@ -7889,6 +8409,19 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:06:26",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "rope",
+    "softmax",
+    "geglu",
+    "bias"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:09:52",
    "cmd": "check",
    "only": [
@@ -7900,6 +8433,16 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:09:52",
+   "cmd": "check",
+   "only": [
+    "expneg",
+    "gelu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
    "at": "2026-12-05 19:11:07",
    "cmd": "check",
    "only": [
@@ -7908,6 +8451,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:11:07",
+   "cmd": "check",
+   "only": [
+    "expneg"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:11:19",
@@ -7921,9 +8473,39 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:11:19",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:11:20",
    "cmd": "check",
    "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:11:20",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:15:47",
+   "cmd": "check",
+   "only": [
+    "gemm",
     "decide"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
@@ -7938,8 +8520,7 @@
     "decide"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
-   "failed": 0,
-   "package": "mayaz"
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:15:51",
@@ -7952,7 +8533,35 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:15:51",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:16:05",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:16:05",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:06",
    "cmd": "check",
    "only": [
     "gemm"
@@ -7968,11 +8577,29 @@
     "gemm"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:08",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
   },
   {
    "at": "2026-12-05 19:16:08",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:09",
    "cmd": "check",
    "only": [
     "gemm"
@@ -7988,8 +8615,7 @@
     "gemm"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
-   "failed": 0,
-   "package": "mayaz"
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:16:36",
@@ -8000,6 +8626,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:16:36",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:18:06",
@@ -8014,6 +8649,17 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:18:06",
+   "cmd": "check",
+   "only": [
+    "softmax",
+    "colscale",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
    "at": "2026-12-05 19:18:13",
    "cmd": "check",
    "only": [
@@ -8022,6 +8668,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:18:13",
+   "cmd": "check",
+   "only": [
+    "colscale"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:18:14",
@@ -8034,6 +8689,15 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:18:14",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:18:39",
    "cmd": "check",
    "only": [
@@ -8042,6 +8706,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:18:39",
+   "cmd": "check",
+   "only": [
+    "geglu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:19:01",
@@ -8054,6 +8727,15 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:19:01",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:19:04",
    "cmd": "check",
    "only": [
@@ -8062,6 +8744,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:19:04",
+   "cmd": "check",
+   "only": [
+    "geglu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:19:55",
@@ -8076,9 +8767,37 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:19:55",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "geglu",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:23:29",
    "cmd": "check",
    "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:23:29",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:27:11",
+   "cmd": "check",
+   "only": [
+    "colscale"
+   ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
@@ -8090,8 +8809,7 @@
     "colscale"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
-   "failed": 0,
-   "package": "mayaz"
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:29:04",
@@ -8106,6 +8824,17 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:29:04",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "bias",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
    "at": "2026-12-05 19:29:06",
    "cmd": "check",
    "only": [
@@ -8114,6 +8843,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 2,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:29:06",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
   },
   {
    "at": "2026-12-05 19:29:12",
@@ -8126,12 +8864,28 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:29:12",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:32:33",
    "cmd": "check",
    "only": null,
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:32:33",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 19:34:14",
@@ -8146,12 +8900,30 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:34:14",
+   "cmd": "check",
+   "only": [
+    "embed",
+    "rope_gather",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:47:58",
    "cmd": "check",
    "only": null,
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 3,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:47:58",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 3
   },
   {
    "at": "2026-12-05 19:54:02",
@@ -8172,7 +8944,43 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 19:54:02",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "gelu",
+    "geglu",
+    "expneg",
+    "softmax",
+    "colscale",
+    "rope",
+    "bias",
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 19:54:06",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 19:54:06",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:57:31",
    "cmd": "check",
    "only": [
     "decide"
@@ -8188,8 +8996,7 @@
     "decide"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
-   "failed": 0,
-   "package": "mayaz"
+   "failed": 0
   },
   {
    "at": "2026-12-05 20:22:57",
@@ -8212,6 +9019,25 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:22:57",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "ln",
+    "rope",
+    "softmax",
+    "colscale",
+    "geglu",
+    "embed",
+    "rope_gather",
+    "bias",
+    "pool",
+    "bilin"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 1
+  },
+  {
    "at": "2026-12-05 20:23:40",
    "cmd": "check",
    "only": [
@@ -8220,6 +9046,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 20:23:40",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 20:24:34",
@@ -8232,7 +9067,35 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:24:34",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 20:26:39",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 20:26:39",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:27:54",
    "cmd": "check",
    "only": [
     "gemm"
@@ -8248,8 +9111,7 @@
     "gemm"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
-   "failed": 0,
-   "package": "mayaz"
+   "failed": 0
   },
   {
    "at": "2026-12-05 20:28:42",
@@ -8262,6 +9124,15 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:28:42",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 20:29:21",
    "cmd": "check",
    "only": [
@@ -8270,6 +9141,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 20:29:21",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 20:29:30",
@@ -8282,10 +9162,38 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:29:30",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 20:30:31",
    "cmd": "check",
    "only": [
     "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 20:30:31",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:30:41",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
@@ -8298,8 +9206,7 @@
     "decide_agx"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
-   "failed": 0,
-   "package": "mayaz"
+   "failed": 0
   },
   {
    "at": "2026-12-05 20:31:56",
@@ -8314,6 +9221,17 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:31:56",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "softmax",
+    "embed"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 20:32:08",
    "cmd": "check",
    "only": [
@@ -8322,6 +9240,15 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 20:32:08",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
   },
   {
    "at": "2026-12-05 20:32:52",
@@ -8334,6 +9261,15 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:32:52",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 20:41:27",
    "cmd": "check",
    "only": null,
@@ -8342,9 +9278,37 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 20:41:27",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
    "at": "2026-12-05 20:42:43",
    "cmd": "check",
    "only": [
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 20:42:43",
+   "cmd": "check",
+   "only": [
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:43:01",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_agx",
     "decide_auto"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
@@ -8360,7 +9324,18 @@
     "decide_auto"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 21:49:15",
+   "cmd": "check",
+   "only": [
+    "bilin"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
+   "unit": "5f393f985aebb59e",
+   "toolchain": "9d852ac3f196",
    "package": "mayaz"
   },
   {
@@ -8368,6 +9343,24 @@
    "cmd": "check",
    "only": [
     "bilin"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "5f393f985aebb59e",
+   "toolchain": "9d852ac3f196"
+  },
+  {
+   "at": "2026-12-05 21:49:34",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "ln",
+    "softmax",
+    "bias",
+    "embed",
+    "decide",
+    "decide_agx",
+    "decide_auto"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
@@ -8391,8 +9384,7 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "unit": "5f393f985aebb59e",
-   "toolchain": "9d852ac3f196",
-   "package": "mayaz"
+   "toolchain": "9d852ac3f196"
   },
   {
    "at": "2026-12-05 21:59:27",
@@ -8403,6 +9395,15 @@
    "unit": "5f393f985aebb59e",
    "toolchain": "9d852ac3f196",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 21:59:27",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "5f393f985aebb59e",
+   "toolchain": "9d852ac3f196"
   },
   {
    "at": "2026-12-05 21:59:56",
@@ -8417,6 +9418,19 @@
    "unit": "c596182cbfbccc38",
    "toolchain": "22fb494c4e1c",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 21:59:56",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_agx",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "c596182cbfbccc38",
+   "toolchain": "22fb494c4e1c"
   },
   {
    "at": "2026-12-05 22:19:54",
@@ -8434,6 +9448,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 22:19:54",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "softmax",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "24cce23b2e96d214",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "f66df3da7ccb"
+  },
+  {
    "at": "2026-12-05 22:31:05",
    "cmd": "check",
    "only": null,
@@ -8443,6 +9471,16 @@
    "platform": "linux-aarch64-t8103",
    "toolchain": "f66df3da7ccb",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 22:31:05",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "24cce23b2e96d214",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "f66df3da7ccb"
   },
   {
    "at": "2026-12-05 22:39:23",
@@ -8463,6 +9501,23 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 22:39:23",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "ln",
+    "bilin",
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "d51a69e2423b7d6a",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "07ceb4ef2bd8"
+  },
+  {
    "at": "2026-12-05 22:40:24",
    "cmd": "check",
    "only": [
@@ -8475,6 +9530,19 @@
    "platform": "darwin-arm64-t8132",
    "toolchain": "b8c1f63e77a3",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 22:40:24",
+   "cmd": "check",
+   "only": [
+    "bilin",
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "a033747dec48c6db",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "b8c1f63e77a3"
   },
   {
    "at": "2026-12-05 22:40:53",
@@ -8501,6 +9569,29 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 22:40:53",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "rope",
+    "softmax",
+    "colscale",
+    "geglu",
+    "embed",
+    "rope_gather",
+    "bias",
+    "pool",
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "d3e7c3ad7fa681e3",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "7cbb535984ff"
+  },
+  {
    "at": "2026-12-05 22:45:52",
    "cmd": "check",
    "only": null,
@@ -8510,6 +9601,16 @@
    "platform": "darwin-arm64-t8132",
    "toolchain": "7cbb535984ff",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 22:45:52",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "0b2d21ba98fed0bc",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "7cbb535984ff"
   },
   {
    "at": "2026-12-05 22:46:28",
@@ -8527,6 +9628,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 22:46:28",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "f011a0b205add9a7",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "06ec882f644f"
+  },
+  {
    "at": "2026-12-05 22:50:40",
    "cmd": "check",
    "only": [
@@ -8542,6 +9657,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 22:50:40",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "ed677462a611074b",
+   "platform": "darwin-arm64",
+   "toolchain": "06ec882f644f"
+  },
+  {
    "at": "2026-12-05 22:51:37",
    "cmd": "check",
    "only": null,
@@ -8551,6 +9680,16 @@
    "platform": "linux-aarch64-t8103",
    "toolchain": "0982fd25e105",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 22:51:37",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "2fbcba7251aaa62d",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "0982fd25e105"
   },
   {
    "at": "2026-12-05 22:52:25",
@@ -8568,6 +9707,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 22:52:25",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "35d68f9c42c4fe82",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "a6caf3e39d1a"
+  },
+  {
    "at": "2026-12-05 23:02:29",
    "cmd": "check",
    "only": [
@@ -8581,6 +9734,20 @@
    "platform": "linux-aarch64",
    "toolchain": "a6caf3e39d1a",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 23:02:29",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "e2c184760c07b1ab",
+   "platform": "linux-aarch64",
+   "toolchain": "a6caf3e39d1a"
   },
   {
    "at": "2026-12-05 23:27:36",
@@ -8598,6 +9765,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 23:27:36",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "softmax",
+    "geglu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "de87393e58b893f5",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "6837484b445d"
+  },
+  {
    "at": "2026-12-05 23:31:03",
    "cmd": "check",
    "only": [
@@ -8613,6 +9794,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 23:31:03",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "softmax",
+    "geglu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "7f37dc578a31428e",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "f4fddaee67d6"
+  },
+  {
    "at": "2026-12-05 23:40:53",
    "cmd": "check",
    "only": [
@@ -8625,6 +9820,19 @@
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "f4fddaee67d6",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 23:40:53",
+   "cmd": "check",
+   "only": [
+    "expneg",
+    "gelu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "43e27fc13a2184c6",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "f4fddaee67d6"
   },
   {
    "at": "2026-12-05 23:41:56",
@@ -8652,6 +9860,30 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 23:41:56",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "ln",
+    "softmax",
+    "colscale",
+    "geglu",
+    "embed",
+    "rope",
+    "rope_gather",
+    "bias",
+    "pool",
+    "bilin",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "5498940faaf85bb3",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "f915cbba5cb9"
+  },
+  {
    "at": "2026-12-05 23:46:43",
    "cmd": "check",
    "only": null,
@@ -8661,6 +9893,16 @@
    "platform": "darwin-arm64-t8132",
    "toolchain": "4f3200ebb973",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 23:46:43",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "452e5887deacc14d",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "4f3200ebb973"
   },
   {
    "at": "2026-12-05 23:50:55",
@@ -8678,6 +9920,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 23:50:55",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "80aa83aa416a3615",
+   "platform": "darwin-arm64",
+   "toolchain": "4f3200ebb973"
+  },
+  {
    "at": "2026-12-05 23:55:44",
    "cmd": "check",
    "only": null,
@@ -8689,6 +9945,16 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-05 23:55:44",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "5498940faaf85bb3",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "f915cbba5cb9"
+  },
+  {
    "at": "2026-12-05 23:56:43",
    "cmd": "check",
    "only": null,
@@ -8698,6 +9964,16 @@
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "f4fddaee67d6",
    "package": "mayaz"
+  },
+  {
+   "at": "2026-12-05 23:56:43",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "03dcbaedcb79815b",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "f4fddaee67d6"
   },
   {
    "at": "2026-12-06 00:06:05",
@@ -8715,6 +9991,20 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-06 00:06:05",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "8dc3d9283f198885",
+   "platform": "linux-aarch64",
+   "toolchain": "f915cbba5cb9"
+  },
+  {
    "at": "2026-12-06 00:15:47",
    "cmd": "check",
    "only": [
@@ -8730,11 +10020,48 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-06 00:15:47",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "1d38bc188fec19b9",
+   "platform": "linux-x86_64",
+   "toolchain": "f4fddaee67d6"
+  },
+  {
    "at": "2026-12-06 00:35:12",
    "cmd": "check",
    "only": [
     "gemm"
    ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "7b08e57c988e9ec6",
+   "platform": "linux-aarch64",
+   "toolchain": "f915cbba5cb9",
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-06 00:35:12",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "7b08e57c988e9ec6",
+   "platform": "linux-aarch64",
+   "toolchain": "f915cbba5cb9"
+  },
+  {
+   "at": "2026-12-06 00:46:32",
+   "cmd": "check",
+   "only": null,
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "unit": "7b08e57c988e9ec6",
@@ -8750,8 +10077,7 @@
    "failed": 0,
    "unit": "7b08e57c988e9ec6",
    "platform": "linux-aarch64",
-   "toolchain": "f915cbba5cb9",
-   "package": "mayaz"
+   "toolchain": "f915cbba5cb9"
   },
   {
    "at": "2026-12-06 00:46:37",
@@ -8767,12 +10093,45 @@
    "package": "mayaz"
   },
   {
+   "at": "2026-12-06 00:46:37",
+   "cmd": "check",
+   "only": [
+    "decide_npu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "12233d3fcd510bd1",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "83390be0ef1a"
+  },
+  {
    "at": "2026-12-06 00:52:27",
    "cmd": "check",
    "only": null,
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
    "failed": 0,
    "unit": "304b30d793ade150",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "1e5d532bc318",
+   "package": "mayaz"
+  },
+  {
+   "at": "2026-12-06 00:52:27",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "304b30d793ade150",
+   "platform": "darwin-arm64-t8132",
+   "toolchain": "1e5d532bc318"
+  },
+  {
+   "at": "2026-12-06 01:00:46",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "daee8ddce17e190c",
    "platform": "darwin-arm64-t8132",
    "toolchain": "1e5d532bc318",
    "package": "mayaz"
@@ -8785,8 +10144,39 @@
    "failed": 0,
    "unit": "daee8ddce17e190c",
    "platform": "darwin-arm64-t8132",
-   "toolchain": "1e5d532bc318",
-   "package": "mayaz"
+   "toolchain": "1e5d532bc318"
+  },
+  {
+   "at": "2026-12-06 01:54:58",
+   "cmd": "check",
+   "only": [
+    "bias",
+    "colscale",
+    "geglu",
+    "ln",
+    "rope",
+    "softmax",
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "3ad3d4259d97bd8b",
+   "platform": "linux-aarch64-aarch64_amx-aarch64",
+   "toolchain": "3d29d7de14dd"
+  },
+  {
+   "at": "2026-12-06 02:13:55",
+   "cmd": "check",
+   "only": [
+    "expneg",
+    "gelu",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "3ad3d4259d97bd8b",
+   "platform": "linux-aarch64-aarch64_amx-aarch64",
+   "toolchain": "3d29d7de14dd"
   },
   {
    "at": "2026-12-06 03:00:43",
@@ -11065,6 +12455,257 @@
    },
    "budget_us": null,
    "at": "2026-12-07 03:45"
+  },
+  "gemm I=96 J=768 K=256": {
+   "us": {
+    "t8103": 30.124,
+    "c99": 7627.114
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:11"
+  },
+  "gemm I=576 J=768 K=256": {
+   "us": {
+    "t8103": 169.245,
+    "c99": 40030.262
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:11"
+  },
+  "gemm I=576 J=576 K=64": {
+   "us": {
+    "t8103": 44.332,
+    "c99": 7580.781
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:11"
+  },
+  "ln L=96": {
+   "us": {
+    "t8103": 8.833,
+    "c99": 36.541
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "ln L=576": {
+   "us": {
+    "t8103": 51.582,
+    "c99": 206.87
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "rope L=96": {
+   "us": {
+    "t8103": 5.958,
+    "c99": 21.416
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "rope L=576": {
+   "us": {
+    "t8103": 37.874,
+    "c99": 132.039
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "softmax M=96 L=96": {
+   "us": {
+    "t8103": 5.083,
+    "c99": 30.416
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "softmax M=576 L=576": {
+   "us": {
+    "t8103": 195.621,
+    "c99": 1115.431
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "geglu L=96": {
+   "us": {
+    "t8103": 60.79,
+    "c99": 225.453
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "geglu L=576": {
+   "us": {
+    "t8103": 362.95,
+    "c99": 1373.383
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "embed L=96 V=50368": {
+   "us": {
+    "c99": 62.916
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "embed L=576 V=50368": {
+   "us": {
+    "c99": 375.824
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "rope_gather L=96": {
+   "us": {
+    "c99": 1.875
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "rope_gather L=576": {
+   "us": {
+    "c99": 14.458
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "bias L=96": {
+   "us": {
+    "t8103": 3.792,
+    "c99": 12.166
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:19"
+  },
+  "bias L=576": {
+   "us": {
+    "t8103": 167.662,
+    "c99": 594.442
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:19"
+  },
+  "decide synthetic/004 (23 tok)": {
+   "us": {
+    "bound": 833.313
+   },
+   "budget_us": 1000.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide synthetic/012 (71 tok)": {
+   "us": {
+    "bound": 1868.122
+   },
+   "budget_us": 2500.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide synthetic/020 (565 tok)": {
+   "us": {
+    "bound": 18747.459
+   },
+   "budget_us": 25000.0,
+   "at": "2026-12-05 22:00"
+  },
+  "gemm I=96 J=768 K=256 lp=0 lq=1": {
+   "us": {
+    "t8103": 30.291,
+    "c99": 10606.283
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "gemm I=576 J=768 K=256 lp=0 lq=1": {
+   "us": {
+    "t8103": 196.37,
+    "c99": 58891.397
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "gemm I=576 J=576 K=64 lp=0 lq=0": {
+   "us": {
+    "t8103": 44.707,
+    "c99": 11107.688
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "colscale R=64 L=96": {
+   "us": {
+    "t8103": 0.75,
+    "c99": 2.792
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "colscale R=64 L=576": {
+   "us": {
+    "t8103": 4.167,
+    "c99": 14.792
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "bias L=96 Lq=96 ld=96": {
+   "us": {
+    "t8103": 3.833,
+    "c99": 12.083
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "bias L=576 Lq=576 ld=576": {
+   "us": {
+    "t8103": 167.996,
+    "c99": 583.819
+   },
+   "budget_us": null,
+   "at": "2026-12-05 22:00"
+  },
+  "decide_agx synthetic/004 (23 tok)": {
+   "us": {
+    "bound": 2095.532
+   },
+   "budget_us": 1000.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide_agx synthetic/012 (71 tok)": {
+   "us": {
+    "bound": 3220.88
+   },
+   "budget_us": 2500.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide_agx synthetic/020 (565 tok)": {
+   "us": {
+    "bound": 14494.772
+   },
+   "budget_us": 25000.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide_auto synthetic/004 (23 tok)": {
+   "us": {
+    "bound": 930.186
+   },
+   "budget_us": 1000.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide_auto synthetic/012 (71 tok)": {
+   "us": {
+    "bound": 1865.497
+   },
+   "budget_us": 2500.0,
+   "at": "2026-12-05 22:00"
+  },
+  "decide_auto synthetic/020 (565 tok)": {
+   "us": {
+    "bound": 14467.147
+   },
+   "budget_us": 16000.0,
+   "at": "2026-12-05 22:00"
   }
  },
  "toolchains": {
@@ -11599,6 +13240,18 @@
    "numpy": "2.5.4",
    "scipy": "1.18.1",
    "ilk.py": "bfbc14a9ac6d3ce2"
+  },
+  "3d29d7de14dd": {
+   "gcc": "gcc (GCC) 16.1.1 20260430",
+   "as": "GNU assembler (GNU Binutils) 2.46.0",
+   "glslc": "2026.4",
+   "kernel": "7.3.0-7-1-ARCH",
+   "host": "j313 t8103 arm-platform aarch64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "43ec1cd382b5f2b4"
   }
  },
  "packages": {
@@ -11656,5 +13309,11 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-11 · no sampling seed (interactive)",
    "ratified": "no"
   }
+ },
+ "store": {
+  "package": "mayaz.ilk",
+  "spec_sha256": "86a00eb7e5ed7cd0",
+  "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+  "ratified": "no (\\in and \\law await the intent holder)"
  }
 }
