@@ -10,6 +10,8 @@
  *  - what a line does, in plain words with its own registers and numbers (say.toml): on hover, on a tap, or with the arrow
  *    keys when the listing has focus. Under the words, for those who want it: the offset, the raw word, Arm's name for the
  *    encoding and its fields. The text is an alias where Arm prefers one, so this is where `mov x0, x1` shows that it is ORR;
+ *  - `map`: what the program is about, what sits where, what each stretch is for and where it bites: a language model's reading,
+ *    kept in <name>.gloss.js beside the listing (gloss.py). Shown only while its key is that of the lines on the page;
  *  - `in words`: the same words beside every line (under it on a narrow screen), to read a listing from top to bottom;
  *  - notes and annotations inline, and an offset/hex gutter;
  *  - `save .wasm` on a WebAssembly listing: the module it describes, assembled here (assembleWasm, held equal to wasm.py).
@@ -513,6 +515,33 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
     return null;
   }
 
+  // ---------------------------------------------------------------------------------------------- the map's key
+  function sha256(data) {
+    const K = [], H = [], n = data.length, len = (n + 72) & ~63, b = new Uint8Array(len), dv = new DataView(b.buffer), w = new Int32Array(64);
+    const part = (x) => ((x - Math.floor(x)) * 2 ** 32) | 0, rot = (x, k) => (x >>> k) | (x << (32 - k));
+    for (let p = 2; K.length < 64; p++) { let d = 2; while (p % d) d++; if (d === p) { if (H.length < 8) H.push(part(Math.sqrt(p))); K.push(part(Math.cbrt(p))); } }
+    b.set(data); b[n] = 0x80; dv.setUint32(len - 4, n * 8); dv.setUint32(len - 8, Math.floor(n / 2 ** 29));
+    for (let at = 0; at < len; at += 64) {
+      let [a, c, d, e, f, g, h, k] = H;
+      for (let i = 0; i < 64; i++) {
+        if (i < 16) w[i] = dv.getInt32(at + 4 * i);
+        else { const x = w[i - 15], y = w[i - 2]; w[i] = w[i - 16] + w[i - 7] + (rot(x, 7) ^ rot(x, 18) ^ (x >>> 3)) + (rot(y, 17) ^ rot(y, 19) ^ (y >>> 10)); }
+        const t = (k + (rot(f, 6) ^ rot(f, 11) ^ rot(f, 25)) + ((f & g) ^ (~f & h)) + K[i] + w[i]) | 0;
+        const u = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & c) ^ (a & d) ^ (c & d))) | 0;
+        k = h; h = g; g = f; f = (e + t) | 0; e = d; d = c; c = a; a = (t + u) | 0;
+      }
+      [a, c, d, e, f, g, h, k].forEach((x, i) => { H[i] = (H[i] + x) | 0; });
+    }
+    return H.map((x) => hex8(x >>> 0)).join('');
+  }
+  /** What a map is about: gloss.py's key() of the lines on the page, or null when one can't be read. */
+  function glossKey(rows, T) {
+    const w = rows.filter((r) => r.k === 'w');
+    if (w.some((r) => r.err)) return null;
+    const body = T.wasm ? assembleWasm(rows, T) : [...w.flatMap(({ word: x }) => [x & 255, (x >>> 8) & 255, (x >>> 16) & 255, x >>> 24]), ...w.map((r) => (r.cls === 'data' ? 100 : 120))];
+    return sha256(Uint8Array.from([...new TextEncoder().encode('ilk-gloss\0' + (T.wasm ? 'wasm' : 'a64') + '\0'), ...body])).slice(0, 16);
+  }
+
   // ---------------------------------------------------------------------------------------------- DOM
   const CSS = `
 ilk-mc[enhanced]{--bg:#fbfaf7;--fg:#222;--mut:#777;--hl:#ffe58a;--bd:#d8d4c8;
@@ -543,6 +572,22 @@ ilk-mc[enhanced][data-words] .ln{display:flex;flex-wrap:wrap;gap:0 2ch}
 ilk-mc[enhanced][data-words] .code{flex:none;min-width:34ch}
 ilk-mc[enhanced][data-words] .say{display:block;flex:1;min-width:24ch;color:var(--mut);font:13px/1.6 system-ui,sans-serif;white-space:normal;user-select:none}
 @media (max-width:700px){ilk-mc[enhanced][data-words] .ln{display:block;margin-bottom:.35em}ilk-mc[enhanced][data-words] .say{padding-left:2ch}}
+ilk-mc[enhanced] .map,ilk-mc[enhanced] .way{display:none;font:14px/1.5 system-ui,sans-serif;white-space:normal}
+ilk-mc[enhanced][data-map] .map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 2.5em;max-width:120ch;margin:.2em 0 1em}
+.map .field,.map small{grid-column:1/-1;max-width:70ch}
+@media (max-width:860px){ilk-mc[enhanced][data-map] .map{display:block}}
+ilk-mc[enhanced][data-map] .way{display:block;margin:.9em 0 .15em;color:var(--fg)}
+.way b{margin-right:.8ch}
+.map p{margin:.5em 0}.map .field{font-size:17px;line-height:1.45}
+.map table{border-collapse:collapse;margin:.6em 0;width:100%}.map th,.map td{text-align:left;vertical-align:top;padding:.25em 1.2em .25em 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.map th{font-weight:400;color:var(--mut);border:0;padding-top:0}.map td:first-child{font-weight:600;min-width:8ch}
+.map tbody tr:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.map h3{font-size:14px;margin:.9em 0 .1em}.map div h3:first-child{margin-top:0}.map ul{margin:0;padding-left:1.3em}.map li{margin:.15em 0}
+.map a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.map small{display:block;color:var(--mut);font-size:12px;margin-top:.8em}
+ilk-mc[enhanced] .hit{background:color-mix(in srgb,var(--cc) 20%,transparent)}
+ilk-mc[enhanced] .bt{display:none}
+ilk-mc[enhanced][data-map] .bt{display:inline;margin-left:2ch;color:var(--err);font:12px/1 system-ui,sans-serif;user-select:none}
 ilk-mc[enhanced]:focus-visible{outline:2px solid var(--branch);outline-offset:2px}
 ilk-mc[enhanced] .cur{background:color-mix(in srgb,var(--cc) 18%,transparent);box-shadow:inset 3px 0 var(--cc)}
 ilk-mc[enhanced] .c-err{color:var(--err);text-decoration:wavy underline}
@@ -557,6 +602,7 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
 .ilk-tip{position:fixed;z-index:9;pointer-events:none;background:#111;color:#f2f2f2;border-radius:5px;padding:6px 10px;box-shadow:0 2px 8px #0006;max-width:min(62ch,calc(100vw - 8px));box-sizing:border-box;white-space:normal}
 .ilk-tip[hidden]{display:none}
 .ilk-tip b{display:block;font:600 14px/1.45 system-ui,sans-serif}
+.ilk-tip p{margin:4px 0;font:13px/1.45 system-ui,sans-serif;color:#ffb4a2}
 .ilk-tip small{display:block;color:#a3a8b0;font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:2px}`;
   const CLASSNAME = { alu: 'alu', logic: 'logic', move: 'move/addr', branch: 'branch', mem: 'mem', vint: 'simd int', vmove: 'simd move', vfp: 'simd fp', vmem: 'simd mem', data: 'data', raw: 'raw' };      // the chips; the words are in say.toml
 
@@ -600,9 +646,11 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
       this.bGut.setAttribute('aria-pressed', 'false');
       this.bBack = el('button', null, '↩ back'); this.bBack.title = 'Return to where you jumped from'; this.bBack.disabled = true;
       this.bBack.onclick = () => { const p = this.back.pop(); if (p) this.go(p, true); this.bBack.disabled = !this.back.length; };
+      this.bMap = el('button', null, 'map'); this.bMap.hidden = true;                              // shown when the map beside the listing has loaded
+      this.bMap.onclick = () => this.bMap.setAttribute('aria-pressed', this.toggleAttribute('data-map'));
       this.bSay = el('button', null, 'in words'); this.bSay.title = 'Say what every line does, beside it'; this.bSay.setAttribute('aria-pressed', 'false');
       this.bSay.onclick = () => this.bSay.setAttribute('aria-pressed', this.toggleAttribute('data-words'));
-      bar.append(this.bSay, this.bGut, this.bBack);
+      bar.append(this.bMap, this.bSay, this.bGut, this.bBack);
       if (this.T.wasm) {
         let mod = null;
         try { mod = assembleWasm(rows, this.T); } catch (err) { /* a line this copy can't read is marked in its row */ }
@@ -634,6 +682,55 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
       this.addEventListener('click', (ev) => this.click(ev));
       this.addEventListener('keydown', (ev) => this.key(ev));
       this.addEventListener('focusout', (ev) => { if (!this.contains(ev.relatedTarget)) this.pin(null); });
+      const file = location.href.replace(/[?#].*$/, '');
+      if (/\.ilk\.\w+\.htm$/.test(file)) {                       // a script tag, because a page opened from disk can't read another file
+        const s = document.createElement('script'); s.src = file.replace(/\.htm$/, '.gloss.js'); s.onerror = () => s.remove();
+        window.ilkGloss = (g) => this.showMap(g); document.head.append(s);
+      }
+    }
+    /** Lay a map (gloss.py) over the listing, if it is a map of these very lines. */
+    showMap(g) {
+      this.bMap.hidden = false;
+      if (g.key !== glossKey(this.model.rows, this.T)) {
+        this.bMap.disabled = true; this.bMap.textContent = 'map: out of date'; this.bMap.title = 'The code changed after the map was drawn. `ilk gloss` draws it again.'; return;
+      }
+      const map = el('div', 'map'), table = el('table'), body = el('tbody'), head = el('tr'), side = el('div');
+      const list = (title, xs) => { if (xs.length) { const u = el('ul'); for (const x of xs) { const li = el('li'); li.append(x); u.append(li); } side.append(el('h3', null, title), u); } };
+      for (const t of ['Place', 'Holds', 'Moves']) head.append(el('th', null, t));
+      table.append(head, body);
+      for (const t of g.terrain) {
+        const tr = el('tr'), lines = this.touching(t.place), lit = (on) => lines.forEach((r) => r.classList.toggle('hit', on));
+        for (const k of ['place', 'holds', 'moves']) tr.append(el('td', null, t[k]));
+        tr.onpointerenter = () => lit(true); tr.onpointerleave = () => lit(false); body.append(tr);
+      }
+      map.append(el('p', 'field', g.field), table, side);
+      this.bites = new Map(g.bite.map((b) => [b.at, b.what]));
+      list('Bites', g.bite.map((b) => {
+        const row = this.rowEl.get(b.at), x = el('a', null, b.what); x.href = '#'; row.querySelector('.code').append(el('span', 'bt', '\u25c0 bites'));
+        x.onclick = (ev) => { ev.preventDefault(); row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); this.pin(row); };
+        return x;
+      }));
+      list('Gaps: what it leans on and does not test', g.gaps);
+      for (const [title, text] of [['Mark', g.mark], ['Return', g.return], ['For an engineer', g.export]]) side.append(el('h3', null, title), el('p', null, text));
+      list('In doubt', g.doubts);
+      map.append(el('small', null, 'Drawn by ' + g.by + ' on ' + g.on + ', then read against the lines a second time' + (g.corrected ? ' (' + g.corrected + ' corrected)' : '') +
+        '. It is a model\u2019s reading and proves nothing. The lines are the program.'));
+      this.querySelector('.bar').after(map);
+      for (const r of g.route) {                                  // a signpost goes above the notes and labels of its first line
+        const way = el('div', 'way'); way.append(el('b', null, r.name), r.does);
+        let at = this.rowEl.get(r.from);
+        while (at.previousElementSibling && !at.previousElementSibling.matches('.ln,.map')) at = at.previousElementSibling;
+        at.before(way);
+      }
+      this.bMap.title = 'What sits where, what each stretch is for, and where it bites'; this.bMap.setAttribute('aria-pressed', 'true'); this.setAttribute('data-map', '');
+    }
+    /** The lines that touch a place a map names: its registers (`v28 to v31`), a WebAssembly local (`box 0`) or a numbered line. */
+    touching(place) {
+      const bank = (c) => ('xw'.includes(c) ? 'x' : 'v'), regs = (s) => [...s.matchAll(/\b([xwvsdqbh])([12]?\d|3[01])\b/g)].map((m) => [bank(m[1]), +m[2]]), want = new Set(), at = regs(place);
+      at.forEach(([b, n], i) => { const to = /\bto\b|[-–]/.test(place) && at[i + 1] && at[i + 1][0] === b ? at[i + 1][1] : n; for (let k = n; k <= to; k++) want.add(b + k); });
+      const box = /^box (\d+)$/.exec(place), line = [...place.matchAll(/\bline (\d+)/g)].map((m) => +m[1]);
+      return this.model.rows.filter((r) => r.k === 'w' && (line.includes(r.idx) || (r.wasm ? box && new RegExp('^\\s*local\\.\\w+ ' + box[1] + '$').test(r.s) :
+        regs(r.s).some(([b, n]) => want.has(b + n))))).map((r) => this.rowEl.get(r.idx));
     }
     makeRow(r) {
       if (r.k === 'el') {
@@ -735,6 +832,7 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
       const how = r.err ? r.err : r.wasm ? [hex, r.what].filter(Boolean).join('   ') : '+0x' + (r.idx * 4).toString(16).padStart(4, '0') + '  ' + hex8(r.word) + '  ' + r.what.replace('\n', '  ');
       tip.textContent = '';
       if (does && !this.hasAttribute('data-words')) tip.append(el('b', null, does));       // with `in words` on, the line has them already
+      if (this.bites && this.bites.has(r.idx)) tip.append(el('p', null, 'Bites: ' + this.bites.get(r.idx)));
       if (how) tip.append(el('small', null, how));
       tip.hidden = !tip.firstChild;
       const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -743,7 +841,7 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
     }
   };
 
-  const api = { compile, analyze, analyzeWasm, assembleWasm, say, spell, read, TABLES, IlkMc };
+  const api = { compile, analyze, analyzeWasm, assembleWasm, glossKey, sha256, say, spell, read, TABLES, IlkMc };
   if (typeof customElements !== 'undefined' && typeof document !== 'undefined') {
     if (TABLES) for (const k of Object.keys(TABLES)) TABLES[k].c = compile(TABLES[k]);
     if (!customElements.get('ilk-mc')) customElements.define('ilk-mc', IlkMc);

@@ -1,0 +1,39 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# dusk.ilk: one small program, written for four kinds of chip, and the page that teaches machine code with it
+# (web/index.html; README.md). The page edits these cells' own lines, so they are kept short and plain rather than fast.
+# Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# DRAFTED AND UNRATIFIED (2026-12-24, lane/dusk, Claude Opus 5.6).
+
+@generator   opus-5.6 (claude-opus-5-6) in OpenCode · drafted 2026-12-24 · no sampling seed (interactive)
+@intent      (the user) "I want ILK to let product designers wield the power of CPU GPU and NPU machine code without
+             needless indirection"
+@ratified    no
+@uses        common.ilk
+
+== picture
+\in     A photo of a day, turned to dusk. A pixel is four bytes: red, green, blue, and how solid it is.
+
+-- col dusk : io i32 px[n] · int n
+\in     Multiply every pixel's colours by the light, then by the tint, round, and stop at 255. How solid it is stays as it was.
+\law    px[:n] = pixels(np.minimum(np.rint(rgba(px[:n]) * [1.6, 1.6, 1.6, 1] * [0.8, 0.49, 0.45, 1]), 255))
+\ev     rand 2: n ∈ {65536}; px ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+        rand 12: n ∈ {0, 1, 2, 3, 5, 64, 1000}; px ~ ints(-2147483648, 2147483647) · tol abs 0, rel 0
+\bud    n=576000
+\cap    leaf · rewrites px in place · no syscalls, no globals · pre: 0 ≤ n < 2^31
+        wasm: dusk(at, end), the byte addresses of the first pixel and of the end, in the memory the page lends · pre (wasm): end − at
+        is a multiple of 4
+        A result depends on one byte and which of the four it is: 1,024 cases, and \ev line 1 meets every one of them
+        (ref/coverage.py). None of them falls halfway between two whole numbers, so how a chip rounds a half can't show.
+
+== table
+\in     A picture through a table of numbers: the kind of program a neural chip runs.
+
+-- col look : out y[n] · in x[n] · in w[n, n] · in s[1] · int n
+\in     Every dot of the new picture is a sum over all the dots of the old one, each times its own number in the table w,
+        and the whole times the strength s. The table says what the program does: keep, mirror, soften, smear.
+\law    y[:n] = s[0] * (w @ x[:n])
+\ev     rand 12: n ∈ {1, 7, 512}; x ~ U(0, 1); w ~ U(-1, 1); s ~ U(0, 2) · tol abs 1e-6, rel 2e-7
+\bud    n=512
+\cap    leaf · reads x w s · writes y · no syscalls, no globals · pre: y overlaps none of them
+        On the M1's neural chip (impl/ane/README.md) n is 512, the numbers have 16 bits, and a sum snaps to steps of 2^-16.
+        ref/look_ane.py holds it to this law within 0.002.
