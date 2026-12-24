@@ -12,11 +12,11 @@ there for the neural chip, whose programs are tables of numbers rather than line
 
 | chapter | what you do | the idea | what runs |
 |---|---|---|---|
-| 1 Change a number | drag a number in a line and watch the photo and the bytes follow | instruction, constant, machine code | the module, reassembled on every frame |
+| 1 Change a number | drag a number in a line and watch the photo and the bytes follow | machine code, instruction, constant | the module, reassembled on every frame |
 | 2 Follow one pixel | move a ring over the photo; four numbers go through every step | trace | the module, with a probe after each line |
 | 3 Find the step that flattened the clouds | two rings lie on a white and a grey part of a cloud: find the step after which their numbers are the same, and take it out | clipping, and why order matters: with layers, too, darken first and brighten last | the module with and without the step |
-| 4 Now the whole photo | run it pixel by pixel and ever faster, with the place it is at enlarged; change how far the loop steps; see whether it keeps up with a screen | loop | the module, stopped where you hold it, and timed on your machine |
-| 5 Fast: four at once | let time pass on one pixel, done one number at a time and four at once | vector, SIMD | both, compared byte for byte and timed on your machine |
+| 4 Now the whole photo | run it pixel by pixel and ever faster, with the place it is at enlarged; change how far the loop steps | loop | the module, stopped where you hold it |
+| 5 Fast: four at once | turn the photo into a film and watch it stutter one number at a time, and run four at once; let time pass on one pixel, done both ways | vector, SIMD | both, compared byte for byte and timed on your machine; every picture of the film is one run, over the biggest picture (Full HD to 5K) that four at once can do in time there |
 | 6 Faster: thousands at once | drag the same numbers, drawn by the graphics chip; let time pass on two chips side by side | shader, running in parallel | [dusk.frag](web/src/dusk.frag) on your graphics chip, compared with the processor's picture |
 | 7 A table instead of lines | paint what a new pixel takes from the old ones around it | training, weights, matrix multiplication | what an M1's neural chip answered, or the same law worked out in the page |
 | 8 Take it with you | save the picture; copy your version as a CSS filter; copy or save it for each chip; read the whole listing with its story | which chip for which job | your version |
@@ -46,6 +46,8 @@ What a reader edits is checked in the page: after every change it runs the new p
 plain arithmetic. One edit can't be checked that way, a loop made to skip pixels, and there the page claims nothing. What was measured on
 real chips is the published program, and the page says so.
 
+The page itself has been tried in Chromium only, on Linux, and on a phone only as Chromium imitates one: not in Safari or Firefox, and not on a real phone.
+
 The shader rounds by itself, twice. The first version left that to the chip, was right on the M1, and gave 14 of the 1,024 answers one too low
 on a GTX 1080, which goes up to the next byte at 0.544 and not at a half. An edited version can still come out one apart where an answer lands
 almost exactly on a half: over 200 of them, 4 of 204,800 answers, on either chip. Chapter 6 compares the two pictures on the reader's own chip
@@ -71,6 +73,10 @@ changed it:
   culprit of chapter 3 by comparing two places on the cloud in its notes, while the page told it to look at which pixels a step changes, which didn't
   help. The two rings are that comparison. It also asked why any of this beats a blend mode, and the page had no answer; the rule about layers and
   the CSS filter are the answer.
+- The third found the culprit by the numbers in the two rings, and could say afterwards why taking it out worked. It would have left in chapter 5,
+  which gave it nothing to change, only milliseconds to read. Now the reader's own machine makes a film there, and the slower way stutters because it
+  is slower. It also couldn't say what machine code is, because the page said so in small print; that now stands above the first number to drag. The
+  striped picture of the table, which had stopped both of them, is folded away.
 
 The first thing to watch for in a person is whether they find the culprit in chapter 3 without help, and can say afterwards why taking it out worked.
 

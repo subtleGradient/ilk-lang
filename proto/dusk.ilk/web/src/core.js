@@ -292,7 +292,7 @@ function filter(p) {
   return `<!-- Once, anywhere in the page: -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="dusk" color-interpolation-filters="sRGB">
-${steps.map((k) => `    <feColorMatrix values="${k.map((x, c) => [0, 1, 2, 3, 4].map((i) => (i === c ? +x.toFixed(6) : 0)).join(' ')).join('  ')}  0 0 0 1 0"/>`).join('\n')}
+${steps.map((k) => `    <feColorMatrix values="${[...k, 1].map((x, c) => [0, 1, 2, 3, 4].map((i) => (i === c ? +x.toFixed(6) : 0)).join(' ')).join('\n' + ' '.repeat(27))}"/>`).join('\n')}
   </filter>
 </svg>
 <!-- Then, on any picture or video: style="filter: url(#dusk)" -->

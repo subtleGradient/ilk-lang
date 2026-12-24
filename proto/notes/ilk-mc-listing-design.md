@@ -476,6 +476,11 @@ three repairs below. (Method: the design-goodly skill, with design-execution as 
   load: a packing line needs two inputs and had one. Two language models read it and noticed nothing. Now the gate, `ilk fmt`,
   `ilk gloss` and the viewer all hand the module to a real engine and put its complaint on the listing's line.
 - **`save .wasm`** on a WebAssembly listing writes the module from the page itself, the same bytes as `ilk words -o`.
+- **What dusk's readers taught**, for the next page like it. All were language models playing a product designer. *Ask what the screen can answer*: "which step
+  flattens the clouds?" could only be solved by comparing two places, so there are two rings now. *Show the consequence, not the measurement*: a chapter of
+  milliseconds is where the third of them would have left; now a film stutters one way and runs the other. *Nothing moves under the hand*: a sentence that grew
+  pushed the squares away from the finger that was painting them, and the second would have left there. *A picture that needs explaining is folded away*,
+  however handsome it is.
 
 **Checked** (`python3 ilk/mc/test_mc.py`, `test_gloss.py`, `test_wasm.py`; [shoot.js](ilk-mc-listing/shoot.js) in headless Chromium on
 tosh): 69,096 Arm words and 17,367 WebAssembly lines read back, and every line has words. Every committed listing opens without an
