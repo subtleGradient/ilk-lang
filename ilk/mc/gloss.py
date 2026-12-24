@@ -1,33 +1,39 @@
 #!/usr/bin/env python3
-"""gloss: a listing's map in Topolect English, written by a language model and kept until the code changes. Stdlib only.
+"""gloss: the human story of a listing, and comments that tie it to the lines, written by a language model and kept until the code
+changes. Stdlib only.
 
-    ilk gloss LISTING|PKG...           write the maps that are missing or out of date. A current one costs nothing
+    ilk gloss LISTING|PKG...           write the stories that are missing or out of date. A current one costs nothing
     ilk gloss --check LISTING|PKG...   only say which are missing or out of date; exit 1 if any is. No model is asked
     ilk gloss --again LISTING...       write a current one again
     ... --model M                      the model to ask (default: MODEL below)
 
-say.toml says what each line does. No table can say what a program is about, what sits where, or what a stretch of lines is for;
-the map does: the field, the terrain, the route through it, where it bites, what it leaves out, its mark and its return, and the
-conventional summary last. gloss.md is the guide the model gets, and says what each part holds.
+say.toml says what each line does. No table can say what a program does for a person, or why a line is there. This asks a model for
+both, from the top down: a story of three to seven beats with no code in it; comments, each on a few lines and each naming the beat
+it serves, so a reader can go from a beat to its instructions and back; and the ground under them: what sits where, where it bites,
+what it leans on, and one conventional sentence for an engineer. The register is Topolect English. gloss.md is the model's guide.
+
+The comments are virtual: the listing's own `// notes` are its author's and stay in the file, these are the model's and stay here.
 
 The convention (2026-12-24, asked for by the user: "integrating an LLM to translate machine code into topolect-english would be
-a huge help. And cache that stuff to avoid rework"):
+a huge help. And cache that stuff to avoid rework"; "The LLM decompile should focus on the human story from a high level. Then
+generated virtual code comments that map the high level story to the low level machine code instructions"):
 
   file      <name>.ilk.<isa>.gloss.js, beside <name>.ilk.<isa>.htm. It is one call, `ilkGloss({...})`, because a page opened from
-            disk can load a script but can't read any other file. The viewer shows it above and between the lines. Generated:
+            disk can load a script but can't read any other file. The viewer shows the story above the lines and the comments between them. Generated:
             to change a sentence, change the guide or the code. ilk never reads it as a source (NEVER_SOURCE in ilk.py).
   cache     the file is the cache. `key` is the first 16 hex digits of a sha256 over the isa and the machine words (a WebAssembly
             module's bytes). Notes, comments and labels are not in it, so rewording them asks no model. When the key is not the
-            listing's, the map is out of date: the viewer shows no word of it, and `ilk gloss` asks again, with the old map
-            beside the new code, so a sentence that is still true stays as it was. A new guide or model makes no map out of date.
+            listing's, the story is out of date: the viewer shows no word of it, and `ilk gloss` asks again, with the old one
+            beside the new code, so a sentence that is still true stays as it was. A new guide or model makes none out of date.
   model     Claude Code's `claude -p`, on the account it is signed in with, with no tools and no project instructions. $ILK_LLM
             names another command instead: it gets the whole prompt on stdin and answers with JSON on stdout.
-  checks    the program refuses a map whose stretches don't cover every line once and in order, that hides a loop's start inside
-            a stretch, or that names a register or label the listing doesn't have. Then a second reader, with the code and the map
-            and nothing else, lists what the lines contradict; the first one corrects it, and the second reads again. What it
-            still finds is kept in `doubts`, and shown.
-  claim     none. A map is a model's reading: no rung of ilk/labels.toml, evidence for nothing. The file names who wrote and
-            who read it, and the viewer says so under the map.
+  checks    the program refuses one whose comments don't run through every line in order, that leaves a beat with no lines or a
+            loop's start inside a comment's stretch, that puts registers in the story, or that names a register or label the
+            listing doesn't have. A WebAssembly module no engine takes gets no story. Then a second reader, with the code and
+            the text and nothing else, lists what the lines contradict; the first one corrects it, and the second reads again.
+            What it still finds is kept in `doubts`, and shown.
+  claim     none. It is a model's reading: no rung of ilk/labels.toml, evidence for nothing. The file names who wrote it, and
+            the viewer says so under the story.
 """
 from __future__ import annotations
 
@@ -65,14 +71,15 @@ def _list(x):
 
 
 INT = {"type": "integer"}
-MAP = _obj(field=STR, terrain=_list(_obj(place=STR, holds=STR, moves=STR)), route=_list(_obj(**{"from": INT, "name": STR, "does": STR})),
-           bite=_list(_obj(at=INT, what=STR)), gaps=_list(STR), mark=STR, **{"return": STR}, export=STR)
+MAP = _obj(title=STR, story=_list(_obj(name=STR, tells=STR)), comments=_list(_obj(**{"from": INT, "beat": INT, "says": STR})),
+           places=_list(_obj(place=STR, holds=STR, moves=STR)), bites=_list(_obj(at=INT, what=STR)), gaps=_list(STR), export=STR)
 WRONG = _obj(wrong=_list(_obj(where=STR, says=STR, truth=STR)))
-READER = """You check a map of a piece of machine code against the code. The map is for someone who can't read the code and will act on
-it, so a false sentence does harm. You didn't write it. List every statement that the lines contradict, and every purpose or fact
-that neither the lines nor the author's contract show. List what matters and is missing: an input or a memory layout that would
-crash it or spoil the result, a value that is cut off or lost. Don't list matters of style, and don't list what is right.
-`where` names the part of the map, `says` quotes it, `truth` says in one plain sentence what is so. An empty list is a good answer."""
+READER = """You check a story of a piece of machine code, and the comments that tie it to the lines, against the code. They are for someone
+who can't read the code and will act on them, so a false sentence does harm. You didn't write them. List every statement that the
+lines contradict, every comment that sits on the wrong lines or names the wrong beat, and every purpose or person that neither the
+lines nor the author's contract show. List what matters and is missing: an input or a memory layout that would crash it or spoil
+the result, a value that is cut off or lost. Don't list matters of style, and don't list what is right. `where` names the part
+("beat 2", "the comment at 17", "gaps"), `says` quotes it, `truth` says in one plain sentence what is so. An empty list is a good answer."""
 
 
 class GlossError(Exception):
@@ -166,25 +173,35 @@ def faults(g, lst, lines) -> list:
         for k, s in MAP["properties"].items():
             if (not g[k].strip()) if s is STR else not isinstance(g[k], list):
                 return [f"`{k}` is empty or has the wrong shape"]
-        froms = [r["from"] for r in g["route"]]
-        text = " ".join([g[k] for k in ("field", "mark", "return", "export")] + g["gaps"] + [b["what"] for b in g["bite"]]
-                        + [t[k] for t in g["terrain"] for k in ("place", "holds", "moves")] + [r[k] for r in g["route"] for k in ("name", "does")])
-        ats = [b["at"] for b in g["bite"]]
+        froms, beats = [c["from"] for c in g["comments"]], [c["beat"] for c in g["comments"]]
+        story = " ".join([g["title"]] + [b[k] for b in g["story"] for k in ("name", "tells")])
+        text = " ".join([story, g["export"]] + g["gaps"] + [b["what"] for b in g["bites"]] + [c["says"] for c in g["comments"]]
+                        + [t[k] for t in g["places"] for k in ("place", "holds", "moves")])
+        ats, top = [b["at"] for b in g["bites"]], len(g["story"])
     except (KeyError, TypeError, AttributeError) as ex:
         return [f"not the shape asked for ({type(ex).__name__}: {ex})"]
     out = []
     if not froms or froms[0] != 0 or any(b <= a for a, b in zip(froms, froms[1:])) or froms[-1] >= n:
-        out.append(f"the route's `from` numbers must start at 0, rise, and stay below {n}; they are {froms}")
+        out.append(f"the comments' `from` numbers must start at 0, rise, and stay below {n}; they are {froms}")
     if hidden := [i for i in loops(lines) if i not in froms]:
-        out.append(f"a later line jumps back to line {', '.join(map(str, hidden))}: a stretch has to start there")
+        out.append(f"a later line jumps back to line {', '.join(map(str, hidden))}: a comment has to start there")
     if bad := [a for a in ats if not 0 <= a < n]:
         out.append(f"there is no line {bad[0]} for a bite")
-    if len(g["terrain"]) > 12 or not g["terrain"]:
-        out.append(f"the terrain has {len(g['terrain'])} rows; one to nine are wanted")
-    if len(froms) > max(12, n // 6):
-        out.append(f"{len(froms)} stretches for {n} lines is no map; cut it into fewer")
-    if long := [r["name"] for r in g["route"] if len(r["does"].split()) > 45]:
-        out.append(f"`does` of \"{long[0]}\" is longer than 45 words")
+    if not 2 <= top <= 8:
+        out.append(f"the story has {top} beats; three to seven are wanted")
+    if bad := [b for b in beats if not 1 <= b <= top]:
+        out.append(f"a comment names beat {bad[0]}, and the story has {top}")
+    if idle := [str(b) for b in range(1, top + 1) if b not in beats]:
+        out.append(f"beat {', '.join(idle)} has no comment: say which lines do it, or leave the beat out")
+    if named := sorted(_places(lst.isa, story)):
+        out.append("the story names " + ", ".join(f"{a}{b}" if a in "xv" else b for a, b in named) + ": no registers or labels there")
+    if len(g["places"]) > 12:
+        out.append(f"{len(g['places'])} places; at most nine are wanted")
+    data = [i for i, s in lines if i is not None and s.startswith((".word", ".float", "(data", '  "', "    \""))]
+    if long := [f"{a} to {b - 1}" for a, b in zip(froms, froms[1:] + [n]) if sum(i not in data for i in range(a, b)) > max(20, n // 20)]:
+        out.append(f"the comment on lines {long[0]} covers too many; leave one wherever a new piece of the story begins")
+    if long := [c["from"] for c in g["comments"] if len(c["says"].split()) > 45]:
+        out.append(f"the comment at line {long[0]} is longer than 45 words")
     have = _places(lst.isa, "\n".join(s for _, s in lines))
     if gone := sorted(_places(lst.isa, text) - have):
         out.append("these are named but are not in the listing: " + ", ".join(f"{a}{b}" if a in "xv" else b for a, b in gone))
@@ -224,11 +241,13 @@ def ask(system: str, prompt: str, schema: dict, model: str) -> tuple:
 
 def translate(listing, lst, text, model: str, old=None) -> dict:
     """A new map of this listing, checked as the docstring says."""
+    if lst.isa == "wasm" and (bad := mclist._wasmgate().loads(bytes(lst.words), text)):
+        raise GlossError(f"line {bad[0][0]}: {bad[0][1]}")         # a story would tell what the lines were meant to do
     lines, guide = lines_of(text), (HERE / "gloss.md").read_text(encoding="utf-8")
     base, cost, calls, fixed, doubts = prompt_of(listing, lst, lines), 0.0, 0, 0, []
-    todo = "Draw the map."
+    todo = "Tell the story, then comment the lines."
     if old:
-        todo = ("The code has changed since this map was drawn, and its line numbers are the old ones. Draw the map again for the lines above. "
+        todo = ("The code has changed since this was written, and its line numbers are the old ones. Write it again for the lines above. "
                 "Keep every sentence that is still true, word for word:\n\n" + json.dumps({k: old[k] for k in MAP["properties"]}, ensure_ascii=False, indent=1))
 
     def write(todo):
@@ -240,19 +259,19 @@ def translate(listing, lst, text, model: str, old=None) -> dict:
             why = faults(g, lst, lines)
             if not why:
                 return g
-            said = todo + "\n\nYour last map was refused:\n- " + "\n- ".join(why) + "\n\nIt was:\n\n" + json.dumps(g, ensure_ascii=False)
+            said = todo + "\n\nYour last answer was refused:\n- " + "\n- ".join(why) + "\n\nIt was:\n\n" + json.dumps(g, ensure_ascii=False)
         raise GlossError(f"refused {TRIES} times: " + "; ".join(why))
 
     g = write(todo)
     for turn in range(READS):
-        w, c = ask(READER, base + "\nThe map:\n\n" + json.dumps(g, ensure_ascii=False, indent=1), WRONG, model)
+        w, c = ask(READER, base + "\nThe story and its comments:\n\n" + json.dumps(g, ensure_ascii=False, indent=1), WRONG, model)
         cost, calls = cost + c, calls + 1
         doubts = [f"{x['where']}: {x['truth']}" for x in w.get("wrong", [])]
         if not doubts or turn == READS - 1:
             break
         fixed += len(doubts)
-        g = write("A second reader compared this map with the lines and found these:\n- " + "\n- ".join(f"{x['where']} says \"{x['says']}\". {x['truth']}" for x in w["wrong"])
-                  + "\n\nCorrect what is wrong, checking each against the lines yourself. Leave every other sentence word for word. The map:\n\n"
+        g = write("A second reader compared this with the lines and found these:\n- " + "\n- ".join(f"{x['where']} says \"{x['says']}\". {x['truth']}" for x in w["wrong"])
+                  + "\n\nCorrect what is wrong, checking each against the lines yourself. Leave every other sentence word for word. It was:\n\n"
                   + json.dumps(g, ensure_ascii=False, indent=1))
     who = os.environ.get("ILK_LLM") or model
     return {"key": key(lst), "by": who, "corrected": fixed, "on": datetime.date.today().isoformat(),
@@ -278,7 +297,7 @@ def load(path) -> "dict | None":
     try:
         return json.loads(s[s.index("ilkGloss(") + 9:s.rindex(")")])
     except ValueError as ex:
-        raise GlossError(f"{p}: not a map ({ex}); delete it, and `ilk gloss` writes it again") from None
+        raise GlossError(f"{p}: does not read ({ex}); delete it, and `ilk gloss` writes it again") from None
 
 
 def find(args) -> list:
@@ -294,6 +313,8 @@ def one(f, model, check, again) -> tuple:
     text = mclist.read_text(f)
     lst = mclist.read_listing(text, f, mclist.isa_of(f))
     old = load(gloss_path(f))
+    if old and "story" not in old:                               # the first day's shape: a map without a story
+        old = None
     now = old and old["key"] == key(lst)
     if now and not again:
         return 0, "current"
@@ -305,7 +326,7 @@ def one(f, model, check, again) -> tuple:
     tmp.write_text(render(g), encoding="utf-8")
     os.replace(tmp, gloss_path(f))
     calls, cost = g["_"]
-    return 0, (f"written by {g['by']}: {len(g['route'])} stretches, {g['corrected']} corrected, {len(g['doubts'])} in doubt; "
+    return 0, (f"written by {g['by']}: {len(g['story'])} beats, {len(g['comments'])} comments, {g['corrected']} corrected, {len(g['doubts'])} in doubt; "
                f"{calls} calls, {time.time() - t:.0f} s" + (f", ${cost:.2f} at list price" if cost else ""))
 
 
@@ -326,7 +347,7 @@ def main(argv) -> int:
             try:
                 code, what = r.result()
             except (GlossError, mclist.ListingError, OSError) as ex:
-                code, what = 1, f"no map: {ex}"
+                code, what = 1, f"no story: {ex}"
             worst = max(worst, code)
             print(f"{f}: {what}", flush=True)
     return worst

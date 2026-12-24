@@ -10,8 +10,9 @@
  *  - what a line does, in plain words with its own registers and numbers (say.toml): on hover, on a tap, or with the arrow
  *    keys when the listing has focus. Under the words, for those who want it: the offset, the raw word, Arm's name for the
  *    encoding and its fields. The text is an alias where Arm prefers one, so this is where `mov x0, x1` shows that it is ORR;
- *  - `map`: what the program is about, what sits where, what each stretch is for and where it bites: a language model's reading,
- *    kept in <name>.gloss.js beside the listing (gloss.py). Shown only while its key is that of the lines on the page;
+ *  - `story`: what the program does for someone, told without code, and comments between the lines that say which lines do which
+ *    part of it; pointing at a part lights its lines, and at a line its part. A language model's reading, kept in <name>.gloss.js
+ *    beside the listing (gloss.py) and shown only while its key is that of the lines on the page;
  *  - `in words`: the same words beside every line (under it on a narrow screen), to read a listing from top to bottom;
  *  - notes and annotations inline, and an offset/hex gutter;
  *  - `save .wasm` on a WebAssembly listing: the module it describes, assembled here (assembleWasm, held equal to wasm.py).
@@ -392,7 +393,8 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
     return { rows, labels, words: rows.filter((r) => r.bytes).map((r) => r.bytes) };
   }
 
-  /** The module a WebAssembly listing describes: analyzeWasm's rows -> its bytes, as wasm.py's encode() makes them. */
+  /** The module a WebAssembly listing describes: analyzeWasm's rows -> its bytes, as wasm.py's encode() makes them. Leaves in each
+   *  instruction's row the byte where it starts (`at`), so that an engine's complaint can find its line. */
   function assembleWasm(rows, T) {
     const SECS = ['custom', 'type', 'import', 'func', 'table', 'memory', 'global', 'export', 'start', 'elem', 'code', 'data'], KINDS = ['func', 'table', 'memory', 'global'];
     const sized = (b) => [...uleb(b.length), ...b], vec = (xs) => [...uleb(xs.length), ...xs.flat()];
@@ -448,7 +450,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
       const s = r.s.trim();
       if (open) { open += ' ' + s; if (depth(open) === 0) { field(open); open = null; } continue; }      // a long string, one piece per line
       if (s === '(module') continue;
-      if (s.startsWith('(func')) { f = { type: r.bytes || uleb(/\(type (\d+)/.exec(s)[1]), loc: null, code: [], tail: [0x0b] }; funcs.push(f); if (depth(s) === 0) f = null; continue; }
+      if (s.startsWith('(func')) { f = { type: r.bytes || uleb(/\(type (\d+)/.exec(s)[1]), loc: null, code: [], tail: [0x0b], rows: [] }; funcs.push(f); if (depth(s) === 0) f = null; continue; }
       if (f) {
         if (s === ')') f = null;
         else if (s.startsWith('(local')) {
@@ -456,7 +458,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
           for (const t of s.slice(6, s.indexOf(')')).trim().split(' ').filter(Boolean)) if (runs.length && runs[runs.length - 1][1] === t) runs[runs.length - 1][0]++; else runs.push([1, t]);
           f.loc = r.bytes || vec(runs.map(([n, t]) => [...uleb(n), VALB[t]]));
         } else if (s.startsWith('(@raw')) f.tail = r.bytes;
-        else { f.code.push(...r.bytes); if (r.op === 'memory.init' || r.op === 'data.drop') needCount = true; }
+        else { f.rows.push([r, f.code.length]); f.code.push(...r.bytes); if (r.op === 'memory.init' || r.op === 'data.drop') needCount = true; }
         continue;
       }
       if (s === ')') continue;
@@ -469,7 +471,12 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
       if (id === 12) { if (needCount || count) put(12, uleb(secs[11].length)); }
       else if (id === 3) { if (funcs.length) put(3, vec(funcs.map((x) => x.type))); }
       else if (id === 8) { if (secs[8].length) put(8, secs[8][0]); }
-      else if (id === 10) { if (funcs.length) put(10, vec(funcs.map((x) => sized([...(x.loc || [0]), ...x.code, ...x.tail])))); }
+      else if (id === 10 && funcs.length) {
+        const bodies = funcs.map((x) => sized([...(x.loc || [0]), ...x.code, ...x.tail])), body = vec(bodies);
+        let at = out.length + 1 + uleb(body.length).length + uleb(funcs.length).length;
+        funcs.forEach((x, i) => { at += bodies[i].length; for (const [r, k] of x.rows) r.at = at - x.tail.length - x.code.length + k; });
+        put(10, body);
+      } else if (id === 10) continue;
       else if (secs[id].length) put(id, vec(secs[id]));
       after(id);
     }
@@ -515,7 +522,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
     return null;
   }
 
-  // ---------------------------------------------------------------------------------------------- the map's key
+  // ---------------------------------------------------------------------------------------------- the story's key
   function sha256(data) {
     const K = [], H = [], n = data.length, len = (n + 72) & ~63, b = new Uint8Array(len), dv = new DataView(b.buffer), w = new Int32Array(64);
     const part = (x) => ((x - Math.floor(x)) * 2 ** 32) | 0, rot = (x, k) => (x >>> k) | (x << (32 - k));
@@ -534,7 +541,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
     }
     return H.map((x) => hex8(x >>> 0)).join('');
   }
-  /** What a map is about: gloss.py's key() of the lines on the page, or null when one can't be read. */
+  /** What a story is about: gloss.py's key() of the lines on the page, or null when one can't be read. */
   function glossKey(rows, T) {
     const w = rows.filter((r) => r.k === 'w');
     if (w.some((r) => r.err)) return null;
@@ -546,7 +553,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
   const CSS = `
 ilk-mc[enhanced]{--bg:#fbfaf7;--fg:#222;--mut:#777;--hl:#ffe58a;--bd:#d8d4c8;
  --alu:#1d4ed8;--logic:#7e22ce;--move:#0369a1;--branch:#c2410c;--mem:#15803d;--vint:#a16207;--vmove:#4d7c0f;--vfp:#be185d;--vmem:#0f766e;--data:#6b7280;--raw:#b91c1c;--err:#b91c1c;
- background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:.6em .8em;margin:.5em;line-height:1.45;font-size:14px;position:relative;overflow-x:auto}
+ background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:.6em .8em;margin:.5em;line-height:1.45;font-size:14px;position:relative}
 @media (prefers-color-scheme:dark){ilk-mc[enhanced]{--bg:#16181c;--fg:#d6d6d6;--mut:#8a8f98;--hl:#5b4a00;--bd:#33373d;
  --alu:#7aa2ff;--logic:#c792ea;--move:#5cc8f0;--branch:#ff9966;--mem:#7fd27f;--vint:#e6c45c;--vmove:#a5d65a;--vfp:#ff7eb6;--vmem:#4fd1c5;--data:#9aa0a6;--raw:#ff6b6b;--err:#ff6b6b}}
 ilk-mc[enhanced]{--ctl:var(--branch);--var:var(--move);--const:var(--vint);--cmp:var(--logic);--conv:var(--vfp);--ref:var(--vmem);--simd:var(--vfp);--field:var(--data)}
@@ -572,22 +579,30 @@ ilk-mc[enhanced][data-words] .ln{display:flex;flex-wrap:wrap;gap:0 2ch}
 ilk-mc[enhanced][data-words] .code{flex:none;min-width:34ch}
 ilk-mc[enhanced][data-words] .say{display:block;flex:1;min-width:24ch;color:var(--mut);font:13px/1.6 system-ui,sans-serif;white-space:normal;user-select:none}
 @media (max-width:700px){ilk-mc[enhanced][data-words] .ln{display:block;margin-bottom:.35em}ilk-mc[enhanced][data-words] .say{padding-left:2ch}}
-ilk-mc[enhanced] .map,ilk-mc[enhanced] .way{display:none;font:14px/1.5 system-ui,sans-serif;white-space:normal}
-ilk-mc[enhanced][data-map] .map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 2.5em;max-width:120ch;margin:.2em 0 1em}
-.map .field,.map small{grid-column:1/-1;max-width:70ch}
-@media (max-width:860px){ilk-mc[enhanced][data-map] .map{display:block}}
-ilk-mc[enhanced][data-map] .way{display:block;margin:.9em 0 .15em;color:var(--fg)}
-.way b{margin-right:.8ch}
-.map p{margin:.5em 0}.map .field{font-size:17px;line-height:1.45}
-.map table{border-collapse:collapse;margin:.6em 0;width:100%}.map th,.map td{text-align:left;vertical-align:top;padding:.25em 1.2em .25em 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
-.map th{font-weight:400;color:var(--mut);border:0;padding-top:0}.map td:first-child{font-weight:600;min-width:8ch}
-.map tbody tr:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
-.map h3{font-size:14px;margin:.9em 0 .1em}.map div h3:first-child{margin-top:0}.map ul{margin:0;padding-left:1.3em}.map li{margin:.15em 0}
-.map a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
-.map small{display:block;color:var(--mut);font-size:12px;margin-top:.8em}
+ilk-mc[enhanced] .story,ilk-mc[enhanced] .vc{display:none;font:14px/1.5 system-ui,sans-serif;white-space:normal}
+ilk-mc[enhanced] .lines{overflow-x:auto;min-width:0}
+ilk-mc[enhanced][data-story] .story{display:block;max-width:72ch;margin:.2em 0 1.2em}
+.story h2{font-size:21px;line-height:1.25;margin:0 0 .5em}.story h3{font-size:14px;margin:1em 0 .2em}
+.story ol{list-style:none;margin:0;padding:0}.story ul{margin:0;padding-left:1.3em}.story li{margin:.15em 0}
+.story ol button{display:grid;grid-template-columns:auto 1fr;gap:0 .7em;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-radius:5px;padding:.4em .5em;margin:0 -.5em;cursor:pointer}
+.story ol button:hover,.story ol .on{background:color-mix(in srgb,currentColor 9%,transparent)}
+.story ol b{display:block}
+.no{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;font:600 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;flex:none}
+.story a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.story table{border-collapse:collapse;margin:.4em 0;width:100%}.story th,.story td{text-align:left;vertical-align:top;padding:.25em 1em .25em 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.story th{font-weight:400;color:var(--mut);border:0;padding-top:0}.story td:first-child{font-weight:600;min-width:8ch}
+.story tbody tr:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.story summary{cursor:pointer;margin-top:1em;font-weight:600}.story p{margin:.3em 0}
+.story small{display:block;color:var(--mut);font-size:12px;margin-top:1em}
+@media (min-width:1080px){
+ ilk-mc[enhanced][data-story]{display:grid;grid-template-columns:minmax(300px,34ch) minmax(0,1fr);gap:0 2.6em}ilk-mc[enhanced][data-story] .bar{grid-column:1/-1}
+ ilk-mc[enhanced][data-story] .story{position:sticky;top:.8em;align-self:start;max-height:calc(100vh - 1.6em);overflow:auto;box-sizing:border-box;padding:0 .5em}}
+ilk-mc[enhanced][data-story] .vc{display:flex;gap:.7em;margin:1em 0 .2em;max-width:78ch;color:var(--fg);cursor:pointer}
+ilk-mc[enhanced][data-story] .vc:first-child{margin-top:0}
+.vc b{margin-right:.7ch}
 ilk-mc[enhanced] .hit{background:color-mix(in srgb,var(--cc) 20%,transparent)}
 ilk-mc[enhanced] .bt{display:none}
-ilk-mc[enhanced][data-map] .bt{display:inline;margin-left:2ch;color:var(--err);font:12px/1 system-ui,sans-serif;user-select:none}
+ilk-mc[enhanced][data-story] .bt{display:inline;margin-left:2ch;color:var(--err);font:12px/1 system-ui,sans-serif;user-select:none}
 ilk-mc[enhanced]:focus-visible{outline:2px solid var(--branch);outline-offset:2px}
 ilk-mc[enhanced] .cur{background:color-mix(in srgb,var(--cc) 18%,transparent);box-shadow:inset 3px 0 var(--cc)}
 ilk-mc[enhanced] .c-err{color:var(--err);text-decoration:wavy underline}
@@ -646,15 +661,22 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
       this.bGut.setAttribute('aria-pressed', 'false');
       this.bBack = el('button', null, '↩ back'); this.bBack.title = 'Return to where you jumped from'; this.bBack.disabled = true;
       this.bBack.onclick = () => { const p = this.back.pop(); if (p) this.go(p, true); this.bBack.disabled = !this.back.length; };
-      this.bMap = el('button', null, 'map'); this.bMap.hidden = true;                              // shown when the map beside the listing has loaded
-      this.bMap.onclick = () => this.bMap.setAttribute('aria-pressed', this.toggleAttribute('data-map'));
+      this.bStory = el('button', null, 'story'); this.bStory.hidden = true;                        // shown when the story beside the listing has loaded
+      this.bStory.onclick = () => { this.beat(0); this.bStory.setAttribute('aria-pressed', this.toggleAttribute('data-story')); };
       this.bSay = el('button', null, 'in words'); this.bSay.title = 'Say what every line does, beside it'; this.bSay.setAttribute('aria-pressed', 'false');
       this.bSay.onclick = () => this.bSay.setAttribute('aria-pressed', this.toggleAttribute('data-words'));
-      bar.append(this.bMap, this.bSay, this.bGut, this.bBack);
+      bar.append(this.bStory, this.bSay, this.bGut, this.bBack);
       if (this.T.wasm) {
         let mod = null;
         try { mod = assembleWasm(rows, this.T); } catch (err) { /* a line this copy can't read is marked in its row */ }
-        if (mod) {
+        if (mod && !WebAssembly.validate(mod)) {                  // our tables take any row of instructions; an engine doesn't
+          let why = '';
+          try { new WebAssembly.Module(mod); } catch (err) { why = err.message; }
+          const at = /@\+(\d+)$/.exec(why) || /at offset (\d+)/.exec(why), r = at && rows.find((q) => q.at === +at[1]);
+          this.broken = [r ? r.idx : -1, 'No engine takes this module: ' + why.replace(/^WebAssembly\.Module\(\): |Compiling function #\d+(:"\w*")? failed: | @\+\d+$/g, '')];
+          const b = el('button', null, 'does not load'); b.style.color = 'var(--err)'; b.title = this.broken[1];
+          b.onclick = () => { const row = this.rowEl.get(this.broken[0]); if (row) { row.scrollIntoView({ block: 'center' }); this.pin(row); } }; bar.append(b);
+        } else if (mod) {
           const b = el('button', null, 'save .wasm (' + mod.length + ' bytes)'); b.title = 'The module this listing describes, assembled here: any browser can run it';
           b.onclick = () => {
             const a = el('a'), name = (decodeURIComponent(location.pathname).split('/').pop() || 'listing').replace(/(\.ilk\.wasm)?\.htm$/, '');
@@ -671,60 +693,85 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
         const b = el('button', 'chip', CLASSNAME[c] || c); b.style.color = 'var(--' + c + ')'; b.dataset.cls = c;
         b.title = 'Show only this kind of line'; b.onclick = () => this.spot(c); bar.append(b);
       }
-      this.append(bar);
+      this.lines = el('div', 'lines');
+      this.append(bar, this.lines);
       this.rowEl = new Map(); this.labEl = new Map(); this.refs = new Map();
-      for (const r of rows) this.append(this.makeRow(r));
+      for (const r of rows) this.lines.append(this.makeRow(r));
+      if (this.broken && this.rowEl.get(this.broken[0])) this.rowEl.get(this.broken[0]).querySelector('.code').classList.add('c-err');
       this.tip = el('div', 'ilk-tip'); this.tip.hidden = true; this.tip.setAttribute('role', 'status'); this.append(this.tip);
       this.tabIndex = 0; this.setAttribute('role', 'region');
       this.setAttribute('aria-label', 'Machine-code listing. The arrow keys read it line by line.');
       this.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' && !this.cur) this.hover(ev); });
-      this.addEventListener('pointerleave', () => { if (!this.cur) this.tip.hidden = true; });
+      this.addEventListener('pointerleave', () => { if (!this.cur) { this.tip.hidden = true; this.beat(0); } });
       this.addEventListener('click', (ev) => this.click(ev));
       this.addEventListener('keydown', (ev) => this.key(ev));
       this.addEventListener('focusout', (ev) => { if (!this.contains(ev.relatedTarget)) this.pin(null); });
       const file = location.href.replace(/[?#].*$/, '');
       if (/\.ilk\.\w+\.htm$/.test(file)) {                       // a script tag, because a page opened from disk can't read another file
         const s = document.createElement('script'); s.src = file.replace(/\.htm$/, '.gloss.js'); s.onerror = () => s.remove();
-        window.ilkGloss = (g) => this.showMap(g); document.head.append(s);
+        window.ilkGloss = (g) => this.showStory(g); document.head.append(s);
       }
     }
-    /** Lay a map (gloss.py) over the listing, if it is a map of these very lines. */
-    showMap(g) {
-      this.bMap.hidden = false;
+    /** Lay a story and its comments (gloss.py) over the listing, if they are about these very lines. The story stays beside the
+     *  lines; pointing at a beat lights the lines that do it, and pointing at a line lights its beat. */
+    showStory(g) {
+      this.bStory.hidden = false;
       if (g.key !== glossKey(this.model.rows, this.T)) {
-        this.bMap.disabled = true; this.bMap.textContent = 'map: out of date'; this.bMap.title = 'The code changed after the map was drawn. `ilk gloss` draws it again.'; return;
+        this.bStory.disabled = true; this.bStory.textContent = 'story: out of date'; this.bStory.title = 'The code changed after the story was written. `ilk gloss` writes it again.'; return;
       }
-      const map = el('div', 'map'), table = el('table'), body = el('tbody'), head = el('tr'), side = el('div');
-      const list = (title, xs) => { if (xs.length) { const u = el('ul'); for (const x of xs) { const li = el('li'); li.append(x); u.append(li); } side.append(el('h3', null, title), u); } };
+      const side = el('div', 'story'), beats = el('ol'), smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', froms = g.comments.map((c) => c.from), last = this.rowEl.size;
+      this.beatOf = new Map();                                    // line -> beat
+      g.comments.forEach((c, i) => { for (let k = c.from; k < (froms[i + 1] ?? last); k++) this.beatOf.set(k, c.beat); });
+      this.beats = g.story.map((b, i) => {
+        const li = el('li'), x = el('button'), says = el('span', null); says.append(el('b', null, b.name), b.tells);
+        x.append(el('span', 'no', i + 1), says); li.append(x); beats.append(li);
+        x.onpointerenter = x.onfocus = () => this.beat(i + 1); x.onpointerleave = x.onblur = () => this.beat(0);
+        x.onclick = () => { const to = this.querySelector('.vc[data-beat="' + (i + 1) + '"]'); to.scrollIntoView({ block: 'center', behavior: smooth }); };
+        return x;
+      });
+      const list = (to, title, xs) => { if (xs.length) { const u = el('ul'); for (const x of xs) { const li = el('li'); li.append(x); u.append(li); } to.append(el('h3', null, title), u); } };
+      side.append(el('h2', null, g.title), beats);
+      this.bites = new Map(g.bites.map((b) => [b.at, b.what]));
+      list(side, 'Where it bites', g.bites.map((b) => {
+        const row = this.rowEl.get(b.at), x = el('a', null, b.what); x.href = '#'; row.querySelector('.code').append(el('span', 'bt', '\u25c0 bites'));
+        x.onclick = (ev) => { ev.preventDefault(); row.scrollIntoView({ block: 'center', behavior: smooth }); this.pin(row); };
+        return x;
+      }));
+      const ground = el('details'), table = el('table'), body = el('tbody'), head = el('tr');
+      ground.append(el('summary', null, 'The ground: what sits where, what it leans on'));
       for (const t of ['Place', 'Holds', 'Moves']) head.append(el('th', null, t));
-      table.append(head, body);
-      for (const t of g.terrain) {
+      for (const t of g.places) {
         const tr = el('tr'), lines = this.touching(t.place), lit = (on) => lines.forEach((r) => r.classList.toggle('hit', on));
         for (const k of ['place', 'holds', 'moves']) tr.append(el('td', null, t[k]));
         tr.onpointerenter = () => lit(true); tr.onpointerleave = () => lit(false); body.append(tr);
       }
-      map.append(el('p', 'field', g.field), table, side);
-      this.bites = new Map(g.bite.map((b) => [b.at, b.what]));
-      list('Bites', g.bite.map((b) => {
-        const row = this.rowEl.get(b.at), x = el('a', null, b.what); x.href = '#'; row.querySelector('.code').append(el('span', 'bt', '\u25c0 bites'));
-        x.onclick = (ev) => { ev.preventDefault(); row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); this.pin(row); };
-        return x;
-      }));
-      list('Gaps: what it leans on and does not test', g.gaps);
-      for (const [title, text] of [['Mark', g.mark], ['Return', g.return], ['For an engineer', g.export]]) side.append(el('h3', null, title), el('p', null, text));
-      list('In doubt', g.doubts);
-      map.append(el('small', null, 'Drawn by ' + g.by + ' on ' + g.on + ', then read against the lines a second time' + (g.corrected ? ' (' + g.corrected + ' corrected)' : '') +
+      table.append(head, body); ground.append(table);
+      list(ground, 'It counts on this, and does not test it', g.gaps);
+      ground.append(el('h3', null, 'For an engineer'), el('p', null, g.export));
+      side.append(ground); list(side, 'In doubt', g.doubts);
+      side.append(el('small', null, 'Written by ' + g.by + ' on ' + g.on + ' from the lines, then read against them a second time' + (g.corrected ? ' (' + g.corrected + ' corrected)' : '') +
         '. It is a model\u2019s reading and proves nothing. The lines are the program.'));
-      this.querySelector('.bar').after(map);
-      for (const r of g.route) {                                  // a signpost goes above the notes and labels of its first line
-        const way = el('div', 'way'); way.append(el('b', null, r.name), r.does);
-        let at = this.rowEl.get(r.from);
-        while (at.previousElementSibling && !at.previousElementSibling.matches('.ln,.map')) at = at.previousElementSibling;
-        at.before(way);
+      this.lines.before(side);
+      let was = 0;
+      for (const c of g.comments) {                               // a comment goes above the notes and labels of its first line
+        const vc = el('div', 'vc'), says = el('span'); vc.dataset.beat = c.beat;
+        if (c.beat !== was) says.append(el('b', null, g.story[c.beat - 1].name));
+        says.append(c.says); vc.append(el('span', 'no', c.beat), says); was = c.beat;
+        vc.onpointerenter = () => this.beat(c.beat); vc.onpointerleave = () => this.beat(0);
+        vc.onclick = () => this.beats[c.beat - 1].scrollIntoView({ block: 'nearest', behavior: smooth });
+        let at = this.rowEl.get(c.from);
+        while (at.previousElementSibling && !at.previousElementSibling.matches('.ln,.vc')) at = at.previousElementSibling;
+        at.before(vc);
       }
-      this.bMap.title = 'What sits where, what each stretch is for, and where it bites'; this.bMap.setAttribute('aria-pressed', 'true'); this.setAttribute('data-map', '');
+      this.bStory.title = 'What this program does for someone, and which lines do it'; this.bStory.setAttribute('aria-pressed', 'true'); this.setAttribute('data-story', '');
     }
-    /** The lines that touch a place a map names: its registers (`v28 to v31`), a WebAssembly local (`box 0`) or a numbered line. */
+    /** Light one beat of the story and the lines that do it; 0 lets go. */
+    beat(n) {
+      if (!this.beats || !this.hasAttribute('data-story')) return;
+      this.beats.forEach((x, i) => x.classList.toggle('on', i + 1 === n));
+      for (const [i, row] of this.rowEl) row.classList.toggle('hit', this.beatOf.get(i) === n);
+    }
+    /** The lines that touch a place the story names: its registers (`v28 to v31`), a WebAssembly local (`box 0`) or a numbered line. */
     touching(place) {
       const bank = (c) => ('xw'.includes(c) ? 'x' : 'v'), regs = (s) => [...s.matchAll(/\b([xwvsdqbh])([12]?\d|3[01])\b/g)].map((m) => [bank(m[1]), +m[2]]), want = new Set(), at = regs(place);
       at.forEach(([b, n], i) => { const to = /\bto\b|[-–]/.test(place) && at[i + 1] && at[i + 1][0] === b ? at[i + 1][1] : n; for (let k = n; k <= to; k++) want.add(b + k); });
@@ -815,23 +862,25 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
     pin(row) {
       if (this.cur) this.cur.classList.remove('cur');
       this.cur = row;
-      if (!row) { this.tip.hidden = true; return; }
+      if (!row) { this.tip.hidden = true; this.beat(0); return; }
       row.classList.add('cur');
       const b = row.getBoundingClientRect();
       this.show(row, Math.max(b.left, this.getBoundingClientRect().left) + 24, b.bottom - 14, b.top + 6);
     }
     hover(ev) {
       const row = ev.target.closest && ev.target.closest('.ln');
-      if (!row || !this.contains(row)) { this.tip.hidden = true; return; }
+      if (!row || !this.contains(row)) { this.tip.hidden = true; if (!ev.target.closest('.vc,.story')) this.beat(0); return; }
       this.show(row, ev.clientX, ev.clientY, ev.clientY);
     }
     /** The tip of one line at (x, y): what it does, then how it is written in the program. `top`: where it goes when there is no room below. */
     show(row, x, y, top) {
       const r = this.model.rows.find((q) => q.k === 'w' && q.idx === +row.dataset.i), tip = this.tip, hex = (r.bytes || []).map((q) => q.toString(16).padStart(2, '0')).join(' ');
+      if (this.beatOf) this.beat(this.beatOf.get(r.idx));
       const does = r.err ? null : say(r.wasm ? 'wasm' : 'a64', r.s);
       const how = r.err ? r.err : r.wasm ? [hex, r.what].filter(Boolean).join('   ') : '+0x' + (r.idx * 4).toString(16).padStart(4, '0') + '  ' + hex8(r.word) + '  ' + r.what.replace('\n', '  ');
       tip.textContent = '';
       if (does && !this.hasAttribute('data-words')) tip.append(el('b', null, does));       // with `in words` on, the line has them already
+      if (this.broken && this.broken[0] === r.idx) tip.append(el('p', null, this.broken[1]));
       if (this.bites && this.bites.has(r.idx)) tip.append(el('p', null, 'Bites: ' + this.bites.get(r.idx)));
       if (how) tip.append(el('small', null, how));
       tip.hidden = !tip.firstChild;
@@ -844,6 +893,7 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
   const api = { compile, analyze, analyzeWasm, assembleWasm, glossKey, sha256, say, spell, read, TABLES, IlkMc };
   if (typeof customElements !== 'undefined' && typeof document !== 'undefined') {
     if (TABLES) for (const k of Object.keys(TABLES)) TABLES[k].c = compile(TABLES[k]);
+    IlkMc.api = api;                                              // for a page that reads or assembles listings itself (proto/dusk.ilk/web)
     if (!customElements.get('ilk-mc')) customElements.define('ilk-mc', IlkMc);
   } else if (typeof module !== 'undefined') {
     if (TABLES) for (const k of Object.keys(TABLES)) TABLES[k].c = compile(TABLES[k]);

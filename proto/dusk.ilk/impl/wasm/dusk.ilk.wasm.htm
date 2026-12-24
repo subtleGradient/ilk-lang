@@ -10,6 +10,7 @@
   (import "page" "memory" (memory 1))
   (export "dusk" (func 0))
   (func (type 0) (param i32 i32)
+    (local v128)
     block $L1
       local.get 0
       local.get 1
@@ -34,7 +35,11 @@
         f32x4.nearest
         i32x4.trunc_sat_f32x4_s
         <ilk-note>pack into four bytes</ilk-note>
+        local.tee 2
+        local.get 2
         i16x8.narrow_i32x4_s
+        local.tee 2
+        local.get 2
         i8x16.narrow_i16x8_u
         i32x4.extract_lane 0
         <ilk-note>put it back</ilk-note>

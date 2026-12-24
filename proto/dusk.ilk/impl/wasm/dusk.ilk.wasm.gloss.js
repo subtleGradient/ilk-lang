@@ -1,42 +1,54 @@
 // A language model's reading of the listing beside this file. Written by `ilk gloss`; ilk/mc/gloss.py has the convention.
 ilkGloss({
- "key": "10909f5887e00744",
+ "key": "7c90e166fa01eaf2",
  "by": "claude-opus-5-6",
  "corrected": 0,
  "on": "2026-12-24",
- "guide": "32c2f7e8",
- "field": "You are inside a picture held in memory that the page lends. The caller hands over where the picture starts and where it ends, and the program recolours every pixel in place with a light and a tint.",
- "terrain": [
-  {"place": "box 0", "holds": "The address of the current pixel. It arrives as the start of the picture.", "moves": "Moves on one pixel, 4 bytes, every turn."},
-  {"place": "box 1", "holds": "The edge: the address just past the last pixel.", "moves": "Stays."},
-  {"place": "the memory", "holds": "The picture, four bytes to a pixel: three colours, then how solid it is.", "moves": "Rewritten one pixel at a time, from start to end."},
-  {"place": "the pile", "holds": "The pixel being worked on, as four numbers side by side. Under it waits the address it goes back to.", "moves": "Filled and emptied again every turn."},
-  {"place": "the light, line 17", "holds": "Four multipliers stored with the program: 1.6 for each colour, 1 for how solid it is.", "moves": "Stays."},
-  {"place": "the tint, line 19", "holds": "Four multipliers stored with the program: 0.8, 0.49 and 0.45 for the three colours, 1 for how solid it is.", "moves": "Stays."}
+ "guide": "992740c7",
+ "title": "A picture turned to dusk",
+ "story": [
+  {"name": "A picture is lent", "tells": "Someone has a photo of a day, wants it to look like dusk, and wants to try other light by changing the numbers. A page has a picture and lends out the memory it sits in. It says where the first pixel is and where the picture ends."},
+  {"name": "Anything to do?", "tells": "If the picture has no pixels, the work ends at once and nothing is touched."},
+  {"name": "One pixel gets room", "tells": "One pixel is picked up: red, green, blue, and how solid it is. Each of the four gets more room, so it can go above 255 for a while and hold fractions."},
+  {"name": "Light, then tint", "tells": "The light raises all three colours equally. The tint then lowers them, green and blue much more than red. Together, red ends about a quarter stronger, and green and blue end about a quarter weaker."},
+  {"name": "Back to whole numbers", "tells": "Each colour is rounded to a whole number and stopped at 255. The strongest reds all become the same red."},
+  {"name": "Put back, move on", "tells": "The new pixel is written over the old one. Then the next pixel gets the same treatment, until the end of the picture."},
+  {"name": "The dusk stays", "tells": "The same picture is now warmer, and every pixel is as solid as before. There is no return from here: only a copy made beforehand brings the old colours back."}
  ],
- "route": [
-  {"from": 0, "name": "Set up the ground", "does": "Borrows the page's memory, offers the program under the name dusk, and names its two inputs."},
-  {"from": 5, "name": "Anything to do?", "does": "Leaves at once, touching nothing, if the start is already at or past the end."},
-  {"from": 10, "name": "Pick up one pixel", "does": "Starts a turn: sets the pixel's address aside, then spreads its four bytes into four numbers with room for fractions."},
-  {"from": 17, "name": "Light, then tint", "does": "Multiplies the three colours by the light and then the tint; how solid the pixel is gets multiplied by 1."},
-  {"from": 21, "name": "Round and squeeze back", "does": "Rounds to whole numbers, stops anything above 255 at 255, and packs the four back into one pixel."},
-  {"from": 26, "name": "Put back, move on", "does": "Writes the pixel over the old one, steps to the next, and goes round again while the edge is not reached."},
-  {"from": 34, "name": "Way out", "does": "Closes the loop and the program; the early exit lands here too."}
+ "comments": [
+  {"from": 0, "beat": 1, "says": "Sets up the meeting: the page lends the memory, and may call dusk with two places, the picture's start in box 0 and end in box 1."},
+  {"from": 6, "beat": 2, "says": "Protects against an empty picture: if the start is already at the end, everything is skipped, so no pixel outside the picture is changed."},
+  {"from": 11, "beat": 3, "says": "Each turn starts here with one pixel; its place is set down twice, once for picking up and once for putting back."},
+  {"from": 15, "beat": 3, "says": "Gives the four parts room to pass 255 and hold fractions, so nothing is cut off between the light and the tint."},
+  {"from": 18, "beat": 4, "says": "The light: 1.6 for red, green and blue makes them stronger; the last number, 1.0, leaves how solid the pixel is alone."},
+  {"from": 20, "beat": 4, "says": "The tint: 0.8 red, 0.49 green, 0.45 blue; keeping more red makes the picture warm. The last 1.0 again protects how solid it is."},
+  {"from": 22, "beat": 5, "says": "Goes to the nearest whole number, because a stored colour cannot hold a fraction; simply cutting the fraction off would make many colours slightly darker."},
+  {"from": 24, "beat": 5, "says": "Squeezes the four parts, held in box 2, back into one pixel and stops each at 255; without that stop, strong reds would wrap round to dark."},
+  {"from": 31, "beat": 6, "says": "Writes the new pixel over the old one, in the place set down at the start of the turn; the old colours are gone here."},
+  {"from": 32, "beat": 6, "says": "Moves box 0 on by 4, the size of one pixel, and goes round again while the end in box 1 is still ahead."},
+  {"from": 39, "beat": 7, "says": "The work ends here with nothing handed back; the changed picture, in the memory the page lent, is the whole result."}
  ],
- "bite": [
-  {"at": 13, "what": "If the addresses reach outside the lent memory, the program crashes here. Pixels already done stay changed."},
-  {"at": 21, "what": "Rounding loses the fractions for good. The second and third colours shrink, to about 0.78 and 0.72 of what they were, so some neighbouring shades become one."},
-  {"at": 24, "what": "Colours stop at 255 here. With these numbers only the first colour gets that far: it grows 1.28 times, so everything from 199 up becomes 255."},
-  {"at": 33, "what": "Each turn handles only one pixel, so the time grows directly with the size of the picture."}
+ "places": [
+  {"place": "box 0", "holds": "where the current pixel is", "moves": "moves on one pixel, 4 bytes, every turn"},
+  {"place": "box 1", "holds": "the edge: where the picture ends", "moves": "stays"},
+  {"place": "box 2", "holds": "the four parts of the pixel while they are squeezed back to size", "moves": "written twice every turn"},
+  {"place": "the pile", "holds": "the pixel being worked on, above the place it goes back to", "moves": "fills and empties every turn"},
+  {"place": "memory", "holds": "the page's picture, four bytes to a pixel", "moves": "changes one pixel every turn, first to last"},
+  {"place": "the light, line 18", "holds": "how much each colour is raised: 1.6 for all three, 1.0 for how solid", "moves": "stays"},
+  {"place": "the tint, line 20", "holds": "how much of each colour is kept: 0.8 red, 0.49 green, 0.45 blue, 1.0 for how solid", "moves": "stays"}
+ ],
+ "bites": [
+  {"at": 14, "what": "If the picture's end lies beyond the lent memory, the run stops with an error here. The pixels before that point are already changed."},
+  {"at": 22, "what": "Green and blue are squeezed into fewer steps, up to 200 and 184. Some neighbouring shades become the same, so fine differences are lost."},
+  {"at": 29, "what": "Every red of 199 or more becomes 255. Detail in the strongest reds goes flat."},
+  {"at": 31, "what": "The old pixel is overwritten. Running dusk again on the same picture shifts the colours a second time."}
  ],
  "gaps": [
-  "The author's notes call the second input n, a number of pixels. The lines use it as the address where the picture ends, so the caller must bring start plus 4 times n.",
-  "The distance from start to end must be a whole number of pixels. If not, the last turn runs up to 3 bytes past the end and changes them.",
-  "The lent memory must be big enough for the whole picture. The program asks for at least one page, 65,536 bytes, which is only 16,384 pixels.",
-  "Each pixel must be laid out as three colours, then how solid it is. In any other order, the multipliers land on the wrong parts."
+  "The lent memory must be large enough for the whole picture. The program asks for at least 65,536 bytes, room for 16,384 pixels, and larger pictures need more.",
+  "The distance from start to end must be a whole number of pixels, a multiple of 4 bytes. Otherwise the last turn also changes bytes past the end.",
+  "Each pixel must be stored as red, green, blue, then how solid it is. In another order, the wrong parts get raised and lowered.",
+  "Whoever calls it must keep a copy if the old picture is wanted again. Nothing here saves one."
  ],
- "mark": "Every pixel from start to end has its three colours multiplied by light and tint, rounded and stopped at 255, while how solid it is stays the same.",
- "return": "It ends when the current address reaches the edge, and gives nothing back: the changed picture is the result. The change cannot be undone, so keep a copy if you want the old picture.",
- "export": "An in-place WebAssembly SIMD kernel that scales each 8-bit four-channel pixel by two constant f32x4 vectors (light, then tint), rounds to nearest-even and saturates to 0–255, one pixel per iteration over a [start, end) byte-address range.",
+ "export": "In-place RGBA8 colour grade in WebAssembly SIMD: per pixel, widen u8 to f32x4, multiply by two constant vectors (alpha × 1.0), round to nearest even, narrow with saturation to u8, and store; scalar loop over [at, end), one pixel per iteration.",
  "doubts": []
 });

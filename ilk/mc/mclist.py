@@ -86,6 +86,11 @@ HEADER = re.compile(r"<!doctype |<meta |<title>|<style>|<script ", re.I)     # w
 MAX_SHOWN = 40
 
 
+def _wasmgate():
+    import wasmgate                             # it imports this file
+    return wasmgate
+
+
 def _difflib():
     """Imported when an error or a rewrite needs it: reading a good listing is the fast path."""
     import difflib
@@ -1433,7 +1438,7 @@ def cmd_fmt(paths, check=False) -> int:
             tmp.write_text(new, encoding="utf-8", newline="\n")
             os.replace(tmp, f)
             print(f"{f}: ok, {n}; rewritten in the canonical form (read it again before you edit it)")
-        for k, m in lint(parse(new, f)[0]) if lst.isa == "a64" else ():
+        for k, m in lint(parse(new, f)[0]) if lst.isa == "a64" else _wasmgate().loads(bytes(lst.words), new) or ():
             print(f"{f}:{k}: note: {m}")
     return rc
 

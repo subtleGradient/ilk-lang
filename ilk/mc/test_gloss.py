@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Tests for a listing's map (gloss.py) with a stand-in for the language model ($ILK_LLM). Stdlib only; one test needs node.
+"""Tests for a listing's story and comments (gloss.py) with a stand-in for the language model ($ILK_LLM). Stdlib only; one test needs node.
 
-What they hold: a current map asks no model, and rewording a note keeps it current; a changed instruction makes it out of date,
-and the old map goes along with the next question; a map that hides a loop, skips a line or names a register the listing lacks is
-refused, and nothing is written when it stays refused; what the second reader finds is corrected, or kept as a doubt; the viewer
-computes the same key as gloss.py for every committed listing; every committed map can be kept by `faults`.
+What they hold: a current story asks no model, and rewording a note keeps it current; a changed instruction makes it out of date,
+and the old story goes along with the next question; one that hides a loop, leaves a beat without lines, puts a register in the
+story or names one the listing lacks is refused, and nothing is written when it stays refused; what the second reader finds is
+corrected, or kept as a doubt; the viewer computes the same key as gloss.py for every committed listing; every committed story
+would still be kept.
 """
 import contextlib
 import io
@@ -34,10 +35,10 @@ b.lt again
 ret
 </ilk-mc>
 """
-GOOD = {"field": "Numbers in a row.", "terrain": [{"place": "x2", "holds": "how far along", "moves": "one step every turn"}],
-        "route": [{"from": 0, "name": "Start", "does": "Stands at the first number."}, {"from": 1, "name": "One turn", "does": "Reads one number and goes round again."},
-                  {"from": 5, "name": "End", "does": "Goes back to the caller."}],
-        "bite": [{"at": 1, "what": "Reads even when there is nothing."}], "gaps": ["x1 is at least 1."], "mark": "Nothing.", "return": "To the caller.", "export": "A loop."}
+GOOD = {"title": "To the last number", "story": [{"name": "A row of numbers", "tells": "Someone brings numbers in a row."}, {"name": "One by one", "tells": "Each is read once."}],
+        "comments": [{"from": 0, "beat": 1, "says": "Stands at the first number."}, {"from": 1, "beat": 2, "says": "One number, then round again."}, {"from": 5, "beat": 2, "says": "Hands back."}],
+        "places": [{"place": "x2", "holds": "how far along", "moves": "one step every turn"}], "bites": [{"at": 1, "what": "Reads even when there is nothing."}],
+        "gaps": ["x1 is at least 1."], "export": "A loop."}
 # the stand-in: logs each prompt, answers with the next line of the file $FAKE (a map, or a second reader's findings)
 FAKE = "import json,os,sys\np=os.environ['FAKE']\nq=sys.stdin.read()\nopen(p+'.log','a').write(json.dumps(q)+'\\n')\n" \
        "a=open(p).read().splitlines()\nprint(a[0])\nopen(p,'w').write('\\n'.join(a[1:]))\n"
@@ -91,25 +92,27 @@ class Gloss(unittest.TestCase):
         self.assertIn("Stands at the first number.", asked[0])
 
     def test_refused(self):
-        hides = {**GOOD, "route": [GOOD["route"][0], {**GOOD["route"][1], "from": 2}]}
-        gone = {**GOOD, "mark": "x7 is one more."}
+        a, b, c = GOOD["comments"]
+        hides = {**GOOD, "comments": [a, {**b, "from": 2}, c]}
+        gone = {**GOOD, "gaps": ["x7 is one more."], "story": [{"name": "Start", "tells": "x2 is 0."}, GOOD["story"][1]], "comments": [a, {**b, "beat": 1}, {**c, "beat": 1}]}
         code, asked = self.run_with(hides, gone, GOOD, {"wrong": []})
         self.assertEqual((code, len(asked)), (0, 4), self.said)
         self.assertIn("a later line jumps back to line 1", asked[1])
-        self.assertIn("not in the listing: x7", asked[2])
+        for why in ("not in the listing: x7", "the story names x2", "beat 2 has no comment"):
+            self.assertIn(why, asked[2])
         gloss.gloss_path(self.f).unlink()
-        code, asked = self.run_with({**GOOD, "route": []}, {**GOOD, "bite": [{"at": 6, "what": "?"}]}, {"field": 1})
+        code, asked = self.run_with({**GOOD, "comments": []}, {**GOOD, "bites": [{"at": 6, "what": "?"}]}, {"title": 1})
         self.assertEqual((code, len(asked), self.map()), (1, 3, None), self.said)
 
     def test_second_reader(self):
-        slip = {"wrong": [{"where": "mark", "says": "Nothing.", "truth": "w3 holds the last number."}]}
-        code, asked = self.run_with(GOOD, slip, {**GOOD, "mark": "The last number is in w3."}, {"wrong": []})
-        self.assertEqual((code, self.map()["mark"], self.map()["corrected"], self.map()["doubts"]), (0, "The last number is in w3.", 1, []))
-        self.assertIn('mark says "Nothing.". w3 holds the last number.', asked[2])
+        slip = {"wrong": [{"where": "export", "says": "A loop.", "truth": "w3 holds the last number."}]}
+        code, asked = self.run_with(GOOD, slip, {**GOOD, "export": "The last number is in w3."}, {"wrong": []})
+        self.assertEqual((code, self.map()["export"], self.map()["corrected"], self.map()["doubts"]), (0, "The last number is in w3.", 1, []))
+        self.assertIn('export says "A loop.". w3 holds the last number.', asked[2])
         code, asked = self.run_with(GOOD, slip, GOOD, slip, args=["--again"])
-        self.assertEqual((len(asked), self.map()["doubts"]), (4, ["mark: w3 holds the last number."]))
+        self.assertEqual((len(asked), self.map()["doubts"]), (4, ["export: w3 holds the last number."]))
 
-    def test_committed_maps(self):
+    def test_committed_stories(self):
         for g in sorted((ROOT / "proto").glob("*.ilk/**/*.gloss.js")):
             f = g.with_name(g.name[:-len(".gloss.js")] + ".htm")
             text = mclist.read_text(f)

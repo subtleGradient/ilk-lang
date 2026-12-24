@@ -1,0 +1,77 @@
+// A language model's reading of the listing beside this file. Written by `ilk gloss`; ilk/mc/gloss.py has the convention.
+ilkGloss({
+ "key": "fc0d9cc3f2d7b5e4",
+ "by": "claude-opus-5-6",
+ "corrected": 3,
+ "on": "2026-12-24",
+ "guide": "992740c7",
+ "title": "Every token on equal footing",
+ "story": [
+  {"name": "A sheet of tokens arrives", "tells": "The field is a model that handles tokens, each described by 256 numbers called features. Whoever calls this brings a sheet of tokens, one scale for each feature and, if wanted, one shift for each feature. Some tokens run high, some low, some spread wide, and they should all come out on the same footing."},
+  {"name": "Find each token's middle", "tells": "Eight tokens are taken side by side. All 256 features of each one are added up and averaged, so each token gets its own middle."},
+  {"name": "Measure the spread", "tells": "The same eight tokens are read a second time, now measured from their middle. This gives how widely each token's features spread. It also catches the small rounding error left in the first middle."},
+  {"name": "Leave slack for flat tokens", "tells": "A token whose features are all the same has no spread, and dividing by nothing would ruin it. A tiny amount is added to the square of every spread before the square root is taken, so a perfectly flat token is divided by about 0.003. Then each token gets one number that will stretch or shrink it."},
+  {"name": "Rewrite every feature", "tells": "The tokens are read a third time. Each feature is moved so its token's middle sits at zero, then resized to the common spread. Then it gets that feature's own scale, and its shift if one was brought."},
+  {"name": "Next eight, then done", "tells": "The work moves on eight tokens at a time until the sheet is covered. The mark is a new sheet where high and low, wide and narrow tokens can be compared. The old middles and spreads are not kept, so the only return is the original sheet, if the caller kept it apart."}
+ ],
+ "comments": [
+  {"from": 0, "beat": 1, "says": "Turns the sheet's row length into a step in bytes, in x5, so each step lands on the same tokens' next feature."},
+  {"from": 1, "beat": 4, "says": "Sets the slack for flat tokens, 0.00001, in v30; a larger value protects more but flattens quiet tokens more."},
+  {"from": 4, "beat": 4, "says": "Keeps a plain 1 in v31, to be divided by each token's spread later."},
+  {"from": 5, "beat": 2, "says": "Keeps 1/256 in v29, which turns a sum over 256 features into an average; it must change if the feature count does."},
+  {"from": 7, "beat": 1, "says": "Starts at the first token; x6 remembers how many tokens are already behind us."},
+  {"from": 8, "beat": 1, "says": "Each group of eight begins here: finds where these tokens sit in the old sheet and where they go in the new one."},
+  {"from": 10, "beat": 2, "says": "Empties the running sums so nothing from the previous eight tokens leaks into these."},
+  {"from": 14, "beat": 2, "says": "Goes to the first feature and sets 128 turns, because each turn takes two of the 256 features."},
+  {"from": 16, "beat": 2, "says": "Adds two more features to each token's sum, keeping separate sums for the two so neither has to wait for the other."},
+  {"from": 22, "beat": 2, "says": "Keeps the adding going until all 256 features are counted."},
+  {"from": 24, "beat": 2, "says": "Joins the two sums and averages them: each token's middle, held in v16 and v17 until these eight are finished."},
+  {"from": 28, "beat": 3, "says": "Empties the sums for the second reading: v0 to v3 for spread, v20 and v21 for the error left in the middle."},
+  {"from": 34, "beat": 3, "says": "Goes back to the first feature, because the spread can only be measured once the middle is known."},
+  {"from": 36, "beat": 3, "says": "Reads two features and measures them from the middle, so tokens that run high keep their fine differences."},
+  {"from": 42, "beat": 3, "says": "Adds up the plain distances; with a perfect middle they would cancel to zero, so what remains is rounding error."},
+  {"from": 46, "beat": 3, "says": "Adds up the squared distances, so features above and below the middle both count as spread."},
+  {"from": 50, "beat": 3, "says": "Keeps measuring until all 256 features have been counted a second time."},
+  {"from": 52, "beat": 3, "says": "Joins the sums and averages them: the leftover error in v20 and v21, the squared spread in v0 and v1."},
+  {"from": 58, "beat": 3, "says": "Takes the leftover error out of the spread, so a slightly wrong middle does not pass for real variation."},
+  {"from": 60, "beat": 4, "says": "Adds the slack to every squared spread, before the root; without it, a token with identical features would mean dividing by zero."},
+  {"from": 62, "beat": 4, "says": "Makes one resizing number per token, in v18 and v19, so the slow dividing happens once and not for every feature."},
+  {"from": 66, "beat": 5, "says": "Goes back to the first feature of the old sheet, the new sheet, the scales and the shifts, for all 256 features."},
+  {"from": 71, "beat": 5, "says": "If the caller brought no shifts, takes the path that never looks for them."},
+  {"from": 72, "beat": 5, "says": "Path with shifts: takes one feature of eight tokens, with the one scale and one shift that all eight share."},
+  {"from": 75, "beat": 5, "says": "Moves each token's middle to zero in two steps, first the middle, then its small leftover error."},
+  {"from": 79, "beat": 5, "says": "Resizes to the common spread, then applies the feature's own scale and shift; this order keeps the scale from stretching the shift."},
+  {"from": 85, "beat": 5, "says": "Writes the finished feature into the new sheet and goes round for the next one."},
+  {"from": 88, "beat": 5, "says": "Skips the path without shifts, so these eight tokens are not done twice."},
+  {"from": 89, "beat": 5, "says": "Path without shifts: takes one feature of eight tokens and its scale, then moves each token's middle to zero."},
+  {"from": 95, "beat": 5, "says": "Resizes to the common spread and applies the feature's own scale, with nothing added afterwards."},
+  {"from": 99, "beat": 5, "says": "Writes the finished feature into the new sheet and goes round for the next one."},
+  {"from": 102, "beat": 6, "says": "Both paths meet here: moves on eight tokens and starts again if any of the caller's tokens are left."},
+  {"from": 105, "beat": 6, "says": "Hands back to the caller; the new sheet is the only thing left behind, with no record of middles or spreads."}
+ ],
+ "places": [
+  {"place": "x1", "holds": "The start of the old sheet: 256 rows, one per feature, with tokens side by side in each row.", "moves": "stays"},
+  {"place": "x0", "holds": "The start of the new sheet, laid out the same way.", "moves": "stays"},
+  {"place": "x5", "holds": "The step from one feature's row to the next.", "moves": "turned into bytes once, then stays"},
+  {"place": "x6", "holds": "How many tokens are already done.", "moves": "moves on eight after every group"},
+  {"place": "v16, v17", "holds": "The middles of the current eight tokens.", "moves": "set once for each group of eight"},
+  {"place": "v20, v21", "holds": "The small error left in those middles.", "moves": "builds up during the second reading, is averaged, then holds for the group"},
+  {"place": "v18, v19", "holds": "The resizing number for each of the eight tokens.", "moves": "set once for each group of eight"},
+  {"place": "v30", "holds": "The slack for flat tokens, 0.00001.", "moves": "stays"},
+  {"place": "x13, x14", "holds": "Where we are in the list of scales and the list of shifts.", "moves": "x13 moves on one feature every turn, x14 only when shifts were brought; both start over for each group"}
+ ],
+ "bites": [
+  {"at": 36, "what": "Every token is read again here, and a third time for the rewrite. That is the price of an accurate middle and spread."},
+  {"at": 60, "what": "Very quiet tokens come out with less than the common spread, because the slack is then a real share of their size."},
+  {"at": 79, "what": "Each token's own level and size are taken out here and not saved. The new sheet alone cannot give them back."},
+  {"at": 85, "what": "Always writes eight tokens at once, here and at line 99. If the count is not a multiple of eight, the spare places after the last token are overwritten."}
+ ],
+ "gaps": [
+  "At least one token. With a count of zero, it would still read and write one full group of eight.",
+  "Rows with room for the token count rounded up to a multiple of eight, in both sheets. With less, a write spills into the next feature's row or past the end.",
+  "Exactly 256 features per token and 256 scales, plus either 256 shifts or an empty address. The count is fixed in the lines.",
+  "Numbers of reasonable size. The author asks for values below 1e18, and for each token's middle to be no further from zero than 100 times that token's spread; nothing here checks."
+ ],
+ "export": "AArch64 NEON fp32 layer normalization over 256 features per token (feature-major layout, eight columns at a time), with two-pass mean and variance including residual-mean correction, epsilon 1e-5, per-feature gain and optional bias.",
+ "doubts": []
+});

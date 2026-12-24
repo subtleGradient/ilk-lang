@@ -128,9 +128,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py wasm    LISTING | --check LISTING... | --accept LISTING | --id LISTING   a WebAssembly cell (impl/wasm/<col>.ilk.wasm.htm):
                                       the gate (source <col>.wat == listing == bin/wasm32/<col>.wasm, by bytes), its identity
                                       (`wasm:` + 16 hex of the module's sha256), and the published module. ilk/mc/wasmgate.py
-  ilk.py gloss   LISTING|PKG... [--check] [--again]  a listing's map in Topolect English, written by a language model: what sits
-                                      where, what each stretch of lines is for, where it bites. Kept beside the listing as
-                                      <name>.gloss.js until the code changes; the viewer shows it. ilk/mc/gloss.py
+  ilk.py gloss   LISTING|PKG... [--check] [--again]  the human story of a listing and comments that tie it to the lines, written by
+                                      a language model in Topolect English. Kept beside the listing as <name>.gloss.js until
+                                      the code changes; the viewer shows it. ilk/mc/gloss.py
   ilk.py elf     PROGRAM OUT | --check PROGRAM | --sync PROGRAM   a whole program's listing (not a cell; cells it calls are
                                       embedded and checked against their own listings) -> a static AArch64 Linux ELF, no
                                       assembler, linker or libc. The convention is ilk/mc/elf.py's docstring
@@ -848,7 +848,7 @@ def across(prog: Program, sentence: str) -> str:
 
 # ----------------------------------------------------------------------------------------------- the generated ABI
 
-NEVER_SOURCE = (".ilk.lean", ".gloss.js")       # laws and proofs (only `ilk prove` reads them); a model's map of a listing (ilk/mc/gloss.py)
+NEVER_SOURCE = (".ilk.lean", ".gloss.js")       # laws and proofs (only `ilk prove` reads them); a model's story of a listing (ilk/mc/gloss.py)
 HERE = Path(__file__).resolve().parent         # the tool: ilk.py, its helpers and the headers it vendors
 VK_INCLUDE = HERE / "third_party" / "vulkan-headers-1.4.363" / "include"
 ROOT: "Path | None" = None                      # the package root parse() last read: build/, ledger.json
@@ -3059,7 +3059,7 @@ def main(argv):
         sys.path.insert(0, str(HERE / "mc"))
         import wasmgate
         return wasmgate.main(argv[2:])
-    if cmd == "gloss":   # a listing's map, by a language model, cached beside it (ilk/mc/gloss.py documents the convention)
+    if cmd == "gloss":   # a listing's story, by a language model, cached beside it (ilk/mc/gloss.py documents the convention)
         sys.path.insert(0, str(HERE / "mc"))
         import gloss
         return gloss.main(argv[2:])

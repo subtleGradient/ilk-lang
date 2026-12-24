@@ -1,0 +1,75 @@
+// A language model's reading of the listing beside this file. Written by `ilk gloss`; ilk/mc/gloss.py has the convention.
+ilkGloss({
+ "key": "e28d89c84636d4ab",
+ "by": "claude-opus-5-6",
+ "corrected": 1,
+ "on": "2026-12-24",
+ "guide": "992740c7",
+ "title": "One half gates the other",
+ "story": [
+  {"name": "Two halves arrive", "tells": "This is the gate inside a larger feed-forward step, which has expanded its features into 768 rows of numbers. The upper 384 rows will steer, and the lower 384 will be scaled. Whoever calls it also brings a sheet of 384 rows for the result."},
+  {"name": "Partners are paired", "tells": "Each steering number is matched with the number 384 rows below it, in the same column. The work goes along each row four pairs at a time, then down to the next row."},
+  {"name": "The tail is measured", "tells": "For each steering number, its distance from zero is turned into a tail. The tail is one at zero and shrinks very fast to almost nothing further out."},
+  {"name": "The sign decides", "tells": "The tail and the sign together bend the steering number. A large positive number passes almost unchanged, and a large negative one is pressed to almost nothing. In between, the change is smooth."},
+  {"name": "The partner is scaled", "tells": "The bent number multiplies its partner. The partner is let through, made larger or smaller, flipped in sign, or nearly silenced. Only the product is written down."},
+  {"name": "Half the rows remain", "tells": "The mark is a sheet of 384 rows where there were 768. The return is the original sheet, which is only read, so it is still there if the result went elsewhere. From the result alone, the two halves cannot be recovered."}
+ ],
+ "comments": [
+  {"from": 0, "beat": 3, "says": "Lay out the numbers for shrinking the tail once, four copies each, so they hold through the whole run."},
+  {"from": 13, "beat": 3, "says": "Bring in the twelve numbers that shape the tail, so no later step has to fetch them again."},
+  {"from": 15, "beat": 1, "says": "Find the distance from the steering half to the scaled half, 384 full rows, and start at the top row."},
+  {"from": 19, "beat": 2, "says": "Each new row starts here, with one finger on the steering row, one on its partner row and one on the result."},
+  {"from": 24, "beat": 2, "says": "Pick up four steering numbers, in v0, and their four partners, in v1, so each pair stays together."},
+  {"from": 26, "beat": 3, "says": "Drop the sign and rescale, because the tail depends only on distance from zero; the sign waits in v0."},
+  {"from": 28, "beat": 3, "says": "Squeeze any distance into a share between one and zero, in v6, so one fitted curve can serve near and far."},
+  {"from": 31, "beat": 3, "says": "Run that share through ten fitted numbers, one after another, to correct the tail's shape closely at every distance."},
+  {"from": 49, "beat": 3, "says": "Take away the distance squared, which is what makes the tail fall so fast."},
+  {"from": 50, "beat": 3, "says": "Stop the fall at a floor, in v26, because below this edge the shortcut for tiny numbers would give nonsense."},
+  {"from": 51, "beat": 3, "says": "Split the fall into whole halvings, in v4, and a small remainder, so each part can be handled cheaply and closely."},
+  {"from": 55, "beat": 3, "says": "Work out the remainder's effect with six stored numbers, the finest corrections first."},
+  {"from": 65, "beat": 3, "says": "Add the remainder's two largest parts last, so the small corrections are not lost in rounding."},
+  {"from": 69, "beat": 3, "says": "Apply all the whole halvings in one move, by writing their count straight into the number's size field."},
+  {"from": 73, "beat": 3, "says": "Multiply by the squeezed share to finish the tail, now in v3."},
+  {"from": 74, "beat": 4, "says": "Prepare the answer for positive numbers: two minus the tail, which is nearly full passage once the number is large."},
+  {"from": 76, "beat": 4, "says": "Where the steering number is below zero, use the bare tail instead, so large negatives are pressed towards nothing."},
+  {"from": 78, "beat": 4, "says": "Multiply by half the original number, sign included, which turns the chosen passage into the finished bent number."},
+  {"from": 80, "beat": 5, "says": "Here the gate acts: the bent steering number scales its partner, in v1."},
+  {"from": 81, "beat": 5, "says": "Write four finished products to the result sheet, even when fewer than four columns were asked for."},
+  {"from": 82, "beat": 2, "says": "Count four columns done and go round again until the width asked for, in x2, is covered."},
+  {"from": 85, "beat": 2, "says": "Move down one row and go round again until all 384 steering rows have met their partners."},
+  {"from": 88, "beat": 6, "says": "Hand control back, with the result sheet filled and nothing else in memory written."},
+  {"from": 89, "beat": 3, "says": "These three convert a fall into halvings and back; the step size is split in two to keep the remainder accurate."},
+  {"from": 92, "beat": 3, "says": "These six shape the remainder's effect; changing one bends every tail slightly wrong."},
+  {"from": 98, "beat": 3, "says": "The plain one used in the squeeze, the remainder and the two-minus-tail step."},
+  {"from": 99, "beat": 3, "says": "The floor under the fall; set it lower and far-out numbers can come back as nonsense."},
+  {"from": 100, "beat": 3, "says": "The offset, 127, that the number format expects when halvings are written straight into a number's size."},
+  {"from": 101, "beat": 3, "says": "The ten fitted numbers for the tail's shape; they belong together, so change them only as a set."},
+  {"from": 111, "beat": 4, "says": "One half does two jobs: it sets how the distance is squeezed, and it halves the steering number at the end."},
+  {"from": 112, "beat": 3, "says": "The rescaling of distance, one over the square root of two; it sets how wide the soft bend around zero is."}
+ ],
+ "places": [
+  {"place": "x1", "holds": "The start of the incoming sheet: steering rows above, scaled rows below.", "moves": "stays"},
+  {"place": "x0", "holds": "The start of the result sheet.", "moves": "stays"},
+  {"place": "x4", "holds": "Which of the 384 rows is being worked on.", "moves": "goes up by one after each row"},
+  {"place": "x6, x7", "holds": "The reading spots in the steering row and its partner row.", "moves": "move on four columns every turn, always 384 rows apart"},
+  {"place": "x8", "holds": "The writing spot in the result.", "moves": "moves on four columns every turn"},
+  {"place": "v0", "holds": "Four steering numbers with their signs.", "moves": "refilled every turn, then becomes the finished products"},
+  {"place": "v1", "holds": "Their four partners, waiting to be scaled.", "moves": "refilled every turn"},
+  {"place": "v2", "holds": "The distance from zero, later how much passage is given.", "moves": "made anew every turn"},
+  {"place": "v3", "holds": "The tail while it is being worked out.", "moves": "made anew every turn"}
+ ],
+ "bites": [
+  {"at": 30, "what": "A division for every group of four. It is among the slowest single steps in the inner round."},
+  {"at": 50, "what": "Below about -13, the tail's steep fall stops at a floor. The bent number stays a tiny negative leftover instead of shrinking on towards zero."},
+  {"at": 80, "what": "Two numbers become one. From the product alone, nobody can tell what the steering number or its partner was."},
+  {"at": 81, "what": "It always writes four columns. If the row has no slack at its end, it overwrites what lies there, or crashes if that memory is not allowed."}
+ ],
+ "gaps": [
+  "The width asked for must be at least one column. With zero, it still works on four columns in every row. Each row must have room for the width rounded up to a multiple of four, in both sheets. The extra columns are read and written too.",
+  "The result sheet is safe apart from the incoming sheet, or exactly over its steering half or its partner half. At other overlaps, such as one row further down, it can overwrite numbers before they are read, and the result is silently wrong.",
+  "Steering and partner numbers must be no larger than 1e8 in size. The author promises accuracy only there, and nothing checks it.",
+  "The author's note says exact GELU. The lines use a close fitted curve for its tail, so results are near, within stated tolerances, not exact."
+ ],
+ "export": "Single-precision AArch64 NEON GEGLU kernel, g = gelu(gu[:384]) * gu[384:], using erf-form GELU via a rational-argument polynomial-exponential erfc approximation, with a clamped, range-reduced degree-7 exp, four columns per iteration.",
+ "doubts": []
+});
