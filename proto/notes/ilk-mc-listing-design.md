@@ -466,6 +466,11 @@ three repairs below. (Method: the design-goodly skill, with design-execution as 
   listing lacks), has a second reader look for contradictions, and keeps the answer beside the listing until the machine words
   change. A story is evidence for nothing, whatever it says.
 - **The encoding is still there**, in small print under the words. The words replace nothing that the tools read.
+- **The closest words speak.** Several rows of say.toml can fit one line, and the first one wins. `i32.load8_u` was once told as "put the 4 bytes there",
+  because the row for `i32.load…` stood before its own, and 86,000 lines with words had not shown it. [test_say.js](../../ilk/mc/test_say.js) now fails
+  when a row further down leaves less of the line unread.
+- **The viewer's own labels are plain too**: "arithmetic", "vector (decimal)", "bytes" and "watch out", where it used to say "alu", "simd fp",
+  "offset + hex" and "bites".
 - **A module that no engine takes is refused** (section 15.2 has the gate). dusk's first module passed every table here and did not
   load: a packing line needs two inputs and had one. Two language models read it and noticed nothing. Now the gate, `ilk fmt`,
   `ilk gloss` and the viewer all hand the module to a real engine and put its complaint on the listing's line.

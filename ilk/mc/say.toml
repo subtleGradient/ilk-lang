@@ -3,16 +3,17 @@
 # The viewer (ilk/mc/ilk-mc.js) shows these words first on hover, and beside every line with "in words" on; the encoding comes
 # after them. Nothing here decides what a line means: a64.toml and wasm.toml do. An edit here changes no byte, hash or evidence,
 # which is why the words have a file of their own. ilk-mc.js holds a generated copy: run `python3 ilk/mc/mkjs.py` after an edit.
-# ilk/mc/test_mc.py fails when a line that a table can print has no words.
+# ilk/mc/test_mc.py fails when a line that a table can print has no words, or when a closer row for it stands further down.
 #
-# A row is `PATTERN => WORDS`, matched against the whole line as the listing prints it. The first row that matches wins.
+# A row is `PATTERN => WORDS`, matched against the whole line as the listing prints it. The first row that matches wins,
+# so a general row (`i32.load…`) stands after the closer ones (`i32.load8_u…`).
 #   {a}        one operand: a register, a number, a label, a vector's lanes, or a `{…}` list of registers
 #   {a=x|y}    the same, but only one of these
 #   …          at the end: anything
 # In WORDS, {a} writes the operand back and {a:FILTER} writes it through a filter:
 #   pow2    2 to that power, for a shift             bytes   how many bytes a register holds
 #   cond    a condition code in words                lanes   how many numbers a vector's shape holds, "four at once"
-#   list    a register list without its braces       box     a WebAssembly local: its name where the page gives one, else "box 2"
+#   list    a register list in words, "v1 to v4"     box     a WebAssembly local: its name where the page gives one, else "box 2"
 #   pages   WebAssembly memory pages in KB
 #
 # Writing them: say what the line does to the values, with this line's own registers and numbers. No term the reader has to look
@@ -65,8 +66,8 @@ mneg {d}, {n}, {m} => {d} = −({n} × {m})
 udiv {d}, {n}, {m} => {d} = {n} ÷ {m}, without the rest
 sdiv {d}, {n}, {m} => {d} = {n} ÷ {m}, without the rest; either may be negative
 
-mov {d}.{e}[{i}], {n} => put {n} in lane {i} of {d}
-ins {d}.{e}[{i}], {n} => put {n} in lane {i} of {d}
+mov {d}.{e}[{i}], {n} => put {n} in place {i} of {d}, counting from 0
+ins {d}.{e}[{i}], {n} => put {n} in place {i} of {d}, counting from 0
 mov {d}.{T}, {n}.{T} => {d} = {n}
 mov {d}, #{i} => {d} = {i}
 mov {d}, {n} => {d} = {n}
@@ -184,18 +185,18 @@ stp {t}, {a}, [{n}, #{i}]! => {n} moves on by {i}, then save {t} and {a} at {n}
 ld1 {t}, [{n}] => {t:list} = the bytes at {n}
 ld1 {t}, [{n}], #{i} => {t:list} = the next {i} bytes at {n}, then {n} moves on by {i}
 ld1 {t}, [{n}], {m} => {t:list} = the bytes at {n}, then {n} moves on by {m}
-ld1r {t}, [{n}] => {t:list} = the one value at {n}, copied into every lane
-ld1r {t}, [{n}], #{i} => {t:list} = the one value at {n}, copied into every lane, then {n} moves on by {i}
-ld1r {t}, [{n}], {m} => {t:list} = the one value at {n}, copied into every lane, then {n} moves on by {m}
+ld1r {t}, [{n}] => {t:list} = the one value at {n}, copied into every place
+ld1r {t}, [{n}], #{i} => {t:list} = the one value at {n}, copied into every place, then {n} moves on by {i}
+ld1r {t}, [{n}], {m} => {t:list} = the one value at {n}, copied into every place, then {n} moves on by {m}
 st1 {t}, [{n}] => save {t:list} at {n}
 st1 {t}, [{n}], #{i} => save {t:list} at {n}, then {n} moves on by {i}
 st1 {t}, [{n}], {m} => save {t:list} at {n}, then {n} moves on by {m}
 
-dup {d}.{T}, {n}.{e}[{i}] => {d} = lane {i} of {n}, copied into every lane
-dup {d}.{T}, {n} => {d} = {n}, copied into every lane
-movi {d}.{T}, #{i}, lsl #{h} => {d} = {i} moved up {h} bits, in every lane
-movi {d}.{T}, #{i} => {d} = {i} in every lane
-fmov {d}.{T}, #{i} => {d} = {i} in every lane
+dup {d}.{T}, {n}.{e}[{i}] => {d} = the number in place {i} of {n}, copied into every place
+dup {d}.{T}, {n} => {d} = {n}, copied into every place
+movi {d}.{T}, #{i}, lsl #{h} => {d} = {i} moved up {h} bits, in every place
+movi {d}.{T}, #{i} => {d} = {i} in every place
+fmov {d}.{T}, #{i} => {d} = {i} in every place
 shl {d}.{T}, {n}.{T}, #{i} => {d} = {n} × {i:pow2}, {T:lanes}
 {o=uxtl|uxtl2} {d}.{T}, {n}.{u} => {d} = {n}, each number given twice the room ({T:lanes})
 {o=ushll|ushll2} {d}.{T}, {n}.{u}, #{i} => {d} = {n} × {i:pow2}, each number given twice the room ({T:lanes})
@@ -209,11 +210,11 @@ fcmlt {d}.{T}, {n}.{T}, #0.0 => {d} = all ones where {n} is below 0, {T:lanes}
 {o=abs|fabs} {d}.{T}, {n}.{T} => {d} = {n} without its minus sign, {T:lanes}
 fadd {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} + {m}, {T:lanes}
 fsub {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} − {m}, {T:lanes}
-fmul {d}.{T}, {n}.{T}, {m}.{e}[{i}] => {d} = {n} × lane {i} of {m}, {T:lanes}
+fmul {d}.{T}, {n}.{T}, {m}.{e}[{i}] => {d} = {n} × the number in place {i} of {m}, {T:lanes}
 fmul {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} × {m}, {T:lanes}
 fdiv {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} ÷ {m}, {T:lanes}
 fmax {d}.{T}, {n}.{T}, {m}.{T} => {d} = the larger of {n} and {m}, {T:lanes}
-fmla {d}.{T}, {n}.{T}, {m}.{e}[{i}] => {d} = {d} + {n} × lane {i} of {m}, {T:lanes}
+fmla {d}.{T}, {n}.{T}, {m}.{e}[{i}] => {d} = {d} + {n} × the number in place {i} of {m}, {T:lanes}
 fmla {d}.{T}, {n}.{T}, {m}.{T} => {d} = {d} + {n} × {m}, {T:lanes}
 fmls {d}.{T}, {n}.{T}, {m}.{T} => {d} = {d} − {n} × {m}, {T:lanes}
 fsqrt {d}.{T}, {n}.{T} => {d} = the square root of {n}, {T:lanes}
@@ -271,16 +272,16 @@ global.set {a} => move the top one into shared value {a}
 table.get {a} => take a number and put that entry of list {a} on the pile
 table.set {a} => take a number and an entry, and put the entry in list {a}
 
-{t=i32|f32}.load offset={o}… => take an address, put the 4 bytes at it + {o} on the pile
-{t=i32|f32}.load… => take an address, put the 4 bytes there on the pile
-{t=i64|f64}.load offset={o}… => take an address, put the 8 bytes at it + {o} on the pile
-{t=i64|f64}.load… => take an address, put the 8 bytes there on the pile
 {t}.load8{s=_s|_u} offset={o}… => take an address, put the byte at it + {o} on the pile
 {t}.load8{s=_s|_u}… => take an address, put the byte there on the pile
 {t}.load16{s=_s|_u} offset={o}… => take an address, put the 2 bytes at it + {o} on the pile
 {t}.load16{s=_s|_u}… => take an address, put the 2 bytes there on the pile
 {t}.load32{s=_s|_u|_zero} offset={o}… => take an address, put the 4 bytes at it + {o} on the pile
 {t}.load32{s=_s|_u|_zero}… => take an address, put the 4 bytes there on the pile
+{t=i32|f32}.load offset={o}… => take an address, put the 4 bytes at it + {o} on the pile
+{t=i32|f32}.load… => take an address, put the 4 bytes there on the pile
+{t=i64|f64}.load offset={o}… => take an address, put the 8 bytes at it + {o} on the pile
+{t=i64|f64}.load… => take an address, put the 8 bytes there on the pile
 v128.load offset={o}… => take an address, put the 16 bytes at it + {o} on the pile
 v128.load… => take an address, put the 16 bytes there on the pile
 {t}.store8 offset={o}… => take an address and a value, save its lowest byte at the address + {o}

@@ -20,8 +20,8 @@ fs.copyFileSync(sample, copy);
   await b.point('.story li:nth-child(4) button'); r.story.lit = (await all('.ln.hit')).length; need('a part of the story lights its lines', r.story.lit > 0); await shot('1-story');
   await button('story'); r.plain = await probe(); need('the story can be put away', !r.plain.story);
   await b.point('.ln'); r.hover = await tip(); need('a line says what it does', /\S/.test(r.hover || '')); await shot('2-hover');
-  await b.point([1050, 630]); await button('offset'); r.gutter = (await all('.ln')).slice(0, 3); await b.ev("document.querySelector('.lnk').scrollIntoView({ block: 'center' })"); await b.press('.lnk'); r.jump = await b.ev("!!document.querySelector('.flash')"); need('a branch jumps to its label', r.jump); await shot('3-gutter');
-  await button('offset'); await button('in words'); await b.ev('scrollTo(0, 0)'); await b.frames(); await shot('4-words');
+  await b.point([1050, 630]); await button('bytes'); r.gutter = (await all('.ln')).slice(0, 3); await b.ev("document.querySelector('.lnk').scrollIntoView({ block: 'center' })"); await b.press('.lnk'); r.jump = await b.ev("!!document.querySelector('.flash')"); need('a branch jumps to its label', r.jump); await shot('3-gutter');
+  await button('bytes'); await button('in words'); await b.ev('scrollTo(0, 0)'); await b.frames(); await shot('4-words');
 
   r.listings = {};
   for (const f of execFileSync('find', [path.join(root, 'proto'), '-name', '*.ilk.*.htm', '-not', '-path', '*/build/*']).toString().trim().split('\n').sort()) {
