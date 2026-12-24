@@ -147,7 +147,7 @@ def read_reg(kind: str, s: str) -> int:
     if t == REG31.get(kind):
         return 31
     m = re.fullmatch(r"([a-z])([0-9]|[1-9][0-9])", t)
-    top, a = 31 if c in "vd" else 30, "an" if c == "x" else "a"
+    top, a = 31 if c in "vds" else 30, "an" if c == "x" else "a"
     if m and m[1] == c and int(m[2]) <= top:
         return int(m[2])
     if t in ("sp", "wsp", "xzr", "wzr"):
@@ -577,7 +577,7 @@ def _filter(e, l, name):
         return FILTERS[kind]
     if kind == "S":
         return (SIGNED, lambda e, v, l, c: str(_sext(v[l], len(e.pos[l]))), _scaled(1, True), "8")
-    if kind[:1] in "XWVDR":
+    if kind[:1] in "XWVDR" or kind == "SR":
         return (WORD, *_reg(kind), None)
     return FILTERS["dec"]
 

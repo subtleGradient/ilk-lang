@@ -1,6 +1,7 @@
 # ilk/mc/a64.toml: the A64 encoding table behind the machine-code listings (.ilk.a64.htm).
 # Design: proto/notes/ilk-mc-listing-design.md (section 9). Seeded 2026-12-09 from the prototype table
-# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use; `svc`, and `fcvtl` and `fcvtn` (softmax, 2026-12-11), were added later. The roundtrip task
+# (proto/notes/ilk-mc-listing/a64_proto.py): the 64 encodings the eight non-AMX aarch64 cells use; `svc`, and `fcvtl` and `fcvtn` (softmax, 2026-12-11), and the way from bytes to floats and back (`ldr`/`str` of an s register,
+# `ushll`, `ucvtf`, `sqxtun`, `uqxtn`: pixels, proto/dusk.ilk, 2026-12-24) were added later. The roundtrip task
 # extends it; the viewer (ilk/mc/ilk-mc.js) and `ilk` both interpret it with no per-instruction code.
 #
 # [[op]]  one encoding.
@@ -63,6 +64,9 @@ doc = "vector register v0-v31"
 
 [kind.D]
 doc = "scalar d0-d31"
+
+[kind.SR]
+doc = "scalar s0-s31 (the letter S alone is a signed number)"
 
 [kind.U]
 doc = "unsigned decimal"
@@ -986,6 +990,56 @@ arm = "STP_D_ldstpair_pre"
 asm = ["=> stp {t}, {a}, [{n}, #{i:x8}]!"]
 
 [[op]]
+name = "ldr.si"
+pat = "1011110101 iiiiiiiiiiii nnnnn ttttt"
+f = "t:SR n:XS i:U"
+class = "vmem"
+arm = "LDR_S_ldst_pos"
+asm = [
+  "i=0 => ldr {t}, [{n}]",
+  "=> ldr {t}, [{n}, #{i:x4}]",
+]
+
+[[op]]
+name = "ldr.s"
+pat = "10111100010 iiiiiiiii pp nnnnn ttttt"
+f = "t:SR n:XS i:S p:U"
+class = "vmem"
+arm = "LDUR_S_ldst_unscaled LDR_S_ldst_immpost LDR_S_ldst_immpre"
+where = "p=0,1,3"
+asm = [
+  "p=1 => ldr {t}, [{n}], #{i}",
+  "p=3 => ldr {t}, [{n}, #{i}]!",
+  "p=0 i=0 => ldur {t}, [{n}]",
+  "p=0 => ldur {t}, [{n}, #{i}]",
+]
+
+[[op]]
+name = "str.si"
+pat = "1011110100 iiiiiiiiiiii nnnnn ttttt"
+f = "t:SR n:XS i:U"
+class = "vmem"
+arm = "STR_S_ldst_pos"
+asm = [
+  "i=0 => str {t}, [{n}]",
+  "=> str {t}, [{n}, #{i:x4}]",
+]
+
+[[op]]
+name = "str.s"
+pat = "10111100000 iiiiiiiii pp nnnnn ttttt"
+f = "t:SR n:XS i:S p:U"
+class = "vmem"
+arm = "STUR_S_ldst_unscaled STR_S_ldst_immpost STR_S_ldst_immpre"
+where = "p=0,1,3"
+asm = [
+  "p=1 => str {t}, [{n}], #{i}",
+  "p=3 => str {t}, [{n}, #{i}]!",
+  "p=0 i=0 => stur {t}, [{n}]",
+  "p=0 => stur {t}, [{n}, #{i}]",
+]
+
+[[op]]
 name = "add.v"
 pat = "0 q 001110 zz 1 mmmmm 100001 nnnnn ddddd"
 f = "T:ARR d:V n:V m:V"
@@ -1100,6 +1154,60 @@ f = "q:Q d:V n:V i:U"
 class = "vint"
 arm = "SHL_asimdshf_R"
 asm = ["=> shl {d}.{i:shT}, {n}.{i:shT}, #{i:shl}"]
+
+[[op]]
+name = "ushll"
+pat = "0 q 1011110 iiiiiii 101001 nnnnn ddddd"
+f = "q:Q d:V n:V i:U"
+class = "vint"
+arm = "USHLL_asimdshf_L"
+undef = ["i<8", "i>63"]
+asm = [
+  "i=8 q=0 => uxtl {d}.8h, {n}.8b",
+  "i=8 q=1 => uxtl2 {d}.8h, {n}.16b",
+  "i=16 q=0 => uxtl {d}.4s, {n}.4h",
+  "i=16 q=1 => uxtl2 {d}.4s, {n}.8h",
+  "i=32 q=0 => uxtl {d}.2d, {n}.2s",
+  "i=32 q=1 => uxtl2 {d}.2d, {n}.4s",
+  "i>7 i<16 q=0 => ushll {d}.8h, {n}.{i:shT}, #{i:shl}",
+  "i>7 i<16 q=1 => ushll2 {d}.8h, {n}.{i:shT}, #{i:shl}",
+  "i>15 i<32 q=0 => ushll {d}.4s, {n}.{i:shT}, #{i:shl}",
+  "i>15 i<32 q=1 => ushll2 {d}.4s, {n}.{i:shT}, #{i:shl}",
+  "i>31 i<64 q=0 => ushll {d}.2d, {n}.{i:shT}, #{i:shl}",
+  "i>31 i<64 q=1 => ushll2 {d}.2d, {n}.{i:shT}, #{i:shl}",
+]
+
+[[op]]
+name = "sqxtun"
+pat = "0 q 101110 zz 100001001010 nnnnn ddddd"
+f = "q:Q z:U d:V n:V"
+class = "vint"
+arm = "SQXTUN_asimdmisc_N"
+undef = ["z=3"]
+asm = [
+  "z=0 q=0 => sqxtun {d}.8b, {n}.8h",
+  "z=0 q=1 => sqxtun2 {d}.16b, {n}.8h",
+  "z=1 q=0 => sqxtun {d}.4h, {n}.4s",
+  "z=1 q=1 => sqxtun2 {d}.8h, {n}.4s",
+  "z=2 q=0 => sqxtun {d}.2s, {n}.2d",
+  "z=2 q=1 => sqxtun2 {d}.4s, {n}.2d",
+]
+
+[[op]]
+name = "uqxtn"
+pat = "0 q 101110 zz 100001010010 nnnnn ddddd"
+f = "q:Q z:U d:V n:V"
+class = "vint"
+arm = "UQXTN_asimdmisc_N"
+undef = ["z=3"]
+asm = [
+  "z=0 q=0 => uqxtn {d}.8b, {n}.8h",
+  "z=0 q=1 => uqxtn2 {d}.16b, {n}.8h",
+  "z=1 q=0 => uqxtn {d}.4h, {n}.4s",
+  "z=1 q=1 => uqxtn2 {d}.8h, {n}.4s",
+  "z=2 q=0 => uqxtn {d}.2s, {n}.2d",
+  "z=2 q=1 => uqxtn2 {d}.4s, {n}.2d",
+]
 
 [[op]]
 name = "dup.g"
@@ -1265,6 +1373,15 @@ class = "vfp"
 arm = "FCMLT_asimdmisc_FZ"
 undef = ["q=0 s=1"]
 asm = ["=> fcmlt {d}.{T}, {n}.{T}, #0.0"]
+
+[[op]]
+name = "ucvtf.v"
+pat = "0 q 1011100 s 100001110110 nnnnn ddddd"
+f = "T:FARR d:V n:V"
+class = "vfp"
+arm = "UCVTF_asimdmisc_R"
+undef = ["q=0 s=1"]
+asm = ["=> ucvtf {d}.{T}, {n}.{T}"]
 
 [[op]]
 name = "fcvtzs"

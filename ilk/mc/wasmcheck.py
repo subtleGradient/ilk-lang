@@ -303,6 +303,9 @@ def rows(td):
         body = []
         for _ in range(6):                               # varied immediates; blocks are closed again
             imm = g.imm(op, 1, 5)
+            if op.cls == "vfp":                          # its constant is printed as four numbers: the tools must read them back
+                body.append(wasm.Ins(wasm.table()[1]["v128.const"][0], (b"".join(g.imm(wasm.table()[1]["f32.const"][0], 1, 5)[0]
+                                                                                .to_bytes(4, "little") for _ in range(4)),)))
             body.append(wasm.Ins(op, imm))
             if op.name in ("block", "loop", "if"):
                 body.append(wasm.Ins(wasm.table()[1]["end"][0]))

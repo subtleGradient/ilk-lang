@@ -19,12 +19,16 @@ END = "/* ilk-mc:table:end */"
 
 
 def tables():
-    """{isa: {ops: [...]}} from every <isa>.toml here (a64.toml and wasm.toml)."""
+    """{isa: {ops: [...]}} from every <isa>.toml here that the viewer can interpret: a64.toml and wasm.toml. x64.toml's rows have
+    another shape (no `pat`) and the viewer has no code for it, so an x64 listing stays the static page it is. Copying it
+    in anyway stopped the viewer for every ISA (2026-12-24)."""
     out = {}
     for p in sorted(HERE.glob("*.toml")):
         d = tomllib.loads(p.read_text(encoding="utf-8"))
         if "ops" in d:          # wasm.toml: one row per opcode, `CODE NAME IMM CLASS`, and the IMM kinds' descriptions
             out[p.stem] = {"wasm": True, "ops": [r.split() for r in d["ops"].strip().splitlines()], "imm": d["imm"]}
+            continue
+        if not all("pat" in o for o in d.get("op", [{}])):
             continue
         out[p.stem] = {"ops": [{k: o[k] for k in ("name", "pat", "f", "class", "arm", "where", "undef", "asm") if k in o} for o in d["op"]]}
     return out
