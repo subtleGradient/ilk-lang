@@ -1795,7 +1795,7 @@ const CHAPTERS = [
       program({ open: (n) => n === 'next pixel' }),
       live(() => { const k = Math.floor(S.turn * size()), left = size() - k; return `At pixel ${count(k)} of ${count(size())}. ` + (left ? 'Is this the end? No: go round again.' : 'Is this the end? Yes: the program is done.'); }),
       p('A pixel is 4 bytes, so the loop moves on by 4. Drag that 4 to 8, then to 5.', 'try'),
-      live(() => (S.p.step === 4 ? '' : S.p.step % 4 ? `${S.p.step} bytes is not a whole number of pixels, so the loop keeps landing in the middle of one and takes its blue for red. The program can’t tell. It does what the number says.` : `${S.p.step} bytes is ${S.p.step / 4} pixels, so only every ${S.p.step === 8 ? 'second' : S.p.step === 12 ? 'third' : S.p.step / 4 + 'th'} pixel is done.`)),
+      live(() => (S.p.step === 4 ? '' : S.p.step % 4 ? `${many(S.p.step, 'byte')} is not a whole number of pixels, so the loop keeps landing in the middle of one and takes one colour for another. The program can’t tell. It does what the number says.` : `${S.p.step} bytes is ${S.p.step / 4} pixels, so only every ${S.p.step === 8 ? 'second' : S.p.step === 12 ? 'third' : S.p.step / 4 + 'th'} pixel is done.`)),
       h('h2', null, 'Does it keep up with a screen?'),
       p('One pixel is nothing. But a screen wants 60 pictures a second, so each has 16.7 ms.'),
       bars(() => SIZES.map(([name]) => [name, cpuTime(name)])),
@@ -1810,7 +1810,7 @@ const CHAPTERS = [
     const show = () => {
       const all = C.armSteps(DATA, S.p), key = JSON.stringify([S.p.light, S.p.tint]);
       if (key !== made) {
-        made = key; code = []; let n = 0; root.replaceChildren(h('div.head', null, 'WebAssembly, which your browser translates'), h('div.head', null, 'Arm: what a phone or a Mac runs'));
+        made = key; code = []; let n = 0; root.replaceChildren(h('div.head', null, 'WebAssembly, which your browser translates'), h('div.head', null, 'Arm: what phones and newer Macs run'));
         for (const s of all) {
           const mine = s.lines.map((l) => { const e = line('a64', /^L\d+:$/.test(l) ? '' : l); if (!/^L\d+:$/.test(l)) code[n++] = e; else { e.textContent = l; e.removeAttribute('data-line'); } return e; });
           const w = s.name ? wasm.filter((q) => q.name === s.name) : wasm.slice(0, wasm.findIndex((q) => q.name === 'pick up one pixel')); const left = h('div.code', null, w.flatMap((q) => q.lines).filter((l) => !closing(l)).map((l) => line('wasm', l))); root.append(h('div.name', null, { '': 'set up', light: 'the numbers for the light', tint: 'the numbers for the tint' }[s.name] || s.name), s.name ? left : h('details', null, h('summary', null, many(w.reduce((a, q) => a + q.lines.length, 0), 'line') + ' that tell the browser what this is'), left), h('div.code', null, mine));
@@ -1930,14 +1930,14 @@ function leave() {
   const whole = h('section', { id: 'whole' }), mc = h('ilk-mc', { isa: 'wasm', cell: 'dusk' });
   mc.textContent = ''; for (const s of C.steps(DATA.wasm)) { if (s.name) mc.append(h('ilk-note', null, s.name)); mc.append((s.name ? '\n' : '') + s.lines.join('\n') + '\n'); }
   whole.append(h('h2', null, 'The whole program, and its story'),
-    p('Here is all of it, nothing folded. A language model read the lines and told what they do for someone, then left a comment wherever a new part of the story begins. ' + POINT + ' a part of the story to see the lines that do it, or ' + (POINT === 'Tap' ? '' : 'at ') + 'a line to see its part. Every listing in ILK can carry one, so this is also how you read a program that isn’t yours.'), mc);
+    p('Here is all of it, nothing folded. A language model read the lines and told what they do for someone. Then it left a comment on every few lines, with the number of the part of the story they belong to. ' + POINT + ' a part of the story to see the lines that do it, or ' + (POINT === 'Tap' ? '' : 'at ') + 'a line to see its part. Every listing in ILK can carry one, so this is also how you read a program that isn’t yours.'), mc);
   $('main').after(whole); if (mc.lines) mc.showStory(DATA.maps.wasm); else document.addEventListener('DOMContentLoaded', () => mc.showStory(DATA.maps.wasm), { once: true });
   return page(
-    live(() => (now.published ? 'You have the published program: 1.6 for the light; 0.8, 0.49 and 0.45 for the tint.' : 'This is your version. ' + (now.check && !now.check[1] ? 'The page has tried it on every input there is, and it does what its steps say.' : 'Its loop skips pixels, so the page can’t check it one input at a time.')) + ' Which chip you want depends on the job.'),
+    live(() => (now.published ? 'You have the published program: 1.6 for the light; 0.8, 0.49 and 0.45 for the tint.' : 'This is your version. ' + (!now.check ? 'Its loop doesn’t go pixel by pixel, so the page can’t check it one input at a time.' : now.check[1] ? 'The page has tried it on every input there is, and some come out wrong, so don’t take it with you yet.' : 'The page has tried it on every input there is, and it does what its steps say.')) + ' Which chip you want depends on the job.'),
     h('div.take', null, h('h2', null, 'A picture now and then: the processor'), p('It starts at once and works everywhere. Nothing to set up.'),
       h('div.tools', null, copier('Copy for a web page', () => C.snippet(wasm())), btn('Save the .wasm', () => save(name() + '.wasm', wasm(), 'application/wasm')), btn('Save the listing', () => save(name() + '.ilk.wasm.htm', C.listing(now.steps), 'text/html'))),
       p(`The published lines for Arm chips ran on ${where('dusk/aarch64')}: every input there is, none wrong. The listing is the program as text; \`ilk fmt\` reads it.`, 'small')),
-    h('div.take', null, h('h2', null, 'Every frame of a video: the graphics chip'), p('The size of the picture hardly matters to it, and your processor stays free for the rest.'),
+    h('div.take', null, h('h2', null, 'Every frame of a video: the graphics chip'), p('Even a 4K frame is little work for it, and your processor stays free for the rest.'),
       h('div.tools', null, copier('Copy the shader', () => C.frag(DATA, S.p)), btn('Save the shader', () => save(name() + '.frag', C.frag(DATA, S.p), 'text/plain'))),
       p(`The published shader ran on an M1, and the same program in ILK’s Vulkan form on ${where('dusk/vulkan')}: every input there is, none wrong.`, 'small')),
     h('div.take', null, h('h2', null, 'A look you can only show, not say: the neural chip'), p('When there is no rule to write down, but plenty of before and after, let a table learn it.'),
