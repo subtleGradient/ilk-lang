@@ -18,6 +18,9 @@ The convention, written once:
                  label to name, so it is the depth, as in the binary;
                - a float is the shortest decimal that reads back as the same bits (`f32.const 1.5`), else `inf`, `nan`,
                  `nan:0x…`; integers are signed decimal;
+               - a `v128.const` is four numbers, `f32x4 1.6 1.6 1.6 1.0`, when the next instruction takes it as four numbers
+                 (class vfp in wasm.toml), else `i32x4` and four hex words. The bytes don't say what a vector means; the
+                 instruction that takes it does. Reason: `0x3fcccccd` told nobody it was 1.6 (2026-12-24);
                - in a string, bytes outside printable ASCII, and `"`, `\\`, `<`, `>`, `&`, are `\\hh`: a body line then never
                  holds HTML markup. A long string is split, one string per line: a piece ends after a byte 0a, or
                  before the byte that would take its text past 80 characters;
@@ -251,6 +254,8 @@ def read_imm(r: R, op: Op):
         return (struct.unpack("<Q", r.take(8))[0],)
     if k == "v16":
         return (bytes(r.take(16)),)
+    if k == "ln":
+        return (r.byte(),)
     if k == "ht":
         x = r.byte()
         if x not in HT:
@@ -299,6 +304,8 @@ def enc_imm(op: Op, imm) -> bytes:
         return struct.pack("<Q", imm[0])
     if k == "v16":
         return imm[0]
+    if k == "ln":
+        return bytes([imm[0]])
     if k == "ht":
         return bytes([imm[0]])
     if k == "dm":
@@ -800,8 +807,8 @@ def _memarg(op, imm) -> str:
     return (f" offset={o}" if o else "") + (f" align={1 << a}" if a != NATURAL[op.imm] else "")
 
 
-def ins_text(ins: Ins, types, lab=lambda d: str(d)) -> str:
-    """An instruction's canonical text. lab(depth) names a branch target."""
+def ins_text(ins: Ins, types, lab=lambda d: str(d), taker=None) -> str:
+    """An instruction's canonical text. lab(depth) names a branch target; taker is the instruction after this one."""
     op, imm, k = ins.op, ins.imm, ins.op.imm
     n = op.name
     if k == "-" or k in ("mem", "mm"):
@@ -827,7 +834,12 @@ def ins_text(ins: Ins, types, lab=lambda d: str(d)) -> str:
     if k == "f64":
         return f"{n} {fnum(imm[0], 64)}"
     if k == "v16":
-        return n + " i32x4" + "".join(f" 0x{w:08x}" for w in struct.unpack("<4I", imm[0]))
+        ws = struct.unpack("<4I", imm[0])
+        if taker is not None and taker.op.cls == "vfp":
+            return n + " f32x4" + "".join(" " + fnum(w, 32) for w in ws)
+        return n + " i32x4" + "".join(f" 0x{w:08x}" for w in ws)
+    if k == "ln":
+        return f"{n} {imm[0]}"
     if k == "ht":
         return f"{n} {HT[imm[0]]}"
     if k == "et":
@@ -951,7 +963,7 @@ def _body_lines(f: Func, types, plain=False):
         if n == "else" and stack:
             out.append((1 + len(stack), "else" + _raw(ins.raw), ins))
             continue
-        t = ins_text(ins, types, lab)
+        t = ins_text(ins, types, lab, None if plain or i + 1 == len(f.body) else f.body[i + 1])
         if n in ("block", "loop", "if") and i in names:
             t = n + " " + names[i] + t[len(n):]
         out.append((2 + len(stack), t + _raw(ins.raw), ins))
@@ -1732,9 +1744,13 @@ class Reader:
             return (_float(atom(), line, 64),)
         if k == "v16":
             shape = atom()
+            if shape in ("f32x4", "f64x2"):
+                n_, w = (4, 32) if shape == "f32x4" else (2, 64)
+                return (b"".join(_float(atom(), line, w).to_bytes(w // 8, "little") for _ in range(n_)),)
             lanes = {"i8x16": (16, 8), "i16x8": (8, 16), "i32x4": (4, 32), "i64x2": (2, 64)}.get(shape)
             if lanes is None:
-                raise Bad(f"`v128.const {shape}`: write the lanes as i8x16, i16x8, i32x4 or i64x2 integers", line)
+                raise Bad(f"`v128.const {shape}`: write the lanes as i8x16, i16x8, i32x4 or i64x2 integers, or f32x4 or f64x2 "
+                          "numbers", line)
             n_, w = lanes
             vals = []
             for _ in range(n_):
@@ -1742,6 +1758,11 @@ class Reader:
                 v = _int(t, line, w, signed=t.startswith("-"))
                 vals.append(v & ((1 << w) - 1))
             return (b"".join(v.to_bytes(w // 8, "little") for v in vals),)
+        if k == "ln":
+            v = _int(atom(), line)
+            if v > 255:
+                raise Bad(f"`{op.name} {v}`: a lane index is one byte", line)
+            return (v,)
         if k == "ht":
             t = atom()
             if t not in ("func", "extern"):

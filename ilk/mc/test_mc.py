@@ -5,7 +5,9 @@
 1. The table embedded in ilk-mc.js equals what a64.toml generates (mkjs.py --check).
 2. (needs node) ilk-mc.js reads the lister's text (mclist.py) as the same words and writes the same text back: every
    committed listing, the 8 cells' recorded words, and 20,000 random words in cells with branch targets.
-3. (needs node) for WebAssembly listings, ilk-mc.js gives every line the bytes wasm.py does: the hello and 150 random modules."""
+3. (needs node) for WebAssembly listings, ilk-mc.js gives every line the bytes wasm.py does, and its assembleWasm the whole module: the
+   hello, every committed WebAssembly cell and 150 random modules.
+4. (needs node) every line of 2 and 3 has plain words (say.toml), so a hover never answers with the encoding alone."""
 import json
 import random
 import shutil
@@ -40,6 +42,9 @@ class Viewer(unittest.TestCase):
             cases.append((name, c["words"], list(c["kinds"])))
         rnd = random.Random(7)
         cases += [(f"random {i}", *test_mclist.make_chunk(rnd, 200)) for i in range(100)]
+        import ascheck
+        every = [w for _, w in ascheck.words(20)]                # words of every entry of the table, its edges too
+        cases += [(f"every entry {i}", every[i:i + 500], ["x"] * len(every[i:i + 500])) for i in range(0, len(every), 500)]
         cases = [{"name": n, "words": w, "lines": mclist.render_body(w, k)} for n, w, k in cases]
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "cases.json"
@@ -59,6 +64,7 @@ class WasmViewer(unittest.TestCase):
         rnd = random.Random(11)
         cases = []
         bins = [("hello", mclist.read_file(mods[0][1], "wasm").words)]
+        bins += [(f.name, mclist.read_file(f, "wasm").words) for f in sorted((ROOT / "proto").glob("*.ilk/impl/wasm/*.ilk.wasm.htm"))]
         bins += [(f"random {i}", wasm.encode(test_wasm.Gen(rnd, 0.08).module(4, 30))) for i in range(150)]
         for name, b in bins:
             m = wasm.decode(b)
@@ -77,7 +83,13 @@ class WasmViewer(unittest.TestCase):
                     want.append(u.raw.hex())
                 else:
                     want.append(None)
-            cases.append({"name": name, "lines": lines, "bytes": want})
+            cases.append({"name": name, "lines": lines, "bytes": want, "module": b.hex()})
+        g = test_wasm.Gen(rnd, 0)                                # a function that holds every row of the table
+        body = [wasm.Ins(o, g.imm(o, 0, 1)) for o in wasm.table()[0].values() if o.name not in ("block", "loop", "if", "else", "end")]
+        m = wasm.Module()
+        m.fields = [wasm.Field("type", ((), ())), wasm.Field("datacount", 0), wasm.Func(0, [], body)]   # memory.init needs the count
+        cases.append({"name": "every row", "lines": ["  " * i + t for i, t, _ in wasm.render_lines(m)], "module": wasm.encode(m).hex(),
+                      "bytes": [wasm.enc(u).hex() if isinstance(u, wasm.Ins) else None for _, _, u in wasm.render_lines(m)]})
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "cases.json"
             p.write_text(json.dumps(cases))

@@ -1,0 +1,7 @@
+{
+ "on": "2026-12-24",
+ "host": "Linux 7.3.6-11-omarchy",
+ "runs": [
+  {"program": "dusk.frag", "gpu": "NVIDIA GeForce GTX 1080/PCIe/SSE2", "driver": "OpenGL ES 3.2 NVIDIA 580.196.11", "inputs": 1024, "bytes": 262144, "wrong": 0, "gl_error": 0}
+ ]
+}

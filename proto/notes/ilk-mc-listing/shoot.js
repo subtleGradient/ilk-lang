@@ -1,82 +1,35 @@
-// Headless Chromium run of the viewer over file:// (no server, no flags that change file access), with screenshots.
+// The viewer in headless Chromium over file:// (no server, no flags that change file access), with screenshots.
 //   node proto/notes/ilk-mc-listing/shoot.js OUTDIR     (on tosh: tools/ilk-remote tosh --fetch OUTDIR -- node …)
-// The browser's proxy points at a dead port, so nothing can reach the CDN: the checkout case must work offline, and
-// the copied-folder case must degrade to static HTML. Talks the DevTools protocol over node's built-in WebSocket.
+// The browser (tools/browser.js) has no network: in a checkout the viewer must work anyway, and a listing copied out of it must stay
+// readable text. Prints what it saw and writes it to OUTDIR/report.json; exits 1 when something is not as it should be.
 'use strict';
-const { spawn, execFileSync } = require('child_process');
-const fs = require('fs'), os = require('os'), path = require('path');
-
-const out = path.resolve(process.argv[2] || 'shots');
-fs.mkdirSync(out, { recursive: true });
-const root = path.resolve(__dirname, '../../..');
-const sample = path.join(root, 'proto/mayaz.ilk/impl/aarch64/bias.ilk.a64.htm');
-const copyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-copy-'));
-fs.copyFileSync(sample, path.join(copyDir, 'bias.ilk.a64.htm'));
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-prof-'));
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
+const { open } = require('../../../tools/browser.js');
+const out = path.resolve(process.argv[2] || 'shots'), root = path.resolve(__dirname, '../../..'), url = (f) => 'file://' + f;
+const sample = path.join(root, 'proto/mayaz.ilk/impl/aarch64/bias.ilk.a64.htm'), away = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-copy-')), copy = path.join(away, 'bias.ilk.a64.htm');
+fs.copyFileSync(sample, copy);
 
 (async () => {
-  const chrome = spawn(process.env.CHROMIUM || 'chromium', ['--headless=new', '--remote-debugging-port=9333', '--user-data-dir=' + profile,
-    '--proxy-server=http://127.0.0.1:9', '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
-  let ver;
-  for (let i = 0; i < 50 && !ver; i++) { try { ver = await (await fetch('http://127.0.0.1:9333/json/version')).json(); } catch (e) { await sleep(200); } }
-  const tab = (await (await fetch('http://127.0.0.1:9333/json')).json()).find((t) => t.type === 'page');
-  const ws = new WebSocket(tab.webSocketDebuggerUrl);
-  await new Promise((r) => (ws.onopen = r));
-  let id = 0; const pend = new Map(); const logs = [];
-  ws.onmessage = (m) => {
-    const d = JSON.parse(m.data);
-    if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); }
-    else if (d.method === 'Runtime.consoleAPICalled') logs.push(d.params.args.map((a) => a.value).join(' '));
-    else if (d.method === 'Runtime.exceptionThrown') logs.push('EXC ' + d.params.exceptionDetails.text + ' ' + (d.params.exceptionDetails.exception || {}).description);
-  };
-  const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-  const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result.result.value; };
-  const shot = async (name, clip) => { const r = await send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip: { ...clip, scale: 1 } } : {}) }); fs.writeFileSync(path.join(out, name), Buffer.from(r.result.data, 'base64')); };
-  const nav = async (url) => { await send('Page.navigate', { url }); await sleep(1500); };
-  await send('Page.enable'); await send('Runtime.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: 900, height: 480, deviceScaleFactor: 1, mobile: false });
-  const report = {};
-  const probe = `(() => { const m = document.querySelector('ilk-mc'); return { enhanced: m.hasAttribute('enhanced'), rows: m.querySelectorAll('.ln').length,
-     scripts: [...document.scripts].map((s) => s.src.replace(/^.*\\/\\/[^/]*/, '')), defined: !!customElements.get('ilk-mc') }; })()`;
+  const b = await open({ size: [1100, 640] }), shot = (n) => b.shot(path.join(out, n + '.png')), r = {}, wrong = [];
+  const need = (what, ok) => { if (!ok) wrong.push(what); }, button = (t) => b.ev(`[...document.querySelectorAll('.bar button')].find((e) => e.textContent.startsWith(${JSON.stringify(t)})).click()`).then(b.frames);
+  const all = (s) => b.ev(`[...document.querySelectorAll(${JSON.stringify(s)})].map((e) => e.textContent.replace(/\\s+/g, ' ').trim())`), tip = async () => (await all('.ilk-tip'))[0];
+  const probe = () => b.ev("(() => { const m = document.querySelector('ilk-mc'); return { enhanced: m.hasAttribute('enhanced'), lines: m.querySelectorAll('.ln').length, story: m.hasAttribute('data-story') }; })()");
 
-  // 1. checkout, offline: the relative script resolves, the enhanced view appears
-  await nav('file://' + sample);
-  report.checkout = await ev(probe);
-  await shot('1-enhanced.png');
-  // 2. hover on a word: offset, hex, Arm's encoding id and fields
-  const pt = await ev(`(() => { const r = document.querySelectorAll('.ln')[0].getBoundingClientRect(); return { x: r.left + 80, y: r.top + r.height / 2 }; })()`);
-  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pt.x, y: pt.y }); await sleep(200);
-  report.tip = await ev(`document.querySelector('.ilk-tip').textContent`);
-  await shot('2-hover.png');
-  // 3. click a branch: jump to its label; show the gutter
-  await ev(`document.querySelector('.lnk').scrollIntoView({block:'center'})`); await sleep(500);
-  const lk = await ev(`(() => { const r = document.querySelector('.lnk').getBoundingClientRect(); return { x: r.left + 4, y: r.top + 6, t: document.querySelector('.lnk').textContent }; })()`);
-  report.clicked = lk.t;
-  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: lk.x, y: lk.y, button: 'left', clickCount: 1 });
-  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: lk.x, y: lk.y, button: 'left', clickCount: 1 }); await sleep(250);
-  report.flash = await ev(`!!document.querySelector('.flash')`);
-  await sleep(1400);
-  await ev(`document.querySelector('.bar button').click()`);         // gutter
-  report.gutter = await ev(`[...document.querySelectorAll('.ln')].slice(0,3).map((r) => r.textContent.replace(/\\s+/g,' ')).join(' | ')`);
-  await ev(`document.querySelector('ilk-mc').scrollIntoView()`); await sleep(300);
-  await shot('3-gutter.png');
-  await ev(`document.querySelectorAll('.ln')[2].dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 200, clientY: 60 }))`);
-  report.aliasTip = await ev(`document.querySelector('.ilk-tip').textContent`);
-  // every listing in the checkout: each word is read, and none is drawn as an error
-  report.listings = {};
-  for (const f of execFileSync('find', [path.join(root, 'proto'), '-name', '*.ilk.a64.htm', '-not', '-path', '*/build/*']).toString().trim().split('\n').sort()) {
-    await nav('file://' + f);
-    report.listings[path.relative(root, f)] = await ev(`document.querySelectorAll('.ln').length + ' words, ' + document.querySelectorAll('.c-err').length + ' errors'`);
+  await b.go(url(sample)); r.checkout = await probe(); need('the viewer runs in a checkout, and tells the story', r.checkout.enhanced && r.checkout.story);
+  r.story = { title: (await all('.story h2'))[0], beats: (await all('.story ol button')).length, comments: (await all('.vc')).length };
+  await b.point('.story li:nth-child(4) button'); r.story.lit = (await all('.ln.hit')).length; need('a part of the story lights its lines', r.story.lit > 0); await shot('1-story');
+  await button('story'); r.plain = await probe(); need('the story can be put away', !r.plain.story);
+  await b.point('.ln'); r.hover = await tip(); need('a line says what it does', /\S/.test(r.hover || '')); await shot('2-hover');
+  await b.point([1050, 630]); await button('bytes'); r.gutter = (await all('.ln')).slice(0, 3); await b.ev("document.querySelector('.lnk').scrollIntoView({ block: 'center' })"); await b.press('.lnk'); r.jump = await b.ev("!!document.querySelector('.flash')"); need('a branch jumps to its label', r.jump); await shot('3-gutter');
+  await button('bytes'); await button('in words'); await b.ev('scrollTo(0, 0)'); await b.frames(); await shot('4-words');
+
+  r.listings = {};
+  for (const f of execFileSync('find', [path.join(root, 'proto'), '-name', '*.ilk.*.htm', '-not', '-path', '*/build/*']).toString().trim().split('\n').sort()) {
+    await b.go(url(f)); const p = await probe(), bad = (await all('.c-err')).length, name = path.relative(root, f);
+    r.listings[name] = `${p.lines} lines, ${bad} errors, ` + (p.story ? 'story: ' + (await all('.story h2'))[0] : 'no story'); need(name + ' reads without an error', p.enhanced && p.lines && !bad);
   }
-  // 4. copied folder, no ilk/ next to it, CDN unreachable: static HTML, no enhancement, text still there
-  await nav('file://' + path.join(copyDir, 'bias.ilk.a64.htm'));
-  report.copied = await ev(probe);
-  report.copiedTextLines = await ev(`document.querySelector('ilk-mc').textContent.split('\\n').length`);
-  await shot('4-copied-static.png');
-  report.console = logs.slice(0, 10);
-  fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
-  console.log(JSON.stringify(report, null, 1));
-  ws.close(); chrome.kill();
-  fs.rmSync(copyDir, { recursive: true }); fs.rmSync(profile, { recursive: true, force: true });
+  need('no script failed', !b.errors.length); r.errors = [...b.errors];
+  await b.go(url(copy)); r.copied = { ...await probe(), text: await b.ev("document.querySelector('ilk-mc').textContent.split('\\n').length") + ' lines of text' }; need('a copied listing stays readable', !r.copied.enhanced && parseInt(r.copied.text, 10) > 50); await shot('5-copied');
+  r.wrong = wrong; fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(r, null, 1) + '\n'); console.log(JSON.stringify(r, null, 1));
+  await b.close(); fs.rmSync(away, { recursive: true }); process.exit(wrong.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -21,6 +21,10 @@ The convention, written once (2026-12-11, for proto/flight.ilk; design: proto/no
              source bytes == listing bytes == published bytes. On a difference it prints the listing diff (the
              committed listing against the one the source makes) and exits 1. `ilk wasm` (build) runs the same gate
              on everything but the file it is about to write.
+  engine     the gate also hands the module to a real engine (node's, which is Chrome's) and refuses one that doesn't load, with
+             the engine's reason on the listing's line. Our tables read and write any row of instructions, so a line that
+             finds too little on the stack passes them all: dusk's first module did, and so did two models that read it
+             (2026-12-24). Without node the gate says the module was tried in no engine. `ilk fmt` prints the same as a note.
   identity   the cell hash of a WebAssembly cell is `wasm:` + the first 16 hex digits of sha256("ilk-wasm-cell\\0" +
              module bytes): its words, as hash rule 2 has it for Arm, and no note, annotation, comment or source text.
              A comment edit in the source changes no identity. Evidence about the module (conform, bench) records
@@ -35,12 +39,16 @@ from __future__ import annotations
 import difflib
 import hashlib
 import json
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import mclist  # noqa: E402
+import wasm  # noqa: E402
 
 SUFFIX = ".ilk.wasm.htm"
 
@@ -64,6 +72,24 @@ def identity(module: bytes) -> str:
     return "wasm:" + hashlib.sha256(b"ilk-wasm-cell\0" + module).hexdigest()[:16]
 
 
+def loads(module: bytes, text: str) -> list:
+    """What a real engine has against the module of this listing text: [(file line, its reason)], [] when it loads. None without node."""
+    node = shutil.which("node")
+    if not node:
+        return None
+    js = "try{new WebAssembly.Module(require('fs').readFileSync(0))}catch(e){console.log(e.message)}"
+    why = subprocess.run([node, "-e", js], input=module, capture_output=True, check=True).stdout.decode().strip()
+    if not why:
+        return []
+    m, spans, line = wasm.decode(module), [], 1
+    wasm.encode(m, spans)
+    if at := re.search(r"@\+(\d+)$", why):                  # the byte it stopped at -> the unit that holds it -> its line
+        unit = next((u for a, n, _, u in spans if a <= int(at[1]) < a + n), None)
+        rows = [i for i, s in enumerate(text.split("\n"), 1) if i > 6 and s and not s.lstrip().startswith("<ilk-")]
+        line = next((rows[i] for i, (_, _, u) in enumerate(wasm.render_lines(m)) if u is unit and u is not None), 1)
+    return [(line, "no engine takes this module: " + re.sub(r"^WebAssembly\.Module\(\): |Compiling function #\d+(:\"\w*\")? failed: | @\+\d+$", "", why))]
+
+
 def from_source(f) -> tuple:
     """(canonical listing text, module bytes) that the source makes."""
     text = Path(f["source"]).read_text(encoding="utf-8")
@@ -82,6 +108,8 @@ def check(listing, publish=True) -> bytes:
     except mclist.ListingError as ex:
         raise GateError(str(ex)) from None
     b = bytes(lst.words)
+    for n, why in loads(b, mclist.read_text(f["listing"])) or ():
+        raise GateError(f"{f['listing']}:{n}: {why}")
     if f["source"].is_file():
         new, sb = from_source(f)
         if sb != b:
@@ -142,7 +170,7 @@ def main(argv) -> int:
             for s in stale(f, ident):
                 print(s)
             print(f"{f['published'] if build else f['listing']}: ok, {len(b)} bytes, sha256 {hashlib.sha256(b).hexdigest()}, "
-                  f"identity {ident}" + (", written" if build else ""))
+                  f"identity {ident}" + (", written" if build else "") + ("" if shutil.which("node") else "; tried in no engine (no node here)"))
         except GateError as ex:
             print(ex, file=sys.stderr)
             rc = 1

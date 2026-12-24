@@ -1,0 +1,395 @@
+# ilk/mc/say.toml: what each line of a machine-code listing does, in plain words.
+#
+# The viewer (ilk/mc/ilk-mc.js) shows these words first on hover, and beside every line with "in words" on; the encoding comes
+# after them. Nothing here decides what a line means: a64.toml and wasm.toml do. An edit here changes no byte, hash or evidence,
+# which is why the words have a file of their own. ilk-mc.js holds a generated copy: run `python3 ilk/mc/mkjs.py` after an edit.
+# ilk/mc/test_mc.py fails when a line that a table can print has no words, or when a closer row for it stands further down.
+#
+# A row is `PATTERN => WORDS`, matched against the whole line as the listing prints it. The first row that matches wins,
+# so a general row (`i32.load…`) stands after the closer ones (`i32.load8_u…`).
+#   {a}        one operand: a register, a number, a label, a vector's lanes, or a `{…}` list of registers
+#   {a=x|y}    the same, but only one of these
+#   …          at the end: anything
+# In WORDS, {a} writes the operand back and {a:FILTER} writes it through a filter:
+#   pow2    2 to that power, for a shift             bytes   how many bytes a register holds
+#   cond    a condition code in words                lanes   how many numbers a vector's shape holds, "four at once"
+#   list    a register list in words, "v1 to v4"     box     a WebAssembly local: its name where the page gives one, else "box 2"
+#   pages   WebAssembly memory pages in KB
+#
+# Writing them: say what the line does to the values, with this line's own registers and numbers. No term the reader has to look
+# up. WebAssembly's stack is "the pile": a line puts a value on top, or takes the top ones and puts back a result. Arm's registers
+# keep their names.
+
+a64 = '''
+.float {a} => the number {a}, kept with the program
+.word {a} => four bytes kept with the program
+.inst {a} => an instruction the table has no spelling for
+
+add {d}, {n}, {m}, {x=uxtb|sxtb} #{i} => {d} = {n} + the lowest byte of {m} × {i:pow2}
+add {d}, {n}, {m}, {x=uxth|sxth} #{i} => {d} = {n} + the lowest two bytes of {m} × {i:pow2}
+add {d}, {n}, {m}, {x=uxtb|sxtb} => {d} = {n} + the lowest byte of {m}
+add {d}, {n}, {m}, {x=uxth|sxth} => {d} = {n} + the lowest two bytes of {m}
+add {d}, {n}, {m}, {x=lsl|uxtx|sxtx|uxtw|sxtw} #{i} => {d} = {n} + {m} × {i:pow2}
+add {d}, {n}, {m}, {x=lsr|asr} #{i} => {d} = {n} + {m} ÷ {i:pow2}
+add {d}, {n}, {m}, {x} => {d} = {n} + {m}
+add {d}, {n}, #{i}, lsl #12 => {d} = {n} + {i} × 4096
+add {d}, {n}, #{i} => {d} = {n} + {i}
+add {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} + {m}, {T:lanes}
+add {d}, {n}, {m} => {d} = {n} + {m}
+sub {d}, {n}, {m}, {x=uxtb|sxtb} #{i} => {d} = {n} − the lowest byte of {m} × {i:pow2}
+sub {d}, {n}, {m}, {x=uxth|sxth} #{i} => {d} = {n} − the lowest two bytes of {m} × {i:pow2}
+sub {d}, {n}, {m}, {x=uxtb|sxtb} => {d} = {n} − the lowest byte of {m}
+sub {d}, {n}, {m}, {x=uxth|sxth} => {d} = {n} − the lowest two bytes of {m}
+sub {d}, {n}, {m}, {x=lsl|uxtx|sxtx|uxtw|sxtw} #{i} => {d} = {n} − {m} × {i:pow2}
+sub {d}, {n}, {m}, {x=lsr|asr} #{i} => {d} = {n} − {m} ÷ {i:pow2}
+sub {d}, {n}, {m}, {x} => {d} = {n} − {m}
+sub {d}, {n}, #{i}, lsl #12 => {d} = {n} − {i} × 4096
+sub {d}, {n}, #{i} => {d} = {n} − {i}
+sub {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} − {m}, {T:lanes}
+sub {d}, {n}, {m} => {d} = {n} − {m}
+subs {d}, {n}, {m}, {x} #{i} => {d} = {n} − ({m} shifted by {i}), and remember how the two compared
+subs {d}, {n}, #{i}, lsl #12 => {d} = {n} − {i} × 4096, and remember how the two compared
+subs {d}, {n}, #{i} => {d} = {n} − {i}, and remember how the two compared
+subs {d}, {n}, {m} => {d} = {n} − {m}, and remember how the two compared
+neg {d}, {m}, {x} #{i} => {d} = −({m} shifted by {i})
+neg {d}, {m} => {d} = −{m}
+negs {d}, {m}, {x} #{i} => {d} = −({m} shifted by {i}), and remember how it compares with 0
+negs {d}, {m} => {d} = −{m}, and remember how it compares with 0
+cmp {n}, {m}, {x} #{i} => compare {n} with {m} shifted by {i}
+cmp {n}, #{i}, lsl #12 => compare {n} with {i} × 4096
+cmp {n}, #{i} => compare {n} with {i}
+cmp {n}, {m} => compare {n} with {m}
+mul {d}, {n}, {m} => {d} = {n} × {m}
+madd {d}, {n}, {m}, {a} => {d} = {a} + {n} × {m}
+msub {d}, {n}, {m}, {a} => {d} = {a} − {n} × {m}
+mneg {d}, {n}, {m} => {d} = −({n} × {m})
+udiv {d}, {n}, {m} => {d} = {n} ÷ {m}, without the rest
+sdiv {d}, {n}, {m} => {d} = {n} ÷ {m}, without the rest; either may be negative
+
+mov {d}.{e}[{i}], {n} => put {n} in place {i} of {d}, counting from 0
+ins {d}.{e}[{i}], {n} => put {n} in place {i} of {d}, counting from 0
+mov {d}.{T}, {n}.{T} => {d} = {n}
+mov {d}, #{i} => {d} = {i}
+mov {d}, {n} => {d} = {n}
+movz {d}, #{i}, lsl #{h} => {d} = {i} moved up {h} bits
+movz {d}, #{i} => {d} = {i}
+movn {d}, #{i}, lsl #{h} => {d} = {i} moved up {h} bits, every bit flipped
+movn {d}, #{i} => {d} = {i} with every bit flipped
+movk {d}, #{i}, lsl #{h} => put {i} into {d}, 16 bits from bit {h}, and keep the rest
+movk {d}, #{i} => put {i} into the low 16 bits of {d}, and keep the rest
+adr {d}, {l} => {d} = the address of {l}
+
+and {d}.{T}, {n}.{T}, {m}.{T} => {d} = the bits set in both {n} and {m}
+bic {d}.{T}, {n}.{T}, {m}.{T} => {d} = the bits of {n} that {m} does not have
+orr {d}.{T}, {n}.{T}, {m}.{T} => {d} = the bits set in {n} or {m}
+bit {d}.{T}, {n}.{T}, {m}.{T} => where {m} has a bit set, copy that bit of {n} into {d}
+and {d}, {n}, {m}, {x} #{i} => {d} = the bits set in both {n} and {m} shifted by {i}
+and {d}, {n}, #{m} => {d} = {n}, keeping only the bits in {m}
+and {d}, {n}, {m} => {d} = the bits set in both {n} and {m}
+ands {d}, {n}, {m}, {x} #{i} => {d} = the bits set in both {n} and {m} shifted by {i}, and remember if none were
+ands {d}, {n}, #{m} => {d} = {n}, keeping only the bits in {m}, and remember if none were left
+ands {d}, {n}, {m} => {d} = the bits set in both {n} and {m}, and remember if none were
+tst {n}, {m}, {x} #{i} => does {n} share a set bit with {m} shifted by {i}? (`eq` means no)
+tst {n}, #{m} => does {n} have any of the bits in {m}? (`eq` means no)
+tst {n}, {m} => does {n} share a set bit with {m}? (`eq` means no)
+orr {d}, {n}, {m}, {x} #{i} => {d} = the bits set in {n} or in {m} shifted by {i}
+orr {d}, {n}, #{m} => {d} = {n} with the bits in {m} switched on
+orr {d}, {n}, {m} => {d} = the bits set in {n} or {m}
+orn {d}, {n}, {m}, {x} #{i} => {d} = the bits set in {n}, or not set in {m} shifted by {i}
+orn {d}, {n}, {m} => {d} = the bits set in {n}, or not set in {m}
+eor {d}, {n}, {m}, {x} #{i} => {d} = the bits where {n} and {m} shifted by {i} differ
+eor {d}, {n}, #{m} => {d} = {n} with the bits in {m} flipped
+eor {d}, {n}, {m} => {d} = the bits where {n} and {m} differ
+mvn {d}, {m}, {x} #{i} => {d} = {m} shifted by {i}, every bit flipped
+mvn {d}, {m} => {d} = {m} with every bit flipped
+lsl {d}, {n}, #{i} => {d} = {n} × {i:pow2}
+lsl {d}, {n}, {m} => {d} = {n} doubled {m} times
+lsr {d}, {n}, #{i} => {d} = {n} ÷ {i:pow2}, rounded down
+lsr {d}, {n}, {m} => {d} = {n} halved {m} times, rounded down
+asr {d}, {n}, #{i} => {d} = {n} ÷ {i:pow2}, rounded down; {n} may be negative
+asr {d}, {n}, {m} => {d} = {n} halved {m} times, rounded down; {n} may be negative
+{o=lslv|lsrv|asrv} {d}, {n}, {m} => {d} = {n} shifted by {m} bits
+uxtb {d}, {n} => {d} = the lowest byte of {n}
+uxth {d}, {n} => {d} = the lowest two bytes of {n}
+sxtb {d}, {n} => {d} = the lowest byte of {n}, as a number from −128 to 127
+sxth {d}, {n} => {d} = the lowest two bytes of {n}, as a number that may be negative
+sxtw {d}, {n} => {d} = {n}, as a number that may be negative
+ubfx {d}, {n}, #{l}, #{w} => {d} = {w} bits of {n}, from bit {l}
+sbfx {d}, {n}, #{l}, #{w} => {d} = {w} bits of {n}, from bit {l}, as a number that may be negative
+ubfiz {d}, {n}, #{l}, #{w} => {d} = the lowest {w} bits of {n}, × {l:pow2}
+sbfiz {d}, {n}, #{l}, #{w} => {d} = the lowest {w} bits of {n}, as a number that may be negative, × {l:pow2}
+{o=ubfm|sbfm} {d}, {n}, #{r}, #{k} => {d} = a run of bits of {n}, moved
+
+csel {d}, {n}, {m}, {c} => {d} = {n} if {c:cond}, else {m}
+csinc {d}, {n}, {m}, {c} => {d} = {n} if {c:cond}, else {m} + 1
+csinv {d}, {n}, {m}, {c} => {d} = {n} if {c:cond}, else {m} with every bit flipped
+csneg {d}, {n}, {m}, {c} => {d} = {n} if {c:cond}, else −{m}
+cset {d}, {c} => {d} = 1 if {c:cond}, else 0
+csetm {d}, {c} => {d} = all ones if {c:cond}, else 0
+cinc {d}, {n}, {c} => {d} = {n} + 1 if {c:cond}, else {n}
+cinv {d}, {n}, {c} => {d} = {n} with every bit flipped if {c:cond}, else {n}
+cneg {d}, {n}, {c} => {d} = −{n} if {c:cond}, else {n}
+b.{c} {l} => go to {l} if {c:cond}
+b {l} => go to {l}
+bl {l} => run the function at {l}, then come back here
+cbz {t}, {l} => go to {l} if {t} is 0
+cbnz {t}, {l} => go to {l} if {t} is not 0
+tbz {t}, #{b}, {l} => go to {l} if bit {b} of {t} is off
+tbnz {t}, #{b}, {l} => go to {l} if bit {b} of {t} is on
+ret {n} => go back to the address in {n}
+ret => done: go back to whoever asked
+svc #{i} => ask the operating system for something; x8 says what
+
+{o=ldr|ldur} {t}, [{n}] => {t} = the {t:bytes} bytes at {n}
+{o=ldr|ldur} {t}, [{n}, #{i}] => {t} = the {t:bytes} bytes at {n} + {i}
+ldr {t}, [{n}], #{i} => {t} = the {t:bytes} bytes at {n}, then {n} moves on by {i}
+ldr {t}, [{n}, #{i}]! => {n} moves on by {i}, then {t} = the {t:bytes} bytes at {n}
+ldr {t}, [{n}, {m}, {x} #{s}] => {t} = the {t:bytes} bytes at {n} + {m} × {s:pow2}
+ldr {t}, [{n}, {m}, {x}] => {t} = the {t:bytes} bytes at {n} + {m}
+ldr {t}, [{n}, {m}] => {t} = the {t:bytes} bytes at {n} + {m}
+{o=ldrb|ldurb} {t}, [{n}] => {t} = the byte at {n}
+{o=ldrb|ldurb} {t}, [{n}, #{i}] => {t} = the byte at {n} + {i}
+ldrb {t}, [{n}], #{i} => {t} = the byte at {n}, then {n} moves on by {i}
+ldrb {t}, [{n}, #{i}]! => {n} moves on by {i}, then {t} = the byte at {n}
+ldrb {t}, [{n}, {m}, {x} #0] => {t} = the byte at {n} + {m}
+ldrb {t}, [{n}, {m}, {x}] => {t} = the byte at {n} + {m}
+ldrb {t}, [{n}, {m}] => {t} = the byte at {n} + {m}
+ldrh {t}, [{n}] => {t} = the two bytes at {n}
+ldrh {t}, [{n}, #{i}] => {t} = the two bytes at {n} + {i}
+ldrsw {t}, [{n}] => {t} = the four bytes at {n}, as a number that may be negative
+ldrsw {t}, [{n}, #{i}] => {t} = the four bytes at {n} + {i}, as a number that may be negative
+{o=str|stur} {t}, [{n}] => save {t} at {n} ({t:bytes} bytes)
+{o=str|stur} {t}, [{n}, #{i}] => save {t} at {n} + {i} ({t:bytes} bytes)
+str {t}, [{n}], #{i} => save {t} at {n}, then {n} moves on by {i}
+str {t}, [{n}, #{i}]! => {n} moves on by {i}, then save {t} at {n}
+str {t}, [{n}, {m}, {x} #{s}] => save {t} at {n} + {m} × {s:pow2}
+str {t}, [{n}, {m}, {x}] => save {t} at {n} + {m}
+str {t}, [{n}, {m}] => save {t} at {n} + {m}
+{o=strb|sturb} {t}, [{n}] => save the lowest byte of {t} at {n}
+{o=strb|sturb} {t}, [{n}, #{i}] => save the lowest byte of {t} at {n} + {i}
+strb {t}, [{n}], #{i} => save the lowest byte of {t} at {n}, then {n} moves on by {i}
+strb {t}, [{n}, #{i}]! => {n} moves on by {i}, then save the lowest byte of {t} at {n}
+strb {t}, [{n}, {m}, {x} #0] => save the lowest byte of {t} at {n} + {m}
+strb {t}, [{n}, {m}, {x}] => save the lowest byte of {t} at {n} + {m}
+strb {t}, [{n}, {m}] => save the lowest byte of {t} at {n} + {m}
+strh {t}, [{n}] => save the lowest two bytes of {t} at {n}
+strh {t}, [{n}, #{i}] => save the lowest two bytes of {t} at {n} + {i}
+ldp {t}, {a}, [{n}] => {t} and {a} = the next two {t:bytes}-byte values at {n}
+ldp {t}, {a}, [{n}, #{i}] => {t} and {a} = the two {t:bytes}-byte values at {n} + {i}
+ldp {t}, {a}, [{n}], #{i} => {t} and {a} = the two {t:bytes}-byte values at {n}, then {n} moves on by {i}
+ldp {t}, {a}, [{n}, #{i}]! => {n} moves on by {i}, then {t} and {a} = the two {t:bytes}-byte values at {n}
+stp {t}, {a}, [{n}] => save {t} and {a} at {n}, one after the other
+stp {t}, {a}, [{n}, #{i}] => save {t} and {a} at {n} + {i}, one after the other
+stp {t}, {a}, [{n}], #{i} => save {t} and {a} at {n}, then {n} moves on by {i}
+stp {t}, {a}, [{n}, #{i}]! => {n} moves on by {i}, then save {t} and {a} at {n}
+ld1 {t}, [{n}] => {t:list} = the bytes at {n}
+ld1 {t}, [{n}], #{i} => {t:list} = the next {i} bytes at {n}, then {n} moves on by {i}
+ld1 {t}, [{n}], {m} => {t:list} = the bytes at {n}, then {n} moves on by {m}
+ld1r {t}, [{n}] => {t:list} = the one value at {n}, copied into every place
+ld1r {t}, [{n}], #{i} => {t:list} = the one value at {n}, copied into every place, then {n} moves on by {i}
+ld1r {t}, [{n}], {m} => {t:list} = the one value at {n}, copied into every place, then {n} moves on by {m}
+st1 {t}, [{n}] => save {t:list} at {n}
+st1 {t}, [{n}], #{i} => save {t:list} at {n}, then {n} moves on by {i}
+st1 {t}, [{n}], {m} => save {t:list} at {n}, then {n} moves on by {m}
+
+dup {d}.{T}, {n}.{e}[{i}] => {d} = the number in place {i} of {n}, copied into every place
+dup {d}.{T}, {n} => {d} = {n}, copied into every place
+movi {d}.{T}, #{i}, lsl #{h} => {d} = {i} moved up {h} bits, in every place
+movi {d}.{T}, #{i} => {d} = {i} in every place
+fmov {d}.{T}, #{i} => {d} = {i} in every place
+shl {d}.{T}, {n}.{T}, #{i} => {d} = {n} × {i:pow2}, {T:lanes}
+{o=uxtl|uxtl2} {d}.{T}, {n}.{u} => {d} = {n}, each number given twice the room ({T:lanes})
+{o=ushll|ushll2} {d}.{T}, {n}.{u}, #{i} => {d} = {n} × {i:pow2}, each number given twice the room ({T:lanes})
+{o=sqxtun|sqxtun2} {d}.{T}, {n}.{u} => {d} = {n} in half the room: below 0 becomes 0, too big becomes the biggest that fits
+{o=uqxtn|uqxtn2} {d}.{T}, {n}.{u} => {d} = {n} in half the room: too big becomes the biggest that fits
+cmeq {d}.{T}, {n}.{T}, #0 => {d} = all ones where {n} is 0, {T:lanes}
+cmeq {d}.{T}, {n}.{T}, {m}.{T} => {d} = all ones where {n} equals {m}, {T:lanes}
+cmge {d}.{T}, {n}.{T}, #0 => {d} = all ones where {n} is 0 or more, {T:lanes}
+cmge {d}.{T}, {n}.{T}, {m}.{T} => {d} = all ones where {n} is {m} or more, {T:lanes}
+fcmlt {d}.{T}, {n}.{T}, #0.0 => {d} = all ones where {n} is below 0, {T:lanes}
+{o=abs|fabs} {d}.{T}, {n}.{T} => {d} = {n} without its minus sign, {T:lanes}
+fadd {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} + {m}, {T:lanes}
+fsub {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} − {m}, {T:lanes}
+fmul {d}.{T}, {n}.{T}, {m}.{e}[{i}] => {d} = {n} × the number in place {i} of {m}, {T:lanes}
+fmul {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} × {m}, {T:lanes}
+fdiv {d}.{T}, {n}.{T}, {m}.{T} => {d} = {n} ÷ {m}, {T:lanes}
+fmax {d}.{T}, {n}.{T}, {m}.{T} => {d} = the larger of {n} and {m}, {T:lanes}
+fmla {d}.{T}, {n}.{T}, {m}.{e}[{i}] => {d} = {d} + {n} × the number in place {i} of {m}, {T:lanes}
+fmla {d}.{T}, {n}.{T}, {m}.{T} => {d} = {d} + {n} × {m}, {T:lanes}
+fmls {d}.{T}, {n}.{T}, {m}.{T} => {d} = {d} − {n} × {m}, {T:lanes}
+fsqrt {d}.{T}, {n}.{T} => {d} = the square root of {n}, {T:lanes}
+frintn {d}.{T}, {n}.{T} => {d} = {n}, rounded, {T:lanes}
+fcvtzs {d}.{T}, {n}.{T} => {d} = {n} as whole numbers, decimals cut off, {T:lanes}
+ucvtf {d}.{T}, {n}.{T} => {d} = {n} as numbers with a decimal point, {T:lanes}
+{o=fcvtl|fcvtl2} {d}.{T}, {n}.{u} => {d} = {n}, with more digits ({T:lanes})
+{o=fcvtn|fcvtn2} {d}.{T}, {n}.{u} => {d} = {n}, with fewer digits
+'''
+
+wasm = '''
+(module => a program: everything from here to its closing bracket
+(type (func)) => a shape of function: nothing goes in, nothing comes out
+(type… => a shape of function: what goes in, what comes out
+(import… => something the page has to lend the program
+(memory {a}) => the program's memory: {a:pages}
+(memory {a} {b}) => the program's memory: {a:pages}, never more than {b:pages}
+(memory… => the program's memory
+(table… => a list of functions that can be run by number
+(global… => a value every function can reach
+(export… => what the page can use, and its name
+(start… => the function that runs first
+(elem… => fills in the list of functions
+(data… => bytes the memory starts with
+(func… => a function
+(local… => boxes of its own, to keep values in
+(@custom… => a note for tools; it never runs
+(@datacount) => how many stretches of starting bytes there are
+(@raw… => bytes the table cannot read
+"… => more of the bytes above
+) => the end of it
+
+unreachable => stop with an error
+nop => do nothing
+block {a}… => a stretch of lines; a jump to {a} leaves it
+block… => a stretch of lines
+loop {a}… => a loop starts; a jump to {a} comes back here
+loop… => a loop starts
+if… => take the top one: if it is not 0, do the next lines
+else => otherwise
+end => the end of that stretch
+br {a} => go to {a}
+br_if {a} => take the top one: if it is not 0, go to {a}
+br_table… => take the top one and go to the place it numbers
+return => leave the function
+call {a} => run function {a}: it takes its inputs off the pile and puts its results on
+call_indirect… => take the top one and run the function it numbers
+drop => throw the top one away
+select… => take three: keep the first if the third is not 0, else the second
+local.get {a} => put {a:box} on the pile
+local.set {a} => move the top one into {a:box}
+local.tee {a} => copy the top one into {a:box}
+global.get {a} => put shared value {a} on the pile
+global.set {a} => move the top one into shared value {a}
+table.get {a} => take a number and put that entry of list {a} on the pile
+table.set {a} => take a number and an entry, and put the entry in list {a}
+
+{t}.load8{s=_s|_u} offset={o}… => take an address, put the byte at it + {o} on the pile
+{t}.load8{s=_s|_u}… => take an address, put the byte there on the pile
+{t}.load16{s=_s|_u} offset={o}… => take an address, put the 2 bytes at it + {o} on the pile
+{t}.load16{s=_s|_u}… => take an address, put the 2 bytes there on the pile
+{t}.load32{s=_s|_u|_zero} offset={o}… => take an address, put the 4 bytes at it + {o} on the pile
+{t}.load32{s=_s|_u|_zero}… => take an address, put the 4 bytes there on the pile
+{t=i32|f32}.load offset={o}… => take an address, put the 4 bytes at it + {o} on the pile
+{t=i32|f32}.load… => take an address, put the 4 bytes there on the pile
+{t=i64|f64}.load offset={o}… => take an address, put the 8 bytes at it + {o} on the pile
+{t=i64|f64}.load… => take an address, put the 8 bytes there on the pile
+v128.load offset={o}… => take an address, put the 16 bytes at it + {o} on the pile
+v128.load… => take an address, put the 16 bytes there on the pile
+{t}.store8 offset={o}… => take an address and a value, save its lowest byte at the address + {o}
+{t}.store8… => take an address and a value, save its lowest byte there
+{t}.store16 offset={o}… => take an address and a value, save its lowest 2 bytes at the address + {o}
+{t}.store16… => take an address and a value, save its lowest 2 bytes there
+{t}.store32 offset={o}… => take an address and a value, save its lowest 4 bytes at the address + {o}
+{t}.store32… => take an address and a value, save its lowest 4 bytes there
+{t}.store offset={o}… => take an address and a value, save the value at the address + {o}
+{t}.store… => take an address and a value, save the value there
+memory.size => put the memory's size in pages of 64 KB on the pile
+memory.grow => take a number and add that many pages of memory
+memory.init {a} => copy bytes from starting data {a} into memory
+data.drop {a} => forget starting data {a}
+memory.copy => take where to, where from and how many: copy that many bytes
+memory.fill => take where, a byte and how many: write that byte that many times
+table.init… => copy entries from a starting list into a list
+elem.drop {a} => forget starting list {a}
+table.copy… => copy entries from one list to another
+table.grow {a} => make list {a} longer
+table.size {a} => put the length of list {a} on the pile
+table.fill {a} => write one entry many times into list {a}
+ref.null {a} => put "no {a}" on the pile
+ref.is_null => 1 if the top one is empty, else 0
+ref.func {a} => put function {a} itself on the pile
+
+v128.const f32x4 {a} {b} {c} {d} => put four numbers on the pile: {a}, {b}, {c}, {d}
+v128.const… => put 16 bytes on the pile
+{t}.const {a} => put {a} on the pile
+
+f32x4.splat => copy the top one four times
+f32x4.extract_lane {a} => take four numbers, keep number {a} (counting from 0)
+f32x4.add => add the top two, four numbers at once
+f32x4.sub => subtract the top from the one below, four numbers at once
+f32x4.mul => multiply the top two, four numbers at once
+f32x4.div => divide the one below by the top, four numbers at once
+{t=f32x4}.{o=min|pmin} => keep the smaller of the top two, four numbers at once
+{t=f32x4}.{o=max|pmax} => keep the larger of the top two, four numbers at once
+f32x4.abs => drop the minus signs, four numbers at once
+f32x4.neg => flip the signs, four numbers at once
+f32x4.sqrt => square roots, four at once
+f32x4.nearest => round to whole numbers, four at once
+f32x4.floor => round down, four numbers at once
+f32x4.ceil => round up, four numbers at once
+f32x4.trunc => cut off the decimals, four numbers at once
+f32x4.convert_i32x4{s=_s|_u} => write four whole numbers as numbers with a decimal point
+i32x4.trunc_sat_f32x4{s=_s|_u} => write four numbers as whole numbers
+i16x8.extend_low_i8x16_u => give the first 8 bytes twice the room each
+i32x4.extend_low_i16x8_u => give the first 4 numbers twice the room each
+i16x8.narrow_i32x4_s => pack into half the room; what does not fit becomes the nearest that does
+i8x16.narrow_i16x8_u => pack into bytes: below 0 becomes 0, above 255 becomes 255
+i32x4.extract_lane {a} => take 16 bytes, keep 4 of them: group {a} (counting from 0)
+i8x16.splat => copy the top byte 16 times
+i8x16.bitmask => put one bit per byte on the pile: the top bit of each of the 16
+i8x16.popcnt => count the set bits in each of the 16 bytes
+i8x16.all_true => 1 if none of the 16 bytes is 0, else 0
+i8x16.eq => compare 16 pairs of bytes: all ones where they are equal
+i8x16.ne => compare 16 pairs of bytes: all ones where they differ
+i8x16.lt{s=_s|_u} => compare 16 pairs of bytes: all ones where the one below is smaller
+i8x16.gt{s=_s|_u} => compare 16 pairs of bytes: all ones where the one below is larger
+i8x16.le{s=_s|_u} => compare 16 pairs of bytes: all ones where the one below is not larger
+i8x16.ge{s=_s|_u} => compare 16 pairs of bytes: all ones where the one below is not smaller
+v128.not => flip every bit
+v128.and => keep the bits set in both of the top two
+v128.andnot => keep the bits of the one below that the top does not have
+v128.or => keep the bits set in either of the top two
+v128.xor => keep the bits where the top two differ
+v128.any_true => 1 if any bit is set, else 0
+
+{t}.eqz => 1 if the top one is 0, else 0
+{t}.eq => 1 if the top two are equal, else 0
+{t}.ne => 1 if the top two differ, else 0
+{t}.{o=lt|lt_s|lt_u} => 1 if the one below is smaller than the top, else 0
+{t}.{o=gt|gt_s|gt_u} => 1 if the one below is larger than the top, else 0
+{t}.{o=le|le_s|le_u} => 1 if the one below is not larger than the top, else 0
+{t}.{o=ge|ge_s|ge_u} => 1 if the one below is not smaller than the top, else 0
+{t}.add => add the top two
+{t}.sub => subtract the top from the one below
+{t}.mul => multiply the top two
+{t}.{o=div|div_s|div_u} => divide the one below by the top
+{t}.{o=rem_s|rem_u} => what is left over when the one below is divided by the top
+{t}.and => keep the bits set in both of the top two
+{t}.or => keep the bits set in either of the top two
+{t}.xor => keep the bits where the top two differ
+{t}.shl => double the one below, as many times as the top says
+{t}.{o=shr_s|shr_u} => halve the one below, as many times as the top says
+{t}.{o=rotl|rotr} => turn the bits of the one below around, as far as the top says
+{t}.clz => count the zeros in front of the first set bit
+{t}.ctz => count the zeros after the last set bit
+{t}.popcnt => count the set bits
+{t}.abs => drop the minus sign
+{t}.neg => flip the sign
+{t}.sqrt => take the square root
+{t}.ceil => round up
+{t}.floor => round down
+{t}.trunc => cut off the decimals
+{t}.nearest => round to a whole number
+{t}.min => keep the smaller of the top two
+{t}.max => keep the larger of the top two
+{t}.copysign => give the one below the sign of the top one
+i32.wrap_i64 => keep the low half of a 64-bit number
+i64.extend_i32{s=_s|_u} => give a 32-bit number 64 bits
+{t}.extend8_s => read the lowest byte as a number that may be negative
+{t}.extend16_s => read the lowest 2 bytes as a number that may be negative
+{t}.extend32_s => read the lowest 4 bytes as a number that may be negative
+{t=i32|i64}.trunc_{a} => cut off the decimals and write it as a whole number
+{t}.convert_{a} => write a whole number as one with a decimal point
+f32.demote_f64 => keep fewer digits
+f64.promote_f32 => make room for more digits
+{t}.reinterpret_{a} => read the same bytes as another kind of number
+'''

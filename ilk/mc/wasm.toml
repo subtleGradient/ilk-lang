@@ -8,9 +8,11 @@
 #          The binary writes the sub-opcode as an unsigned LEB128 number, so `fc0a` is the bytes fc 0a.
 #   NAME   the text format's name, as wasm-tools prints it.
 #   IMM    what follows the opcode, one of [imm] below; `-` for nothing.
-#   CLASS  colouring in the viewer: ctl var mem const cmp alu conv ref simd.
-# A row is admitted when wasmcheck.py agrees with both tools on it. SIMD is in only as far as the Flight encoder uses it
-# (2026-12-11: loads, stores, constants, byte compares, bitwise ops, bitmask); the rest of 0xfd is not. Not in the table: threads (0xfe), exceptions, tail calls, GC, typed function references, memory64, multi-memory beyond index 0 in a
+#   CLASS  colouring in the viewer: ctl var mem const cmp alu conv ref simd vfp. `vfp` also has a meaning: the instruction
+#          takes its v128 operands as four f32 numbers, so a `v128.const` right before one is printed as four numbers.
+# A row is admitted when wasmcheck.py agrees with both tools on it. SIMD is in as far as a program here uses it: the Flight
+# encoder's byte work (2026-12-11: loads, stores, constants, byte compares, bitwise ops, bitmask) and arithmetic on pixels
+# (2026-12-24, proto/dusk.ilk: four floats at once, and the way from bytes to floats and back). Not in the table: threads (0xfe), exceptions, tail calls, GC, typed function references, memory64, multi-memory beyond index 0 in a
 # memory argument. A function body that holds one of those is written as one raw `(@bytes ...)` line (wasm.py).
 
 ops = """
@@ -219,6 +221,9 @@ fd00 v128.load m4 simd
 fd0b v128.store m4 simd
 fd0c v128.const v16 simd
 fd0f i8x16.splat - simd
+fd13 f32x4.splat - simd
+fd1b i32x4.extract_lane ln simd
+fd1f f32x4.extract_lane ln vfp
 fd23 i8x16.eq - simd
 fd24 i8x16.ne - simd
 fd25 i8x16.lt_s - simd
@@ -235,9 +240,32 @@ fd4f v128.andnot - simd
 fd50 v128.or - simd
 fd51 v128.xor - simd
 fd53 v128.any_true - simd
+fd5c v128.load32_zero m2 simd
 fd62 i8x16.popcnt - simd
 fd63 i8x16.all_true - simd
 fd64 i8x16.bitmask - simd
+fd66 i8x16.narrow_i16x8_u - simd
+fd67 f32x4.ceil - vfp
+fd68 f32x4.floor - vfp
+fd69 f32x4.trunc - vfp
+fd6a f32x4.nearest - vfp
+fd85 i16x8.narrow_i32x4_s - simd
+fd89 i16x8.extend_low_i8x16_u - simd
+fda9 i32x4.extend_low_i16x8_u - simd
+fde0 f32x4.abs - vfp
+fde1 f32x4.neg - vfp
+fde3 f32x4.sqrt - vfp
+fde4 f32x4.add - vfp
+fde5 f32x4.sub - vfp
+fde6 f32x4.mul - vfp
+fde7 f32x4.div - vfp
+fde8 f32x4.min - vfp
+fde9 f32x4.max - vfp
+fdea f32x4.pmin - vfp
+fdeb f32x4.pmax - vfp
+fdf8 i32x4.trunc_sat_f32x4_s - simd
+fdfa f32x4.convert_i32x4_s - simd
+fdfb f32x4.convert_i32x4_u - simd
 """
 
 # What each IMM is: its bytes, then how wasm-tools prints it (wasm.py's canonical text; the viewer reads the same).
@@ -262,7 +290,8 @@ i32 = "a signed LEB128 of at most 5 bytes, printed in signed decimal"
 i64 = "a signed LEB128 of at most 10 bytes, printed in signed decimal"
 f32 = "4 bytes, little-endian: the shortest decimal that reads back as the same float, `inf`, `-inf`, `nan`, `nan:0x...`"
 f64 = "8 bytes, little-endian, printed as f32 is"
-v16 = "16 bytes, the vector's lanes little-endian: printed `i32x4` and four 8-digit hex words, as wasm-tools prints it; read from i8x16, i16x8, i32x4 or i64x2 integers"
+v16 = "16 bytes, the vector's lanes little-endian: printed `f32x4` and four numbers when the next instruction is of class vfp, else `i32x4` and four 8-digit hex words, as wasm-tools prints it; read from any of the six shapes"
+ln = "a lane index, one byte"
 ht = "a heap type byte: 0x70 `func`, 0x6f `extern`"
 dm = "a data index, then a memory index (0, not printed)"
 d = "a data index, unsigned LEB128"

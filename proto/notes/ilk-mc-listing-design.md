@@ -440,3 +440,65 @@ These were found by `wasmcheck.py` and kept in it as "known", with the reason:
 
 Names (`$ids` from a name section of the one form wasm-tools writes), `<ilk-gen>` in a WebAssembly listing, the gate and hash of §15.2 once a tier
 exists, and a lint for what `ilk fmt` reads but surely isn't meant (a `br` to the function body inside a loop, say).
+
+## 16. For someone who doesn't read machine code (task-ilk-mc-people, 2026-12-24)
+
+Asked for by the user: "I want ILK to let product designers wield the power of CPU GPU and NPU machine code without needless
+indirection."
+
+**The scene that failed.** A product designer opens `bias`, points at its first line, `lsl x11, x6, #2`, and reads
+`UBFM_32M_bitfield … F=3 r=62 k=61 n=6 d=11`. Everything on the page was true. Nothing on it said what the line does, what the
+program is for, or what would happen if a number changed. More colour or a faster page wouldn't have helped: the reader already
+had every byte. What was missing was the meaning of one line, the reason it is there, and a result to look at. Those are the
+three repairs below. (Method: the design-goodly skill, with design-execution as the route and design-feedback beside it.)
+
+| what was missing | what is there now | where |
+|---|---|---|
+| what this line does | `x11 = x6 × 4`: on hover, on a tap, with the arrow keys, or beside every line with `in words` | [say.toml](../../ilk/mc/say.toml) |
+| what the program is for, and which lines do which part of it | a story of three to seven beats with no code in it, and comments between the lines; a beat lights its lines, a line its beat | [gloss.py](../../ilk/mc/gloss.py), its guide [gloss.md](../../ilk/mc/gloss.md) |
+| a result to look at while changing the code | [dusk](../dusk.ilk/README.md): a page that edits real listings and runs them on a photo | [proto/dusk.ilk](../dusk.ilk/web/index.html) |
+
+- **Words are rows, not a model.** What one line does can be looked up, so it is: a pattern over the printed line, and the words
+  for it, with the line's own registers and numbers put in. `test_mc.py` fails when a line that a table can print has no words.
+  They have a file of their own because an edit there must change no byte, hash or evidence.
+- **Stories are a model's, and say so.** Why a line is there can't be looked up. `ilk gloss` asks a language model, refuses an
+  answer that breaks its rules (every line covered in order, every beat tied to lines, no registers in the story, no name the
+  listing lacks), has a second reader look for contradictions, and keeps the answer beside the listing until the machine words
+  change. A story is evidence for nothing, whatever it says.
+- **The encoding is still there**, in small print under the words. The words replace nothing that the tools read.
+- **The closest words speak.** Several rows of say.toml can fit one line, and the first one wins. `i32.load8_u` was once told as "put the 4 bytes there",
+  because the row for `i32.load…` stood before its own, and 86,000 lines with words had not shown it. [test_say.js](../../ilk/mc/test_say.js) now fails
+  when a row further down leaves less of the line unread.
+- **The viewer's own labels are plain too**: "arithmetic", "vector (decimal)", "bytes" and "watch out", where it used to say "alu", "simd fp",
+  "offset + hex" and "bites".
+- **A story longer than the window says "more below".** Its end used to fade, and a reader took that for a page that was cut off.
+- **A module that no engine takes is refused** (section 15.2 has the gate). dusk's first module passed every table here and did not
+  load: a packing line needs two inputs and had one. Two language models read it and noticed nothing. Now the gate, `ilk fmt`,
+  `ilk gloss` and the viewer all hand the module to a real engine and put its complaint on the listing's line.
+- **`save .wasm`** on a WebAssembly listing writes the module from the page itself, the same bytes as `ilk words -o`.
+- **What dusk's readers taught**, for the next page like it. All were language models playing a product designer. *Ask what the screen can answer*: "which step
+  flattens the clouds?" could only be solved by comparing two places, so there are two rings now. *Show the consequence, not the measurement*: a chapter of
+  milliseconds is where the third of them would have left; now a film stutters one way and runs the other. *Nothing moves under the hand*: a sentence that grew
+  pushed the squares away from the finger that was painting them, and the second would have left there. *A picture that needs explaining is folded away*,
+  however handsome it is. *A question must survive what the reader did before it*: a light turned down in chapter 1 had left chapter 3 without an answer.
+- **In Safari's engine a line beside a button couldn't be tapped.** It moves a tap to the nearest thing that listens to clicks itself, and the lines left that
+  to the list around them. Each line now has a click handler of its own, an empty one. Chromium never showed it, so `tools/browser.js` can now drive WebKit
+  and Firefox as well ([how](../../tools/README.md#pages-in-a-browser-toolsbrowserjs)).
+
+**Checked** (`python3 ilk/mc/test_mc.py`, `test_gloss.py`, `test_wasm.py`; [shoot.js](ilk-mc-listing/shoot.js) in headless Chromium on
+tosh, and in Chrome, Firefox and WebKit on cake): 69,096 Arm words and 17,367 WebAssembly lines read back, and every line has words. Every committed listing opens without an
+error, offline. The 22 comments on `bias` were read against its 79 lines by hand, and none is wrong; the other 17 stories have had
+only the model's second reading. The same first step on the viewer as it was before and as it is now:
+
+| step | before | now |
+|---|---|---|
+| what is this for? | nothing on the page says | "Who may look at whom" |
+| point at line 1 | `UBFM_32M_bitfield … F=3 r=62 k=61 n=6 d=11` | `x11 = x6 × 4` |
+| arrow keys to line 2 | nothing happens | `x6 = x5 × 8` |
+
+**Not known.** That this is enough for a product designer is a prediction. None has used it yet
+([task](../../.tasks/task-dusk-first-reader.md)). No screen reader has been tried.
+
+**Not done.** The big listings have no story: Flight's encoder (3,869 Arm lines, 2,037 WebAssembly lines), its number and string cells, its
+demo, and `tick`'s server. One story of seven beats can't carry a program that size; it needs chapters
+([task](../../.tasks/task-ilk-gloss-large.md)).

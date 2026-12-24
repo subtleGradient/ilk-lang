@@ -128,6 +128,9 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py wasm    LISTING | --check LISTING... | --accept LISTING | --id LISTING   a WebAssembly cell (impl/wasm/<col>.ilk.wasm.htm):
                                       the gate (source <col>.wat == listing == bin/wasm32/<col>.wasm, by bytes), its identity
                                       (`wasm:` + 16 hex of the module's sha256), and the published module. ilk/mc/wasmgate.py
+  ilk.py gloss   LISTING|PKG... [--check] [--again]  the human story of a listing and comments that tie it to the lines, written by
+                                      a language model in Topolect English. Kept beside the listing as <name>.gloss.js until
+                                      the code changes; the viewer shows it. ilk/mc/gloss.py
   ilk.py elf     PROGRAM OUT | --check PROGRAM | --sync PROGRAM   a whole program's listing (not a cell; cells it calls are
                                       embedded and checked against their own listings) -> a static AArch64 Linux ELF, no
                                       assembler, linker or libc. The convention is ilk/mc/elf.py's docstring
@@ -508,7 +511,7 @@ def discover(prog: Program):
             continue
         d = impl / name
         files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith(".")
-                       and not f.name.endswith(PROOF_EXT)) if d.is_dir() else []   # proofs are never sources
+                       and not f.name.endswith(NEVER_SOURCE)) if d.is_dir() else []   # proofs are never sources
         support = [f for f in files if f.name.startswith("_")]
         srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
         isa = mc().mclist.TIER_ISA.get(name)
@@ -845,7 +848,7 @@ def across(prog: Program, sentence: str) -> str:
 
 # ----------------------------------------------------------------------------------------------- the generated ABI
 
-PROOF_EXT = ".ilk.lean"                         # formal laws (laws/) and proofs (impl/<tier>/): read only by `ilk prove`
+NEVER_SOURCE = (".ilk.lean", ".gloss.js")       # laws and proofs (only `ilk prove` reads them); a model's story of a listing (ilk/mc/gloss.py)
 HERE = Path(__file__).resolve().parent         # the tool: ilk.py, its helpers and the headers it vendors
 VK_INCLUDE = HERE / "third_party" / "vulkan-headers-1.4.363" / "include"
 ROOT: "Path | None" = None                      # the package root parse() last read: build/, ledger.json
@@ -1542,7 +1545,7 @@ def unit_sources(prog) -> list:
     """The files under impl/ a unit's identity holds: every file, except a tier's own docs (impl/<tier>/*.md, *.txt
     not starting with _, which discover ignores) that no hashed file includes. A doc a source does include is an
     input and stays. Files in subfolders are kept: no rule here says what reads them."""
-    every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file() and not p.name.endswith(PROOF_EXT))
+    every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file() and not p.name.endswith(NEVER_SOURCE))
     docs = {f for f in every if f.suffix in DOC_EXT and not f.name.startswith("_") and f.parent.parent == prog.path / "impl"}
     used = set(closure(prog, [f for f in every if f not in docs]))
     lonely = {i.files[0] for c in prog.columns for i in c.impls.values() if i.listing and prog.path in i.files[0].parents}
@@ -3056,6 +3059,10 @@ def main(argv):
         sys.path.insert(0, str(HERE / "mc"))
         import wasmgate
         return wasmgate.main(argv[2:])
+    if cmd == "gloss":   # a listing's story, by a language model, cached beside it (ilk/mc/gloss.py documents the convention)
+        sys.path.insert(0, str(HERE / "mc"))
+        import gloss
+        return gloss.main(argv[2:])
     if cmd == "elf":     # a program listing -> a static Linux ELF (ilk/mc/elf.py documents the convention)
         sys.path.insert(0, str(HERE / "mc"))
         import elf

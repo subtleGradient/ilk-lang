@@ -1,0 +1,14 @@
+// dusk: the vulkan tier. The contract is in ../../spec.ilk; the dispatch grid is in dusk.c. No loop: one copy runs per pixel.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_dusk.glsl"
+layout(local_size_x = 64) in;
+
+void main() {
+  const uint i = gl_GlobalInvocationID.x;                       // which pixel am I?
+  if (i >= pc.n) return;
+  vec4 c = unpackUnorm4x8(uint(pc.px.v[i]));                    // four bytes -> four numbers from 0 to 1
+  c *= vec4(1.6, 1.6, 1.6, 1);                                  // light
+  c *= vec4(0.8, 0.49, 0.45, 1);                                // tint
+  pc.px.v[i] = int(packUnorm4x8(c));                            // stops at 1, rounds, packs
+}

@@ -101,6 +101,8 @@ class Gen:
             return (r.choice([0, 0x3FF8000000000000, 0x7FF8000000000000, 0xFFF0000000000000, 1, r.getrandbits(64)]),)
         if k == "v16":
             return (bytes(r.getrandbits(8) for _ in range(16)),)
+        if k == "ln":
+            return (r.randrange(4),)
         if k == "ht":
             return (r.choice([0x70, 0x6F]),)
         if k in ("et", "tt"):
@@ -283,6 +285,22 @@ class Formats(unittest.TestCase):
         self.assertEqual(wasm._float("7.006492321624087e-46", 1, 32), 1)
         self.assertEqual(wasm._float("16777217", 1, 32), 0x4B800000)        # ties to even
         self.assertEqual(wasm._float("16777219", 1, 32), 0x4B800002)
+
+    def test_a_constant_reads_as_its_taker_does(self):
+        op = lambda n: wasm.table()[1][n][0]
+        def text(b, after):
+            f = Func(0, [], [Ins(op("v128.const"), (b,))] + ([Ins(op(after))] if after else []))
+            return [t for _, t, u in wasm._body_lines(f, []) if u is f.body[0]][0]
+        self.assertEqual(text(struct.pack("<4f", 1.6, 0.5, 255, 1), "f32x4.mul"), "v128.const f32x4 1.6 0.5 255.0 1.0")
+        self.assertEqual(text(struct.pack("<4f", 1.6, 0.5, 255, 1), "i8x16.eq"), "v128.const i32x4 0x3fcccccd 0x3f000000 0x437f0000 0x3f800000")
+        self.assertEqual(text(bytes(16), None), "v128.const i32x4 0x00000000 0x00000000 0x00000000 0x00000000")
+        r = random.Random(9)
+        for _ in range(3000):                           # every bit pattern survives, NaN payloads and -0.0 too
+            b = b"".join(struct.pack("<I", r.choice([r.getrandbits(32), 0x7FC00000, 0x7F800001, 0xFFABCDEF, 0x80000000])) for _ in range(4))
+            t = text(b, "f32x4.add")
+            again, _, errs, _ = wasm.read_body([(1, "(module (type (func)) (func (type 0)"), (2, t), (3, "f32x4.add"), (4, "))")])
+            self.assertFalse(errs)
+            self.assertEqual(wasm.decode(again).funcs()[0].body[0].imm[0], b, t)
 
     def test_strings_hold_no_markup(self):
         s = wasm.wstr(bytes(range(256)))
