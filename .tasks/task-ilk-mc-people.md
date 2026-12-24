@@ -34,5 +34,7 @@ What was built and why is [section 16 of the listing design](../proto/notes/ilk-
   [words beside the lines](../proto/notes/ilk-mc-listing/shots/4-words.png). Every listing in the repo opens with 0 errors.
 - **The gate asks a real engine** whether a WebAssembly module loads. Before this it had passed one that didn't.
 - **Evidence elsewhere:** `ilk checks` prints the same versions before and after, so no recorded check is voided. `mclist.py`, `wasm.py`, `wasm.toml` and
-  `wasmgate.py` changed, and Flight's Wasm proof receipt hashes those, so its proofs were replayed (see Flight's README).
+  `wasmgate.py` changed, and Flight's Wasm proof receipt hashes those four, so its proofs were replayed in full on tosh (40 minutes, exit 0, every
+  altered module refused). [The receipt](../proto/flight.ilk/ref/results/wasm-lit.json) differs from the old one in those four hashes and nothing else.
+  `ilk status` of every package is what it was on `master`.
 - **Not covered:** listings above 200 lines ([task](task-ilk-gloss-large.md)); any screen reader; any reader who isn't us ([task](task-dusk-first-reader.md)).
