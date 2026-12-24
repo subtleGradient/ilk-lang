@@ -10,13 +10,13 @@ ld1 {v1.4s-v2.4s}, [x2]
 <ilk-note>pick up one pixel</ilk-note>
 L1:
 ldr s0, [x0]
-<ilk-note>give each colour room</ilk-note>
+<ilk-note>make room above 255</ilk-note>
 uxtl v0.8h, v0.8b
 uxtl v0.4s, v0.4h
 ucvtf v0.4s, v0.4s
-<ilk-note>× light</ilk-note>
+<ilk-note>multiply by the light</ilk-note>
 fmul v0.4s, v0.4s, v1.4s
-<ilk-note>× tint</ilk-note>
+<ilk-note>multiply by the tint</ilk-note>
 fmul v0.4s, v0.4s, v2.4s
 <ilk-note>round</ilk-note>
 frintn v0.4s, v0.4s

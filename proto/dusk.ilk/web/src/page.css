@@ -48,7 +48,7 @@ figcaption{font-size:.88rem;color:var(--mut);padding:.55rem .1rem 0;min-height:2
 #facts{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem;font-size:.9rem;display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;align-items:baseline}
 #facts .checked:before{content:"✓ ";color:light-dark(#1f6b35,#7fdc9b);font-weight:700}
 #facts .off:before{content:"✕ ";color:var(--hot);font-weight:700}
-#facts .do{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+#facts .do{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.35rem}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:.32rem .75rem;font-size:.9rem;cursor:pointer;line-height:1.35}
 .btn:hover:not(:disabled){border-color:var(--mut)}.btn:disabled{opacity:.45;cursor:default}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -71,6 +71,7 @@ figcaption{font-size:.88rem;color:var(--mut);padding:.55rem .1rem 0;min-height:2
 .l:hover,.l.on,.l.read{background:color-mix(in srgb,var(--ink) 9%,transparent)}.l.on{box-shadow:inset 3px 0 var(--hot);color:var(--ink)}
 .fold{border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}.fold summary{padding:.45rem .6rem;cursor:pointer}.fold[open] summary{border-bottom:1px dashed var(--line)}
 .fold .code{font:13px/1.6 var(--mono);padding:.4rem 1rem .5rem;white-space:pre-wrap}
+.more{border-bottom:1px solid var(--line);margin:1.2rem 0}.more .sideby{margin:0 0 .6rem;border-top:0}.more .sideby .code{padding-inline:0}.more .said .code{padding-block:.12rem}.pale{opacity:.5}
 .grip{display:inline-block;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);border-bottom:3px solid var(--c,var(--a));border-radius:4px 4px 2px 2px;padding:.05em .35em;margin:.12em .05em;min-width:3.1em;text-align:center;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums;line-height:1.5}
 .grip:hover,.grip.held{background:color-mix(in srgb,var(--ink) 17%,transparent)}
 .grip input{width:4.2em;font:inherit;text-align:center;border:0;background:transparent;padding:0;outline:0}
@@ -93,7 +94,14 @@ figcaption{font-size:.88rem;color:var(--mut);padding:.55rem .1rem 0;min-height:2
 .sideby .name{grid-column:1/-1;font:600 .95rem/1.4 system-ui,sans-serif;border:0;padding:.5rem 0 0}
 .sideby .code{white-space:pre-wrap;color:var(--mut);overflow-wrap:anywhere}
 .sideby .head{font:.84rem/1.4 system-ui,sans-serif;color:var(--mut)}
-.sideby details{color:var(--mut)}.sideby summary{cursor:pointer;font:.84rem/1.6 system-ui,sans-serif}
+/* lines with their words beside them; what belongs together stands under one name */
+.said{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);border-top:0}
+.said>*{border:0;padding:.12rem 0}.said .name{border-top:1px solid var(--line);margin-top:.35rem;padding-top:.4rem}
+.said .l{cursor:default}.said .l:not(.on):hover{background:none}.said .code:has(.on)+.head{color:var(--ink)}
+.glsl{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);font-size:14px;align-items:baseline}.glsl .code{color:var(--ink);line-height:1.9}
+/* the photo around the ring, by day and at dusk */
+.close{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0 1rem}.close canvas{width:100%;display:block;border-radius:4px;image-rendering:pixelated}
+.close p,#lesson .close p{margin:.25rem 0 0}.close b{color:var(--ink)}
 /* times on one scale; the line is one frame of a 60-a-second screen */
 .bars{margin:1.1rem 0;font-size:.9rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .9rem;align-items:center}
 .tbar{display:contents}
@@ -107,14 +115,14 @@ input[type=range]{width:100%;accent-color:var(--ink);margin:.4rem 0;height:1.6re
 /* the Arm chapter: the line that ran, and the boxes that hold what the lines work on */
 .now{margin:.2rem 0 .8rem!important;min-height:3.3em}.now code{display:block;color:var(--mut)}.now b{display:block;font-weight:600}
 .l{scroll-margin:5rem 0 4rem}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin:.8rem 0}.box.bv{grid-column:span 3}.box.bx{grid-column:span 2}
 .box{border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;background:var(--card);font-size:.88rem;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.1rem 1rem}
-.box.wide{grid-column:1/-1}.box b{font:600 13px var(--mono);color:var(--ink)}.box .val{font:600 13.5px/1.5 var(--mono);color:var(--ink)}
+.boxes .box.wide{grid-column:1/-1}.box b{font:600 13px var(--mono);color:var(--ink)}.box .val{font:600 13.5px/1.5 var(--mono);color:var(--ink)}
 .box.new{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
 /* the same work in two orders */
 .order{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:1.1rem 0}
-.order .cells{display:grid;gap:2px}.order .cells i{height:15px;border-radius:2px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.order .cells span{font-size:.78rem;color:var(--mut)}.order p{margin:0 0 .4rem!important;font-size:.92rem}
+.order .cells{display:grid;gap:3px}.order .cells i{height:15px;border-radius:2px;border:1px dashed color-mix(in srgb,var(--ink) 20%,transparent)}.order .cells i.done{border:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
+.order .cells span{font-size:.78rem;color:var(--mut);align-self:center}.order .cells.named i{height:1.9em;font:600 12.5px/1.72em var(--mono);text-align:center;font-variant-numeric:tabular-nums}.order p{margin:0 0 .4rem!important;font-size:.92rem}
 /* the neural chip */
 #dots{display:grid;grid-template-columns:1fr;gap:.9rem}
 #dots canvas{width:100%;display:block;image-rendering:pixelated;border-radius:4px;touch-action:none;cursor:crosshair}
@@ -123,21 +131,22 @@ input[type=range]{width:100%;accent-color:var(--ink);margin:.4rem 0;height:1.6re
 .paint{display:grid;grid-template-columns:repeat(7,2.35rem);gap:3px;margin:.6rem 0}
 .paint button{height:2.35rem;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:0;font:600 12px var(--mono);cursor:pointer;touch-action:none}
 .paint button[data-v]{background:color-mix(in srgb,var(--ink) calc(var(--p)*100%),var(--card))}
-.paint button.dark{color:var(--bg)}.paint button.neg{background:var(--hot);color:var(--bg)}
+.paint button.dark{color:var(--bg)}.paint button.half{color:#000}.paint button.neg{background:var(--hot);color:var(--bg)}
 .paint button.mid{box-shadow:0 0 0 2px var(--hot)}
-.pair{display:flex;flex-wrap:wrap;gap:1.2rem 1.8rem;align-items:start;margin:1.1rem 0}.pair>:last-child{width:220px}
-.pair canvas{width:220px;height:auto;aspect-ratio:1;border-radius:4px;display:block;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.pair{display:flex;flex-wrap:wrap;gap:1.2rem 1.8rem;align-items:start;margin:1.1rem 0}.pair>*{flex:0 1 19.2rem}.pair>:last-child{flex-basis:220px}.paints{margin-top:1.3rem!important}.pair .tools{margin:.3rem 0 .7rem}
+.pair canvas{width:220px;height:auto;aspect-ratio:1;border-radius:4px;display:block;margin-bottom:.6rem;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 /* leaving */
-.take{border-top:1px solid var(--line);padding:1rem 0 1.1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem}
-.take h2{margin:0}.take p{margin:0 0 .4rem!important}
+.take{border-top:1px solid var(--line);padding:1rem 0 1.1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.take h2{margin:0}.take p{margin:0!important}.thing{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:.2rem 1rem;align-items:baseline}
 #tip{position:fixed;z-index:9;pointer-events:none;max-width:min(44ch,calc(100vw - 16px));background:#17151a;color:#f4f1f5;font-size:.9rem;line-height:1.4;padding:.45rem .7rem;border-radius:5px;box-shadow:0 3px 12px #0007}
-#whole{max-width:1560px;margin:0 auto;padding:0 clamp(1rem,3vw,2.4rem) 4rem}#whole>p{max-width:75ch}
-#whole ilk-mc{white-space:pre;font-family:var(--mono);margin:0}
+#whole{max-width:1560px;margin:0 auto;padding:0 clamp(1rem,3vw,2.4rem) 4rem}#whole p{max-width:75ch}
+#whole details{border-block:1px solid var(--line)}#whole summary{cursor:pointer;padding:.8rem 0}#whole summary h2{display:inline;margin:0}
+#whole ilk-mc{white-space:pre;font-family:var(--mono);margin:0}#whole ilk-mc .chip,#whole ilk-mc .only{display:none}      /* the page's own words are enough: no legend */
 
-/* where there are two columns, the photo and what is under it never move */
+/* where there are two columns, the photo and what is under it stay in view */
 @media (min-width:1000px){
   header{position:sticky;top:0;z-index:6;height:3.4rem;background:var(--bg)}
-  #stage{top:calc(3.4rem + clamp(1.2rem,3vw,2.4rem))}
+  #stage{top:min(calc(3.4rem + clamp(1.2rem,3vw,2.4rem)),calc(100vh - var(--tall,0px) - 1rem))}      /* --tall: its height. Taller than the window, it stops with its last button in view */
   #pic{max-width:calc(48vh*var(--ratio,1.6))}
 }
 @media (min-width:1000px) and (max-width:1120px){nav a{padding:.28rem .45rem;font-size:.8rem}header{gap:.9rem}}
@@ -152,8 +161,8 @@ input[type=range]{width:100%;accent-color:var(--ink);margin:.4rem 0;height:1.6re
   #facts{order:2;margin:2rem 1rem 0}
   .scale{display:none}
   .step{grid-template-columns:minmax(0,1fr);padding-inline:.2rem}
-  .vals{grid-column:1;grid-row:auto;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.3rem}
+  .vals{grid-column:1;grid-row:auto;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.3rem}.box .vals{flex:1 1 100%}
   .grip{padding:.28em .5em}
   #dots{grid-template-columns:1fr 1fr;align-items:end;gap:.5rem;padding:.5rem .6rem 0}#dots p{font-size:.78rem;line-height:1.3}
 }
-@media (max-width:560px){body{font-size:16px}.order{grid-template-columns:1fr}.sideby{gap:0 .8rem;font-size:12px}header{gap:.8rem}}
+@media (max-width:560px){body{font-size:16px}.order{grid-template-columns:1fr}.sideby{gap:0 .8rem;font-size:12px}.glsl{grid-template-columns:minmax(0,1fr)}.glsl .head{margin-bottom:.4rem}.boxes .box{grid-column:1/-1}.thing{grid-template-columns:minmax(0,1fr)}.thing .btn{justify-self:start}header{gap:.8rem}}

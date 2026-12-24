@@ -7,7 +7,7 @@ fs.writeFileSync(tmp, execFileSync('python3', [path.join(here, 'build.py'), '--d
 const DATA = require(tmp), C = require('./src/core.js'), { scene } = require('./src/scene.js'), browser = require('../../../tools/browser.js');
 const lines = (all) => all.flatMap((s) => s.lines), rnd = ((s) => () => (s = Math.imul(s, 48271) % 2147483647, (s < 0 ? s + 2147483647 : s) / 2147483647))(7);
 const law = (byte, c) => Math.min(Math.round(byte * [1.6, 1.6, 1.6, 1][c] * [0.8, 0.49, 0.45, 1][c]), 255);
-const some = () => ({ light: [0, 1, 2].map(() => +(rnd() * 3).toFixed(2)), tint: [0, 1, 2].map(() => +(rnd() * 1.5).toFixed(2)), stop: rnd() < 0.5, off: ['× light', '× tint'].filter(() => rnd() < 0.2), step: 4 });
+const some = () => ({ light: [0, 1, 2].map(() => +(rnd() * 3).toFixed(2)), tint: [0, 1, 2].map(() => +(rnd() * 1.5).toFixed(2)), stop: rnd() < 0.5, off: [C.LIGHT, C.TINT].filter(() => rnd() < 0.2), step: 4 });
 
 test('the page’s program with the published numbers is the published module, byte for byte', () => {
   is.deepEqual([...C.assemble(lines(C.wasmSteps(DATA, C.PUBLISHED))).bytes], DATA.published);
@@ -36,11 +36,21 @@ test('the walk is the program: it ends in the same four bytes, and shows what ea
   is.deepEqual(trail.filter((t) => t.line === 'f32x4.min')[0].four, [255, 255, 160, 255]);
 });
 test('the page’s reading of the Arm lines gives the law on all 1,024 inputs', () => {
-  for (const p of [C.PUBLISHED, { ...C.PUBLISHED, light: [2.03, 0.7, 1], tint: [1, 1.31, 0.02] }, { ...C.PUBLISHED, off: ['× light'] }]) for (let v = 0; v < 256; v++) {
+  for (const p of [C.PUBLISHED, { ...C.PUBLISHED, light: [2.03, 0.7, 1], tint: [1, 1.31, 0.02] }, { ...C.PUBLISHED, off: [C.LIGHT] }]) for (let v = 0; v < 256; v++) {
     const last = [...C.arm(C.armSteps(DATA, p), [v, v, v, v], 1)].pop();
     is.deepEqual(last.wrote, [0, 1, 2, 3].map((c) => C.says(p, v, c))); is.deepEqual(last.v[0], last.wrote);
   }
   is.equal([...C.arm(C.armSteps(DATA, C.PUBLISHED), [1, 2, 3, 4], 3)].filter((s) => s.line.startsWith('str')).length, 3);
+});
+test('every Arm line has words of its own, for its job in this program', () => {
+  const code = lines(C.armSteps(DATA, C.PUBLISHED)).filter((l) => !/^L\d+:$|^\.float/.test(l)); is.deepEqual(Object.keys(C.JOB).sort(), [...new Set(code)].sort());
+});
+test('what the grid of squares shows is all there is to a look', () => { for (const [k, f] of Object.entries(C.LOOKS)) if (f) is.deepEqual([...C.table(C.painted(C.cells(f)))], [...C.table(f)], k); });
+test('a table keeps the brightness, or takes light away where the squares take away more than they add', () => {
+  for (const [cells, sum] of [[[1], 1], [[1, 0.5, -0.5, 1], 1], [[-0.5], -1], [[-0.5, 1, -0.5, -0.5], -1], [[1, -0.5, -0.5], 0]]) {
+    const w = C.table(C.painted([...cells, ...Array(C.SIDE ** 2 - cells.length).fill(0)])), row = w.subarray((8 * C.ACROSS + 16) * C.DOTS, (8 * C.ACROSS + 17) * C.DOTS);
+    is.ok(Math.abs(row.reduce((a, x) => a + x, 0) - sum) < 0.001, String(cells)); is.deepEqual([...row].filter(Boolean).map(Math.sign), cells.map(Math.sign), 'a square below 0 takes light away, always');
+  }
 });
 test('the Arm lines with the page’s numbers are lines ilk reads', () => {
   const T = C.MC.compile(C.MC.TABLES.a64), m = C.MC.analyze([{ t: 'text', s: lines(C.armSteps(DATA, { ...C.PUBLISHED, light: [2.03, 0.7, 1] })).join('\n') }], T);
@@ -64,6 +74,14 @@ test('what the neural chip did is what the law says, within its 16 bits', { skip
     bytes(r.out).forEach((b, i) => is.ok(Math.abs(b - Math.min(255, Math.max(0, y[i % 3][i / 3 | 0] * 255))) <= 1, `${r.look} ${r.strength} ${i}`));
   }
 });
+test('the numbers that time the graphics chip leave every byte as it is', () => {
+  for (const [light, tint, off] of [[1.6, 0.6249, []], [0.9999, 0.9999, [C.LIGHT]], [0.9999, 0.9999, [C.TINT]]]) for (let i = 0; i < 1024; i++) is.equal(C.says({ light: [light, light, light], tint: [tint, tint, tint], stop: false, off, step: 4 }, i >> 2, i & 3), i >> 2);
+});
+test('a graphics chip goes by its own name', () => {
+  for (const [name, says] of [['Apple M1 Pro', 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)'], ['NVIDIA GeForce RTX 3070', 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x00002484) Direct3D11 vs_5_0 ps_5_0, D3D11)'], ['Intel Iris Xe Graphics', 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)'],
+    ['NVIDIA GeForce GTX 1080', 'ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1080/PCIe/SSE2, OpenGL 4.5.0 NVIDIA 535.54)'], ['Apple M1', 'ANGLE (Mesa, Vulkan 1.4.363 (Apple M1 (G13G B1) (0x00008103)), Borealis)'], ['Apple M1', 'ANGLE (Mesa, AGX G13G B1, OpenGL ES 3.2)'], ['Samsung Xclipse 920', 'ANGLE (Samsung Xclipse 920) on Vulkan 1.1.179'], ['Adreno 650', 'Adreno (TM) 650'],
+    ['Apple M1, or similar', 'Apple M1, or similar']]) is.equal(C.chipName(says), name);      // the last is what Firefox says on every Mac with an Apple chip, so its doubt stays
+});
 test('the snippet for a web page runs', () => {
   const run = new Function('atob', C.snippet(Uint8Array.from(DATA.published)) + 'return dusk;')((s) => Buffer.from(s, 'base64').toString('latin1'));
   const img = { data: Uint8ClampedArray.from({ length: 400000 }, (_, i) => i % 256) }, want = img.data.map((v, i) => law(v, i % 4));
@@ -81,6 +99,13 @@ async function page(opt, f) {
   b.shows = async (p) => { const got = await b.ev("(() => { const c = document.querySelector('#view'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; return Array.from({ length: Math.ceil(d.length / 97) }, (_, i) => d[97 * i]); })()"); is.deepEqual(got, got.map((_, i) => C.says(p, day[97 * i], 97 * i & 3))); };
   try { await f(b); is.deepEqual(b.errors, []); } finally { await b.close(); }
 }
+/** Drop a picture on the page: 640 × 480, painted by `js` on the 2d context x. */
+const drop = async (b, js) => {
+  await b.ev(`new Promise((done) => { const c = document.createElement('canvas'); c.width = 640; c.height = 480; const x = c.getContext('2d'); ${js}; c.toBlob((f) => { const d = new DataTransfer(); d.items.add(new File([f], 'mine.png', { type: 'image/png' })); document.dispatchEvent(new DragEvent('drop', { dataTransfer: d, cancelable: true })); done(); }); })`);
+  for (let i = 0; i < 40 && await b.ev("document.querySelector('#view').height") !== 720; i++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 200));
+};
+/** Wait until no bar says that it is still being timed. */
+const timed = async (b) => { for (let i = 0; i < 60 && /timing it/.test(await b.text('.bars')); i++) await new Promise((r) => setTimeout(r, 250)); is.doesNotMatch(await b.text('.bars'), /timing it/); };
 test('in a browser: every chapter opens on a desk and on a phone, and nothing is wider than the screen', { skip: none }, async () => {
   for (const opt of [{ size: [1360, 900] }, { size: [390, 844, 2], touch: true }]) await page(opt, async (b) => {
     const seen = new Set();
@@ -100,25 +125,78 @@ test('in a browser: a number follows the hand, comes back on Escape, by Undo and
   await b.drag('.grip', 4000, 0, { held: true }); await b.move([b.at[0] - 20, b.at[1]]); is.equal((await b.numbers())[0], 3.9); await b.drop();
   await b.name('Undo', 'undo'); await b.press('#undo'); await b.press('#undo'); is.equal((await b.numbers())[0], 1.6);
   await b.ev("document.querySelectorAll('.grip')[4].focus()"); await b.key('Enter'); await b.type('0.3'); await b.key('Enter'); is.equal((await b.numbers())[4], 0.3);
-  await b.press('#nav a:nth-child(3)'); is.equal(await b.text('h1'), 'Find the line that flattened the clouds'); await b.shows({ ...C.DRAFT, tint: [0.8, 0.3, 0.45] });
+  await b.point(await b.ev("(() => { const r = document.querySelectorAll('.step.nums')[1].querySelector('.l').getBoundingClientRect(); return [r.left + 30, r.top + 14]; })()")); is.match(await b.text('#tip'), /0\.8, 0\.3, 0\.45/, 'the words belong to the line as it stands now');
+  await b.press('#nav a:nth-child(3)'); is.equal(await b.text('h1'), 'Find the step that flattened the clouds'); await b.shows({ ...C.DRAFT, tint: [0.8, 0.3, 0.45] });
   await new Promise((r) => setTimeout(r, 400)); is.equal(await b.ev('location.hash'), '#3&tint=0.8,0.3,0.45');
   await b.ev('location.reload()'); await new Promise((r) => setTimeout(r, 900)); await b.shows({ ...C.DRAFT, tint: [0.8, 0.3, 0.45] });
+}));
+test('in a browser: chapter 3 answers from the picture, whichever step is out', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  const says = async (start, shades) => { const said = (await b.text('.held')).replace(/^Tap a/, 'Point at a'); is.equal(said.slice(0, start.length), start); const [day, dusk] = await b.ev("[...document.querySelectorAll('.close span')].map((e) => parseInt(e.textContent, 10))"); is.ok(day > 150 && (shades ? dusk > 100 : dusk === 1), `${start}: ${day} shades by day, ${dusk} at dusk`); };
+  const toggle = async (step) => { await b.name(step, 'it'); await b.press('#it button'); };                  // the press makes the rows anew, so the name is free again
+  await b.go(url + '#3'); await says('Point at a step', false);
+  await toggle('multiply by the light'); await says('The detail is back, but the look went with it.', true); await toggle('multiply by the light');
+  await toggle('multiply by the tint'); await says('That changes the look, but the bright places are still flat.', false); await toggle('multiply by the tint');
+  await toggle('stop at 255'); await says('The detail is back. The stop came too early', true); is.match(await b.text('.held'), /green and blue down, so their shades survive\. Only the brightest red is still cut\.$/); await toggle('multiply by the tint'); await says('That was the step. But with these numbers the bright places are flat again', false); is.match(await b.text('.held'), /Restore the tint\.$/);
+  await b.go(url + '#3'); const over = () => b.ev("!document.querySelector('#mask').hidden"); await b.point('.step.nums .code'); is.equal(await over(), true); await b.drag('.grip', 60, 0, { held: true }); is.equal(await over(), false, 'the photo is clear while a number is held'); await b.drop(); is.equal(await over(), false);
+  await b.go(url + '#3&stop=out&light=4,4,4'); await says('That was the step.', false); is.match(await b.text('.held'), /Turn the light down\.$/);
+  const told = async (hash, words) => { if (hash) await b.go(url + hash); is.match(await b.text('.held'), words); };
+  await told('#3&stop=out&light=0,0,0', /^With these numbers the whole picture is black/); await told('#3&stop=out&light=1,1,1', /^That was the step\. With these numbers it hardly shows/); await told('#3&out=light&light=1,1,1', /^That isn’t the one/);
+  for (const plain of ["x.fillStyle = '#fff'; x.fillRect(0, 0, 640, 480)", "x.fillStyle = '#ddd'; x.fillRect(0, 0, 640, 480)"]) {      // nothing in these has shades to lose
+    await b.go(url + '#3'); await drop(b, plain); is.match(await b.text('#lesson p'), /In your photo that hardly shows/); await toggle('multiply by the light'); await told('', /^That isn’t the one/); await toggle('multiply by the light'); await toggle('stop at 255'); await told('', /^That was the step\. In your photo it hardly shows/);
+  }
+  await b.go(url + '#3'); await drop(b, "const g = x.createLinearGradient(0, 0, 640, 0); g.addColorStop(0, '#ccc'); g.addColorStop(1, '#fafafa'); x.fillStyle = g; x.fillRect(0, 0, 640, 480)"); is.match(await b.text('#lesson p'), /^By day the bright places in your photo have detail/); await toggle('stop at 255'); await told('', /^The detail is back/);
+}));
+test('in a browser: an odd link opens, and its numbers are the ones the page checks', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  await b.go(url + '#2&light=100%,1,1'); is.equal(await b.text('h1'), 'Follow one pixel'); await b.shows(C.DRAFT);
+  await b.go(url + '#1&stop=out&tint=1,1,1&light=0.49999997,0.49999997,0.49999997'); is.equal(await b.ev("document.querySelectorAll('#facts .checked').length"), 1); await b.go(url + '#12'); is.match(await b.text('h1'), /^Extra/);
+}));
+test('in a browser: what you save is what the program makes, under its own name', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  await b.go(url + '#8&stop=out'); await b.ev("window.made = []; const make = URL.createObjectURL; URL.createObjectURL = (f) => { made.push([f]); return make.call(URL, f); }; HTMLAnchorElement.prototype.click = function () { made.at(-1).push(this.download); }; 0");
+  const files = [['Save the picture', 'dusk.png'], ['Save the program', 'dusk.wasm'], ['Save the lines', 'dusk.ilk.wasm.htm'], ['Save the shader', 'dusk.frag'], ['Save the table program', 'look-blur.anec']];
+  for (const [i, [label, name]] of files.entries()) { await b.name(label, 'it' + i); await b.press('#it' + i); for (let k = 0; k < 40 && await b.ev('made.length') <= i; k++) await new Promise((r) => setTimeout(r, 100)); is.equal(await b.ev(`made[${i}][1]`), name); }
+  const got = await b.ev("createImageBitmap(made[0][0]).then((m) => { const c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const x = c.getContext('2d'); x.drawImage(m, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; return [m.width, m.height, Array.from({ length: Math.ceil(d.length / 97) }, (_, i) => d[97 * i])]; })"), day = scene(960, 600);
+  is.deepEqual(got.slice(0, 2), [960, 600]); is.deepEqual(got[2], got[2].map((_, i) => C.says(C.PUBLISHED, day[97 * i], 97 * i & 3)));
+  is.deepEqual(await b.ev('made[1][0].arrayBuffer().then((a) => [...new Uint8Array(a)])'), DATA.published); is.equal(await b.ev('made[4][0].size'), 4736 + 2 * 512 * 512);
+  await b.press('#whole summary'); await b.name('save .wasm', 'own'); await b.press('#own'); is.equal(await b.ev('made[5][1]'), 'dusk.wasm'); is.deepEqual(await b.ev('made[5][0].arrayBuffer().then((a) => [...new Uint8Array(a)])'), DATA.published);
+}));
+test('in a browser: how far the loop steps stays in chapter 4, and a chapter made from another program or photo is made again', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  await b.go(url + '#4&stop=out&step=8'); is.match(await b.text('#facts'), /for 132,480 turns of the loop/); await b.press('#nav a:nth-child(9)'); await b.shows(C.PUBLISHED); await b.press('#nav a:nth-child(4)'); is.deepEqual(await b.numbers(), [4]);
+  await b.name('Start over', 'over'); await b.press('#over'); await b.press('#nav a:nth-child(5)'); const lines = () => b.ev("[...document.querySelectorAll('.sideby .l')].filter((e) => e.textContent === 'f32x4.min').length"); is.equal(await lines(), 1);
+  await b.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'z', code: 'KeyZ', windowsVirtualKeyCode: 90, modifiers: 2 }); await b.frames(); is.equal(await lines(), 0, 'undo from the keyboard makes the chapter again');
+  await b.go(url + '#4&stop=out&light=2.2,2.2,2.2'); await timed(b); await b.name('Start over', 'again'); await b.press('#again'); await timed(b); is.match(await b.ev("document.querySelector('.fold .code').textContent"), /f32x4 1\.6 1\.6 1\.6 1\.0/, 'a folded line follows the numbers');
+  await b.go(url + '#5&stop=out'); await timed(b); await drop(b, "x.fillStyle = '#336699'; x.fillRect(0, 0, 640, 480)");
+  is.deepEqual(await b.ev("[...document.querySelector('#view').getContext('2d').getImageData(480, 360, 1, 1).data]"), [0x33, 0x66, 0x99, 255].map((v, c) => C.says(C.PUBLISHED, v, c))); await timed(b);
+  await b.name('Back to the lake', 'lake'); await b.press('#lake'); await b.shows(C.PUBLISHED); is.equal(await b.ev("document.querySelector('#lake').hidden"), true);
+}));
+test('in a browser: in a low window, scrolling brings every button beside the lesson into view', { skip: none }, () => page({ size: [1280, 640] }, async (b) => {
+  for (let ch = 1; ch <= 9; ch++) {
+    await b.go(`${url}#${ch}&stop=out`); await b.ev('scrollTo(0, 400)'); await b.frames();
+    const [top, bottom, high] = await b.ev("(() => { const q = [...document.querySelectorAll('#stage button')].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect()); return [Math.min(...q.map((r) => r.top)), Math.max(...q.map((r) => r.bottom)), innerHeight]; })()");
+    is.ok(top > 0 && bottom < high, `chapter ${ch}: buttons from ${top} to ${bottom} in a window of ${high}`);
+  }
 }));
 test('in a browser: taking the early stop out gives the published program', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
   await b.go(url + '#3'); await b.shows(C.DRAFT); await b.name('stop at 255', 'culprit');
   await b.point('#culprit .code'); is.match(await b.text('#cap'), /^Bright: the 405,168 of 576,000 pixels/);
-  await b.press('#culprit button'); is.match(await b.text('#facts .small'), /^This is the published program, byte for byte/); await b.shows(C.PUBLISHED);
-  is.equal(await b.ev('document.activeElement.textContent'), 'Put it back'); await b.key('Enter'); await b.shows(C.DRAFT); await b.key('Enter'); await b.shows(C.PUBLISHED);      // the keyboard stays where the hand was
+  await b.press('#culprit button'); is.match(await b.text('#facts .small'), /^This is our finished program, byte for byte/); await b.shows(C.PUBLISHED);
+  is.equal(await b.ev('document.activeElement.textContent'), 'Restore it'); await b.key('Enter'); await b.shows(C.DRAFT); await b.key('Enter'); await b.shows(C.PUBLISHED);      // the keyboard stays where the hand was
 }));
 test('in a browser: the Arm lines step to the end, the loop pauses where it is told, and a painted table can be undone', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
-  await b.go(url + '#6&stop=out'); await b.name('Next line', 'next');
-  const steps = [...C.arm(C.armSteps(DATA, C.PUBLISHED), [1, 2, 3, 4], 1)];
-  for (const s of steps) { await b.press('#next'); is.equal(await b.ev("document.querySelector('.l.on').dataset.line"), s.line); }
-  await b.go(url + '#5&stop=out&step=8'); await b.ev("document.querySelector('input[type=range]').value = 500; document.querySelector('input[type=range]').dispatchEvent(new Event('input'))"); await b.frames();
+  await b.go(url + '#9&stop=out'); await b.name('Next line', 'next');
+  const steps = [...C.arm(C.armSteps(DATA, C.PUBLISHED), [1, 2, 3, 4], 1)]; is.equal(await b.ev("document.querySelector('.l.on').textContent"), steps[2].line, 'it starts with the light and the tint in their boxes');
+  for (const s of steps.slice(3)) { await b.press('#next'); is.equal(await b.ev("document.querySelector('.l.on').textContent"), s.line); }
+  await b.go(url + '#4&stop=out&step=8'); await b.ev("document.querySelector('input[type=range]').value = 500; document.querySelector('input[type=range]').dispatchEvent(new Event('input'))"); await b.frames();
   const at = await b.ev("(() => { const c = document.querySelector('#view').getContext('2d'); return [[0, 0], [1, 0], [2, 0], [0, 400]].map(([x, y]) => [...c.getImageData(x, y, 1, 1).data]); })()"), day = scene(960, 600), px = (x, y) => [...day.subarray(4 * (960 * y + x), 4 * (960 * y + x) + 4)];
   is.deepEqual(at, [px(0, 0).map((v, c) => C.says(C.PUBLISHED, v, c)), px(1, 0), px(2, 0).map((v, c) => C.says(C.PUBLISHED, v, c)), px(0, 400)]);
-  await b.go(url + '#8'); await b.press('.paint button:nth-child(1)'); is.equal(await b.ev("document.querySelector('[data-k=painted]').getAttribute('aria-pressed')"), 'true');
-  await b.name('Undo', 'undo'); await b.press('#undo'); is.equal(await b.ev("document.querySelector('[data-k=soften]').getAttribute('aria-pressed')"), 'true');
+  await b.go(url + '#7'); await b.press('.paint button:nth-child(1)'); is.equal(await b.ev("document.querySelector('[data-k=painted]').getAttribute('aria-pressed')"), 'true');
+  await b.name('Undo', 'undo'); await b.press('#undo'); is.equal(await b.ev("document.querySelector('[data-k=blur]').getAttribute('aria-pressed')"), 'true');
+}));
+// The browser in the other tests imitates a graphics chip. DUSK_GPU=gl-egl (or vulkan, metal, d3d11: what Chromium's --use-angle takes) gives this one the real one.
+test('in a browser: a real graphics chip draws the processor’s picture, and both are timed', { skip: none || (process.env.DUSK_GPU ? false : 'set DUSK_GPU to try the graphics chip of this machine') }, (t) => page({ size: [1360, 900], gpu: process.env.DUSK_GPU }, async (b) => {
+  await b.go(url + '#6&stop=out'); is.match(await b.text('#cap'), /^Drawn by your graphics chip/); t.diagnostic(await b.text('#cap'));
+  for (let i = 0; i < 120 && /timing it/.test(await b.text('.bars')); i++) await new Promise((r) => setTimeout(r, 250));
+  is.match(await b.text('#lesson'), /The picture is the same as the processor’s, all 2,304,000 bytes/); is.doesNotMatch(await b.text('.bars'), /timing it/);
+  for (const row of await b.ev("[...document.querySelectorAll('.tbar')].map((e) => e.innerText.replace(/\\s+/g, ' '))")) t.diagnostic(row);
 }));
 // What each chapter asks for, done with one hand only. By keys, every place is reached with Tab, so a control that Tab can't reach fails here.
 for (const hand of ['a mouse', 'a finger', 'the keyboard']) test('in a browser: what every chapter asks for, with ' + hand, { skip: none }, () => page(hand === 'a finger' ? { size: [390, 844, 2], touch: true } : { size: [1360, 900] }, async (b) => {
@@ -135,11 +213,11 @@ for (const hand of ['a mouse', 'a finger', 'the keyboard']) test('in a browser: 
   is.match(await changes('2: a line in words', tip, keys ? arrows('.prog', 'ArrowDown') : () => point('.step:nth-of-type(3) .l')), /^[A-Z].*[a-z]/); if (keys) is.equal(await b.ev("document.querySelector('.l.read').closest('.step') !== null"), true, '2: not a folded line');
   await go(3); await b.name('stop at 255', 'culprit'); await b.ev("document.querySelector('#culprit button').className += ' out'"); await changes('3: which pixels a step changes', read("document.querySelector('#mask').hidden"), keys ? () => tab('.out') : () => point('#culprit .code'));
   await changes('3: a step taken out', words('#facts .small'), () => press('.out')); is.equal(await b.ev("document.querySelector('#mask').hidden"), true); await b.shows(C.PUBLISHED);
-  await go(4, '&stop=out'); await changes('4: a line in words', tip, keys ? arrows('.sideby', 'ArrowDown') : () => point('.sideby .l'));
-  await go(5, '&stop=out'); await changes('5: how far the loop has got', words('#lesson [role=status]'), keys ? arrows('input[type=range]', 'ArrowRight', 'ArrowRight') : () => b.drag('#pic', 0, 40)); await changes('5: how far it steps', b.numbers, keys ? arrows('.grip', 'ArrowRight') : () => b.drag('.grip', 60));
-  await go(6, '&stop=out'); await b.name('Next line', 'next'); await changes('6: the next line', words('.now'), () => press('#next'));
-  await go(7, '&stop=out'); await changes('7: a number on the graphics chip', b.numbers, keys ? arrows('.grip', 'ArrowLeft') : () => b.drag('.grip', -30)); await changes('7: the two orders', words('.order ~ p, #lesson p.small'), keys ? arrows('.order + input', 'ArrowRight') : () => b.drag('.order + input', 40));
-  await go(8); await changes('8: a cell painted', words('.paint'), keys ? async () => { await tab('.paint button'); await b.key('ArrowUp', 'ArrowRight', 'Enter'); } : () => press('.paint button:nth-child(1)')); await changes('8: another dot', read("document.querySelector('#newdots').getAttribute('aria-valuetext')"), keys ? arrows('#newdots', 'ArrowLeft', 'ArrowDown') : () => point('#newdots')); await press('[data-k=mirror]'); is.equal(await b.ev("document.querySelector('[data-k=mirror]').getAttribute('aria-pressed')"), 'true');
-  await go(9, '&stop=out'); await changes('9: the lines of a part of the story', read("document.querySelectorAll('ilk-mc .hit').length"), keys ? () => tab('.story li:nth-child(2) button') : () => press('.story li:nth-child(2) button')); await changes('9: a line in words', words('.ilk-tip'), keys ? arrows('ilk-mc', 'ArrowDown') : () => point('ilk-mc .ln'));
-  await b.name('Copy for a web page', 'copy'); await changes('9: a copy to take', words('#copy'), () => press('#copy'));
+  await go(4, '&stop=out'); await changes('4: how far the loop has got', words('#lesson [role=status]'), keys ? arrows('input[type=range]', 'ArrowRight', 'ArrowRight') : () => b.drag('#pic', 0, 40)); await changes('4: how far it steps', b.numbers, keys ? arrows('.grip', 'ArrowRight') : () => b.drag('.grip', 60));
+  await go(5, '&stop=out'); await changes('5: the two orders', words('.order'), keys ? arrows('.order + input', 'ArrowRight') : () => b.drag('.order + input', 60)); await press('.more summary'); await changes('5: a line in words', tip, keys ? arrows('.sideby', 'ArrowDown') : () => point('.sideby .l'));
+  await go(6, '&stop=out'); await changes('6: a number on the graphics chip', b.numbers, keys ? arrows('.grip', 'ArrowLeft') : () => b.drag('.grip', -30)); await changes('6: the two orders', words('#lesson p.small'), keys ? arrows('.order + input', 'ArrowRight') : () => b.drag('.order + input', 40)); await changes('6: the chip’s own lines', words('.more .code'), () => press('.more summary'));
+  await go(7); await changes('7: a square painted', words('.paint'), keys ? async () => { await tab('.paint button'); await b.key('ArrowUp', 'ArrowRight', 'Enter'); } : () => press('.paint button:nth-child(1)')); await changes('7: another pixel', read("document.querySelector('#newdots').getAttribute('aria-valuetext')"), keys ? arrows('#newdots', 'ArrowLeft', 'ArrowDown') : () => point('#newdots')); await press('[data-k=mirror]'); is.equal(await b.ev("document.querySelector('[data-k=mirror]').getAttribute('aria-pressed')"), 'true');
+  await go(8, '&stop=out'); await b.name('Copy for a web page', 'copy'); await changes('8: a copy to take', words('#copy'), () => press('#copy'));
+  await press('#whole summary'); await changes('8: the lines of a part of the story', read("document.querySelectorAll('ilk-mc .hit').length"), keys ? () => tab('.story li:nth-child(2) button') : () => press('.story li:nth-child(2) button')); await changes('8: a line in words', words('.ilk-tip'), keys ? arrows('ilk-mc', 'ArrowDown') : () => point('ilk-mc .ln'));
+  await go(9, '&stop=out'); await b.name('Next line', 'next'); await changes('9: the next line', words('.now'), () => press('#next'));
 }));

@@ -21,14 +21,14 @@
         local.get 0
         local.get 0
         v128.load32_zero
-        <ilk-note>give each colour room</ilk-note>
+        <ilk-note>make room above 255</ilk-note>
         i16x8.extend_low_i8x16_u
         i32x4.extend_low_i16x8_u
         f32x4.convert_i32x4_u
-        <ilk-note>× light</ilk-note>
+        <ilk-note>multiply by the light</ilk-note>
         v128.const f32x4 1.6 1.6 1.6 1.0
         f32x4.mul
-        <ilk-note>× tint</ilk-note>
+        <ilk-note>multiply by the tint</ilk-note>
         v128.const f32x4 0.8 0.49 0.45 1.0
         f32x4.mul
         <ilk-note>round</ilk-note>

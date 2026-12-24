@@ -6,8 +6,9 @@
 //   await b.press('.btn'); await b.drag('.grip', 60, 0); await b.key('Enter', 'a'); await b.type('0.3');
 //   await b.ev('document.title'); await b.shot('/tmp/x.png'); b.errors; await b.close();
 //
-// It has no network: its proxy is a dead port, so a page that needs the internet shows it. A place is a CSS selector (its middle) or
-// [x, y]. `errors` holds every exception and console.error. find() gives the browser's path, or null, which is a test's reason to skip.
+// It has no network: its proxy is a dead port, so a page that needs the internet shows it. A place is a CSS selector or [x, y]; for a
+// selector it is the element's middle, scrolled into view when it is outside the window or something covers it. `errors` holds every
+// exception and console.error. find() gives the browser's path, or null, which is a test's reason to skip.
 'use strict';
 const { spawn, spawnSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -33,7 +34,7 @@ async function open({ size = [1280, 800], touch = false, gpu = 'swiftshader' } =
   const send = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
   const ev = async (expression) => { const { result, exceptionDetails: bad } = (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true, userGesture: true })).result; if (bad) throw new Error(`${expression.slice(0, 80)}: ${(bad.exception || {}).description || bad.text}`); return result.value; };
   const frames = () => ev('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))');
-  const spot = async (p) => { if (Array.isArray(p)) return p; const at = await ev(`(() => { const e = document.querySelector(${JSON.stringify(p)}); if (!e) return null; const seen = () => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }; let [x, y] = seen(); if (y < 0 || y > innerHeight || x < 0 || x > innerWidth) { e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); [x, y] = seen(); } return [x, y]; })()`); if (!at) throw new Error('nothing on the page matches ' + p); return at; };
+  const spot = async (p) => { if (Array.isArray(p)) return p; const at = await ev(`(() => { const e = document.querySelector(${JSON.stringify(p)}); if (!e) return null; const seen = () => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }; let [x, y] = seen(); if (!e.contains(document.elementFromPoint(x, y))) { e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); [x, y] = seen(); } return [x, y]; })()`); if (!at) throw new Error('nothing on the page matches ' + p); return at; };
   const mouse = (type, [x, y], buttons = 0) => send('Input.dispatchMouseEvent', { type, x, y, buttons, ...(type === 'mouseMoved' ? (buttons ? { button: 'left' } : {}) : { button: 'left', clickCount: 1 }) });    // a held move names its button, as a real one does; without it Chromium lets the captured pointer go
   const finger = (type, at) => send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: at[0], y: at[1] }] : [] });
   const [down, move, up] = touch ? [(q) => finger('touchStart', q), (q) => finger('touchMove', q), () => finger('touchEnd')] : [async (q) => { await mouse('mouseMoved', q); await mouse('mousePressed', q, 1); }, (q) => mouse('mouseMoved', q, 1), (q) => mouse('mouseReleased', q)];

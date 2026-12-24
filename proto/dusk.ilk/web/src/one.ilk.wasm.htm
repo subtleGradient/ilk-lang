@@ -19,12 +19,12 @@
         local.get 0
         local.get 0
         i32.load8_u
-        <ilk-note>red: give it room</ilk-note>
+        <ilk-note>red: make room above 255</ilk-note>
         f32.convert_i32_u
-        <ilk-note>red × light</ilk-note>
+        <ilk-note>red: multiply by the light</ilk-note>
         f32.const 1.6
         f32.mul
-        <ilk-note>red × tint</ilk-note>
+        <ilk-note>red: multiply by the tint</ilk-note>
         f32.const 0.8
         f32.mul
         <ilk-note>red: round</ilk-note>
@@ -39,12 +39,12 @@
         local.get 0
         local.get 0
         i32.load8_u offset=1
-        <ilk-note>green: give it room</ilk-note>
+        <ilk-note>green: make room above 255</ilk-note>
         f32.convert_i32_u
-        <ilk-note>green × light</ilk-note>
+        <ilk-note>green: multiply by the light</ilk-note>
         f32.const 1.6
         f32.mul
-        <ilk-note>green × tint</ilk-note>
+        <ilk-note>green: multiply by the tint</ilk-note>
         f32.const 0.49
         f32.mul
         <ilk-note>green: round</ilk-note>
@@ -59,12 +59,12 @@
         local.get 0
         local.get 0
         i32.load8_u offset=2
-        <ilk-note>blue: give it room</ilk-note>
+        <ilk-note>blue: make room above 255</ilk-note>
         f32.convert_i32_u
-        <ilk-note>blue × light</ilk-note>
+        <ilk-note>blue: multiply by the light</ilk-note>
         f32.const 1.6
         f32.mul
-        <ilk-note>blue × tint</ilk-note>
+        <ilk-note>blue: multiply by the tint</ilk-note>
         f32.const 0.45
         f32.mul
         <ilk-note>blue: round</ilk-note>

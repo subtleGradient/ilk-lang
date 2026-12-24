@@ -31,7 +31,7 @@ ilk/third_party/          build-time dependencies the tool owns (Vulkan headers 
 proto/                    the worked example, Mayaz, and everything ilk reads or writes for it
   mayaz.ilk/              the package: spec.ilk, impl/<tier>/, demo/, web/, bin/ (published binaries)
   ref/spec.py             the package's executable spec (the laws call it); golden/ holds its golden data
-  dusk.ilk/               one small program for four kinds of chip, and a page that teaches with it
+  dusk.ilk/               a photo turned to dusk in machine code, and a page that teaches with it
   ledger.json             checker evidence (written by `check`, read by `build`)
   build/                  scratch output (ignored by Git)
   mayaz_ctypes.py, ...    the package's Python boundary; adapters/, systemone/, bench/ consume it

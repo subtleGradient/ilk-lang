@@ -48,7 +48,7 @@ def data() -> dict:
         "published": list((PKG / "bin/wasm32/dusk.wasm").read_bytes()),
         "frag": (WEB / "src/dusk.frag").read_text(encoding="utf-8"), "comp": (WEB / "src/dusk.comp").read_text(encoding="utf-8"),
         "form": (PKG / "impl/ane/look.form.txt").read_text(encoding="utf-8"),
-        "gpu": result("gpu-m1.json"), "npu": result("npu-m1.json"), "cells": cells(),
+        "gpu": result("gpu-m1.json"), "npu": result("npu-m1.json"), "page": result("page-m1.json"), "cells": cells(),
     }
 
 

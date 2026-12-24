@@ -23,6 +23,9 @@ function steps(body) {
   return out;
 }
 
+/** The two steps that make the look, as the listings' notes name them. */
+const LIGHT = 'multiply by the light', TINT = 'multiply by the tint';
+
 /** A number as the listing writes it: the shortest text that is the same 32-bit float. */
 const num = (x) => { const s = String(+Math.fround(x).toPrecision(7)); return /[.e]/.test(s) ? s : s + '.0'; };
 
@@ -32,11 +35,11 @@ function wasmSteps(data, p) {
   const out = [];
   for (const s of steps(data.wasm)) {
     if (p.off.includes(s.name)) continue;
-    const k = { '× light': p.light, '× tint': p.tint }[s.name];
+    const k = { [LIGHT]: p.light, [TINT]: p.tint }[s.name];
     out.push({ ...s, lines: s.lines.map((l) => (k ? l.replace(/f32x4 .*$/, `f32x4 ${k.map(num).join(' ')} 1.0`) : s.name === 'next pixel' ? l.replace(/i32\.const 4$/, 'i32.const ' + p.step) : l)) });
-    if (p.stop && (s.name === '× light' || (p.off.includes('× light') && s.name === 'give each colour room'))) out.push(STOP);
+    if (p.stop && (s.name === LIGHT || (p.off.includes(LIGHT) && s.name === 'make room above 255'))) out.push(STOP);
   }
-  if (p.stop && !out.includes(STOP)) out.splice(out.findIndex((s) => s.name === 'give each colour room') + 1, 0, STOP);
+  if (p.stop && !out.includes(STOP)) out.splice(out.findIndex((s) => s.name === 'make room above 255') + 1, 0, STOP);
   return out;
 }
 
@@ -44,9 +47,9 @@ function wasmSteps(data, p) {
 function oneSteps(data, p) {
   const out = [];
   for (const s of steps(data.one)) {
-    const [, colour, name] = /^(red|green|blue)(?::)? (.*)$/.exec(s.name) || [], c = ['red', 'green', 'blue'].indexOf(colour), k = { '× light': p.light, '× tint': p.tint }[name];
+    const [, colour, name] = /^(red|green|blue)(?::)? (.*)$/.exec(s.name) || [], c = ['red', 'green', 'blue'].indexOf(colour), k = { [LIGHT]: p.light, [TINT]: p.tint }[name];
     if (!p.off.includes(name)) out.push({ ...s, lines: s.lines.map((l) => (k ? l.replace(/f32\.const .*$/, 'f32.const ' + num(k[c])) : s.name === 'next pixel' ? l.replace(/i32\.const 4$/, 'i32.const ' + p.step) : l)) });
-    if (p.stop && name === '× light') out.push({ name: colour + ': ' + STOP.name, lines: ['        f32.const 255.0', '        f32.min'] });
+    if (p.stop && name === LIGHT) out.push({ name: colour + ': ' + STOP.name, lines: ['        f32.const 255.0', '        f32.min'] });
   }
   return out;
 }
@@ -62,9 +65,9 @@ function assemble(lines) {
 function says(p, byte, c) {
   const r = Math.fround, on = (s) => !p.off.includes(s);
   let v = byte;
-  if (on('× light')) v = r(v * r(c < 3 ? p.light[c] : 1));
+  if (on(LIGHT)) v = r(v * r(c < 3 ? p.light[c] : 1));
   if (p.stop) v = Math.min(v, 255);
-  if (on('× tint')) v = r(v * r(c < 3 ? p.tint[c] : 1));
+  if (on(TINT)) v = r(v * r(c < 3 ? p.tint[c] : 1));
   const f = Math.floor(v), d = v - f;
   return Math.min(d > 0.5 || (d === 0.5 && f % 2) ? f + 1 : f, 255);
 }
@@ -125,7 +128,7 @@ function walk(machine, all, pixel) {
 function armSteps(data, p) {
   const kept = (name, k) => (p.off.includes(name) ? [1, 1, 1] : k);
   return steps(data.a64).map((s) => {
-    const k = { light: kept('× light', p.light), tint: kept('× tint', p.tint) }[s.name];
+    const k = { light: kept(LIGHT, p.light), tint: kept(TINT, p.tint) }[s.name];
     let i = 0;
     return k ? { ...s, lines: s.lines.map((l) => (/^\.float/.test(l) ? `.float ${[...k, 1].map((x) => String(+Math.fround(x).toPrecision(7)))[i++]}` : l)) } : s;
   });
@@ -164,13 +167,42 @@ function* arm(all, pixel, count) {
   }
 }
 
+/** What each Arm line is for, in this program. (ilk/mc/say.toml has the words for any program: `v0 = v0 × v1, four at once`.) */
+const JOB = {
+  'cbz x1, L2': 'no pixels? then go to L2, the end',
+  'adr x2, L3': 'x2 points to the stored numbers, at L3',
+  'ld1 {v1.4s-v2.4s}, [x2]': 'fetch them: the light into v1, the tint into v2',
+  'ldr s0, [x0]': 'pick up the four bytes of one pixel',
+  'uxtl v0.8h, v0.8b': 'make room: two bytes for each number',
+  'uxtl v0.4s, v0.4h': 'more room: four bytes for each',
+  'ucvtf v0.4s, v0.4s': 'allow a decimal point',
+  'fmul v0.4s, v0.4s, v1.4s': 'multiply the pixel by the light',
+  'fmul v0.4s, v0.4s, v2.4s': 'multiply the pixel by the tint',
+  'frintn v0.4s, v0.4s': 'round',
+  'fcvtzs v0.4s, v0.4s': 'write them as whole numbers again',
+  'sqxtun v0.4h, v0.4s': 'pack: two bytes for each number',
+  'uqxtn v0.8b, v0.8h': 'pack again: one byte each, and stop at 255',
+  'str s0, [x0], #4': 'put the pixel back, and move on to the next',
+  'subs x1, x1, #1': 'one pixel less to do',
+  'b.ne L1': 'pixels left? back to L1',
+  ret: 'done: back to whoever started the program',
+};
+
 // ---------------------------------------------------------------------------------------------------- the graphics chip
 const vec = (k) => `vec4(${k.map(num).join(', ')}, 1.0)`;
-/** The page's GPU program with these numbers. */
+/** The page's GPU program with these numbers. It rounds by itself, twice: a chip may be off by a hair when it reads a colour, and may round its
+ *  own way when it writes one. (A GTX 1080 turns over at 0.544, not at a half: without these two, 14 of the 1,024 answers came out one too low.) */
 function frag(data, p) {
-  const line = { '× light': `  px *= ${vec(p.light)};`, '× tint': `  px *= ${vec(p.tint)};` };
+  const line = { [LIGHT]: `  px *= ${vec(p.light)};`, [TINT]: `  px *= ${vec(p.tint)};` };
   let n = 0;
-  return data.frag.replace(/^ {2}px \*= .*$/gm, () => [p.off.includes('× light') ? '' : line['× light'] + (p.stop ? '\n  px = min(px, 1.0);' : ''), p.off.includes('× tint') ? '' : line['× tint']][n++]);
+  return data.frag.replace(/^ {2}px \*= .*$/gm, () => [p.off.includes(LIGHT) ? '' : line[LIGHT] + (p.stop ? '\n  px = min(px, 255.0);' : ''), p.off.includes(TINT) ? '' : line[TINT]][n++]);
+}
+
+/** The chip's own name in what a browser calls it: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)' -> 'Apple M1'. Under Linux an
+ *  Apple chip goes by its part number, and G13 is the graphics half of an M1, G14 of an M2. */
+function chipName(s) {
+  const [, name, unsure] = /^(.*?)(, or similar)?$/.exec(s), all = /^ANGLE \((.*)\)(?: on .*)?$/.exec(name), parts = (all ? all[1] : name).split(/, (?![^(]*\))/);
+  return (all && parts[1] || parts[0]).replace(/^ANGLE Metal Renderer: /, '').replace(/^Vulkan [\d.]+ \((.*)\)$/, '$1').replace(/ \(0x[0-9A-Fa-f]+\)| Direct3D.*$|\/PCIe.*$|\((R|TM)\)/g, '').replace(/^(\w+) \1 /, '$1 ').replace(/^AGX G(\d\d).*/, (_, g) => 'Apple M' + (g - 12)).replace(/^(Apple M\d[^(]*) \(.*/, '$1').replace(/ {2,}/g, ' ').trim() + (unsure || '');
 }
 
 // ---------------------------------------------------------------------------------------------------- the neural chip
@@ -187,16 +219,18 @@ function half(x) {
 }
 const unhalf = (h) => { const e = h >> 10 & 31, m = h & 1023, v = e ? (1 + m / 1024) * 2 ** (e - 15) : m * 2 ** -24; return h >> 15 ? -v : v; };
 
-/** The four recorded looks: how much of dot j goes into dot i. */
+/** A pattern around a dot is a grid of 7 × 7 cells: the dot itself is the middle cell, and a cell says how much it takes from the old dot there. */
+const REACH = 3, SIDE = 2 * REACH + 1, painted = (cells) => (dx, dy) => (Math.abs(dx) <= REACH && Math.abs(dy) <= REACH ? cells[(dy + REACH) * SIDE + dx + REACH] : 0);
+const cells = (f) => Array.from({ length: SIDE * SIDE }, (_, i) => +f(i % SIDE - REACH, Math.floor(i / SIDE) - REACH).toFixed(2));
+/** The four recorded looks. What the page's grid shows is all there is to them, to the last decimal. */
 const LOOKS = {
-  keep: (dx, dy) => (dx === 0 && dy === 0 ? 1 : 0),
-  mirror: null,                                                  // not a pattern around a dot: each listens to the one across
-  soften: (dx, dy) => { const v = Math.exp(-(dx * dx + dy * dy) / 2.6); return v > 1e-3 ? v : 0; },
-  smear: (dx, dy) => { const v = dy === 0 ? 0.82 ** Math.abs(dx) : 0; return v > 1e-3 ? v : 0; },
+  keep: painted(cells((dx, dy) => (dx === 0 && dy === 0 ? 1 : 0))),
+  mirror: null,                                                  // not a pattern around a dot: each takes from the one across
+  blur: painted(cells((dx, dy) => Math.exp(-(dx * dx + dy * dy) / 2.6))),
+  smear: painted(cells((dx, dy) => (dy === 0 ? 0.82 ** Math.abs(dx) : 0))),
 };
-/** A pattern painted in a grid of 7 × 5 cells: the dot itself is the middle cell, and a cell says how much it takes from the old dot there. */
-const GRID = [7, 5], painted = (cells) => (dx, dy) => (Math.abs(dx) <= 3 && Math.abs(dy) <= 2 ? cells[(dy + 2) * 7 + dx + 3] : 0);
-/** A pattern around a dot -> the table, one row of 512 numbers a dot. Each row adds up to 1, so the picture stays as bright (16-bit numbers). */
+/** A pattern around a dot -> the table, one row of 512 numbers a dot (16-bit numbers). Each row is scaled to add up to 1, so the picture stays as bright; one that
+ *  takes away more than it adds is scaled to -1, so that a number below 0 always takes light away. */
 function table(look) {
   const w = new Float64Array(DOTS * DOTS), W = 2 * ACROSS - 1, near = new Float64Array(W * (2 * DOWN - 1));     // near: the pattern, asked once for each distance
   if (look) for (let dy = 1 - DOWN; dy < DOWN; dy++) for (let dx = 1 - ACROSS; dx < ACROSS; dx++) near[(dy + DOWN - 1) * W + dx + ACROSS - 1] = look(dx, dy);
@@ -205,7 +239,7 @@ function table(look) {
     if (look === null) { w[i * DOTS + Y * ACROSS + ACROSS - 1 - X] = 1; continue; }
     let sum = 0;
     for (let y = 0, j = 0; y < DOWN; y++) for (let x = 0, at = (y - Y + DOWN - 1) * W - X + ACROSS - 1; x < ACROSS; x++, j++) sum += w[i * DOTS + j] = near[at + x];
-    const by = Math.abs(sum) < 0.25 ? 1 : sum;                     // a pattern that cancels out finds edges; it has no brightness to keep
+    const by = Math.abs(sum) < 0.25 ? 1 : Math.abs(sum);           // a pattern that cancels out finds edges; it has no brightness to keep
     for (let j = 0; j < DOTS; j++) if (w[i * DOTS + j]) w[i * DOTS + j] = unhalf(half(w[i * DOTS + j] / by));
   }
   return w;
@@ -255,5 +289,5 @@ function dusk(image) {
 /** A listing with these steps, as a file ilk reads: `ilk fmt` completes its header. */
 const listing = (all) => '<ilk-mc>\n' + all.flatMap((s) => [...(s.name ? [`<ilk-note>${s.name}</ilk-note>`] : []), ...s.lines]).join('\n') + '\n</ilk-mc>\n';
 
-const Core = { MC, PUBLISHED, DRAFT, STOP, BASE, DOTS, ACROSS, DOWN, LOOKS, GRID, painted, plumbing, Machine, steps, num, wasmSteps, oneSteps, assemble, says, probes, walk, armSteps, arm, frag, half, unhalf, table, through, anec, dots, snippet, listing };
+const Core = { MC, PUBLISHED, DRAFT, STOP, LIGHT, TINT, BASE, DOTS, ACROSS, DOWN, LOOKS, REACH, SIDE, painted, cells, JOB, plumbing, Machine, steps, num, wasmSteps, oneSteps, assemble, says, probes, walk, armSteps, arm, frag, chipName, half, unhalf, table, through, anec, dots, snippet, listing };
 if (typeof module !== 'undefined') module.exports = Core;
