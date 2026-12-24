@@ -3,7 +3,7 @@
 **[Open the page](web/index.html).** It is one file: double-click it. It asks the network for nothing.
 
 A photo of a day is turned to dusk. Every colour goes up by the light (× 1.6), then down by the tint (× 0.8 red, × 0.49 green, × 0.45 blue),
-is rounded, and stops at 255. That is the whole program: 164 bytes of WebAssembly, or 25 lines for an Arm chip. It is small enough to hold in your head and does
+is rounded, and stops at 255. That is the whole program: 164 bytes of WebAssembly, or 17 lines and 8 numbers for an Arm chip. It is small enough to hold in your head and does
 something you can judge by looking, so a designer can learn what machine code is by changing it. The page edits the package's real
 [listings](impl/wasm/dusk.ilk.wasm.htm), assembles them again on every change, and runs the result on the photo. A second program, `look`, is
 there for the neural chip, whose programs are tables of numbers rather than lines.
@@ -13,13 +13,13 @@ there for the neural chip, whose programs are tables of numbers rather than line
 | chapter | what you do | the idea | what runs |
 |---|---|---|---|
 | 1 Change a number | drag a number in a line and watch the photo and the bytes follow | instruction, constant, machine code | the module, reassembled on every frame |
-| 2 Follow one pixel | move a ring over the photo; four numbers go through every step | trace, vector | the module, with a probe after each line |
-| 3 Find the step that flattened the clouds | point at a step to see which pixels it changes; take the guilty one out and count the shades that come back | clipping, and why order matters | the module with and without the step |
-| 4 Now the whole photo | drag down the photo; change how far the loop steps; see whether it keeps up with a screen | loop | the module, stopped where you hold it, and timed on your machine |
-| 5 Fast: four at once | let time pass on one pixel, done one number at a time and four at once | SIMD | both, compared byte for byte and timed on your machine |
+| 2 Follow one pixel | move a ring over the photo; four numbers go through every step | trace | the module, with a probe after each line |
+| 3 Find the step that flattened the clouds | two rings lie on a white and a grey part of a cloud: find the step after which their numbers are the same, and take it out | clipping, and why order matters: with layers, too, darken first and brighten last | the module with and without the step |
+| 4 Now the whole photo | run it pixel by pixel and ever faster, with the place it is at enlarged; change how far the loop steps; see whether it keeps up with a screen | loop | the module, stopped where you hold it, and timed on your machine |
+| 5 Fast: four at once | let time pass on one pixel, done one number at a time and four at once | vector, SIMD | both, compared byte for byte and timed on your machine |
 | 6 Faster: thousands at once | drag the same numbers, drawn by the graphics chip; let time pass on two chips side by side | shader, running in parallel | [dusk.frag](web/src/dusk.frag) on your graphics chip, compared with the processor's picture |
-| 7 A table instead of lines | paint what a new pixel takes from the old ones around it | weights, matrix multiplication | what an M1's neural chip answered, or the same law worked out in the page |
-| 8 Take it with you | save the picture; copy or save your version for each chip; read the whole listing with its story | which chip for which job | your version |
+| 7 A table instead of lines | paint what a new pixel takes from the old ones around it | training, weights, matrix multiplication | what an M1's neural chip answered, or the same law worked out in the page |
+| 8 Take it with you | save the picture; copy your version as a CSS filter; copy or save it for each chip; read the whole listing with its story | which chip for which job | your version |
 | Extra: the lines an Arm chip runs | step through the lines and watch the boxes | register | the page's own reading of the [Arm listing](impl/aarch64/dusk.ilk.a64.htm) |
 
 The page starts from a draft with one step too many, an early stop at 255. The reader finds it in chapter 3. Taking it out gives the
@@ -34,6 +34,7 @@ published program, byte for byte; the page calls that one the finished program.
 | [Vulkan](impl/vulkan/dusk.comp) | M1, GTX 1080 | `ilk check` | `sampled` |
 | [WebAssembly](impl/wasm/dusk.ilk.wasm.htm) | Node and Chromium (V8) | all 1,024 inputs, and 200 edited versions of it, in [web/test.js](web/test.js) | none: `ilk check` has no WebAssembly runner |
 | the page's shader, [dusk.frag](web/src/dusk.frag) | [M1](ref/results/gpu-m1.json), [GTX 1080](ref/results/gpu-gtx1080.json) | all 1,024 inputs, 0 of 262,144 bytes wrong on each | none: recorded by [ref/m1.py](ref/m1.py) |
+| the CSS filter, and the rule about layers | Chromium | every value of each colour, in [web/test.js](web/test.js): the filter is within 1 of the program for 12 versions of it; Color Dodge in #606060 with Multiply in #CC7D73 on top makes every bright value the same, and in the other order stays within 2 of the finished program | none; no design tool has been tried |
 | `look`, the neural chip's program | [M1](ref/results/npu-m1.json) | the four looks and 33 painted tables, 32 of them random; worst error 0.0013 of full brightness | none: recorded by [ref/m1.py](ref/m1.py); the [C99 cell](impl/c99/look.c) is `sampled` |
 
 A result byte depends on one input byte and which of the four it is, so there are 1,024 cases in all. `ilk check` draws pixels at random;
@@ -55,15 +56,23 @@ and says what it finds.
 The failing scene was a product designer hovering `lsl x11, x6, #2` in a listing and reading `UBFM_32M_bitfield … F=3 r=62 k=61 n=6 d=11`:
 no picture, no input, no result. Three rules came out of it.
 
-- **The result stays in view.** The photo stays on screen, on a desk and on a phone, and what is under the hand doesn't move when it changes.
+- **The result stays in view.** The photo stays on screen, on a desk and on a phone, and what is under the hand doesn't move when it changes. An
+  answer stands under the button that was pressed, and in short under the photo.
 - **Do first, name after.** The word for a thing comes at the end of its chapter, once there is something to call by it.
 - **No drawing pretends to be the machine.** What moves on the page was run, or the page says what it is instead: the Arm lines are read by
   the page, the neural chip's answers were recorded, and a browser without a graphics chip shows [the times of an M1](ref/results/page-m1.json)
   and says that they are an M1's.
 
 Everything beyond that is a prediction. No product designer has used the page yet. Language models playing one have, and what stopped them
-changed it: the Arm lines stood in the middle of the page, where the first of them would have quit, and are an extra now. The first thing to
-watch for in a person is whether they find the culprit in chapter 3 without help, and can say afterwards why taking it out worked.
+changed it:
+
+- The first would have quit at the Arm lines, in the middle of the page. They are an extra now.
+- The second would have quit at the table in chapter 7, where the board slid away under the hand and the stripes meant nothing. It had found the
+  culprit of chapter 3 by comparing two places on the cloud in its notes, while the page told it to look at which pixels a step changes, which didn't
+  help. The two rings are that comparison. It also asked why any of this beats a blend mode, and the page had no answer; the rule about layers and
+  the CSS filter are the answer.
+
+The first thing to watch for in a person is whether they find the culprit in chapter 3 without help, and can say afterwards why taking it out worked.
 
 ## Change it
 

@@ -3,8 +3,8 @@
  "host": "Linux 7.3.0-11-1-ARCH",
  "chip": "Apple M1",
  "rows": [
-  ["this photo", 0.9, 0.3],
-  ["Full HD", 2.9, 0.5],
-  ["4K", 10, 0.8]
+  ["this photo", 0.7, 0.08],
+  ["Full HD", 2.5, 0.1],
+  ["4K", 9.9, 0.5]
  ]
 }

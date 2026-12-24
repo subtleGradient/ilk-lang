@@ -599,8 +599,8 @@ ilk-mc[enhanced][data-story] .story{display:block;max-width:72ch;margin:.2em 0 1
 .story small{display:block;color:var(--mut);font-size:12px;margin-top:1em}
 @media (min-width:1080px){
  ilk-mc[enhanced][data-story]{display:grid;grid-template-columns:minmax(300px,34ch) minmax(0,1fr);gap:0 2.6em}ilk-mc[enhanced][data-story] .bar{grid-column:1/-1}
- ilk-mc[enhanced][data-story] .story{position:sticky;top:var(--top,.8em);align-self:start;max-height:calc(100vh - var(--top,.8em) - .8em);overflow:auto;box-sizing:border-box;padding:0 .5em}
- .story.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 4em),#0000);mask-image:linear-gradient(#000 calc(100% - 4em),#0000)}}      /* --top: a page with a header that stays sets it */
+ ilk-mc[enhanced][data-story] .story{position:sticky;top:var(--top,.8em);align-self:start;max-height:calc(100vh - var(--top,.8em) - 3.6em);overflow:auto;box-sizing:border-box;padding:0 .5em}
+ .story.more:after{content:'more below ↓';position:sticky;bottom:0;display:block;height:5.5em;margin:-5.5em -7px 0;padding:3.7em 7px 0;box-sizing:border-box;text-align:center;font-size:12px;line-height:1.5;color:var(--fg);background:linear-gradient(#0000,var(--bg) 60%);pointer-events:none}}      /* --top: a page with a header that stays sets it */
 ilk-mc[enhanced][data-story] .vc{display:flex;gap:.7em;margin:1em 0 .2em;max-width:78ch;color:var(--fg);cursor:pointer}
 ilk-mc[enhanced][data-story] .vc:first-child{margin-top:0}
 .vc b{margin-right:.7ch}
@@ -758,7 +758,7 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
       side.append(el('small', null, 'Written by ' + g.by + ' on ' + g.on + ' from the lines, then read against them a second time' + (g.corrected ? ' (' + g.corrected + ' corrected)' : '') +
         '. It is a model\u2019s reading and proves nothing. The lines are the program.'));
       this.lines.before(side);
-      const more = () => side.classList.toggle('more', side.scrollHeight - side.scrollTop - side.clientHeight > 4);      // many systems hide scrollbars: the end fades while there is more below
+      const more = () => side.classList.toggle('more', side.scrollHeight - side.scrollTop - side.clientHeight > 4);      // many systems hide scrollbars, and a fade alone looks like a page that was cut off: while there is more below, it says so
       side.onscroll = ground.ontoggle = more; new ResizeObserver(more).observe(side);
       let was = 0;
       for (const c of g.comments) {                               // a comment goes above the notes and labels of its first line

@@ -471,6 +471,7 @@ three repairs below. (Method: the design-goodly skill, with design-execution as 
   when a row further down leaves less of the line unread.
 - **The viewer's own labels are plain too**: "arithmetic", "vector (decimal)", "bytes" and "watch out", where it used to say "alu", "simd fp",
   "offset + hex" and "bites".
+- **A story longer than the window says "more below".** Its end used to fade, and a reader took that for a page that was cut off.
 - **A module that no engine takes is refused** (section 15.2 has the gate). dusk's first module passed every table here and did not
   load: a packing line needs two inputs and had one. Two language models read it and noticed nothing. Now the gate, `ilk fmt`,
   `ilk gloss` and the viewer all hand the module to a real engine and put its complaint on the listing's line.

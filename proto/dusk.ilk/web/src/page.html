@@ -14,9 +14,10 @@
   <section id="stage" aria-label="The photo">
     <figure>
       <div id="pic">
-        <canvas id="view"></canvas><canvas id="gpu" hidden></canvas><canvas id="mask" hidden></canvas>
+        <canvas id="view"></canvas><canvas id="gpu" hidden></canvas>
         <div id="split" role="slider" tabindex="0" aria-label="Day on the left, dusk on the right" aria-valuemin="0" aria-valuemax="100"><span>day</span><span>dusk</span></div>
-        <div id="ring" role="slider" tabindex="0" aria-label="The chosen pixel. Arrow keys move it."></div>
+        <div id="ring" class="ring" role="slider" tabindex="0" aria-label="The chosen pixel. Arrow keys move it."></div>
+        <div id="ringb" class="ring" role="slider" tabindex="0" aria-label="The second pixel, B. Arrow keys move it." data-name="B" hidden></div>
       </div>
       <figcaption id="cap" role="status"></figcaption>
     </figure>

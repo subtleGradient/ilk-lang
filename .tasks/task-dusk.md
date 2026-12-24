@@ -23,11 +23,11 @@ Done when:
 
 ## Evidence (2026-12-24)
 
-1. [web/test.js](../proto/dusk.ilk/web/test.js) on tosh, 28 of 28, and the 29th, which wants a real graphics chip, on tosh's GTX 1080. Twelve of them drive a
-   browser: all nine chapters open at desk and phone size, and what each chapter asks for is done once with a mouse, once with a finger and once with the
-   keyboard alone, where every place is reached with Tab. (That last test found that a step's pixels, a dot's sources and a line's words could not be had
-   from the keyboard. Now they can.) While something is dragged or pressed, a frame of the page costs 1.3 to 10 ms in the middle on tosh, with no graphics
-   chip in use, and 33 ms once, when a number of the shader is first taken hold of.
+1. [web/test.js](../proto/dusk.ilk/web/test.js) on tosh, 34 of 34, and the 35th, which wants a real graphics chip, on tosh's GTX 1080. Nineteen of them drive a
+   browser: all nine chapters open at desk and phone size; what each chapter asks for is done once with a mouse, once with a finger and once with the
+   keyboard alone, where every place is reached with Tab; what was pressed is still under the hand afterwards; and every line of every chapter has words.
+   While something is dragged, a frame of the page costs 1.3 to 7 ms in the middle on tosh, with no graphics chip in use, and 36 ms once, when a
+   number of the shader is first taken hold of. A square painted in chapter 7 costs 15 to 18 ms, once each.
 2. The page is built from the cells' own listings by [web/build.py](../proto/dusk.ilk/web/build.py), whose `--check` is one of the tests. After each edit the page
    runs the new program on all 1,024 inputs and compares it with plain arithmetic. What was recorded or is imitated says so where it stands.
 3. Tested in Node and in the browser: 164 bytes, equal to `ilk words -o` of [the listing](../proto/dusk.ilk/impl/wasm/dusk.ilk.wasm.htm).
@@ -40,5 +40,6 @@ Done when:
 What the page says was read against the code by a second model, which found 49 things to correct (29 sentences false in some state of the page, 4 faults).
 All of them are dealt with, and web/test.js holds the ones that a test can hold.
 
-**A prediction, not evidence:** that someone learns from it. No product designer has used it ([task](task-dusk-first-reader.md)). Models playing one have
-read it twice; the first reading put the Arm lines last.
+**A prediction, not evidence:** that someone learns from it. No product designer has used it ([task](task-dusk-first-reader.md)). Models playing one have,
+and [what stopped them](../proto/dusk.ilk/README.md#why-it-looks-like-this) changed the page. The second of them also found what no test had looked for: every
+folded line explained itself as "undefined".

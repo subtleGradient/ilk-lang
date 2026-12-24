@@ -78,18 +78,20 @@ def gpu():
 
 
 def page():
-    """The page is opened as a reader would, with this machine's graphics chip; it does the timing, and this reads the bars."""
+    """The page is opened as a reader would, with this machine's graphics chip; it does the timing, and this reads the bars. Three times, and the
+    quickest of each: a time only ever comes out too long. Use a quiet machine: with five other jobs on this one, every bar grew two to four times."""
     look = """
       const { open } = require(process.argv[1] + '/tools/browser.js'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
       (async () => { const b = await open({ size: [1360, 900], gpu: 'gl-egl' }); await b.go('file://' + process.argv[1] + '/proto/dusk.ilk/web/index.html#6&stop=out');
         for (let i = 0; i < 160 && /timing it/.test(await b.ev("document.querySelector('.bars').innerText")); i++) await wait(250);
         console.log(JSON.stringify([await b.ev("document.querySelector('#cap').textContent"), await b.ev("[...document.querySelectorAll('.tbar')].map((e) => [e.firstChild.textContent, parseFloat(e.lastChild.lastChild.textContent)])"), b.errors])); await b.close(); })();"""
-    cap, bars, errors = json.loads(sh("node", "-e", look, PKG.parent.parent).stdout)
-    assert "your graphics chip: Apple M1" in cap and not errors, (cap, errors)
     at = {}
-    for name, ms in bars:
-        what, who = name.rsplit(", ", 1)
-        at.setdefault(what, {})[who] = ms
+    for _ in range(3):
+        cap, bars, errors = json.loads(sh("node", "-e", look, PKG.parent.parent).stdout)
+        assert "your graphics chip: Apple M1" in cap and not errors, (cap, errors)
+        for name, ms in bars:
+            what, who = name.rsplit(", ", 1)
+            at.setdefault(what, {})[who] = min(ms, at.get(what, {}).get(who, ms))
     record("page-m1.json", {"chip": "Apple M1", "rows": [[k, v["processor"], v["graphics chip"]] for k, v in at.items()]})
     print(at)
 

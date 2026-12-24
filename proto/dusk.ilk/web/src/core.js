@@ -115,13 +115,12 @@ function top(buffer, { line, at }) {
   const T = /^(v128\.load|i32x4\.extract|i8x16)/.test(line) ? Uint8Array : /^i16x8/.test(line) ? Int16Array : /^(f32x4|v128\.const)/.test(line) ? Float32Array : Int32Array;
   return [...new T(buffer, at, 4)];
 }
-/** Walk one pixel (four bytes) through the program: [{step, line, four}], and the four bytes that come out. */
-function walk(machine, all, pixel) {
+/** The program, ready to be walked through by one pixel (four bytes) after another: each gives [{step, line, four}], and the four bytes that come out. */
+function walker(machine, all) {
   const { lines, spots } = probes(all), run = machine.load(assemble(lines).bytes);
-  machine.bytes.set(pixel, 0);
-  run(0, 4);
-  return { trail: spots.map((s) => ({ ...s, four: top(machine.memory.buffer, s) })), out: [...machine.bytes.slice(0, 4)] };
+  return (pixel) => { machine.bytes.set(pixel, 0); run(0, 4); return { trail: spots.map((s) => ({ ...s, four: top(machine.memory.buffer, s) })), out: [...machine.bytes.slice(0, 4)] }; };
 }
+const walk = (machine, all, pixel) => walker(machine, all)(pixel);
 
 // ---------------------------------------------------------------------------------------------------- the Arm program
 /** The Arm listing with these numbers in its data lines. A step that was taken out multiplies by 1; the draft's extra stop is not in it. */
@@ -286,8 +285,21 @@ function dusk(image) {
   return image;
 }
 `;
+/** The program as a filter that CSS can put on a picture or a video. One matrix does light and tint in one go. With the early stop in, it takes two, because a filter
+ *  stops at 255 after each step, as a layer does. */
+function filter(p) {
+  const kept = (s, k) => (p.off.includes(s) ? [1, 1, 1] : k), light = kept(LIGHT, p.light), tint = kept(TINT, p.tint), steps = p.stop ? [light, tint] : [light.map((x, c) => x * tint[c])];
+  return `<!-- Once, anywhere in the page: -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="dusk" color-interpolation-filters="sRGB">
+${steps.map((k) => `    <feColorMatrix values="${k.map((x, c) => [0, 1, 2, 3, 4].map((i) => (i === c ? +x.toFixed(6) : 0)).join(' ')).join('  ')}  0 0 0 1 0"/>`).join('\n')}
+  </filter>
+</svg>
+<!-- Then, on any picture or video: style="filter: url(#dusk)" -->
+`;
+}
 /** A listing with these steps, as a file ilk reads: `ilk fmt` completes its header. */
 const listing = (all) => '<ilk-mc>\n' + all.flatMap((s) => [...(s.name ? [`<ilk-note>${s.name}</ilk-note>`] : []), ...s.lines]).join('\n') + '\n</ilk-mc>\n';
 
-const Core = { MC, PUBLISHED, DRAFT, STOP, LIGHT, TINT, BASE, DOTS, ACROSS, DOWN, LOOKS, REACH, SIDE, painted, cells, JOB, plumbing, Machine, steps, num, wasmSteps, oneSteps, assemble, says, probes, walk, armSteps, arm, frag, chipName, half, unhalf, table, through, anec, dots, snippet, listing };
+const Core = { MC, PUBLISHED, DRAFT, STOP, LIGHT, TINT, BASE, DOTS, ACROSS, DOWN, LOOKS, REACH, SIDE, painted, cells, JOB, plumbing, Machine, steps, num, wasmSteps, oneSteps, assemble, says, probes, walker, walk, armSteps, arm, frag, chipName, half, unhalf, table, through, anec, dots, snippet, filter, listing };
 if (typeof module !== 'undefined') module.exports = Core;
