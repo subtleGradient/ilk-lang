@@ -1,39 +1,71 @@
 {
  "checkout": {
   "enhanced": true,
-  "rows": 79,
-  "scripts": [
-   "/tom/ilk-lanes/lane-mc-arm/ilk/mc/ilk-mc.js"
-  ],
-  "defined": true
+  "lines": 79,
+  "story": true
  },
- "tip": "+0x0000   0xd37ef4cb\nUBFM_64M_bitfield\nr=62 k=61 n=6 d=11",
- "clicked": "L2",
- "flash": true,
- "gutter": "+0x0000 d37ef4cblsl x11, x6, #2 | +0x0004 d37df0a6lsl x6, x5, #3 | +0x0008 91003cc6add x6, x6, #15",
- "aliasTip": "+0x0008   0x91003cc6\nADD_64_addsub_imm\nh=0 i=15 n=6 d=6",
+ "story": {
+  "title": "Who may look at whom",
+  "beats": 6,
+  "comments": 22,
+  "lit": 9
+ },
+ "plain": {
+  "enhanced": true,
+  "lines": 79,
+  "story": false
+ },
+ "hover": "x11 = x6 × 4+0x0000 d37ef4cb UBFM_32M_bitfield … F=3 r=62 k=61 n=6 d=11",
+ "gutter": [
+  "+0x0000 d37ef4cblsl x11, x6, #2x11 = x6 × 4",
+  "+0x0004 d37df0a6lsl x6, x5, #3x6 = x5 × 8",
+  "+0x0008 91003cc6add x6, x6, #15x6 = x6 + 15"
+ ],
+ "jump": true,
  "listings": {
-  "proto/common.ilk/impl/aarch64/colscale.ilk.a64.htm": "20 words, 0 errors",
-  "proto/common.ilk/impl/aarch64/expneg.ilk.a64.htm": "54 words, 0 errors",
-  "proto/common.ilk/impl/aarch64/gelu.ilk.a64.htm": "99 words, 0 errors",
-  "proto/common.ilk/impl/aarch64/softmax.ilk.a64.htm": "165 words, 0 errors",
-  "proto/dllm.ilk/impl/aarch64/gather.ilk.a64.htm": "24 words, 0 errors",
-  "proto/hello.ilk/demo/hello.linux.ilk.a64.htm": "18 words, 0 errors",
-  "proto/hello.ilk/impl/aarch64/hello.ilk.a64.htm": "9 words, 0 errors",
-  "proto/mayaz.ilk/impl/aarch64/bias.ilk.a64.htm": "79 words, 0 errors",
-  "proto/mayaz.ilk/impl/aarch64/geglu.ilk.a64.htm": "113 words, 0 errors",
-  "proto/mayaz.ilk/impl/aarch64/ln.ilk.a64.htm": "106 words, 0 errors",
-  "proto/mayaz.ilk/impl/aarch64/rope.ilk.a64.htm": "35 words, 0 errors"
+  "proto/common.ilk/impl/aarch64/colscale.ilk.a64.htm": "20 lines, 0 errors, story: Each query gets its share",
+  "proto/common.ilk/impl/aarch64/expneg.ilk.a64.htm": "54 lines, 0 errors, story: Falling numbers become shares",
+  "proto/common.ilk/impl/aarch64/gelu.ilk.a64.htm": "99 lines, 0 errors, story: Each number keeps its share",
+  "proto/common.ilk/impl/aarch64/softmax.ilk.a64.htm": "198 lines, 0 errors, story: Scores become weights in place",
+  "proto/dllm.ilk/impl/aarch64/gather.ilk.a64.htm": "24 lines, 0 errors, story: Chosen columns, side by side",
+  "proto/dusk.ilk/impl/aarch64/dusk.ilk.a64.htm": "25 lines, 0 errors, story: A picture turned to dusk",
+  "proto/dusk.ilk/impl/wasm/dusk.ilk.wasm.htm": "43 lines, 0 errors, story: A picture turned to dusk",
+  "proto/dusk.ilk/web/src/one.ilk.wasm.htm": "61 lines, 0 errors, no story",
+  "proto/flight.ilk/demo/flight.linux.ilk.a64.htm": "7617 lines, 0 errors, no story",
+  "proto/flight.ilk/impl/aarch64/encode.ilk.a64.htm": "3869 lines, 0 errors, no story",
+  "proto/flight.ilk/impl/aarch64/number.ilk.a64.htm": "2877 lines, 0 errors, no story",
+  "proto/flight.ilk/impl/aarch64/quote.ilk.a64.htm": "616 lines, 0 errors, no story",
+  "proto/flight.ilk/impl/aarch64/textrow.ilk.a64.htm": "94 lines, 0 errors, story: Fit to go as text",
+  "proto/flight.ilk/impl/wasm/encode.ilk.wasm.htm": "2037 lines, 0 errors, no story",
+  "proto/hello.ilk/demo/hello.linux.ilk.a64.htm": "18 lines, 0 errors, story: One greeting, then gone",
+  "proto/hello.ilk/demo/hello.wasi.ilk.wasm.htm": "25 lines, 0 errors, story: One sentence, handed out",
+  "proto/hello.ilk/impl/aarch64/hello.ilk.a64.htm": "9 lines, 0 errors, story: A greeting, copied and counted",
+  "proto/mayaz.ilk/impl/aarch64/bias.ilk.a64.htm": "79 lines, 0 errors, story: Who may look at whom",
+  "proto/mayaz.ilk/impl/aarch64/geglu.ilk.a64.htm": "113 lines, 0 errors, story: One half gates the other",
+  "proto/mayaz.ilk/impl/aarch64/ln.ilk.a64.htm": "106 lines, 0 errors, story: Every token on equal footing",
+  "proto/mayaz.ilk/impl/aarch64/rope.ilk.a64.htm": "35 lines, 0 errors, story: Turning position into tokens",
+  "proto/tick.ilk/bench/getppid.linux.ilk.a64.htm": "9 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-final.linux.ilk.a64.htm": "594 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-k2.linux.ilk.a64.htm": "651 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-k2pin.linux.ilk.a64.htm": "660 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-k3pin.linux.ilk.a64.htm": "661 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-k4.linux.ilk.a64.htm": "651 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-k4pin.linux.ilk.a64.htm": "659 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-v0.linux.ilk.a64.htm": "594 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-v0cap45.linux.ilk.a64.htm": "594 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/out/tick-v0pin3.linux.ilk.a64.htm": "601 lines, 0 errors, no story",
+  "proto/tick.ilk/bench/sendto_ebadf.linux.ilk.a64.htm": "15 lines, 0 errors, no story",
+  "proto/tick.ilk/demo/tick.linux.ilk.a64.htm": "594 lines, 0 errors, no story",
+  "proto/tick.ilk/impl/aarch64/parse.ilk.a64.htm": "73 lines, 0 errors, story: Reading a request, byte by byte",
+  "proto/tick.ilk/impl/aarch64/render.ilk.a64.htm": "41 lines, 0 errors, story: Time and count, ready to send",
+  "proto/tick.ilk/impl/aarch64/slots.ilk.a64.htm": "14 lines, 0 errors, story: Counting the slots being served"
  },
+ "errors": [],
  "copied": {
   "enhanced": false,
-  "rows": 0,
-  "scripts": [
-   "/mc/ilk-mc.js",
-   "/gh/subtleGradient/ilk-lang@mc-v1/ilk/mc/ilk-mc.js"
-  ],
-  "defined": false
+  "lines": 0,
+  "story": false,
+  "text": "98 lines of text"
  },
- "copiedTextLines": 98,
- "console": []
+ "wrong": []
 }

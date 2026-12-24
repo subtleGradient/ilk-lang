@@ -12,6 +12,10 @@ ILK is an experimental format and toolchain for interlinear kernel packages. A `
 
 ## Explore the prototype
 
+**New to machine code?** Open [dusk](proto/dusk.ilk/web/index.html) in a browser: download it and double-click it. You turn a photo of a day to dusk by dragging
+the numbers inside a real program, and by the end you have changed one for the processor, the graphics chip and the neural chip. It asks for no
+knowledge of code, and [its README](proto/dusk.ilk/README.md) says what was checked.
+
 [What if the machine code were the source?](ilk/mc/STORY.md) follows the experiments from a greeting to a streaming HTTP server and two JavaScript runtimes sharing live objects across machines.
 
 [Mayaz](proto/mayaz.ilk/spec.ilk) is the worked example: a text classifier with a C99 baseline, assembly overrides for the Apple M1 and M4 and for x86-64-v3 CPUs (AVX2 and FMA), and GPU implementations: Vulkan compute shaders for the M1 under Asahi Linux and for any Vulkan 1.2 GPU, and Metal on macOS.
@@ -27,6 +31,7 @@ ilk/third_party/          build-time dependencies the tool owns (Vulkan headers 
 proto/                    the worked example, Mayaz, and everything ilk reads or writes for it
   mayaz.ilk/              the package: spec.ilk, impl/<tier>/, demo/, web/, bin/ (published binaries)
   ref/spec.py             the package's executable spec (the laws call it); golden/ holds its golden data
+  dusk.ilk/               one small program for four kinds of chip, and a page that teaches with it
   ledger.json             checker evidence (written by `check`, read by `build`)
   build/                  scratch output (ignored by Git)
   mayaz_ctypes.py, ...    the package's Python boundary; adapters/, systemone/, bench/ consume it

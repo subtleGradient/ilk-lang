@@ -1,0 +1,12 @@
+#version 310 es
+precision highp float;
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba8, binding = 0) readonly uniform highp image2D photo;
+layout(rgba8, binding = 1) writeonly uniform highp image2D dusk;
+void main() {
+  ivec2 me = ivec2(gl_GlobalInvocationID.xy);
+  vec4 px = imageLoad(photo, me);
+  px *= vec4(1.6, 1.6, 1.6, 1.0);
+  px *= vec4(0.8, 0.49, 0.45, 1.0);
+  imageStore(dusk, me, px);
+}

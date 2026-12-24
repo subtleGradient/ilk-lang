@@ -379,7 +379,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
           if (name === 'end') stack.pop();
           const { op, bytes } = wasmIns(T, text, stack);
           r.cls = op.cls; r.op = op.name; r.bytes = own ? unhex(own[1]) : bytes; r.canonical = bytes; r.e = true;
-          r.what = op.name + (op.imm === '-' ? '' : '  (' + op.imm + ': ' + (T.imm[op.imm] || '') + ')') +
+          r.what = op.name + (op.imm === '-' ? '' : '  (' + op.imm + ': ' + (T.imm[op.imm] || '').replace(/^as m0,/, 'a memory argument,').split(/[:;] /)[0] + ')') +
             (own ? '\nnot canonical: the canonical bytes are ' + bytes.map((x) => x.toString(16).padStart(2, '0')).join(' ') : '');
           if (['block', 'loop', 'if'].includes(name)) {
             const lab = /^\w+ (\$L\d+)/.exec(text);
@@ -553,7 +553,7 @@ const SAY = {"a64":[".float {a} => the number {a}, kept with the program",".word
   const CSS = `
 ilk-mc[enhanced]{--bg:#fbfaf7;--fg:#222;--mut:#777;--hl:#ffe58a;--bd:#d8d4c8;
  --alu:#1d4ed8;--logic:#7e22ce;--move:#0369a1;--branch:#c2410c;--mem:#15803d;--vint:#a16207;--vmove:#4d7c0f;--vfp:#be185d;--vmem:#0f766e;--data:#6b7280;--raw:#b91c1c;--err:#b91c1c;
- background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:.6em .8em;margin:.5em;line-height:1.45;font-size:14px;position:relative}
+ display:block;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:.6em .8em;margin:.5em;line-height:1.45;font-size:14px;position:relative}
 @media (prefers-color-scheme:dark){ilk-mc[enhanced]{--bg:#16181c;--fg:#d6d6d6;--mut:#8a8f98;--hl:#5b4a00;--bd:#33373d;
  --alu:#7aa2ff;--logic:#c792ea;--move:#5cc8f0;--branch:#ff9966;--mem:#7fd27f;--vint:#e6c45c;--vmove:#a5d65a;--vfp:#ff7eb6;--vmem:#4fd1c5;--data:#9aa0a6;--raw:#ff6b6b;--err:#ff6b6b}}
 ilk-mc[enhanced]{--ctl:var(--branch);--var:var(--move);--const:var(--vint);--cmp:var(--logic);--conv:var(--vfp);--ref:var(--vmem);--simd:var(--vfp);--field:var(--data)}

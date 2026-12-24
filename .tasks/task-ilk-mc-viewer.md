@@ -40,12 +40,12 @@ cells' needs), not the roundtrip task's final `a64.toml`. See [the viewer sectio
   dead port so the CDN is unreachable; script [`shoot.js`](../proto/notes/ilk-mc-listing/shoot.js), result
   [`report.json`](../proto/notes/ilk-mc-listing/shots/report.json)):
   - checkout, offline: the relative script loaded, `<ilk-mc enhanced>`, 79 rows, branch click flashed its label,
-    toggles worked. [enhanced](../proto/notes/ilk-mc-listing/shots/1-enhanced.png),
-    [hover](../proto/notes/ilk-mc-listing/shots/2-hover.png) (`+0x0000 0xd37ef4cb`, `lsl x11, x6, #2`,
-    `= ubfm x11, x6, #62, #61`), [x-registers + gutter](../proto/notes/ilk-mc-listing/shots/3-x-regs-gutter.png).
+    toggles worked. Hover showed `+0x0000 0xd37ef4cb`, `lsl x11, x6, #2`, `= ubfm x11, x6, #62, #61`. (That run's pictures are in Git at
+    `95c9da8`, `proto/notes/ilk-mc-listing/shots/`. The folder now shows the viewer of 2026-12-24, whose hover starts with plain words:
+    [hover](../proto/notes/ilk-mc-listing/shots/2-hover.png), [offsets](../proto/notes/ilk-mc-listing/shots/3-gutter.png).)
   - copied folder, no `ilk/` beside it: local script missing, `onerror` appended the pinned CDN script
     (`…@mc-v1/ilk/mc/ilk-mc.js`), which cannot load; not enhanced, 98 lines of readable static text, no console
-    errors. [static](../proto/notes/ilk-mc-listing/shots/4-copied-static.png).
+    errors. [static](../proto/notes/ilk-mc-listing/shots/5-copied.png).
 - **Not shown (cannot be before the push):** the copied folder *enhanced via the CDN*. The CDN fallback is wired and
   its URL was observed in the DOM, but never fetched.
 - **The one push the user must make**, after this lane is merged: `git tag mc-v1 <the merge commit that has

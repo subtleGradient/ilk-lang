@@ -150,6 +150,20 @@ branch tip and prints the new pin to commit. To add one: a line in `repos.tsv`, 
 PATH, and `versions` prints them. The WebAssembly listings are checked against them on tosh:
 `tools/ilk-remote tosh -- bash -c 'eval "$(tools/wasm-toolchain env)"; python3 ilk/mc/wasmcheck.py'`.
 
+## Pages in a browser: `tools/browser.js`
+
+A page's tests can use a hand: `tools/browser.js` starts headless Chromium from Node and points, drags, taps, types and takes pictures, with no
+packages to install. It has no network, so a page that quietly needs the internet fails here. Its header has the calls. Run it on tosh
+(cake has no Chromium), through the tests that use it:
+
+```sh
+tools/ilk-remote tosh -- node --test proto/dusk.ilk/web/test.js                    # the teaching page
+tools/ilk-remote tosh --fetch proto/notes/ilk-mc-listing/shots/ -- \
+    node proto/notes/ilk-mc-listing/shoot.js proto/notes/ilk-mc-listing/shots       # the listing viewer, over every listing
+```
+
+tosh draws WebGL in software there, so a time measured on its pages says nothing about a graphics chip.
+
 ## Markdown navigation
 
 ```sh

@@ -1,0 +1,19 @@
+{
+ "on": "2026-12-24",
+ "host": "Linux 7.3.0-11-1-ARCH",
+ "runs": [
+  {"program": "dusk.frag", "gpu": "Apple M1 (G13G B1)", "driver": "OpenGL ES 3.2 Mesa 26.3.0-devel (git-2ca4e495d9)", "inputs": 1024, "bytes": 262144, "wrong": 0, "gl_error": 0},
+  {"program": "dusk.comp", "gpu": "Apple M1 (G13G B1)", "driver": "OpenGL ES 3.2 Mesa 26.3.0-devel (git-2ca4e495d9)", "inputs": 1024, "bytes": 262144, "wrong": 0, "gl_error": 0}
+ ],
+ "comp": [
+  ["72011004", "mov r0, thread_in_grid_x"],
+  ["72051104", "mov r1, thread_in_grid_y"],
+  ["71110000006a2f00", "smpi r4_r5_r6_r7, ts0, ss0, r0, u0l, rw, 2d, xyzw, lod_min, a"],
+  ["3800", "wait a"],
+  ["1a9182812c00", "fmul r4, u1, ^r4"],
+  ["1a9584a12c00", "fmul r5, u2, ^r5"],
+  ["1a9986c12c00", "fmul r6, u3, ^r6"],
+  ["f111c080034a", "imgw r4_r5_r6_r7, ts3, ^r0, 0, 2d"],
+  ["8800", "stop"]
+ ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dusk: machine code you can take hold of</title>
+<style>
+/*CSS*/
+</style>
+<header>
+  <a class="brand" href="#1" title="Back to the first chapter">dusk</a>
+  <nav id="nav" aria-label="Chapters"></nav>
+</header>
+<main>
+  <section id="stage" aria-label="The photo">
+    <figure>
+      <div id="pic">
+        <canvas id="view"></canvas><canvas id="gpu" hidden></canvas><canvas id="mask" hidden></canvas>
+        <div id="split" role="slider" tabindex="0" aria-label="Day on the left, dusk on the right" aria-valuemin="0" aria-valuemax="100"><span>day</span><span>dusk</span></div>
+        <div id="ring" role="slider" tabindex="0" aria-label="The chosen pixel. Arrow keys move it."></div>
+      </div>
+      <figcaption id="cap" role="status"></figcaption>
+    </figure>
+    <div id="facts"></div>
+  </section>
+  <section id="lesson" aria-live="off"></section>
+</main>
+<div id="tip" role="status" hidden></div>
+<noscript><p>This page runs machine code, and needs JavaScript to hand it over.</p></noscript>
+<script>
+/*VIEWER*/
+</script>
+<script>
+(() => {
+'use strict';
+/*DATA*/
+const C = (() => {
+/*CORE*/
+return Core; })(), scene = (() => {
+/*SCENE*/
+return scene; })();
+/*PAGE*/
+})();
+</script>
+</html>
