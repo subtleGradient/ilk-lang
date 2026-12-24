@@ -29,7 +29,7 @@ What was built and why is [section 16 of the listing design](../proto/notes/ilk-
   and the page shows it.
 - **What they cost:** about $5.15 at list price for the 18, on the user's Claude account, and about $3.20 before that for a first round in a shape the user
   then changed.
-- **The viewer** in headless Chromium on tosh, offline: [report](../proto/notes/ilk-mc-listing/shots/report.json),
+- **The viewer** in headless Chromium on tosh, offline, and in Chrome, Firefox and WebKit on cake: [report](../proto/notes/ilk-mc-listing/shots/report.json),
   [story](../proto/notes/ilk-mc-listing/shots/1-story.png), [hover](../proto/notes/ilk-mc-listing/shots/2-hover.png),
   [words beside the lines](../proto/notes/ilk-mc-listing/shots/4-words.png). Every listing in the repo opens with 0 errors.
 - **The gate asks a real engine** whether a WebAssembly module loads. Before this it had passed one that didn't.

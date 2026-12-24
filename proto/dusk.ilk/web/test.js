@@ -1,5 +1,5 @@
 // The page, held to the law and to the published program: node --test proto/dusk.ilk/web/test.js
-// The logic runs in Node. The last tests open the page in headless Chromium and use it by hand; without one they are skipped.
+// The logic runs in Node. The last tests open the page in headless Chromium, or in the engine that ENGINE names, and use it by hand; without one they are skipped.
 'use strict';
 const { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), test = require('node:test'), is = require('node:assert').strict;
 const here = __dirname, tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dusk-')), 'data.js');
@@ -94,6 +94,7 @@ const none = browser.find() ? false : 'no Chromium here', url = 'file://' + path
 async function page(opt, f) {
   const b = await browser.open(opt), day = scene(960, 600);
   b.text = (s) => b.ev(`document.querySelector(${JSON.stringify(s)}).textContent`);
+  b.says = () => b.ev("[...document.querySelectorAll('#lesson p[role=status]')].map((e) => e.textContent).join(' ')");      // what is said about this program, without the hidden words that keep its place
   b.numbers = () => b.ev("[...document.querySelectorAll('.grip')].map((e) => +e.textContent)");
   b.name = (words, id) => b.ev(`[...document.querySelectorAll('.step,button')].find((e) => e.textContent.startsWith(${JSON.stringify(words)})).id = ${JSON.stringify(id)}`);
   b.shows = async (p) => { const got = await b.ev("(() => { const c = document.querySelector('#view'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; return Array.from({ length: Math.ceil(d.length / 97) }, (_, i) => d[97 * i]); })()"); is.deepEqual(got, got.map((_, i) => C.says(p, day[97 * i], 97 * i & 3))); };
@@ -121,8 +122,8 @@ test('in a browser: a number follows the hand, comes back on Escape, by Undo and
   await b.go(url); is.deepEqual(await b.numbers(), [1.6, 1.6, 1.6, 0.8, 0.49, 0.45]);
   await b.drag('.grip', 50, 0, { held: true }); is.deepEqual((await b.numbers()).slice(0, 3), [1.85, 1.85, 1.85]);
   await b.key('Escape'); is.equal((await b.numbers())[0], 1.6); await b.drop();
-  await b.drag('.grip', 4000); is.equal((await b.numbers())[0], 4);                // at its end; and turning back answers at once
-  await b.drag('.grip', 4000, 0, { held: true }); await b.move([b.at[0] - 20, b.at[1]]); is.equal((await b.numbers())[0], 3.9); await b.drop();
+  await b.drag('.grip', 900); is.equal((await b.numbers())[0], 4);                // at its end; and turning back answers at once
+  await b.drag('.grip', 900, 0, { held: true }); await b.move([b.at[0] - 20, b.at[1]]); is.equal((await b.numbers())[0], 3.9); await b.drop();
   await b.name('Undo', 'undo'); await b.press('#undo'); await b.press('#undo'); is.equal((await b.numbers())[0], 1.6);
   await b.ev("document.querySelectorAll('.grip')[4].focus()"); await b.key('Enter'); await b.type('0.3'); await b.key('Enter'); is.equal((await b.numbers())[4], 0.3);
   await b.point(await b.ev("(() => { const r = document.querySelectorAll('.step.nums')[1].querySelector('.l').getBoundingClientRect(); return [r.left + 30, r.top + 14]; })()")); is.match(await b.text('#tip'), /0\.8, 0\.3, 0\.45/, 'the words belong to the line as it stands now');
@@ -137,8 +138,8 @@ test('in a browser: chapter 3 answers from the picture, whichever step is out', 
   await b.go(url + '#3'); await says('', false); is.match(await cap(), /^In the rings: two pixels/);
   await toggle('multiply by the light'); await says('The detail is back, but the look went with it.', true); is.equal(await cap(), await answer(), 'the photo’s caption says it too'); await toggle('multiply by the light'); await says('', false);
   await toggle('multiply by the tint'); await says('That changes the look, but the bright places are still flat.', false); await toggle('multiply by the tint');
-  is.doesNotMatch(await b.ev("document.querySelector('#lesson').innerText"), /clipping|darken first/i, 'the moral waits for the answer');
-  await toggle('stop at 255'); await says('That was the step, and the detail is back. The stop came too early', true); is.match(await answer(), /green and blue down, so their shades survive\. Only the brightest red is still cut\. The rule to take away: darken first, brighten last\.$/); is.equal(await cap(), 'That was the step, and the detail is back.'); is.match(await b.text('#lesson'), /Darken first, brighten last\.[^]*clipping/);
+  is.doesNotMatch(await b.ev("document.querySelector('#lesson').innerText"), /clipping|darken first|cut last/i, 'the moral waits for the answer');
+  await toggle('stop at 255'); await says('That was the step, and the detail is back. The stop came too early', true); is.match(await answer(), /green and blue down, so their shades survive\. Only the brightest red is still cut\. The rule to take away: cut last\.$/); is.equal(await cap(), 'That was the step, and the detail is back.'); is.match(await b.text('#lesson'), /darken first, brighten last\.[^]*clipping/);
   is.equal(await b.ev("document.querySelector('.verdict').previousElementSibling.querySelector('.name').textContent.slice(0, 11)"), 'stop at 255', 'the answer stands under the button that was pressed');
   await toggle('multiply by the light'); await says('That was the step. But without “multiply by the light” the look is gone too. Restore it.', true); await toggle('multiply by the light');
   await toggle('multiply by the tint'); await says('That was the step. But with these numbers the bright places are flat again', false); is.match(await answer(), /Restore the tint\.$/);
@@ -148,7 +149,7 @@ test('in a browser: chapter 3 answers from the picture, whichever step is out', 
     await b.go(url + '#3'); await drop(b, plain); is.match(await b.text('#lesson p'), /In your photo that hardly shows/); await toggle('multiply by the light'); await told('', /^That isn’t the one/); await toggle('multiply by the light'); await toggle('stop at 255'); await told('', /^That was the step\. In your photo it hardly shows/);
   }
   await b.go(url + '#3'); await drop(b, "const g = x.createLinearGradient(0, 0, 640, 0); g.addColorStop(0, '#ccc'); g.addColorStop(1, '#fafafa'); x.fillStyle = g; x.fillRect(0, 0, 640, 480)"); is.match(await b.text('#lesson p'), /^By day the bright places in your photo have detail/);
-  const two = await rings(b); is.ok(two['pick up one pixel'][0] !== two['pick up one pixel'][1] && two['stop at 255'][0] === two['stop at 255'][1], 'in a photo of one’s own, too, the rings start where the question has an answer'); await toggle('stop at 255'); await told('', /^That was the step, and the detail is back/); is.match(await b.text('#lesson'), /The brightest places go flat, because each layer/);
+  const two = await rings(b); is.ok(two['pick up one pixel'][0] !== two['pick up one pixel'][1] && two['stop at 255'][0] === two['stop at 255'][1], 'in a photo of one’s own, too, the rings start where the question has an answer'); await toggle('stop at 255'); await told('', /^That was the step, and the detail is back/); is.match(await b.text('#lesson'), /The brightest places go flat: each layer/);
   // white at the very edge, and a grey (159) that stays just below the stop: neither is a place for a ring
   await b.go(url + '#3'); await drop(b, "for (const [c, ...r] of [['#9f9f9f', 0, 0, 640, 480], ['#fff', 0, 0, 640, 30], ['#fafafa', 200, 200, 100, 90], ['#b0b0b0', 420, 300, 100, 90]]) { x.fillStyle = c; x.fillRect(...r); }");
   const edge = await rings(b); is.deepEqual(edge['pick up one pixel'], ['250 250 250 255', '176 176 176 255']); is.equal(edge['stop at 255'][0], edge['stop at 255'][1]); is.notEqual(edge['multiply by the light'][0], edge['multiply by the light'][1]);
@@ -161,11 +162,25 @@ test('in a browser: the two rings of chapter 3 differ until the early stop, and 
   await b.drag(B, 40, 160); is.deepEqual(await at('#ring'), A); is.deepEqual(await at('#ringb'), [B[0] + 40, B[1] + 160]); const now = await rings(b); is.equal(now['pick up one pixel'][0], was['pick up one pixel'][0]); is.notEqual(now['pick up one pixel'][1], was['pick up one pixel'][1]); is.match(await b.text('.close'), /^Ring B by day/);
   is.match(await b.ev("document.querySelector('p.try').textContent"), /^Put rings A and B on two bright places/); await b.press('#nav a:nth-child(2)'); is.equal((await rings(b))['pick up one pixel'][0], was['pick up one pixel'][1], 'the ring of the other chapters is another one');
 }));
+test('in a browser: with other numbers chapter 3 still has its answer, or says that they leave none', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  const asks = () => b.ev("[...document.querySelectorAll('#lesson .room .try')].filter((e) => getComputedStyle(e).visibility === 'visible').map((e) => e.innerText).join()"), top = () => b.ev("document.querySelector('.prog').getBoundingClientRect().top");
+  await b.go(url); await b.drag('.grip', -60); is.deepEqual((await b.numbers()).slice(0, 3), [1.3, 1.3, 1.3]); await b.press('#nav a:nth-child(3)');      // as a reader does who follows chapter 1
+  for (const light of [1.3, 1.1, 2.4]) { if (light !== 1.3) await b.go(`${url}#3&light=${light},${light},${light}`); is.match(await asks(), /After which step do their colours come out the same\?/); for (const [step, [x, y]] of Object.entries(await rings(b))) (/^(pick|make|multiply by the light)/.test(step) ? is.notDeepEqual : is.deepEqual)(x, y, light + ': ' + step); }
+  const at = await top(); await b.go(url + '#3&light=1,1.2,1'); is.match(await asks(), /^With your numbers for the light the mistake hardly shows/); is.equal(await top(), at, 'the list stays where it is');
+  await b.name('Set the light back', 'back'); await b.press('#back'); is.deepEqual((await b.numbers()).slice(0, 3), [1.6, 1.6, 1.6]); is.match(await asks(), /^Ring A is on a white part/); is.equal(await top(), at);
+  await drop(b, "x.fillStyle = '#336699'; x.fillRect(0, 0, 640, 480)"); is.match(await asks(), /^The page finds no two bright places in your photo to compare/);      // and a photo of one's own can be too dark for the question
+  await b.name('Hunt in the lake', 'lake'); await b.press('#lake'); is.match(await asks(), /^Ring A is on a white part/); is.match(await b.text('#facts'), /The lake is drawn by this page/);
+}));
+test('in a browser: chapter 1 says what the numbers do, and a ticked box is true', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  await b.go(url + '#1&light=0,0,0'); is.match(await b.says(), /Together they make everything black\./); is.doesNotMatch(await b.says(), /the mistake gets in the way/); await b.go(url + '#1&light=0.02,0.02,0.02'); is.doesNotMatch(await b.says(), /the mistake gets in the way/); await b.go(url); is.match(await b.says(), /the mistake gets in the way/);
+  const box = () => b.ev("document.querySelector('.link input').checked"); await b.press('.link input'); await b.drag('.grip.B', 60); is.deepEqual((await b.numbers()).slice(0, 3), [1.6, 1.6, 1.9]); await b.press('.link input'); is.equal(await box(), true); is.deepEqual((await b.numbers()).slice(0, 3), [1.9, 1.9, 1.9]);
+  await b.name('Undo', 'undo'); await b.press('#undo'); is.deepEqual((await b.numbers()).slice(0, 3), [1.6, 1.6, 1.9]); is.equal(await box(), false);
+}));
 test('in a browser: the page times nothing while something is held, and has one time for one program', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
   const mouse = (type, [x, y]) => b.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 }), bars = () => b.text('.bars'), under = async () => /([\d.…]+) ms for 576,000 pixels/.exec(await b.text('#facts'))[1];
   await b.go(url + '#2&stop=out'); const at = await spot(b, '#ring'); await mouse('mousePressed', at); await b.ev("location.hash = '#5&stop=out'"); await b.frames(); await new Promise((r) => setTimeout(r, 1500)); is.match(await bars(), /timing it[^]*timing it/, 'held');
   await mouse('mouseReleased', at); await timed(b); const [one, four] = await b.ev("[...document.querySelectorAll('.tbar b')].map((e) => parseFloat(e.textContent))"); is.ok(one > four, one + ' ' + four);
-  const [, name, w, h] = /for one (4K picture|5K picture|Full HD picture|picture of (\d+) × (\d+) pixels)\. Four at once is/.exec(await b.text('#lesson')), pixels = w ? w * h : { 5: 5120 * 2880, 4: 3840 * 2160, F: 1920 * 1080 }[name[0]], times = pixels / 576000;
+  const [, w, h] = /It has (\d+) × (\d+) pixels/.exec(await b.says()), times = w * h / 576000;
   await b.press('#nav a:nth-child(1)'); for (let i = 0; i < 40 && await under() === '…'; i++) await new Promise((r) => setTimeout(r, 100)); const small = await under(); is.ok(four / small > 0.55 * times && four / small < 1.8 * times, `${times.toFixed(1)} times the pixels: ${four} ms and ${small} ms`);
   for (const ch of [2, 3, 8, 1]) { await b.press(`#nav a:nth-child(${ch})`); is.equal(await under(), small, 'chapter ' + ch); }
 }));
@@ -177,13 +192,18 @@ test('in a browser: the film is the program’s own work, picture by picture, an
       await b.press(at[way]); is.deepEqual([await spot(b, '[data-way=one]'), await spot(b, '[data-way=four]')], [at.one, at.four], 'the buttons stay when the film begins'); is.equal(await b.ev("document.querySelector('#ring').hidden"), true);
       await until((s) => new RegExp(`^${name}: \\d+ pictures a second\\.$`).test(s)); const was = await look(); await new Promise((r) => setTimeout(r, 400)); is.notDeepEqual(await look(), was, 'it moves');
     }
-    is.match(await b.text('#lesson'), /One at a time reached \d+ pictures a second, and four at once \d+\./); is.doesNotMatch(await b.text('.bars'), /timing it/, 'the film’s own times are in the bars'); await b.press(at.four); is.equal(await b.ev("document.querySelector('#ring').hidden"), false, 'the same button stops it'); await b.shows(C.PUBLISHED); is.match(await b.text('#lesson'), /and four at once \d+\./, 'what was found out stays');
+    is.match(await b.says(), /One at a time reached \d+ pictures a second, and four at once \d+/); is.doesNotMatch(await b.text('.bars'), /timing it/, 'the film’s own times are in the bars'); await b.press(at.four); is.equal(await b.ev("document.querySelector('#ring').hidden"), false, 'the same button stops it'); await b.shows(C.PUBLISHED); is.match(await b.says(), /and four at once \d+/, 'what was found out stays');
     await b.press(at.one); await b.press('#nav a:nth-child(2)'); await b.shows(C.PUBLISHED); is.equal(await b.ev("document.querySelector('#ring').hidden"), false, 'and so does leaving');
     // a photo of one colour stays one colour wherever the window is: the program's own answer, whichever way
     await b.go(url + '#5'); await drop(b, "x.fillStyle = '#a0c8f0'; x.fillRect(0, 0, 640, 480)"); const answer = [0xa0, 0xc8, 0xf0].map((v, c) => C.says(C.DRAFT, v, c)).join();
     for (const way of ['one', 'four']) { await b.press(`[data-way=${way}]`); await until((s) => /\d/.test(s)); is.deepEqual([...new Set(await look())], [answer], way); }
   });
 });
+test('in a browser: where the browser shows only half as many pictures, the film still tells the two ways apart', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
+  await b.send('Page.addScriptToEvaluateOnNewDocument', { source: 'const every = window.requestAnimationFrame; window.requestAnimationFrame = (f) => every.call(window, () => every.call(window, f));' });      // as when it saves the battery
+  await b.go(url + '#5&stop=out'); for (const way of ['one', 'four']) { await b.press(`[data-way=${way}]`); await new Promise((r) => setTimeout(r, 3000)); }
+  const [, one, four] = /One at a time reached (\d+) pictures a second, and four at once (\d+)\. Your browser shows no more than 30 at the moment/.exec(await b.says()).map(Number); is.ok(four > 24 && one < 0.8 * four, one + ' and ' + four);
+}));
 test('in a browser: an answer stands where the eyes are, and no tick stands beside a mistake', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {
   const cap = () => b.text('#cap'), tick = () => b.ev("document.querySelectorAll('#facts .checked').length");
   await b.go(url + '#2'); is.match(await cap(), /^In the ring: the pixel by day/); const [x, y] = await spot(b, '#pic'); await b.press([x - 190, y - 110]); is.equal(await cap(), 'In this pixel red, green and blue pass 255 after “multiply by the light”.'); await b.press([x, y + 40]); is.equal(await cap(), 'In this pixel no number passes 255.');
@@ -224,7 +244,8 @@ test('in a browser: the filter to take away is the program, and layers go flat i
     for (const c of document.querySelectorAll('canvas')) { const x = c.getContext('2d'), m = x.createImageData(1024, 8); for (let i = 0; i < m.data.length; i++) m.data[i] = i % 4 === 3 ? 255 : (i >> 4) % 256; x.putImageData(m, 0, 0); } 0`);
   const file = path.join(path.dirname(tmp), 'strips.png'); await b.frames(); await b.shot(file);
   const got = await b.ev(`(async () => { const m = await createImageBitmap(new Blob([Uint8Array.from(atob('${fs.readFileSync(file).toString('base64')}'), (c) => c.charCodeAt(0))])), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const x = c.getContext('2d'); x.drawImage(m, 0, 0); return Array.from({ length: ${strips.length} }, (_, r) => { const d = x.getImageData(0, 20 * r + 4, 1024, 1).data; return Array.from({ length: 256 }, (_, v) => [...d.slice(16 * v + 4, 16 * v + 7)]); }); })()`);
-  some_.forEach((p, i) => got[i].forEach((px, v) => px.forEach((x, c) => is.ok(Math.abs(x - C.says(p, v, c)) <= 1, `${JSON.stringify(p)}: ${v} of colour ${c} gives ${x}`))));
+  const near = process.env.ENGINE === 'firefox' ? 2 : 1;           // Firefox puts one value of the first draft two away
+  some_.forEach((p, i) => got[i].forEach((px, v) => px.forEach((x, c) => is.ok(Math.abs(x - C.says(p, v, c)) <= near, `${JSON.stringify(p)}: ${v} of colour ${c} gives ${x}`))));
   const [flat, kept] = got.slice(-2), shades = (r) => new Set(r.slice(162).map(String)).size; is.equal(shades(flat), 1); is.ok(shades(kept) > 60); kept.forEach((px, v) => px.forEach((x, c) => is.ok(Math.abs(x - C.says(C.PUBLISHED, v, c)) <= 2, `darken first: ${v} of colour ${c} gives ${x}`)));
 }));
 test('in a browser: an odd link opens, and its numbers are the ones the page checks', { skip: none }, () => page({ size: [1360, 900] }, async (b) => {

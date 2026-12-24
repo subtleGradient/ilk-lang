@@ -153,14 +153,19 @@ PATH, and `versions` prints them. The WebAssembly listings are checked against t
 ## Pages in a browser: `tools/browser.js`
 
 A page's tests can use a hand: `tools/browser.js` starts headless Chromium from Node and points, drags, taps, types and takes pictures, with no
-packages to install. It has no network, so a page that quietly needs the internet fails here. Its header has the calls. Run it on tosh
-(cake has no Chromium), through the tests that use it:
+packages to install. It has no network, so a page that quietly needs the internet fails here. Its header has the calls. Run it on tosh or on
+cake, through the tests that use it:
 
 ```sh
 tools/ilk-remote tosh -- node --test proto/dusk.ilk/web/test.js                    # the teaching page
 tools/ilk-remote tosh --fetch proto/notes/ilk-mc-listing/shots/ -- \
     node proto/notes/ilk-mc-listing/shoot.js proto/notes/ilk-mc-listing/shots       # the listing viewer, over every listing
+tools/ilk-remote cake -- nix shell nixpkgs#nodejs -c node --test proto/dusk.ilk/web/test.js                        # Chrome on a Mac
+tools/ilk-remote cake -- nix shell nixpkgs#nodejs -c env ENGINE=webkit node --test proto/dusk.ilk/web/test.js      # Safari's engine; or firefox
 ```
+
+Try a page in all three before you say that it works in browsers. The other two ([engines.js](engines.js)) found within minutes what Chromium never
+showed: that a tap beside a button misses in Safari, and that four numbers at once are 2.4 times as fast in Chrome and only 1.7 in Safari's engine.
 
 tosh draws WebGL in software there, so a time measured on its pages says nothing about a graphics chip.
 

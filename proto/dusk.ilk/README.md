@@ -14,9 +14,9 @@ there for the neural chip, whose programs are tables of numbers rather than line
 |---|---|---|---|
 | 1 Change a number | drag a number in a line and watch the photo and the bytes follow | machine code, instruction, constant | the module, reassembled on every frame |
 | 2 Follow one pixel | move a ring over the photo; four numbers go through every step | trace | the module, with a probe after each line |
-| 3 Find the step that flattened the clouds | two rings lie on a white and a grey part of a cloud: find the step after which their numbers are the same, and take it out | clipping, and why order matters: with layers, too, darken first and brighten last | the module with and without the step |
+| 3 Find the step that flattened the clouds | two rings lie on a white and a grey part of a cloud: find the step after which their numbers are the same, and take it out | clipping: cut as late as you can; with layers, darken first and brighten last | the module with and without the step |
 | 4 Now the whole photo | run it pixel by pixel and ever faster, with the place it is at enlarged; change how far the loop steps | loop | the module, stopped where you hold it |
-| 5 Fast: four at once | turn the photo into a film and watch it stutter one number at a time, and run four at once; let time pass on one pixel, done both ways | vector, SIMD | both, compared byte for byte and timed on your machine; every picture of the film is one run, over the biggest picture (Full HD to 5K) that four at once can do in time there |
+| 5 Fast: four at once | turn the photo into a film and watch it stutter one number at a time, and run four at once; let time pass on one pixel, done both ways | vector, SIMD | both, compared byte for byte and timed on your machine; every picture of the film is one run, over about as many pixels as four at once can do in time there |
 | 6 Faster: thousands at once | drag the same numbers, drawn by the graphics chip; let time pass on two chips side by side | shader, running in parallel | [dusk.frag](web/src/dusk.frag) on your graphics chip, compared with the processor's picture |
 | 7 A table instead of lines | paint what a new pixel takes from the old ones around it | training, weights, matrix multiplication | what an M1's neural chip answered, or the same law worked out in the page |
 | 8 Take it with you | save the picture; copy your version as a CSS filter; copy or save it for each chip; read the whole listing with its story | which chip for which job | your version |
@@ -32,9 +32,9 @@ published program, byte for byte; the page calls that one the finished program.
 | [Arm lines](impl/aarch64/dusk.ilk.a64.htm) | M4 (macOS), M1 (Linux) | `ilk check` | `sampled` |
 | [C99](impl/c99/dusk.c) | M4, M1, x86-64 | `ilk check` | `sampled` |
 | [Vulkan](impl/vulkan/dusk.comp) | M1, GTX 1080 | `ilk check` | `sampled` |
-| [WebAssembly](impl/wasm/dusk.ilk.wasm.htm) | Node and Chromium (V8) | all 1,024 inputs, and 200 edited versions of it, in [web/test.js](web/test.js) | none: `ilk check` has no WebAssembly runner |
+| [WebAssembly](impl/wasm/dusk.ilk.wasm.htm) | Node, Chromium, WebKit, Firefox | all 1,024 inputs, in Node for 200 edited versions of it too, in [web/test.js](web/test.js) | none: `ilk check` has no WebAssembly runner |
 | the page's shader, [dusk.frag](web/src/dusk.frag) | [M1](ref/results/gpu-m1.json), [GTX 1080](ref/results/gpu-gtx1080.json) | all 1,024 inputs, 0 of 262,144 bytes wrong on each | none: recorded by [ref/m1.py](ref/m1.py) |
-| the CSS filter, and the rule about layers | Chromium | every value of each colour, in [web/test.js](web/test.js): the filter is within 1 of the program for 12 versions of it; Color Dodge in #606060 with Multiply in #CC7D73 on top makes every bright value the same, and in the other order stays within 2 of the finished program | none; no design tool has been tried |
+| the CSS filter, and the rule about layers | Chromium, WebKit, Firefox | every value of each colour, in [web/test.js](web/test.js): the filter is within 1 of the program for 12 versions of it, except that Firefox puts one value of the first draft 2 away; Color Dodge in #606060 with Multiply in #CC7D73 on top makes every bright value the same, and in the other order stays within 2 of the finished program | none; no design tool has been tried |
 | `look`, the neural chip's program | [M1](ref/results/npu-m1.json) | the four looks and 33 painted tables, 32 of them random; worst error 0.0013 of full brightness | none: recorded by [ref/m1.py](ref/m1.py); the [C99 cell](impl/c99/look.c) is `sampled` |
 
 A result byte depends on one input byte and which of the four it is, so there are 1,024 cases in all. `ilk check` draws pixels at random;
@@ -46,7 +46,12 @@ What a reader edits is checked in the page: after every change it runs the new p
 plain arithmetic. One edit can't be checked that way, a loop made to skip pixels, and there the page claims nothing. What was measured on
 real chips is the published program, and the page says so.
 
-The page itself has been tried in Chromium only, on Linux, and on a phone only as Chromium imitates one: not in Safari or Firefox, and not on a real phone.
+The page has been tried in Chromium on Linux, and on an M4 Mac in Chrome, in Firefox and in WebKit, which is Safari's engine. All 39 tests that need no
+graphics chip pass in each, and so does the one that does. Not tried: the Safari app itself, and a real phone. A phone is imitated, and in WebKit and
+Firefox a finger that drags is really the mouse.
+
+How much four at once gains depends on the browser as much as on the chip. For the same bytes, chapter 5 found it 2.4 times as fast in Chrome, 2.2 in
+Firefox and 1.7 in WebKit on that Mac, and 4.1 in Chromium on an x86-64 PC. So the page gives the reader's own number and promises none.
 
 The shader rounds by itself, twice. The first version left that to the chip, was right on the M1, and gave 14 of the 1,024 answers one too low
 on a GTX 1080, which goes up to the next byte at 0.544 and not at a half. An edited version can still come out one apart where an answer lands
@@ -77,6 +82,10 @@ changed it:
   which gave it nothing to change, only milliseconds to read. Now the reader's own machine makes a film there, and the slower way stutters because it
   is slower. It also couldn't say what machine code is, because the page said so in small print; that now stands above the first number to drag. The
   striped picture of the table, which had stopped both of them, is folded away.
+- The fourth would not have left. But it had turned the light down to 1.3 in chapter 1, and then the grey place under ring B was no longer cut: the two rings
+  never became the same, and chapter 3 had no answer. The rings now look for two places that the reader's own numbers cut. Where there are none, as in a dark
+  photo, the page says so and offers the way out. It also found two rules that contradicted each other: this program only has to cut last, while layers, which each stop at 255, have to darken
+  first. Afterwards it answered seven questions about machine code correctly, which says little: a language model knew the answers before.
 
 The first thing to watch for in a person is whether they find the culprit in chapter 3 without help, and can say afterwards why taking it out worked.
 
@@ -85,6 +94,7 @@ The first thing to watch for in a person is whether they find the culprit in cha
 ```sh
 python3 proto/dusk.ilk/web/build.py                                  # after any edit in web/src, a cell, or the viewer
 tools/ilk-remote tosh -- node --test proto/dusk.ilk/web/test.js      # the logic in Node, then every chapter in Chromium by mouse, finger and keys
+tools/ilk-remote cake -- nix shell nixpkgs#nodejs -c env ENGINE=webkit node --test proto/dusk.ilk/web/test.js      # in Safari's engine, or firefox
 tools/ilk-remote tosh -- env DUSK_GPU=gl-egl node --test proto/dusk.ilk/web/test.js      # and on tosh's real graphics chip
 tools/ilk-remote tosh -- ilk check proto/dusk.ilk                    # the cells
 tools/gold-slot python3 proto/dusk.ilk/ref/m1.py gpu                 # on an M1 under Linux; also npu, and page for the times that chapter 6 shows

@@ -23,11 +23,11 @@ Done when:
 
 ## Evidence (2026-12-24)
 
-1. [web/test.js](../proto/dusk.ilk/web/test.js) on tosh, 36 of 36, and the 37th, which wants a real graphics chip, on tosh's GTX 1080. Twenty of the 36 drive a
-   browser: all nine chapters open at desk and phone size; what each chapter asks for is done once with a mouse, once with a finger and once with the
+1. [web/test.js](../proto/dusk.ilk/web/test.js), 39 of 39 in Chromium 158 on tosh, and in Chrome 156, Firefox 159 and WebKit 27.2 (Safari's engine) on cake. The
+   40th, which wants a real graphics chip, passes on tosh's GTX 1080 and in those three on the M4. Twenty-three of the 39 drive a browser: all nine chapters open at desk and phone size; what each chapter asks for is done once with a mouse, once with a finger and once with the
    keyboard alone, where every place is reached with Tab; what was pressed is still under the hand afterwards; and every line of every chapter has words.
-   While something is dragged, a frame of the page costs 1.2 to 7.4 ms in the middle on tosh, with no graphics chip in use, and at most 15 ms. The film of
-   chapter 5 is the exception, because its pictures are the work it shows. Tried in Chromium only; no real phone, no Safari, no Firefox.
+   While something is dragged, a frame of the page costs 1.2 to 7.6 ms in the middle on tosh, with no graphics chip in use, and at most 15 ms. The film of
+   chapter 5 is the exception, because its pictures are the work it shows. Not tried: the Safari app itself, a real phone, a screen reader.
 2. The page is built from the cells' own listings by [web/build.py](../proto/dusk.ilk/web/build.py), whose `--check` is one of the tests. After each edit the page
    runs the new program on all 1,024 inputs and compares it with plain arithmetic. What was recorded or is imitated says so where it stands.
 3. Tested in Node and in the browser: 164 bytes, equal to `ilk words -o` of [the listing](../proto/dusk.ilk/impl/wasm/dusk.ilk.wasm.htm).
@@ -42,4 +42,4 @@ All of them are dealt with, and web/test.js holds the ones that a test can hold.
 
 **A prediction, not evidence:** that someone learns from it. No product designer has used it ([task](task-dusk-first-reader.md)). Models playing one have,
 and [what stopped them](../proto/dusk.ilk/README.md#why-it-looks-like-this) changed the page. The second of them also found what no test had looked for: every
-folded line explained itself as "undefined".
+folded line explained itself as "undefined". The fourth found that chapter 3 had no answer for a reader who had turned the light down in chapter 1.

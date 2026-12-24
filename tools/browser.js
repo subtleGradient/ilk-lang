@@ -8,15 +8,17 @@
 //
 // It has no network: its proxy is a dead port, so a page that needs the internet shows it. A place is a CSS selector or [x, y]; for a
 // selector it is the element's middle, scrolled into view when it is outside the window or something covers it. `errors` holds every
-// exception and console.error. find() gives the browser's path, or null, which is a test's reason to skip.
+// exception and console.error. find() gives the browser's path, or null, which is a test's reason to skip. With ENGINE=webkit or ENGINE=firefox in
+// the environment another browser engine does the same (engines.js).
 'use strict';
 const { spawn, spawnSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const KEYS = { Enter: 13, Escape: 27, Tab: 9, ' ': 32, Home: 36, End: 35, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
 
-const find = () => [process.env.CHROMIUM, 'chromium', 'google-chrome-stable', 'google-chrome'].find((x) => x && spawnSync(x, ['--version'], { stdio: 'ignore' }).status === 0) || null;
+const find = () => process.env.ENGINE || [process.env.CHROMIUM, 'chromium', 'google-chrome-stable', 'google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((x) => x && spawnSync(x, ['--version'], { stdio: 'ignore' }).status === 0) || null;
 
-async function open({ size = [1280, 800], touch = false, gpu = 'swiftshader' } = {}) {
+/** Start Chromium: how to send it a command, load a page and end it, and what the page complained about. */
+async function chromium(gpu) {
   const bin = find(); if (!bin) throw new Error('no Chromium here; set $CHROMIUM');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'browser-'));
   const chrome = spawn(bin, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--proxy-server=http://127.0.0.1:9', '--no-first-run', '--use-angle=' + gpu, '--enable-unsafe-swiftshader', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
@@ -32,13 +34,19 @@ async function open({ size = [1280, 800], touch = false, gpu = 'swiftshader' } =
     else if (d.method === 'Runtime.consoleAPICalled' && q.type === 'error') errors.push(q.args.map((a) => a.value ?? a.description).join(' '));
   };
   const send = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+  await send('Page.enable'); await send('Runtime.enable');
+  return { errors, send, load: (url) => new Promise((r) => { loaded = r; send('Page.navigate', { url }); }), async quit() { ws.close(); chrome.kill('SIGKILL'); await sleep(200); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } };
+}
+
+async function open({ size = [1280, 800], touch = false, gpu = 'swiftshader' } = {}) {
+  const { errors, send, load, quit } = await (process.env.ENGINE ? require('./engines.js')(process.env.ENGINE, size, touch) : chromium(gpu));
   const ev = async (expression) => { const { result, exceptionDetails: bad } = (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true, userGesture: true })).result; if (bad) throw new Error(`${expression.slice(0, 80)}: ${(bad.exception || {}).description || bad.text}`); return result.value; };
   const frames = () => ev('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))');
   const spot = async (p) => {
     if (Array.isArray(p)) return p;
     const look = (scroll) => ev(`(() => { const e = document.querySelector(${JSON.stringify(p)}); if (!e) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, hidden = !e.contains(document.elementFromPoint(x, y)); if (hidden && ${scroll}) e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); return [x, y, hidden]; })()`);
     let at = await look(true); if (!at) throw new Error('nothing on the page matches ' + p);
-    if (at[2]) { await frames(); at = await look(false); }           // a press right after a scroll can still meet the page as it was before
+    for (let i = 0, was; i < 60 && String(at) !== was; i++) { was = String(at); await frames(); at = await look(false) || at; }      // a page that is still gliding to a place: a hand waits for that
     return at.slice(0, 2);
   };
   const mouse = (type, [x, y], buttons = 0) => send('Input.dispatchMouseEvent', { type, x, y, buttons, ...(type === 'mouseMoved' ? (buttons ? { button: 'left' } : {}) : { button: 'left', clickCount: 1 }) });    // a held move names its button, as a real one does; without it Chromium lets the captured pointer go
@@ -49,7 +57,7 @@ async function open({ size = [1280, 800], touch = false, gpu = 'swiftshader' } =
     move: async (q) => { await move(q); await frames(); },           // while something is held
     async size(w, h, dpr = 1) { await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: touch }); },
     async media(features) { await send('Emulation.setEmulatedMedia', { features: Object.entries(features).map(([name, value]) => ({ name, value })) }); },
-    async go(url) { const done = new Promise((r) => { loaded = r; }); await send('Page.navigate', { url: 'about:blank' }); await done; const next = new Promise((r) => { loaded = r; }); await send('Page.navigate', { url }); await Promise.race([next, sleep(15000)]); await frames(); },
+    async go(url) { await load('about:blank'); await Promise.race([load(url), sleep(15000)]); await frames(); },
     async point(p) { const [x, y] = await spot(p); await mouse('mouseMoved', [x - 4, y]); await mouse('mouseMoved', [x, y]); await frames(); },     // two moves, as a hand arrives
     async press(p) { const q = await spot(p); await down(q); await up(q); await frames(); },
     /** Hold p and move by dx, dy. `held`: stay down, and let go later with b.drop(). */
@@ -59,9 +67,9 @@ async function open({ size = [1280, 800], touch = false, gpu = 'swiftshader' } =
     async type(text) { await send('Input.insertText', { text }); await frames(); },
     /** A photograph: of the window, or with {full: true} of the whole page. */
     async shot(file, { full = false, clip } = {}) { let c = clip && { x: clip[0], y: clip[1], width: clip[2], height: clip[3], scale: 1 }; if (full) { const m = (await send('Page.getLayoutMetrics')).result.cssContentSize; c = { x: 0, y: 0, width: m.width, height: m.height, scale: 1 }; } const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full, ...(c ? { clip: c } : {}) }); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, Buffer.from(r.result.data, 'base64')); },
-    async close() { ws.close(); chrome.kill('SIGKILL'); await sleep(200); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); },
+    close: quit,
   };
-  await send('Page.enable'); await send('Runtime.enable'); await b.size(...size); if (touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await b.size(...size); if (touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
   return b;
 }
 module.exports = { open, find };

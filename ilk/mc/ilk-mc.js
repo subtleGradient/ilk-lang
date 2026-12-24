@@ -703,6 +703,7 @@ ilk-mc[enhanced] ilk-region{border-left-color:var(--vint);background:color-mix(i
       this.append(bar, this.lines);
       this.rowEl = new Map(); this.labEl = new Map(); this.refs = new Map();
       for (const r of rows) this.lines.append(this.makeRow(r));
+      for (const row of this.rowEl.values()) row.onclick = () => {};      // Safari moves a tap to the nearest thing that listens to clicks itself: without this a line beside a button can't be tapped
       if (this.broken && this.rowEl.get(this.broken[0])) this.rowEl.get(this.broken[0]).querySelector('.code').classList.add('c-err');
       this.tip = el('div', 'ilk-tip'); this.tip.hidden = true; this.tip.setAttribute('role', 'status'); this.append(this.tip);
       this.tabIndex = 0; this.setAttribute('role', 'region');

@@ -480,10 +480,13 @@ three repairs below. (Method: the design-goodly skill, with design-execution as 
   flattens the clouds?" could only be solved by comparing two places, so there are two rings now. *Show the consequence, not the measurement*: a chapter of
   milliseconds is where the third of them would have left; now a film stutters one way and runs the other. *Nothing moves under the hand*: a sentence that grew
   pushed the squares away from the finger that was painting them, and the second would have left there. *A picture that needs explaining is folded away*,
-  however handsome it is.
+  however handsome it is. *A question must survive what the reader did before it*: a light turned down in chapter 1 had left chapter 3 without an answer.
+- **In Safari's engine a line beside a button couldn't be tapped.** It moves a tap to the nearest thing that listens to clicks itself, and the lines left that
+  to the list around them. Each line now has a click handler of its own, an empty one. Chromium never showed it, so `tools/browser.js` can now drive WebKit
+  and Firefox as well ([how](../../tools/README.md#pages-in-a-browser-toolsbrowserjs)).
 
 **Checked** (`python3 ilk/mc/test_mc.py`, `test_gloss.py`, `test_wasm.py`; [shoot.js](ilk-mc-listing/shoot.js) in headless Chromium on
-tosh): 69,096 Arm words and 17,367 WebAssembly lines read back, and every line has words. Every committed listing opens without an
+tosh, and in Chrome, Firefox and WebKit on cake): 69,096 Arm words and 17,367 WebAssembly lines read back, and every line has words. Every committed listing opens without an
 error, offline. The 22 comments on `bias` were read against its 79 lines by hand, and none is wrong; the other 17 stories have had
 only the model's second reading. The same first step on the viewer as it was before and as it is now:
 

@@ -17,7 +17,7 @@ function h(spec, at, ...kids) {
 const rich = (s) => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((t) => (t.startsWith('**') ? h('b', null, t.slice(2, -2)) : t[0] === '`' ? h('code', null, t.slice(1, -1)) : t));
 const p = (s, cls) => h(cls ? 'p.' + cls : 'p', null, rich(s));
 const count = (n) => n.toLocaleString('en');
-const ms = (t) => (t < 0.095 ? t.toFixed(2) : t < 9.95 ? t.toFixed(1) : String(Math.round(t))) + ' ms';
+const ms = (t) => (t < 0.995 ? t.toFixed(2) : t < 9.95 ? t.toFixed(1) : String(Math.round(t))) + ' ms';
 /** The smallest step of this browser's clock: 0.1 ms in Chromium, a whole one in Safari and Firefox, far more in a browser set against tracking, where
  *  this gives up waiting. A time below it reads 0, and says nothing but "less". */
 const TICK = Math.min(...Array.from({ length: 4 }, () => { const t = performance.now(); let u = t, n = 0; while (u === t && n++ < 1e5) u = performance.now(); return u > t ? u - t : 100; }));
@@ -33,9 +33,9 @@ const fresh = () => JSON.parse(JSON.stringify(C.DRAFT));
 const LOOP = 4;                                                    // the chapter about the loop
 // Two places on the big cloud, one white and one grey by day, that the first draft makes the same: chapter 3 starts with a ring on each.
 const WHITE = [260.5 / 960, 170.5 / 600], GREY = [146.5 / 960, 180.5 / 600], TURN = (276 * 960 + 492) / (960 * 600);      // and chapter 4 starts in the middle of a row
-// at: the ring's place; a and b: the places of the two rings of chapter 3, and near the one moved last; beat and tick: how far the time has got in the
+// at: the ring's place; a and b: the places of the two rings of chapter 3, near the one moved last, and put: whether someone has moved them; lit: which number of the light was changed last; beat and tick: how far the time has got in the
 // two pictures of an order; line: how many Arm lines have run, from after the set-up on; film: which way of chapter 5 is on the screen, or null
-const S = { ch: 1, p: fresh(), together: true, split: 0.36, at: GREY, moved: false, a: WHITE, b: GREY, near: 'a', turn: TURN, beat: 2, tick: 2, line: 3, film: null, hot: null, look: 'blur', cells: C.cells(C.LOOKS.blur), strength: 1, dot: 5 * 32 + 9, brush: 1 };
+const S = { ch: 1, p: fresh(), together: true, split: 0.36, at: GREY, moved: false, a: WHITE, b: GREY, near: 'a', put: false, lit: 0, turn: TURN, beat: 2, tick: 2, line: 3, film: null, hot: null, look: 'blur', cells: C.cells(C.LOOKS.blur), strength: 1, dot: 5 * 32 + 9, brush: 1 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** Change the program, or anything else in the state, and draw it on the next refresh. */
 const edit = (q) => { Object.assign(S.p, q); stale = true; ask(); };
@@ -75,8 +75,8 @@ function dusk(run, end = size()) {
 const cache = new Map();
 const once = (key, f) => { if (!cache.has(key)) { if (cache.size > 40) cache.clear(); cache.set(key, f()); } return cache.get(key); };
 
-/** For each colour, the values of a byte that program `q` takes to the most that colour can reach, 255 itself aside. */
-const cut = (q) => [0, 1, 2].map((c) => { const top = C.says(q, 255, c); return Array.from({ length: 256 }, (_, v) => v < 255 && C.says(q, v, c) === top); });
+/** For each colour, the values of a byte that program `q` cuts off, at the early stop or at the end. 255 itself is aside. */
+const cut = (q) => [0, 1, 2].map((c) => { const [light, tint] = [[C.LIGHT, q.light], [C.TINT, q.tint]].map(([s, k]) => (q.off.includes(s) ? 1 : k[c])); return Array.from({ length: 256 }, (_, v) => v < 255 && ((q.stop && v * light > 255) || v * light * tint > 255.5)); });
 /** Does this program leave a flat patch: more than a hundredth of the photo, in eight shades or more by day, that now sits at the most each colour can
  *  reach? It looks at every seventh pixel, because it is asked on every frame of a drag. */
 const flat = (q) => once('flat' + JSON.stringify(q) + photo.own + photo.H, () => {
@@ -150,7 +150,7 @@ function number({ get, put, min = 0, max, step = 0.01, px = 2, name, cls, whole,
   return e;
 }
 const RGB = ['red', 'green', 'blue', 'opacity'], LANE = 'RGBA';
-const light = (i) => number({ name: 'light, ' + RGB[i], cls: LANE[i], max: 4, hot: 'light' + i, home: C.PUBLISHED.light[i], get: () => S.p.light[i], put: (v) => edit({ light: S.p.light.map((x, k) => (S.together || k === i ? v : x)) }) });
+const light = (i) => number({ name: 'light, ' + RGB[i], cls: LANE[i], max: 4, hot: 'light' + i, home: C.PUBLISHED.light[i], get: () => S.p.light[i], put: (v) => { S.lit = i; edit({ light: S.p.light.map((x, k) => (S.together || k === i ? v : x)) }); } });
 const tint = (i) => number({ name: 'tint, ' + RGB[i], cls: LANE[i], max: 2, px: 3, hot: 'tint' + i, home: C.PUBLISHED.tint[i], get: () => S.p.tint[i], put: (v) => edit({ tint: S.p.tint.map((x, k) => (k === i ? v : x)) }) });
 const pace = () => number({ name: 'bytes to the next pixel', whole: true, min: 1, max: 64, step: 1, px: 14, home: 4, get: () => S.p.step, put: (v) => edit({ step: v }) });
 
@@ -174,7 +174,7 @@ const closing = (l) => /^\s*(end|\))$/.test(l);
 const LABEL = (l) => /^L\d+:$/.test(l);
 /** A line of code. Pointing at it, or tapping it, says in words what it does. */
 const line = (isa, s, nums, words) => {
-  const e = h('span.l', { 'data-isa': isa, 'data-words': words });
+  const e = h('span.l', { 'data-isa': isa, 'data-words': words }); e.onclick = () => {};      // Safari moves a tap to the nearest thing that listens to clicks itself
   if (!nums) { e.textContent = s.replace(/^ {8}/, ''); return e; }
   const head = /^\s*(.*?(?:f32x4|i32\.const) )/.exec(s)[1], tail = / 1\.0$/.test(s) ? ' 1.0' : '';
   e.append(head, ...nums.flatMap((n, i) => (i ? [' ', n] : [n])), tail);
@@ -370,9 +370,16 @@ function wakeGpu() { if (!gpu && !gpuWhy) try { gpu = new Gpu($('#gpu')); gpu.ph
 
 // ---------------------------------------------------------------------------------------------------- the chapters
 const SIZES = [['this photo', null], ['Full HD', [1920, 1080]], ['4K', [3840, 2160]]];
-const sized = (s) => (s ? s[0] * s[1] : size()), [, HD, UHD] = SIZES.map(([, s]) => s);
-/** How big a picture of chapter 5's film can be. */
-const FILMS = [[5120, 2880, '5K'], [...UHD, '4K'], [3200, 1800], [2560, 1440], [...HD, 'Full HD']];
+const sized = (s) => (s ? s[0] * s[1] : size()), UHD = SIZES[2][1];
+/** The shortest time between two frames of this browser, in milliseconds, while the page has nothing to do: 16.7 on most screens, and 33 in a browser that saves the battery. */
+async function beat() { let last = 0, least = 1000; for (let i = 0; i < 8; i++) { const t = await new Promise(requestAnimationFrame); if (i && t - last > 3) least = Math.min(least, t - last); last = t; } return least; }
+/** The size of a picture for chapter 5's film: as many pixels as four at once can do in two thirds of `due` milliseconds, when the photo takes it `t`. Then one at
+ *  a time is too late in every browser tried, where it takes 1.8 to 4.4 times as long, and what the reader sees is the difference between the two. */
+function filmSize(t, due) {
+  const wide = (n) => Math.sqrt(n / 144) / 10, least = 10 * Math.ceil(wide(size())); let k = clamp(10 * Math.round(wide(size() * due / t / 1.5)), least, 480);      // 16k × 9k pixels; 240 is 4K, 480 is 8K
+  for (; k > least; k -= 40) try { T.room(144 * k * k + 16); break; } catch { /* the browser has no room for that many */ }
+  return [16 * Math.max(k, least), 9 * Math.max(k, least)];
+}
 /** Which steps the program has: a time is good for these, whatever their numbers are. */
 const steps = () => ' ' + S.p.stop + S.p.off;
 /** The program's bytes, with a loop that takes every pixel, however far the one on the page steps. */
@@ -393,14 +400,30 @@ const cpuTime = (s) => times.get('cpu' + sized(s) + steps()), gpuTime = (s) => t
 /** What light and tint make of each colour, together, in the words of someone who mixes colours. */
 function together() {
   const by = [0, 1, 2].map((c) => (S.p.off.includes(C.LIGHT) ? 1 : S.p.light[c]) * (S.p.off.includes(C.TINT) ? 1 : S.p.tint[c]));
+  const they = S.p.off.length ? 'That makes ' : 'Together they make '; if ([0, 1, 2].every((c) => !C.says(S.p, 255, c))) return they + 'everything black.';
   const how = by.map((x) => (Math.abs(x - 1) < 0.005 ? 'as strong as before' : x >= 2 ? x.toFixed(1) + ' times as strong' : Math.round(100 * Math.abs(x - 1)) + '% ' + (x > 1 ? 'stronger' : 'weaker')));
-  return (S.p.off.length ? 'That makes ' : 'Together they make ') + (new Set(how).size === 1 ? 'every colour ' + how[0] : list(how.map((x, c) => RGB[c] + ' ' + x))) + '.' +
+  return they + (new Set(how).size === 1 ? 'every colour ' + how[0] : list(how.map((x, c) => RGB[c] + ' ' + x))) + '.' +
     (S.p.stop && flat(S.p) ? ' Not in the bright places, though: there the mistake gets in the way.' : by.some((x) => x > 1.005) ? ' No colour can pass 255, so the brightest places gain less.' : '');
 }
 /** Which numbers of the chosen pixel pass 255, and where. */
 function passes() {
   const t = trace().trail.find((q) => q.four.some((x) => x > 255.5)); if (!t) return 'In this pixel no number passes 255.';
   const who = RGB.filter((_, i) => t.four[i] > 255.5); return `In this pixel ${list(who)} ${who.length > 1 ? 'pass' : 'passes'} 255 after “${t.step}”.`;
+}
+/** Where these numbers for the light cut a colour of the photo: two places for chapter 3's rings, or null. */
+const bright = (by) => once('bright' + by, () => places(by));
+/** The rings of chapter 3, until someone moves them: on the two places we know in the lake, or, where the present numbers don't cut those, on others. */
+function lay() {
+  if (S.put) return;
+  const home = photo.own ? bright(C.DRAFT.light) || [WHITE, GREY] : [WHITE, GREY], cuts = ([x, y]) => { const i = 4 * (Math.floor(y * photo.H) * photo.W + Math.floor(x * photo.W)); return [0, 1, 2].every((c) => photo.px[i + c] * S.p.light[c] >= 255); };
+  [S.a, S.b] = home.every(cuts) ? home : bright(S.p.light) || home;
+}
+/** Chapter 3's question, or, where nothing is cut that could be found, the way out: the first draft's light, or the lake for a photo without bright places.
+ *  Both take their room all the time, so the list below stays where it is. */
+function hunt([ask_, show]) {
+  const out = h('p.try', null, ...(bright(C.DRAFT.light) ? [`With your numbers for the light the mistake hardly shows: ${photo.own ? 'the bright places' : 'the clouds'} keep their detail. `, btn('Set the light back to ' + C.DRAFT.light[0], () => { keep(); S.put = false; edit({ light: [...C.DRAFT.light] }); lay(); })] :
+    ['The page finds no two bright places in your photo to compare. The lake has some. ', btn('Hunt in the lake', () => use(LAKE))]));
+  return [h('div.room', null, ask_, out), () => { show(); const none = S.p.stop && !bright(S.p.light); ask_.style.visibility = none ? 'hidden' : ''; out.style.visibility = none ? '' : 'hidden'; }];
 }
 /** What chapter 3 says about the picture as it now is, not about which button was pressed. It stands under the step that went out; what is bold in it, or
  *  all of it when nothing is, also stands under the photo, which is always in sight. */
@@ -413,7 +436,7 @@ function verdict() {
   if (!S.p.stop) {
     const c3 = [0, 1, 2], most = (c) => 255 * S.p.light[c], end = (c) => most(c) * S.p.tint[c], over = c3.filter((c) => end(c) > 255.5), saved = c3.filter((c) => most(c) > 255.5 && end(c) <= 255.5);
     return '**That was the step, and the detail is back.** The stop came too early: it cut every bright number to the same 255, and no later step could tell them apart. The program still stops at 255, but at the very end.' +
-      (saved.length ? ` By then the tint has brought ${list(saved.map((c) => RGB[c]))} down, so ${saved.length > 1 ? 'their' : 'its'} shades survive.` + (over.length ? ` Only the brightest ${list(over.map((c) => RGB[c]))} is still cut.` : '') : '') + ' The rule to take away: **darken first, brighten last**.';
+      (saved.length ? ` By then the tint has brought ${list(saved.map((c) => RGB[c]))} down, so ${saved.length > 1 ? 'their' : 'its'} shades survive.` + (over.length ? ` Only the brightest ${list(over.map((c) => RGB[c]))} is still cut.` : '') : '') + ' The rule to take away: **cut last**.';
   }
   return !S.p.off.length ? '' : still ? 'That changes the look, but the bright places are still flat. Restore it, and try another.' : lost ? 'The detail is back, but the look went with it. Restore it, and find the step that only cuts.' : 'That isn’t the one. Restore it, and try another.';
 }
@@ -457,7 +480,7 @@ const armed = () => { const px = pixel(), runs = once('arm' + now.key + px, () =
 const nth = (n) => (n === 2 ? 'second' : n === 3 ? 'third' : n + 'th'), WAYS = { one: 'One at a time', four: 'Four at once' };
 const CHAPTERS = [
   { nav: 'A number', title: 'Change a number', stage: 'split', make() {
-    const box = h('input', { type: 'checkbox', on: { change: (ev) => set({ together: ev.target.checked }) } }), link = h('label.small.link', null, box, 'keep all three the same'); box.checked = S.together;
+    const box = h('input', { type: 'checkbox', on: { change: (ev) => { set({ together: ev.target.checked }); if (S.together) { keep(); edit({ light: S.p.light.map(() => S.p.light[S.lit]) }); } } } }), link = h('label.small.link', null, box, 'keep all three the same');
     const all = hex(), under = WIDE.matches, left = () => 2 - S.p.off.length;      // left: how many of the two steps are still in
     if (under) aside(all[0]);
     return page(
@@ -465,6 +488,7 @@ const CHAPTERS = [
       p(`A machine can only run a program that is a row of bytes. Those bytes are its **machine code**, and ${under ? 'under the photo' : 'below the lines'} you see all of them. The lines here say the same thing for people to read, one line for each small step. So when you change a line, you change the machine code.`),
       live(() => ['You took out both steps that make the look. Restore them in chapter 3, or press Start over.', 'You took out one of the two steps that make the look. This is the other.', 'These two steps make the look. You judge by looking; no coding needed.'][left()]),
       live(() => left() && 'Take hold of a number and drag it sideways.', 'try'),
+      [null, () => { if (new Set(S.p.light).size > 1) S.together = false; box.checked = S.together; }],      // Undo, or a link, can bring three different numbers
       program({ open: (n) => n === C.LIGHT || n === C.TINT, link }),
       under ? [null, all[1]] : all,
       live(() => left() && together()),
@@ -480,14 +504,14 @@ const CHAPTERS = [
     p('These numbers are real. The program ran on this pixel, with extra lines that wrote them down after every step.'),
     p('The lines work like a pile of cards: each one takes what it needs from the top, and leaves its result there for the next.'),
     p('**The words for it.** Watching one thing go through a program, step by step, is a **trace**.', 'word')) },
-  { nav: 'The mistake', title: 'Find the step that flattened the clouds', stage: 'hunt', make: () => page(
+  { nav: 'The mistake', title: 'Find the step that flattened the clouds', stage: 'hunt', make: () => { lay(); return page(
     live(() => (!photo.own ? 'By day the clouds have detail. In the first draft of dusk they are one flat colour.' : flat(C.DRAFT) ? 'By day the bright places in your photo have detail. In the first draft of dusk the brightest are one flat colour.' :
       'The first draft of dusk makes bright places flat. In your photo that hardly shows; the lake shows it better.') + ' One step of the program did that.'),
-    live(() => (!photo.own && same([S.a, S.b], [WHITE, GREY]) ? 'Ring A is on a white part of the cloud, ring B on a grey one.' : 'Put rings A and B on two bright places that differ by day.') + ' After which step do their colours come out the same? Take that step out.', 'try'),
+    hunt(live(() => (!photo.own && same([S.a, S.b], [WHITE, GREY]) ? 'Ring A is on a white part of the cloud, ring B on a grey one.' : S.put || !bright(S.p.light) ? 'Put rings A and B on two bright places that differ by day.' : 'Rings A and B are on two bright places that differ by day.') + ' After which step do their colours come out the same? Take that step out.', 'try')),
     closeUps(),
     program({ open: PIXEL, walk: true, hunt: true }),
-    live(() => !S.p.stop && '**The same with layers.** Put a Color Dodge layer in #606060 on a photo, which makes it 1.6 times as bright, and a Multiply layer in #CC7D73 on top. ' + (photo.own ? 'The brightest places' : 'The clouds') + ' go flat, because each layer stops at 255 before the next one starts. Put the Multiply layer underneath, and they keep their detail. Darken first, brighten last.'),
-    live(() => !S.p.stop && '**The words for it.** Cutting off what doesn’t fit is **clipping**, a word you may know from lost highlights in a photo. No later step can bring the detail back, so cut as late as you can.', 'word')) },
+    live(() => !S.p.stop && '**The same with layers.** Put a Color Dodge layer in #606060 on a photo, which makes it 1.6 times as bright, and a Multiply layer in #CC7D73 on top. ' + (photo.own ? 'The brightest places' : 'The clouds') + ' go flat: each layer stops at 255 before the next one starts, and that stop can’t be taken out. The order can be changed. Put the Multiply layer underneath, and the detail stays. So with layers it is **darken first, brighten last**.'),
+    live(() => !S.p.stop && '**The words for it.** Cutting off what doesn’t fit is **clipping**, a word you may know from lost highlights in a photo. No later step can bring the detail back, so cut as late as you can.', 'word')); } },
   { nav: 'The loop', title: 'Now the whole photo', stage: 'turn', cap: () => S.p.step !== 4 && (S.p.step % 4 ? 'It lands in the middle of pixels, and mixes up their colours.' : `Only every ${nth(S.p.step / 4)} pixel is done.`), make() {
     const range = h('input', { type: 'range', min: 0, max: 1000, 'aria-label': 'How far the loop has got', on: { input: () => { S.play = false; set({ turn: range.value / 1000 }); } } });
     const play = btn('Run it slowly', () => { if (!S.play && (S.turn >= 1 || S.turn === TURN)) S.turn = 0; S.play = !S.play && { from: S.turn * size() }; ask(); });      // from the top, unless someone has chosen a place
@@ -498,11 +522,11 @@ const CHAPTERS = [
       p('Press **Run it slowly**. It starts pixel by pixel and gets faster. Or drag from the top of the photo down, and watch the program pass.', 'try'),
       [h('div.tools', null, play, next, range), () => { if (document.activeElement !== range || S.play) range.value = S.turn * 1000; play.textContent = S.play ? 'Stop' : 'Run it slowly'; next.disabled = S.turn >= 1; }],
       live(() => { const k = reached(), rest = size() - k; return `At pixel ${count(k)} of ${count(size())}. ` + (rest ? 'Is this the end? No: go round again.' : 'Is this the end? Yes: the program is done.'); }),
+      loupe(),                                                      // on a phone right under the buttons: at first it is the only place where anything is seen to happen
       p('A pixel is 4 bytes, so the program moves on by 4. Drag the 4 in `i32.const 4` to 8, and look at the enlarged part. Then try 5.', 'try'),
-      loupe(),                                                      // on a phone between the buttons and the 4, in sight of both
       program({ open: (n) => n === 'next pixel' }),
       live(() => (S.p.step === 4 ? '' : (S.p.step % 4 ? `${many(S.p.step, 'byte')} is not a whole number of pixels, so the program keeps landing in the middle of one, and treats ${S.p.step % 2 ? 'green' : 'blue'} as if it were red. It can’t tell. It does what the number says.` : `${S.p.step} bytes is ${S.p.step / 4} pixels, so only every ${nth(S.p.step / 4)} pixel is done.`) + ' In the other chapters it moves on by 4 again.')),
-      p(`${photo.own ? 'Your' : 'This'} photo has ${count(size())} pixels. A film in 4K has 8.3 million of them in every picture, and needs up to 60 pictures a second. Can the program keep up? In the next chapter you see it try.`),
+      p(`${photo.own ? 'Your photo' + (photo.k < 0.995 ? ', made smaller for this page,' : photo.k > 1.005 ? ', made larger for this page,' : '') : 'This photo'} has ${count(size())} pixels. A 4K film has 8.3 million in every picture, and up to 60 pictures a second. How many pixels can the program do in time? In the next chapter you see it try.`),
       p('**The words for it.** Lines that are run again and again are a **loop**. One time round is a **turn**, or an iteration.', 'word'));
   } },
   { nav: 'Four at once', title: 'Fast: four at once', stage: 'pick', remake: true, fixed: true, clock: false, cap: () => S.film && `${WAYS[S.film]}: ${film.rate[S.film] || '…'} pictures a second.`, make() {
@@ -513,23 +537,23 @@ const CHAPTERS = [
     (async () => {
       await wait(60);
       const run = (b) => dusk(M.load(b)).slice(), a = run(bytes.one), b = run(bytes.four); same = a.reduce((k, x, i) => k + (x !== b[i]), 0); ask();
-      const t = await time('cpu' + size() + steps(), bytes.four, size()); if (!here()) return;
-      film.size = FILMS.find((s) => t * sized(s) / size() < 0.66 * FRAME) || HD; ask();      // the biggest that four at once has done with some time to spare, so what the reader sees is the difference between the two, on a slow machine and on a fast one
+      film.gap = await beat(); const t = await time('cpu' + size() + steps(), bytes.four, size()); if (!here()) return;
+      film.size = filmSize(t, due()); ask();
       for (const way in WAYS) { await time(way + sized(film.size) + steps(), bytes[way], sized(film.size)); if (!here()) return; ask(); }
     })();
-    const SAME = 'Both make the same picture, down to the last byte. The clock tells them apart:', named = () => { const [w, h, name] = film.size || FILMS[2]; return name ? name + ' picture' : `picture of ${w} × ${h} pixels`; };
-    const uhd = (t) => t * sized(UHD) / sized(film.size || FILMS[2]), both = (one, four) => `One at a time reached **${one}** pictures a second, and four at once **${four}**.`, BUSY = ' Your computer seems busy with other things. Try again in a moment.';
-    const seen = ({ one, four }) => (!one && !four ? 'How many pictures a second will each of them make?' : one && four ? both(one, four) + (Math.min(one, four) > 900 / film.gap ? ' Both keep up with your screen.' : four < 1.1 * one && clock('one') > 1.2 * clock('four') ? BUSY : '') : `${one ? WAYS.one : WAYS.four} reached **${one || four}** pictures a second. Now press the other one.`);
-    const faster = (one, four) => `This is how long your processor (CPU) takes for one ${named()}. ` + (one / four < 1.05 ? 'Here four at once is no faster.' : `Four at once is **${(one / four).toFixed(1)} times** as fast` + (four < FRAME && one > FRAME ? ': the difference between a film that stutters and one that runs.' : '.')) + (uhd(four) > FRAME ? ` A 4K picture would take it about ${ms(uhd(four))}, too long for 60 a second. The next chapter has a faster chip.` : '');
+    const SAME = 'Both make the same picture, down to the last byte. The clock tells them apart:', made = ([w, h]) => `Every picture of the film is made on your processor while you watch. It has ${w} × ${h} pixels, about as many as four at once can do in time here, and you see a part of it.`;
+    const due = () => Math.max(FRAME, film.gap), uhd = (t) => t * sized(UHD) / sized(film.size || UHD), both = (one, four, all) => `One at a time reached **${one}** pictures a second, and four at once **${four}**${all ? ', about as many as your screen can show' : ''}.`, EVEN = ' The same, this time. The clock below is more exact.', slow = (n) => ` Your browser shows no more than ${n} at the moment, perhaps to save the battery.`;
+    const seen = ({ one, four }) => (!one && !four ? 'How many pictures a second will each of them make?' : one && four ? both(one, four, film.gap < 1.5 * FRAME && four > 900 / film.gap && one < 0.9 * four) + (film.gap > 1.5 * FRAME ? slow(5 * Math.round(200 / film.gap)) : Math.min(one, four) > 900 / film.gap ? ' Both keep up with your screen.' : four < 1.1 * one && clock('one') > 1.2 * clock('four') ? EVEN : '') : `${one ? WAYS.one : WAYS.four} reached **${one || four}** pictures a second. Now press the other one.`);
+    const faster = (one, four) => `This is how long your processor (CPU) takes for one picture of the film. ` + (one / four < 1.05 ? 'Here four at once is no faster.' : `Four at once is **${(one / four).toFixed(1)} times** as fast` + (four < due() && one > due() ? ': the difference between a film that stutters and one that runs.' : '.')) + ` A 4K picture, 3840 × 2160, would take it about ${ms(uhd(four))}: ${uhd(four) > FRAME ? 'too long' : 'fast enough'} for 60 a second. The next chapter has a faster chip.`;
     const block = (steps, pale) => steps.flatMap((s) => s.lines).map((l) => { const e = line('wasm', l); if (pale) e.className += ' pale'; return e; });
-    const plays = Object.keys(WAYS).map((way) => btn('▶\uFE0E ' + WAYS[way], () => { if (S.film === way) return set({ film: null }); film.at = []; film.idle = 3; delete film.rate[way]; if (!S.film) film.from = null; set({ film: way }); }, { 'data-way': way })), stop = btn('Stop', () => set({ film: null }));
+    const plays = Object.keys(WAYS).map((way) => btn('▶\uFE0E ' + WAYS[way], () => { if (S.film === way) return set({ film: null }); film.at = []; delete film.rate[way]; if (!S.film) film.from = null; set({ film: way }); }, { 'data-way': way })), stop = btn('Stop', () => set({ film: null }));
     return page(
-      p('Many screens show 60 pictures a second. For a film, that leaves the program 16.7 ms for each picture, and in 4K a picture has 8.3 million pixels.'),
+      p('Many screens show 60 pictures a second. For a film, that leaves the program 16.7 ms for each picture.'),
       p('Here are two versions of your program. One does the colours of a pixel one after the other: red, then green, then blue. The other, which you have been changing all along, does all four numbers at the same time.'),
       p('Turn the photo into a film. Press one, then the other.', 'try'),
       [h('div.tools', { role: 'group', 'aria-label': 'The film' }, plays, stop), () => { for (const b of plays) b.setAttribute('aria-pressed', b.dataset.way === S.film); stop.disabled = !S.film; }],
-      live(() => seen(film.rate), '', both(60, 60) + BUSY),
-      live(() => 'Every picture is made on your processor while you watch.' + (film.size ? ` Each is a whole ${named()}, and you see a part of it.` : ''), 'small', `Every picture is made on your processor while you watch. Each is a whole ${named()}, and you see a part of it.`),
+      live(() => seen(film.rate), '', both(60, 60) + slow(60)),
+      live(() => film.size && made(film.size), '', made(UHD)),
       live(() => (same === null ? '' : same ? `${count(same)} bytes of the two pictures differ.` : SAME), '', SAME),
       bars(() => Object.keys(WAYS).map((way) => [WAYS[way].toLowerCase(), clock(way) < Infinity && clock(way)])),
       live(() => clock('one') + clock('four') < Infinity && faster(clock('one'), clock('four')), '', faster(100, 16)),
@@ -540,7 +564,7 @@ const CHAPTERS = [
         const made = course(pixel()), names = moves('pack').map(([x]) => x), k = names.length, rows = RGB.map((_, c) => made.map((v) => ({ text: Math.abs(v[c] - Math.round(v[c])) < 0.05 ? String(Math.round(v[c])) : v[c].toFixed(1) })));
         return { names, end: 3 * k, sides: [{ title: '**One at a time**', rows: rows.slice(0, 3), labels: RGB, when: (r, s) => r * k + s }, { title: '**Four at once**', rows, labels: RGB, when: (r, s) => s }] };
       }),
-      live(() => { const k = moves().length, t = Math.min(S.beat, 3 * k), done = Math.floor(t / k); return !t ? 'Nothing is done yet.' : t === 3 * k ? 'Now both are done. On the left, opacity never had a turn: nothing changes it.' : `After ${many(t, 'moment')}, four at once ${t >= k ? 'is done' : `has taken all four through ${many(t, 'step')}`}, and one at a time ${['is still busy with red', 'has finished red', 'has finished red and green'][done]}.`; }),
+      live(() => { const k = moves().length, t = Math.min(S.beat, 3 * k), done = Math.floor(t / k); return !t ? 'Nothing is done yet.' : t === 3 * k ? `Now both are done: four at once after ${many(k, 'moment')}, one at a time after ${3 * k}. (It never did opacity, because nothing changes that.) The clock doesn’t say exactly three times, because real steps don’t all take equally long.` : `After ${many(t, 'moment')}, four at once ${t >= k ? 'is done' : `has taken all four through ${many(t, 'step')}`}, and one at a time ${['is still busy with red', 'has finished red', 'has finished red and green'][done]}.`; }),
       fold(`The lines of both: ${3 * n(red)} one at a time, ${n(wide)} four at once`, readable(h('div.sideby', null, h('div.head', null, 'red, then lines like these for green and for blue'), h('div.head', null, 'all four together'), h('div.code', null, block(red), block(rest, true)), h('div.code', null, block(wide))))),
       p('**The words for it.** Numbers that stand side by side and are worked on together are a **vector**. (In a drawing program the word means something else.) One instruction for all of them is **SIMD**, short for single instruction, multiple data. It is more speed from the same chip.', 'word'));
   } },
@@ -591,8 +615,8 @@ const CHAPTERS = [
   { nav: 'Extra: Arm', extra: true, title: 'Extra: the lines an Arm chip runs', stage: 'pick', fixed: true, facts: () => { const all = C.armSteps(DATA, S.p).flatMap((s) => s.lines).filter((l) => !LABEL(l)), n = all.filter((l) => /^\.float/.test(l)).length; return `${4 * all.length} bytes of program: ${all.length - n} lines and ${n} stored numbers, 4 bytes each`; }, make() {
     const root = h('div.sideby.said.lines'), range = h('input', { type: 'range', min: 0, 'aria-label': 'Which line has just run', on: { input: () => set({ line: +range.value }) } });
     const hand = values(), boxes = [['v0', 'the pixel; its first part is s0', hand], ['v1', 'the light'], ['v2', 'the tint'], ['x0', 'which pixel'], ['x1', 'pixels left'], ['x2', 'where the numbers are']].map(([k, what, e]) => ({ k, e: h('div.box.b' + k[0] + (e ? '.wide' : ''), null, h('span.what', null, h('b', null, k), ' ' + what), e || h('span.val')) }));
-    const step = (by) => btn(by < 0 ? 'Back' : 'Next line', () => set({ line: clamp(S.line + by, 0, +range.max) }));
-    const code1 = h('code'), said = h('b'), stepper = h('div', { role: 'status' }, h('div.tools', null, step(-1), step(1), range), h('div.now', null, code1, said), h('div.boxes', null, boxes.map((b) => b.e))); let made = '', code = [], seen = -1;
+    const step = (by) => btn(by < 0 ? 'Back' : 'Next line', () => set({ line: clamp(S.line + by, 0, +range.max) })), ends = [step(-1), step(1)], below = () => root.classList.toggle('below', root.scrollHeight - root.scrollTop - root.clientHeight > 4); root.addEventListener('scroll', below, { passive: true });
+    const code1 = h('code'), said = h('b'), stepper = h('div', { role: 'status' }, h('div.tools', null, ends, range), h('div.now', null, code1, said), h('div.boxes', null, boxes.map((b) => b.e))); let made = '', code = [], seen = -1;
     const UNSET = 'not set yet';
     const val = (t, k) => (k === 'x0' ? (t.x[0] ? 'the next one' : 'the one in the ring') : k === 'x1' ? String(t.x[1]) : k === 'x2' ? (t.x[2] ? 'at L3' : UNSET) : t.v[+k[1]].some((x) => x) ? t.v[+k[1]].map((x) => (Math.abs(x - Math.round(x)) < 0.005 ? Math.round(x) : +x.toFixed(2))).join('  ') : UNSET);
     const show = () => {
@@ -602,11 +626,11 @@ const CHAPTERS = [
         const row = (l) => { const e = h('span.l', null, l); if (!LABEL(l)) code.push(e); return [e, LABEL(l) ? (l === 'L3:' ? 'the place x2 points to' : 'a place to jump to') : C.JOB[l]]; };
         root.replaceChildren(...worded(all.flatMap((s) => (s.name === 'light' || s.name === 'tint' ? [...(s.name === 'light' ? [['the stored numbers']] : []), ...s.lines.filter(LABEL).map(row), [h('span.l', null, '.float ' + s.lines.filter((l) => !LABEL(l)).map((l) => l.slice(7)).join(', ')), 'the ' + s.name]] : [[s.name || 'set up'], ...s.lines.map(row)]))));
       }
-      const { runs, i } = armed(), r = runs[i], q = runs[i - 1] || r; range.max = runs.length - 1; range.value = i;
+      const { runs, i } = armed(), r = runs[i], q = runs[i - 1] || r; range.max = runs.length - 1; range.value = i; ends[0].disabled = !i; ends[1].disabled = i === runs.length - 1;
       code.forEach((e, k) => e.classList.toggle('on', r.n === k));
       root.style.maxHeight = WIDE.matches ? Math.max(260, innerHeight - root.getBoundingClientRect().top - scrollY - 20) + 'px' : '';      // beside the photo the lines end where the window does, and scroll by themselves
       if (i !== seen && seen >= 0 && code[r.n]) { const at = () => stepper.getBoundingClientRect().top, was = at(), y = scrollY; code[r.n].scrollIntoView({ block: 'nearest' }); if (Math.abs(at() - was) > 0.5) scrollTo(0, y); }      // never the button from under the hand: where that would happen the page stays, and the line stands beside the button anyway
-      seen = i;
+      seen = i; below();
       for (const b of boxes) { const a = val(r, b.k); b.e.classList.toggle('new', a !== val(q, b.k)); if (b.k !== 'v0') b.e.lastChild.textContent = a; else { hand.style.visibility = a === UNSET ? 'hidden' : 'visible'; hand.show(r.v[0], q.v[0]); } }
       code1.textContent = r.line; said.textContent = i ? C.JOB[r.line] + (r.wrote && !q.wrote ? '. The new pixel is in the photo.' : '') : 'Nothing has run yet. x0 and x1 are filled in beforehand: which pixel, and how many.';
     };
@@ -664,8 +688,8 @@ function neural() {
     }
     x.putImageData(tab.img, 0, 0); x.fillStyle = '#ff7a45'; x.fillRect(0, S.dot - 1, 512, 3);
   };
-  const SQUARES = 'How much a new pixel takes from the old ones around it. The middle square is the pixel itself. Only the proportions count: the page scales the numbers so that together they make 1, and the picture stays about as bright.';
-  const what = live(() => (S.look === 'mirror' ? 'Mirror takes nothing from the pixels around it, so these squares are empty. Each new pixel takes only from the one straight across the photo.' : SQUARES), 'small', SQUARES);
+  const AROUND = 'How much a new pixel takes from the old ones around it. The middle square is the pixel itself.', SCALED = ' Only the proportions count: the page scales the numbers so that together they make 1, and the picture stays about as bright.', ROW = ' The table has a row for each of the 512 new pixels: these numbers, and a 0 for every old pixel further away.';
+  const what = live(() => (S.look === 'mirror' ? 'Mirror takes nothing from the pixels around it, so these squares are empty. Each new pixel takes only from the one straight across the photo, so its row in the table has a single 1.' : AROUND + (S.look !== 'painted' || sum() >= 0.25 ? SCALED : '') + ROW), 'small', AROUND + SCALED + ROW);
   const sum = () => S.cells.reduce((a, x) => a + x, 0), note = live(() => [S.look !== 'painted' || sum() >= 0.25 ? '' : S.cells.every((x) => !x) ? 'All of yours are 0, so nothing is left: the picture is black.' : sum() <= -0.25 ? 'Yours add up to less than 0. They take away more light than they add, so most of the picture is black.' : 'Yours add up to about 0, so there is nothing to scale, and mostly edges are left.',
     S.strength === 1 ? '' : S.strength ? `Then the brightness makes it ${S.strength} times as bright.` : 'A brightness of 0 makes everything black.'].filter(Boolean).join(' '), 'small');      // below the squares, because its length changes and they must not move under the hand
   const rows = live(() => 'Every row is one new pixel, and every dot in it an old pixel that it takes from. The orange row is the pixel you chose. ' + (S.look === 'mirror' ? 'In each row there is one dot, for the pixel across.' : 'The next row is the pixel beside it. It takes from places that lie one further along, and that makes the stripes.'), 'small');
@@ -705,8 +729,8 @@ function leave() {
     live(() => (now.published ? 'You have the finished program: 1.6 for the light; 0.8, 0.49 and 0.45 for the tint.' : same(S.p, fresh()) ? 'This is still the first draft, with the early stop that flattens the clouds. Chapter 3 is where you take it out.' :
       'This is your version. The page has tried it on every value a pixel can hold, and ' + (now.check[1] ? 'some come out wrong, so don’t take it with you yet.' : 'it does what its lines say.')) + ' Take what you need.'),
     h('div.take', null, h('h2', null, 'The picture'), take(saver('Save the picture', picture), 'What the program makes of the photo, in full size. To use another one, press “Use your own photo” first.')),
-    h('div.take', null, h('h2', null, 'Any picture or video on a web page: a line of CSS'), p('Light and tint fit into one filter. The browser picks the chip.' + (S.p.stop ? '' : ' Unlike brightness with a Multiply layer on top, it keeps the clouds, because nothing is cut in between.')),
-      copier('Copy the CSS filter', () => C.filter(S.p), 'With your numbers in it. The text says where each part goes.', true)),
+    h('div.take', null, h('h2', null, 'Any picture or video on a web page: a CSS filter'), p('Light and tint fit into one filter. The browser picks the chip.' + (S.p.stop ? '' : ' Unlike brightness with a Multiply layer on top, it keeps the clouds, because nothing is cut in between.')),
+      copier('Copy the CSS filter', () => C.filter(S.p), 'With your numbers in it. It goes into the page once, and its last line says what to give a picture or a video.', true)),
     h('div.take', null, h('h2', null, 'A picture now and then: the processor'), p('It starts at once, needs nothing set up, and works in all big browsers since 2023.'),
       copier('Copy for a web page', () => C.snippet(wasm()), 'A few lines of JavaScript with the program inside, for whoever builds your site.'),
       take(saver('Save the program', () => save(name() + '.wasm', wasm(), 'application/wasm')), 'Only the bytes, as a file for a developer.'),
@@ -736,11 +760,10 @@ function newPhoto() {
 }
 /** Chapter 5's film: a window that wanders over the photo made larger. Each picture is cut out, goes through the program and is shown before the next one
  *  is begun, so if the film stutters, it is the program that is late. The part that is seen lies at the front of a big picture, and the program works through all of it.
- *  ways: the two programs; size: of the big picture, or null while that is being found out; at: when the pictures of the last second were due; gap: the shortest
- *  time between two frames of the screen; rate and ms: the most pictures a second, and the least milliseconds for one, that each way has reached. */
-const film = { ways: {}, size: null, src: null, from: 0, at: [], said: 0, idle: 0, last: 0, gap: 1000, rate: {}, ms: {} };
+ *  ways: the two programs; size: of the big picture, or null while that is being found out; at: when the pictures of the last second were due; gap: the browser's own
+ *  pace; rate and ms: the most pictures a second, and the least milliseconds for one, that each way has reached. */
+const film = { ways: {}, size: null, src: null, from: 0, at: [], said: 0, gap: FRAME, rate: {}, ms: {} };
 function roll(t) {
-  if (t - film.last > 3) film.gap = Math.min(film.gap, t - film.last); film.last = t; if (film.idle) { film.idle--; return; }      // first a few frames without any work: they show the screen's own pace
   const { W, H } = photo, w = Math.round(1.6 * W), tall = Math.round(1.6 * H), n = sized(film.size);
   if (!film.src) { const x = h('canvas', { width: w, height: tall }).getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(dayCanvas, 0, 0, w, tall); film.src = x.getImageData(0, 0, w, tall).data; }
   film.from ??= t; if (!film.at.length) { spread(n); film.said = t; }
@@ -794,13 +817,13 @@ function drawDots() {
 { // one hand on the photo
   const at = (ev, e) => { const r = e.getBoundingClientRect(); return [clamp((ev.clientX - r.left) / r.width, 0, 1), clamp((ev.clientY - r.top) / r.height, 0, 1)]; };
   let held = null;                                                // the ring under the hand, or anything true for the other pictures
-  const move = (ev) => { const [x, y] = at(ev, pic), mode = CHAPTERS[S.ch - 1].stage; if (mode === 'split') set({ split: x }); else if (mode === 'pick' || mode === 'hunt') set({ [held]: [x, y], near: held, moved: true }); else if (mode === 'turn') { S.play = false; set({ turn: clamp((Math.floor(y * photo.H) + x) / photo.H, 0, 1) }); } };
+  const move = (ev) => { const [x, y] = at(ev, pic), mode = CHAPTERS[S.ch - 1].stage; if (mode === 'split') set({ split: x }); else if (mode === 'pick' || mode === 'hunt') set({ [held]: [x, y], near: held, moved: true, put: S.put || held !== 'at' }); else if (mode === 'turn') { S.play = false; set({ turn: clamp((Math.floor(y * photo.H) + x) / photo.H, 0, 1) }); } };
   pic.addEventListener('pointerdown', (ev) => { if (ev.button || !pic.classList.contains('move')) return; ev.preventDefault(); const [x, y] = at(ev, pic), far = (k) => Math.hypot((x - S[k][0]) * photo.W, (y - S[k][1]) * photo.H);
     held = ringB.hidden ? 'at' : far('b') < far('a') ? 'b' : 'a'; pic.setPointerCapture(ev.pointerId); (split.hidden ? (held === 'b' ? ringB : ring) : split).focus({ preventScroll: true }); move(ev); });
   pic.addEventListener('pointermove', (ev) => { if (held) move(ev); });
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) pic.addEventListener(t, () => { held = null; });
   split.addEventListener('keydown', (ev) => { const by = { ArrowLeft: -0.02, ArrowRight: 0.02, Home: -1, End: 1 }[ev.key]; if (by) { ev.preventDefault(); set({ split: clamp(S.split + by, 0, 1) }); } });
-  for (const e of [ring, ringB]) e.addEventListener('keydown', (ev) => { const by = ARROWS[ev.key], k = e === ringB ? 'b' : ringB.hidden ? 'at' : 'a', step = ev.shiftKey ? 1 : 12; if (by) { ev.preventDefault(); set({ [k]: [clamp(S[k][0] + by[0] * step / photo.W, 0, 0.999), clamp(S[k][1] + by[1] * step / photo.H, 0, 0.999)], near: k, moved: true }); } });
+  for (const e of [ring, ringB]) e.addEventListener('keydown', (ev) => { const by = ARROWS[ev.key], k = e === ringB ? 'b' : ringB.hidden ? 'at' : 'a', step = ev.shiftKey ? 1 : 12; if (by) { ev.preventDefault(); set({ [k]: [clamp(S[k][0] + by[0] * step / photo.W, 0, 0.999), clamp(S[k][1] + by[1] * step / photo.H, 0, 0.999)], near: k, moved: true, put: S.put || k !== 'at' }); } });
   const nd = $('#newdots'); let on = false; const pick = (ev) => { const [x, y] = at(ev, nd); set({ dot: Math.min(15, Math.floor(y * 16)) * 32 + Math.min(31, Math.floor(x * 32)) }); };
   nd.addEventListener('pointerdown', (ev) => { ev.preventDefault(); on = true; nd.setPointerCapture(ev.pointerId); pick(ev); }); nd.addEventListener('pointermove', (ev) => { if (on || ev.pointerType === 'mouse') pick(ev); });
   for (const t of ['pointerup', 'pointercancel']) nd.addEventListener(t, () => { on = false; });
@@ -825,17 +848,26 @@ function tell() {
   facts.check.title = 'After every change the page runs the program on all 256 values of all four channels, and compares with plain arithmetic.';
 }
 /** Put another photo in, with the rings where they say most, and make the chapter again: its times and comparisons were about the old one. */
-const use = (q) => { photo = q; newPhoto(); [S.a, S.b] = q.own ? places() : [WHITE, GREY]; S.at = S.b; S.near = 'a'; S.moved = false; shown = 0; ask(); };
-/** The brightest place where the first draft cuts all three colours, and the darkest one some way off, both clear of the photo's edges and with
- *  neighbours like them. The step that cuts them then makes them the same, and no other. Without such places, those of the lake. */
-function places() {
-  const { W, H, px } = photo, by = C.DRAFT.light, cuts = (i) => [0, 1, 2].every((c) => px[4 * i + c] * by[c] >= 255), most = (worth) => {
-    let top = -Infinity, at = null;
-    for (let i = 0; i < W * H; i += 7) if (cuts(i) && [i - 6, i + 6, i - 6 * W, i + 6 * W].every(cuts)) { const x = (i % W + 0.5) / W, y = (Math.floor(i / W) + 0.5) / H, v = x > 0.05 && x < 0.95 && y > 0.1 && y < 0.94 ? worth(px[4 * i] + px[4 * i + 1] + px[4 * i + 2], x, y) : -Infinity; if (v > top) { top = v; at = [x, y]; } }
-    return at;
-  };
-  const a = most((sum) => sum), b = a && most((sum, x, y) => (Math.hypot(x - a[0], (y - a[1]) * H / W) > 0.1 ? -sum : -Infinity));
-  return b ? [a, b] : [WHITE, GREY];
+const use = (q) => { photo = q; newPhoto(); S.put = false; lay(); S.at = S.b; S.near = 'a'; S.moved = false; shown = 0; ask(); };
+/** Every seventh pixel of the photo that is clear of its edges, five numbers each: which one, the least red, green and blue of it and four neighbours, and how
+ *  bright it is. Found once for a photo, because chapter 3 asks for bright places on every frame of a drag. */
+function spots() {
+  const { W, H, px } = photo, all = [];
+  for (let i = 0; i < W * H; i += 7) {
+    const x = (i % W + 0.5) / W, y = (Math.floor(i / W) + 0.5) / H; if (x < 0.05 || x > 0.95 || y < 0.1 || y > 0.94) continue;
+    const least = (c) => Math.min(px[4 * i + c], px[4 * (i - 6) + c], px[4 * (i + 6) + c], px[4 * (i - 6 * W) + c], px[4 * (i + 6 * W) + c]);
+    all.push(i, least(0), least(1), least(2), px[4 * i] + px[4 * i + 1] + px[4 * i + 2]);
+  }
+  return Int32Array.from(all);
+}
+/** The brightest place where the numbers `by` for the light cut all three colours, and the darkest one some way off, both with neighbours like them. The step
+ *  that cuts them then makes them the same, and no other. Null without such places. */
+function places(by) {
+  const { W, H } = photo, all = photo.spots ??= spots(), at = (i) => [(i % W + 0.5) / W, (Math.floor(i / W) + 0.5) / H], cuts = (k) => all[k + 1] * by[0] >= 255 && all[k + 2] * by[1] >= 255 && all[k + 3] * by[2] >= 255;
+  let a = null, b = null, top = -1, low = 766;
+  for (let k = 0; k < all.length; k += 5) if (all[k + 4] > top && cuts(k)) { top = all[k + 4]; a = at(all[k]); }
+  for (let k = 0; a && k < all.length; k += 5) if (all[k + 4] < low && cuts(k)) { const q = at(all[k]); if (Math.hypot(q[0] - a[0], (q[1] - a[1]) * H / W) > 0.1) { low = all[k + 4]; b = q; } }
+  return b ? [a, b] : null;
 }
 /** Someone's own photo, on this page only: 960 wide, and cut to a shape between 2:1 and 4:5. The whole of it stays at hand for chapter 8. */
 async function own(blob) {
@@ -843,7 +875,7 @@ async function own(blob) {
   const H = 2 * Math.round(clamp(960 * img.height / img.width, 480, 1200) / 2), k = Math.max(960 / img.width, H / img.height), c = document.createElement('canvas'); c.width = 960; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(img, (960 - k * img.width) / 2, (H - k * img.height) / 2, k * img.width, k * img.height);
   const clear = x.getImageData(0, 0, 960, H).data.some((v, i) => i % 4 === 3 && v < 250); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, 960, H);      // white behind it, and the page says so
-  use({ W: 960, H, px: x.getImageData(0, 0, 960, H).data, own: true, full: img, type: blob.type, clear });
+  use({ W: 960, H, px: x.getImageData(0, 0, 960, H).data, own: true, full: img, type: blob.type, clear, k });
 }
 document.addEventListener('dragover', (ev) => ev.preventDefault());
 document.addEventListener('drop', (ev) => { ev.preventDefault(); const all = [...ev.dataTransfer.files], f = all.find((q) => q.type.startsWith('image/')) || all[0]; if (f) own(f); });
