@@ -25,6 +25,10 @@ three instructions, written folded.
     i32.load offset=8           pop an address, push the 4 bytes at address + 8. i32.load8_u: 1 byte; i64.load; align=1 if unaligned
     i32.store                   pop a value and an address, store the value. i32.store8, i64.store
     memory.copy                 pop dest, src, length. memory.fill: dest, byte, length
+    v128.const f32x4 1 2 3 4    push four numbers as one value. `ilk fmt` writes them as numbers when the next instruction takes four numbers,
+                                and as hex (`i32x4 0x3f800000 …`) when it doesn't
+    f32x4.mul                   pop two, push the four products. Also: add sub div min max pmin pmax sqrt abs neg nearest
+    v128.load                   pop an address, push 16 bytes. v128.load32_zero: 4 bytes, the rest 0; v128.store
     i64.extend_i32_u            i32 -> i64.            i32.wrap_i64: i64 -> i32
     call $f                     call a function: its params come off the stack, its results go on
     drop                        pop and forget          select: pop c, b, a; push a if c is not 0, else b
